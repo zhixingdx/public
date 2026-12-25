@@ -30,8 +30,8 @@ class BaseChartTest(unittest.TestCase):
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)
         self.assertEqual(expected["platform-base-iam", 10006], {"shared-payment"})
-        # 商品图片与商户另付凭证分别按工作负载放行，沿用存储专用策略。
-        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment"})
+        # 商品图片、支付与库存凭证分别按工作负载放行，沿用存储专用策略。
+        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment", "shared-inventory"})
         storage_clients = {"shared-" + name for name, spec in shared.items()
                            if "base-static" in spec.get("dependencies", {})}
         prior = {"from": [{"podSelector": {"matchLabels": {"app": "other"}}}], "ports": [{"port": 10012}]}

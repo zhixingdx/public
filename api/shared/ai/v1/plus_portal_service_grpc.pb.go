@@ -20,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiPortalPlus_GetMyRun_FullMethodName            = "/api.shared.ai.SharedAiPortalPlus/GetMyRun"
 	SharedAiPortalPlus_ListMyConversations_FullMethodName = "/api.shared.ai.SharedAiPortalPlus/ListMyConversations"
 	SharedAiPortalPlus_GetMyConversation_FullMethodName   = "/api.shared.ai.SharedAiPortalPlus/GetMyConversation"
 	SharedAiPortalPlus_ListMyMessages_FullMethodName      = "/api.shared.ai.SharedAiPortalPlus/ListMyMessages"
@@ -32,6 +33,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiPortalPlusClient interface {
+	// [免权限] 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...grpc.CallOption) (*MyRunProgress, error)
 	// [免权限] 分页查询本人会话列表
 	ListMyConversations(ctx context.Context, in *MyConversationListRequest, opts ...grpc.CallOption) (*MyConversationList, error)
 	// [免权限] 获取本人会话详情
@@ -52,6 +55,16 @@ type sharedAiPortalPlusClient struct {
 
 func NewSharedAiPortalPlusClient(cc grpc.ClientConnInterface) SharedAiPortalPlusClient {
 	return &sharedAiPortalPlusClient{cc}
+}
+
+func (c *sharedAiPortalPlusClient) GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...grpc.CallOption) (*MyRunProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyRunProgress)
+	err := c.cc.Invoke(ctx, SharedAiPortalPlus_GetMyRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiPortalPlusClient) ListMyConversations(ctx context.Context, in *MyConversationListRequest, opts ...grpc.CallOption) (*MyConversationList, error) {
@@ -118,6 +131,8 @@ func (c *sharedAiPortalPlusClient) RunPlazaAgent(ctx context.Context, in *emptyp
 // All implementations must embed UnimplementedSharedAiPortalPlusServer
 // for forward compatibility.
 type SharedAiPortalPlusServer interface {
+	// [免权限] 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error)
 	// [免权限] 分页查询本人会话列表
 	ListMyConversations(context.Context, *MyConversationListRequest) (*MyConversationList, error)
 	// [免权限] 获取本人会话详情
@@ -140,6 +155,9 @@ type SharedAiPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiPortalPlusServer struct{}
 
+func (UnimplementedSharedAiPortalPlusServer) GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyRun not implemented")
+}
 func (UnimplementedSharedAiPortalPlusServer) ListMyConversations(context.Context, *MyConversationListRequest) (*MyConversationList, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyConversations not implemented")
 }
@@ -177,6 +195,24 @@ func RegisterSharedAiPortalPlusServer(s grpc.ServiceRegistrar, srv SharedAiPorta
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiPortalPlus_ServiceDesc, srv)
+}
+
+func _SharedAiPortalPlus_GetMyRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMyRunRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiPortalPlusServer).GetMyRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiPortalPlus_GetMyRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiPortalPlusServer).GetMyRun(ctx, req.(*GetMyRunRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiPortalPlus_ListMyConversations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -294,6 +330,10 @@ var SharedAiPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.ai.SharedAiPortalPlus",
 	HandlerType: (*SharedAiPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetMyRun",
+			Handler:    _SharedAiPortalPlus_GetMyRun_Handler,
+		},
 		{
 			MethodName: "ListMyConversations",
 			Handler:    _SharedAiPortalPlus_ListMyConversations_Handler,

@@ -66,16 +66,21 @@ def prepare_trade_tls(root):
 
 
 def prepare_inventory_tls(root):
-    """库存只访问目录。沿用交易的服务端证书，库存独立签发，不扩展支付信任范围。"""
+    """库存访问目录。沿用交易的目录服务端证书，库存客户端独立签发，不扩展支付信任范围。"""
     directory = root / "commerce-tls"
     prepare_identities(directory, {
         "inventory-client-tls": ("shared-inventory", "URI:spiffe://oipivot.local/service/shared-inventory", "clientAuth"),
     }, "Inventory")
     server = directory / "catalog-server-tls"
     client = directory / "inventory-client-tls"
-    catalog_ca = (server / "ca.pem").read_bytes()
-    clients = catalog_ca + (client / "ca.pem").read_bytes()
-    for path, data in ((client / "catalog-ca.pem", catalog_ca), (server / "clients.pem", clients)):
+    _add_workload_trust(directory, server, client, "catalog-ca.pem")
+
+
+def _add_workload_trust(directory, server, client, server_ca_file):
+    """新增客户端单独签发，只交换公开信任根。不改变服务端或原客户端的叶证书。"""
+    server_ca = (server / "ca.pem").read_bytes()
+    clients = server_ca + (client / "ca.pem").read_bytes()
+    for path, data in ((client / server_ca_file, server_ca), (server / "clients.pem", clients)):
         if path.exists() and path.read_bytes() == data:
             continue
         with tempfile.TemporaryDirectory(dir=directory) as staging:
@@ -83,6 +88,18 @@ def prepare_inventory_tls(root):
             tmp.write_bytes(data)
             tmp.chmod(0o444)
             tmp.replace(path)
+
+
+def prepare_stock_server_tls(root):
+    """交易预留使用独立信任根，新增内网入口不重签库存访问目录或交易支付的身份。"""
+    prepare_identities(root, {
+        "inventory-server-tls": ("shared-inventory", "DNS:shared-inventory", "serverAuth"),
+        "inventory-trade-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
+    }, "Stock")
+    prepare_identities(root, {
+        "inventory-fulfillment-tls": ("shared-fulfillment", "URI:spiffe://oipivot.local/service/shared-fulfillment", "clientAuth"),
+    }, "Shipment")
+    _add_workload_trust(root, root / "inventory-server-tls", root / "inventory-fulfillment-tls", "inventory-ca.pem")
 
 
 def prepare_fulfillment_tls(root):

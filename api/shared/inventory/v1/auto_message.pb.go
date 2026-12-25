@@ -293,6 +293,1114 @@ func (x *MultiCommandReceiptRequest) GetIds() []string {
 	return nil
 }
 
+type ReceiptInspectionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReceiptInspectionDetailReply) Reset() {
+	*x = ReceiptInspectionDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptInspectionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptInspectionDetailReply) ProtoMessage() {}
+
+func (x *ReceiptInspectionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptInspectionDetailReply.ProtoReflect.Descriptor instead.
+func (*ReceiptInspectionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ReceiptInspectionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+type ReceiptInspectionMultiReply struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Data          []*ReceiptInspectionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiptInspectionMultiReply) Reset() {
+	*x = ReceiptInspectionMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptInspectionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptInspectionMultiReply) ProtoMessage() {}
+
+func (x *ReceiptInspectionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptInspectionMultiReply.ProtoReflect.Descriptor instead.
+func (*ReceiptInspectionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ReceiptInspectionMultiReply) GetData() []*ReceiptInspectionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReceiptInspectionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReceiptInspectionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiptInspectionListReply) Reset() {
+	*x = ReceiptInspectionListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptInspectionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptInspectionListReply) ProtoMessage() {}
+
+func (x *ReceiptInspectionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptInspectionListReply.ProtoReflect.Descriptor instead.
+func (*ReceiptInspectionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ReceiptInspectionListReply) GetData() []*ReceiptInspectionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReceiptInspectionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReceiptInspectionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReceiptInspectionRequest) Reset() {
+	*x = OneReceiptInspectionRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReceiptInspectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReceiptInspectionRequest) ProtoMessage() {}
+
+func (x *OneReceiptInspectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReceiptInspectionRequest.ProtoReflect.Descriptor instead.
+func (*OneReceiptInspectionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *OneReceiptInspectionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReceiptInspectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReceiptInspectionRequest) Reset() {
+	*x = MultiReceiptInspectionRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReceiptInspectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReceiptInspectionRequest) ProtoMessage() {}
+
+func (x *MultiReceiptInspectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReceiptInspectionRequest.ProtoReflect.Descriptor instead.
+func (*MultiReceiptInspectionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *MultiReceiptInspectionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockAllocationDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAllocationDetailReply) Reset() {
+	*x = StockAllocationDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAllocationDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAllocationDetailReply) ProtoMessage() {}
+
+func (x *StockAllocationDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAllocationDetailReply.ProtoReflect.Descriptor instead.
+func (*StockAllocationDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *StockAllocationDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockAllocationDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StockAllocationDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type StockAllocationMultiReply struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	Data          []*StockAllocationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAllocationMultiReply) Reset() {
+	*x = StockAllocationMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAllocationMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAllocationMultiReply) ProtoMessage() {}
+
+func (x *StockAllocationMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAllocationMultiReply.ProtoReflect.Descriptor instead.
+func (*StockAllocationMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *StockAllocationMultiReply) GetData() []*StockAllocationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockAllocationListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockAllocationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAllocationListReply) Reset() {
+	*x = StockAllocationListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAllocationListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAllocationListReply) ProtoMessage() {}
+
+func (x *StockAllocationListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAllocationListReply.ProtoReflect.Descriptor instead.
+func (*StockAllocationListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *StockAllocationListReply) GetData() []*StockAllocationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockAllocationListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockAllocationListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockAllocationListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockAllocationListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockAllocationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockAllocationRequest) Reset() {
+	*x = OneStockAllocationRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockAllocationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockAllocationRequest) ProtoMessage() {}
+
+func (x *OneStockAllocationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockAllocationRequest.ProtoReflect.Descriptor instead.
+func (*OneStockAllocationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *OneStockAllocationRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockAllocationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockAllocationRequest) Reset() {
+	*x = MultiStockAllocationRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockAllocationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockAllocationRequest) ProtoMessage() {}
+
+func (x *MultiStockAllocationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockAllocationRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockAllocationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *MultiStockAllocationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockBalanceDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockBalanceDetailReply) Reset() {
+	*x = StockBalanceDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockBalanceDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockBalanceDetailReply) ProtoMessage() {}
+
+func (x *StockBalanceDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockBalanceDetailReply.ProtoReflect.Descriptor instead.
+func (*StockBalanceDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *StockBalanceDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockBalanceDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StockBalanceDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type StockBalanceMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*StockBalanceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockBalanceMultiReply) Reset() {
+	*x = StockBalanceMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockBalanceMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockBalanceMultiReply) ProtoMessage() {}
+
+func (x *StockBalanceMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockBalanceMultiReply.ProtoReflect.Descriptor instead.
+func (*StockBalanceMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *StockBalanceMultiReply) GetData() []*StockBalanceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockBalanceListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockBalanceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockBalanceListReply) Reset() {
+	*x = StockBalanceListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockBalanceListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockBalanceListReply) ProtoMessage() {}
+
+func (x *StockBalanceListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockBalanceListReply.ProtoReflect.Descriptor instead.
+func (*StockBalanceListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *StockBalanceListReply) GetData() []*StockBalanceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockBalanceListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockBalanceListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockBalanceListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockBalanceListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockBalanceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockBalanceRequest) Reset() {
+	*x = OneStockBalanceRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockBalanceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockBalanceRequest) ProtoMessage() {}
+
+func (x *OneStockBalanceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockBalanceRequest.ProtoReflect.Descriptor instead.
+func (*OneStockBalanceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *OneStockBalanceRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockBalanceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockBalanceRequest) Reset() {
+	*x = MultiStockBalanceRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockBalanceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockBalanceRequest) ProtoMessage() {}
+
+func (x *MultiStockBalanceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockBalanceRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockBalanceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *MultiStockBalanceRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockDayReviewDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *StockDayReviewDetailReply) Reset() {
+	*x = StockDayReviewDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockDayReviewDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockDayReviewDetailReply) ProtoMessage() {}
+
+func (x *StockDayReviewDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockDayReviewDetailReply.ProtoReflect.Descriptor instead.
+func (*StockDayReviewDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *StockDayReviewDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockDayReviewDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StockDayReviewDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+type StockDayReviewMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*StockDayReviewDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockDayReviewMultiReply) Reset() {
+	*x = StockDayReviewMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockDayReviewMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockDayReviewMultiReply) ProtoMessage() {}
+
+func (x *StockDayReviewMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockDayReviewMultiReply.ProtoReflect.Descriptor instead.
+func (*StockDayReviewMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *StockDayReviewMultiReply) GetData() []*StockDayReviewDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockDayReviewListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockDayReviewDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockDayReviewListReply) Reset() {
+	*x = StockDayReviewListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockDayReviewListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockDayReviewListReply) ProtoMessage() {}
+
+func (x *StockDayReviewListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockDayReviewListReply.ProtoReflect.Descriptor instead.
+func (*StockDayReviewListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *StockDayReviewListReply) GetData() []*StockDayReviewDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockDayReviewListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockDayReviewListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockDayReviewListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockDayReviewListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockDayReviewRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockDayReviewRequest) Reset() {
+	*x = OneStockDayReviewRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockDayReviewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockDayReviewRequest) ProtoMessage() {}
+
+func (x *OneStockDayReviewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockDayReviewRequest.ProtoReflect.Descriptor instead.
+func (*OneStockDayReviewRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *OneStockDayReviewRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockDayReviewRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockDayReviewRequest) Reset() {
+	*x = MultiStockDayReviewRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockDayReviewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockDayReviewRequest) ProtoMessage() {}
+
+func (x *MultiStockDayReviewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockDayReviewRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockDayReviewRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *MultiStockDayReviewRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type StockGrantDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -311,7 +1419,7 @@ type StockGrantDetailReply struct {
 
 func (x *StockGrantDetailReply) Reset() {
 	*x = StockGrantDetailReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -323,7 +1431,7 @@ func (x *StockGrantDetailReply) String() string {
 func (*StockGrantDetailReply) ProtoMessage() {}
 
 func (x *StockGrantDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -336,7 +1444,7 @@ func (x *StockGrantDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockGrantDetailReply.ProtoReflect.Descriptor instead.
 func (*StockGrantDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *StockGrantDetailReply) GetId() string {
@@ -383,7 +1491,7 @@ type StockGrantMultiReply struct {
 
 func (x *StockGrantMultiReply) Reset() {
 	*x = StockGrantMultiReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -395,7 +1503,7 @@ func (x *StockGrantMultiReply) String() string {
 func (*StockGrantMultiReply) ProtoMessage() {}
 
 func (x *StockGrantMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -408,7 +1516,7 @@ func (x *StockGrantMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockGrantMultiReply.ProtoReflect.Descriptor instead.
 func (*StockGrantMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *StockGrantMultiReply) GetData() []*StockGrantDetailReply {
@@ -436,7 +1544,7 @@ type StockGrantListReply struct {
 
 func (x *StockGrantListReply) Reset() {
 	*x = StockGrantListReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -448,7 +1556,7 @@ func (x *StockGrantListReply) String() string {
 func (*StockGrantListReply) ProtoMessage() {}
 
 func (x *StockGrantListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -461,7 +1569,7 @@ func (x *StockGrantListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockGrantListReply.ProtoReflect.Descriptor instead.
 func (*StockGrantListReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *StockGrantListReply) GetData() []*StockGrantDetailReply {
@@ -509,7 +1617,7 @@ type OneStockGrantRequest struct {
 
 func (x *OneStockGrantRequest) Reset() {
 	*x = OneStockGrantRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -521,7 +1629,7 @@ func (x *OneStockGrantRequest) String() string {
 func (*OneStockGrantRequest) ProtoMessage() {}
 
 func (x *OneStockGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -534,7 +1642,7 @@ func (x *OneStockGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneStockGrantRequest.ProtoReflect.Descriptor instead.
 func (*OneStockGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *OneStockGrantRequest) GetId() string {
@@ -553,7 +1661,7 @@ type MultiStockGrantRequest struct {
 
 func (x *MultiStockGrantRequest) Reset() {
 	*x = MultiStockGrantRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -565,7 +1673,7 @@ func (x *MultiStockGrantRequest) String() string {
 func (*MultiStockGrantRequest) ProtoMessage() {}
 
 func (x *MultiStockGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -578,7 +1686,7 @@ func (x *MultiStockGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiStockGrantRequest.ProtoReflect.Descriptor instead.
 func (*MultiStockGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MultiStockGrantRequest) GetIds() []string {
@@ -606,7 +1714,7 @@ type StockItemDetailReply struct {
 
 func (x *StockItemDetailReply) Reset() {
 	*x = StockItemDetailReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -618,7 +1726,7 @@ func (x *StockItemDetailReply) String() string {
 func (*StockItemDetailReply) ProtoMessage() {}
 
 func (x *StockItemDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -631,7 +1739,7 @@ func (x *StockItemDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockItemDetailReply.ProtoReflect.Descriptor instead.
 func (*StockItemDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *StockItemDetailReply) GetId() string {
@@ -678,7 +1786,7 @@ type StockItemMultiReply struct {
 
 func (x *StockItemMultiReply) Reset() {
 	*x = StockItemMultiReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -690,7 +1798,7 @@ func (x *StockItemMultiReply) String() string {
 func (*StockItemMultiReply) ProtoMessage() {}
 
 func (x *StockItemMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -703,7 +1811,7 @@ func (x *StockItemMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockItemMultiReply.ProtoReflect.Descriptor instead.
 func (*StockItemMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *StockItemMultiReply) GetData() []*StockItemDetailReply {
@@ -731,7 +1839,7 @@ type StockItemListReply struct {
 
 func (x *StockItemListReply) Reset() {
 	*x = StockItemListReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -743,7 +1851,7 @@ func (x *StockItemListReply) String() string {
 func (*StockItemListReply) ProtoMessage() {}
 
 func (x *StockItemListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -756,7 +1864,7 @@ func (x *StockItemListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockItemListReply.ProtoReflect.Descriptor instead.
 func (*StockItemListReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *StockItemListReply) GetData() []*StockItemDetailReply {
@@ -804,7 +1912,7 @@ type OneStockItemRequest struct {
 
 func (x *OneStockItemRequest) Reset() {
 	*x = OneStockItemRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -816,7 +1924,7 @@ func (x *OneStockItemRequest) String() string {
 func (*OneStockItemRequest) ProtoMessage() {}
 
 func (x *OneStockItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -829,7 +1937,7 @@ func (x *OneStockItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneStockItemRequest.ProtoReflect.Descriptor instead.
 func (*OneStockItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OneStockItemRequest) GetId() string {
@@ -848,7 +1956,7 @@ type MultiStockItemRequest struct {
 
 func (x *MultiStockItemRequest) Reset() {
 	*x = MultiStockItemRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -860,7 +1968,7 @@ func (x *MultiStockItemRequest) String() string {
 func (*MultiStockItemRequest) ProtoMessage() {}
 
 func (x *MultiStockItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -873,7 +1981,7 @@ func (x *MultiStockItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiStockItemRequest.ProtoReflect.Descriptor instead.
 func (*MultiStockItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MultiStockItemRequest) GetIds() []string {
@@ -901,7 +2009,7 @@ type StockLocationDetailReply struct {
 
 func (x *StockLocationDetailReply) Reset() {
 	*x = StockLocationDetailReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -913,7 +2021,7 @@ func (x *StockLocationDetailReply) String() string {
 func (*StockLocationDetailReply) ProtoMessage() {}
 
 func (x *StockLocationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -926,7 +2034,7 @@ func (x *StockLocationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockLocationDetailReply.ProtoReflect.Descriptor instead.
 func (*StockLocationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *StockLocationDetailReply) GetId() string {
@@ -973,7 +2081,7 @@ type StockLocationMultiReply struct {
 
 func (x *StockLocationMultiReply) Reset() {
 	*x = StockLocationMultiReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -985,7 +2093,7 @@ func (x *StockLocationMultiReply) String() string {
 func (*StockLocationMultiReply) ProtoMessage() {}
 
 func (x *StockLocationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -998,7 +2106,7 @@ func (x *StockLocationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockLocationMultiReply.ProtoReflect.Descriptor instead.
 func (*StockLocationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *StockLocationMultiReply) GetData() []*StockLocationDetailReply {
@@ -1026,7 +2134,7 @@ type StockLocationListReply struct {
 
 func (x *StockLocationListReply) Reset() {
 	*x = StockLocationListReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1038,7 +2146,7 @@ func (x *StockLocationListReply) String() string {
 func (*StockLocationListReply) ProtoMessage() {}
 
 func (x *StockLocationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1051,7 +2159,7 @@ func (x *StockLocationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockLocationListReply.ProtoReflect.Descriptor instead.
 func (*StockLocationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *StockLocationListReply) GetData() []*StockLocationDetailReply {
@@ -1099,7 +2207,7 @@ type OneStockLocationRequest struct {
 
 func (x *OneStockLocationRequest) Reset() {
 	*x = OneStockLocationRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1111,7 +2219,7 @@ func (x *OneStockLocationRequest) String() string {
 func (*OneStockLocationRequest) ProtoMessage() {}
 
 func (x *OneStockLocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1124,7 +2232,7 @@ func (x *OneStockLocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneStockLocationRequest.ProtoReflect.Descriptor instead.
 func (*OneStockLocationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OneStockLocationRequest) GetId() string {
@@ -1143,7 +2251,7 @@ type MultiStockLocationRequest struct {
 
 func (x *MultiStockLocationRequest) Reset() {
 	*x = MultiStockLocationRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1155,7 +2263,7 @@ func (x *MultiStockLocationRequest) String() string {
 func (*MultiStockLocationRequest) ProtoMessage() {}
 
 func (x *MultiStockLocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1168,10 +2276,1127 @@ func (x *MultiStockLocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiStockLocationRequest.ProtoReflect.Descriptor instead.
 func (*MultiStockLocationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiStockLocationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockMovementDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *StockMovementDetailReply) Reset() {
+	*x = StockMovementDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockMovementDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockMovementDetailReply) ProtoMessage() {}
+
+func (x *StockMovementDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockMovementDetailReply.ProtoReflect.Descriptor instead.
+func (*StockMovementDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *StockMovementDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockMovementDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StockMovementDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+type StockMovementMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*StockMovementDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockMovementMultiReply) Reset() {
+	*x = StockMovementMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockMovementMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockMovementMultiReply) ProtoMessage() {}
+
+func (x *StockMovementMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockMovementMultiReply.ProtoReflect.Descriptor instead.
+func (*StockMovementMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *StockMovementMultiReply) GetData() []*StockMovementDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockMovementListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockMovementDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockMovementListReply) Reset() {
+	*x = StockMovementListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockMovementListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockMovementListReply) ProtoMessage() {}
+
+func (x *StockMovementListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockMovementListReply.ProtoReflect.Descriptor instead.
+func (*StockMovementListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *StockMovementListReply) GetData() []*StockMovementDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockMovementListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockMovementListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockMovementListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockMovementListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockMovementRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockMovementRequest) Reset() {
+	*x = OneStockMovementRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockMovementRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockMovementRequest) ProtoMessage() {}
+
+func (x *OneStockMovementRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockMovementRequest.ProtoReflect.Descriptor instead.
+func (*OneStockMovementRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *OneStockMovementRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockMovementRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockMovementRequest) Reset() {
+	*x = MultiStockMovementRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockMovementRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockMovementRequest) ProtoMessage() {}
+
+func (x *MultiStockMovementRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockMovementRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockMovementRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *MultiStockMovementRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockReceiptDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *StockReceiptDetailReply) Reset() {
+	*x = StockReceiptDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReceiptDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReceiptDetailReply) ProtoMessage() {}
+
+func (x *StockReceiptDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReceiptDetailReply.ProtoReflect.Descriptor instead.
+func (*StockReceiptDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *StockReceiptDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockReceiptDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StockReceiptDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *StockReceiptDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *StockReceiptDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type StockReceiptMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*StockReceiptDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockReceiptMultiReply) Reset() {
+	*x = StockReceiptMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReceiptMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReceiptMultiReply) ProtoMessage() {}
+
+func (x *StockReceiptMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReceiptMultiReply.ProtoReflect.Descriptor instead.
+func (*StockReceiptMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *StockReceiptMultiReply) GetData() []*StockReceiptDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockReceiptListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockReceiptDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockReceiptListReply) Reset() {
+	*x = StockReceiptListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReceiptListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReceiptListReply) ProtoMessage() {}
+
+func (x *StockReceiptListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReceiptListReply.ProtoReflect.Descriptor instead.
+func (*StockReceiptListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *StockReceiptListReply) GetData() []*StockReceiptDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockReceiptListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockReceiptListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockReceiptListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockReceiptListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockReceiptRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockReceiptRequest) Reset() {
+	*x = OneStockReceiptRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockReceiptRequest) ProtoMessage() {}
+
+func (x *OneStockReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockReceiptRequest.ProtoReflect.Descriptor instead.
+func (*OneStockReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *OneStockReceiptRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockReceiptRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockReceiptRequest) Reset() {
+	*x = MultiStockReceiptRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockReceiptRequest) ProtoMessage() {}
+
+func (x *MultiStockReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockReceiptRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *MultiStockReceiptRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockReservationDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockReservationDetailReply) Reset() {
+	*x = StockReservationDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReservationDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReservationDetailReply) ProtoMessage() {}
+
+func (x *StockReservationDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReservationDetailReply.ProtoReflect.Descriptor instead.
+func (*StockReservationDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *StockReservationDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockReservationDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StockReservationDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type StockReservationMultiReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*StockReservationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockReservationMultiReply) Reset() {
+	*x = StockReservationMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReservationMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReservationMultiReply) ProtoMessage() {}
+
+func (x *StockReservationMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReservationMultiReply.ProtoReflect.Descriptor instead.
+func (*StockReservationMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *StockReservationMultiReply) GetData() []*StockReservationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockReservationListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockReservationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockReservationListReply) Reset() {
+	*x = StockReservationListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReservationListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReservationListReply) ProtoMessage() {}
+
+func (x *StockReservationListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReservationListReply.ProtoReflect.Descriptor instead.
+func (*StockReservationListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *StockReservationListReply) GetData() []*StockReservationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockReservationListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockReservationListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockReservationListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockReservationListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockReservationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockReservationRequest) Reset() {
+	*x = OneStockReservationRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockReservationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockReservationRequest) ProtoMessage() {}
+
+func (x *OneStockReservationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockReservationRequest.ProtoReflect.Descriptor instead.
+func (*OneStockReservationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *OneStockReservationRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockReservationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockReservationRequest) Reset() {
+	*x = MultiStockReservationRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockReservationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockReservationRequest) ProtoMessage() {}
+
+func (x *MultiStockReservationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockReservationRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockReservationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *MultiStockReservationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StockShipmentDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockShipmentDetailReply) Reset() {
+	*x = StockShipmentDetailReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockShipmentDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockShipmentDetailReply) ProtoMessage() {}
+
+func (x *StockShipmentDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockShipmentDetailReply.ProtoReflect.Descriptor instead.
+func (*StockShipmentDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *StockShipmentDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StockShipmentDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+type StockShipmentMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*StockShipmentDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockShipmentMultiReply) Reset() {
+	*x = StockShipmentMultiReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockShipmentMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockShipmentMultiReply) ProtoMessage() {}
+
+func (x *StockShipmentMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockShipmentMultiReply.ProtoReflect.Descriptor instead.
+func (*StockShipmentMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *StockShipmentMultiReply) GetData() []*StockShipmentDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StockShipmentListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StockShipmentDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockShipmentListReply) Reset() {
+	*x = StockShipmentListReply{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockShipmentListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockShipmentListReply) ProtoMessage() {}
+
+func (x *StockShipmentListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockShipmentListReply.ProtoReflect.Descriptor instead.
+func (*StockShipmentListReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *StockShipmentListReply) GetData() []*StockShipmentDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockShipmentListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StockShipmentListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StockShipmentListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StockShipmentListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStockShipmentRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStockShipmentRequest) Reset() {
+	*x = OneStockShipmentRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStockShipmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStockShipmentRequest) ProtoMessage() {}
+
+func (x *OneStockShipmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStockShipmentRequest.ProtoReflect.Descriptor instead.
+func (*OneStockShipmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *OneStockShipmentRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStockShipmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStockShipmentRequest) Reset() {
+	*x = MultiStockShipmentRequest{}
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStockShipmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStockShipmentRequest) ProtoMessage() {}
+
+func (x *MultiStockShipmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStockShipmentRequest.ProtoReflect.Descriptor instead.
+func (*MultiStockShipmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *MultiStockShipmentRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -1196,7 +3421,7 @@ type SupplyBindingDetailReply struct {
 
 func (x *SupplyBindingDetailReply) Reset() {
 	*x = SupplyBindingDetailReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1208,7 +3433,7 @@ func (x *SupplyBindingDetailReply) String() string {
 func (*SupplyBindingDetailReply) ProtoMessage() {}
 
 func (x *SupplyBindingDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1221,7 +3446,7 @@ func (x *SupplyBindingDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplyBindingDetailReply.ProtoReflect.Descriptor instead.
 func (*SupplyBindingDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *SupplyBindingDetailReply) GetId() string {
@@ -1268,7 +3493,7 @@ type SupplyBindingMultiReply struct {
 
 func (x *SupplyBindingMultiReply) Reset() {
 	*x = SupplyBindingMultiReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1280,7 +3505,7 @@ func (x *SupplyBindingMultiReply) String() string {
 func (*SupplyBindingMultiReply) ProtoMessage() {}
 
 func (x *SupplyBindingMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1293,7 +3518,7 @@ func (x *SupplyBindingMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplyBindingMultiReply.ProtoReflect.Descriptor instead.
 func (*SupplyBindingMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *SupplyBindingMultiReply) GetData() []*SupplyBindingDetailReply {
@@ -1321,7 +3546,7 @@ type SupplyBindingListReply struct {
 
 func (x *SupplyBindingListReply) Reset() {
 	*x = SupplyBindingListReply{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1333,7 +3558,7 @@ func (x *SupplyBindingListReply) String() string {
 func (*SupplyBindingListReply) ProtoMessage() {}
 
 func (x *SupplyBindingListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1346,7 +3571,7 @@ func (x *SupplyBindingListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplyBindingListReply.ProtoReflect.Descriptor instead.
 func (*SupplyBindingListReply) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *SupplyBindingListReply) GetData() []*SupplyBindingDetailReply {
@@ -1394,7 +3619,7 @@ type OneSupplyBindingRequest struct {
 
 func (x *OneSupplyBindingRequest) Reset() {
 	*x = OneSupplyBindingRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1406,7 +3631,7 @@ func (x *OneSupplyBindingRequest) String() string {
 func (*OneSupplyBindingRequest) ProtoMessage() {}
 
 func (x *OneSupplyBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1419,7 +3644,7 @@ func (x *OneSupplyBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSupplyBindingRequest.ProtoReflect.Descriptor instead.
 func (*OneSupplyBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *OneSupplyBindingRequest) GetId() string {
@@ -1438,7 +3663,7 @@ type MultiSupplyBindingRequest struct {
 
 func (x *MultiSupplyBindingRequest) Reset() {
 	*x = MultiSupplyBindingRequest{}
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1450,7 +3675,7 @@ func (x *MultiSupplyBindingRequest) String() string {
 func (*MultiSupplyBindingRequest) ProtoMessage() {}
 
 func (x *MultiSupplyBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_inventory_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1463,7 +3688,7 @@ func (x *MultiSupplyBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSupplyBindingRequest.ProtoReflect.Descriptor instead.
 func (*MultiSupplyBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_inventory_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MultiSupplyBindingRequest) GetIds() []string {
@@ -1496,6 +3721,92 @@ const file_shared_inventory_v1_auto_message_proto_rawDesc = "" +
 	"\x18OneCommandReceiptRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x90\x01\n" +
+	"\x1cReceiptInspectionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaff\"e\n" +
+	"\x1bReceiptInspectionMultiReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.inventory.ReceiptInspectionDetailReplyR\x04data\"\xca\x01\n" +
+	"\x1aReceiptInspectionListReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.inventory.ReceiptInspectionDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"6\n" +
+	"\x1bOneReceiptInspectionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x1dMultiReceiptInspectionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"n\n" +
+	"\x1aStockAllocationDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"a\n" +
+	"\x19StockAllocationMultiReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.shared.inventory.StockAllocationDetailReplyR\x04data\"\xc6\x01\n" +
+	"\x18StockAllocationListReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.shared.inventory.StockAllocationDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"4\n" +
+	"\x19OneStockAllocationRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\x1bMultiStockAllocationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"k\n" +
+	"\x17StockBalanceDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"[\n" +
+	"\x16StockBalanceMultiReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.inventory.StockBalanceDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x15StockBalanceListReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.inventory.StockBalanceDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneStockBalanceRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiStockBalanceRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8d\x01\n" +
+	"\x19StockDayReviewDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaff\"_\n" +
+	"\x18StockDayReviewMultiReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.inventory.StockDayReviewDetailReplyR\x04data\"\xc4\x01\n" +
+	"\x17StockDayReviewListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.inventory.StockDayReviewDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OneStockDayReviewRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiStockDayReviewRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xeb\x01\n" +
 	"\x15StockGrantDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -1574,6 +3885,94 @@ const file_shared_inventory_v1_auto_message_proto_rawDesc = "" +
 	"\x17OneStockLocationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiStockLocationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8c\x01\n" +
+	"\x18StockMovementDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaff\"]\n" +
+	"\x17StockMovementMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.inventory.StockMovementDetailReplyR\x04data\"\xc2\x01\n" +
+	"\x16StockMovementListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.inventory.StockMovementDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OneStockMovementRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiStockMovementRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xed\x01\n" +
+	"\x17StockReceiptDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaff\"[\n" +
+	"\x16StockReceiptMultiReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.inventory.StockReceiptDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x15StockReceiptListReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.inventory.StockReceiptDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneStockReceiptRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiStockReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"o\n" +
+	"\x1bStockReservationDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"c\n" +
+	"\x1aStockReservationMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.inventory.StockReservationDetailReplyR\x04data\"\xc8\x01\n" +
+	"\x19StockReservationListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.inventory.StockReservationDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"5\n" +
+	"\x1aOneStockReservationRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
+	"\x1cMultiStockReservationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"K\n" +
+	"\x18StockShipmentDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\"]\n" +
+	"\x17StockShipmentMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.inventory.StockShipmentDetailReplyR\x04data\"\xc2\x01\n" +
+	"\x16StockShipmentListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.inventory.StockShipmentDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OneStockShipmentRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiStockShipmentRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xee\x01\n" +
 	"\x18SupplyBindingDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -1615,50 +4014,106 @@ func file_shared_inventory_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_inventory_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_inventory_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_shared_inventory_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
 var file_shared_inventory_v1_auto_message_proto_goTypes = []any{
-	(*CommandReceiptDetailReply)(nil),  // 0: api.shared.inventory.CommandReceiptDetailReply
-	(*CommandReceiptMultiReply)(nil),   // 1: api.shared.inventory.CommandReceiptMultiReply
-	(*CommandReceiptListReply)(nil),    // 2: api.shared.inventory.CommandReceiptListReply
-	(*OneCommandReceiptRequest)(nil),   // 3: api.shared.inventory.OneCommandReceiptRequest
-	(*MultiCommandReceiptRequest)(nil), // 4: api.shared.inventory.MultiCommandReceiptRequest
-	(*StockGrantDetailReply)(nil),      // 5: api.shared.inventory.StockGrantDetailReply
-	(*StockGrantMultiReply)(nil),       // 6: api.shared.inventory.StockGrantMultiReply
-	(*StockGrantListReply)(nil),        // 7: api.shared.inventory.StockGrantListReply
-	(*OneStockGrantRequest)(nil),       // 8: api.shared.inventory.OneStockGrantRequest
-	(*MultiStockGrantRequest)(nil),     // 9: api.shared.inventory.MultiStockGrantRequest
-	(*StockItemDetailReply)(nil),       // 10: api.shared.inventory.StockItemDetailReply
-	(*StockItemMultiReply)(nil),        // 11: api.shared.inventory.StockItemMultiReply
-	(*StockItemListReply)(nil),         // 12: api.shared.inventory.StockItemListReply
-	(*OneStockItemRequest)(nil),        // 13: api.shared.inventory.OneStockItemRequest
-	(*MultiStockItemRequest)(nil),      // 14: api.shared.inventory.MultiStockItemRequest
-	(*StockLocationDetailReply)(nil),   // 15: api.shared.inventory.StockLocationDetailReply
-	(*StockLocationMultiReply)(nil),    // 16: api.shared.inventory.StockLocationMultiReply
-	(*StockLocationListReply)(nil),     // 17: api.shared.inventory.StockLocationListReply
-	(*OneStockLocationRequest)(nil),    // 18: api.shared.inventory.OneStockLocationRequest
-	(*MultiStockLocationRequest)(nil),  // 19: api.shared.inventory.MultiStockLocationRequest
-	(*SupplyBindingDetailReply)(nil),   // 20: api.shared.inventory.SupplyBindingDetailReply
-	(*SupplyBindingMultiReply)(nil),    // 21: api.shared.inventory.SupplyBindingMultiReply
-	(*SupplyBindingListReply)(nil),     // 22: api.shared.inventory.SupplyBindingListReply
-	(*OneSupplyBindingRequest)(nil),    // 23: api.shared.inventory.OneSupplyBindingRequest
-	(*MultiSupplyBindingRequest)(nil),  // 24: api.shared.inventory.MultiSupplyBindingRequest
+	(*CommandReceiptDetailReply)(nil),     // 0: api.shared.inventory.CommandReceiptDetailReply
+	(*CommandReceiptMultiReply)(nil),      // 1: api.shared.inventory.CommandReceiptMultiReply
+	(*CommandReceiptListReply)(nil),       // 2: api.shared.inventory.CommandReceiptListReply
+	(*OneCommandReceiptRequest)(nil),      // 3: api.shared.inventory.OneCommandReceiptRequest
+	(*MultiCommandReceiptRequest)(nil),    // 4: api.shared.inventory.MultiCommandReceiptRequest
+	(*ReceiptInspectionDetailReply)(nil),  // 5: api.shared.inventory.ReceiptInspectionDetailReply
+	(*ReceiptInspectionMultiReply)(nil),   // 6: api.shared.inventory.ReceiptInspectionMultiReply
+	(*ReceiptInspectionListReply)(nil),    // 7: api.shared.inventory.ReceiptInspectionListReply
+	(*OneReceiptInspectionRequest)(nil),   // 8: api.shared.inventory.OneReceiptInspectionRequest
+	(*MultiReceiptInspectionRequest)(nil), // 9: api.shared.inventory.MultiReceiptInspectionRequest
+	(*StockAllocationDetailReply)(nil),    // 10: api.shared.inventory.StockAllocationDetailReply
+	(*StockAllocationMultiReply)(nil),     // 11: api.shared.inventory.StockAllocationMultiReply
+	(*StockAllocationListReply)(nil),      // 12: api.shared.inventory.StockAllocationListReply
+	(*OneStockAllocationRequest)(nil),     // 13: api.shared.inventory.OneStockAllocationRequest
+	(*MultiStockAllocationRequest)(nil),   // 14: api.shared.inventory.MultiStockAllocationRequest
+	(*StockBalanceDetailReply)(nil),       // 15: api.shared.inventory.StockBalanceDetailReply
+	(*StockBalanceMultiReply)(nil),        // 16: api.shared.inventory.StockBalanceMultiReply
+	(*StockBalanceListReply)(nil),         // 17: api.shared.inventory.StockBalanceListReply
+	(*OneStockBalanceRequest)(nil),        // 18: api.shared.inventory.OneStockBalanceRequest
+	(*MultiStockBalanceRequest)(nil),      // 19: api.shared.inventory.MultiStockBalanceRequest
+	(*StockDayReviewDetailReply)(nil),     // 20: api.shared.inventory.StockDayReviewDetailReply
+	(*StockDayReviewMultiReply)(nil),      // 21: api.shared.inventory.StockDayReviewMultiReply
+	(*StockDayReviewListReply)(nil),       // 22: api.shared.inventory.StockDayReviewListReply
+	(*OneStockDayReviewRequest)(nil),      // 23: api.shared.inventory.OneStockDayReviewRequest
+	(*MultiStockDayReviewRequest)(nil),    // 24: api.shared.inventory.MultiStockDayReviewRequest
+	(*StockGrantDetailReply)(nil),         // 25: api.shared.inventory.StockGrantDetailReply
+	(*StockGrantMultiReply)(nil),          // 26: api.shared.inventory.StockGrantMultiReply
+	(*StockGrantListReply)(nil),           // 27: api.shared.inventory.StockGrantListReply
+	(*OneStockGrantRequest)(nil),          // 28: api.shared.inventory.OneStockGrantRequest
+	(*MultiStockGrantRequest)(nil),        // 29: api.shared.inventory.MultiStockGrantRequest
+	(*StockItemDetailReply)(nil),          // 30: api.shared.inventory.StockItemDetailReply
+	(*StockItemMultiReply)(nil),           // 31: api.shared.inventory.StockItemMultiReply
+	(*StockItemListReply)(nil),            // 32: api.shared.inventory.StockItemListReply
+	(*OneStockItemRequest)(nil),           // 33: api.shared.inventory.OneStockItemRequest
+	(*MultiStockItemRequest)(nil),         // 34: api.shared.inventory.MultiStockItemRequest
+	(*StockLocationDetailReply)(nil),      // 35: api.shared.inventory.StockLocationDetailReply
+	(*StockLocationMultiReply)(nil),       // 36: api.shared.inventory.StockLocationMultiReply
+	(*StockLocationListReply)(nil),        // 37: api.shared.inventory.StockLocationListReply
+	(*OneStockLocationRequest)(nil),       // 38: api.shared.inventory.OneStockLocationRequest
+	(*MultiStockLocationRequest)(nil),     // 39: api.shared.inventory.MultiStockLocationRequest
+	(*StockMovementDetailReply)(nil),      // 40: api.shared.inventory.StockMovementDetailReply
+	(*StockMovementMultiReply)(nil),       // 41: api.shared.inventory.StockMovementMultiReply
+	(*StockMovementListReply)(nil),        // 42: api.shared.inventory.StockMovementListReply
+	(*OneStockMovementRequest)(nil),       // 43: api.shared.inventory.OneStockMovementRequest
+	(*MultiStockMovementRequest)(nil),     // 44: api.shared.inventory.MultiStockMovementRequest
+	(*StockReceiptDetailReply)(nil),       // 45: api.shared.inventory.StockReceiptDetailReply
+	(*StockReceiptMultiReply)(nil),        // 46: api.shared.inventory.StockReceiptMultiReply
+	(*StockReceiptListReply)(nil),         // 47: api.shared.inventory.StockReceiptListReply
+	(*OneStockReceiptRequest)(nil),        // 48: api.shared.inventory.OneStockReceiptRequest
+	(*MultiStockReceiptRequest)(nil),      // 49: api.shared.inventory.MultiStockReceiptRequest
+	(*StockReservationDetailReply)(nil),   // 50: api.shared.inventory.StockReservationDetailReply
+	(*StockReservationMultiReply)(nil),    // 51: api.shared.inventory.StockReservationMultiReply
+	(*StockReservationListReply)(nil),     // 52: api.shared.inventory.StockReservationListReply
+	(*OneStockReservationRequest)(nil),    // 53: api.shared.inventory.OneStockReservationRequest
+	(*MultiStockReservationRequest)(nil),  // 54: api.shared.inventory.MultiStockReservationRequest
+	(*StockShipmentDetailReply)(nil),      // 55: api.shared.inventory.StockShipmentDetailReply
+	(*StockShipmentMultiReply)(nil),       // 56: api.shared.inventory.StockShipmentMultiReply
+	(*StockShipmentListReply)(nil),        // 57: api.shared.inventory.StockShipmentListReply
+	(*OneStockShipmentRequest)(nil),       // 58: api.shared.inventory.OneStockShipmentRequest
+	(*MultiStockShipmentRequest)(nil),     // 59: api.shared.inventory.MultiStockShipmentRequest
+	(*SupplyBindingDetailReply)(nil),      // 60: api.shared.inventory.SupplyBindingDetailReply
+	(*SupplyBindingMultiReply)(nil),       // 61: api.shared.inventory.SupplyBindingMultiReply
+	(*SupplyBindingListReply)(nil),        // 62: api.shared.inventory.SupplyBindingListReply
+	(*OneSupplyBindingRequest)(nil),       // 63: api.shared.inventory.OneSupplyBindingRequest
+	(*MultiSupplyBindingRequest)(nil),     // 64: api.shared.inventory.MultiSupplyBindingRequest
 }
 var file_shared_inventory_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.inventory.CommandReceiptMultiReply.data:type_name -> api.shared.inventory.CommandReceiptDetailReply
 	0,  // 1: api.shared.inventory.CommandReceiptListReply.data:type_name -> api.shared.inventory.CommandReceiptDetailReply
-	5,  // 2: api.shared.inventory.StockGrantMultiReply.data:type_name -> api.shared.inventory.StockGrantDetailReply
-	5,  // 3: api.shared.inventory.StockGrantListReply.data:type_name -> api.shared.inventory.StockGrantDetailReply
-	10, // 4: api.shared.inventory.StockItemMultiReply.data:type_name -> api.shared.inventory.StockItemDetailReply
-	10, // 5: api.shared.inventory.StockItemListReply.data:type_name -> api.shared.inventory.StockItemDetailReply
-	15, // 6: api.shared.inventory.StockLocationMultiReply.data:type_name -> api.shared.inventory.StockLocationDetailReply
-	15, // 7: api.shared.inventory.StockLocationListReply.data:type_name -> api.shared.inventory.StockLocationDetailReply
-	20, // 8: api.shared.inventory.SupplyBindingMultiReply.data:type_name -> api.shared.inventory.SupplyBindingDetailReply
-	20, // 9: api.shared.inventory.SupplyBindingListReply.data:type_name -> api.shared.inventory.SupplyBindingDetailReply
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	5,  // 2: api.shared.inventory.ReceiptInspectionMultiReply.data:type_name -> api.shared.inventory.ReceiptInspectionDetailReply
+	5,  // 3: api.shared.inventory.ReceiptInspectionListReply.data:type_name -> api.shared.inventory.ReceiptInspectionDetailReply
+	10, // 4: api.shared.inventory.StockAllocationMultiReply.data:type_name -> api.shared.inventory.StockAllocationDetailReply
+	10, // 5: api.shared.inventory.StockAllocationListReply.data:type_name -> api.shared.inventory.StockAllocationDetailReply
+	15, // 6: api.shared.inventory.StockBalanceMultiReply.data:type_name -> api.shared.inventory.StockBalanceDetailReply
+	15, // 7: api.shared.inventory.StockBalanceListReply.data:type_name -> api.shared.inventory.StockBalanceDetailReply
+	20, // 8: api.shared.inventory.StockDayReviewMultiReply.data:type_name -> api.shared.inventory.StockDayReviewDetailReply
+	20, // 9: api.shared.inventory.StockDayReviewListReply.data:type_name -> api.shared.inventory.StockDayReviewDetailReply
+	25, // 10: api.shared.inventory.StockGrantMultiReply.data:type_name -> api.shared.inventory.StockGrantDetailReply
+	25, // 11: api.shared.inventory.StockGrantListReply.data:type_name -> api.shared.inventory.StockGrantDetailReply
+	30, // 12: api.shared.inventory.StockItemMultiReply.data:type_name -> api.shared.inventory.StockItemDetailReply
+	30, // 13: api.shared.inventory.StockItemListReply.data:type_name -> api.shared.inventory.StockItemDetailReply
+	35, // 14: api.shared.inventory.StockLocationMultiReply.data:type_name -> api.shared.inventory.StockLocationDetailReply
+	35, // 15: api.shared.inventory.StockLocationListReply.data:type_name -> api.shared.inventory.StockLocationDetailReply
+	40, // 16: api.shared.inventory.StockMovementMultiReply.data:type_name -> api.shared.inventory.StockMovementDetailReply
+	40, // 17: api.shared.inventory.StockMovementListReply.data:type_name -> api.shared.inventory.StockMovementDetailReply
+	45, // 18: api.shared.inventory.StockReceiptMultiReply.data:type_name -> api.shared.inventory.StockReceiptDetailReply
+	45, // 19: api.shared.inventory.StockReceiptListReply.data:type_name -> api.shared.inventory.StockReceiptDetailReply
+	50, // 20: api.shared.inventory.StockReservationMultiReply.data:type_name -> api.shared.inventory.StockReservationDetailReply
+	50, // 21: api.shared.inventory.StockReservationListReply.data:type_name -> api.shared.inventory.StockReservationDetailReply
+	55, // 22: api.shared.inventory.StockShipmentMultiReply.data:type_name -> api.shared.inventory.StockShipmentDetailReply
+	55, // 23: api.shared.inventory.StockShipmentListReply.data:type_name -> api.shared.inventory.StockShipmentDetailReply
+	60, // 24: api.shared.inventory.SupplyBindingMultiReply.data:type_name -> api.shared.inventory.SupplyBindingDetailReply
+	60, // 25: api.shared.inventory.SupplyBindingListReply.data:type_name -> api.shared.inventory.SupplyBindingDetailReply
+	26, // [26:26] is the sub-list for method output_type
+	26, // [26:26] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_shared_inventory_v1_auto_message_proto_init() }
@@ -1667,16 +4122,20 @@ func file_shared_inventory_v1_auto_message_proto_init() {
 		return
 	}
 	file_shared_inventory_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
-	file_shared_inventory_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
-	file_shared_inventory_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}
 	file_shared_inventory_v1_auto_message_proto_msgTypes[20].OneofWrappers = []any{}
+	file_shared_inventory_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
+	file_shared_inventory_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
+	file_shared_inventory_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_shared_inventory_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
+	file_shared_inventory_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_shared_inventory_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_inventory_v1_auto_message_proto_rawDesc), len(file_shared_inventory_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   65,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

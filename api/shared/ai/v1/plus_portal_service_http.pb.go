@@ -19,6 +19,7 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedAiPortalPlusGetMyConversation = "/api.shared.ai.SharedAiPortalPlus/GetMyConversation"
+const OperationSharedAiPortalPlusGetMyRun = "/api.shared.ai.SharedAiPortalPlus/GetMyRun"
 const OperationSharedAiPortalPlusGetPlazaAgent = "/api.shared.ai.SharedAiPortalPlus/GetPlazaAgent"
 const OperationSharedAiPortalPlusListMyConversations = "/api.shared.ai.SharedAiPortalPlus/ListMyConversations"
 const OperationSharedAiPortalPlusListMyMessages = "/api.shared.ai.SharedAiPortalPlus/ListMyMessages"
@@ -28,6 +29,8 @@ const OperationSharedAiPortalPlusRunPlazaAgent = "/api.shared.ai.SharedAiPortalP
 type SharedAiPortalPlusHTTPServer interface {
 	// GetMyConversation [免权限] 获取本人会话详情
 	GetMyConversation(context.Context, *MyConversationRequest) (*MyConversationInfo, error)
+	// GetMyRun [免权限] 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error)
 	// GetPlazaAgent [免权限] 获取成员可见智能体广场详情
 	GetPlazaAgent(context.Context, *GetPlazaAgentRequest) (*PlazaAgentItem, error)
 	// ListMyConversations [免权限] 分页查询本人会话列表
@@ -42,12 +45,32 @@ type SharedAiPortalPlusHTTPServer interface {
 
 func RegisterSharedAiPortalPlusHTTPServer(s *http.Server, srv SharedAiPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/ai/portal/run/my/detail", _SharedAiPortalPlus_GetMyRun0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/portal/conversation/my/list", _SharedAiPortalPlus_ListMyConversations0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/portal/conversation/my/detail", _SharedAiPortalPlus_GetMyConversation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/portal/message/my/list", _SharedAiPortalPlus_ListMyMessages0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/portal/plaza/my/list", _SharedAiPortalPlus_ListPlazaAgents0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/portal/plaza/my/detail", _SharedAiPortalPlus_GetPlazaAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/portal/plaza/my/run", _SharedAiPortalPlus_RunPlazaAgent0_HTTP_Handler(srv))
+}
+
+func _SharedAiPortalPlus_GetMyRun0_HTTP_Handler(srv SharedAiPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMyRunRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiPortalPlusGetMyRun)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyRun(ctx, req.(*GetMyRunRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MyRunProgress)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedAiPortalPlus_ListMyConversations0_HTTP_Handler(srv SharedAiPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -167,6 +190,8 @@ func _SharedAiPortalPlus_RunPlazaAgent0_HTTP_Handler(srv SharedAiPortalPlusHTTPS
 type SharedAiPortalPlusHTTPClient interface {
 	// GetMyConversation [免权限] 获取本人会话详情
 	GetMyConversation(ctx context.Context, req *MyConversationRequest, opts ...http.CallOption) (rsp *MyConversationInfo, err error)
+	// GetMyRun [免权限] 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	GetMyRun(ctx context.Context, req *GetMyRunRequest, opts ...http.CallOption) (rsp *MyRunProgress, err error)
 	// GetPlazaAgent [免权限] 获取成员可见智能体广场详情
 	GetPlazaAgent(ctx context.Context, req *GetPlazaAgentRequest, opts ...http.CallOption) (rsp *PlazaAgentItem, err error)
 	// ListMyConversations [免权限] 分页查询本人会话列表
@@ -196,6 +221,24 @@ func (c *SharedAiPortalPlusHTTPClientImpl) GetMyConversation(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiPortalPlusGetMyConversation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyRun [免权限] 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+func (c *SharedAiPortalPlusHTTPClientImpl) GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...http.CallOption) (*MyRunProgress, error) {
+	var out MyRunProgress
+	pattern := "/api/shared/ai/portal/run/my/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiPortalPlusGetMyRun),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

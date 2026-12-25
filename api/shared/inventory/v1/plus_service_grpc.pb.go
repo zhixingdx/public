@@ -19,17 +19,37 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedInventoryManagePlus_ListStockItems_FullMethodName      = "/api.shared.inventory.SharedInventoryManagePlus/ListStockItems"
-	SharedInventoryManagePlus_SaveStockItem_FullMethodName       = "/api.shared.inventory.SharedInventoryManagePlus/SaveStockItem"
-	SharedInventoryManagePlus_ListSupplyOptions_FullMethodName   = "/api.shared.inventory.SharedInventoryManagePlus/ListSupplyOptions"
-	SharedInventoryManagePlus_CreateStockLocation_FullMethodName = "/api.shared.inventory.SharedInventoryManagePlus/CreateStockLocation"
-	SharedInventoryManagePlus_ListGrantLocations_FullMethodName  = "/api.shared.inventory.SharedInventoryManagePlus/ListGrantLocations"
-	SharedInventoryManagePlus_ListStockLocations_FullMethodName  = "/api.shared.inventory.SharedInventoryManagePlus/ListStockLocations"
-	SharedInventoryManagePlus_SaveStockLocation_FullMethodName   = "/api.shared.inventory.SharedInventoryManagePlus/SaveStockLocation"
-	SharedInventoryManagePlus_ListStockGrants_FullMethodName     = "/api.shared.inventory.SharedInventoryManagePlus/ListStockGrants"
-	SharedInventoryManagePlus_SaveStockGrant_FullMethodName      = "/api.shared.inventory.SharedInventoryManagePlus/SaveStockGrant"
-	SharedInventoryManagePlus_ListSupplyBindings_FullMethodName  = "/api.shared.inventory.SharedInventoryManagePlus/ListSupplyBindings"
-	SharedInventoryManagePlus_SaveSupplyBinding_FullMethodName   = "/api.shared.inventory.SharedInventoryManagePlus/SaveSupplyBinding"
+	SharedInventoryManagePlus_ListStockItems_FullMethodName         = "/api.shared.inventory.SharedInventoryManagePlus/ListStockItems"
+	SharedInventoryManagePlus_SaveStockItem_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/SaveStockItem"
+	SharedInventoryManagePlus_ListSupplyOptions_FullMethodName      = "/api.shared.inventory.SharedInventoryManagePlus/ListSupplyOptions"
+	SharedInventoryManagePlus_CreateStockLocation_FullMethodName    = "/api.shared.inventory.SharedInventoryManagePlus/CreateStockLocation"
+	SharedInventoryManagePlus_ListGrantLocations_FullMethodName     = "/api.shared.inventory.SharedInventoryManagePlus/ListGrantLocations"
+	SharedInventoryManagePlus_ListStockLocations_FullMethodName     = "/api.shared.inventory.SharedInventoryManagePlus/ListStockLocations"
+	SharedInventoryManagePlus_SaveStockLocation_FullMethodName      = "/api.shared.inventory.SharedInventoryManagePlus/SaveStockLocation"
+	SharedInventoryManagePlus_ListStockGrants_FullMethodName        = "/api.shared.inventory.SharedInventoryManagePlus/ListStockGrants"
+	SharedInventoryManagePlus_SaveStockGrant_FullMethodName         = "/api.shared.inventory.SharedInventoryManagePlus/SaveStockGrant"
+	SharedInventoryManagePlus_ListSupplyBindings_FullMethodName     = "/api.shared.inventory.SharedInventoryManagePlus/ListSupplyBindings"
+	SharedInventoryManagePlus_SaveSupplyBinding_FullMethodName      = "/api.shared.inventory.SharedInventoryManagePlus/SaveSupplyBinding"
+	SharedInventoryManagePlus_PrepareStockEvidence_FullMethodName   = "/api.shared.inventory.SharedInventoryManagePlus/PrepareStockEvidence"
+	SharedInventoryManagePlus_PreviewStockEvidence_FullMethodName   = "/api.shared.inventory.SharedInventoryManagePlus/PreviewStockEvidence"
+	SharedInventoryManagePlus_ReceiveStock_FullMethodName           = "/api.shared.inventory.SharedInventoryManagePlus/ReceiveStock"
+	SharedInventoryManagePlus_InspectReceipt_FullMethodName         = "/api.shared.inventory.SharedInventoryManagePlus/InspectReceipt"
+	SharedInventoryManagePlus_ListReceipts_FullMethodName           = "/api.shared.inventory.SharedInventoryManagePlus/ListReceipts"
+	SharedInventoryManagePlus_ListReceiptInspections_FullMethodName = "/api.shared.inventory.SharedInventoryManagePlus/ListReceiptInspections"
+	SharedInventoryManagePlus_ListBalances_FullMethodName           = "/api.shared.inventory.SharedInventoryManagePlus/ListBalances"
+	SharedInventoryManagePlus_PreviewSafetyStock_FullMethodName     = "/api.shared.inventory.SharedInventoryManagePlus/PreviewSafetyStock"
+	SharedInventoryManagePlus_SetSafetyStock_FullMethodName         = "/api.shared.inventory.SharedInventoryManagePlus/SetSafetyStock"
+	SharedInventoryManagePlus_ListMovements_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/ListMovements"
+	SharedInventoryManagePlus_CheckStockDay_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/CheckStockDay"
+	SharedInventoryManagePlus_GetShopAvailability_FullMethodName    = "/api.shared.inventory.SharedInventoryManagePlus/GetShopAvailability"
+	SharedInventoryManagePlus_GetAvailability_FullMethodName        = "/api.shared.inventory.SharedInventoryManagePlus/GetAvailability"
+	SharedInventoryManagePlus_Reserve_FullMethodName                = "/api.shared.inventory.SharedInventoryManagePlus/Reserve"
+	SharedInventoryManagePlus_GetReservation_FullMethodName         = "/api.shared.inventory.SharedInventoryManagePlus/GetReservation"
+	SharedInventoryManagePlus_Commit_FullMethodName                 = "/api.shared.inventory.SharedInventoryManagePlus/Commit"
+	SharedInventoryManagePlus_Release_FullMethodName                = "/api.shared.inventory.SharedInventoryManagePlus/Release"
+	SharedInventoryManagePlus_Ship_FullMethodName                   = "/api.shared.inventory.SharedInventoryManagePlus/Ship"
+	SharedInventoryManagePlus_CloseShipment_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/CloseShipment"
+	SharedInventoryManagePlus_GetMovement_FullMethodName            = "/api.shared.inventory.SharedInventoryManagePlus/GetMovement"
 )
 
 // SharedInventoryManagePlusClient is the client API for SharedInventoryManagePlus service.
@@ -58,6 +78,46 @@ type SharedInventoryManagePlusClient interface {
 	ListSupplyBindings(ctx context.Context, in *ListSupplyBindingsRequest, opts ...grpc.CallOption) (*SupplyBindingPage, error)
 	// 核实店、网点与货主后设置或停用供货
 	SaveSupplyBinding(ctx context.Context, in *SaveSupplyBindingRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 为本次到货或质检签发员工私有上传凭据
+	PrepareStockEvidence(ctx context.Context, in *PrepareStockEvidenceRequest, opts ...grpc.CallOption) (*StockEvidenceUpload, error)
+	// 按原库点授权查看单据原件
+	PreviewStockEvidence(ctx context.Context, in *PreviewStockEvidenceRequest, opts ...grpc.CallOption) (*StockEvidencePreview, error)
+	// 登记期初或实际到货
+	ReceiveStock(ctx context.Context, in *ReceiveStockRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 分次检验待检到货或登记退供
+	InspectReceipt(ctx context.Context, in *InspectReceiptRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 查看本库到货记录及待检量
+	ListReceipts(ctx context.Context, in *ListReceiptsRequest, opts ...grpc.CallOption) (*StockReceiptPage, error)
+	// 查看一笔到货的历次质检和退供
+	ListReceiptInspections(ctx context.Context, in *ListReceiptInspectionsRequest, opts ...grpc.CallOption) (*ReceiptInspectionPage, error)
+	// 查看库点库存及销售限制
+	ListBalances(ctx context.Context, in *ListBalancesRequest, opts ...grpc.CallOption) (*StockBalancePage, error)
+	// 核对安全库存变更影响
+	PreviewSafetyStock(ctx context.Context, in *PreviewSafetyStockRequest, opts ...grpc.CallOption) (*SafetyPreview, error)
+	// 确认调整本库安全库存
+	SetSafetyStock(ctx context.Context, in *SetSafetyStockRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 查看数量变动与来源
+	ListMovements(ctx context.Context, in *ListMovementsRequest, opts ...grpc.CallOption) (*StockMovementPage, error)
+	// 按北京时间核对一个库存品的单日流水和账面数量
+	CheckStockDay(ctx context.Context, in *CheckStockDayRequest, opts ...grpc.CallOption) (*StockDayCheck, error)
+	// 查询本店当前自提规格的可售摘要
+	GetShopAvailability(ctx context.Context, in *GetShopAvailabilityRequest, opts ...grpc.CallOption) (*ShopAvailabilityPage, error)
+	// 仅限内网交易服务。按供货网点合计同品需求，不占库存。
+	GetAvailability(ctx context.Context, in *GetAvailabilityRequest, opts ...grpc.CallOption) (*GetAvailabilityReply, error)
+	// 仅限内网交易服务。整单占用，明确拒绝保留原轮次。
+	Reserve(ctx context.Context, in *ReserveRequest, opts ...grpc.CallOption) (*ReserveReply, error)
+	// 仅限内网交易服务。按交易已知的原业务号查询。
+	GetReservation(ctx context.Context, in *GetReservationRequest, opts ...grpc.CallOption) (*GetReservationReply, error)
+	// 仅限内网交易服务。以原结清依据转待出库。
+	Commit(ctx context.Context, in *CommitRequest, opts ...grpc.CallOption) (*CommitReply, error)
+	// 仅限内网交易服务。凭取消及未出库证明释放。
+	Release(ctx context.Context, in *ReleaseRequest, opts ...grpc.CallOption) (*ReleaseReply, error)
+	// 仅限内网履约服务。按整批原件序发运。
+	Ship(ctx context.Context, in *ShipRequest, opts ...grpc.CallOption) (*ShipReply, error)
+	// 仅限内网履约服务。封闭整个原发运，保留具体取消件序。
+	CloseShipment(ctx context.Context, in *CloseShipmentRequest, opts ...grpc.CallOption) (*CloseShipmentReply, error)
+	// 仅限内网履约服务。按原发运依据批量核实出库裁决。
+	GetMovement(ctx context.Context, in *GetMovementRequest, opts ...grpc.CallOption) (*GetMovementReply, error)
 }
 
 type sharedInventoryManagePlusClient struct {
@@ -178,6 +238,206 @@ func (c *sharedInventoryManagePlusClient) SaveSupplyBinding(ctx context.Context,
 	return out, nil
 }
 
+func (c *sharedInventoryManagePlusClient) PrepareStockEvidence(ctx context.Context, in *PrepareStockEvidenceRequest, opts ...grpc.CallOption) (*StockEvidenceUpload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockEvidenceUpload)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_PrepareStockEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) PreviewStockEvidence(ctx context.Context, in *PreviewStockEvidenceRequest, opts ...grpc.CallOption) (*StockEvidencePreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockEvidencePreview)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_PreviewStockEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ReceiveStock(ctx context.Context, in *ReceiveStockRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ReceiveStock_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) InspectReceipt(ctx context.Context, in *InspectReceiptRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_InspectReceipt_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ListReceipts(ctx context.Context, in *ListReceiptsRequest, opts ...grpc.CallOption) (*StockReceiptPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockReceiptPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListReceipts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ListReceiptInspections(ctx context.Context, in *ListReceiptInspectionsRequest, opts ...grpc.CallOption) (*ReceiptInspectionPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReceiptInspectionPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListReceiptInspections_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ListBalances(ctx context.Context, in *ListBalancesRequest, opts ...grpc.CallOption) (*StockBalancePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockBalancePage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListBalances_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) PreviewSafetyStock(ctx context.Context, in *PreviewSafetyStockRequest, opts ...grpc.CallOption) (*SafetyPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SafetyPreview)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_PreviewSafetyStock_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) SetSafetyStock(ctx context.Context, in *SetSafetyStockRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_SetSafetyStock_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ListMovements(ctx context.Context, in *ListMovementsRequest, opts ...grpc.CallOption) (*StockMovementPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockMovementPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListMovements_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) CheckStockDay(ctx context.Context, in *CheckStockDayRequest, opts ...grpc.CallOption) (*StockDayCheck, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockDayCheck)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_CheckStockDay_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) GetShopAvailability(ctx context.Context, in *GetShopAvailabilityRequest, opts ...grpc.CallOption) (*ShopAvailabilityPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopAvailabilityPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetShopAvailability_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) GetAvailability(ctx context.Context, in *GetAvailabilityRequest, opts ...grpc.CallOption) (*GetAvailabilityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAvailabilityReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetAvailability_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) Reserve(ctx context.Context, in *ReserveRequest, opts ...grpc.CallOption) (*ReserveReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReserveReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_Reserve_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) GetReservation(ctx context.Context, in *GetReservationRequest, opts ...grpc.CallOption) (*GetReservationReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetReservationReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetReservation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) Commit(ctx context.Context, in *CommitRequest, opts ...grpc.CallOption) (*CommitReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommitReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_Commit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) Release(ctx context.Context, in *ReleaseRequest, opts ...grpc.CallOption) (*ReleaseReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReleaseReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_Release_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) Ship(ctx context.Context, in *ShipRequest, opts ...grpc.CallOption) (*ShipReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShipReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_Ship_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) CloseShipment(ctx context.Context, in *CloseShipmentRequest, opts ...grpc.CallOption) (*CloseShipmentReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CloseShipmentReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_CloseShipment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) GetMovement(ctx context.Context, in *GetMovementRequest, opts ...grpc.CallOption) (*GetMovementReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMovementReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetMovement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedInventoryManagePlusServer is the server API for SharedInventoryManagePlus service.
 // All implementations must embed UnimplementedSharedInventoryManagePlusServer
 // for forward compatibility.
@@ -204,6 +464,46 @@ type SharedInventoryManagePlusServer interface {
 	ListSupplyBindings(context.Context, *ListSupplyBindingsRequest) (*SupplyBindingPage, error)
 	// 核实店、网点与货主后设置或停用供货
 	SaveSupplyBinding(context.Context, *SaveSupplyBindingRequest) (*StockResult, error)
+	// 为本次到货或质检签发员工私有上传凭据
+	PrepareStockEvidence(context.Context, *PrepareStockEvidenceRequest) (*StockEvidenceUpload, error)
+	// 按原库点授权查看单据原件
+	PreviewStockEvidence(context.Context, *PreviewStockEvidenceRequest) (*StockEvidencePreview, error)
+	// 登记期初或实际到货
+	ReceiveStock(context.Context, *ReceiveStockRequest) (*StockResult, error)
+	// 分次检验待检到货或登记退供
+	InspectReceipt(context.Context, *InspectReceiptRequest) (*StockResult, error)
+	// 查看本库到货记录及待检量
+	ListReceipts(context.Context, *ListReceiptsRequest) (*StockReceiptPage, error)
+	// 查看一笔到货的历次质检和退供
+	ListReceiptInspections(context.Context, *ListReceiptInspectionsRequest) (*ReceiptInspectionPage, error)
+	// 查看库点库存及销售限制
+	ListBalances(context.Context, *ListBalancesRequest) (*StockBalancePage, error)
+	// 核对安全库存变更影响
+	PreviewSafetyStock(context.Context, *PreviewSafetyStockRequest) (*SafetyPreview, error)
+	// 确认调整本库安全库存
+	SetSafetyStock(context.Context, *SetSafetyStockRequest) (*StockResult, error)
+	// 查看数量变动与来源
+	ListMovements(context.Context, *ListMovementsRequest) (*StockMovementPage, error)
+	// 按北京时间核对一个库存品的单日流水和账面数量
+	CheckStockDay(context.Context, *CheckStockDayRequest) (*StockDayCheck, error)
+	// 查询本店当前自提规格的可售摘要
+	GetShopAvailability(context.Context, *GetShopAvailabilityRequest) (*ShopAvailabilityPage, error)
+	// 仅限内网交易服务。按供货网点合计同品需求，不占库存。
+	GetAvailability(context.Context, *GetAvailabilityRequest) (*GetAvailabilityReply, error)
+	// 仅限内网交易服务。整单占用，明确拒绝保留原轮次。
+	Reserve(context.Context, *ReserveRequest) (*ReserveReply, error)
+	// 仅限内网交易服务。按交易已知的原业务号查询。
+	GetReservation(context.Context, *GetReservationRequest) (*GetReservationReply, error)
+	// 仅限内网交易服务。以原结清依据转待出库。
+	Commit(context.Context, *CommitRequest) (*CommitReply, error)
+	// 仅限内网交易服务。凭取消及未出库证明释放。
+	Release(context.Context, *ReleaseRequest) (*ReleaseReply, error)
+	// 仅限内网履约服务。按整批原件序发运。
+	Ship(context.Context, *ShipRequest) (*ShipReply, error)
+	// 仅限内网履约服务。封闭整个原发运，保留具体取消件序。
+	CloseShipment(context.Context, *CloseShipmentRequest) (*CloseShipmentReply, error)
+	// 仅限内网履约服务。按原发运依据批量核实出库裁决。
+	GetMovement(context.Context, *GetMovementRequest) (*GetMovementReply, error)
 	mustEmbedUnimplementedSharedInventoryManagePlusServer()
 }
 
@@ -246,6 +546,66 @@ func (UnimplementedSharedInventoryManagePlusServer) ListSupplyBindings(context.C
 }
 func (UnimplementedSharedInventoryManagePlusServer) SaveSupplyBinding(context.Context, *SaveSupplyBindingRequest) (*StockResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveSupplyBinding not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) PrepareStockEvidence(context.Context, *PrepareStockEvidenceRequest) (*StockEvidenceUpload, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareStockEvidence not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) PreviewStockEvidence(context.Context, *PreviewStockEvidenceRequest) (*StockEvidencePreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewStockEvidence not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ReceiveStock(context.Context, *ReceiveStockRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReceiveStock not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) InspectReceipt(context.Context, *InspectReceiptRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectReceipt not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListReceipts(context.Context, *ListReceiptsRequest) (*StockReceiptPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReceipts not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListReceiptInspections(context.Context, *ListReceiptInspectionsRequest) (*ReceiptInspectionPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReceiptInspections not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListBalances(context.Context, *ListBalancesRequest) (*StockBalancePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBalances not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) PreviewSafetyStock(context.Context, *PreviewSafetyStockRequest) (*SafetyPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewSafetyStock not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) SetSafetyStock(context.Context, *SetSafetyStockRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetSafetyStock not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListMovements(context.Context, *ListMovementsRequest) (*StockMovementPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMovements not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) CheckStockDay(context.Context, *CheckStockDayRequest) (*StockDayCheck, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckStockDay not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetShopAvailability(context.Context, *GetShopAvailabilityRequest) (*ShopAvailabilityPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetShopAvailability not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetAvailability(context.Context, *GetAvailabilityRequest) (*GetAvailabilityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAvailability not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) Reserve(context.Context, *ReserveRequest) (*ReserveReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method Reserve not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetReservation(context.Context, *GetReservationRequest) (*GetReservationReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReservation not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) Commit(context.Context, *CommitRequest) (*CommitReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method Commit not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) Release(context.Context, *ReleaseRequest) (*ReleaseReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method Release not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) Ship(context.Context, *ShipRequest) (*ShipReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method Ship not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) CloseShipment(context.Context, *CloseShipmentRequest) (*CloseShipmentReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseShipment not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetMovement(context.Context, *GetMovementRequest) (*GetMovementReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMovement not implemented")
 }
 func (UnimplementedSharedInventoryManagePlusServer) mustEmbedUnimplementedSharedInventoryManagePlusServer() {
 }
@@ -467,6 +827,366 @@ func _SharedInventoryManagePlus_SaveSupplyBinding_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedInventoryManagePlus_PrepareStockEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrepareStockEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).PrepareStockEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_PrepareStockEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).PrepareStockEvidence(ctx, req.(*PrepareStockEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_PreviewStockEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewStockEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).PreviewStockEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_PreviewStockEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).PreviewStockEvidence(ctx, req.(*PreviewStockEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ReceiveStock_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReceiveStockRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ReceiveStock(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ReceiveStock_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ReceiveStock(ctx, req.(*ReceiveStockRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_InspectReceipt_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectReceiptRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).InspectReceipt(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_InspectReceipt_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).InspectReceipt(ctx, req.(*InspectReceiptRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ListReceipts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReceiptsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListReceipts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListReceipts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListReceipts(ctx, req.(*ListReceiptsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ListReceiptInspections_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReceiptInspectionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListReceiptInspections(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListReceiptInspections_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListReceiptInspections(ctx, req.(*ListReceiptInspectionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ListBalances_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBalancesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListBalances(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListBalances_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListBalances(ctx, req.(*ListBalancesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_PreviewSafetyStock_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewSafetyStockRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).PreviewSafetyStock(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_PreviewSafetyStock_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).PreviewSafetyStock(ctx, req.(*PreviewSafetyStockRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_SetSafetyStock_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetSafetyStockRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).SetSafetyStock(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_SetSafetyStock_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).SetSafetyStock(ctx, req.(*SetSafetyStockRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ListMovements_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMovementsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListMovements(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListMovements_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListMovements(ctx, req.(*ListMovementsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_CheckStockDay_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckStockDayRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).CheckStockDay(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_CheckStockDay_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).CheckStockDay(ctx, req.(*CheckStockDayRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_GetShopAvailability_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetShopAvailabilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetShopAvailability(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetShopAvailability_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetShopAvailability(ctx, req.(*GetShopAvailabilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_GetAvailability_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAvailabilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetAvailability(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetAvailability_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetAvailability(ctx, req.(*GetAvailabilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_Reserve_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).Reserve(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_Reserve_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).Reserve(ctx, req.(*ReserveRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_GetReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetReservationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetReservation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetReservation(ctx, req.(*GetReservationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_Commit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).Commit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_Commit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).Commit(ctx, req.(*CommitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_Release_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReleaseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).Release(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_Release_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).Release(ctx, req.(*ReleaseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_Ship_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).Ship(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_Ship_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).Ship(ctx, req.(*ShipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_CloseShipment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CloseShipmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).CloseShipment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_CloseShipment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).CloseShipment(ctx, req.(*CloseShipmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_GetMovement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMovementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetMovement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetMovement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetMovement(ctx, req.(*GetMovementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedInventoryManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedInventoryManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -517,6 +1237,86 @@ var SharedInventoryManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SaveSupplyBinding",
 			Handler:    _SharedInventoryManagePlus_SaveSupplyBinding_Handler,
+		},
+		{
+			MethodName: "PrepareStockEvidence",
+			Handler:    _SharedInventoryManagePlus_PrepareStockEvidence_Handler,
+		},
+		{
+			MethodName: "PreviewStockEvidence",
+			Handler:    _SharedInventoryManagePlus_PreviewStockEvidence_Handler,
+		},
+		{
+			MethodName: "ReceiveStock",
+			Handler:    _SharedInventoryManagePlus_ReceiveStock_Handler,
+		},
+		{
+			MethodName: "InspectReceipt",
+			Handler:    _SharedInventoryManagePlus_InspectReceipt_Handler,
+		},
+		{
+			MethodName: "ListReceipts",
+			Handler:    _SharedInventoryManagePlus_ListReceipts_Handler,
+		},
+		{
+			MethodName: "ListReceiptInspections",
+			Handler:    _SharedInventoryManagePlus_ListReceiptInspections_Handler,
+		},
+		{
+			MethodName: "ListBalances",
+			Handler:    _SharedInventoryManagePlus_ListBalances_Handler,
+		},
+		{
+			MethodName: "PreviewSafetyStock",
+			Handler:    _SharedInventoryManagePlus_PreviewSafetyStock_Handler,
+		},
+		{
+			MethodName: "SetSafetyStock",
+			Handler:    _SharedInventoryManagePlus_SetSafetyStock_Handler,
+		},
+		{
+			MethodName: "ListMovements",
+			Handler:    _SharedInventoryManagePlus_ListMovements_Handler,
+		},
+		{
+			MethodName: "CheckStockDay",
+			Handler:    _SharedInventoryManagePlus_CheckStockDay_Handler,
+		},
+		{
+			MethodName: "GetShopAvailability",
+			Handler:    _SharedInventoryManagePlus_GetShopAvailability_Handler,
+		},
+		{
+			MethodName: "GetAvailability",
+			Handler:    _SharedInventoryManagePlus_GetAvailability_Handler,
+		},
+		{
+			MethodName: "Reserve",
+			Handler:    _SharedInventoryManagePlus_Reserve_Handler,
+		},
+		{
+			MethodName: "GetReservation",
+			Handler:    _SharedInventoryManagePlus_GetReservation_Handler,
+		},
+		{
+			MethodName: "Commit",
+			Handler:    _SharedInventoryManagePlus_Commit_Handler,
+		},
+		{
+			MethodName: "Release",
+			Handler:    _SharedInventoryManagePlus_Release_Handler,
+		},
+		{
+			MethodName: "Ship",
+			Handler:    _SharedInventoryManagePlus_Ship_Handler,
+		},
+		{
+			MethodName: "CloseShipment",
+			Handler:    _SharedInventoryManagePlus_CloseShipment_Handler,
+		},
+		{
+			MethodName: "GetMovement",
+			Handler:    _SharedInventoryManagePlus_GetMovement_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -43,6 +43,8 @@ service SharedCatalogManagePlus {
   rpc ResolveCollectionSeller(CollectionSellerRequest) returns (CollectionSellerReply);
   // 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
   rpc ResolveOperatingScope(OperatingScopeRequest) returns (OperatingScopeReply);
+  // 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
+  rpc ResolveStockSupply(StockSupplyRequest) returns (StockSupplyReply);
   // 启用或停用店铺
   rpc SetShopEnabled(SetShopEnabledRequest) returns (CommandResult) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/enable" body: "*"};

@@ -1015,6 +1015,23 @@ message OperatingScopeRequest {
   repeated OperatingCandidate candidates = 5 [(buf.validate.field).repeated = {max_items: 100}];
   int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string cursor = 7 [(buf.validate.field).string = {max_bytes: 512}];
+  // 仅 stockRead 且指定一个完整店点时可分页读取该点当前允许销售的实物规格。
+  bool readListings = 8;
+}
+
+// 不含顾客资料、价格和受众。库存按商品版本中的计量依据计算门店摘要。
+message OperatingStockListing {
+  string listingID = 1;
+  string skuID = 2;
+  string skuCode = 3;
+  string title = 4;
+  string salesUnit = 5;
+  int32 minQuantity = 6;
+  int32 maxQuantity = 7;
+  string stockItemID = 8;
+  string stockUnit = 9;
+  int32 stockQuantity = 10;
+  int64 stockRevision = 11;
 }
 
 message OperatingScope {
@@ -1042,8 +1059,10 @@ message OperatingScopeReply {
   string realm = 2;
   string operation = 3;
   repeated OperatingScope data = 4;
+  // readListings 时仅分页 listings，data 必须有且只有已核验的一个店点。
   string nextCursor = 5;
   int64 checkedAt = 6;
+  repeated OperatingStockListing listings = 7;
 }
 
 // 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。
@@ -1070,4 +1089,56 @@ message CollectionSellerReply {
   bool sellerEnabled = 7;
   // 店铺已启用且未临时打烊，独立于销方核准状态。
   bool shopEnabled = 8;
+}
+
+// 一个卖方店点的实物供货核验。行号唯一，同一销售规格可出现在多行。
+message StockSupplyLine {
+  string lineID = 1 [(buf.validate.field).string = {pattern: "^[!-~]{1,64}$"}];
+  string listingID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string productVersionID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string skuID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+}
+
+// 仅供库存服务按卖方租户验证目录快照，不传员工、买家和价格。
+message StockSupplyRequest {
+  string tenantID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string realm = 2 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string shopID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string locationID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  repeated StockSupplyLine lines = 5 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+// 计量修订只描述库存品单位的含义。限购按同规格合计，由交易调用目录核价。
+message StockSupplyItem {
+  string lineID = 1;
+  string listingID = 2;
+  string productVersionID = 3;
+  string skuID = 4;
+  string stockItemID = 5;
+  string stockUnit = 6;
+  int32 stockQuantity = 7;
+  int64 stockRevision = 8;
+  int32 minQuantity = 9;
+  int32 maxQuantity = 10;
+  // 本次可售条件的截止 Unix 秒，不含该秒。0 表示当前无限期。
+  int64 saleUntil = 11;
+}
+
+message StockSupplyReply {
+  string tenantID = 1;
+  string realm = 2;
+  string shopID = 3;
+  string locationID = 4;
+  string shopLocationID = 5;
+  int64 shopLocationRevision = 6;
+  string sellerPartyID = 7;
+  int64 sellerPartyRevision = 8;
+  string sellerBindingID = 9;
+  int64 sellerBindingRevision = 10;
+  // 销方绑定截止 Unix 秒，不含该秒。0 表示当前无限期。
+  int64 bindingUntil = 11;
+  int64 checkedAt = 12; // 目录主库核实时的 Unix 秒。
+  // 店或点日常打烊只阻止新确认。原订单保持原店点和原绑定，不凭此字段绕过停用。
+  bool temporaryClosed = 13;
+  repeated StockSupplyItem lines = 14;
 }

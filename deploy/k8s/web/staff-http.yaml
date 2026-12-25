@@ -39,7 +39,7 @@ base-model-post:
     - usage/list
 shared-ai-post:
   port: 11105
-  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, listAgentGrants, upsertAgentGrant, translation/translate]
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, listAgentGrants, upsertAgentGrant, translation/translate]
 shared-project-post:
   port: 11115
   paths: [project/listProgressAgents]

@@ -177,6 +177,62 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "材料不完整"):
                 INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
 
+    def test_inventory_reservation_has_separate_server_and_client(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.prepare_trade_tls(root)
+            INIT_LOCAL.prepare_inventory_tls(root)
+            existing = {path: path.read_bytes() for path in (root / "commerce-tls").glob("*/*.pem")}
+            INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+            server, client = root / "inventory-server-tls", root / "inventory-trade-tls"
+            for leaf, san, purpose in ((server, "DNS:shared-inventory", "sslserver"),
+                                       (client, "URI:spiffe://oipivot.local/service/shared-trade", "sslclient")):
+                self.assertFalse((leaf / "ca.key").exists())
+                cert = leaf / "cert.pem"
+                ext = subprocess.check_output(["openssl", "x509", "-in", cert, "-noout", "-ext", "subjectAltName"], text=True)
+                self.assertEqual(ext.splitlines()[-1].strip(), san)
+                subprocess.check_output(["openssl", "verify", "-purpose", purpose, "-CAfile", server / "ca.pem", cert])
+            for path, contents in existing.items():
+                self.assertEqual(contents, path.read_bytes())
+                if path.name == "ca.pem":
+                    self.assertNotEqual(contents, (server / "ca.pem").read_bytes())
+            key = (client / "key.pem").read_bytes()
+            INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+            self.assertEqual((client / "key.pem").read_bytes(), key)
+            (server / "key.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+
+    def test_stock_shipments_preserve_reservation_ca_and_keys(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            server, trade = root / "inventory-server-tls", root / "inventory-trade-tls"
+            worker = root / "inventory-fulfillment-tls"
+            INIT_LOCAL.prepare_stock_server_tls(root)
+            # 模拟仅启用过交易预留的环境，取走新增文件后再次初始化。
+            for path in worker.iterdir():
+                path.unlink()
+            worker.rmdir()
+            (server / "clients.pem").unlink()
+            previous = {p: p.read_bytes() for leaf in (server, trade) for p in leaf.iterdir()}
+            INIT_LOCAL.prepare_stock_server_tls(root)
+            for path, data in previous.items():
+                self.assertEqual(path.read_bytes(), data)
+            self.assertNotEqual((worker / "ca.pem").read_bytes(), (trade / "ca.pem").read_bytes())
+            self.assertFalse((worker / "ca.key").exists())
+            cert = worker / "cert.pem"
+            ext = subprocess.check_output(["openssl", "x509", "-in", cert, "-noout", "-ext", "subjectAltName"], text=True)
+            self.assertEqual(ext.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-fulfillment")
+            for leaf in (worker, trade):
+                subprocess.check_output(["openssl", "verify", "-purpose", "sslclient", "-CAfile", server / "clients.pem", leaf / "cert.pem"])
+            subprocess.check_output(["openssl", "verify", "-purpose", "sslserver", "-CAfile", worker / "inventory-ca.pem", server / "cert.pem"])
+            before = (server / "clients.pem").read_bytes()
+            INIT_LOCAL.prepare_stock_server_tls(root)
+            self.assertEqual((server / "clients.pem").read_bytes(), before)
+            cert.unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.prepare_stock_server_tls(root)
+
     def test_fulfillment_uses_a_separate_ca_and_preserves_trade(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

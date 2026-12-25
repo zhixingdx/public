@@ -117,17 +117,29 @@ class TenantValidityTest(unittest.TestCase):
             spec = render("local", "shared-inventory", purchase=purchase)
             svc = spec["services"]["shared-inventory"]
             self.assertNotIn("ports", svc)
-            self.assertEqual(set(svc["depends_on"]), {"mysql", "base-audit", "base-tenant", "base-iam", "shared-catalog"})
+            self.assertEqual(set(svc["depends_on"]), {"mysql", "base-audit", "base-static", "base-tenant", "base-iam", "shared-catalog"})
             self.assertEqual(spec["services"]["shared-catalog"]["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
             server = yaml.safe_load(spec["configs"]["catalog-server"]["content"])
             self.assertEqual(server["server"]["grpc"]["mtls"]["clientCAFile"], "/catalog/clients.pem")
             client = yaml.safe_load(spec["configs"]["inventory-client"]["content"])
-            self.assertEqual(client["services"], {"shared-catalog": "shared-catalog:10116"})
+            self.assertEqual(client["services"], {"shared-catalog": "shared-catalog:10116", "base-static": "base-static:10004"})
             self.assertEqual(client["extra"]["commerceTLS"]["serverNames"], {"shared-catalog": "shared-catalog"})
             self.assertEqual(client["extra"]["commerceTLS"]["caFile"], "/inventory/catalog-ca.pem")
             client_mount, = [v for v in svc["volumes"] if v["target"] == "/inventory"]
             self.assertTrue(client_mount["read_only"])
             self.assertEqual(Path(client_mount["source"]).name, "inventory-client-tls")
+            self.assertEqual(svc["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
+            self.assertIn("inventory-server", [c["source"] for c in svc["configs"]])
+            listener = yaml.safe_load(spec["configs"]["inventory-server"]["content"])["server"]["grpc"]
+            self.assertEqual(listener["addr"], "0.0.0.0:10119")
+            self.assertEqual(listener["timeout"], "10s")
+            self.assertEqual(listener["mtls"], {"certFile": "/stock-server/cert.pem", "keyFile": "/stock-server/key.pem",
+                                                "clientCAFile": "/stock-server/clients.pem"})
+            server_mount, = [v for v in svc["volumes"] if v["target"] == "/stock-server"]
+            self.assertTrue(server_mount["read_only"])
+            self.assertEqual(Path(server_mount["source"]).name, "inventory-server-tls")
+            for identity in ("inventory-trade-tls", "inventory-fulfillment-tls"):
+                self.assertNotIn(identity, [Path(v["source"]).name for v in svc["volumes"]])
 
     def test_fulfillment_private_grpc(self):
         spec = render("local", "shared-trade")

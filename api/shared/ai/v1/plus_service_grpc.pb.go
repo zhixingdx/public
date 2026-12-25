@@ -21,6 +21,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiManagePlus_PrepareTrial_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
+	SharedAiManagePlus_StartTrial_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/StartTrial"
+	SharedAiManagePlus_GetTrial_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/GetTrial"
+	SharedAiManagePlus_CancelRun_FullMethodName                       = "/api.shared.ai.SharedAiManagePlus/CancelRun"
+	SharedAiManagePlus_CompareRuns_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/CompareRuns"
+	SharedAiManagePlus_NominateSample_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+	SharedAiManagePlus_ApplyCandidate_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/ApplyCandidate"
+	SharedAiManagePlus_GetMyRun_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/GetMyRun"
+	SharedAiManagePlus_ListRuns_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/ListRuns"
+	SharedAiManagePlus_GetRun_FullMethodName                          = "/api.shared.ai.SharedAiManagePlus/GetRun"
+	SharedAiManagePlus_ListSteps_FullMethodName                       = "/api.shared.ai.SharedAiManagePlus/ListSteps"
+	SharedAiManagePlus_GetEvidence_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/GetEvidence"
 	SharedAiManagePlus_UploadCredential_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UploadCredential"
 	SharedAiManagePlus_ResolveBoundExecution_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/ResolveBoundExecution"
 	SharedAiManagePlus_RunBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/RunBoundExecution"
@@ -107,6 +119,30 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 校验隔离试验或分叉并预览合成输入。
+	PrepareTrial(ctx context.Context, in *TrialSpec, opts ...grpc.CallOption) (*TrialPlan, error)
+	// 启动本人零外发试验。
+	StartTrial(ctx context.Context, in *StartTrialRequest, opts ...grpc.CallOption) (*TrialRun, error)
+	// 查看本人的隔离试验。
+	GetTrial(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
+	// 按预期修订取消本人隔离试验。
+	CancelRun(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
+	// 对照本人两次试验。
+	CompareRuns(ctx context.Context, in *ComparisonRequest, opts ...grpc.CallOption) (*TrialComparison, error)
+	// 生成脱敏样本提名。
+	NominateSample(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*SamplePreview, error)
+	// 按受试版本提交候选草稿。
+	ApplyCandidate(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*AppliedCandidate, error)
+	// [免权限] 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...grpc.CallOption) (*MyRunProgress, error)
+	// 分页查询有权排查的运行摘要
+	ListRuns(ctx context.Context, in *ListRunsRequest, opts ...grpc.CallOption) (*ListRunsReply, error)
+	// 读取单次运行的诊断结论
+	GetRun(ctx context.Context, in *GetRunRequest, opts ...grpc.CallOption) (*RunSummary, error)
+	// 分页读取有权排查的运行步骤
+	ListSteps(ctx context.Context, in *ListStepsRequest, opts ...grpc.CallOption) (*ListStepsReply, error)
+	// 按当前权限查看步骤的证据摘要
+	GetEvidence(ctx context.Context, in *GetEvidenceRequest, opts ...grpc.CallOption) (*GetEvidenceReply, error)
 	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
@@ -177,7 +213,7 @@ type SharedAiManagePlusClient interface {
 	UpdateConfigShareQuota(ctx context.Context, in *UpdateShareQuotaRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询租户或官方共享项 AI 用量汇总
 	GetUsageSummary(ctx context.Context, in *UsageSummaryRequest, opts ...grpc.CallOption) (*UsageSummaryReply, error)
-	// 调用智能体草稿调试对话
+	// 隔离试验的独立调试准入。该权限占位方法不执行对话，正式调用另走已发布版本。
 	DebugAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询智能体草稿调试运行诊断报告
 	GetAgentDebugReport(ctx context.Context, in *GetAgentDebugReportRequest, opts ...grpc.CallOption) (*GetAgentDebugReportReply, error)
@@ -281,6 +317,126 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) PrepareTrial(ctx context.Context, in *TrialSpec, opts ...grpc.CallOption) (*TrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartTrial(ctx context.Context, in *StartTrialRequest, opts ...grpc.CallOption) (*TrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetTrial(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CancelRun(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CancelRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CompareRuns(ctx context.Context, in *ComparisonRequest, opts ...grpc.CallOption) (*TrialComparison, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialComparison)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CompareRuns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) NominateSample(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*SamplePreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SamplePreview)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_NominateSample_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ApplyCandidate(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*AppliedCandidate, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppliedCandidate)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ApplyCandidate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...grpc.CallOption) (*MyRunProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyRunProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetMyRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListRuns(ctx context.Context, in *ListRunsRequest, opts ...grpc.CallOption) (*ListRunsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRunsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListRuns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetRun(ctx context.Context, in *GetRunRequest, opts ...grpc.CallOption) (*RunSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RunSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListSteps(ctx context.Context, in *ListStepsRequest, opts ...grpc.CallOption) (*ListStepsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListStepsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListSteps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetEvidence(ctx context.Context, in *GetEvidenceRequest, opts ...grpc.CallOption) (*GetEvidenceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetEvidenceReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
@@ -1087,6 +1243,30 @@ func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 校验隔离试验或分叉并预览合成输入。
+	PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error)
+	// 启动本人零外发试验。
+	StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error)
+	// 查看本人的隔离试验。
+	GetTrial(context.Context, *TrialKey) (*TrialRun, error)
+	// 按预期修订取消本人隔离试验。
+	CancelRun(context.Context, *TrialKey) (*TrialRun, error)
+	// 对照本人两次试验。
+	CompareRuns(context.Context, *ComparisonRequest) (*TrialComparison, error)
+	// 生成脱敏样本提名。
+	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// 按受试版本提交候选草稿。
+	ApplyCandidate(context.Context, *TrialKey) (*AppliedCandidate, error)
+	// [免权限] 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error)
+	// 分页查询有权排查的运行摘要
+	ListRuns(context.Context, *ListRunsRequest) (*ListRunsReply, error)
+	// 读取单次运行的诊断结论
+	GetRun(context.Context, *GetRunRequest) (*RunSummary, error)
+	// 分页读取有权排查的运行步骤
+	ListSteps(context.Context, *ListStepsRequest) (*ListStepsReply, error)
+	// 按当前权限查看步骤的证据摘要
+	GetEvidence(context.Context, *GetEvidenceRequest) (*GetEvidenceReply, error)
 	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
@@ -1157,7 +1337,7 @@ type SharedAiManagePlusServer interface {
 	UpdateConfigShareQuota(context.Context, *UpdateShareQuotaRequest) (*emptypb.Empty, error)
 	// 查询租户或官方共享项 AI 用量汇总
 	GetUsageSummary(context.Context, *UsageSummaryRequest) (*UsageSummaryReply, error)
-	// 调用智能体草稿调试对话
+	// 隔离试验的独立调试准入。该权限占位方法不执行对话，正式调用另走已发布版本。
 	DebugAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
 	// 查询智能体草稿调试运行诊断报告
 	GetAgentDebugReport(context.Context, *GetAgentDebugReportRequest) (*GetAgentDebugReportReply, error)
@@ -1263,6 +1443,42 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetTrial(context.Context, *TrialKey) (*TrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CancelRun(context.Context, *TrialKey) (*TrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelRun not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CompareRuns(context.Context, *ComparisonRequest) (*TrialComparison, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompareRuns not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) NominateSample(context.Context, *TrialKey) (*SamplePreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method NominateSample not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ApplyCandidate(context.Context, *TrialKey) (*AppliedCandidate, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyCandidate not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyRun not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListRuns(context.Context, *ListRunsRequest) (*ListRunsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRuns not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetRun(context.Context, *GetRunRequest) (*RunSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRun not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListSteps(context.Context, *ListStepsRequest) (*ListStepsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSteps not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetEvidence(context.Context, *GetEvidenceRequest) (*GetEvidenceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetEvidence not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
 }
@@ -1522,6 +1738,222 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAiManagePlus_PrepareTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareTrial(ctx, req.(*TrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartTrial(ctx, req.(*StartTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetTrial(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CancelRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CancelRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CancelRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CancelRun(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CompareRuns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ComparisonRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CompareRuns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CompareRuns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CompareRuns(ctx, req.(*ComparisonRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_NominateSample_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).NominateSample(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_NominateSample_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).NominateSample(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ApplyCandidate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ApplyCandidate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ApplyCandidate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ApplyCandidate(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetMyRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMyRunRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetMyRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetMyRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetMyRun(ctx, req.(*GetMyRunRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListRuns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRunsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListRuns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListRuns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListRuns(ctx, req.(*ListRunsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRunRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetRun(ctx, req.(*GetRunRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListSteps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListStepsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListSteps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListSteps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListSteps(ctx, req.(*ListStepsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetEvidence(ctx, req.(*GetEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2971,6 +3403,54 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.ai.SharedAiManagePlus",
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "PrepareTrial",
+			Handler:    _SharedAiManagePlus_PrepareTrial_Handler,
+		},
+		{
+			MethodName: "StartTrial",
+			Handler:    _SharedAiManagePlus_StartTrial_Handler,
+		},
+		{
+			MethodName: "GetTrial",
+			Handler:    _SharedAiManagePlus_GetTrial_Handler,
+		},
+		{
+			MethodName: "CancelRun",
+			Handler:    _SharedAiManagePlus_CancelRun_Handler,
+		},
+		{
+			MethodName: "CompareRuns",
+			Handler:    _SharedAiManagePlus_CompareRuns_Handler,
+		},
+		{
+			MethodName: "NominateSample",
+			Handler:    _SharedAiManagePlus_NominateSample_Handler,
+		},
+		{
+			MethodName: "ApplyCandidate",
+			Handler:    _SharedAiManagePlus_ApplyCandidate_Handler,
+		},
+		{
+			MethodName: "GetMyRun",
+			Handler:    _SharedAiManagePlus_GetMyRun_Handler,
+		},
+		{
+			MethodName: "ListRuns",
+			Handler:    _SharedAiManagePlus_ListRuns_Handler,
+		},
+		{
+			MethodName: "GetRun",
+			Handler:    _SharedAiManagePlus_GetRun_Handler,
+		},
+		{
+			MethodName: "ListSteps",
+			Handler:    _SharedAiManagePlus_ListSteps_Handler,
+		},
+		{
+			MethodName: "GetEvidence",
+			Handler:    _SharedAiManagePlus_GetEvidence_Handler,
+		},
 		{
 			MethodName: "UploadCredential",
 			Handler:    _SharedAiManagePlus_UploadCredential_Handler,

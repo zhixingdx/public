@@ -57,7 +57,7 @@ class MemberContractTest(unittest.TestCase):
             self.assertTrue(routes, service)
             if service == "ai":
                 paths = {path.split("/portal/")[1] for _, path in routes}
-                self.assertEqual(paths, {"plaza/my/list", "plaza/my/detail", "conversation/my/list", "message/my/list"})
+                self.assertEqual(paths, {"plaza/my/list", "plaza/my/detail", "conversation/my/list", "message/my/list", "run/my/detail"})
                 self.assertLess(paths, set(shared["ai"]["portal"]["paths"]))
             elif service not in ("member", "content"):
                 spec = shared[service]["portal"]

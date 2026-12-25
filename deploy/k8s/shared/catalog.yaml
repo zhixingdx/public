@@ -21,9 +21,10 @@ fulfillment:
   dependencies: {base-audit: 10012}
 inventory:
   tenantValidity: true
-  ports: {manage: 11119}
+  requireGrpcMTLS: true
+  ports: {grpc: 10119, manage: 11119}
   employeeListener: manage
-  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-catalog: 10116}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, base-static: 10004, shared-catalog: 10116}
 payment:
   tenantValidity: true
   redis: true

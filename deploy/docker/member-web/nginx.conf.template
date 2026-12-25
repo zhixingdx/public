@@ -62,7 +62,7 @@ server {
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
     location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout|my/avatar/uploadCredential|my/identity/edit)$ { proxy_pass http://shared-member:12114; }
-    location ~ ^/api/shared/ai/portal/(?:plaza/my/(?:list|detail)|conversation/my/list|message/my/list)$ {
+    location ~ ^/api/shared/ai/portal/(?:plaza/my/(?:list|detail)|conversation/my/list|message/my/list|run/my/detail)$ {
         limit_except POST { deny all; }
         set $ai shared-ai:12105;
         resolver 127.0.0.11 valid=10s;
@@ -94,7 +94,7 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$trade;
     }
-    location ~ ^/api/shared/project/portal/project/(?:acceptInvitation|applyToJoin|archiveProject|askProject|assignWorkItem|attachFile|bindDependency|blockWorkItem|cancelDeliverable|cancelInvitation|cancelMilestone|cancelOffer|cancelWorkItem|capabilities|changeRole|checkClosure|closeProject|completeWorkItem|confirmSelfManagedDelivery|createDeliverable|createPhase|createProject|createWorkItem|decideDeliverable|declineInvitation|detailMyProject|downloadAttachment|draftProgress|enableDiscussion|finishPhase|inviteParticipant|linkTaskToDeliverable|listComments|listInvitations|listMyProjects|listPublishedReleases|offerRelease|pauseProject|planMilestone|postComment|previewPlan|recordHandover|recordMilestone|recordProgress|reopenDeliverable|reopenProject|reopenWorkItem|reportConcern|resolveProjectDuty|resumeProject|revokeParticipant|startPhase|startProject|startWorkItem|submitDeliverable|terminateProject|transferOwner|unbindDependency|updateConcern|updateDeliverable|updateProject|uploadTicket|withdrawSubmission)$ {
+    location ~ ^/api/shared/project/portal/project/(?:acceptInvitation|applyToJoin|archiveProject|askProject|assignWorkItem|attachFile|bindDependency|blockWorkItem|cancelDeliverable|cancelInvitation|cancelMilestone|cancelOffer|cancelWorkItem|capabilities|changeRole|checkClosure|closeProject|completeWorkItem|confirmSelfManagedDelivery|createDeliverable|createPhase|createProject|createWorkItem|decideDeliverable|declineInvitation|detailMyProject|downloadAttachment|enableDiscussion|finishPhase|inviteParticipant|linkTaskToDeliverable|listComments|listInvitations|listMyProjects|listPublishedReleases|offerRelease|pauseProject|planMilestone|postComment|previewPlan|recordHandover|recordMilestone|recordProgress|reopenDeliverable|reopenProject|reopenWorkItem|reportConcern|resolveProjectDuty|resumeProject|revokeParticipant|startPhase|startProject|startWorkItem|submitDeliverable|terminateProject|transferOwner|unbindDependency|updateConcern|updateDeliverable|updateProject|uploadTicket|withdrawSubmission)$ {
         limit_except POST { deny all; }
         set $project shared-project:12115;
         resolver 127.0.0.11 valid=10s;

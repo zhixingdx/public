@@ -10,6 +10,13 @@ option java_multiple_files = true;
 option java_package = "api.shared.ai";
 
 service SharedAiPortalPlus {
+  // [免权限] 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+  rpc GetMyRun(GetMyRunRequest) returns (MyRunProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/run/my/detail"
+      body: "*"
+    };
+  }
   // [免权限] 分页查询本人会话列表
   rpc ListMyConversations(MyConversationListRequest) returns (MyConversationList) {
     option (google.api.http) = {

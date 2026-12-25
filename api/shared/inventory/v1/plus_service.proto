@@ -54,4 +54,68 @@ service SharedInventoryManagePlus {
   rpc SaveSupplyBinding(SaveSupplyBindingRequest) returns (StockResult) {
     option (google.api.http) = {post: "/api/shared/inventory/manage/supply/save" body: "*"};
   }
+  // 为本次到货或质检签发员工私有上传凭据
+  rpc PrepareStockEvidence(PrepareStockEvidenceRequest) returns (StockEvidenceUpload) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/evidence/prepare" body: "*"};
+  }
+  // 按原库点授权查看单据原件
+  rpc PreviewStockEvidence(PreviewStockEvidenceRequest) returns (StockEvidencePreview) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/evidence/preview" body: "*"};
+  }
+  // 登记期初或实际到货
+  rpc ReceiveStock(ReceiveStockRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/receive" body: "*"};
+  }
+  // 分次检验待检到货或登记退供
+  rpc InspectReceipt(InspectReceiptRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/inspect" body: "*"};
+  }
+  // 查看本库到货记录及待检量
+  rpc ListReceipts(ListReceiptsRequest) returns (StockReceiptPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/list" body: "*"};
+  }
+  // 查看一笔到货的历次质检和退供
+  rpc ListReceiptInspections(ListReceiptInspectionsRequest) returns (ReceiptInspectionPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/inspections" body: "*"};
+  }
+  // 查看库点库存及销售限制
+  rpc ListBalances(ListBalancesRequest) returns (StockBalancePage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/list" body: "*"};
+  }
+  // 核对安全库存变更影响
+  rpc PreviewSafetyStock(PreviewSafetyStockRequest) returns (SafetyPreview) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/previewSafety" body: "*"};
+  }
+  // 确认调整本库安全库存
+  rpc SetSafetyStock(SetSafetyStockRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/setSafety" body: "*"};
+  }
+  // 查看数量变动与来源
+  rpc ListMovements(ListMovementsRequest) returns (StockMovementPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/movement/list" body: "*"};
+  }
+  // 按北京时间核对一个库存品的单日流水和账面数量
+  rpc CheckStockDay(CheckStockDayRequest) returns (StockDayCheck) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/checkDay" body: "*"};
+  }
+  // 查询本店当前自提规格的可售摘要
+  rpc GetShopAvailability(GetShopAvailabilityRequest) returns (ShopAvailabilityPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/shop/availability" body: "*"};
+  }
+  // 仅限内网交易服务。按供货网点合计同品需求，不占库存。
+  rpc GetAvailability(GetAvailabilityRequest) returns (GetAvailabilityReply);
+  // 仅限内网交易服务。整单占用，明确拒绝保留原轮次。
+  rpc Reserve(ReserveRequest) returns (ReserveReply);
+  // 仅限内网交易服务。按交易已知的原业务号查询。
+  rpc GetReservation(GetReservationRequest) returns (GetReservationReply);
+  // 仅限内网交易服务。以原结清依据转待出库。
+  rpc Commit(CommitRequest) returns (CommitReply);
+  // 仅限内网交易服务。凭取消及未出库证明释放。
+  rpc Release(ReleaseRequest) returns (ReleaseReply);
+  // 仅限内网履约服务。按整批原件序发运。
+  rpc Ship(ShipRequest) returns (ShipReply);
+  // 仅限内网履约服务。封闭整个原发运，保留具体取消件序。
+  rpc CloseShipment(CloseShipmentRequest) returns (CloseShipmentReply);
+  // 仅限内网履约服务。按原发运依据批量核实出库裁决。
+  rpc GetMovement(GetMovementRequest) returns (GetMovementReply);
 }

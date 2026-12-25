@@ -26,8 +26,9 @@ var File_shared_ai_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"&shared/ai/v1/plus_portal_service.proto\x12\rapi.shared.ai\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fshared/ai/v1/plus_message.proto2\xd8\x06\n" +
-	"\x12SharedAiPortalPlus\x12\x99\x01\n" +
+	"&shared/ai/v1/plus_portal_service.proto\x12\rapi.shared.ai\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fshared/ai/v1/plus_message.proto2\xd2\a\n" +
+	"\x12SharedAiPortalPlus\x12x\n" +
+	"\bGetMyRun\x12\x1e.api.shared.ai.GetMyRunRequest\x1a\x1c.api.shared.ai.MyRunProgress\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/ai/portal/run/my/detail\x12\x99\x01\n" +
 	"\x13ListMyConversations\x12(.api.shared.ai.MyConversationListRequest\x1a!.api.shared.ai.MyConversationList\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/ai/portal/conversation/my/list\x12\x95\x01\n" +
 	"\x11GetMyConversation\x12$.api.shared.ai.MyConversationRequest\x1a!.api.shared.ai.MyConversationInfo\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/ai/portal/conversation/my/detail\x12\x85\x01\n" +
 	"\x0eListMyMessages\x12#.api.shared.ai.MyMessageListRequest\x1a\x1c.api.shared.ai.MyMessageList\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/ai/portal/message/my/list\x12\x8d\x01\n" +
@@ -37,33 +38,37 @@ const file_shared_ai_v1_plus_portal_service_proto_rawDesc = "" +
 	"\rapi.shared.aiP\x01Z/github.com/zhixingdx/public/api/shared/ai/v1;aib\x06proto3"
 
 var file_shared_ai_v1_plus_portal_service_proto_goTypes = []any{
-	(*MyConversationListRequest)(nil), // 0: api.shared.ai.MyConversationListRequest
-	(*MyConversationRequest)(nil),     // 1: api.shared.ai.MyConversationRequest
-	(*MyMessageListRequest)(nil),      // 2: api.shared.ai.MyMessageListRequest
-	(*ListPlazaAgentsRequest)(nil),    // 3: api.shared.ai.ListPlazaAgentsRequest
-	(*GetPlazaAgentRequest)(nil),      // 4: api.shared.ai.GetPlazaAgentRequest
-	(*emptypb.Empty)(nil),             // 5: google.protobuf.Empty
-	(*MyConversationList)(nil),        // 6: api.shared.ai.MyConversationList
-	(*MyConversationInfo)(nil),        // 7: api.shared.ai.MyConversationInfo
-	(*MyMessageList)(nil),             // 8: api.shared.ai.MyMessageList
-	(*ListPlazaAgentsReply)(nil),      // 9: api.shared.ai.ListPlazaAgentsReply
-	(*PlazaAgentItem)(nil),            // 10: api.shared.ai.PlazaAgentItem
+	(*GetMyRunRequest)(nil),           // 0: api.shared.ai.GetMyRunRequest
+	(*MyConversationListRequest)(nil), // 1: api.shared.ai.MyConversationListRequest
+	(*MyConversationRequest)(nil),     // 2: api.shared.ai.MyConversationRequest
+	(*MyMessageListRequest)(nil),      // 3: api.shared.ai.MyMessageListRequest
+	(*ListPlazaAgentsRequest)(nil),    // 4: api.shared.ai.ListPlazaAgentsRequest
+	(*GetPlazaAgentRequest)(nil),      // 5: api.shared.ai.GetPlazaAgentRequest
+	(*emptypb.Empty)(nil),             // 6: google.protobuf.Empty
+	(*MyRunProgress)(nil),             // 7: api.shared.ai.MyRunProgress
+	(*MyConversationList)(nil),        // 8: api.shared.ai.MyConversationList
+	(*MyConversationInfo)(nil),        // 9: api.shared.ai.MyConversationInfo
+	(*MyMessageList)(nil),             // 10: api.shared.ai.MyMessageList
+	(*ListPlazaAgentsReply)(nil),      // 11: api.shared.ai.ListPlazaAgentsReply
+	(*PlazaAgentItem)(nil),            // 12: api.shared.ai.PlazaAgentItem
 }
 var file_shared_ai_v1_plus_portal_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.ai.SharedAiPortalPlus.ListMyConversations:input_type -> api.shared.ai.MyConversationListRequest
-	1,  // 1: api.shared.ai.SharedAiPortalPlus.GetMyConversation:input_type -> api.shared.ai.MyConversationRequest
-	2,  // 2: api.shared.ai.SharedAiPortalPlus.ListMyMessages:input_type -> api.shared.ai.MyMessageListRequest
-	3,  // 3: api.shared.ai.SharedAiPortalPlus.ListPlazaAgents:input_type -> api.shared.ai.ListPlazaAgentsRequest
-	4,  // 4: api.shared.ai.SharedAiPortalPlus.GetPlazaAgent:input_type -> api.shared.ai.GetPlazaAgentRequest
-	5,  // 5: api.shared.ai.SharedAiPortalPlus.RunPlazaAgent:input_type -> google.protobuf.Empty
-	6,  // 6: api.shared.ai.SharedAiPortalPlus.ListMyConversations:output_type -> api.shared.ai.MyConversationList
-	7,  // 7: api.shared.ai.SharedAiPortalPlus.GetMyConversation:output_type -> api.shared.ai.MyConversationInfo
-	8,  // 8: api.shared.ai.SharedAiPortalPlus.ListMyMessages:output_type -> api.shared.ai.MyMessageList
-	9,  // 9: api.shared.ai.SharedAiPortalPlus.ListPlazaAgents:output_type -> api.shared.ai.ListPlazaAgentsReply
-	10, // 10: api.shared.ai.SharedAiPortalPlus.GetPlazaAgent:output_type -> api.shared.ai.PlazaAgentItem
-	5,  // 11: api.shared.ai.SharedAiPortalPlus.RunPlazaAgent:output_type -> google.protobuf.Empty
-	6,  // [6:12] is the sub-list for method output_type
-	0,  // [0:6] is the sub-list for method input_type
+	0,  // 0: api.shared.ai.SharedAiPortalPlus.GetMyRun:input_type -> api.shared.ai.GetMyRunRequest
+	1,  // 1: api.shared.ai.SharedAiPortalPlus.ListMyConversations:input_type -> api.shared.ai.MyConversationListRequest
+	2,  // 2: api.shared.ai.SharedAiPortalPlus.GetMyConversation:input_type -> api.shared.ai.MyConversationRequest
+	3,  // 3: api.shared.ai.SharedAiPortalPlus.ListMyMessages:input_type -> api.shared.ai.MyMessageListRequest
+	4,  // 4: api.shared.ai.SharedAiPortalPlus.ListPlazaAgents:input_type -> api.shared.ai.ListPlazaAgentsRequest
+	5,  // 5: api.shared.ai.SharedAiPortalPlus.GetPlazaAgent:input_type -> api.shared.ai.GetPlazaAgentRequest
+	6,  // 6: api.shared.ai.SharedAiPortalPlus.RunPlazaAgent:input_type -> google.protobuf.Empty
+	7,  // 7: api.shared.ai.SharedAiPortalPlus.GetMyRun:output_type -> api.shared.ai.MyRunProgress
+	8,  // 8: api.shared.ai.SharedAiPortalPlus.ListMyConversations:output_type -> api.shared.ai.MyConversationList
+	9,  // 9: api.shared.ai.SharedAiPortalPlus.GetMyConversation:output_type -> api.shared.ai.MyConversationInfo
+	10, // 10: api.shared.ai.SharedAiPortalPlus.ListMyMessages:output_type -> api.shared.ai.MyMessageList
+	11, // 11: api.shared.ai.SharedAiPortalPlus.ListPlazaAgents:output_type -> api.shared.ai.ListPlazaAgentsReply
+	12, // 12: api.shared.ai.SharedAiPortalPlus.GetPlazaAgent:output_type -> api.shared.ai.PlazaAgentItem
+	6,  // 13: api.shared.ai.SharedAiPortalPlus.RunPlazaAgent:output_type -> google.protobuf.Empty
+	7,  // [7:14] is the sub-list for method output_type
+	0,  // [0:7] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

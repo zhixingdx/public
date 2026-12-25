@@ -10,7 +10,7 @@ import yaml
 CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
-MODEL = ("shared-ai-models", "shared-ai-agents", "project-settings")
+MODEL = ("shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
 PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-trade", "trade-finance", "payment-partner")
 
 
@@ -52,6 +52,27 @@ class StaffMenusTest(unittest.TestCase):
         for op in ("CurrentTerm", "ListResourcePacks"):
             self.assertIn(f"('base-subscription-overview', 'read', '/api.base.subscription.BaseSubscriptionPortalPlus/{op}'", sql)
 
+    def test_ai_diagnostics_are_independent_of_personal_access(self):
+        sql = WEB_MENUS.read_text()
+        self.assertNotIn('/api.shared.ai.SharedAiManagePlus/GetMyRun', sql)
+        self.assertIn("'shared-ai-runs'", next(line for line in sql.splitlines() if 'policy VARCHAR' in line))
+        grants = re.findall(r"\('([^']+)', '([^']*)', '/api.shared.ai.SharedAiManagePlus/(ListRuns|GetRun|ListSteps|GetEvidence)'", sql)
+        self.assertCountEqual(grants, [('shared-ai-runs', 'read', method)
+                                       for method in ('ListRuns', 'GetRun', 'ListSteps', 'GetEvidence')])
+
+    def test_trials_have_separate_permissions(self):
+        sql = WEB_MENUS.read_text()
+        expected = {
+            "PrepareTrial": "read", "StartTrial": "write", "GetTrial": "read", "CancelRun": "write",
+            "CompareRuns": "read", "NominateSample": "write", "ApplyCandidate": "write",
+        }
+        trial_rpcs = "|".join(expected)
+        actions = re.findall(
+            rf"\('([^']+)', '([^']*)', '/api.shared.ai.SharedAiManagePlus/({trial_rpcs})'", sql)
+        self.assertCountEqual(actions, [('shared-ai-runs', level, name) for name, level in expected.items()])
+        self.assertIn("'/api.shared.ai.SharedAiManagePlus/DebugAgent'", next(
+            line for line in sql.splitlines() if 'policy VARCHAR' in line))
+
     def test_documented_policy_names_match_seed(self):
         readme = (CHART / "examples/README.md").read_text()
         command = shlex.split(readme.split("```sh\n", 1)[1].split("```", 1)[0])
@@ -70,7 +91,7 @@ class StaffMenusTest(unittest.TestCase):
                 continue
             policy = f"{menu}-{level}"
             if menu == "shared-ai-agents":
-                if path.rsplit("/", 1)[1] not in ("ListAgentGrants", "UpsertAgentGrant"):
+                if path.rsplit("/", 1)[1] not in ("ListAgentGrants", "UpsertAgentGrant", "DebugAgent"):
                     continue
                 self.assertIn(path, next(line for line in sql.splitlines() if "policy VARCHAR" in line))
             if menu in per_method or menu == "shared-ai-agents":

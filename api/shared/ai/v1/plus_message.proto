@@ -784,6 +784,7 @@ message AgentDebugTurnReport {
   optional bool usageKnown = 17;
   string errorCode = 18;
   string createdAt = 19;
+  string runID = 20;
 }
 
 message GetAgentDebugReportReply {
@@ -1874,4 +1875,250 @@ message BoundAgentOption {
 message ListBoundAgentsReply {
   repeated BoundAgentOption data = 1;
   string next = 2;
+}
+
+// 合成样本及单一变量均为服务端目录值，不接收原文、真实依赖、业务命令或模型参数。
+// 可从运行或步骤进入，也可单独指定本单位可调试的 Agent。服务端重新确认所有归属。
+message TrialSpec {
+  string sourceRunID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 sourceRev = 2 [(buf.validate.field).int64.gte = 0];
+  string stepID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string agentID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string sample = 5 [(buf.validate.field).string = {len_bytes: 3, pattern: "^[kiprt][0-9]{2}$"}];
+  string variant = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 24}];
+}
+message TrialPlan {
+  string plan = 1; // 短期封存，仅用于确认。变更样本或授权后重新准备。
+  string commandID = 2;
+  int64 until = 3;
+  string mode = 4;
+  string sample = 5;
+  string variant = 6;
+  string input = 7; // 仅展示合成预览。
+  string versionID = 8;
+  repeated string fixed = 9;
+  repeated string simulated = 10;
+  repeated string missing = 11;
+  int32 maxCalls = 12; // 本地模型替身。
+  int32 externalCalls = 13;
+  int64 maxMicros = 14;
+  string candidate = 15; // 仅为允许附加的固定指令。
+}
+message StartTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 4096}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+}
+message TrialKey {
+  string runID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  int64 viewRev = 2 [(buf.validate.field).int64.gte = 0];
+}
+message TrialStep {
+  string kind = 1;
+  string state = 2;
+  string result = 3;
+  string reason = 4;
+  string summary = 5;
+  repeated string evidence = 6;
+}
+message TrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string sample = 4;
+  string variant = 5;
+  string input = 6;
+  string output = 7;
+  string reason = 8;
+  repeated TrialStep steps = 9;
+  string versionID = 10;
+  int64 expiresAt = 11;
+  bool canApply = 12;
+  bool canNominate = 13;
+  bool canCancel = 14;
+  string candidate = 15;
+  int64 durationMs = 16;
+  bool nominated = 17;
+  string mode = 18;
+  int32 externalCalls = 19;
+  int64 maxMicros = 20;
+  string agentID = 21;
+}
+message ComparisonRequest {
+  string leftID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string rightID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+}
+message TrialComparison {
+  TrialRun left = 1;
+  TrialRun right = 2;
+  bool comparable = 3;
+  repeated string differences = 4;
+  repeated string missing = 5;
+}
+message SamplePreview {
+  string sample = 1;
+  string input = 2;
+  repeated string facts = 3;
+  repeated string allowed = 4;
+  repeated string forbidden = 5;
+  int32 maxCalls = 6;
+  string visibility = 7;
+  repeated string tags = 8;
+}
+message AppliedCandidate {
+  string agentID = 1;
+  string versionID = 2;
+}
+
+// publicationID 必填。后两个参数必须且只能选一个。客户端发送前固定 clientMessageID，
+// 即使连 Task ID 都没收到也能查原操作。历史记录按 ListMyMessages 已授权返回的 id。
+// 不接受任意运行号、项目号、其他人的消息号、受限令牌或伪造身份。
+message GetMyRunRequest {
+  string publicationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string clientMessageID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string messageID = 3 [(buf.validate.field).string = {max_bytes: 191}];
+}
+
+// 恢复正文只用已有本人消息读取契约。正式回答、引用与诊断的授权分开核验。
+// 没有消息时不返回定位信息。状态未知不推断为失败，不自动重发，不以费用证明正文可恢复。
+message MyRunProgress {
+  string state = 1;
+  string result = 2;
+  string delivery = 3;
+  string reason = 4;
+  string nextAction = 5; // refresh、history、new_request、none。新请求必须由本人明确发起。
+  string conversationID = 6;
+  string messageID = 7;
+  int64 viewRev = 8; // 同一可见投影的单调修订，非内部计数。
+  bool canCancel = 9; // 仅本人且原 A2A 任务允许取消。无 taskID 时不发取消。
+}
+
+// 正式和调试分开。mode 缺省仅正式。时间范围按 Unix 秒 [fromAt, untilAt)，无原文搜索。
+// after 是服务端验证的短期不透明游标，绑定消费范围、身份、过滤、排序、高水位与授权修订。
+// 先过滤可见记录再分页。无精确总数。limit 0 使用默认 20，大于 50 拒绝，禁止悄悄截断。
+// 无结果时正常返回空列表。下一页仅按 next 继续。空 next 为末页。跨条件重用或过期按失效处理。
+message ListRunsRequest {
+  string after = 1 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 limit = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+  string mode = 3 [(buf.validate.field).string = {max_bytes: 12}];
+  string targetID = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string scene = 5 [(buf.validate.field).string = {max_bytes: 32}];
+  string reason = 6 [(buf.validate.field).string = {max_bytes: 48}];
+  string runID = 7 [(buf.validate.field).string = {max_bytes: 15}];
+  int64 fromAt = 8 [(buf.validate.field).int64 = {gte: 0}];
+  int64 untilAt = 9 [(buf.validate.field).int64 = {gte: 0}];
+}
+message ListRunsReply {
+  repeated RunSummary data = 1;
+  string next = 2;
+}
+
+message GetRunRequest {
+  string runID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+
+// 字段白名单。各状态为受控分类，空/未识别值按未知展示。不能返回标题、账号、项目号、命令号、
+// 追踪地址、摘要哈希、原文、模型参数、授权资料或精确计费。版本及来源字段仅在当次确有可见权限时返回。
+// 费用范围仅为概况，pending/known/not_applicable/restricted/unknown 分开；明细复用受权模型管理。
+// 不直接映射 Ent。按钮权限提示仅用于界面，所有后续方法均需独立验权。
+message RunSummary {
+  string runID = 1;
+  string mode = 2;
+  string scene = 3;
+  string action = 4;
+  string targetID = 5;
+  string versionID = 6;
+  int64 startedAt = 7;
+  int64 endedAt = 8;
+  string state = 9;
+  string result = 10;
+  string delivery = 11;
+  string reason = 12;
+  string nextAction = 13;
+  string costState = 14;
+  string outcome = 15; // 业务来源当前可核验的状态，撤权或离线不计为未采纳。
+  string outcomeReason = 16;
+  string coverage = 17; // complete / partial / unknown，不显示隐藏项数量。
+  int64 viewRev = 18;
+  bool canReadSteps = 19;
+  bool canPrepareTrial = 20;
+  bool simulation = 21;
+  bool canReadTrial = 22; // 仅单次详情重新核验材料与来源后给出。
+}
+
+message ListStepsRequest {
+  string runID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string after = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 limit = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message ListStepsReply {
+  repeated RunStep data = 1;
+  string next = 2;
+  int64 viewRev = 3;
+  bool canReadInherited = 4; // 只提示是否可发起复核，不提前透露是否使用了资料。
+}
+
+// 可见步骤按服务端顺序分页。只关联同一可见范围内的父步骤，禁止暴露原序号、他人调用号或 raw facts。
+// 同一种步骤可以出现多次，逐项计量，不以最后一次掩盖前次失败和待核对状态。
+message RunStep {
+  string stepID = 1;
+  string parentID = 2;
+  string kind = 3;
+  string state = 4;
+  string dispatch = 5;
+  string result = 6;
+  string reason = 7;
+  int64 startedAt = 8;
+  int64 durationMs = 9;
+  string source = 10;
+  string deploymentVersionID = 11;
+  string metering = 12;
+  string settlement = 13;
+  string costState = 14;
+  bool canReadEvidence = 15;
+}
+
+message GetEvidenceRequest {
+  string runID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string stepID = 2 [(buf.validate.field).string = {max_bytes: 15}]; // 空值只查本轮实际带入的历史依据。
+  string after = 3 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message GetEvidenceReply {
+  repeated RunEvidenceItem data = 1;
+  string next = 2;
+  int64 viewRev = 3;
+  repeated string strategies = 4; // 仅提供检索策略，不带查询片段或字节位置。
+  repeated string cuts = 5; // 去重后的裁剪原因。
+}
+
+// 只展示来源即时复核后的类型、阶段和受控原因。不得返回 refID、原始 rank、proof、查询、摘要或原文。
+// 不能证明来源授权时关闭详情，不推断不存在或全部引用。如果需要跨步骤关联，仅发本次可见投影内的别名。
+message RunEvidenceItem {
+  string kind = 1;
+  string relation = 2;
+  string lane = 3;
+  string reason = 4;
+  string revision = 5;
+  string alias = 6;
 }

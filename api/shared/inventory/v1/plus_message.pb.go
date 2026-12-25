@@ -1655,6 +1655,5051 @@ func (x *SaveSupplyBindingRequest) GetExpectedRevision() int64 {
 	return 0
 }
 
+// 凭证绑定原文件及本次业务内容。图片或 PDF，最大 8 MiB。
+type StockEvidenceFile struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FileName      string                 `protobuf:"bytes,1,opt,name=fileName,proto3" json:"fileName,omitempty"`
+	ContentType   string                 `protobuf:"bytes,2,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	SizeBytes     int64                  `protobuf:"varint,3,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
+	Sha256        string                 `protobuf:"bytes,4,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockEvidenceFile) Reset() {
+	*x = StockEvidenceFile{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockEvidenceFile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockEvidenceFile) ProtoMessage() {}
+
+func (x *StockEvidenceFile) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockEvidenceFile.ProtoReflect.Descriptor instead.
+func (*StockEvidenceFile) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *StockEvidenceFile) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *StockEvidenceFile) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *StockEvidenceFile) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
+func (x *StockEvidenceFile) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+type StockEvidenceSubmission struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *StockEvidenceFile     `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	UploadID      string                 `protobuf:"bytes,2,opt,name=uploadID,proto3" json:"uploadID,omitempty"`
+	TemporaryURL  string                 `protobuf:"bytes,3,opt,name=temporaryURL,proto3" json:"temporaryURL,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockEvidenceSubmission) Reset() {
+	*x = StockEvidenceSubmission{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockEvidenceSubmission) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockEvidenceSubmission) ProtoMessage() {}
+
+func (x *StockEvidenceSubmission) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockEvidenceSubmission.ProtoReflect.Descriptor instead.
+func (*StockEvidenceSubmission) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *StockEvidenceSubmission) GetFile() *StockEvidenceFile {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *StockEvidenceSubmission) GetUploadID() string {
+	if x != nil {
+		return x.UploadID
+	}
+	return ""
+}
+
+func (x *StockEvidenceSubmission) GetTemporaryURL() string {
+	if x != nil {
+		return x.TemporaryURL
+	}
+	return ""
+}
+
+// 有效期为 Unix 毫秒，业务请求只填临时引用和绑定号。
+type StockEvidenceUpload struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UploadID      string                 `protobuf:"bytes,1,opt,name=uploadID,proto3" json:"uploadID,omitempty"`
+	UploadURL     string                 `protobuf:"bytes,2,opt,name=uploadURL,proto3" json:"uploadURL,omitempty"`
+	TemporaryURL  string                 `protobuf:"bytes,3,opt,name=temporaryURL,proto3" json:"temporaryURL,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockEvidenceUpload) Reset() {
+	*x = StockEvidenceUpload{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockEvidenceUpload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockEvidenceUpload) ProtoMessage() {}
+
+func (x *StockEvidenceUpload) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockEvidenceUpload.ProtoReflect.Descriptor instead.
+func (*StockEvidenceUpload) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *StockEvidenceUpload) GetUploadID() string {
+	if x != nil {
+		return x.UploadID
+	}
+	return ""
+}
+
+func (x *StockEvidenceUpload) GetUploadURL() string {
+	if x != nil {
+		return x.UploadURL
+	}
+	return ""
+}
+
+func (x *StockEvidenceUpload) GetTemporaryURL() string {
+	if x != nil {
+		return x.TemporaryURL
+	}
+	return ""
+}
+
+func (x *StockEvidenceUpload) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+type StockEvidencePreview struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,2,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockEvidencePreview) Reset() {
+	*x = StockEvidencePreview{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockEvidencePreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockEvidencePreview) ProtoMessage() {}
+
+func (x *StockEvidencePreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockEvidencePreview.ProtoReflect.Descriptor instead.
+func (*StockEvidencePreview) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *StockEvidencePreview) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *StockEvidencePreview) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+// 同一销方按来源单、行和到货分次去重。良品与待检量之和为实收量。
+type StockReceiptInput struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit       string                 `protobuf:"bytes,3,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	SourceType      string                 `protobuf:"bytes,4,opt,name=sourceType,proto3" json:"sourceType,omitempty"`
+	SourceID        string                 `protobuf:"bytes,5,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	SourceLineID    string                 `protobuf:"bytes,6,opt,name=sourceLineID,proto3" json:"sourceLineID,omitempty"`
+	Occurrence      string                 `protobuf:"bytes,7,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
+	GoodQty         int64                  `protobuf:"varint,8,opt,name=goodQty,proto3" json:"goodQty,omitempty"`
+	PendingQty      int64                  `protobuf:"varint,9,opt,name=pendingQty,proto3" json:"pendingQty,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *StockReceiptInput) Reset() {
+	*x = StockReceiptInput{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReceiptInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReceiptInput) ProtoMessage() {}
+
+func (x *StockReceiptInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReceiptInput.ProtoReflect.Descriptor instead.
+func (*StockReceiptInput) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *StockReceiptInput) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetSourceType() string {
+	if x != nil {
+		return x.SourceType
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetSourceLineID() string {
+	if x != nil {
+		return x.SourceLineID
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetOccurrence() string {
+	if x != nil {
+		return x.Occurrence
+	}
+	return ""
+}
+
+func (x *StockReceiptInput) GetGoodQty() int64 {
+	if x != nil {
+		return x.GoodQty
+	}
+	return 0
+}
+
+func (x *StockReceiptInput) GetPendingQty() int64 {
+	if x != nil {
+		return x.PendingQty
+	}
+	return 0
+}
+
+// 仅处理原到货行仍在隔离的部分。退供数量以实际退还证据为准。
+type ReceiptInspectionInput struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID  string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	ReceiptID        string                 `protobuf:"bytes,2,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Occurrence       string                 `protobuf:"bytes,4,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
+	GoodQty          int64                  `protobuf:"varint,5,opt,name=goodQty,proto3" json:"goodQty,omitempty"`
+	DamagedQty       int64                  `protobuf:"varint,6,opt,name=damagedQty,proto3" json:"damagedQty,omitempty"`
+	SentBackQty      int64                  `protobuf:"varint,7,opt,name=sentBackQty,proto3" json:"sentBackQty,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReceiptInspectionInput) Reset() {
+	*x = ReceiptInspectionInput{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptInspectionInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptInspectionInput) ProtoMessage() {}
+
+func (x *ReceiptInspectionInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptInspectionInput.ProtoReflect.Descriptor instead.
+func (*ReceiptInspectionInput) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ReceiptInspectionInput) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionInput) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionInput) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionInput) GetOccurrence() string {
+	if x != nil {
+		return x.Occurrence
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionInput) GetGoodQty() int64 {
+	if x != nil {
+		return x.GoodQty
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionInput) GetDamagedQty() int64 {
+	if x != nil {
+		return x.DamagedQty
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionInput) GetSentBackQty() int64 {
+	if x != nil {
+		return x.SentBackQty
+	}
+	return 0
+}
+
+// 必须且仅可选择到货或质检一项，commandID 与正式提交相同。
+type PrepareStockEvidenceRequest struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	CommandID     string                  `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Receipt       *StockReceiptInput      `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	Inspection    *ReceiptInspectionInput `protobuf:"bytes,3,opt,name=inspection,proto3" json:"inspection,omitempty"`
+	File          *StockEvidenceFile      `protobuf:"bytes,4,opt,name=file,proto3" json:"file,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrepareStockEvidenceRequest) Reset() {
+	*x = PrepareStockEvidenceRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrepareStockEvidenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrepareStockEvidenceRequest) ProtoMessage() {}
+
+func (x *PrepareStockEvidenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrepareStockEvidenceRequest.ProtoReflect.Descriptor instead.
+func (*PrepareStockEvidenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *PrepareStockEvidenceRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *PrepareStockEvidenceRequest) GetReceipt() *StockReceiptInput {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+func (x *PrepareStockEvidenceRequest) GetInspection() *ReceiptInspectionInput {
+	if x != nil {
+		return x.Inspection
+	}
+	return nil
+}
+
+func (x *PrepareStockEvidenceRequest) GetFile() *StockEvidenceFile {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+type PreviewStockEvidenceRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	DocumentType    string                 `protobuf:"bytes,2,opt,name=documentType,proto3" json:"documentType,omitempty"`
+	DocumentID      string                 `protobuf:"bytes,3,opt,name=documentID,proto3" json:"documentID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *PreviewStockEvidenceRequest) Reset() {
+	*x = PreviewStockEvidenceRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewStockEvidenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewStockEvidenceRequest) ProtoMessage() {}
+
+func (x *PreviewStockEvidenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewStockEvidenceRequest.ProtoReflect.Descriptor instead.
+func (*PreviewStockEvidenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *PreviewStockEvidenceRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *PreviewStockEvidenceRequest) GetDocumentType() string {
+	if x != nil {
+		return x.DocumentType
+	}
+	return ""
+}
+
+func (x *PreviewStockEvidenceRequest) GetDocumentID() string {
+	if x != nil {
+		return x.DocumentID
+	}
+	return ""
+}
+
+type ReceiveStockRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	CommandID     string                   `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Receipt       *StockReceiptInput       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	Evidence      *StockEvidenceSubmission `protobuf:"bytes,3,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiveStockRequest) Reset() {
+	*x = ReceiveStockRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiveStockRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiveStockRequest) ProtoMessage() {}
+
+func (x *ReceiveStockRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiveStockRequest.ProtoReflect.Descriptor instead.
+func (*ReceiveStockRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ReceiveStockRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReceiveStockRequest) GetReceipt() *StockReceiptInput {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+func (x *ReceiveStockRequest) GetEvidence() *StockEvidenceSubmission {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+type InspectReceiptRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	CommandID     string                   `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Inspection    *ReceiptInspectionInput  `protobuf:"bytes,2,opt,name=inspection,proto3" json:"inspection,omitempty"`
+	Evidence      *StockEvidenceSubmission `protobuf:"bytes,3,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InspectReceiptRequest) Reset() {
+	*x = InspectReceiptRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InspectReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InspectReceiptRequest) ProtoMessage() {}
+
+func (x *InspectReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InspectReceiptRequest.ProtoReflect.Descriptor instead.
+func (*InspectReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *InspectReceiptRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *InspectReceiptRequest) GetInspection() *ReceiptInspectionInput {
+	if x != nil {
+		return x.Inspection
+	}
+	return nil
+}
+
+func (x *InspectReceiptRequest) GetEvidence() *StockEvidenceSubmission {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+// goodQty 和 pendingQty 保留首次收货数量，remainingQty 为尚待检验数量。时间为 Unix 秒。
+type StockReceiptView struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ReceiptID        string                 `protobuf:"bytes,1,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	StockLocationID  string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID      string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit        string                 `protobuf:"bytes,4,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	SourceType       string                 `protobuf:"bytes,5,opt,name=sourceType,proto3" json:"sourceType,omitempty"`
+	SourceID         string                 `protobuf:"bytes,6,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	SourceLineID     string                 `protobuf:"bytes,7,opt,name=sourceLineID,proto3" json:"sourceLineID,omitempty"`
+	Occurrence       string                 `protobuf:"bytes,8,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
+	GoodQty          int64                  `protobuf:"varint,9,opt,name=goodQty,proto3" json:"goodQty,omitempty"`
+	PendingQty       int64                  `protobuf:"varint,10,opt,name=pendingQty,proto3" json:"pendingQty,omitempty"`
+	RemainingQty     int64                  `protobuf:"varint,11,opt,name=remainingQty,proto3" json:"remainingQty,omitempty"`
+	InspectedGood    int64                  `protobuf:"varint,12,opt,name=inspectedGood,proto3" json:"inspectedGood,omitempty"`
+	InspectedDamaged int64                  `protobuf:"varint,13,opt,name=inspectedDamaged,proto3" json:"inspectedDamaged,omitempty"`
+	SentBack         int64                  `protobuf:"varint,14,opt,name=sentBack,proto3" json:"sentBack,omitempty"`
+	Revision         int64                  `protobuf:"varint,15,opt,name=revision,proto3" json:"revision,omitempty"`
+	StaffID          string                 `protobuf:"bytes,16,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	RecordedAt       int64                  `protobuf:"varint,17,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *StockReceiptView) Reset() {
+	*x = StockReceiptView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReceiptView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReceiptView) ProtoMessage() {}
+
+func (x *StockReceiptView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReceiptView.ProtoReflect.Descriptor instead.
+func (*StockReceiptView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *StockReceiptView) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetSourceType() string {
+	if x != nil {
+		return x.SourceType
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetSourceLineID() string {
+	if x != nil {
+		return x.SourceLineID
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetOccurrence() string {
+	if x != nil {
+		return x.Occurrence
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetGoodQty() int64 {
+	if x != nil {
+		return x.GoodQty
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetPendingQty() int64 {
+	if x != nil {
+		return x.PendingQty
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetRemainingQty() int64 {
+	if x != nil {
+		return x.RemainingQty
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetInspectedGood() int64 {
+	if x != nil {
+		return x.InspectedGood
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetInspectedDamaged() int64 {
+	if x != nil {
+		return x.InspectedDamaged
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetSentBack() int64 {
+	if x != nil {
+		return x.SentBack
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *StockReceiptView) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+type ListReceiptsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	PendingOnly     bool                   `protobuf:"varint,3,opt,name=pendingOnly,proto3" json:"pendingOnly,omitempty"`
+	Cursor          string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize        int32                  `protobuf:"varint,5,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListReceiptsRequest) Reset() {
+	*x = ListReceiptsRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReceiptsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReceiptsRequest) ProtoMessage() {}
+
+func (x *ListReceiptsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReceiptsRequest.ProtoReflect.Descriptor instead.
+func (*ListReceiptsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ListReceiptsRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ListReceiptsRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ListReceiptsRequest) GetPendingOnly() bool {
+	if x != nil {
+		return x.PendingOnly
+	}
+	return false
+}
+
+func (x *ListReceiptsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListReceiptsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type StockReceiptPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*StockReceiptView    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockReceiptPage) Reset() {
+	*x = StockReceiptPage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockReceiptPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockReceiptPage) ProtoMessage() {}
+
+func (x *StockReceiptPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockReceiptPage.ProtoReflect.Descriptor instead.
+func (*StockReceiptPage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *StockReceiptPage) GetData() []*StockReceiptView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockReceiptPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type ReceiptInspectionView struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	InspectionID    string                 `protobuf:"bytes,1,opt,name=inspectionID,proto3" json:"inspectionID,omitempty"`
+	ReceiptID       string                 `protobuf:"bytes,2,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	StockLocationID string                 `protobuf:"bytes,3,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,4,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit       string                 `protobuf:"bytes,5,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Occurrence      string                 `protobuf:"bytes,6,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
+	GoodQty         int64                  `protobuf:"varint,7,opt,name=goodQty,proto3" json:"goodQty,omitempty"`
+	DamagedQty      int64                  `protobuf:"varint,8,opt,name=damagedQty,proto3" json:"damagedQty,omitempty"`
+	SentBackQty     int64                  `protobuf:"varint,9,opt,name=sentBackQty,proto3" json:"sentBackQty,omitempty"`
+	RemainingQty    int64                  `protobuf:"varint,10,opt,name=remainingQty,proto3" json:"remainingQty,omitempty"`
+	Revision        int64                  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
+	StaffID         string                 `protobuf:"bytes,12,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	RecordedAt      int64                  `protobuf:"varint,13,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ReceiptInspectionView) Reset() {
+	*x = ReceiptInspectionView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptInspectionView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptInspectionView) ProtoMessage() {}
+
+func (x *ReceiptInspectionView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptInspectionView.ProtoReflect.Descriptor instead.
+func (*ReceiptInspectionView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ReceiptInspectionView) GetInspectionID() string {
+	if x != nil {
+		return x.InspectionID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetOccurrence() string {
+	if x != nil {
+		return x.Occurrence
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetGoodQty() int64 {
+	if x != nil {
+		return x.GoodQty
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionView) GetDamagedQty() int64 {
+	if x != nil {
+		return x.DamagedQty
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionView) GetSentBackQty() int64 {
+	if x != nil {
+		return x.SentBackQty
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionView) GetRemainingQty() int64 {
+	if x != nil {
+		return x.RemainingQty
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ReceiptInspectionView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *ReceiptInspectionView) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+type ListReceiptInspectionsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	ReceiptID       string                 `protobuf:"bytes,2,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	Cursor          string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize        int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListReceiptInspectionsRequest) Reset() {
+	*x = ListReceiptInspectionsRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReceiptInspectionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReceiptInspectionsRequest) ProtoMessage() {}
+
+func (x *ListReceiptInspectionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReceiptInspectionsRequest.ProtoReflect.Descriptor instead.
+func (*ListReceiptInspectionsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ListReceiptInspectionsRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ListReceiptInspectionsRequest) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *ListReceiptInspectionsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListReceiptInspectionsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ReceiptInspectionPage struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*ReceiptInspectionView `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                   `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiptInspectionPage) Reset() {
+	*x = ReceiptInspectionPage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptInspectionPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptInspectionPage) ProtoMessage() {}
+
+func (x *ReceiptInspectionPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptInspectionPage.ProtoReflect.Descriptor instead.
+func (*ReceiptInspectionPage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ReceiptInspectionPage) GetData() []*ReceiptInspectionView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReceiptInspectionPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+// 实物分良品、隔离、不良。held 为未付锁定，committed 为已确认待出，restricted 为疑似短缺限制量。
+type StockAmounts struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Good          int64                  `protobuf:"varint,1,opt,name=good,proto3" json:"good,omitempty"`
+	Isolated      int64                  `protobuf:"varint,2,opt,name=isolated,proto3" json:"isolated,omitempty"`
+	Damaged       int64                  `protobuf:"varint,3,opt,name=damaged,proto3" json:"damaged,omitempty"`
+	Held          int64                  `protobuf:"varint,4,opt,name=held,proto3" json:"held,omitempty"`
+	Committed     int64                  `protobuf:"varint,5,opt,name=committed,proto3" json:"committed,omitempty"`
+	Safety        int64                  `protobuf:"varint,6,opt,name=safety,proto3" json:"safety,omitempty"`
+	Restricted    int64                  `protobuf:"varint,7,opt,name=restricted,proto3" json:"restricted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAmounts) Reset() {
+	*x = StockAmounts{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAmounts) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAmounts) ProtoMessage() {}
+
+func (x *StockAmounts) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAmounts.ProtoReflect.Descriptor instead.
+func (*StockAmounts) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *StockAmounts) GetGood() int64 {
+	if x != nil {
+		return x.Good
+	}
+	return 0
+}
+
+func (x *StockAmounts) GetIsolated() int64 {
+	if x != nil {
+		return x.Isolated
+	}
+	return 0
+}
+
+func (x *StockAmounts) GetDamaged() int64 {
+	if x != nil {
+		return x.Damaged
+	}
+	return 0
+}
+
+func (x *StockAmounts) GetHeld() int64 {
+	if x != nil {
+		return x.Held
+	}
+	return 0
+}
+
+func (x *StockAmounts) GetCommitted() int64 {
+	if x != nil {
+		return x.Committed
+	}
+	return 0
+}
+
+func (x *StockAmounts) GetSafety() int64 {
+	if x != nil {
+		return x.Safety
+	}
+	return 0
+}
+
+func (x *StockAmounts) GetRestricted() int64 {
+	if x != nil {
+		return x.Restricted
+	}
+	return 0
+}
+
+// 可售量不包含安全量和受限量，品或库停用时为零。
+type StockBalanceView struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	BalanceID       string                 `protobuf:"bytes,1,opt,name=balanceID,proto3" json:"balanceID,omitempty"`
+	StockLocationID string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit       string                 `protobuf:"bytes,4,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	ItemName        string                 `protobuf:"bytes,5,opt,name=itemName,proto3" json:"itemName,omitempty"`
+	Amounts         *StockAmounts          `protobuf:"bytes,6,opt,name=amounts,proto3" json:"amounts,omitempty"`
+	OnHand          int64                  `protobuf:"varint,7,opt,name=onHand,proto3" json:"onHand,omitempty"`
+	Available       int64                  `protobuf:"varint,8,opt,name=available,proto3" json:"available,omitempty"`
+	Shortage        int64                  `protobuf:"varint,9,opt,name=shortage,proto3" json:"shortage,omitempty"`
+	Enabled         bool                   `protobuf:"varint,10,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Revision        int64                  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
+	UpdatedAt       int64                  `protobuf:"varint,12,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *StockBalanceView) Reset() {
+	*x = StockBalanceView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockBalanceView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockBalanceView) ProtoMessage() {}
+
+func (x *StockBalanceView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockBalanceView.ProtoReflect.Descriptor instead.
+func (*StockBalanceView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *StockBalanceView) GetBalanceID() string {
+	if x != nil {
+		return x.BalanceID
+	}
+	return ""
+}
+
+func (x *StockBalanceView) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockBalanceView) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockBalanceView) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockBalanceView) GetItemName() string {
+	if x != nil {
+		return x.ItemName
+	}
+	return ""
+}
+
+func (x *StockBalanceView) GetAmounts() *StockAmounts {
+	if x != nil {
+		return x.Amounts
+	}
+	return nil
+}
+
+func (x *StockBalanceView) GetOnHand() int64 {
+	if x != nil {
+		return x.OnHand
+	}
+	return 0
+}
+
+func (x *StockBalanceView) GetAvailable() int64 {
+	if x != nil {
+		return x.Available
+	}
+	return 0
+}
+
+func (x *StockBalanceView) GetShortage() int64 {
+	if x != nil {
+		return x.Shortage
+	}
+	return 0
+}
+
+func (x *StockBalanceView) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *StockBalanceView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *StockBalanceView) GetUpdatedAt() int64 {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return 0
+}
+
+type ListBalancesRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	Cursor          string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize        int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListBalancesRequest) Reset() {
+	*x = ListBalancesRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBalancesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBalancesRequest) ProtoMessage() {}
+
+func (x *ListBalancesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBalancesRequest.ProtoReflect.Descriptor instead.
+func (*ListBalancesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *ListBalancesRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ListBalancesRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ListBalancesRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListBalancesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type StockBalancePage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*StockBalanceView    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockBalancePage) Reset() {
+	*x = StockBalancePage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockBalancePage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockBalancePage) ProtoMessage() {}
+
+func (x *StockBalancePage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockBalancePage.ProtoReflect.Descriptor instead.
+func (*StockBalancePage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *StockBalancePage) GetData() []*StockBalanceView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockBalancePage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type PreviewSafetyStockRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	Safety          int64                  `protobuf:"varint,3,opt,name=safety,proto3" json:"safety,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *PreviewSafetyStockRequest) Reset() {
+	*x = PreviewSafetyStockRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewSafetyStockRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewSafetyStockRequest) ProtoMessage() {}
+
+func (x *PreviewSafetyStockRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewSafetyStockRequest.ProtoReflect.Descriptor instead.
+func (*PreviewSafetyStockRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *PreviewSafetyStockRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *PreviewSafetyStockRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *PreviewSafetyStockRequest) GetSafety() int64 {
+	if x != nil {
+		return x.Safety
+	}
+	return 0
+}
+
+// 供货范围按本库已启用关系计数，不包含其他店订单明细。
+type SafetyPreview struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockUnit       string                 `protobuf:"bytes,1,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Previous        int64                  `protobuf:"varint,2,opt,name=previous,proto3" json:"previous,omitempty"`
+	Safety          int64                  `protobuf:"varint,3,opt,name=safety,proto3" json:"safety,omitempty"`
+	AvailableBefore int64                  `protobuf:"varint,4,opt,name=availableBefore,proto3" json:"availableBefore,omitempty"`
+	AvailableAfter  int64                  `protobuf:"varint,5,opt,name=availableAfter,proto3" json:"availableAfter,omitempty"`
+	EnabledBindings int64                  `protobuf:"varint,6,opt,name=enabledBindings,proto3" json:"enabledBindings,omitempty"`
+	Revision        int64                  `protobuf:"varint,7,opt,name=revision,proto3" json:"revision,omitempty"`
+	ImpactRevision  string                 `protobuf:"bytes,8,opt,name=impactRevision,proto3" json:"impactRevision,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SafetyPreview) Reset() {
+	*x = SafetyPreview{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SafetyPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SafetyPreview) ProtoMessage() {}
+
+func (x *SafetyPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SafetyPreview.ProtoReflect.Descriptor instead.
+func (*SafetyPreview) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *SafetyPreview) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *SafetyPreview) GetPrevious() int64 {
+	if x != nil {
+		return x.Previous
+	}
+	return 0
+}
+
+func (x *SafetyPreview) GetSafety() int64 {
+	if x != nil {
+		return x.Safety
+	}
+	return 0
+}
+
+func (x *SafetyPreview) GetAvailableBefore() int64 {
+	if x != nil {
+		return x.AvailableBefore
+	}
+	return 0
+}
+
+func (x *SafetyPreview) GetAvailableAfter() int64 {
+	if x != nil {
+		return x.AvailableAfter
+	}
+	return 0
+}
+
+func (x *SafetyPreview) GetEnabledBindings() int64 {
+	if x != nil {
+		return x.EnabledBindings
+	}
+	return 0
+}
+
+func (x *SafetyPreview) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *SafetyPreview) GetImpactRevision() string {
+	if x != nil {
+		return x.ImpactRevision
+	}
+	return ""
+}
+
+type SetSafetyStockRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	StockLocationID  string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID      string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	Safety           int64                  `protobuf:"varint,4,opt,name=safety,proto3" json:"safety,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,5,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ImpactRevision   string                 `protobuf:"bytes,6,opt,name=impactRevision,proto3" json:"impactRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SetSafetyStockRequest) Reset() {
+	*x = SetSafetyStockRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetSafetyStockRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetSafetyStockRequest) ProtoMessage() {}
+
+func (x *SetSafetyStockRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetSafetyStockRequest.ProtoReflect.Descriptor instead.
+func (*SetSafetyStockRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *SetSafetyStockRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SetSafetyStockRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *SetSafetyStockRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *SetSafetyStockRequest) GetSafety() int64 {
+	if x != nil {
+		return x.Safety
+	}
+	return 0
+}
+
+func (x *SetSafetyStockRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *SetSafetyStockRequest) GetImpactRevision() string {
+	if x != nil {
+		return x.ImpactRevision
+	}
+	return ""
+}
+
+// 每个变动使用该库点和库存品的单调修订号。delta 为有符号变动，after 为期末分桶。
+type StockMovementView struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	MovementID      string                 `protobuf:"bytes,1,opt,name=movementID,proto3" json:"movementID,omitempty"`
+	StockLocationID string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit       string                 `protobuf:"bytes,4,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Action          string                 `protobuf:"bytes,5,opt,name=action,proto3" json:"action,omitempty"`
+	SourceID        string                 `protobuf:"bytes,6,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	SourceLineID    string                 `protobuf:"bytes,7,opt,name=sourceLineID,proto3" json:"sourceLineID,omitempty"`
+	Occurrence      string                 `protobuf:"bytes,8,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
+	DocumentID      string                 `protobuf:"bytes,9,opt,name=documentID,proto3" json:"documentID,omitempty"`
+	Delta           *StockAmounts          `protobuf:"bytes,10,opt,name=delta,proto3" json:"delta,omitempty"`
+	After           *StockAmounts          `protobuf:"bytes,11,opt,name=after,proto3" json:"after,omitempty"`
+	Revision        int64                  `protobuf:"varint,12,opt,name=revision,proto3" json:"revision,omitempty"`
+	StaffID         string                 `protobuf:"bytes,13,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	RecordedAt      int64                  `protobuf:"varint,14,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	BusinessDay     string                 `protobuf:"bytes,15,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	// 服务发起的动作保留调用方，staffID 为空。
+	CallerService string `protobuf:"bytes,16,opt,name=callerService,proto3" json:"callerService,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockMovementView) Reset() {
+	*x = StockMovementView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockMovementView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockMovementView) ProtoMessage() {}
+
+func (x *StockMovementView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockMovementView.ProtoReflect.Descriptor instead.
+func (*StockMovementView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *StockMovementView) GetMovementID() string {
+	if x != nil {
+		return x.MovementID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetSourceLineID() string {
+	if x != nil {
+		return x.SourceLineID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetOccurrence() string {
+	if x != nil {
+		return x.Occurrence
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetDocumentID() string {
+	if x != nil {
+		return x.DocumentID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetDelta() *StockAmounts {
+	if x != nil {
+		return x.Delta
+	}
+	return nil
+}
+
+func (x *StockMovementView) GetAfter() *StockAmounts {
+	if x != nil {
+		return x.After
+	}
+	return nil
+}
+
+func (x *StockMovementView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *StockMovementView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *StockMovementView) GetBusinessDay() string {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return ""
+}
+
+func (x *StockMovementView) GetCallerService() string {
+	if x != nil {
+		return x.CallerService
+	}
+	return ""
+}
+
+type ListMovementsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	FromDay         string                 `protobuf:"bytes,3,opt,name=fromDay,proto3" json:"fromDay,omitempty"`
+	ThroughDay      string                 `protobuf:"bytes,4,opt,name=throughDay,proto3" json:"throughDay,omitempty"`
+	Cursor          string                 `protobuf:"bytes,5,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize        int32                  `protobuf:"varint,6,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListMovementsRequest) Reset() {
+	*x = ListMovementsRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMovementsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMovementsRequest) ProtoMessage() {}
+
+func (x *ListMovementsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMovementsRequest.ProtoReflect.Descriptor instead.
+func (*ListMovementsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *ListMovementsRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ListMovementsRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ListMovementsRequest) GetFromDay() string {
+	if x != nil {
+		return x.FromDay
+	}
+	return ""
+}
+
+func (x *ListMovementsRequest) GetThroughDay() string {
+	if x != nil {
+		return x.ThroughDay
+	}
+	return ""
+}
+
+func (x *ListMovementsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListMovementsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type StockMovementPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*StockMovementView   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockMovementPage) Reset() {
+	*x = StockMovementPage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockMovementPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockMovementPage) ProtoMessage() {}
+
+func (x *StockMovementPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockMovementPage.ProtoReflect.Descriptor instead.
+func (*StockMovementPage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *StockMovementPage) GetData() []*StockMovementView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockMovementPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type CheckStockDayRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	CommandID       string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	StockLocationID string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	BusinessDay     string                 `protobuf:"bytes,4,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CheckStockDayRequest) Reset() {
+	*x = CheckStockDayRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckStockDayRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckStockDayRequest) ProtoMessage() {}
+
+func (x *CheckStockDayRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckStockDayRequest.ProtoReflect.Descriptor instead.
+func (*CheckStockDayRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *CheckStockDayRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *CheckStockDayRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *CheckStockDayRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *CheckStockDayRequest) GetBusinessDay() string {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return ""
+}
+
+// 按业务日和核对时点留存结果，发现差异不直接调账。
+type StockDayCheck struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	CheckID         string                 `protobuf:"bytes,1,opt,name=checkID,proto3" json:"checkID,omitempty"`
+	StockLocationID string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit       string                 `protobuf:"bytes,4,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	BusinessDay     string                 `protobuf:"bytes,5,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	Opening         *StockAmounts          `protobuf:"bytes,6,opt,name=opening,proto3" json:"opening,omitempty"`
+	Change          *StockAmounts          `protobuf:"bytes,7,opt,name=change,proto3" json:"change,omitempty"`
+	Closing         *StockAmounts          `protobuf:"bytes,8,opt,name=closing,proto3" json:"closing,omitempty"`
+	LineCount       int64                  `protobuf:"varint,9,opt,name=lineCount,proto3" json:"lineCount,omitempty"`
+	ThroughRevision int64                  `protobuf:"varint,10,opt,name=throughRevision,proto3" json:"throughRevision,omitempty"`
+	CheckedAt       int64                  `protobuf:"varint,11,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	Matches         bool                   `protobuf:"varint,12,opt,name=matches,proto3" json:"matches,omitempty"`
+	Detail          string                 `protobuf:"bytes,13,opt,name=detail,proto3" json:"detail,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *StockDayCheck) Reset() {
+	*x = StockDayCheck{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockDayCheck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockDayCheck) ProtoMessage() {}
+
+func (x *StockDayCheck) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockDayCheck.ProtoReflect.Descriptor instead.
+func (*StockDayCheck) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *StockDayCheck) GetCheckID() string {
+	if x != nil {
+		return x.CheckID
+	}
+	return ""
+}
+
+func (x *StockDayCheck) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockDayCheck) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockDayCheck) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockDayCheck) GetBusinessDay() string {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return ""
+}
+
+func (x *StockDayCheck) GetOpening() *StockAmounts {
+	if x != nil {
+		return x.Opening
+	}
+	return nil
+}
+
+func (x *StockDayCheck) GetChange() *StockAmounts {
+	if x != nil {
+		return x.Change
+	}
+	return nil
+}
+
+func (x *StockDayCheck) GetClosing() *StockAmounts {
+	if x != nil {
+		return x.Closing
+	}
+	return nil
+}
+
+func (x *StockDayCheck) GetLineCount() int64 {
+	if x != nil {
+		return x.LineCount
+	}
+	return 0
+}
+
+func (x *StockDayCheck) GetThroughRevision() int64 {
+	if x != nil {
+		return x.ThroughRevision
+	}
+	return 0
+}
+
+func (x *StockDayCheck) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *StockDayCheck) GetMatches() bool {
+	if x != nil {
+		return x.Matches
+	}
+	return false
+}
+
+func (x *StockDayCheck) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+// 省略店点时分页列出本人可查店点，选定一个店点后只返回该点可售规格。
+type GetShopAvailabilityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	LocationID    string                 `protobuf:"bytes,2,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	Cursor        string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetShopAvailabilityRequest) Reset() {
+	*x = GetShopAvailabilityRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetShopAvailabilityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetShopAvailabilityRequest) ProtoMessage() {}
+
+func (x *GetShopAvailabilityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetShopAvailabilityRequest.ProtoReflect.Descriptor instead.
+func (*GetShopAvailabilityRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *GetShopAvailabilityRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *GetShopAvailabilityRequest) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+func (x *GetShopAvailabilityRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *GetShopAvailabilityRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ShopStockPoint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ShopName      string                 `protobuf:"bytes,2,opt,name=shopName,proto3" json:"shopName,omitempty"`
+	LocationID    string                 `protobuf:"bytes,3,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	LocationName  string                 `protobuf:"bytes,4,opt,name=locationName,proto3" json:"locationName,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopStockPoint) Reset() {
+	*x = ShopStockPoint{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopStockPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopStockPoint) ProtoMessage() {}
+
+func (x *ShopStockPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopStockPoint.ProtoReflect.Descriptor instead.
+func (*ShopStockPoint) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *ShopStockPoint) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ShopStockPoint) GetShopName() string {
+	if x != nil {
+		return x.ShopName
+	}
+	return ""
+}
+
+func (x *ShopStockPoint) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+func (x *ShopStockPoint) GetLocationName() string {
+	if x != nil {
+		return x.LocationName
+	}
+	return ""
+}
+
+// 按销售单位及本次限购数显示，不含实物分桶和其他门店信息。
+type ShopStockView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ListingID     string                 `protobuf:"bytes,1,opt,name=listingID,proto3" json:"listingID,omitempty"`
+	SkuID         string                 `protobuf:"bytes,2,opt,name=skuID,proto3" json:"skuID,omitempty"`
+	SkuCode       string                 `protobuf:"bytes,3,opt,name=skuCode,proto3" json:"skuCode,omitempty"`
+	Title         string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	SalesUnit     string                 `protobuf:"bytes,5,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
+	AvailableQty  int32                  `protobuf:"varint,6,opt,name=availableQty,proto3" json:"availableQty,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopStockView) Reset() {
+	*x = ShopStockView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopStockView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopStockView) ProtoMessage() {}
+
+func (x *ShopStockView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopStockView.ProtoReflect.Descriptor instead.
+func (*ShopStockView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *ShopStockView) GetListingID() string {
+	if x != nil {
+		return x.ListingID
+	}
+	return ""
+}
+
+func (x *ShopStockView) GetSkuID() string {
+	if x != nil {
+		return x.SkuID
+	}
+	return ""
+}
+
+func (x *ShopStockView) GetSkuCode() string {
+	if x != nil {
+		return x.SkuCode
+	}
+	return ""
+}
+
+func (x *ShopStockView) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ShopStockView) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
+	}
+	return ""
+}
+
+func (x *ShopStockView) GetAvailableQty() int32 {
+	if x != nil {
+		return x.AvailableQty
+	}
+	return 0
+}
+
+type ShopAvailabilityPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Points        []*ShopStockPoint      `protobuf:"bytes,1,rep,name=points,proto3" json:"points,omitempty"`
+	Data          []*ShopStockView       `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,3,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopAvailabilityPage) Reset() {
+	*x = ShopAvailabilityPage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopAvailabilityPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopAvailabilityPage) ProtoMessage() {}
+
+func (x *ShopAvailabilityPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopAvailabilityPage.ProtoReflect.Descriptor instead.
+func (*ShopAvailabilityPage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *ShopAvailabilityPage) GetPoints() []*ShopStockPoint {
+	if x != nil {
+		return x.Points
+	}
+	return nil
+}
+
+func (x *ShopAvailabilityPage) GetData() []*ShopStockView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ShopAvailabilityPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+// 下列内部消息仅供交易服务通过双向证书调用。所有时间为 Unix 秒，截止均不含该秒。
+// 首次购买的行从 1 开始，售后补发可以引用原订单行的连续子区间。
+type StockDemand struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	AllocationID     string                 `protobuf:"bytes,1,opt,name=allocationID,proto3" json:"allocationID,omitempty"`
+	OrderLineID      string                 `protobuf:"bytes,2,opt,name=orderLineID,proto3" json:"orderLineID,omitempty"`
+	First            int32                  `protobuf:"varint,3,opt,name=first,proto3" json:"first,omitempty"`
+	Last             int32                  `protobuf:"varint,4,opt,name=last,proto3" json:"last,omitempty"`
+	ListingID        string                 `protobuf:"bytes,5,opt,name=listingID,proto3" json:"listingID,omitempty"`
+	ProductVersionID string                 `protobuf:"bytes,6,opt,name=productVersionID,proto3" json:"productVersionID,omitempty"`
+	SkuID            string                 `protobuf:"bytes,7,opt,name=skuID,proto3" json:"skuID,omitempty"`
+	StockItemID      string                 `protobuf:"bytes,8,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit        string                 `protobuf:"bytes,9,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	StockQuantity    int32                  `protobuf:"varint,10,opt,name=stockQuantity,proto3" json:"stockQuantity,omitempty"`
+	StockRevision    int64                  `protobuf:"varint,11,opt,name=stockRevision,proto3" json:"stockRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *StockDemand) Reset() {
+	*x = StockDemand{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockDemand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockDemand) ProtoMessage() {}
+
+func (x *StockDemand) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockDemand.ProtoReflect.Descriptor instead.
+func (*StockDemand) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *StockDemand) GetAllocationID() string {
+	if x != nil {
+		return x.AllocationID
+	}
+	return ""
+}
+
+func (x *StockDemand) GetOrderLineID() string {
+	if x != nil {
+		return x.OrderLineID
+	}
+	return ""
+}
+
+func (x *StockDemand) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *StockDemand) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *StockDemand) GetListingID() string {
+	if x != nil {
+		return x.ListingID
+	}
+	return ""
+}
+
+func (x *StockDemand) GetProductVersionID() string {
+	if x != nil {
+		return x.ProductVersionID
+	}
+	return ""
+}
+
+func (x *StockDemand) GetSkuID() string {
+	if x != nil {
+		return x.SkuID
+	}
+	return ""
+}
+
+func (x *StockDemand) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockDemand) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockDemand) GetStockQuantity() int32 {
+	if x != nil {
+		return x.StockQuantity
+	}
+	return 0
+}
+
+func (x *StockDemand) GetStockRevision() int64 {
+	if x != nil {
+		return x.StockRevision
+	}
+	return 0
+}
+
+// 由交易从已核准的同店同点订单取得，供货库点只能由库存中心选定。
+type StockDestination struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	ShopID                string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	LocationID            string                 `protobuf:"bytes,2,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	SellerPartyID         string                 `protobuf:"bytes,3,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,4,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingID       string                 `protobuf:"bytes,5,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,6,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *StockDestination) Reset() {
+	*x = StockDestination{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockDestination) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockDestination) ProtoMessage() {}
+
+func (x *StockDestination) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockDestination.ProtoReflect.Descriptor instead.
+func (*StockDestination) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *StockDestination) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *StockDestination) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+func (x *StockDestination) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *StockDestination) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *StockDestination) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *StockDestination) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
+}
+
+type StockSupplyRoute struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	ShopLocationID        string                 `protobuf:"bytes,1,opt,name=shopLocationID,proto3" json:"shopLocationID,omitempty"`
+	ShopLocationRevision  int64                  `protobuf:"varint,2,opt,name=shopLocationRevision,proto3" json:"shopLocationRevision,omitempty"`
+	SupplyBindingID       string                 `protobuf:"bytes,3,opt,name=supplyBindingID,proto3" json:"supplyBindingID,omitempty"`
+	SupplyRevision        int64                  `protobuf:"varint,4,opt,name=supplyRevision,proto3" json:"supplyRevision,omitempty"`
+	StockLocationID       string                 `protobuf:"bytes,5,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockLocationRevision int64                  `protobuf:"varint,6,opt,name=stockLocationRevision,proto3" json:"stockLocationRevision,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *StockSupplyRoute) Reset() {
+	*x = StockSupplyRoute{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockSupplyRoute) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockSupplyRoute) ProtoMessage() {}
+
+func (x *StockSupplyRoute) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockSupplyRoute.ProtoReflect.Descriptor instead.
+func (*StockSupplyRoute) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *StockSupplyRoute) GetShopLocationID() string {
+	if x != nil {
+		return x.ShopLocationID
+	}
+	return ""
+}
+
+func (x *StockSupplyRoute) GetShopLocationRevision() int64 {
+	if x != nil {
+		return x.ShopLocationRevision
+	}
+	return 0
+}
+
+func (x *StockSupplyRoute) GetSupplyBindingID() string {
+	if x != nil {
+		return x.SupplyBindingID
+	}
+	return ""
+}
+
+func (x *StockSupplyRoute) GetSupplyRevision() int64 {
+	if x != nil {
+		return x.SupplyRevision
+	}
+	return 0
+}
+
+func (x *StockSupplyRoute) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockSupplyRoute) GetStockLocationRevision() int64 {
+	if x != nil {
+		return x.StockLocationRevision
+	}
+	return 0
+}
+
+// 同一库存品的各销售规格合并计量，不回传仓内分桶和其他店铺。
+type StockNeed struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StockItemID   string                 `protobuf:"bytes,1,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit     string                 `protobuf:"bytes,2,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Requested     int64                  `protobuf:"varint,3,opt,name=requested,proto3" json:"requested,omitempty"`
+	Missing       int64                  `protobuf:"varint,4,opt,name=missing,proto3" json:"missing,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockNeed) Reset() {
+	*x = StockNeed{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockNeed) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockNeed) ProtoMessage() {}
+
+func (x *StockNeed) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockNeed.ProtoReflect.Descriptor instead.
+func (*StockNeed) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *StockNeed) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockNeed) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockNeed) GetRequested() int64 {
+	if x != nil {
+		return x.Requested
+	}
+	return 0
+}
+
+func (x *StockNeed) GetMissing() int64 {
+	if x != nil {
+		return x.Missing
+	}
+	return 0
+}
+
+type GetAvailabilityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Destination   *StockDestination      `protobuf:"bytes,3,opt,name=destination,proto3" json:"destination,omitempty"`
+	Lines         []*StockDemand         `protobuf:"bytes,4,rep,name=lines,proto3" json:"lines,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAvailabilityRequest) Reset() {
+	*x = GetAvailabilityRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAvailabilityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAvailabilityRequest) ProtoMessage() {}
+
+func (x *GetAvailabilityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAvailabilityRequest.ProtoReflect.Descriptor instead.
+func (*GetAvailabilityRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *GetAvailabilityRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *GetAvailabilityRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *GetAvailabilityRequest) GetDestination() *StockDestination {
+	if x != nil {
+		return x.Destination
+	}
+	return nil
+}
+
+func (x *GetAvailabilityRequest) GetLines() []*StockDemand {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+type GetAvailabilityReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Available     bool                   `protobuf:"varint,1,opt,name=available,proto3" json:"available,omitempty"`
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	CheckedAt     int64                  `protobuf:"varint,3,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	Route         *StockSupplyRoute      `protobuf:"bytes,4,opt,name=route,proto3" json:"route,omitempty"`
+	Needs         []*StockNeed           `protobuf:"bytes,5,rep,name=needs,proto3" json:"needs,omitempty"`
+	SaleUntil     int64                  `protobuf:"varint,6,opt,name=saleUntil,proto3" json:"saleUntil,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAvailabilityReply) Reset() {
+	*x = GetAvailabilityReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAvailabilityReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAvailabilityReply) ProtoMessage() {}
+
+func (x *GetAvailabilityReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAvailabilityReply.ProtoReflect.Descriptor instead.
+func (*GetAvailabilityReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *GetAvailabilityReply) GetAvailable() bool {
+	if x != nil {
+		return x.Available
+	}
+	return false
+}
+
+func (x *GetAvailabilityReply) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *GetAvailabilityReply) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *GetAvailabilityReply) GetRoute() *StockSupplyRoute {
+	if x != nil {
+		return x.Route
+	}
+	return nil
+}
+
+func (x *GetAvailabilityReply) GetNeeds() []*StockNeed {
+	if x != nil {
+		return x.Needs
+	}
+	return nil
+}
+
+func (x *GetAvailabilityReply) GetSaleUntil() int64 {
+	if x != nil {
+		return x.SaleUntil
+	}
+	return 0
+}
+
+// 同一订单的正常销售只建一份承诺。售后补发按售后决议另建分配。
+// reservationKey 为交易在远程调用前已保存的稳定业务号。
+type ReservationSource struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	OrderID               string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ReservationKey        string                 `protobuf:"bytes,2,opt,name=reservationKey,proto3" json:"reservationKey,omitempty"`
+	Destination           *StockDestination      `protobuf:"bytes,3,opt,name=destination,proto3" json:"destination,omitempty"`
+	ReplacementDecisionID string                 `protobuf:"bytes,4,opt,name=replacementDecisionID,proto3" json:"replacementDecisionID,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ReservationSource) Reset() {
+	*x = ReservationSource{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationSource) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationSource) ProtoMessage() {}
+
+func (x *ReservationSource) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationSource.ProtoReflect.Descriptor instead.
+func (*ReservationSource) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *ReservationSource) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *ReservationSource) GetReservationKey() string {
+	if x != nil {
+		return x.ReservationKey
+	}
+	return ""
+}
+
+func (x *ReservationSource) GetDestination() *StockDestination {
+	if x != nil {
+		return x.Destination
+	}
+	return nil
+}
+
+func (x *ReservationSource) GetReplacementDecisionID() string {
+	if x != nil {
+		return x.ReplacementDecisionID
+	}
+	return ""
+}
+
+// 款项路径 paid、免付路径 exempt 或同品补发 replacement。先完成预留才可开放结清。
+// prepareUntil 为资源准备截止，businessUntil 为已告知买家的更早截止（0 为无）。
+// 保障覆盖整个准备期、待付窗口和查关余量。免付没有待付截止。
+type ReserveRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	CommandID     string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Source        *ReservationSource     `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	Route         *StockSupplyRoute      `protobuf:"bytes,5,opt,name=route,proto3" json:"route,omitempty"`
+	Lines         []*StockDemand         `protobuf:"bytes,6,rep,name=lines,proto3" json:"lines,omitempty"`
+	Settlement    string                 `protobuf:"bytes,7,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	ConfirmedAt   int64                  `protobuf:"varint,8,opt,name=confirmedAt,proto3" json:"confirmedAt,omitempty"`
+	PrepareUntil  int64                  `protobuf:"varint,9,opt,name=prepareUntil,proto3" json:"prepareUntil,omitempty"`
+	BusinessUntil int64                  `protobuf:"varint,10,opt,name=businessUntil,proto3" json:"businessUntil,omitempty"`
+	PaySeconds    int32                  `protobuf:"varint,11,opt,name=paySeconds,proto3" json:"paySeconds,omitempty"`
+	CheckSeconds  int32                  `protobuf:"varint,12,opt,name=checkSeconds,proto3" json:"checkSeconds,omitempty"`
+	// 补发必须提供原交付凭据和原款结清依据。
+	OriginalDeliveryID   string `protobuf:"bytes,13,opt,name=originalDeliveryID,proto3" json:"originalDeliveryID,omitempty"`
+	OriginalSettlementID string `protobuf:"bytes,14,opt,name=originalSettlementID,proto3" json:"originalSettlementID,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ReserveRequest) Reset() {
+	*x = ReserveRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveRequest) ProtoMessage() {}
+
+func (x *ReserveRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveRequest.ProtoReflect.Descriptor instead.
+func (*ReserveRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *ReserveRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ReserveRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ReserveRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReserveRequest) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *ReserveRequest) GetRoute() *StockSupplyRoute {
+	if x != nil {
+		return x.Route
+	}
+	return nil
+}
+
+func (x *ReserveRequest) GetLines() []*StockDemand {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *ReserveRequest) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *ReserveRequest) GetConfirmedAt() int64 {
+	if x != nil {
+		return x.ConfirmedAt
+	}
+	return 0
+}
+
+func (x *ReserveRequest) GetPrepareUntil() int64 {
+	if x != nil {
+		return x.PrepareUntil
+	}
+	return 0
+}
+
+func (x *ReserveRequest) GetBusinessUntil() int64 {
+	if x != nil {
+		return x.BusinessUntil
+	}
+	return 0
+}
+
+func (x *ReserveRequest) GetPaySeconds() int32 {
+	if x != nil {
+		return x.PaySeconds
+	}
+	return 0
+}
+
+func (x *ReserveRequest) GetCheckSeconds() int32 {
+	if x != nil {
+		return x.CheckSeconds
+	}
+	return 0
+}
+
+func (x *ReserveRequest) GetOriginalDeliveryID() string {
+	if x != nil {
+		return x.OriginalDeliveryID
+	}
+	return ""
+}
+
+func (x *ReserveRequest) GetOriginalSettlementID() string {
+	if x != nil {
+		return x.OriginalSettlementID
+	}
+	return ""
+}
+
+// 连续件序以原销售单位计数，动作号指向库存内的原始回执。
+type StockShare struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	First         int32                  `protobuf:"varint,1,opt,name=first,proto3" json:"first,omitempty"`
+	Last          int32                  `protobuf:"varint,2,opt,name=last,proto3" json:"last,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	ActionID      string                 `protobuf:"bytes,4,opt,name=actionID,proto3" json:"actionID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockShare) Reset() {
+	*x = StockShare{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockShare) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockShare) ProtoMessage() {}
+
+func (x *StockShare) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockShare.ProtoReflect.Descriptor instead.
+func (*StockShare) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *StockShare) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *StockShare) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *StockShare) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *StockShare) GetActionID() string {
+	if x != nil {
+		return x.ActionID
+	}
+	return ""
+}
+
+type StockShares struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*StockShare          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockShares) Reset() {
+	*x = StockShares{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockShares) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockShares) ProtoMessage() {}
+
+func (x *StockShares) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockShares.ProtoReflect.Descriptor instead.
+func (*StockShares) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *StockShares) GetData() []*StockShare {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AllocationView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Demand        *StockDemand           `protobuf:"bytes,1,opt,name=demand,proto3" json:"demand,omitempty"`
+	HeldQty       int32                  `protobuf:"varint,2,opt,name=heldQty,proto3" json:"heldQty,omitempty"`
+	CommittedQty  int32                  `protobuf:"varint,3,opt,name=committedQty,proto3" json:"committedQty,omitempty"`
+	ReleasedQty   int32                  `protobuf:"varint,4,opt,name=releasedQty,proto3" json:"releasedQty,omitempty"`
+	ShippedQty    int32                  `protobuf:"varint,5,opt,name=shippedQty,proto3" json:"shippedQty,omitempty"`
+	Shares        []*StockShare          `protobuf:"bytes,6,rep,name=shares,proto3" json:"shares,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllocationView) Reset() {
+	*x = AllocationView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllocationView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllocationView) ProtoMessage() {}
+
+func (x *AllocationView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllocationView.ProtoReflect.Descriptor instead.
+func (*AllocationView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *AllocationView) GetDemand() *StockDemand {
+	if x != nil {
+		return x.Demand
+	}
+	return nil
+}
+
+func (x *AllocationView) GetHeldQty() int32 {
+	if x != nil {
+		return x.HeldQty
+	}
+	return 0
+}
+
+func (x *AllocationView) GetCommittedQty() int32 {
+	if x != nil {
+		return x.CommittedQty
+	}
+	return 0
+}
+
+func (x *AllocationView) GetReleasedQty() int32 {
+	if x != nil {
+		return x.ReleasedQty
+	}
+	return 0
+}
+
+func (x *AllocationView) GetShippedQty() int32 {
+	if x != nil {
+		return x.ShippedQty
+	}
+	return 0
+}
+
+func (x *AllocationView) GetShares() []*StockShare {
+	if x != nil {
+		return x.Shares
+	}
+	return nil
+}
+
+type ReservationView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        *ReservationSource     `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	ReservationID string                 `protobuf:"bytes,2,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	Revision      int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	Route         *StockSupplyRoute      `protobuf:"bytes,6,opt,name=route,proto3" json:"route,omitempty"`
+	Settlement    string                 `protobuf:"bytes,7,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	PayUntil      int64                  `protobuf:"varint,8,opt,name=payUntil,proto3" json:"payUntil,omitempty"`
+	CheckAt       int64                  `protobuf:"varint,9,opt,name=checkAt,proto3" json:"checkAt,omitempty"`
+	NeedsReview   bool                   `protobuf:"varint,10,opt,name=needsReview,proto3" json:"needsReview,omitempty"`
+	Lines         []*AllocationView      `protobuf:"bytes,11,rep,name=lines,proto3" json:"lines,omitempty"`
+	// 由流水的 documentID 追溯本次库存动作，动作号按分配件序保留。
+	ReserveActionID string `protobuf:"bytes,12,opt,name=reserveActionID,proto3" json:"reserveActionID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ReservationView) Reset() {
+	*x = ReservationView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationView) ProtoMessage() {}
+
+func (x *ReservationView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationView.ProtoReflect.Descriptor instead.
+func (*ReservationView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *ReservationView) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *ReservationView) GetReservationID() string {
+	if x != nil {
+		return x.ReservationID
+	}
+	return ""
+}
+
+func (x *ReservationView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ReservationView) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ReservationView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ReservationView) GetRoute() *StockSupplyRoute {
+	if x != nil {
+		return x.Route
+	}
+	return nil
+}
+
+func (x *ReservationView) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *ReservationView) GetPayUntil() int64 {
+	if x != nil {
+		return x.PayUntil
+	}
+	return 0
+}
+
+func (x *ReservationView) GetCheckAt() int64 {
+	if x != nil {
+		return x.CheckAt
+	}
+	return 0
+}
+
+func (x *ReservationView) GetNeedsReview() bool {
+	if x != nil {
+		return x.NeedsReview
+	}
+	return false
+}
+
+func (x *ReservationView) GetLines() []*AllocationView {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *ReservationView) GetReserveActionID() string {
+	if x != nil {
+		return x.ReserveActionID
+	}
+	return ""
+}
+
+// 重试返回原动作和当时的修订，并附当前承诺。重放已释放的预留不会重新占用。
+type ReservationResult struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ActionID        string                 `protobuf:"bytes,1,opt,name=actionID,proto3" json:"actionID,omitempty"`
+	AppliedRevision int64                  `protobuf:"varint,2,opt,name=appliedRevision,proto3" json:"appliedRevision,omitempty"`
+	Current         *ReservationView       `protobuf:"bytes,3,opt,name=current,proto3" json:"current,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ReservationResult) Reset() {
+	*x = ReservationResult{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationResult) ProtoMessage() {}
+
+func (x *ReservationResult) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationResult.ProtoReflect.Descriptor instead.
+func (*ReservationResult) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *ReservationResult) GetActionID() string {
+	if x != nil {
+		return x.ActionID
+	}
+	return ""
+}
+
+func (x *ReservationResult) GetAppliedRevision() int64 {
+	if x != nil {
+		return x.AppliedRevision
+	}
+	return 0
+}
+
+func (x *ReservationResult) GetCurrent() *ReservationView {
+	if x != nil {
+		return x.Current
+	}
+	return nil
+}
+
+type ReserveReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *ReservationResult     `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveReply) Reset() {
+	*x = ReserveReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveReply) ProtoMessage() {}
+
+func (x *ReserveReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveReply.ProtoReflect.Descriptor instead.
+func (*ReserveReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *ReserveReply) GetResult() *ReservationResult {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+type GetReservationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Source        *ReservationSource     `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReservationRequest) Reset() {
+	*x = GetReservationRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReservationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReservationRequest) ProtoMessage() {}
+
+func (x *GetReservationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReservationRequest.ProtoReflect.Descriptor instead.
+func (*GetReservationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *GetReservationRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *GetReservationRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *GetReservationRequest) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+type GetReservationReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Current       *ReservationView       `protobuf:"bytes,1,opt,name=current,proto3" json:"current,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReservationReply) Reset() {
+	*x = GetReservationReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReservationReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReservationReply) ProtoMessage() {}
+
+func (x *GetReservationReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReservationReply.ProtoReflect.Descriptor instead.
+func (*GetReservationReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *GetReservationReply) GetCurrent() *ReservationView {
+	if x != nil {
+		return x.Current
+	}
+	return nil
+}
+
+type AllocationRange struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AllocationID  string                 `protobuf:"bytes,1,opt,name=allocationID,proto3" json:"allocationID,omitempty"`
+	First         int32                  `protobuf:"varint,2,opt,name=first,proto3" json:"first,omitempty"`
+	Last          int32                  `protobuf:"varint,3,opt,name=last,proto3" json:"last,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllocationRange) Reset() {
+	*x = AllocationRange{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllocationRange) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllocationRange) ProtoMessage() {}
+
+func (x *AllocationRange) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllocationRange.ProtoReflect.Descriptor instead.
+func (*AllocationRange) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *AllocationRange) GetAllocationID() string {
+	if x != nil {
+		return x.AllocationID
+	}
+	return ""
+}
+
+func (x *AllocationRange) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *AllocationRange) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+// 交易提交同一结清事实。付款发生在约定截止前，允许事后查证和迟到提交。
+// 核对期限过后未收到结论仍然占用库存。
+type CommitRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TenantID         string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm            string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	CommandID        string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Source           *ReservationSource     `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,5,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Ranges           []*AllocationRange     `protobuf:"bytes,6,rep,name=ranges,proto3" json:"ranges,omitempty"`
+	Settlement       string                 `protobuf:"bytes,7,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	ProofID          string                 `protobuf:"bytes,8,opt,name=proofID,proto3" json:"proofID,omitempty"`
+	SettledAt        int64                  `protobuf:"varint,9,opt,name=settledAt,proto3" json:"settledAt,omitempty"`
+	PayUntil         int64                  `protobuf:"varint,10,opt,name=payUntil,proto3" json:"payUntil,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CommitRequest) Reset() {
+	*x = CommitRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitRequest) ProtoMessage() {}
+
+func (x *CommitRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitRequest.ProtoReflect.Descriptor instead.
+func (*CommitRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *CommitRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *CommitRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *CommitRequest) GetRanges() []*AllocationRange {
+	if x != nil {
+		return x.Ranges
+	}
+	return nil
+}
+
+func (x *CommitRequest) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetProofID() string {
+	if x != nil {
+		return x.ProofID
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetSettledAt() int64 {
+	if x != nil {
+		return x.SettledAt
+	}
+	return 0
+}
+
+func (x *CommitRequest) GetPayUntil() int64 {
+	if x != nil {
+		return x.PayUntil
+	}
+	return 0
+}
+
+type CommitReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *ReservationResult     `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommitReply) Reset() {
+	*x = CommitReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitReply) ProtoMessage() {}
+
+func (x *CommitReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitReply.ProtoReflect.Descriptor instead.
+func (*CommitReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *CommitReply) GetResult() *ReservationResult {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+// 预留前整笔终止须带原业务号。已确认待出只允许凭未派发或履约已取消证明分件释放。
+// reason 为 neverOpened、closedUnpaid、sealed、neverDispatched 或 cancelled。
+type ReleaseRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TenantID         string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm            string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	CommandID        string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Source           *ReservationSource     `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,5,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Whole            bool                   `protobuf:"varint,6,opt,name=whole,proto3" json:"whole,omitempty"`
+	Ranges           []*AllocationRange     `protobuf:"bytes,7,rep,name=ranges,proto3" json:"ranges,omitempty"`
+	Reason           string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	ProofID          string                 `protobuf:"bytes,9,opt,name=proofID,proto3" json:"proofID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReleaseRequest) Reset() {
+	*x = ReleaseRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleaseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleaseRequest) ProtoMessage() {}
+
+func (x *ReleaseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleaseRequest.ProtoReflect.Descriptor instead.
+func (*ReleaseRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *ReleaseRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *ReleaseRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReleaseRequest) GetWhole() bool {
+	if x != nil {
+		return x.Whole
+	}
+	return false
+}
+
+func (x *ReleaseRequest) GetRanges() []*AllocationRange {
+	if x != nil {
+		return x.Ranges
+	}
+	return nil
+}
+
+func (x *ReleaseRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetProofID() string {
+	if x != nil {
+		return x.ProofID
+	}
+	return ""
+}
+
+type ReleaseReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *ReservationResult     `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReleaseReply) Reset() {
+	*x = ReleaseReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleaseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleaseReply) ProtoMessage() {}
+
+func (x *ReleaseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleaseReply.ProtoReflect.Descriptor instead.
+func (*ReleaseReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *ReleaseReply) GetResult() *ReservationResult {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+// 该发运动作的整批原始内容。发运与封闭使用同一业务号及同一份完整件序。
+// 这里的授权来自交易和履约。凭证核销、交接与顾客实际交付由履约记录。
+type ShipmentPlan struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Source          *ReservationSource     `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	StockLocationID string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	ShipmentKey     string                 `protobuf:"bytes,3,opt,name=shipmentKey,proto3" json:"shipmentKey,omitempty"`
+	FulfillmentID   string                 `protobuf:"bytes,4,opt,name=fulfillmentID,proto3" json:"fulfillmentID,omitempty"`
+	AuthorizationID string                 `protobuf:"bytes,5,opt,name=authorizationID,proto3" json:"authorizationID,omitempty"`
+	BatchID         string                 `protobuf:"bytes,6,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	Ranges          []*AllocationRange     `protobuf:"bytes,7,rep,name=ranges,proto3" json:"ranges,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ShipmentPlan) Reset() {
+	*x = ShipmentPlan{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipmentPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipmentPlan) ProtoMessage() {}
+
+func (x *ShipmentPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipmentPlan.ProtoReflect.Descriptor instead.
+func (*ShipmentPlan) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *ShipmentPlan) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *ShipmentPlan) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ShipmentPlan) GetShipmentKey() string {
+	if x != nil {
+		return x.ShipmentKey
+	}
+	return ""
+}
+
+func (x *ShipmentPlan) GetFulfillmentID() string {
+	if x != nil {
+		return x.FulfillmentID
+	}
+	return ""
+}
+
+func (x *ShipmentPlan) GetAuthorizationID() string {
+	if x != nil {
+		return x.AuthorizationID
+	}
+	return ""
+}
+
+func (x *ShipmentPlan) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *ShipmentPlan) GetRanges() []*AllocationRange {
+	if x != nil {
+		return x.Ranges
+	}
+	return nil
+}
+
+type ShipRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	CommandID     string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Shipment      *ShipmentPlan          `protobuf:"bytes,4,opt,name=shipment,proto3" json:"shipment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipRequest) Reset() {
+	*x = ShipRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipRequest) ProtoMessage() {}
+
+func (x *ShipRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipRequest.ProtoReflect.Descriptor instead.
+func (*ShipRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *ShipRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ShipRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ShipRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ShipRequest) GetShipment() *ShipmentPlan {
+	if x != nil {
+		return x.Shipment
+	}
+	return nil
+}
+
+type CloseShipmentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantID       string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm          string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	CommandID      string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Shipment       *ShipmentPlan          `protobuf:"bytes,4,opt,name=shipment,proto3" json:"shipment,omitempty"`
+	CancellationID string                 `protobuf:"bytes,5,opt,name=cancellationID,proto3" json:"cancellationID,omitempty"`
+	StopProofID    string                 `protobuf:"bytes,6,opt,name=stopProofID,proto3" json:"stopProofID,omitempty"`
+	Cancelled      []*AllocationRange     `protobuf:"bytes,7,rep,name=cancelled,proto3" json:"cancelled,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CloseShipmentRequest) Reset() {
+	*x = CloseShipmentRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CloseShipmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CloseShipmentRequest) ProtoMessage() {}
+
+func (x *CloseShipmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CloseShipmentRequest.ProtoReflect.Descriptor instead.
+func (*CloseShipmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *CloseShipmentRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *CloseShipmentRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *CloseShipmentRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *CloseShipmentRequest) GetShipment() *ShipmentPlan {
+	if x != nil {
+		return x.Shipment
+	}
+	return nil
+}
+
+func (x *CloseShipmentRequest) GetCancellationID() string {
+	if x != nil {
+		return x.CancellationID
+	}
+	return ""
+}
+
+func (x *CloseShipmentRequest) GetStopProofID() string {
+	if x != nil {
+		return x.StopProofID
+	}
+	return ""
+}
+
+func (x *CloseShipmentRequest) GetCancelled() []*AllocationRange {
+	if x != nil {
+		return x.Cancelled
+	}
+	return nil
+}
+
+type ShipmentMovement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MovementID    string                 `protobuf:"bytes,1,opt,name=movementID,proto3" json:"movementID,omitempty"`
+	StockItemID   string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit     string                 `protobuf:"bytes,3,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Shipped       int64                  `protobuf:"varint,4,opt,name=shipped,proto3" json:"shipped,omitempty"`
+	Revision      int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipmentMovement) Reset() {
+	*x = ShipmentMovement{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipmentMovement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipmentMovement) ProtoMessage() {}
+
+func (x *ShipmentMovement) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipmentMovement.ProtoReflect.Descriptor instead.
+func (*ShipmentMovement) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *ShipmentMovement) GetMovementID() string {
+	if x != nil {
+		return x.MovementID
+	}
+	return ""
+}
+
+func (x *ShipmentMovement) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ShipmentMovement) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *ShipmentMovement) GetShipped() int64 {
+	if x != nil {
+		return x.Shipped
+	}
+	return 0
+}
+
+func (x *ShipmentMovement) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+// shipped 表示已出库，closed 表示原动作永久禁止出库。关闭不增加任何可售量。
+// 只有已出库才返回实物流水，actionID 指向原始出库或封闭动作的内部回执。
+type ShipmentView struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	ShipmentID          string                 `protobuf:"bytes,1,opt,name=shipmentID,proto3" json:"shipmentID,omitempty"`
+	Shipment            *ShipmentPlan          `protobuf:"bytes,2,opt,name=shipment,proto3" json:"shipment,omitempty"`
+	State               string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	ActionID            string                 `protobuf:"bytes,4,opt,name=actionID,proto3" json:"actionID,omitempty"`
+	RecordedAt          int64                  `protobuf:"varint,5,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	ReservationRevision int64                  `protobuf:"varint,6,opt,name=reservationRevision,proto3" json:"reservationRevision,omitempty"`
+	Movements           []*ShipmentMovement    `protobuf:"bytes,7,rep,name=movements,proto3" json:"movements,omitempty"`
+	Cancelled           []*AllocationRange     `protobuf:"bytes,8,rep,name=cancelled,proto3" json:"cancelled,omitempty"`
+	CancellationID      string                 `protobuf:"bytes,9,opt,name=cancellationID,proto3" json:"cancellationID,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *ShipmentView) Reset() {
+	*x = ShipmentView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipmentView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipmentView) ProtoMessage() {}
+
+func (x *ShipmentView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipmentView.ProtoReflect.Descriptor instead.
+func (*ShipmentView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *ShipmentView) GetShipmentID() string {
+	if x != nil {
+		return x.ShipmentID
+	}
+	return ""
+}
+
+func (x *ShipmentView) GetShipment() *ShipmentPlan {
+	if x != nil {
+		return x.Shipment
+	}
+	return nil
+}
+
+func (x *ShipmentView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ShipmentView) GetActionID() string {
+	if x != nil {
+		return x.ActionID
+	}
+	return ""
+}
+
+func (x *ShipmentView) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *ShipmentView) GetReservationRevision() int64 {
+	if x != nil {
+		return x.ReservationRevision
+	}
+	return 0
+}
+
+func (x *ShipmentView) GetMovements() []*ShipmentMovement {
+	if x != nil {
+		return x.Movements
+	}
+	return nil
+}
+
+func (x *ShipmentView) GetCancelled() []*AllocationRange {
+	if x != nil {
+		return x.Cancelled
+	}
+	return nil
+}
+
+func (x *ShipmentView) GetCancellationID() string {
+	if x != nil {
+		return x.CancellationID
+	}
+	return ""
+}
+
+type ShipReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *ShipmentView          `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipReply) Reset() {
+	*x = ShipReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipReply) ProtoMessage() {}
+
+func (x *ShipReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipReply.ProtoReflect.Descriptor instead.
+func (*ShipReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *ShipReply) GetResult() *ShipmentView {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+type CloseShipmentReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *ShipmentView          `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CloseShipmentReply) Reset() {
+	*x = CloseShipmentReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CloseShipmentReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CloseShipmentReply) ProtoMessage() {}
+
+func (x *CloseShipmentReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CloseShipmentReply.ProtoReflect.Descriptor instead.
+func (*CloseShipmentReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *CloseShipmentReply) GetResult() *ShipmentView {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+// 按原业务号或已知库存发运单号查询同一原单。每项仅提供一个标识。
+type MovementReference struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShipmentKey   string                 `protobuf:"bytes,1,opt,name=shipmentKey,proto3" json:"shipmentKey,omitempty"`
+	ShipmentID    string                 `protobuf:"bytes,2,opt,name=shipmentID,proto3" json:"shipmentID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MovementReference) Reset() {
+	*x = MovementReference{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MovementReference) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MovementReference) ProtoMessage() {}
+
+func (x *MovementReference) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MovementReference.ProtoReflect.Descriptor instead.
+func (*MovementReference) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *MovementReference) GetShipmentKey() string {
+	if x != nil {
+		return x.ShipmentKey
+	}
+	return ""
+}
+
+func (x *MovementReference) GetShipmentID() string {
+	if x != nil {
+		return x.ShipmentID
+	}
+	return ""
+}
+
+type GetMovementRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Source        *ReservationSource     `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
+	Refs          []*MovementReference   `protobuf:"bytes,4,rep,name=refs,proto3" json:"refs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMovementRequest) Reset() {
+	*x = GetMovementRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMovementRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMovementRequest) ProtoMessage() {}
+
+func (x *GetMovementRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMovementRequest.ProtoReflect.Descriptor instead.
+func (*GetMovementRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *GetMovementRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *GetMovementRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *GetMovementRequest) GetSource() *ReservationSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *GetMovementRequest) GetRefs() []*MovementReference {
+	if x != nil {
+		return x.Refs
+	}
+	return nil
+}
+
+// 按请求顺序返回。未查到时 found 为 false，不能据此认定未出库。
+type MovementLookup struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Found         bool                   `protobuf:"varint,1,opt,name=found,proto3" json:"found,omitempty"`
+	Result        *ShipmentView          `protobuf:"bytes,2,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MovementLookup) Reset() {
+	*x = MovementLookup{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MovementLookup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MovementLookup) ProtoMessage() {}
+
+func (x *MovementLookup) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MovementLookup.ProtoReflect.Descriptor instead.
+func (*MovementLookup) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *MovementLookup) GetFound() bool {
+	if x != nil {
+		return x.Found
+	}
+	return false
+}
+
+func (x *MovementLookup) GetResult() *ShipmentView {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+type GetMovementReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*MovementLookup      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMovementReply) Reset() {
+	*x = GetMovementReply{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMovementReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMovementReply) ProtoMessage() {}
+
+func (x *GetMovementReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMovementReply.ProtoReflect.Descriptor instead.
+func (*GetMovementReply) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *GetMovementReply) GetData() []*MovementLookup {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 var File_shared_inventory_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
@@ -1781,13 +6826,13 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2$.api.shared.inventory.StockGrantViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xc8\x02\n" +
+	"nextCursor\"\xda\x02\n" +
 	"\x15SaveStockGrantRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12F\n" +
 	"\x0fstockLocationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x126\n" +
-	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12G\n" +
+	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12Y\n" +
 	"\n" +
-	"operations\x18\x04 \x03(\tB'\xbaH$\x92\x01!\x10\x03\x18\x01\"\x1br\x19R\x04readR\tconfigureR\x06supplyR\n" +
+	"operations\x18\x04 \x03(\tB9\xbaH6\x92\x013\x10\x05\x18\x01\"-r+R\x04readR\tconfigureR\x06supplyR\areceiveR\ainspectR\n" +
 	"operations\x123\n" +
 	"\x10expectedRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\"\x8d\x03\n" +
 	"\x11SupplyBindingView\x12(\n" +
@@ -1823,7 +6868,505 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"locationID\x129\n" +
 	"\rscopeRevision\x18\x05 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\rscopeRevision\x12\x18\n" +
 	"\aenabled\x18\x06 \x01(\bR\aenabled\x123\n" +
-	"\x10expectedRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevisionBW\n" +
+	"\x10expectedRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\"\xe7\x01\n" +
+	"\x11StockEvidenceFile\x12&\n" +
+	"\bfileName\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\xff\x01R\bfileName\x12O\n" +
+	"\vcontentType\x18\x02 \x01(\tB-\xbaH*r(R\timage/pngR\n" +
+	"image/jpegR\x0fapplication/pdfR\vcontentType\x12*\n" +
+	"\tsizeBytes\x18\x03 \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x80\x04 \x00R\tsizeBytes\x12-\n" +
+	"\x06sha256\x18\x04 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x06sha256\"\xb9\x01\n" +
+	"\x17StockEvidenceSubmission\x12;\n" +
+	"\x04file\x18\x01 \x01(\v2'.api.shared.inventory.StockEvidenceFileR\x04file\x121\n" +
+	"\buploadID\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\buploadID\x12.\n" +
+	"\ftemporaryURL\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x10R\ftemporaryURL\"\x91\x01\n" +
+	"\x13StockEvidenceUpload\x12\x1a\n" +
+	"\buploadID\x18\x01 \x01(\tR\buploadID\x12\x1c\n" +
+	"\tuploadURL\x18\x02 \x01(\tR\tuploadURL\x12\"\n" +
+	"\ftemporaryURL\x18\x03 \x01(\tR\ftemporaryURL\x12\x1c\n" +
+	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\"F\n" +
+	"\x14StockEvidencePreview\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1c\n" +
+	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\"\xd8\x03\n" +
+	"\x11StockReceiptInput\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,63}$R\vstockItemID\x12'\n" +
+	"\tstockUnit\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x10R\tstockUnit\x127\n" +
+	"\n" +
+	"sourceType\x18\x04 \x01(\tB\x17\xbaH\x14r\x12R\aopeningR\ainboundR\n" +
+	"sourceType\x12%\n" +
+	"\bsourceID\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\bsourceID\x12-\n" +
+	"\fsourceLineID\x18\x06 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\fsourceLineID\x12)\n" +
+	"\n" +
+	"occurrence\x18\a \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\n" +
+	"occurrence\x12(\n" +
+	"\agoodQty\x18\b \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\agoodQty\x12.\n" +
+	"\n" +
+	"pendingQty\x18\t \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\n" +
+	"pendingQty\"\x88\x03\n" +
+	"\x16ReceiptInspectionInput\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12:\n" +
+	"\treceiptID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\treceiptID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12)\n" +
+	"\n" +
+	"occurrence\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\n" +
+	"occurrence\x12(\n" +
+	"\agoodQty\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\agoodQty\x12.\n" +
+	"\n" +
+	"damagedQty\x18\x06 \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\n" +
+	"damagedQty\x120\n" +
+	"\vsentBackQty\x18\a \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\vsentBackQty\"\x9e\x02\n" +
+	"\x1bPrepareStockEvidenceRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12A\n" +
+	"\areceipt\x18\x02 \x01(\v2'.api.shared.inventory.StockReceiptInputR\areceipt\x12L\n" +
+	"\n" +
+	"inspection\x18\x03 \x01(\v2,.api.shared.inventory.ReceiptInspectionInputR\n" +
+	"inspection\x12;\n" +
+	"\x04file\x18\x04 \x01(\v2'.api.shared.inventory.StockEvidenceFileR\x04file\"\xe3\x01\n" +
+	"\x1bPreviewStockEvidenceRequest\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\fdocumentType\x18\x02 \x01(\tB\x1a\xbaH\x17r\x15R\areceiptR\n" +
+	"inspectionR\fdocumentType\x12<\n" +
+	"\n" +
+	"documentID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\n" +
+	"documentID\"\xd6\x01\n" +
+	"\x13ReceiveStockRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12A\n" +
+	"\areceipt\x18\x02 \x01(\v2'.api.shared.inventory.StockReceiptInputR\areceipt\x12I\n" +
+	"\bevidence\x18\x03 \x01(\v2-.api.shared.inventory.StockEvidenceSubmissionR\bevidence\"\xe3\x01\n" +
+	"\x15InspectReceiptRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12L\n" +
+	"\n" +
+	"inspection\x18\x02 \x01(\v2,.api.shared.inventory.ReceiptInspectionInputR\n" +
+	"inspection\x12I\n" +
+	"\bevidence\x18\x03 \x01(\v2-.api.shared.inventory.StockEvidenceSubmissionR\bevidence\"\xbc\x04\n" +
+	"\x10StockReceiptView\x12\x1c\n" +
+	"\treceiptID\x18\x01 \x01(\tR\treceiptID\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x03 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x04 \x01(\tR\tstockUnit\x12\x1e\n" +
+	"\n" +
+	"sourceType\x18\x05 \x01(\tR\n" +
+	"sourceType\x12\x1a\n" +
+	"\bsourceID\x18\x06 \x01(\tR\bsourceID\x12\"\n" +
+	"\fsourceLineID\x18\a \x01(\tR\fsourceLineID\x12\x1e\n" +
+	"\n" +
+	"occurrence\x18\b \x01(\tR\n" +
+	"occurrence\x12\x18\n" +
+	"\agoodQty\x18\t \x01(\x03R\agoodQty\x12\x1e\n" +
+	"\n" +
+	"pendingQty\x18\n" +
+	" \x01(\x03R\n" +
+	"pendingQty\x12\"\n" +
+	"\fremainingQty\x18\v \x01(\x03R\fremainingQty\x12$\n" +
+	"\rinspectedGood\x18\f \x01(\x03R\rinspectedGood\x12*\n" +
+	"\x10inspectedDamaged\x18\r \x01(\x03R\x10inspectedDamaged\x12\x1a\n" +
+	"\bsentBack\x18\x0e \x01(\x03R\bsentBack\x12\x1a\n" +
+	"\brevision\x18\x0f \x01(\x03R\brevision\x12\x18\n" +
+	"\astaffID\x18\x10 \x01(\tR\astaffID\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\x11 \x01(\x03R\n" +
+	"recordedAt\"\x88\x02\n" +
+	"\x13ListReceiptsRequest\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,63}$R\vstockItemID\x12 \n" +
+	"\vpendingOnly\x18\x03 \x01(\bR\vpendingOnly\x12 \n" +
+	"\x06cursor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\x06cursor\x12%\n" +
+	"\bpageSize\x18\x05 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"n\n" +
+	"\x10StockReceiptPage\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.inventory.StockReceiptViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xb9\x03\n" +
+	"\x15ReceiptInspectionView\x12\"\n" +
+	"\finspectionID\x18\x01 \x01(\tR\finspectionID\x12\x1c\n" +
+	"\treceiptID\x18\x02 \x01(\tR\treceiptID\x12(\n" +
+	"\x0fstockLocationID\x18\x03 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x04 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x05 \x01(\tR\tstockUnit\x12\x1e\n" +
+	"\n" +
+	"occurrence\x18\x06 \x01(\tR\n" +
+	"occurrence\x12\x18\n" +
+	"\agoodQty\x18\a \x01(\x03R\agoodQty\x12\x1e\n" +
+	"\n" +
+	"damagedQty\x18\b \x01(\x03R\n" +
+	"damagedQty\x12 \n" +
+	"\vsentBackQty\x18\t \x01(\x03R\vsentBackQty\x12\"\n" +
+	"\fremainingQty\x18\n" +
+	" \x01(\x03R\fremainingQty\x12\x1a\n" +
+	"\brevision\x18\v \x01(\x03R\brevision\x12\x18\n" +
+	"\astaffID\x18\f \x01(\tR\astaffID\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\r \x01(\x03R\n" +
+	"recordedAt\"\xec\x01\n" +
+	"\x1dListReceiptInspectionsRequest\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12:\n" +
+	"\treceiptID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\treceiptID\x12 \n" +
+	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\x06cursor\x12%\n" +
+	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"x\n" +
+	"\x15ReceiptInspectionPage\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.shared.inventory.ReceiptInspectionViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xc2\x01\n" +
+	"\fStockAmounts\x12\x12\n" +
+	"\x04good\x18\x01 \x01(\x03R\x04good\x12\x1a\n" +
+	"\bisolated\x18\x02 \x01(\x03R\bisolated\x12\x18\n" +
+	"\adamaged\x18\x03 \x01(\x03R\adamaged\x12\x12\n" +
+	"\x04held\x18\x04 \x01(\x03R\x04held\x12\x1c\n" +
+	"\tcommitted\x18\x05 \x01(\x03R\tcommitted\x12\x16\n" +
+	"\x06safety\x18\x06 \x01(\x03R\x06safety\x12\x1e\n" +
+	"\n" +
+	"restricted\x18\a \x01(\x03R\n" +
+	"restricted\"\x9a\x03\n" +
+	"\x10StockBalanceView\x12\x1c\n" +
+	"\tbalanceID\x18\x01 \x01(\tR\tbalanceID\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x03 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x04 \x01(\tR\tstockUnit\x12\x1a\n" +
+	"\bitemName\x18\x05 \x01(\tR\bitemName\x12<\n" +
+	"\aamounts\x18\x06 \x01(\v2\".api.shared.inventory.StockAmountsR\aamounts\x12\x16\n" +
+	"\x06onHand\x18\a \x01(\x03R\x06onHand\x12\x1c\n" +
+	"\tavailable\x18\b \x01(\x03R\tavailable\x12\x1a\n" +
+	"\bshortage\x18\t \x01(\x03R\bshortage\x12\x18\n" +
+	"\aenabled\x18\n" +
+	" \x01(\bR\aenabled\x12\x1a\n" +
+	"\brevision\x18\v \x01(\x03R\brevision\x12\x1c\n" +
+	"\tupdatedAt\x18\f \x01(\x03R\tupdatedAt\"\xe6\x01\n" +
+	"\x13ListBalancesRequest\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,63}$R\vstockItemID\x12 \n" +
+	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\x06cursor\x12%\n" +
+	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"n\n" +
+	"\x10StockBalancePage\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.inventory.StockBalanceViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xcd\x01\n" +
+	"\x19PreviewSafetyStockRequest\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,63}$R\vstockItemID\x12(\n" +
+	"\x06safety\x18\x03 \x01(\x03B\x10\xbaH\r\"\v\x18\x80\x80\xea\u05fc\xae\xfe\x0f(\x00R\x06safety\"\xa1\x02\n" +
+	"\rSafetyPreview\x12\x1c\n" +
+	"\tstockUnit\x18\x01 \x01(\tR\tstockUnit\x12\x1a\n" +
+	"\bprevious\x18\x02 \x01(\x03R\bprevious\x12\x16\n" +
+	"\x06safety\x18\x03 \x01(\x03R\x06safety\x12(\n" +
+	"\x0favailableBefore\x18\x04 \x01(\x03R\x0favailableBefore\x12&\n" +
+	"\x0eavailableAfter\x18\x05 \x01(\x03R\x0eavailableAfter\x12(\n" +
+	"\x0fenabledBindings\x18\x06 \x01(\x03R\x0fenabledBindings\x12\x1a\n" +
+	"\brevision\x18\a \x01(\x03R\brevision\x12&\n" +
+	"\x0eimpactRevision\x18\b \x01(\tR\x0eimpactRevision\"\xf0\x02\n" +
+	"\x15SetSafetyStockRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12F\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,63}$R\vstockItemID\x12(\n" +
+	"\x06safety\x18\x04 \x01(\x03B\x10\xbaH\r\"\v\x18\x80\x80\xea\u05fc\xae\xfe\x0f(\x00R\x06safety\x123\n" +
+	"\x10expectedRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12=\n" +
+	"\x0eimpactRevision\x18\x06 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x0eimpactRevision\"\xc7\x04\n" +
+	"\x11StockMovementView\x12\x1e\n" +
+	"\n" +
+	"movementID\x18\x01 \x01(\tR\n" +
+	"movementID\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x03 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x04 \x01(\tR\tstockUnit\x12\x16\n" +
+	"\x06action\x18\x05 \x01(\tR\x06action\x12\x1a\n" +
+	"\bsourceID\x18\x06 \x01(\tR\bsourceID\x12\"\n" +
+	"\fsourceLineID\x18\a \x01(\tR\fsourceLineID\x12\x1e\n" +
+	"\n" +
+	"occurrence\x18\b \x01(\tR\n" +
+	"occurrence\x12\x1e\n" +
+	"\n" +
+	"documentID\x18\t \x01(\tR\n" +
+	"documentID\x128\n" +
+	"\x05delta\x18\n" +
+	" \x01(\v2\".api.shared.inventory.StockAmountsR\x05delta\x128\n" +
+	"\x05after\x18\v \x01(\v2\".api.shared.inventory.StockAmountsR\x05after\x12\x1a\n" +
+	"\brevision\x18\f \x01(\x03R\brevision\x12\x18\n" +
+	"\astaffID\x18\r \x01(\tR\astaffID\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\x0e \x01(\x03R\n" +
+	"recordedAt\x12 \n" +
+	"\vbusinessDay\x18\x0f \x01(\tR\vbusinessDay\x12$\n" +
+	"\rcallerService\x18\x10 \x01(\tR\rcallerService\"\xf1\x02\n" +
+	"\x14ListMovementsRequest\x12F\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,63}$R\vstockItemID\x12@\n" +
+	"\afromDay\x18\x03 \x01(\tB&\xbaH#r!2\x1f^([0-9]{4}-[0-9]{2}-[0-9]{2})?$R\afromDay\x12F\n" +
+	"\n" +
+	"throughDay\x18\x04 \x01(\tB&\xbaH#r!2\x1f^([0-9]{4}-[0-9]{2}-[0-9]{2})?$R\n" +
+	"throughDay\x12 \n" +
+	"\x06cursor\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\x06cursor\x12%\n" +
+	"\bpageSize\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"p\n" +
+	"\x11StockMovementPage\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.shared.inventory.StockMovementViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\x98\x02\n" +
+	"\x14CheckStockDayRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12F\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
+	"\vstockItemID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,63}$R\vstockItemID\x12E\n" +
+	"\vbusinessDay\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\vbusinessDay\"\x85\x04\n" +
+	"\rStockDayCheck\x12\x18\n" +
+	"\acheckID\x18\x01 \x01(\tR\acheckID\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x03 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x04 \x01(\tR\tstockUnit\x12 \n" +
+	"\vbusinessDay\x18\x05 \x01(\tR\vbusinessDay\x12<\n" +
+	"\aopening\x18\x06 \x01(\v2\".api.shared.inventory.StockAmountsR\aopening\x12:\n" +
+	"\x06change\x18\a \x01(\v2\".api.shared.inventory.StockAmountsR\x06change\x12<\n" +
+	"\aclosing\x18\b \x01(\v2\".api.shared.inventory.StockAmountsR\aclosing\x12\x1c\n" +
+	"\tlineCount\x18\t \x01(\x03R\tlineCount\x12(\n" +
+	"\x0fthroughRevision\x18\n" +
+	" \x01(\x03R\x0fthroughRevision\x12\x1c\n" +
+	"\tcheckedAt\x18\v \x01(\x03R\tcheckedAt\x12\x18\n" +
+	"\amatches\x18\f \x01(\bR\amatches\x12\x16\n" +
+	"\x06detail\x18\r \x01(\tR\x06detail\"\xd9\x01\n" +
+	"\x1aGetShopAvailabilityRequest\x124\n" +
+	"\x06shopID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\x06shopID\x12<\n" +
+	"\n" +
+	"locationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\n" +
+	"locationID\x12 \n" +
+	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\x06cursor\x12%\n" +
+	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\x88\x01\n" +
+	"\x0eShopStockPoint\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1a\n" +
+	"\bshopName\x18\x02 \x01(\tR\bshopName\x12\x1e\n" +
+	"\n" +
+	"locationID\x18\x03 \x01(\tR\n" +
+	"locationID\x12\"\n" +
+	"\flocationName\x18\x04 \x01(\tR\flocationName\"\xb5\x01\n" +
+	"\rShopStockView\x12\x1c\n" +
+	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x14\n" +
+	"\x05skuID\x18\x02 \x01(\tR\x05skuID\x12\x18\n" +
+	"\askuCode\x18\x03 \x01(\tR\askuCode\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12\x1c\n" +
+	"\tsalesUnit\x18\x05 \x01(\tR\tsalesUnit\x12\"\n" +
+	"\favailableQty\x18\x06 \x01(\x05R\favailableQty\"\xad\x01\n" +
+	"\x14ShopAvailabilityPage\x12<\n" +
+	"\x06points\x18\x01 \x03(\v2$.api.shared.inventory.ShopStockPointR\x06points\x127\n" +
+	"\x04data\x18\x02 \x03(\v2#.api.shared.inventory.ShopStockViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x03 \x01(\tR\n" +
+	"nextCursor\"\xe9\x02\n" +
+	"\vStockDemand\x12\"\n" +
+	"\fallocationID\x18\x01 \x01(\tR\fallocationID\x12 \n" +
+	"\vorderLineID\x18\x02 \x01(\tR\vorderLineID\x12\x14\n" +
+	"\x05first\x18\x03 \x01(\x05R\x05first\x12\x12\n" +
+	"\x04last\x18\x04 \x01(\x05R\x04last\x12\x1c\n" +
+	"\tlistingID\x18\x05 \x01(\tR\tlistingID\x12*\n" +
+	"\x10productVersionID\x18\x06 \x01(\tR\x10productVersionID\x12\x14\n" +
+	"\x05skuID\x18\a \x01(\tR\x05skuID\x12 \n" +
+	"\vstockItemID\x18\b \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\t \x01(\tR\tstockUnit\x12$\n" +
+	"\rstockQuantity\x18\n" +
+	" \x01(\x05R\rstockQuantity\x12$\n" +
+	"\rstockRevision\x18\v \x01(\x03R\rstockRevision\"\x82\x02\n" +
+	"\x10StockDestination\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1e\n" +
+	"\n" +
+	"locationID\x18\x02 \x01(\tR\n" +
+	"locationID\x12$\n" +
+	"\rsellerPartyID\x18\x03 \x01(\tR\rsellerPartyID\x120\n" +
+	"\x13sellerPartyRevision\x18\x04 \x01(\x03R\x13sellerPartyRevision\x12(\n" +
+	"\x0fsellerBindingID\x18\x05 \x01(\tR\x0fsellerBindingID\x124\n" +
+	"\x15sellerBindingRevision\x18\x06 \x01(\x03R\x15sellerBindingRevision\"\xa0\x02\n" +
+	"\x10StockSupplyRoute\x12&\n" +
+	"\x0eshopLocationID\x18\x01 \x01(\tR\x0eshopLocationID\x122\n" +
+	"\x14shopLocationRevision\x18\x02 \x01(\x03R\x14shopLocationRevision\x12(\n" +
+	"\x0fsupplyBindingID\x18\x03 \x01(\tR\x0fsupplyBindingID\x12&\n" +
+	"\x0esupplyRevision\x18\x04 \x01(\x03R\x0esupplyRevision\x12(\n" +
+	"\x0fstockLocationID\x18\x05 \x01(\tR\x0fstockLocationID\x124\n" +
+	"\x15stockLocationRevision\x18\x06 \x01(\x03R\x15stockLocationRevision\"\x83\x01\n" +
+	"\tStockNeed\x12 \n" +
+	"\vstockItemID\x18\x01 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x02 \x01(\tR\tstockUnit\x12\x1c\n" +
+	"\trequested\x18\x03 \x01(\x03R\trequested\x12\x18\n" +
+	"\amissing\x18\x04 \x01(\x03R\amissing\"\xd9\x01\n" +
+	"\x16GetAvailabilityRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12H\n" +
+	"\vdestination\x18\x03 \x01(\v2&.api.shared.inventory.StockDestinationR\vdestination\x12C\n" +
+	"\x05lines\x18\x04 \x03(\v2!.api.shared.inventory.StockDemandB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05lines\"\xfd\x01\n" +
+	"\x14GetAvailabilityReply\x12\x1c\n" +
+	"\tavailable\x18\x01 \x01(\bR\tavailable\x12\x16\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\x12\x1c\n" +
+	"\tcheckedAt\x18\x03 \x01(\x03R\tcheckedAt\x12<\n" +
+	"\x05route\x18\x04 \x01(\v2&.api.shared.inventory.StockSupplyRouteR\x05route\x125\n" +
+	"\x05needs\x18\x05 \x03(\v2\x1f.api.shared.inventory.StockNeedR\x05needs\x12\x1c\n" +
+	"\tsaleUntil\x18\x06 \x01(\x03R\tsaleUntil\"\xd5\x01\n" +
+	"\x11ReservationSource\x12\x18\n" +
+	"\aorderID\x18\x01 \x01(\tR\aorderID\x12&\n" +
+	"\x0ereservationKey\x18\x02 \x01(\tR\x0ereservationKey\x12H\n" +
+	"\vdestination\x18\x03 \x01(\v2&.api.shared.inventory.StockDestinationR\vdestination\x124\n" +
+	"\x15replacementDecisionID\x18\x04 \x01(\tR\x15replacementDecisionID\"\xd8\x04\n" +
+	"\x0eReserveRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12?\n" +
+	"\x06source\x18\x04 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\x12<\n" +
+	"\x05route\x18\x05 \x01(\v2&.api.shared.inventory.StockSupplyRouteR\x05route\x12C\n" +
+	"\x05lines\x18\x06 \x03(\v2!.api.shared.inventory.StockDemandB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05lines\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\a \x01(\tR\n" +
+	"settlement\x12 \n" +
+	"\vconfirmedAt\x18\b \x01(\x03R\vconfirmedAt\x12\"\n" +
+	"\fprepareUntil\x18\t \x01(\x03R\fprepareUntil\x12$\n" +
+	"\rbusinessUntil\x18\n" +
+	" \x01(\x03R\rbusinessUntil\x12\x1e\n" +
+	"\n" +
+	"paySeconds\x18\v \x01(\x05R\n" +
+	"paySeconds\x12\"\n" +
+	"\fcheckSeconds\x18\f \x01(\x05R\fcheckSeconds\x12.\n" +
+	"\x12originalDeliveryID\x18\r \x01(\tR\x12originalDeliveryID\x122\n" +
+	"\x14originalSettlementID\x18\x0e \x01(\tR\x14originalSettlementID\"h\n" +
+	"\n" +
+	"StockShare\x12\x14\n" +
+	"\x05first\x18\x01 \x01(\x05R\x05first\x12\x12\n" +
+	"\x04last\x18\x02 \x01(\x05R\x04last\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
+	"\bactionID\x18\x04 \x01(\tR\bactionID\"C\n" +
+	"\vStockShares\x124\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.inventory.StockShareR\x04data\"\x85\x02\n" +
+	"\x0eAllocationView\x129\n" +
+	"\x06demand\x18\x01 \x01(\v2!.api.shared.inventory.StockDemandR\x06demand\x12\x18\n" +
+	"\aheldQty\x18\x02 \x01(\x05R\aheldQty\x12\"\n" +
+	"\fcommittedQty\x18\x03 \x01(\x05R\fcommittedQty\x12 \n" +
+	"\vreleasedQty\x18\x04 \x01(\x05R\vreleasedQty\x12\x1e\n" +
+	"\n" +
+	"shippedQty\x18\x05 \x01(\x05R\n" +
+	"shippedQty\x128\n" +
+	"\x06shares\x18\x06 \x03(\v2 .api.shared.inventory.StockShareR\x06shares\"\xde\x03\n" +
+	"\x0fReservationView\x12?\n" +
+	"\x06source\x18\x01 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\x12$\n" +
+	"\rreservationID\x18\x02 \x01(\tR\rreservationID\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12<\n" +
+	"\x05route\x18\x06 \x01(\v2&.api.shared.inventory.StockSupplyRouteR\x05route\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\a \x01(\tR\n" +
+	"settlement\x12\x1a\n" +
+	"\bpayUntil\x18\b \x01(\x03R\bpayUntil\x12\x18\n" +
+	"\acheckAt\x18\t \x01(\x03R\acheckAt\x12 \n" +
+	"\vneedsReview\x18\n" +
+	" \x01(\bR\vneedsReview\x12:\n" +
+	"\x05lines\x18\v \x03(\v2$.api.shared.inventory.AllocationViewR\x05lines\x12(\n" +
+	"\x0freserveActionID\x18\f \x01(\tR\x0freserveActionID\"\x9a\x01\n" +
+	"\x11ReservationResult\x12\x1a\n" +
+	"\bactionID\x18\x01 \x01(\tR\bactionID\x12(\n" +
+	"\x0fappliedRevision\x18\x02 \x01(\x03R\x0fappliedRevision\x12?\n" +
+	"\acurrent\x18\x03 \x01(\v2%.api.shared.inventory.ReservationViewR\acurrent\"O\n" +
+	"\fReserveReply\x12?\n" +
+	"\x06result\x18\x01 \x01(\v2'.api.shared.inventory.ReservationResultR\x06result\"\x8a\x01\n" +
+	"\x15GetReservationRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12?\n" +
+	"\x06source\x18\x03 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\"V\n" +
+	"\x13GetReservationReply\x12?\n" +
+	"\acurrent\x18\x01 \x01(\v2%.api.shared.inventory.ReservationViewR\acurrent\"_\n" +
+	"\x0fAllocationRange\x12\"\n" +
+	"\fallocationID\x18\x01 \x01(\tR\fallocationID\x12\x14\n" +
+	"\x05first\x18\x02 \x01(\x05R\x05first\x12\x12\n" +
+	"\x04last\x18\x03 \x01(\x05R\x04last\"\x8b\x03\n" +
+	"\rCommitRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12?\n" +
+	"\x06source\x18\x04 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\x12*\n" +
+	"\x10expectedRevision\x18\x05 \x01(\x03R\x10expectedRevision\x12I\n" +
+	"\x06ranges\x18\x06 \x03(\v2%.api.shared.inventory.AllocationRangeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x06ranges\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\a \x01(\tR\n" +
+	"settlement\x12\x18\n" +
+	"\aproofID\x18\b \x01(\tR\aproofID\x12\x1c\n" +
+	"\tsettledAt\x18\t \x01(\x03R\tsettledAt\x12\x1a\n" +
+	"\bpayUntil\x18\n" +
+	" \x01(\x03R\bpayUntil\"N\n" +
+	"\vCommitReply\x12?\n" +
+	"\x06result\x18\x01 \x01(\v2'.api.shared.inventory.ReservationResultR\x06result\"\xde\x02\n" +
+	"\x0eReleaseRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12?\n" +
+	"\x06source\x18\x04 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\x12*\n" +
+	"\x10expectedRevision\x18\x05 \x01(\x03R\x10expectedRevision\x12\x14\n" +
+	"\x05whole\x18\x06 \x01(\bR\x05whole\x12G\n" +
+	"\x06ranges\x18\a \x03(\v2%.api.shared.inventory.AllocationRangeB\b\xbaH\x05\x92\x01\x02\x102R\x06ranges\x12\x16\n" +
+	"\x06reason\x18\b \x01(\tR\x06reason\x12\x18\n" +
+	"\aproofID\x18\t \x01(\tR\aproofID\"O\n" +
+	"\fReleaseReply\x12?\n" +
+	"\x06result\x18\x01 \x01(\v2'.api.shared.inventory.ReservationResultR\x06result\"\xd0\x02\n" +
+	"\fShipmentPlan\x12?\n" +
+	"\x06source\x18\x01 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vshipmentKey\x18\x03 \x01(\tR\vshipmentKey\x12$\n" +
+	"\rfulfillmentID\x18\x04 \x01(\tR\rfulfillmentID\x12(\n" +
+	"\x0fauthorizationID\x18\x05 \x01(\tR\x0fauthorizationID\x12\x18\n" +
+	"\abatchID\x18\x06 \x01(\tR\abatchID\x12I\n" +
+	"\x06ranges\x18\a \x03(\v2%.api.shared.inventory.AllocationRangeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x06ranges\"\x9d\x01\n" +
+	"\vShipRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12>\n" +
+	"\bshipment\x18\x04 \x01(\v2\".api.shared.inventory.ShipmentPlanR\bshipment\"\xc1\x02\n" +
+	"\x14CloseShipmentRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12>\n" +
+	"\bshipment\x18\x04 \x01(\v2\".api.shared.inventory.ShipmentPlanR\bshipment\x12&\n" +
+	"\x0ecancellationID\x18\x05 \x01(\tR\x0ecancellationID\x12 \n" +
+	"\vstopProofID\x18\x06 \x01(\tR\vstopProofID\x12O\n" +
+	"\tcancelled\x18\a \x03(\v2%.api.shared.inventory.AllocationRangeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\tcancelled\"\xa8\x01\n" +
+	"\x10ShipmentMovement\x12\x1e\n" +
+	"\n" +
+	"movementID\x18\x01 \x01(\tR\n" +
+	"movementID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x03 \x01(\tR\tstockUnit\x12\x18\n" +
+	"\ashipped\x18\x04 \x01(\x03R\ashipped\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\"\xa5\x03\n" +
+	"\fShipmentView\x12\x1e\n" +
+	"\n" +
+	"shipmentID\x18\x01 \x01(\tR\n" +
+	"shipmentID\x12>\n" +
+	"\bshipment\x18\x02 \x01(\v2\".api.shared.inventory.ShipmentPlanR\bshipment\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
+	"\bactionID\x18\x04 \x01(\tR\bactionID\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\x05 \x01(\x03R\n" +
+	"recordedAt\x120\n" +
+	"\x13reservationRevision\x18\x06 \x01(\x03R\x13reservationRevision\x12D\n" +
+	"\tmovements\x18\a \x03(\v2&.api.shared.inventory.ShipmentMovementR\tmovements\x12C\n" +
+	"\tcancelled\x18\b \x03(\v2%.api.shared.inventory.AllocationRangeR\tcancelled\x12&\n" +
+	"\x0ecancellationID\x18\t \x01(\tR\x0ecancellationID\"G\n" +
+	"\tShipReply\x12:\n" +
+	"\x06result\x18\x01 \x01(\v2\".api.shared.inventory.ShipmentViewR\x06result\"P\n" +
+	"\x12CloseShipmentReply\x12:\n" +
+	"\x06result\x18\x01 \x01(\v2\".api.shared.inventory.ShipmentViewR\x06result\"U\n" +
+	"\x11MovementReference\x12 \n" +
+	"\vshipmentKey\x18\x01 \x01(\tR\vshipmentKey\x12\x1e\n" +
+	"\n" +
+	"shipmentID\x18\x02 \x01(\tR\n" +
+	"shipmentID\"\xd0\x01\n" +
+	"\x12GetMovementRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12?\n" +
+	"\x06source\x18\x03 \x01(\v2'.api.shared.inventory.ReservationSourceR\x06source\x12G\n" +
+	"\x04refs\x18\x04 \x03(\v2'.api.shared.inventory.MovementReferenceB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x04refs\"b\n" +
+	"\x0eMovementLookup\x12\x14\n" +
+	"\x05found\x18\x01 \x01(\bR\x05found\x12:\n" +
+	"\x06result\x18\x02 \x01(\v2\".api.shared.inventory.ShipmentViewR\x06result\"L\n" +
+	"\x10GetMovementReply\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.inventory.MovementLookupR\x04dataBW\n" +
 	"\x14api.shared.inventoryP\x01Z=github.com/zhixingdx/public/api/shared/inventory/v1;inventoryb\x06proto3"
 
 var (
@@ -1838,30 +7381,94 @@ func file_shared_inventory_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_inventory_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_inventory_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_shared_inventory_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
 var file_shared_inventory_v1_plus_message_proto_goTypes = []any{
-	(*StockResult)(nil),                // 0: api.shared.inventory.StockResult
-	(*StockItemView)(nil),              // 1: api.shared.inventory.StockItemView
-	(*ListStockItemsRequest)(nil),      // 2: api.shared.inventory.ListStockItemsRequest
-	(*StockItemPage)(nil),              // 3: api.shared.inventory.StockItemPage
-	(*SaveStockItemRequest)(nil),       // 4: api.shared.inventory.SaveStockItemRequest
-	(*SupplyOption)(nil),               // 5: api.shared.inventory.SupplyOption
-	(*ListSupplyOptionsRequest)(nil),   // 6: api.shared.inventory.ListSupplyOptionsRequest
-	(*SupplyOptionPage)(nil),           // 7: api.shared.inventory.SupplyOptionPage
-	(*CreateStockLocationRequest)(nil), // 8: api.shared.inventory.CreateStockLocationRequest
-	(*StockLocationView)(nil),          // 9: api.shared.inventory.StockLocationView
-	(*ListGrantLocationsRequest)(nil),  // 10: api.shared.inventory.ListGrantLocationsRequest
-	(*ListStockLocationsRequest)(nil),  // 11: api.shared.inventory.ListStockLocationsRequest
-	(*StockLocationPage)(nil),          // 12: api.shared.inventory.StockLocationPage
-	(*SaveStockLocationRequest)(nil),   // 13: api.shared.inventory.SaveStockLocationRequest
-	(*StockGrantView)(nil),             // 14: api.shared.inventory.StockGrantView
-	(*ListStockGrantsRequest)(nil),     // 15: api.shared.inventory.ListStockGrantsRequest
-	(*StockGrantPage)(nil),             // 16: api.shared.inventory.StockGrantPage
-	(*SaveStockGrantRequest)(nil),      // 17: api.shared.inventory.SaveStockGrantRequest
-	(*SupplyBindingView)(nil),          // 18: api.shared.inventory.SupplyBindingView
-	(*ListSupplyBindingsRequest)(nil),  // 19: api.shared.inventory.ListSupplyBindingsRequest
-	(*SupplyBindingPage)(nil),          // 20: api.shared.inventory.SupplyBindingPage
-	(*SaveSupplyBindingRequest)(nil),   // 21: api.shared.inventory.SaveSupplyBindingRequest
+	(*StockResult)(nil),                   // 0: api.shared.inventory.StockResult
+	(*StockItemView)(nil),                 // 1: api.shared.inventory.StockItemView
+	(*ListStockItemsRequest)(nil),         // 2: api.shared.inventory.ListStockItemsRequest
+	(*StockItemPage)(nil),                 // 3: api.shared.inventory.StockItemPage
+	(*SaveStockItemRequest)(nil),          // 4: api.shared.inventory.SaveStockItemRequest
+	(*SupplyOption)(nil),                  // 5: api.shared.inventory.SupplyOption
+	(*ListSupplyOptionsRequest)(nil),      // 6: api.shared.inventory.ListSupplyOptionsRequest
+	(*SupplyOptionPage)(nil),              // 7: api.shared.inventory.SupplyOptionPage
+	(*CreateStockLocationRequest)(nil),    // 8: api.shared.inventory.CreateStockLocationRequest
+	(*StockLocationView)(nil),             // 9: api.shared.inventory.StockLocationView
+	(*ListGrantLocationsRequest)(nil),     // 10: api.shared.inventory.ListGrantLocationsRequest
+	(*ListStockLocationsRequest)(nil),     // 11: api.shared.inventory.ListStockLocationsRequest
+	(*StockLocationPage)(nil),             // 12: api.shared.inventory.StockLocationPage
+	(*SaveStockLocationRequest)(nil),      // 13: api.shared.inventory.SaveStockLocationRequest
+	(*StockGrantView)(nil),                // 14: api.shared.inventory.StockGrantView
+	(*ListStockGrantsRequest)(nil),        // 15: api.shared.inventory.ListStockGrantsRequest
+	(*StockGrantPage)(nil),                // 16: api.shared.inventory.StockGrantPage
+	(*SaveStockGrantRequest)(nil),         // 17: api.shared.inventory.SaveStockGrantRequest
+	(*SupplyBindingView)(nil),             // 18: api.shared.inventory.SupplyBindingView
+	(*ListSupplyBindingsRequest)(nil),     // 19: api.shared.inventory.ListSupplyBindingsRequest
+	(*SupplyBindingPage)(nil),             // 20: api.shared.inventory.SupplyBindingPage
+	(*SaveSupplyBindingRequest)(nil),      // 21: api.shared.inventory.SaveSupplyBindingRequest
+	(*StockEvidenceFile)(nil),             // 22: api.shared.inventory.StockEvidenceFile
+	(*StockEvidenceSubmission)(nil),       // 23: api.shared.inventory.StockEvidenceSubmission
+	(*StockEvidenceUpload)(nil),           // 24: api.shared.inventory.StockEvidenceUpload
+	(*StockEvidencePreview)(nil),          // 25: api.shared.inventory.StockEvidencePreview
+	(*StockReceiptInput)(nil),             // 26: api.shared.inventory.StockReceiptInput
+	(*ReceiptInspectionInput)(nil),        // 27: api.shared.inventory.ReceiptInspectionInput
+	(*PrepareStockEvidenceRequest)(nil),   // 28: api.shared.inventory.PrepareStockEvidenceRequest
+	(*PreviewStockEvidenceRequest)(nil),   // 29: api.shared.inventory.PreviewStockEvidenceRequest
+	(*ReceiveStockRequest)(nil),           // 30: api.shared.inventory.ReceiveStockRequest
+	(*InspectReceiptRequest)(nil),         // 31: api.shared.inventory.InspectReceiptRequest
+	(*StockReceiptView)(nil),              // 32: api.shared.inventory.StockReceiptView
+	(*ListReceiptsRequest)(nil),           // 33: api.shared.inventory.ListReceiptsRequest
+	(*StockReceiptPage)(nil),              // 34: api.shared.inventory.StockReceiptPage
+	(*ReceiptInspectionView)(nil),         // 35: api.shared.inventory.ReceiptInspectionView
+	(*ListReceiptInspectionsRequest)(nil), // 36: api.shared.inventory.ListReceiptInspectionsRequest
+	(*ReceiptInspectionPage)(nil),         // 37: api.shared.inventory.ReceiptInspectionPage
+	(*StockAmounts)(nil),                  // 38: api.shared.inventory.StockAmounts
+	(*StockBalanceView)(nil),              // 39: api.shared.inventory.StockBalanceView
+	(*ListBalancesRequest)(nil),           // 40: api.shared.inventory.ListBalancesRequest
+	(*StockBalancePage)(nil),              // 41: api.shared.inventory.StockBalancePage
+	(*PreviewSafetyStockRequest)(nil),     // 42: api.shared.inventory.PreviewSafetyStockRequest
+	(*SafetyPreview)(nil),                 // 43: api.shared.inventory.SafetyPreview
+	(*SetSafetyStockRequest)(nil),         // 44: api.shared.inventory.SetSafetyStockRequest
+	(*StockMovementView)(nil),             // 45: api.shared.inventory.StockMovementView
+	(*ListMovementsRequest)(nil),          // 46: api.shared.inventory.ListMovementsRequest
+	(*StockMovementPage)(nil),             // 47: api.shared.inventory.StockMovementPage
+	(*CheckStockDayRequest)(nil),          // 48: api.shared.inventory.CheckStockDayRequest
+	(*StockDayCheck)(nil),                 // 49: api.shared.inventory.StockDayCheck
+	(*GetShopAvailabilityRequest)(nil),    // 50: api.shared.inventory.GetShopAvailabilityRequest
+	(*ShopStockPoint)(nil),                // 51: api.shared.inventory.ShopStockPoint
+	(*ShopStockView)(nil),                 // 52: api.shared.inventory.ShopStockView
+	(*ShopAvailabilityPage)(nil),          // 53: api.shared.inventory.ShopAvailabilityPage
+	(*StockDemand)(nil),                   // 54: api.shared.inventory.StockDemand
+	(*StockDestination)(nil),              // 55: api.shared.inventory.StockDestination
+	(*StockSupplyRoute)(nil),              // 56: api.shared.inventory.StockSupplyRoute
+	(*StockNeed)(nil),                     // 57: api.shared.inventory.StockNeed
+	(*GetAvailabilityRequest)(nil),        // 58: api.shared.inventory.GetAvailabilityRequest
+	(*GetAvailabilityReply)(nil),          // 59: api.shared.inventory.GetAvailabilityReply
+	(*ReservationSource)(nil),             // 60: api.shared.inventory.ReservationSource
+	(*ReserveRequest)(nil),                // 61: api.shared.inventory.ReserveRequest
+	(*StockShare)(nil),                    // 62: api.shared.inventory.StockShare
+	(*StockShares)(nil),                   // 63: api.shared.inventory.StockShares
+	(*AllocationView)(nil),                // 64: api.shared.inventory.AllocationView
+	(*ReservationView)(nil),               // 65: api.shared.inventory.ReservationView
+	(*ReservationResult)(nil),             // 66: api.shared.inventory.ReservationResult
+	(*ReserveReply)(nil),                  // 67: api.shared.inventory.ReserveReply
+	(*GetReservationRequest)(nil),         // 68: api.shared.inventory.GetReservationRequest
+	(*GetReservationReply)(nil),           // 69: api.shared.inventory.GetReservationReply
+	(*AllocationRange)(nil),               // 70: api.shared.inventory.AllocationRange
+	(*CommitRequest)(nil),                 // 71: api.shared.inventory.CommitRequest
+	(*CommitReply)(nil),                   // 72: api.shared.inventory.CommitReply
+	(*ReleaseRequest)(nil),                // 73: api.shared.inventory.ReleaseRequest
+	(*ReleaseReply)(nil),                  // 74: api.shared.inventory.ReleaseReply
+	(*ShipmentPlan)(nil),                  // 75: api.shared.inventory.ShipmentPlan
+	(*ShipRequest)(nil),                   // 76: api.shared.inventory.ShipRequest
+	(*CloseShipmentRequest)(nil),          // 77: api.shared.inventory.CloseShipmentRequest
+	(*ShipmentMovement)(nil),              // 78: api.shared.inventory.ShipmentMovement
+	(*ShipmentView)(nil),                  // 79: api.shared.inventory.ShipmentView
+	(*ShipReply)(nil),                     // 80: api.shared.inventory.ShipReply
+	(*CloseShipmentReply)(nil),            // 81: api.shared.inventory.CloseShipmentReply
+	(*MovementReference)(nil),             // 82: api.shared.inventory.MovementReference
+	(*GetMovementRequest)(nil),            // 83: api.shared.inventory.GetMovementRequest
+	(*MovementLookup)(nil),                // 84: api.shared.inventory.MovementLookup
+	(*GetMovementReply)(nil),              // 85: api.shared.inventory.GetMovementReply
 }
 var file_shared_inventory_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.shared.inventory.StockItemPage.data:type_name -> api.shared.inventory.StockItemView
@@ -1869,11 +7476,69 @@ var file_shared_inventory_v1_plus_message_proto_depIdxs = []int32{
 	9,  // 2: api.shared.inventory.StockLocationPage.data:type_name -> api.shared.inventory.StockLocationView
 	14, // 3: api.shared.inventory.StockGrantPage.data:type_name -> api.shared.inventory.StockGrantView
 	18, // 4: api.shared.inventory.SupplyBindingPage.data:type_name -> api.shared.inventory.SupplyBindingView
-	5,  // [5:5] is the sub-list for method output_type
-	5,  // [5:5] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	22, // 5: api.shared.inventory.StockEvidenceSubmission.file:type_name -> api.shared.inventory.StockEvidenceFile
+	26, // 6: api.shared.inventory.PrepareStockEvidenceRequest.receipt:type_name -> api.shared.inventory.StockReceiptInput
+	27, // 7: api.shared.inventory.PrepareStockEvidenceRequest.inspection:type_name -> api.shared.inventory.ReceiptInspectionInput
+	22, // 8: api.shared.inventory.PrepareStockEvidenceRequest.file:type_name -> api.shared.inventory.StockEvidenceFile
+	26, // 9: api.shared.inventory.ReceiveStockRequest.receipt:type_name -> api.shared.inventory.StockReceiptInput
+	23, // 10: api.shared.inventory.ReceiveStockRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	27, // 11: api.shared.inventory.InspectReceiptRequest.inspection:type_name -> api.shared.inventory.ReceiptInspectionInput
+	23, // 12: api.shared.inventory.InspectReceiptRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	32, // 13: api.shared.inventory.StockReceiptPage.data:type_name -> api.shared.inventory.StockReceiptView
+	35, // 14: api.shared.inventory.ReceiptInspectionPage.data:type_name -> api.shared.inventory.ReceiptInspectionView
+	38, // 15: api.shared.inventory.StockBalanceView.amounts:type_name -> api.shared.inventory.StockAmounts
+	39, // 16: api.shared.inventory.StockBalancePage.data:type_name -> api.shared.inventory.StockBalanceView
+	38, // 17: api.shared.inventory.StockMovementView.delta:type_name -> api.shared.inventory.StockAmounts
+	38, // 18: api.shared.inventory.StockMovementView.after:type_name -> api.shared.inventory.StockAmounts
+	45, // 19: api.shared.inventory.StockMovementPage.data:type_name -> api.shared.inventory.StockMovementView
+	38, // 20: api.shared.inventory.StockDayCheck.opening:type_name -> api.shared.inventory.StockAmounts
+	38, // 21: api.shared.inventory.StockDayCheck.change:type_name -> api.shared.inventory.StockAmounts
+	38, // 22: api.shared.inventory.StockDayCheck.closing:type_name -> api.shared.inventory.StockAmounts
+	51, // 23: api.shared.inventory.ShopAvailabilityPage.points:type_name -> api.shared.inventory.ShopStockPoint
+	52, // 24: api.shared.inventory.ShopAvailabilityPage.data:type_name -> api.shared.inventory.ShopStockView
+	55, // 25: api.shared.inventory.GetAvailabilityRequest.destination:type_name -> api.shared.inventory.StockDestination
+	54, // 26: api.shared.inventory.GetAvailabilityRequest.lines:type_name -> api.shared.inventory.StockDemand
+	56, // 27: api.shared.inventory.GetAvailabilityReply.route:type_name -> api.shared.inventory.StockSupplyRoute
+	57, // 28: api.shared.inventory.GetAvailabilityReply.needs:type_name -> api.shared.inventory.StockNeed
+	55, // 29: api.shared.inventory.ReservationSource.destination:type_name -> api.shared.inventory.StockDestination
+	60, // 30: api.shared.inventory.ReserveRequest.source:type_name -> api.shared.inventory.ReservationSource
+	56, // 31: api.shared.inventory.ReserveRequest.route:type_name -> api.shared.inventory.StockSupplyRoute
+	54, // 32: api.shared.inventory.ReserveRequest.lines:type_name -> api.shared.inventory.StockDemand
+	62, // 33: api.shared.inventory.StockShares.data:type_name -> api.shared.inventory.StockShare
+	54, // 34: api.shared.inventory.AllocationView.demand:type_name -> api.shared.inventory.StockDemand
+	62, // 35: api.shared.inventory.AllocationView.shares:type_name -> api.shared.inventory.StockShare
+	60, // 36: api.shared.inventory.ReservationView.source:type_name -> api.shared.inventory.ReservationSource
+	56, // 37: api.shared.inventory.ReservationView.route:type_name -> api.shared.inventory.StockSupplyRoute
+	64, // 38: api.shared.inventory.ReservationView.lines:type_name -> api.shared.inventory.AllocationView
+	65, // 39: api.shared.inventory.ReservationResult.current:type_name -> api.shared.inventory.ReservationView
+	66, // 40: api.shared.inventory.ReserveReply.result:type_name -> api.shared.inventory.ReservationResult
+	60, // 41: api.shared.inventory.GetReservationRequest.source:type_name -> api.shared.inventory.ReservationSource
+	65, // 42: api.shared.inventory.GetReservationReply.current:type_name -> api.shared.inventory.ReservationView
+	60, // 43: api.shared.inventory.CommitRequest.source:type_name -> api.shared.inventory.ReservationSource
+	70, // 44: api.shared.inventory.CommitRequest.ranges:type_name -> api.shared.inventory.AllocationRange
+	66, // 45: api.shared.inventory.CommitReply.result:type_name -> api.shared.inventory.ReservationResult
+	60, // 46: api.shared.inventory.ReleaseRequest.source:type_name -> api.shared.inventory.ReservationSource
+	70, // 47: api.shared.inventory.ReleaseRequest.ranges:type_name -> api.shared.inventory.AllocationRange
+	66, // 48: api.shared.inventory.ReleaseReply.result:type_name -> api.shared.inventory.ReservationResult
+	60, // 49: api.shared.inventory.ShipmentPlan.source:type_name -> api.shared.inventory.ReservationSource
+	70, // 50: api.shared.inventory.ShipmentPlan.ranges:type_name -> api.shared.inventory.AllocationRange
+	75, // 51: api.shared.inventory.ShipRequest.shipment:type_name -> api.shared.inventory.ShipmentPlan
+	75, // 52: api.shared.inventory.CloseShipmentRequest.shipment:type_name -> api.shared.inventory.ShipmentPlan
+	70, // 53: api.shared.inventory.CloseShipmentRequest.cancelled:type_name -> api.shared.inventory.AllocationRange
+	75, // 54: api.shared.inventory.ShipmentView.shipment:type_name -> api.shared.inventory.ShipmentPlan
+	78, // 55: api.shared.inventory.ShipmentView.movements:type_name -> api.shared.inventory.ShipmentMovement
+	70, // 56: api.shared.inventory.ShipmentView.cancelled:type_name -> api.shared.inventory.AllocationRange
+	79, // 57: api.shared.inventory.ShipReply.result:type_name -> api.shared.inventory.ShipmentView
+	79, // 58: api.shared.inventory.CloseShipmentReply.result:type_name -> api.shared.inventory.ShipmentView
+	60, // 59: api.shared.inventory.GetMovementRequest.source:type_name -> api.shared.inventory.ReservationSource
+	82, // 60: api.shared.inventory.GetMovementRequest.refs:type_name -> api.shared.inventory.MovementReference
+	79, // 61: api.shared.inventory.MovementLookup.result:type_name -> api.shared.inventory.ShipmentView
+	84, // 62: api.shared.inventory.GetMovementReply.data:type_name -> api.shared.inventory.MovementLookup
+	63, // [63:63] is the sub-list for method output_type
+	63, // [63:63] is the sub-list for method input_type
+	63, // [63:63] is the sub-list for extension type_name
+	63, // [63:63] is the sub-list for extension extendee
+	0,  // [0:63] is the sub-list for field type_name
 }
 
 func init() { file_shared_inventory_v1_plus_message_proto_init() }
@@ -1887,7 +7552,7 @@ func file_shared_inventory_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_inventory_v1_plus_message_proto_rawDesc), len(file_shared_inventory_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   22,
+			NumMessages:   86,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

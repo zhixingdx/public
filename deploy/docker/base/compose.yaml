@@ -54,10 +54,18 @@ configs:
       server:
         grpc:
           mtls: {certFile: /catalog/cert.pem, keyFile: /catalog/key.pem, clientCAFile: /catalog/clients.pem}
+  inventory-server:
+    content: |
+      server:
+        grpc:
+          addr: "0.0.0.0:10119"
+          timeout: 10s
+          mtls: {certFile: /stock-server/cert.pem, keyFile: /stock-server/key.pem, clientCAFile: /stock-server/clients.pem}
   inventory-client:
     content: |
       services:
         shared-catalog: shared-catalog:10116
+        base-static: base-static:10004
       extra:
         commerceTLS:
           certFile: /inventory/cert.pem
@@ -662,17 +670,21 @@ services:
       - {source: oipivot-project, target: /etc/oipivot/inventory/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/inventory/zzzz.validity.yaml}
       - {source: inventory-client, target: /etc/oipivot/inventory/zzz.catalog.yaml}
+      - {source: inventory-server, target: /etc/oipivot/inventory/zzz.stock.yaml}
+    environment: {OIPIVOT_REQUIRE_GRPC_MTLS: "true"}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-inventory:${OIPIVOT_TAG:-dev}
     depends_on:
       mysql: {condition: service_healthy}
       base-audit: {condition: service_started}
+      base-static: {condition: service_started}
       base-iam: {condition: service_started}
       base-tenant: {condition: service_started}
       shared-catalog: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-inventory/config.yaml:/etc/oipivot/inventory/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/inventory-client-tls:/inventory:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/inventory-server-tls:/stock-server:ro
   shared-fulfillment:
     <<: *service
     configs:

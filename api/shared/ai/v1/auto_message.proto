@@ -1960,7 +1960,7 @@ message MessageDetailReply {
   // 执行状态
   string state = 7;
   // 供应商任务 ID
-  string runID = 8;
+  string remoteRunID = 8;
   // 供应商消息 ID
   string remoteMessageID = 9;
   // 输入 Token 数

@@ -12,6 +12,90 @@ option java_multiple_files = true;
 option java_package = "api.shared.ai";
 
 service SharedAiManagePlus {
+  // 校验隔离试验或分叉并预览合成输入。
+  rpc PrepareTrial(TrialSpec) returns (TrialPlan) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/prepare"
+      body: "*"
+    };
+  }
+  // 启动本人零外发试验。
+  rpc StartTrial(StartTrialRequest) returns (TrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/start"
+      body: "*"
+    };
+  }
+  // 查看本人的隔离试验。
+  rpc GetTrial(TrialKey) returns (TrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/detail"
+      body: "*"
+    };
+  }
+  // 按预期修订取消本人隔离试验。
+  rpc CancelRun(TrialKey) returns (TrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/cancel"
+      body: "*"
+    };
+  }
+  // 对照本人两次试验。
+  rpc CompareRuns(ComparisonRequest) returns (TrialComparison) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/compare"
+      body: "*"
+    };
+  }
+  // 生成脱敏样本提名。
+  rpc NominateSample(TrialKey) returns (SamplePreview) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/nominate"
+      body: "*"
+    };
+  }
+  // 按受试版本提交候选草稿。
+  rpc ApplyCandidate(TrialKey) returns (AppliedCandidate) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/trial/apply"
+      body: "*"
+    };
+  }
+  // [免权限] 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+  rpc GetMyRun(GetMyRunRequest) returns (MyRunProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/my/detail"
+      body: "*"
+    };
+  }
+  // 分页查询有权排查的运行摘要
+  rpc ListRuns(ListRunsRequest) returns (ListRunsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/list"
+      body: "*"
+    };
+  }
+  // 读取单次运行的诊断结论
+  rpc GetRun(GetRunRequest) returns (RunSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/detail"
+      body: "*"
+    };
+  }
+  // 分页读取有权排查的运行步骤
+  rpc ListSteps(ListStepsRequest) returns (ListStepsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/steps"
+      body: "*"
+    };
+  }
+  // 按当前权限查看步骤的证据摘要
+  rpc GetEvidence(GetEvidenceRequest) returns (GetEvidenceReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/evidence"
+      body: "*"
+    };
+  }
   // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
   rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
     option (google.api.http) = {post: "/api/shared/ai/manage/uploadCredential" body: "*"};
@@ -201,7 +285,7 @@ service SharedAiManagePlus {
       body: "*"
     };
   }
-  // 调用智能体草稿调试对话
+  // 隔离试验的独立调试准入。该权限占位方法不执行对话，正式调用另走已发布版本。
   rpc DebugAgent(google.protobuf.Empty) returns (google.protobuf.Empty) {
     option (google.api.http) = {
       post: "/api/shared/ai/manage/debugAgent"

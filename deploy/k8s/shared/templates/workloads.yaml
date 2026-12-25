@@ -35,6 +35,10 @@
 {{- if $requireMTLS }}
 {{- $mtls := dict "certFile" "/run/service-secret/service.crt" "keyFile" "/run/service-secret/service.key" "clientCAFile" "/run/service-secret/ca.crt" }}
 {{- $_ := set $cfg.server "grpc" (dict "mtls" $mtls) }}
+{{- if eq $key "inventory" }}
+{{- $_ := set $cfg.server.grpc "addr" (printf "0.0.0.0:%v" $ports.grpc) }}
+{{- $_ := set $cfg.server.grpc "timeout" "10s" }}
+{{- end }}
 {{- end }}
 {{- if hasKey $services "base-iam" }}
 {{- $auth := dict "addr" (index $services "base-iam") "type" "iam" }}
@@ -294,9 +298,13 @@ spec:
     {{- end }}
     {{- if and $spec.ports.grpc (ne $key "trade") }}
     - from:
-        {{- if or $commerce (eq $key "fulfillment") }}
+        {{- if or $commerce (has $key (list "inventory" "fulfillment")) }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-trade}
+        {{- end }}
+        {{- if eq $key "inventory" }}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-fulfillment}
         {{- end }}
         {{- if and $commerce (eq $key "catalog") }}
         - podSelector:

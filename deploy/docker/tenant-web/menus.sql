@@ -71,6 +71,7 @@ INSERT INTO menu_seed VALUES
   ('shared-ai-models', '模型管理', 'base-model', 'app-console', '/system/ai/models', 370, 1),
   ('shared-ai-providers', '供应商管理', 'shared-ai', 'app-console', '/system/ai/providers', 380, 1),
   ('shared-ai-agents', '智能体管理', 'shared-ai', 'app-console', '/system/ai/agents', 390, 1),
+  ('shared-ai-runs', '运行诊断', 'shared-ai', 'app-console', '/system/ai/runs', 395, 1),
   ('shared-ai-skills', '技能管理', 'shared-ai', 'app-console', '/system/ai/skills', 400, 1),
   ('shared-ai-workflows', '工作流管理', 'shared-ai', 'app-console', '/system/ai/workflows', 410, 1),
   ('base-knowledge', '知识库管理', 'base-knowledge', 'app-console', '/system/knowledge/libraries', 420, 1),
@@ -85,7 +86,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants')) OR menu IN ('shared-ai-models','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent')) OR menu IN ('shared-ai-models','shared-ai-runs','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -222,6 +223,18 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-inventory', 'manage', '/api.shared.inventory.SharedInventoryManagePlus/SaveStockGrant', '设置或撤销本租户员工的库点权限'),
   ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListSupplyBindings', '列出本库点的供货关系'),
   ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SaveSupplyBinding', '核实店、网点与货主后设置或停用供货'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/PrepareStockEvidence', '为本次到货或质检签发员工私有上传凭据'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/PreviewStockEvidence', '按原库点授权查看单据原件'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/ReceiveStock', '登记期初或实际到货'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/InspectReceipt', '分次检验待检到货或登记退供'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListReceipts', '查看本库到货记录及待检量'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListReceiptInspections', '查看一笔到货的历次质检和退供'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListBalances', '查看库点库存及销售限制'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/PreviewSafetyStock', '核对安全库存变更影响'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SetSafetyStock', '确认调整本库安全库存'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListMovements', '查看数量变动与来源'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/CheckStockDay', '按北京时间核对一个库存品的单日流水和账面数量'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/GetShopAvailability', '查询本店当前自提规格的可售摘要'),
   ('shared-catalog-scope', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListMyShopScopes', '查看本人店铺和原单授权范围'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants', '查看店铺员工授权'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant', '管理店铺员工授权'),
@@ -1060,6 +1073,17 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-ai-providers', 'manage', '/api.shared.ai.SharedAiManage/DelProvider', '批量删除供应商'),
   ('shared-ai-providers', 'manage', '/api.shared.ai.SharedAiManage/RestoreProvider', '恢复供应商归档'),
   ('shared-ai-providers', 'manage', '/api.shared.ai.SharedAiManagePlus/TestProvider', '测试供应商连通性与凭据配置'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/ListRuns', '查询运行摘要'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetRun', '查看运行详情'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/ListSteps', '查询运行步骤'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetEvidence', '查看步骤证据摘要'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/PrepareTrial', '预览隔离试验'),
+  ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/StartTrial', '开始隔离试验'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetTrial', '查看本人试验'),
+  ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/CancelRun', '取消本人试验'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/CompareRuns', '比较本人试验'),
+  ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/NominateSample', '提名合成样本'),
+  ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/ApplyCandidate', '写回受试草稿'),
   ('shared-ai-agents', 'read', '/api.shared.ai.SharedAiManagePlus/ListAgents', '分页查询本租户智能体摘要'),
   ('shared-ai-agents', 'read', '/api.shared.ai.SharedAiManage/DetailAgent', '获取Agent详情'),
   ('shared-ai-agents', 'read', '/api.shared.ai.SharedAiManage/ListAgentVersion', '获取Agent版本列表'),
@@ -1100,7 +1124,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-ai-agents', 'manage', '/api.shared.ai.SharedAiManage/RestoreAgent', '恢复Agent归档'),
   ('shared-ai-agents', 'manage', '/api.shared.ai.SharedAiManagePlus/PublishAgentPublication', '发布或更新智能体市场上架记录'),
   ('shared-ai-agents', 'manage', '/api.shared.ai.SharedAiManagePlus/UnpublishAgentPublication', '下架智能体市场发布记录'),
-  ('shared-ai-agents', 'manage', '/api.shared.ai.SharedAiManagePlus/DebugAgent', '调用智能体草稿调试对话'),
+  ('shared-ai-agents', 'manage', '/api.shared.ai.SharedAiManagePlus/DebugAgent', '使用隔离试验'),
   ('shared-ai-skills', 'read', '/api.shared.ai.SharedAiManage/ListSkill', '获取AI技能列表'),
   ('shared-ai-skills', 'read', '/api.shared.ai.SharedAiManage/DetailSkill', '获取AI技能详情'),
   ('shared-ai-skills', 'read', '/api.shared.ai.SharedAiManage/ListSkillVersion', '获取AI技能版本列表'),
@@ -1254,7 +1278,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
        CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants')) OR menu IN ('shared-ai-models','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent')) OR menu IN ('shared-ai-models','shared-ai-runs','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

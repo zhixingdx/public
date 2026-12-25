@@ -10625,7 +10625,7 @@ type MessageDetailReply struct {
 	// 执行状态
 	State string `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
 	// 供应商任务 ID
-	RunID string `protobuf:"bytes,8,opt,name=runID,proto3" json:"runID,omitempty"`
+	RemoteRunID string `protobuf:"bytes,8,opt,name=remoteRunID,proto3" json:"remoteRunID,omitempty"`
 	// 供应商消息 ID
 	RemoteMessageID string `protobuf:"bytes,9,opt,name=remoteMessageID,proto3" json:"remoteMessageID,omitempty"`
 	// 输入 Token 数
@@ -10735,9 +10735,9 @@ func (x *MessageDetailReply) GetState() string {
 	return ""
 }
 
-func (x *MessageDetailReply) GetRunID() string {
+func (x *MessageDetailReply) GetRemoteRunID() string {
 	if x != nil {
-		return x.RunID
+		return x.RemoteRunID
 	}
 	return ""
 }
@@ -22187,7 +22187,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x8a\x06\n" +
+	"\t_pageSize\"\x96\x06\n" +
 	"\x12MessageDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
 	"\x0econversationID\x18\x02 \x01(\tR\x0econversationID\x12\x16\n" +
@@ -22195,8 +22195,8 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\tmessageID\x18\x04 \x01(\tR\tmessageID\x12\x16\n" +
 	"\x06prompt\x18\x05 \x01(\tR\x06prompt\x12\x16\n" +
 	"\x06answer\x18\x06 \x01(\tR\x06answer\x12\x14\n" +
-	"\x05state\x18\a \x01(\tR\x05state\x12\x14\n" +
-	"\x05runID\x18\b \x01(\tR\x05runID\x12(\n" +
+	"\x05state\x18\a \x01(\tR\x05state\x12 \n" +
+	"\vremoteRunID\x18\b \x01(\tR\vremoteRunID\x12(\n" +
 	"\x0fremoteMessageID\x18\t \x01(\tR\x0fremoteMessageID\x12%\n" +
 	"\vinputTokens\x18\n" +
 	" \x01(\x03H\x00R\vinputTokens\x88\x01\x01\x12'\n" +

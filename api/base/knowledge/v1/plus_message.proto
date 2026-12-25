@@ -622,6 +622,38 @@ message EvidenceReply {
   string traceID = 6;
 }
 
+// 仅供智能体正式检索。正文仍只在本轮证据中，诊断只引用本次回复内已授权的排名。
+message AgentEvidenceReply {
+  EvidenceReply result = 1;
+  RetrievalDiagnostics diagnostics = 2;
+}
+
+message RetrievalDiagnostics {
+  // 去重后的实际问题数。按原请求首次出现顺序从 1 编号，与跨库轮换顺序无关。
+  uint32 queryCount = 1;
+  repeated RetrievalHit hits = 2;
+  repeated RetrievalCut cuts = 3;
+}
+
+message RetrievalHit {
+  uint32 finalRank = 1;
+  // local 按实际问题分路，combined_cloud 由云端合并检索，不推断分路命中。
+  string mode = 2;
+  repeated RetrievalRank laneRanks = 3;
+}
+
+message RetrievalRank {
+  uint32 queryIndex = 1;
+  uint32 rank = 2;
+}
+
+message RetrievalCut {
+  // query_limit、query_bytes、library_limit、cloud_truncated、cloud_limit、cloud_bytes、global_limit、global_bytes。
+  string reason = 1;
+  // 仅本地单路截断可定位问题，其他裁剪为 0。
+  uint32 queryIndex = 2;
+}
+
 message ServiceQuery {
   Consumer consumer = 1 [(buf.validate.field).required = true];
   EvidenceQuery query = 2 [(buf.validate.field).required = true];

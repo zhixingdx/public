@@ -3,7 +3,7 @@
 frontend:
   get: [public/app/byDomain, public/dictionary/options, public/object/content, public/view/content, public/view/entityContent]
 ai:
-  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list]
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail]
 
 approval: {}
 assessment:

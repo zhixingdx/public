@@ -30,6 +30,7 @@ const (
 	SharedCatalogManagePlus_CheckShopFinance_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/CheckShopFinance"
 	SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/ResolveCollectionSeller"
 	SharedCatalogManagePlus_ResolveOperatingScope_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOperatingScope"
+	SharedCatalogManagePlus_ResolveStockSupply_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/ResolveStockSupply"
 	SharedCatalogManagePlus_SetShopEnabled_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
 	SharedCatalogManagePlus_SaveCategory_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
 	SharedCatalogManagePlus_SetCategoryEnabled_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
@@ -95,6 +96,8 @@ type SharedCatalogManagePlusClient interface {
 	ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error)
 	// 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
 	ResolveOperatingScope(ctx context.Context, in *OperatingScopeRequest, opts ...grpc.CallOption) (*OperatingScopeReply, error)
+	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
+	ResolveStockSupply(ctx context.Context, in *StockSupplyRequest, opts ...grpc.CallOption) (*StockSupplyReply, error)
 	// 启用或停用店铺
 	SetShopEnabled(ctx context.Context, in *SetShopEnabledRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 保存商品类目
@@ -277,6 +280,16 @@ func (c *sharedCatalogManagePlusClient) ResolveOperatingScope(ctx context.Contex
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperatingScopeReply)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResolveOperatingScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ResolveStockSupply(ctx context.Context, in *StockSupplyRequest, opts ...grpc.CallOption) (*StockSupplyReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockSupplyReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResolveStockSupply_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -697,6 +710,8 @@ type SharedCatalogManagePlusServer interface {
 	ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error)
 	// 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
 	ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error)
+	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
+	ResolveStockSupply(context.Context, *StockSupplyRequest) (*StockSupplyReply, error)
 	// 启用或停用店铺
 	SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error)
 	// 保存商品类目
@@ -814,6 +829,9 @@ func (UnimplementedSharedCatalogManagePlusServer) ResolveCollectionSeller(contex
 }
 func (UnimplementedSharedCatalogManagePlusServer) ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveOperatingScope not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ResolveStockSupply(context.Context, *StockSupplyRequest) (*StockSupplyReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveStockSupply not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetShopEnabled not implemented")
@@ -1130,6 +1148,24 @@ func _SharedCatalogManagePlus_ResolveOperatingScope_Handler(srv interface{}, ctx
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).ResolveOperatingScope(ctx, req.(*OperatingScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ResolveStockSupply_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StockSupplyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ResolveStockSupply(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ResolveStockSupply_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ResolveStockSupply(ctx, req.(*StockSupplyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1882,6 +1918,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveOperatingScope",
 			Handler:    _SharedCatalogManagePlus_ResolveOperatingScope_Handler,
+		},
+		{
+			MethodName: "ResolveStockSupply",
+			Handler:    _SharedCatalogManagePlus_ResolveStockSupply_Handler,
 		},
 		{
 			MethodName: "SetShopEnabled",

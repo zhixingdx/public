@@ -262,6 +262,8 @@ service BaseKnowledgePortalPlus {
   rpc ReleaseReference(ReferenceKey) returns (ReferenceReceipt);
   // 仅内网 gRPC，shared-ai或shared-studio按本轮身份与范围检索。
   rpc SearchKnowledge(ServiceQuery) returns (EvidenceReply);
+  // 仅 shared-ai 的正式智能体检索。随本轮已授权证据返回分路诊断。
+  rpc SearchAgentEvidence(ServiceQuery) returns (AgentEvidenceReply);
   // 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
   rpc ReadKnowledgeNodes(ServiceQuery) returns (EvidenceReply);
   // 仅内网 gRPC，shared-ai按当前授权提取目录。

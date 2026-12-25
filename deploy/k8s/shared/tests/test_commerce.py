@@ -92,14 +92,19 @@ class CommerceChartTest(unittest.TestCase):
                     "serverNames": {"shared-fulfillment": "shared-fulfillment"},
                 })
 
-    def test_inventory_has_only_staff_listener_and_catalog_client(self):
+    def test_inventory_staff_and_trade_are_isolated(self):
         docs = objects(["catalog", "inventory"], commerce=None)
         server = config(docs, "catalog")["server"]["grpc"]["mtls"]
         self.assertEqual(server["clientCAFile"], "/run/service-secret/ca.crt")
         cfg = config(docs, "inventory")
-        self.assertNotIn("grpc", cfg["server"])
+        self.assertEqual(cfg["server"]["grpc"], {
+            "addr": "0.0.0.0:10119", "timeout": "10s",
+            "mtls": {"certFile": "/run/service-secret/service.crt", "keyFile": "/run/service-secret/service.key",
+                     "clientCAFile": "/run/service-secret/ca.crt"},
+        })
         self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
-        self.assertEqual(set(cfg["services"]), {"base-iam", "base-tenant", "base-audit", "base-subscription", "shared-catalog"})
+        self.assertEqual(set(cfg["services"]), {"base-iam", "base-tenant", "base-audit", "base-subscription", "base-static", "shared-catalog"})
+        self.assertEqual(cfg["services"]["base-static"], "base-static.core.svc.cluster.example:10004")
         self.assertEqual(cfg["services"]["shared-catalog"], "shared-catalog.sandbox-shared.svc.cluster.example:10116")
         self.assertEqual(cfg["extra"]["commerceTLS"], {
             "certFile": "/run/service-secret/catalog-client.crt",
@@ -108,11 +113,16 @@ class CommerceChartTest(unittest.TestCase):
             "serverNames": {"shared-catalog": "shared-catalog"},
         })
         self.assertEqual(docs["Service", "shared-inventory"]["spec"]["ports"],
-                         [{"name": "manage", "port": 11119, "targetPort": "manage"}])
+                         [{"name": "grpc", "port": 10119, "targetPort": "grpc"},
+                          {"name": "manage", "port": 11119, "targetPort": "manage"}])
         container, = docs["Deployment", "shared-inventory"]["spec"]["template"]["spec"]["containers"]
         for phase in ("startupProbe", "readinessProbe"):
-            self.assertEqual(container[phase]["tcpSocket"]["port"], "manage")
-        rule, = docs["NetworkPolicy", "shared-inventory-commerce-ingress"]["spec"]["ingress"]
+            self.assertEqual(container[phase]["tcpSocket"]["port"], "grpc")
+        self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"}, container["env"])
+        rule, internal = docs["NetworkPolicy", "shared-inventory-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual(internal, {"ports": [{"protocol": "TCP", "port": 10119}],
+                                    "from": [{"podSelector": {"matchLabels": {INSTANCE: "shop", APP: caller}}}
+                                             for caller in ("shared-trade", "shared-fulfillment")]})
         self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 11119}])
         self.assertEqual(set(rule["from"][0]), {"namespaceSelector"})
         for names in (["catalog", "inventory"], [*SERVICES, "inventory"]):

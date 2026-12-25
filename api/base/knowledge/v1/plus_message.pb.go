@@ -5714,6 +5714,287 @@ func (x *EvidenceReply) GetTraceID() string {
 	return ""
 }
 
+// 仅供智能体正式检索。正文仍只在本轮证据中，诊断只引用本次回复内已授权的排名。
+type AgentEvidenceReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *EvidenceReply         `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	Diagnostics   *RetrievalDiagnostics  `protobuf:"bytes,2,opt,name=diagnostics,proto3" json:"diagnostics,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentEvidenceReply) Reset() {
+	*x = AgentEvidenceReply{}
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentEvidenceReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentEvidenceReply) ProtoMessage() {}
+
+func (x *AgentEvidenceReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentEvidenceReply.ProtoReflect.Descriptor instead.
+func (*AgentEvidenceReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *AgentEvidenceReply) GetResult() *EvidenceReply {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *AgentEvidenceReply) GetDiagnostics() *RetrievalDiagnostics {
+	if x != nil {
+		return x.Diagnostics
+	}
+	return nil
+}
+
+type RetrievalDiagnostics struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 去重后的实际问题数。按原请求首次出现顺序从 1 编号，与跨库轮换顺序无关。
+	QueryCount    uint32          `protobuf:"varint,1,opt,name=queryCount,proto3" json:"queryCount,omitempty"`
+	Hits          []*RetrievalHit `protobuf:"bytes,2,rep,name=hits,proto3" json:"hits,omitempty"`
+	Cuts          []*RetrievalCut `protobuf:"bytes,3,rep,name=cuts,proto3" json:"cuts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetrievalDiagnostics) Reset() {
+	*x = RetrievalDiagnostics{}
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalDiagnostics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalDiagnostics) ProtoMessage() {}
+
+func (x *RetrievalDiagnostics) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalDiagnostics.ProtoReflect.Descriptor instead.
+func (*RetrievalDiagnostics) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *RetrievalDiagnostics) GetQueryCount() uint32 {
+	if x != nil {
+		return x.QueryCount
+	}
+	return 0
+}
+
+func (x *RetrievalDiagnostics) GetHits() []*RetrievalHit {
+	if x != nil {
+		return x.Hits
+	}
+	return nil
+}
+
+func (x *RetrievalDiagnostics) GetCuts() []*RetrievalCut {
+	if x != nil {
+		return x.Cuts
+	}
+	return nil
+}
+
+type RetrievalHit struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	FinalRank uint32                 `protobuf:"varint,1,opt,name=finalRank,proto3" json:"finalRank,omitempty"`
+	// local 按实际问题分路，combined_cloud 由云端合并检索，不推断分路命中。
+	Mode          string           `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
+	LaneRanks     []*RetrievalRank `protobuf:"bytes,3,rep,name=laneRanks,proto3" json:"laneRanks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetrievalHit) Reset() {
+	*x = RetrievalHit{}
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalHit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalHit) ProtoMessage() {}
+
+func (x *RetrievalHit) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalHit.ProtoReflect.Descriptor instead.
+func (*RetrievalHit) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *RetrievalHit) GetFinalRank() uint32 {
+	if x != nil {
+		return x.FinalRank
+	}
+	return 0
+}
+
+func (x *RetrievalHit) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *RetrievalHit) GetLaneRanks() []*RetrievalRank {
+	if x != nil {
+		return x.LaneRanks
+	}
+	return nil
+}
+
+type RetrievalRank struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	QueryIndex    uint32                 `protobuf:"varint,1,opt,name=queryIndex,proto3" json:"queryIndex,omitempty"`
+	Rank          uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetrievalRank) Reset() {
+	*x = RetrievalRank{}
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalRank) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalRank) ProtoMessage() {}
+
+func (x *RetrievalRank) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalRank.ProtoReflect.Descriptor instead.
+func (*RetrievalRank) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *RetrievalRank) GetQueryIndex() uint32 {
+	if x != nil {
+		return x.QueryIndex
+	}
+	return 0
+}
+
+func (x *RetrievalRank) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+type RetrievalCut struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// query_limit、query_bytes、library_limit、cloud_truncated、cloud_limit、cloud_bytes、global_limit、global_bytes。
+	Reason string `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	// 仅本地单路截断可定位问题，其他裁剪为 0。
+	QueryIndex    uint32 `protobuf:"varint,2,opt,name=queryIndex,proto3" json:"queryIndex,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetrievalCut) Reset() {
+	*x = RetrievalCut{}
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalCut) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalCut) ProtoMessage() {}
+
+func (x *RetrievalCut) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalCut.ProtoReflect.Descriptor instead.
+func (*RetrievalCut) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *RetrievalCut) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *RetrievalCut) GetQueryIndex() uint32 {
+	if x != nil {
+		return x.QueryIndex
+	}
+	return 0
+}
+
 type ServiceQuery struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Consumer *Consumer              `protobuf:"bytes,1,opt,name=consumer,proto3" json:"consumer,omitempty"`
@@ -5728,7 +6009,7 @@ type ServiceQuery struct {
 
 func (x *ServiceQuery) Reset() {
 	*x = ServiceQuery{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[72]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5740,7 +6021,7 @@ func (x *ServiceQuery) String() string {
 func (*ServiceQuery) ProtoMessage() {}
 
 func (x *ServiceQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[72]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5753,7 +6034,7 @@ func (x *ServiceQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServiceQuery.ProtoReflect.Descriptor instead.
 func (*ServiceQuery) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{72}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ServiceQuery) GetConsumer() *Consumer {
@@ -5796,7 +6077,7 @@ type ServiceCatalogRequest struct {
 
 func (x *ServiceCatalogRequest) Reset() {
 	*x = ServiceCatalogRequest{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[73]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5808,7 +6089,7 @@ func (x *ServiceCatalogRequest) String() string {
 func (*ServiceCatalogRequest) ProtoMessage() {}
 
 func (x *ServiceCatalogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[73]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5821,7 +6102,7 @@ func (x *ServiceCatalogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServiceCatalogRequest.ProtoReflect.Descriptor instead.
 func (*ServiceCatalogRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{73}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ServiceCatalogRequest) GetConsumer() *Consumer {
@@ -5871,7 +6152,7 @@ type JobView struct {
 
 func (x *JobView) Reset() {
 	*x = JobView{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[74]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5883,7 +6164,7 @@ func (x *JobView) String() string {
 func (*JobView) ProtoMessage() {}
 
 func (x *JobView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[74]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5896,7 +6177,7 @@ func (x *JobView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobView.ProtoReflect.Descriptor instead.
 func (*JobView) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{74}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *JobView) GetId() string {
@@ -5983,7 +6264,7 @@ type StageView struct {
 
 func (x *StageView) Reset() {
 	*x = StageView{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[75]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5995,7 +6276,7 @@ func (x *StageView) String() string {
 func (*StageView) ProtoMessage() {}
 
 func (x *StageView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[75]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6008,7 +6289,7 @@ func (x *StageView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageView.ProtoReflect.Descriptor instead.
 func (*StageView) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{75}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *StageView) GetStep() string {
@@ -6066,7 +6347,7 @@ type JobRequest struct {
 
 func (x *JobRequest) Reset() {
 	*x = JobRequest{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[76]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6078,7 +6359,7 @@ func (x *JobRequest) String() string {
 func (*JobRequest) ProtoMessage() {}
 
 func (x *JobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[76]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6091,7 +6372,7 @@ func (x *JobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobRequest.ProtoReflect.Descriptor instead.
 func (*JobRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{76}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *JobRequest) GetTenantID() string {
@@ -6139,7 +6420,7 @@ type JobRows struct {
 
 func (x *JobRows) Reset() {
 	*x = JobRows{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[77]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6151,7 +6432,7 @@ func (x *JobRows) String() string {
 func (*JobRows) ProtoMessage() {}
 
 func (x *JobRows) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[77]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6164,7 +6445,7 @@ func (x *JobRows) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobRows.ProtoReflect.Descriptor instead.
 func (*JobRows) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{77}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *JobRows) GetData() []*JobView {
@@ -6200,7 +6481,7 @@ type BuildOptions struct {
 
 func (x *BuildOptions) Reset() {
 	*x = BuildOptions{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[78]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6212,7 +6493,7 @@ func (x *BuildOptions) String() string {
 func (*BuildOptions) ProtoMessage() {}
 
 func (x *BuildOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[78]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6225,7 +6506,7 @@ func (x *BuildOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildOptions.ProtoReflect.Descriptor instead.
 func (*BuildOptions) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{78}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *BuildOptions) GetFormats() []string {
@@ -6320,7 +6601,7 @@ type QueryOptions struct {
 
 func (x *QueryOptions) Reset() {
 	*x = QueryOptions{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[79]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6332,7 +6613,7 @@ func (x *QueryOptions) String() string {
 func (*QueryOptions) ProtoMessage() {}
 
 func (x *QueryOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[79]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6345,7 +6626,7 @@ func (x *QueryOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryOptions.ProtoReflect.Descriptor instead.
 func (*QueryOptions) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{79}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *QueryOptions) GetMode() string {
@@ -6413,7 +6694,7 @@ type StrategySpec struct {
 
 func (x *StrategySpec) Reset() {
 	*x = StrategySpec{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[80]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6425,7 +6706,7 @@ func (x *StrategySpec) String() string {
 func (*StrategySpec) ProtoMessage() {}
 
 func (x *StrategySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[80]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6438,7 +6719,7 @@ func (x *StrategySpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategySpec.ProtoReflect.Descriptor instead.
 func (*StrategySpec) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{80}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *StrategySpec) GetId() string {
@@ -6513,7 +6794,7 @@ type StrategyDraft struct {
 
 func (x *StrategyDraft) Reset() {
 	*x = StrategyDraft{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[81]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6525,7 +6806,7 @@ func (x *StrategyDraft) String() string {
 func (*StrategyDraft) ProtoMessage() {}
 
 func (x *StrategyDraft) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[81]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6538,7 +6819,7 @@ func (x *StrategyDraft) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyDraft.ProtoReflect.Descriptor instead.
 func (*StrategyDraft) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{81}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *StrategyDraft) GetSpec() *StrategySpec {
@@ -6569,7 +6850,7 @@ type StrategyView struct {
 
 func (x *StrategyView) Reset() {
 	*x = StrategyView{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[82]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6581,7 +6862,7 @@ func (x *StrategyView) String() string {
 func (*StrategyView) ProtoMessage() {}
 
 func (x *StrategyView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[82]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6594,7 +6875,7 @@ func (x *StrategyView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyView.ProtoReflect.Descriptor instead.
 func (*StrategyView) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{82}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *StrategyView) GetSpec() *StrategySpec {
@@ -6649,7 +6930,7 @@ type StrategyRows struct {
 
 func (x *StrategyRows) Reset() {
 	*x = StrategyRows{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[83]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6661,7 +6942,7 @@ func (x *StrategyRows) String() string {
 func (*StrategyRows) ProtoMessage() {}
 
 func (x *StrategyRows) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[83]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6674,7 +6955,7 @@ func (x *StrategyRows) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyRows.ProtoReflect.Descriptor instead.
 func (*StrategyRows) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{83}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *StrategyRows) GetData() []*StrategyView {
@@ -6707,7 +6988,7 @@ type ModelSpec struct {
 
 func (x *ModelSpec) Reset() {
 	*x = ModelSpec{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[84]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6719,7 +7000,7 @@ func (x *ModelSpec) String() string {
 func (*ModelSpec) ProtoMessage() {}
 
 func (x *ModelSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[84]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6732,7 +7013,7 @@ func (x *ModelSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelSpec.ProtoReflect.Descriptor instead.
 func (*ModelSpec) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{84}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ModelSpec) GetId() string {
@@ -6801,7 +7082,7 @@ type RegisterModelRequest struct {
 
 func (x *RegisterModelRequest) Reset() {
 	*x = RegisterModelRequest{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[85]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6813,7 +7094,7 @@ func (x *RegisterModelRequest) String() string {
 func (*RegisterModelRequest) ProtoMessage() {}
 
 func (x *RegisterModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[85]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6826,7 +7107,7 @@ func (x *RegisterModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterModelRequest.ProtoReflect.Descriptor instead.
 func (*RegisterModelRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{85}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *RegisterModelRequest) GetSpec() *ModelSpec {
@@ -6854,7 +7135,7 @@ type ModelView struct {
 
 func (x *ModelView) Reset() {
 	*x = ModelView{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[86]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6866,7 +7147,7 @@ func (x *ModelView) String() string {
 func (*ModelView) ProtoMessage() {}
 
 func (x *ModelView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[86]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6879,7 +7160,7 @@ func (x *ModelView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelView.ProtoReflect.Descriptor instead.
 func (*ModelView) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{86}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ModelView) GetSpec() *ModelSpec {
@@ -6913,7 +7194,7 @@ type ModelRows struct {
 
 func (x *ModelRows) Reset() {
 	*x = ModelRows{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[87]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6925,7 +7206,7 @@ func (x *ModelRows) String() string {
 func (*ModelRows) ProtoMessage() {}
 
 func (x *ModelRows) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[87]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6938,7 +7219,7 @@ func (x *ModelRows) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelRows.ProtoReflect.Descriptor instead.
 func (*ModelRows) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{87}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ModelRows) GetData() []*ModelView {
@@ -6966,7 +7247,7 @@ type SetDefaultRequest struct {
 
 func (x *SetDefaultRequest) Reset() {
 	*x = SetDefaultRequest{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[88]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6978,7 +7259,7 @@ func (x *SetDefaultRequest) String() string {
 func (*SetDefaultRequest) ProtoMessage() {}
 
 func (x *SetDefaultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[88]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6991,7 +7272,7 @@ func (x *SetDefaultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDefaultRequest.ProtoReflect.Descriptor instead.
 func (*SetDefaultRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{88}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *SetDefaultRequest) GetKind() string {
@@ -7026,7 +7307,7 @@ type ConfigSwitchRequest struct {
 
 func (x *ConfigSwitchRequest) Reset() {
 	*x = ConfigSwitchRequest{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[89]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7038,7 +7319,7 @@ func (x *ConfigSwitchRequest) String() string {
 func (*ConfigSwitchRequest) ProtoMessage() {}
 
 func (x *ConfigSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[89]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7051,7 +7332,7 @@ func (x *ConfigSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigSwitchRequest.ProtoReflect.Descriptor instead.
 func (*ConfigSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{89}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ConfigSwitchRequest) GetId() string {
@@ -7084,7 +7365,7 @@ type ConfigKey struct {
 
 func (x *ConfigKey) Reset() {
 	*x = ConfigKey{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[90]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7096,7 +7377,7 @@ func (x *ConfigKey) String() string {
 func (*ConfigKey) ProtoMessage() {}
 
 func (x *ConfigKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[90]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7109,7 +7390,7 @@ func (x *ConfigKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigKey.ProtoReflect.Descriptor instead.
 func (*ConfigKey) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{90}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ConfigKey) GetId() string {
@@ -7133,7 +7414,7 @@ type CatalogOption struct {
 
 func (x *CatalogOption) Reset() {
 	*x = CatalogOption{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[91]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7145,7 +7426,7 @@ func (x *CatalogOption) String() string {
 func (*CatalogOption) ProtoMessage() {}
 
 func (x *CatalogOption) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[91]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7158,7 +7439,7 @@ func (x *CatalogOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogOption.ProtoReflect.Descriptor instead.
 func (*CatalogOption) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{91}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *CatalogOption) GetId() string {
@@ -7213,7 +7494,7 @@ type CatalogOptions struct {
 
 func (x *CatalogOptions) Reset() {
 	*x = CatalogOptions{}
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[92]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7225,7 +7506,7 @@ func (x *CatalogOptions) String() string {
 func (*CatalogOptions) ProtoMessage() {}
 
 func (x *CatalogOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[92]
+	mi := &file_base_knowledge_v1_plus_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7238,7 +7519,7 @@ func (x *CatalogOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogOptions.ProtoReflect.Descriptor instead.
 func (*CatalogOptions) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{92}
+	return file_base_knowledge_v1_plus_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *CatalogOptions) GetData() []*CatalogOption {
@@ -7773,7 +8054,30 @@ const file_base_knowledge_v1_plus_message_proto_rawDesc = "" +
 	"\bcoverage\x18\x03 \x01(\tR\bcoverage\x12\x1c\n" +
 	"\ttruncated\x18\x04 \x01(\bR\ttruncated\x120\n" +
 	"\x13missingCapabilities\x18\x05 \x03(\tR\x13missingCapabilities\x12\x18\n" +
-	"\atraceID\x18\x06 \x01(\tR\atraceID\"\xe8\x01\n" +
+	"\atraceID\x18\x06 \x01(\tR\atraceID\"\x9b\x01\n" +
+	"\x12AgentEvidenceReply\x129\n" +
+	"\x06result\x18\x01 \x01(\v2!.api.base.knowledge.EvidenceReplyR\x06result\x12J\n" +
+	"\vdiagnostics\x18\x02 \x01(\v2(.api.base.knowledge.RetrievalDiagnosticsR\vdiagnostics\"\xa2\x01\n" +
+	"\x14RetrievalDiagnostics\x12\x1e\n" +
+	"\n" +
+	"queryCount\x18\x01 \x01(\rR\n" +
+	"queryCount\x124\n" +
+	"\x04hits\x18\x02 \x03(\v2 .api.base.knowledge.RetrievalHitR\x04hits\x124\n" +
+	"\x04cuts\x18\x03 \x03(\v2 .api.base.knowledge.RetrievalCutR\x04cuts\"\x81\x01\n" +
+	"\fRetrievalHit\x12\x1c\n" +
+	"\tfinalRank\x18\x01 \x01(\rR\tfinalRank\x12\x12\n" +
+	"\x04mode\x18\x02 \x01(\tR\x04mode\x12?\n" +
+	"\tlaneRanks\x18\x03 \x03(\v2!.api.base.knowledge.RetrievalRankR\tlaneRanks\"C\n" +
+	"\rRetrievalRank\x12\x1e\n" +
+	"\n" +
+	"queryIndex\x18\x01 \x01(\rR\n" +
+	"queryIndex\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\"F\n" +
+	"\fRetrievalCut\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"queryIndex\x18\x02 \x01(\rR\n" +
+	"queryIndex\"\xe8\x01\n" +
 	"\fServiceQuery\x12@\n" +
 	"\bconsumer\x18\x01 \x01(\v2\x1c.api.base.knowledge.ConsumerB\x06\xbaH\x03\xc8\x01\x01R\bconsumer\x12?\n" +
 	"\x05query\x18\x02 \x01(\v2!.api.base.knowledge.EvidenceQueryB\x06\xbaH\x03\xc8\x01\x01R\x05query\x121\n" +
@@ -7913,7 +8217,7 @@ func file_base_knowledge_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_knowledge_v1_plus_message_proto_rawDescData
 }
 
-var file_base_knowledge_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 93)
+var file_base_knowledge_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 98)
 var file_base_knowledge_v1_plus_message_proto_goTypes = []any{
 	(*LibraryRef)(nil),              // 0: api.base.knowledge.LibraryRef
 	(*EditionRef)(nil),              // 1: api.base.knowledge.EditionRef
@@ -7987,29 +8291,34 @@ var file_base_knowledge_v1_plus_message_proto_goTypes = []any{
 	(*Evidence)(nil),                // 69: api.base.knowledge.Evidence
 	(*EvidenceQuery)(nil),           // 70: api.base.knowledge.EvidenceQuery
 	(*EvidenceReply)(nil),           // 71: api.base.knowledge.EvidenceReply
-	(*ServiceQuery)(nil),            // 72: api.base.knowledge.ServiceQuery
-	(*ServiceCatalogRequest)(nil),   // 73: api.base.knowledge.ServiceCatalogRequest
-	(*JobView)(nil),                 // 74: api.base.knowledge.JobView
-	(*StageView)(nil),               // 75: api.base.knowledge.StageView
-	(*JobRequest)(nil),              // 76: api.base.knowledge.JobRequest
-	(*JobRows)(nil),                 // 77: api.base.knowledge.JobRows
-	(*BuildOptions)(nil),            // 78: api.base.knowledge.BuildOptions
-	(*QueryOptions)(nil),            // 79: api.base.knowledge.QueryOptions
-	(*StrategySpec)(nil),            // 80: api.base.knowledge.StrategySpec
-	(*StrategyDraft)(nil),           // 81: api.base.knowledge.StrategyDraft
-	(*StrategyView)(nil),            // 82: api.base.knowledge.StrategyView
-	(*StrategyRows)(nil),            // 83: api.base.knowledge.StrategyRows
-	(*ModelSpec)(nil),               // 84: api.base.knowledge.ModelSpec
-	(*RegisterModelRequest)(nil),    // 85: api.base.knowledge.RegisterModelRequest
-	(*ModelView)(nil),               // 86: api.base.knowledge.ModelView
-	(*ModelRows)(nil),               // 87: api.base.knowledge.ModelRows
-	(*SetDefaultRequest)(nil),       // 88: api.base.knowledge.SetDefaultRequest
-	(*ConfigSwitchRequest)(nil),     // 89: api.base.knowledge.ConfigSwitchRequest
-	(*ConfigKey)(nil),               // 90: api.base.knowledge.ConfigKey
-	(*CatalogOption)(nil),           // 91: api.base.knowledge.CatalogOption
-	(*CatalogOptions)(nil),          // 92: api.base.knowledge.CatalogOptions
-	(*structpb.Struct)(nil),         // 93: google.protobuf.Struct
-	(*v1.BizCall)(nil),              // 94: api.apicommon.BizCall
+	(*AgentEvidenceReply)(nil),      // 72: api.base.knowledge.AgentEvidenceReply
+	(*RetrievalDiagnostics)(nil),    // 73: api.base.knowledge.RetrievalDiagnostics
+	(*RetrievalHit)(nil),            // 74: api.base.knowledge.RetrievalHit
+	(*RetrievalRank)(nil),           // 75: api.base.knowledge.RetrievalRank
+	(*RetrievalCut)(nil),            // 76: api.base.knowledge.RetrievalCut
+	(*ServiceQuery)(nil),            // 77: api.base.knowledge.ServiceQuery
+	(*ServiceCatalogRequest)(nil),   // 78: api.base.knowledge.ServiceCatalogRequest
+	(*JobView)(nil),                 // 79: api.base.knowledge.JobView
+	(*StageView)(nil),               // 80: api.base.knowledge.StageView
+	(*JobRequest)(nil),              // 81: api.base.knowledge.JobRequest
+	(*JobRows)(nil),                 // 82: api.base.knowledge.JobRows
+	(*BuildOptions)(nil),            // 83: api.base.knowledge.BuildOptions
+	(*QueryOptions)(nil),            // 84: api.base.knowledge.QueryOptions
+	(*StrategySpec)(nil),            // 85: api.base.knowledge.StrategySpec
+	(*StrategyDraft)(nil),           // 86: api.base.knowledge.StrategyDraft
+	(*StrategyView)(nil),            // 87: api.base.knowledge.StrategyView
+	(*StrategyRows)(nil),            // 88: api.base.knowledge.StrategyRows
+	(*ModelSpec)(nil),               // 89: api.base.knowledge.ModelSpec
+	(*RegisterModelRequest)(nil),    // 90: api.base.knowledge.RegisterModelRequest
+	(*ModelView)(nil),               // 91: api.base.knowledge.ModelView
+	(*ModelRows)(nil),               // 92: api.base.knowledge.ModelRows
+	(*SetDefaultRequest)(nil),       // 93: api.base.knowledge.SetDefaultRequest
+	(*ConfigSwitchRequest)(nil),     // 94: api.base.knowledge.ConfigSwitchRequest
+	(*ConfigKey)(nil),               // 95: api.base.knowledge.ConfigKey
+	(*CatalogOption)(nil),           // 96: api.base.knowledge.CatalogOption
+	(*CatalogOptions)(nil),          // 97: api.base.knowledge.CatalogOptions
+	(*structpb.Struct)(nil),         // 98: google.protobuf.Struct
+	(*v1.BizCall)(nil),              // 99: api.apicommon.BizCall
 }
 var file_base_knowledge_v1_plus_message_proto_depIdxs = []int32{
 	0,   // 0: api.base.knowledge.LibrarySummary.ref:type_name -> api.base.knowledge.LibraryRef
@@ -8048,20 +8357,20 @@ var file_base_knowledge_v1_plus_message_proto_depIdxs = []int32{
 	4,   // 33: api.base.knowledge.TemplateView.audience:type_name -> api.base.knowledge.Audience
 	28,  // 34: api.base.knowledge.TemplateRows.data:type_name -> api.base.knowledge.TemplateView
 	2,   // 35: api.base.knowledge.ConfigCommand.guard:type_name -> api.base.knowledge.WriteGuard
-	93,  // 36: api.base.knowledge.DocDraft.metadata:type_name -> google.protobuf.Struct
+	98,  // 36: api.base.knowledge.DocDraft.metadata:type_name -> google.protobuf.Struct
 	35,  // 37: api.base.knowledge.DocDraft.override:type_name -> api.base.knowledge.ProcessingOptions
 	2,   // 38: api.base.knowledge.DocDraft.guard:type_name -> api.base.knowledge.WriteGuard
 	2,   // 39: api.base.knowledge.DocCommand.guard:type_name -> api.base.knowledge.WriteGuard
 	1,   // 40: api.base.knowledge.DocView.draft:type_name -> api.base.knowledge.EditionRef
 	1,   // 41: api.base.knowledge.DocView.published:type_name -> api.base.knowledge.EditionRef
 	5,   // 42: api.base.knowledge.DocView.schema:type_name -> api.base.knowledge.SchemaRef
-	93,  // 43: api.base.knowledge.DocView.metadata:type_name -> google.protobuf.Struct
+	98,  // 43: api.base.knowledge.DocView.metadata:type_name -> google.protobuf.Struct
 	35,  // 44: api.base.knowledge.DocView.override:type_name -> api.base.knowledge.ProcessingOptions
 	3,   // 45: api.base.knowledge.BrowseDocsRequest.page:type_name -> api.base.knowledge.CatalogPage
 	37,  // 46: api.base.knowledge.DocRows.data:type_name -> api.base.knowledge.DocView
 	0,   // 47: api.base.knowledge.DocReadRequest.library:type_name -> api.base.knowledge.LibraryRef
 	2,   // 48: api.base.knowledge.KnowledgePackage.guard:type_name -> api.base.knowledge.WriteGuard
-	93,  // 49: api.base.knowledge.ConnectionPolicy.driverOptions:type_name -> google.protobuf.Struct
+	98,  // 49: api.base.knowledge.ConnectionPolicy.driverOptions:type_name -> google.protobuf.Struct
 	45,  // 50: api.base.knowledge.ConnectionDraft.account:type_name -> api.base.knowledge.ProviderAccount
 	46,  // 51: api.base.knowledge.ConnectionDraft.policy:type_name -> api.base.knowledge.ConnectionPolicy
 	2,   // 52: api.base.knowledge.ConnectionDraft.guard:type_name -> api.base.knowledge.WriteGuard
@@ -8082,14 +8391,14 @@ var file_base_knowledge_v1_plus_message_proto_depIdxs = []int32{
 	53,  // 67: api.base.knowledge.BindingPlan.targets:type_name -> api.base.knowledge.Destination
 	0,   // 68: api.base.knowledge.ReferenceKey.library:type_name -> api.base.knowledge.LibraryRef
 	58,  // 69: api.base.knowledge.ReferenceKey.consumer:type_name -> api.base.knowledge.Consumer
-	94,  // 70: api.base.knowledge.SourceRevision.source:type_name -> api.apicommon.BizCall
-	94,  // 71: api.base.knowledge.BusinessLibrary.library:type_name -> api.apicommon.BizCall
-	94,  // 72: api.base.knowledge.BusinessSource.library:type_name -> api.apicommon.BizCall
+	99,  // 70: api.base.knowledge.SourceRevision.source:type_name -> api.apicommon.BizCall
+	99,  // 71: api.base.knowledge.BusinessLibrary.library:type_name -> api.apicommon.BizCall
+	99,  // 72: api.base.knowledge.BusinessSource.library:type_name -> api.apicommon.BizCall
 	61,  // 73: api.base.knowledge.BusinessSource.source:type_name -> api.base.knowledge.SourceRevision
 	61,  // 74: api.base.knowledge.RuntimeReceipt.source:type_name -> api.base.knowledge.SourceRevision
 	61,  // 75: api.base.knowledge.QueryScope.sources:type_name -> api.base.knowledge.SourceRevision
 	0,   // 76: api.base.knowledge.LibrarySelection.library:type_name -> api.base.knowledge.LibraryRef
-	94,  // 77: api.base.knowledge.LibrarySelection.business:type_name -> api.apicommon.BizCall
+	99,  // 77: api.base.knowledge.LibrarySelection.business:type_name -> api.apicommon.BizCall
 	65,  // 78: api.base.knowledge.LibrarySelection.scope:type_name -> api.base.knowledge.QueryScope
 	0,   // 79: api.base.knowledge.Citation.library:type_name -> api.base.knowledge.LibraryRef
 	61,  // 80: api.base.knowledge.Citation.source:type_name -> api.base.knowledge.SourceRevision
@@ -8097,34 +8406,39 @@ var file_base_knowledge_v1_plus_message_proto_depIdxs = []int32{
 	68,  // 82: api.base.knowledge.Evidence.citation:type_name -> api.base.knowledge.Citation
 	66,  // 83: api.base.knowledge.EvidenceQuery.selections:type_name -> api.base.knowledge.LibrarySelection
 	68,  // 84: api.base.knowledge.EvidenceQuery.citations:type_name -> api.base.knowledge.Citation
-	93,  // 85: api.base.knowledge.EvidenceQuery.metadataFilter:type_name -> google.protobuf.Struct
+	98,  // 85: api.base.knowledge.EvidenceQuery.metadataFilter:type_name -> google.protobuf.Struct
 	69,  // 86: api.base.knowledge.EvidenceReply.data:type_name -> api.base.knowledge.Evidence
-	58,  // 87: api.base.knowledge.ServiceQuery.consumer:type_name -> api.base.knowledge.Consumer
-	70,  // 88: api.base.knowledge.ServiceQuery.query:type_name -> api.base.knowledge.EvidenceQuery
-	58,  // 89: api.base.knowledge.ServiceCatalogRequest.consumer:type_name -> api.base.knowledge.Consumer
-	3,   // 90: api.base.knowledge.ServiceCatalogRequest.page:type_name -> api.base.knowledge.CatalogPage
-	0,   // 91: api.base.knowledge.ServiceCatalogRequest.libraries:type_name -> api.base.knowledge.LibraryRef
-	75,  // 92: api.base.knowledge.JobView.stages:type_name -> api.base.knowledge.StageView
-	3,   // 93: api.base.knowledge.JobRequest.page:type_name -> api.base.knowledge.CatalogPage
-	74,  // 94: api.base.knowledge.JobRows.data:type_name -> api.base.knowledge.JobView
-	78,  // 95: api.base.knowledge.StrategySpec.build:type_name -> api.base.knowledge.BuildOptions
-	79,  // 96: api.base.knowledge.StrategySpec.query:type_name -> api.base.knowledge.QueryOptions
-	80,  // 97: api.base.knowledge.StrategyDraft.spec:type_name -> api.base.knowledge.StrategySpec
-	2,   // 98: api.base.knowledge.StrategyDraft.guard:type_name -> api.base.knowledge.WriteGuard
-	80,  // 99: api.base.knowledge.StrategyView.spec:type_name -> api.base.knowledge.StrategySpec
-	1,   // 100: api.base.knowledge.StrategyView.draft:type_name -> api.base.knowledge.EditionRef
-	1,   // 101: api.base.knowledge.StrategyView.published:type_name -> api.base.knowledge.EditionRef
-	1,   // 102: api.base.knowledge.StrategyView.history:type_name -> api.base.knowledge.EditionRef
-	82,  // 103: api.base.knowledge.StrategyRows.data:type_name -> api.base.knowledge.StrategyView
-	84,  // 104: api.base.knowledge.RegisterModelRequest.spec:type_name -> api.base.knowledge.ModelSpec
-	84,  // 105: api.base.knowledge.ModelView.spec:type_name -> api.base.knowledge.ModelSpec
-	86,  // 106: api.base.knowledge.ModelRows.data:type_name -> api.base.knowledge.ModelView
-	91,  // 107: api.base.knowledge.CatalogOptions.data:type_name -> api.base.knowledge.CatalogOption
-	108, // [108:108] is the sub-list for method output_type
-	108, // [108:108] is the sub-list for method input_type
-	108, // [108:108] is the sub-list for extension type_name
-	108, // [108:108] is the sub-list for extension extendee
-	0,   // [0:108] is the sub-list for field type_name
+	71,  // 87: api.base.knowledge.AgentEvidenceReply.result:type_name -> api.base.knowledge.EvidenceReply
+	73,  // 88: api.base.knowledge.AgentEvidenceReply.diagnostics:type_name -> api.base.knowledge.RetrievalDiagnostics
+	74,  // 89: api.base.knowledge.RetrievalDiagnostics.hits:type_name -> api.base.knowledge.RetrievalHit
+	76,  // 90: api.base.knowledge.RetrievalDiagnostics.cuts:type_name -> api.base.knowledge.RetrievalCut
+	75,  // 91: api.base.knowledge.RetrievalHit.laneRanks:type_name -> api.base.knowledge.RetrievalRank
+	58,  // 92: api.base.knowledge.ServiceQuery.consumer:type_name -> api.base.knowledge.Consumer
+	70,  // 93: api.base.knowledge.ServiceQuery.query:type_name -> api.base.knowledge.EvidenceQuery
+	58,  // 94: api.base.knowledge.ServiceCatalogRequest.consumer:type_name -> api.base.knowledge.Consumer
+	3,   // 95: api.base.knowledge.ServiceCatalogRequest.page:type_name -> api.base.knowledge.CatalogPage
+	0,   // 96: api.base.knowledge.ServiceCatalogRequest.libraries:type_name -> api.base.knowledge.LibraryRef
+	80,  // 97: api.base.knowledge.JobView.stages:type_name -> api.base.knowledge.StageView
+	3,   // 98: api.base.knowledge.JobRequest.page:type_name -> api.base.knowledge.CatalogPage
+	79,  // 99: api.base.knowledge.JobRows.data:type_name -> api.base.knowledge.JobView
+	83,  // 100: api.base.knowledge.StrategySpec.build:type_name -> api.base.knowledge.BuildOptions
+	84,  // 101: api.base.knowledge.StrategySpec.query:type_name -> api.base.knowledge.QueryOptions
+	85,  // 102: api.base.knowledge.StrategyDraft.spec:type_name -> api.base.knowledge.StrategySpec
+	2,   // 103: api.base.knowledge.StrategyDraft.guard:type_name -> api.base.knowledge.WriteGuard
+	85,  // 104: api.base.knowledge.StrategyView.spec:type_name -> api.base.knowledge.StrategySpec
+	1,   // 105: api.base.knowledge.StrategyView.draft:type_name -> api.base.knowledge.EditionRef
+	1,   // 106: api.base.knowledge.StrategyView.published:type_name -> api.base.knowledge.EditionRef
+	1,   // 107: api.base.knowledge.StrategyView.history:type_name -> api.base.knowledge.EditionRef
+	87,  // 108: api.base.knowledge.StrategyRows.data:type_name -> api.base.knowledge.StrategyView
+	89,  // 109: api.base.knowledge.RegisterModelRequest.spec:type_name -> api.base.knowledge.ModelSpec
+	89,  // 110: api.base.knowledge.ModelView.spec:type_name -> api.base.knowledge.ModelSpec
+	91,  // 111: api.base.knowledge.ModelRows.data:type_name -> api.base.knowledge.ModelView
+	96,  // 112: api.base.knowledge.CatalogOptions.data:type_name -> api.base.knowledge.CatalogOption
+	113, // [113:113] is the sub-list for method output_type
+	113, // [113:113] is the sub-list for method input_type
+	113, // [113:113] is the sub-list for extension type_name
+	113, // [113:113] is the sub-list for extension extendee
+	0,   // [0:113] is the sub-list for field type_name
 }
 
 func init() { file_base_knowledge_v1_plus_message_proto_init() }
@@ -8142,7 +8456,7 @@ func file_base_knowledge_v1_plus_message_proto_init() {
 	}
 	file_base_knowledge_v1_plus_message_proto_msgTypes[67].OneofWrappers = []any{}
 	file_base_knowledge_v1_plus_message_proto_msgTypes[70].OneofWrappers = []any{}
-	file_base_knowledge_v1_plus_message_proto_msgTypes[80].OneofWrappers = []any{
+	file_base_knowledge_v1_plus_message_proto_msgTypes[85].OneofWrappers = []any{
 		(*StrategySpec_Build)(nil),
 		(*StrategySpec_Query)(nil),
 	}
@@ -8152,7 +8466,7 @@ func file_base_knowledge_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_knowledge_v1_plus_message_proto_rawDesc), len(file_base_knowledge_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   93,
+			NumMessages:   98,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -85,6 +85,7 @@ const (
 	BaseKnowledgePortalPlus_ConfirmReference_FullMethodName        = "/api.base.knowledge.BaseKnowledgePortalPlus/ConfirmReference"
 	BaseKnowledgePortalPlus_ReleaseReference_FullMethodName        = "/api.base.knowledge.BaseKnowledgePortalPlus/ReleaseReference"
 	BaseKnowledgePortalPlus_SearchKnowledge_FullMethodName         = "/api.base.knowledge.BaseKnowledgePortalPlus/SearchKnowledge"
+	BaseKnowledgePortalPlus_SearchAgentEvidence_FullMethodName     = "/api.base.knowledge.BaseKnowledgePortalPlus/SearchAgentEvidence"
 	BaseKnowledgePortalPlus_ReadKnowledgeNodes_FullMethodName      = "/api.base.knowledge.BaseKnowledgePortalPlus/ReadKnowledgeNodes"
 	BaseKnowledgePortalPlus_GetKnowledgeOutline_FullMethodName     = "/api.base.knowledge.BaseKnowledgePortalPlus/GetKnowledgeOutline"
 	BaseKnowledgePortalPlus_CheckEvidence_FullMethodName           = "/api.base.knowledge.BaseKnowledgePortalPlus/CheckEvidence"
@@ -233,6 +234,8 @@ type BaseKnowledgePortalPlusClient interface {
 	ReleaseReference(ctx context.Context, in *ReferenceKey, opts ...grpc.CallOption) (*ReferenceReceipt, error)
 	// 仅内网 gRPC，shared-ai或shared-studio按本轮身份与范围检索。
 	SearchKnowledge(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
+	// 仅 shared-ai 的正式智能体检索。随本轮已授权证据返回分路诊断。
+	SearchAgentEvidence(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*AgentEvidenceReply, error)
 	// 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
 	ReadKnowledgeNodes(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-ai按当前授权提取目录。
@@ -913,6 +916,16 @@ func (c *baseKnowledgePortalPlusClient) SearchKnowledge(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *baseKnowledgePortalPlusClient) SearchAgentEvidence(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*AgentEvidenceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentEvidenceReply)
+	err := c.cc.Invoke(ctx, BaseKnowledgePortalPlus_SearchAgentEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseKnowledgePortalPlusClient) ReadKnowledgeNodes(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvidenceReply)
@@ -1149,6 +1162,8 @@ type BaseKnowledgePortalPlusServer interface {
 	ReleaseReference(context.Context, *ReferenceKey) (*ReferenceReceipt, error)
 	// 仅内网 gRPC，shared-ai或shared-studio按本轮身份与范围检索。
 	SearchKnowledge(context.Context, *ServiceQuery) (*EvidenceReply, error)
+	// 仅 shared-ai 的正式智能体检索。随本轮已授权证据返回分路诊断。
+	SearchAgentEvidence(context.Context, *ServiceQuery) (*AgentEvidenceReply, error)
 	// 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
 	ReadKnowledgeNodes(context.Context, *ServiceQuery) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-ai按当前授权提取目录。
@@ -1373,6 +1388,9 @@ func (UnimplementedBaseKnowledgePortalPlusServer) ReleaseReference(context.Conte
 }
 func (UnimplementedBaseKnowledgePortalPlusServer) SearchKnowledge(context.Context, *ServiceQuery) (*EvidenceReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchKnowledge not implemented")
+}
+func (UnimplementedBaseKnowledgePortalPlusServer) SearchAgentEvidence(context.Context, *ServiceQuery) (*AgentEvidenceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SearchAgentEvidence not implemented")
 }
 func (UnimplementedBaseKnowledgePortalPlusServer) ReadKnowledgeNodes(context.Context, *ServiceQuery) (*EvidenceReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadKnowledgeNodes not implemented")
@@ -2596,6 +2614,24 @@ func _BaseKnowledgePortalPlus_SearchKnowledge_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseKnowledgePortalPlus_SearchAgentEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ServiceQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseKnowledgePortalPlusServer).SearchAgentEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseKnowledgePortalPlus_SearchAgentEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseKnowledgePortalPlusServer).SearchAgentEvidence(ctx, req.(*ServiceQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseKnowledgePortalPlus_ReadKnowledgeNodes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ServiceQuery)
 	if err := dec(in); err != nil {
@@ -3042,6 +3078,10 @@ var BaseKnowledgePortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchKnowledge",
 			Handler:    _BaseKnowledgePortalPlus_SearchKnowledge_Handler,
+		},
+		{
+			MethodName: "SearchAgentEvidence",
+			Handler:    _BaseKnowledgePortalPlus_SearchAgentEvidence_Handler,
 		},
 		{
 			MethodName: "ReadKnowledgeNodes",

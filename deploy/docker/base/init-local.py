@@ -6,7 +6,8 @@ import os
 import re
 from pathlib import Path
 from workflow_tls import (prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
-                          prepare_trade_tls, prepare_inventory_tls, prepare_fulfillment_tls, prepare_subscription_tls)
+                          prepare_trade_tls, prepare_inventory_tls, prepare_stock_server_tls,
+                          prepare_fulfillment_tls, prepare_subscription_tls)
 import secrets
 import shutil
 import subprocess
@@ -390,6 +391,8 @@ def initialize_extended(target, extended_services=EXTENDED_SERVICES):
         prepare_trade_tls(target)
         prepare_inventory_tls(target)
         prepare_subscription_tls(target)
+    if "shared-inventory" in extended_services:
+        prepare_stock_server_tls(target)
     if "shared-fulfillment" in extended_services or "shared-trade" in extended_services:
         prepare_fulfillment_tls(target)
     if extended.exists():

@@ -146,7 +146,7 @@ message SaveStockGrantRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 3, unique: true, items: {string: {in: ["read", "configure", "supply"]}}}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 5, unique: true, items: {string: {in: ["read", "configure", "supply", "receive", "inspect"]}}}];
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
 }
 
@@ -185,4 +185,557 @@ message SaveSupplyBindingRequest {
   string scopeRevision = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   bool enabled = 6;
   int64 expectedRevision = 7 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+// 凭证绑定原文件及本次业务内容。图片或 PDF，最大 8 MiB。
+message StockEvidenceFile {
+  string fileName = 1 [(buf.validate.field).string = {min_len:1,max_bytes:255}];
+  string contentType = 2 [(buf.validate.field).string = {in:["image/png","image/jpeg","application/pdf"]}];
+  int64 sizeBytes = 3 [(buf.validate.field).int64 = {gt:0,lte:8388608}];
+  string sha256 = 4 [(buf.validate.field).string = {pattern:"^[a-f0-9]{64}$"}];
+}
+
+message StockEvidenceSubmission {
+  StockEvidenceFile file = 1;
+  string uploadID = 2 [(buf.validate.field).string = {pattern:"^[a-f0-9]{64}$"}];
+  string temporaryURL = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:2048}];
+}
+
+// 有效期为 Unix 毫秒，业务请求只填临时引用和绑定号。
+message StockEvidenceUpload {
+  string uploadID = 1;
+  string uploadURL = 2;
+  string temporaryURL = 3;
+  int64 expiresAt = 4;
+}
+
+message StockEvidencePreview {
+  string url = 1;
+  int64 expiresAt = 2;
+}
+
+// 同一销方按来源单、行和到货分次去重。良品与待检量之和为实收量。
+message StockReceiptInput {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  string stockUnit = 3 [(buf.validate.field).string = {min_len: 1, max_len: 16}];
+  string sourceType = 4 [(buf.validate.field).string = {in:["opening","inbound"]}];
+  string sourceID = 5 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string sourceLineID = 6 [(buf.validate.field).string = {min_len:1,max_len:63}];
+  string occurrence = 7 [(buf.validate.field).string = {min_len:1,max_len:63}];
+  int64 goodQty = 8 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+  int64 pendingQty = 9 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+}
+
+// 仅处理原到货行仍在隔离的部分。退供数量以实际退还证据为准。
+message ReceiptInspectionInput {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string receiptID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64 = {gte: 1}];
+  string occurrence = 4 [(buf.validate.field).string = {min_len:1,max_len:63}];
+  int64 goodQty = 5 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+  int64 damagedQty = 6 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+  int64 sentBackQty = 7 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+}
+
+// 必须且仅可选择到货或质检一项，commandID 与正式提交相同。
+message PrepareStockEvidenceRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  StockReceiptInput receipt = 2;
+  ReceiptInspectionInput inspection = 3;
+  StockEvidenceFile file = 4;
+}
+
+message PreviewStockEvidenceRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string documentType = 2 [(buf.validate.field).string = {in:["receipt","inspection"]}];
+  string documentID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+}
+
+message ReceiveStockRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  StockReceiptInput receipt = 2;
+  StockEvidenceSubmission evidence = 3;
+}
+
+message InspectReceiptRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  ReceiptInspectionInput inspection = 2;
+  StockEvidenceSubmission evidence = 3;
+}
+
+// goodQty 和 pendingQty 保留首次收货数量，remainingQty 为尚待检验数量。时间为 Unix 秒。
+message StockReceiptView {
+  string receiptID = 1;
+  string stockLocationID = 2;
+  string stockItemID = 3;
+  string stockUnit = 4;
+  string sourceType = 5;
+  string sourceID = 6;
+  string sourceLineID = 7;
+  string occurrence = 8;
+  int64 goodQty = 9;
+  int64 pendingQty = 10;
+  int64 remainingQty = 11;
+  int64 inspectedGood = 12;
+  int64 inspectedDamaged = 13;
+  int64 sentBack = 14;
+  int64 revision = 15;
+  string staffID = 16;
+  int64 recordedAt = 17;
+}
+
+message ListReceiptsRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,63}$"}];
+  bool pendingOnly = 3;
+  string cursor = 4 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 5 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message StockReceiptPage {
+  repeated StockReceiptView data = 1;
+  string nextCursor = 2;
+}
+
+message ReceiptInspectionView {
+  string inspectionID = 1;
+  string receiptID = 2;
+  string stockLocationID = 3;
+  string stockItemID = 4;
+  string stockUnit = 5;
+  string occurrence = 6;
+  int64 goodQty = 7;
+  int64 damagedQty = 8;
+  int64 sentBackQty = 9;
+  int64 remainingQty = 10;
+  int64 revision = 11;
+  string staffID = 12;
+  int64 recordedAt = 13;
+}
+
+message ListReceiptInspectionsRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string receiptID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string cursor = 3 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message ReceiptInspectionPage {
+  repeated ReceiptInspectionView data = 1;
+  string nextCursor = 2;
+}
+
+// 实物分良品、隔离、不良。held 为未付锁定，committed 为已确认待出，restricted 为疑似短缺限制量。
+message StockAmounts {
+  int64 good = 1;
+  int64 isolated = 2;
+  int64 damaged = 3;
+  int64 held = 4;
+  int64 committed = 5;
+  int64 safety = 6;
+  int64 restricted = 7;
+}
+
+// 可售量不包含安全量和受限量，品或库停用时为零。
+message StockBalanceView {
+  string balanceID = 1;
+  string stockLocationID = 2;
+  string stockItemID = 3;
+  string stockUnit = 4;
+  string itemName = 5;
+  StockAmounts amounts = 6;
+  int64 onHand = 7;
+  int64 available = 8;
+  int64 shortage = 9;
+  bool enabled = 10;
+  int64 revision = 11;
+  int64 updatedAt = 12;
+}
+
+message ListBalancesRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,63}$"}];
+  string cursor = 3 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message StockBalancePage {
+  repeated StockBalanceView data = 1;
+  string nextCursor = 2;
+}
+
+message PreviewSafetyStockRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  int64 safety = 3 [(buf.validate.field).int64 = {gte:0,lte:9000000000000000}];
+}
+
+// 供货范围按本库已启用关系计数，不包含其他店订单明细。
+message SafetyPreview {
+  string stockUnit = 1;
+  int64 previous = 2;
+  int64 safety = 3;
+  int64 availableBefore = 4;
+  int64 availableAfter = 5;
+  int64 enabledBindings = 6;
+  int64 revision = 7;
+  string impactRevision = 8;
+}
+
+message SetSafetyStockRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  int64 safety = 4 [(buf.validate.field).int64 = {gte:0,lte:9000000000000000}];
+  int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
+  string impactRevision = 6 [(buf.validate.field).string = {pattern:"^[a-f0-9]{64}$"}];
+}
+
+// 每个变动使用该库点和库存品的单调修订号。delta 为有符号变动，after 为期末分桶。
+message StockMovementView {
+  string movementID = 1;
+  string stockLocationID = 2;
+  string stockItemID = 3;
+  string stockUnit = 4;
+  string action = 5;
+  string sourceID = 6;
+  string sourceLineID = 7;
+  string occurrence = 8;
+  string documentID = 9;
+  StockAmounts delta = 10;
+  StockAmounts after = 11;
+  int64 revision = 12;
+  string staffID = 13;
+  int64 recordedAt = 14;
+  string businessDay = 15;
+  // 服务发起的动作保留调用方，staffID 为空。
+  string callerService = 16;
+}
+
+message ListMovementsRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,63}$"}];
+  string fromDay = 3 [(buf.validate.field).string = {pattern:"^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"}];
+  string throughDay = 4 [(buf.validate.field).string = {pattern:"^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"}];
+  string cursor = 5 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message StockMovementPage {
+  repeated StockMovementView data = 1;
+  string nextCursor = 2;
+}
+
+message CheckStockDayRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  string businessDay = 4 [(buf.validate.field).string = {pattern:"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
+}
+
+// 按业务日和核对时点留存结果，发现差异不直接调账。
+message StockDayCheck {
+  string checkID = 1;
+  string stockLocationID = 2;
+  string stockItemID = 3;
+  string stockUnit = 4;
+  string businessDay = 5;
+  StockAmounts opening = 6;
+  StockAmounts change = 7;
+  StockAmounts closing = 8;
+  int64 lineCount = 9;
+  int64 throughRevision = 10;
+  int64 checkedAt = 11;
+  bool matches = 12;
+  string detail = 13;
+}
+
+// 省略店点时分页列出本人可查店点，选定一个店点后只返回该点可售规格。
+message GetShopAvailabilityRequest {
+  string shopID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  string locationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  string cursor = 3 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message ShopStockPoint {
+  string shopID = 1;
+  string shopName = 2;
+  string locationID = 3;
+  string locationName = 4;
+}
+
+// 按销售单位及本次限购数显示，不含实物分桶和其他门店信息。
+message ShopStockView {
+  string listingID = 1;
+  string skuID = 2;
+  string skuCode = 3;
+  string title = 4;
+  string salesUnit = 5;
+  int32 availableQty = 6;
+}
+
+message ShopAvailabilityPage {
+  repeated ShopStockPoint points = 1;
+  repeated ShopStockView data = 2;
+  string nextCursor = 3;
+}
+
+// 下列内部消息仅供交易服务通过双向证书调用。所有时间为 Unix 秒，截止均不含该秒。
+// 首次购买的行从 1 开始，售后补发可以引用原订单行的连续子区间。
+message StockDemand {
+  string allocationID = 1;
+  string orderLineID = 2;
+  int32 first = 3;
+  int32 last = 4;
+  string listingID = 5;
+  string productVersionID = 6;
+  string skuID = 7;
+  string stockItemID = 8;
+  string stockUnit = 9;
+  int32 stockQuantity = 10;
+  int64 stockRevision = 11;
+}
+
+// 由交易从已核准的同店同点订单取得，供货库点只能由库存中心选定。
+message StockDestination {
+  string shopID = 1;
+  string locationID = 2;
+  string sellerPartyID = 3;
+  int64 sellerPartyRevision = 4;
+  string sellerBindingID = 5;
+  int64 sellerBindingRevision = 6;
+}
+
+message StockSupplyRoute {
+  string shopLocationID = 1;
+  int64 shopLocationRevision = 2;
+  string supplyBindingID = 3;
+  int64 supplyRevision = 4;
+  string stockLocationID = 5;
+  int64 stockLocationRevision = 6;
+}
+
+// 同一库存品的各销售规格合并计量，不回传仓内分桶和其他店铺。
+message StockNeed {
+  string stockItemID = 1;
+  string stockUnit = 2;
+  int64 requested = 3;
+  int64 missing = 4;
+}
+
+message GetAvailabilityRequest {
+  string tenantID = 1;
+  string realm = 2;
+  StockDestination destination = 3;
+  repeated StockDemand lines = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+message GetAvailabilityReply {
+  bool available = 1;
+  string reason = 2;
+  int64 checkedAt = 3;
+  StockSupplyRoute route = 4;
+  repeated StockNeed needs = 5;
+  int64 saleUntil = 6;
+}
+
+// 同一订单的正常销售只建一份承诺。售后补发按售后决议另建分配。
+// reservationKey 为交易在远程调用前已保存的稳定业务号。
+message ReservationSource {
+  string orderID = 1;
+  string reservationKey = 2;
+  StockDestination destination = 3;
+  string replacementDecisionID = 4;
+}
+
+// 款项路径 paid、免付路径 exempt 或同品补发 replacement。先完成预留才可开放结清。
+// prepareUntil 为资源准备截止，businessUntil 为已告知买家的更早截止（0 为无）。
+// 保障覆盖整个准备期、待付窗口和查关余量。免付没有待付截止。
+message ReserveRequest {
+  string tenantID = 1;
+  string realm = 2;
+  string commandID = 3;
+  ReservationSource source = 4;
+  StockSupplyRoute route = 5;
+  repeated StockDemand lines = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  string settlement = 7;
+  int64 confirmedAt = 8;
+  int64 prepareUntil = 9;
+  int64 businessUntil = 10;
+  int32 paySeconds = 11;
+  int32 checkSeconds = 12;
+  // 补发必须提供原交付凭据和原款结清依据。
+  string originalDeliveryID = 13;
+  string originalSettlementID = 14;
+}
+
+// 连续件序以原销售单位计数，动作号指向库存内的原始回执。
+message StockShare {
+  int32 first = 1;
+  int32 last = 2;
+  string state = 3;
+  string actionID = 4;
+}
+
+message StockShares {
+  repeated StockShare data = 1;
+}
+
+message AllocationView {
+  StockDemand demand = 1;
+  int32 heldQty = 2;
+  int32 committedQty = 3;
+  int32 releasedQty = 4;
+  int32 shippedQty = 5;
+  repeated StockShare shares = 6;
+}
+
+message ReservationView {
+  ReservationSource source = 1;
+  string reservationID = 2;
+  string state = 3;
+  string reason = 4;
+  int64 revision = 5;
+  StockSupplyRoute route = 6;
+  string settlement = 7;
+  int64 payUntil = 8;
+  int64 checkAt = 9;
+  bool needsReview = 10;
+  repeated AllocationView lines = 11;
+  // 由流水的 documentID 追溯本次库存动作，动作号按分配件序保留。
+  string reserveActionID = 12;
+}
+
+// 重试返回原动作和当时的修订，并附当前承诺。重放已释放的预留不会重新占用。
+message ReservationResult {
+  string actionID = 1;
+  int64 appliedRevision = 2;
+  ReservationView current = 3;
+}
+
+message ReserveReply { ReservationResult result = 1; }
+
+message GetReservationRequest {
+  string tenantID = 1;
+  string realm = 2;
+  ReservationSource source = 3;
+}
+
+message GetReservationReply { ReservationView current = 1; }
+
+message AllocationRange {
+  string allocationID = 1;
+  int32 first = 2;
+  int32 last = 3;
+}
+
+// 交易提交同一结清事实。付款发生在约定截止前，允许事后查证和迟到提交。
+// 核对期限过后未收到结论仍然占用库存。
+message CommitRequest {
+  string tenantID = 1;
+  string realm = 2;
+  string commandID = 3;
+  ReservationSource source = 4;
+  int64 expectedRevision = 5;
+  repeated AllocationRange ranges = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  string settlement = 7;
+  string proofID = 8;
+  int64 settledAt = 9;
+  int64 payUntil = 10;
+}
+
+message CommitReply { ReservationResult result = 1; }
+
+// 预留前整笔终止须带原业务号。已确认待出只允许凭未派发或履约已取消证明分件释放。
+// reason 为 neverOpened、closedUnpaid、sealed、neverDispatched 或 cancelled。
+message ReleaseRequest {
+  string tenantID = 1;
+  string realm = 2;
+  string commandID = 3;
+  ReservationSource source = 4;
+  int64 expectedRevision = 5;
+  bool whole = 6;
+  repeated AllocationRange ranges = 7 [(buf.validate.field).repeated = {max_items: 50}];
+  string reason = 8;
+  string proofID = 9;
+}
+
+message ReleaseReply { ReservationResult result = 1; }
+
+// 该发运动作的整批原始内容。发运与封闭使用同一业务号及同一份完整件序。
+// 这里的授权来自交易和履约。凭证核销、交接与顾客实际交付由履约记录。
+message ShipmentPlan {
+  ReservationSource source = 1;
+  string stockLocationID = 2;
+  string shipmentKey = 3;
+  string fulfillmentID = 4;
+  string authorizationID = 5;
+  string batchID = 6;
+  repeated AllocationRange ranges = 7 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+message ShipRequest {
+  string tenantID = 1;
+  string realm = 2;
+  string commandID = 3;
+  ShipmentPlan shipment = 4;
+}
+
+message CloseShipmentRequest {
+  string tenantID = 1;
+  string realm = 2;
+  string commandID = 3;
+  ShipmentPlan shipment = 4;
+  string cancellationID = 5;
+  string stopProofID = 6;
+  repeated AllocationRange cancelled = 7 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+message ShipmentMovement {
+  string movementID = 1;
+  string stockItemID = 2;
+  string stockUnit = 3;
+  int64 shipped = 4;
+  int64 revision = 5;
+}
+
+// shipped 表示已出库，closed 表示原动作永久禁止出库。关闭不增加任何可售量。
+// 只有已出库才返回实物流水，actionID 指向原始出库或封闭动作的内部回执。
+message ShipmentView {
+  string shipmentID = 1;
+  ShipmentPlan shipment = 2;
+  string state = 3;
+  string actionID = 4;
+  int64 recordedAt = 5;
+  int64 reservationRevision = 6;
+  repeated ShipmentMovement movements = 7;
+  repeated AllocationRange cancelled = 8;
+  string cancellationID = 9;
+}
+
+message ShipReply { ShipmentView result = 1; }
+message CloseShipmentReply { ShipmentView result = 1; }
+
+// 按原业务号或已知库存发运单号查询同一原单。每项仅提供一个标识。
+message MovementReference {
+  string shipmentKey = 1;
+  string shipmentID = 2;
+}
+
+message GetMovementRequest {
+  string tenantID = 1;
+  string realm = 2;
+  ReservationSource source = 3;
+  repeated MovementReference refs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+// 按请求顺序返回。未查到时 found 为 false，不能据此认定未出库。
+message MovementLookup {
+  bool found = 1;
+  ShipmentView result = 2;
+}
+message GetMovementReply {
+  repeated MovementLookup data = 1;
 }

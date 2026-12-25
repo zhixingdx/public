@@ -8,11 +8,11 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-static-usage|base-subscription-overview|shared-ai-models|shared-ai-agents|project-settings|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-trade|trade-finance|payment-partner)$/ &&
+  $2 ~ /^(base-static-usage|base-subscription-overview|shared-ai-models|shared-ai-agents|shared-ai-runs|project-settings|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-trade|trade-finance|payment-partner)$/ &&
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
-    if ($2 == "shared-ai-agents" && rpc[3] !~ /^(ListAgentGrants|UpsertAgentGrant)$/) next
+    if ($2 == "shared-ai-agents" && rpc[3] !~ /^(ListAgentGrants|UpsertAgentGrant|DebugAgent)$/) next
     if ($2 !~ /^(base-subscription-overview|base-static-usage|shared-catalog-scope|shared-inventory-items)$/) policy = policy "-" rpc[3]
     print $2 "\t" $4 "\t" policy "\t" $6 "\t" $8
   }
@@ -25,12 +25,16 @@ awk -F"'" '
 | 服务概览 `base-subscription-overview` | 已登录员工可通过 [`CurrentTerm`](../../../../backend/base/subscription/README.md) 读取本单位期限，免操作权限校验。查看资源包另需 `ListResourcePacks`。 |
 | 订阅采购 `personal-subscription` | 买方选购、报价、下单、付款及售后按操作分配。续期复用采购流程。 |
 | 模型管理 `shared-ai-models` | 读取余额需 `MyCreditBalance`，翻译测试单独授予 `TranslateText`。按职责授予模型配置、凭据轮换、归档、恢复、发布、试用或平台资源消费明细。 |
-| 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。上方命令仅列出这两项。 |
+| 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。隔离试验要求单独授予 `shared-ai-agents-manage-DebugAgent`。上方命令只列出这三项。 |
 | 项目管理 `project-settings` | 使用 `ListProgressAgents` 查询进展起草可选智能体，实际起草仍核验项目业务权限。 |
-| 智能体广场 `personal-agents` | 个人菜单按员工会话与上架可见范围访问。成员另用成员站 Portal。 |
+| 运行诊断 `shared-ai-runs` | 分别授予 `ListRuns`、`GetRun`、`ListSteps`、`GetEvidence`。菜单与智能体维护权独立。员工只能查当前单位治理范围内的摘要，证据每次读取均需来源授权。 |
+| 隔离试验 `shared-ai-runs` | 准备、查询、比较分别授予 `PrepareTrial`、`GetTrial`、`CompareRuns`。开始、取消、提名、写回分别授予 `StartTrial`、`CancelRun`、`NominateSample`、`ApplyCandidate`。所有动作同时要求 `DebugAgent`。启动试验需同时授予准备和查询权限，取消、比较、提名、写回均需查询权限。从原运行分叉另需 `GetRun`、`ListSteps`，复用资料须获 `GetEvidence` 并按来源复核。指定智能体另需 `DetailAgent`，写回还需 `EditAgentDraft` 且受试版本未变。只改草稿，不自动发布。 |
+| 智能体广场 `personal-agents` | 个人菜单按员工会话与上架可见范围访问。`GetMyRun` 按已登录本人和来源可见性校验，免单独机构动作。成员另用成员站 Portal。 |
 | 商品目录 `shared-catalog` | 官方店套餐草稿需 `ListShopSubscriptionPlans`、`SaveSubscriptionDraft`。门店整款选版依次使用 `ListSelectableProductVersions`、`PreviewShopProductChange`、`ApplyShopProductChange`。复售另授 `ResumeShopProduct`。上传按对应草稿权限核验。主体核准、销方绑定、发布、定价和上下架分别按职责授予。店铺授权管理员另需 `ListShopGrants`、`SetShopGrant` |
 | 库存品查询 `shared-inventory-items` | 无页面。`shared-inventory-items-read` 仅授 `ListStockItems`，可用于目录挑选实物对应的品号，不开放库点和数量信息。 |
 | 库存管理 `shared-inventory` | 登记或启停库存品用 `SaveStockItem`。按 `ListSupplyOptions` 选择店铺网点后开仓，另授 `CreateStockLocation`。`ListGrantLocations`、`ListStockGrants` 和 `SaveStockGrant` 独立管理库点授权。查询本人库点、配置、查供货关系与配置供货分别授 `ListStockLocations`、`SaveStockLocation`、`ListSupplyBindings`、`SaveSupplyBinding`，还须满足库点与目录授权。 |
+| 库存数量账 `shared-inventory` | `ListStockLocations` 与库点查看权提供选库入口。分开授予 `ListBalances`、`ListReceipts`、`ListReceiptInspections`、`ListMovements` 和 `CheckStockDay`。查原件另授 `PreviewStockEvidence`。收货授 `PrepareStockEvidence`、`ReceiveStock` 与库点 `receive`，选品还需品号查询。质检或退供授 `PrepareStockEvidence`、`InspectReceipt` 和库点 `inspect`。安全库存授 `PreviewSafetyStock`、`SetSafetyStock` 和库点 `configure`。 |
+| 店铺可售量 `shared-inventory` | `GetShopAvailability` 与目录 `stockRead` 允许店员按获权店点查本次可购上限，无需仓管授权。 |
 | 本人店铺和原单范围 `shared-catalog-scope` | 无页面。办理销售、复核、收款配置或店铺财务时，须给租户和对应员工角色授予 `shared-catalog-scope-read`，仅含 `ListMyShopScopes`。无需开通商品目录管理页面。商户总账另行授权 |
 | 收款管理 `payment-partner` | 查看商户与进度用 `ListMyPartners`。微信进件另授 `RefreshPartnerApplication`、`UploadPartnerImage`、`SubmitPartnerApplication`。支付宝授权另授 `StartAlipayAuthorization`、`RefreshAlipayAuthorization`。申请解约用 `RequestPartnerExit`。查看和调整商户单人退款限额分别授予 `GetRefundLimit`、`SetRefundLimit`。商户总账授权管理员另需 `GetMerchantGrant`、`SetMerchantGrant` |
 | 销售订单 `shared-trade` | 启停交易用 `GetShopGate`、`SetShopGate`。按支付方式查看与绑定店铺商户用 `GetShopCollection`、`SetShopCollection`。订单与售后查询用 `ListSalesOrders`、`GetSalesOrder`、`ListAfterSales`、`GetSalesAfterSale`。订阅客服试算和代录用 `PreviewSalesSubscriptionRefund`、`RecordSubscriptionRefund`，复核与特批分别用 `ReviewSubscriptionRefund`、`ApproveSubscriptionException` |
