@@ -623,11 +623,13 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-catalog:${OIPIVOT_TAG:-dev}
     depends_on:
+      base-static: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
       base-tenant: {condition: service_started}
       shared-member: {condition: service_started}
     volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/shared-catalog.storage.yaml:/etc/oipivot/catalog/zz.storage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-catalog/config.yaml:/etc/oipivot/catalog/zz.local.yaml:ro
   shared-fulfillment:
     <<: *service

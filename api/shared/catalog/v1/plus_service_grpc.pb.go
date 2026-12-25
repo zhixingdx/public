@@ -8,6 +8,7 @@ package catalog
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -19,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedCatalogManagePlus_UploadCredential_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/UploadCredential"
 	SharedCatalogManagePlus_CreateShop_FullMethodName                    = "/api.shared.catalog.SharedCatalogManagePlus/CreateShop"
 	SharedCatalogManagePlus_ListManagedShops_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
 	SharedCatalogManagePlus_ListShopGrants_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants"
@@ -47,12 +49,31 @@ const (
 	SharedCatalogManagePlus_ListVisibleSubscriptionOffers_FullMethodName = "/api.shared.catalog.SharedCatalogManagePlus/ListVisibleSubscriptionOffers"
 	SharedCatalogManagePlus_ResolveSubscriptionOffer_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/ResolveSubscriptionOffer"
 	SharedCatalogManagePlus_ResolveOffers_FullMethodName                 = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOffers"
+	SharedCatalogManagePlus_ReviewSellerParty_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/ReviewSellerParty"
+	SharedCatalogManagePlus_BindShopSeller_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/BindShopSeller"
+	SharedCatalogManagePlus_ListSellerParties_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/ListSellerParties"
+	SharedCatalogManagePlus_ListShopSellers_FullMethodName               = "/api.shared.catalog.SharedCatalogManagePlus/ListShopSellers"
+	SharedCatalogManagePlus_SaveLocation_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SaveLocation"
+	SharedCatalogManagePlus_ListLocations_FullMethodName                 = "/api.shared.catalog.SharedCatalogManagePlus/ListLocations"
+	SharedCatalogManagePlus_BindLocation_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/BindLocation"
+	SharedCatalogManagePlus_ListMyOperatingLocations_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/ListMyOperatingLocations"
+	SharedCatalogManagePlus_SaveShopGroup_FullMethodName                 = "/api.shared.catalog.SharedCatalogManagePlus/SaveShopGroup"
+	SharedCatalogManagePlus_SetShopGroupItems_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/SetShopGroupItems"
+	SharedCatalogManagePlus_ListShopGroups_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/ListShopGroups"
+	SharedCatalogManagePlus_StopProductVersion_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/StopProductVersion"
+	SharedCatalogManagePlus_ReleaseProductVersion_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/ReleaseProductVersion"
+	SharedCatalogManagePlus_ListSelectableProductVersions_FullMethodName = "/api.shared.catalog.SharedCatalogManagePlus/ListSelectableProductVersions"
+	SharedCatalogManagePlus_PreviewShopProductChange_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/PreviewShopProductChange"
+	SharedCatalogManagePlus_ApplyShopProductChange_FullMethodName        = "/api.shared.catalog.SharedCatalogManagePlus/ApplyShopProductChange"
+	SharedCatalogManagePlus_ResumeShopProduct_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/ResumeShopProduct"
 )
 
 // SharedCatalogManagePlusClient is the client API for SharedCatalogManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedCatalogManagePlusClient interface {
+	// 依据商品草稿编辑权限签发私有临时图片上传凭证
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 登记停用店铺
 	CreateShop(ctx context.Context, in *CreateShopRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 查看获准店铺
@@ -109,6 +130,40 @@ type SharedCatalogManagePlusClient interface {
 	ResolveSubscriptionOffer(ctx context.Context, in *ResolveSubscriptionOfferRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error)
 	// 仅限内网 shared-trade 按受信买方身份批量核价
 	ResolveOffers(ctx context.Context, in *ResolveOffersRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error)
+	// 核准或停用租户销售主体
+	ReviewSellerParty(ctx context.Context, in *ReviewSellerPartyRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 为店铺绑定核准销售主体
+	BindShopSeller(ctx context.Context, in *BindShopSellerRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 查阅租户销售主体
+	ListSellerParties(ctx context.Context, in *ListSellerPartiesRequest, opts ...grpc.CallOption) (*SellerPartyPage, error)
+	// 查阅店铺销售主体绑定
+	ListShopSellers(ctx context.Context, in *ListShopSellersRequest, opts ...grpc.CallOption) (*ShopSellerPage, error)
+	// 维护租户经营网点
+	SaveLocation(ctx context.Context, in *SaveLocationRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 查阅租户经营网点
+	ListLocations(ctx context.Context, in *ListLocationsRequest, opts ...grpc.CallOption) (*LocationPage, error)
+	// 设置本店网点关联
+	BindLocation(ctx context.Context, in *BindLocationRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 查看获授权的经营网点
+	ListMyOperatingLocations(ctx context.Context, in *ListMyOperatingLocationsRequest, opts ...grpc.CallOption) (*LocationPage, error)
+	// 维护本店商品分组
+	SaveShopGroup(ctx context.Context, in *SaveShopGroupRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 设置本店分组内的商品
+	SetShopGroupItems(ctx context.Context, in *SetShopGroupItemsRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 列出本店商品分组
+	ListShopGroups(ctx context.Context, in *ListShopGroupsRequest, opts ...grpc.CallOption) (*ShopGroupPage, error)
+	// 紧急停止指定商品版本销售
+	StopProductVersion(ctx context.Context, in *StopProductVersionRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 解除指定商品版本禁售
+	ReleaseProductVersion(ctx context.Context, in *ReleaseProductVersionRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 查阅本店可选商品发布版
+	ListSelectableProductVersions(ctx context.Context, in *ListSelectableProductVersionsRequest, opts ...grpc.CallOption) (*VersionPage, error)
+	// 预览整款选版或复售差异
+	PreviewShopProductChange(ctx context.Context, in *PreviewShopProductChangeRequest, opts ...grpc.CallOption) (*ShopProductChange, error)
+	// 确认本店整款选版
+	ApplyShopProductChange(ctx context.Context, in *ApplyShopProductChangeRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 核实本店商品后复售
+	ResumeShopProduct(ctx context.Context, in *ResumeShopProductRequest, opts ...grpc.CallOption) (*CommandResult, error)
 }
 
 type sharedCatalogManagePlusClient struct {
@@ -117,6 +172,16 @@ type sharedCatalogManagePlusClient struct {
 
 func NewSharedCatalogManagePlusClient(cc grpc.ClientConnInterface) SharedCatalogManagePlusClient {
 	return &sharedCatalogManagePlusClient{cc}
+}
+
+func (c *sharedCatalogManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedCatalogManagePlusClient) CreateShop(ctx context.Context, in *CreateShopRequest, opts ...grpc.CallOption) (*CommandResult, error) {
@@ -399,10 +464,182 @@ func (c *sharedCatalogManagePlusClient) ResolveOffers(ctx context.Context, in *R
 	return out, nil
 }
 
+func (c *sharedCatalogManagePlusClient) ReviewSellerParty(ctx context.Context, in *ReviewSellerPartyRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ReviewSellerParty_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) BindShopSeller(ctx context.Context, in *BindShopSellerRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_BindShopSeller_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListSellerParties(ctx context.Context, in *ListSellerPartiesRequest, opts ...grpc.CallOption) (*SellerPartyPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SellerPartyPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListSellerParties_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListShopSellers(ctx context.Context, in *ListShopSellersRequest, opts ...grpc.CallOption) (*ShopSellerPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopSellerPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListShopSellers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) SaveLocation(ctx context.Context, in *SaveLocationRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_SaveLocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListLocations(ctx context.Context, in *ListLocationsRequest, opts ...grpc.CallOption) (*LocationPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LocationPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListLocations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) BindLocation(ctx context.Context, in *BindLocationRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_BindLocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListMyOperatingLocations(ctx context.Context, in *ListMyOperatingLocationsRequest, opts ...grpc.CallOption) (*LocationPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LocationPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListMyOperatingLocations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) SaveShopGroup(ctx context.Context, in *SaveShopGroupRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_SaveShopGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) SetShopGroupItems(ctx context.Context, in *SetShopGroupItemsRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_SetShopGroupItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListShopGroups(ctx context.Context, in *ListShopGroupsRequest, opts ...grpc.CallOption) (*ShopGroupPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopGroupPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListShopGroups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) StopProductVersion(ctx context.Context, in *StopProductVersionRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_StopProductVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ReleaseProductVersion(ctx context.Context, in *ReleaseProductVersionRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ReleaseProductVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListSelectableProductVersions(ctx context.Context, in *ListSelectableProductVersionsRequest, opts ...grpc.CallOption) (*VersionPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VersionPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListSelectableProductVersions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) PreviewShopProductChange(ctx context.Context, in *PreviewShopProductChangeRequest, opts ...grpc.CallOption) (*ShopProductChange, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopProductChange)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_PreviewShopProductChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ApplyShopProductChange(ctx context.Context, in *ApplyShopProductChangeRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ApplyShopProductChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ResumeShopProduct(ctx context.Context, in *ResumeShopProductRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResumeShopProduct_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedCatalogManagePlusServer is the server API for SharedCatalogManagePlus service.
 // All implementations must embed UnimplementedSharedCatalogManagePlusServer
 // for forward compatibility.
 type SharedCatalogManagePlusServer interface {
+	// 依据商品草稿编辑权限签发私有临时图片上传凭证
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// 登记停用店铺
 	CreateShop(context.Context, *CreateShopRequest) (*CommandResult, error)
 	// 查看获准店铺
@@ -459,6 +696,40 @@ type SharedCatalogManagePlusServer interface {
 	ResolveSubscriptionOffer(context.Context, *ResolveSubscriptionOfferRequest) (*ResolveOffersReply, error)
 	// 仅限内网 shared-trade 按受信买方身份批量核价
 	ResolveOffers(context.Context, *ResolveOffersRequest) (*ResolveOffersReply, error)
+	// 核准或停用租户销售主体
+	ReviewSellerParty(context.Context, *ReviewSellerPartyRequest) (*CommandResult, error)
+	// 为店铺绑定核准销售主体
+	BindShopSeller(context.Context, *BindShopSellerRequest) (*CommandResult, error)
+	// 查阅租户销售主体
+	ListSellerParties(context.Context, *ListSellerPartiesRequest) (*SellerPartyPage, error)
+	// 查阅店铺销售主体绑定
+	ListShopSellers(context.Context, *ListShopSellersRequest) (*ShopSellerPage, error)
+	// 维护租户经营网点
+	SaveLocation(context.Context, *SaveLocationRequest) (*CommandResult, error)
+	// 查阅租户经营网点
+	ListLocations(context.Context, *ListLocationsRequest) (*LocationPage, error)
+	// 设置本店网点关联
+	BindLocation(context.Context, *BindLocationRequest) (*CommandResult, error)
+	// 查看获授权的经营网点
+	ListMyOperatingLocations(context.Context, *ListMyOperatingLocationsRequest) (*LocationPage, error)
+	// 维护本店商品分组
+	SaveShopGroup(context.Context, *SaveShopGroupRequest) (*CommandResult, error)
+	// 设置本店分组内的商品
+	SetShopGroupItems(context.Context, *SetShopGroupItemsRequest) (*CommandResult, error)
+	// 列出本店商品分组
+	ListShopGroups(context.Context, *ListShopGroupsRequest) (*ShopGroupPage, error)
+	// 紧急停止指定商品版本销售
+	StopProductVersion(context.Context, *StopProductVersionRequest) (*CommandResult, error)
+	// 解除指定商品版本禁售
+	ReleaseProductVersion(context.Context, *ReleaseProductVersionRequest) (*CommandResult, error)
+	// 查阅本店可选商品发布版
+	ListSelectableProductVersions(context.Context, *ListSelectableProductVersionsRequest) (*VersionPage, error)
+	// 预览整款选版或复售差异
+	PreviewShopProductChange(context.Context, *PreviewShopProductChangeRequest) (*ShopProductChange, error)
+	// 确认本店整款选版
+	ApplyShopProductChange(context.Context, *ApplyShopProductChangeRequest) (*CommandResult, error)
+	// 核实本店商品后复售
+	ResumeShopProduct(context.Context, *ResumeShopProductRequest) (*CommandResult, error)
 	mustEmbedUnimplementedSharedCatalogManagePlusServer()
 }
 
@@ -469,6 +740,9 @@ type SharedCatalogManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedCatalogManagePlusServer struct{}
 
+func (UnimplementedSharedCatalogManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
 func (UnimplementedSharedCatalogManagePlusServer) CreateShop(context.Context, *CreateShopRequest) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateShop not implemented")
 }
@@ -553,6 +827,57 @@ func (UnimplementedSharedCatalogManagePlusServer) ResolveSubscriptionOffer(conte
 func (UnimplementedSharedCatalogManagePlusServer) ResolveOffers(context.Context, *ResolveOffersRequest) (*ResolveOffersReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveOffers not implemented")
 }
+func (UnimplementedSharedCatalogManagePlusServer) ReviewSellerParty(context.Context, *ReviewSellerPartyRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewSellerParty not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) BindShopSeller(context.Context, *BindShopSellerRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindShopSeller not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListSellerParties(context.Context, *ListSellerPartiesRequest) (*SellerPartyPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSellerParties not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListShopSellers(context.Context, *ListShopSellersRequest) (*ShopSellerPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListShopSellers not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) SaveLocation(context.Context, *SaveLocationRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveLocation not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListLocations(context.Context, *ListLocationsRequest) (*LocationPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListLocations not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) BindLocation(context.Context, *BindLocationRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindLocation not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListMyOperatingLocations(context.Context, *ListMyOperatingLocationsRequest) (*LocationPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyOperatingLocations not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) SaveShopGroup(context.Context, *SaveShopGroupRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveShopGroup not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) SetShopGroupItems(context.Context, *SetShopGroupItemsRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetShopGroupItems not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListShopGroups(context.Context, *ListShopGroupsRequest) (*ShopGroupPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListShopGroups not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) StopProductVersion(context.Context, *StopProductVersionRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method StopProductVersion not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ReleaseProductVersion(context.Context, *ReleaseProductVersionRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseProductVersion not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListSelectableProductVersions(context.Context, *ListSelectableProductVersionsRequest) (*VersionPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSelectableProductVersions not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) PreviewShopProductChange(context.Context, *PreviewShopProductChangeRequest) (*ShopProductChange, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewShopProductChange not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ApplyShopProductChange(context.Context, *ApplyShopProductChangeRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyShopProductChange not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ResumeShopProduct(context.Context, *ResumeShopProductRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResumeShopProduct not implemented")
+}
 func (UnimplementedSharedCatalogManagePlusServer) mustEmbedUnimplementedSharedCatalogManagePlusServer() {
 }
 func (UnimplementedSharedCatalogManagePlusServer) testEmbeddedByValue() {}
@@ -573,6 +898,24 @@ func RegisterSharedCatalogManagePlusServer(s grpc.ServiceRegistrar, srv SharedCa
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedCatalogManagePlus_ServiceDesc, srv)
+}
+
+func _SharedCatalogManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedCatalogManagePlus_CreateShop_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1079,6 +1422,312 @@ func _SharedCatalogManagePlus_ResolveOffers_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCatalogManagePlus_ReviewSellerParty_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewSellerPartyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ReviewSellerParty(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ReviewSellerParty_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ReviewSellerParty(ctx, req.(*ReviewSellerPartyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_BindShopSeller_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindShopSellerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).BindShopSeller(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_BindShopSeller_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).BindShopSeller(ctx, req.(*BindShopSellerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListSellerParties_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSellerPartiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListSellerParties(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListSellerParties_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListSellerParties(ctx, req.(*ListSellerPartiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListShopSellers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListShopSellersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListShopSellers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListShopSellers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListShopSellers(ctx, req.(*ListShopSellersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_SaveLocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveLocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).SaveLocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_SaveLocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).SaveLocation(ctx, req.(*SaveLocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListLocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListLocationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListLocations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListLocations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListLocations(ctx, req.(*ListLocationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_BindLocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindLocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).BindLocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_BindLocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).BindLocation(ctx, req.(*BindLocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListMyOperatingLocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyOperatingLocationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListMyOperatingLocations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListMyOperatingLocations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListMyOperatingLocations(ctx, req.(*ListMyOperatingLocationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_SaveShopGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveShopGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).SaveShopGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_SaveShopGroup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).SaveShopGroup(ctx, req.(*SaveShopGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_SetShopGroupItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetShopGroupItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).SetShopGroupItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_SetShopGroupItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).SetShopGroupItems(ctx, req.(*SetShopGroupItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListShopGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListShopGroupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListShopGroups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListShopGroups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListShopGroups(ctx, req.(*ListShopGroupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_StopProductVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StopProductVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).StopProductVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_StopProductVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).StopProductVersion(ctx, req.(*StopProductVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ReleaseProductVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReleaseProductVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ReleaseProductVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ReleaseProductVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ReleaseProductVersion(ctx, req.(*ReleaseProductVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListSelectableProductVersions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSelectableProductVersionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListSelectableProductVersions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListSelectableProductVersions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListSelectableProductVersions(ctx, req.(*ListSelectableProductVersionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_PreviewShopProductChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewShopProductChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).PreviewShopProductChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_PreviewShopProductChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).PreviewShopProductChange(ctx, req.(*PreviewShopProductChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ApplyShopProductChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplyShopProductChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ApplyShopProductChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ApplyShopProductChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ApplyShopProductChange(ctx, req.(*ApplyShopProductChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ResumeShopProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResumeShopProductRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ResumeShopProduct(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ResumeShopProduct_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ResumeShopProduct(ctx, req.(*ResumeShopProductRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedCatalogManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedCatalogManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1086,6 +1735,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.catalog.SharedCatalogManagePlus",
 	HandlerType: (*SharedCatalogManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "UploadCredential",
+			Handler:    _SharedCatalogManagePlus_UploadCredential_Handler,
+		},
 		{
 			MethodName: "CreateShop",
 			Handler:    _SharedCatalogManagePlus_CreateShop_Handler,
@@ -1197,6 +1850,74 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveOffers",
 			Handler:    _SharedCatalogManagePlus_ResolveOffers_Handler,
+		},
+		{
+			MethodName: "ReviewSellerParty",
+			Handler:    _SharedCatalogManagePlus_ReviewSellerParty_Handler,
+		},
+		{
+			MethodName: "BindShopSeller",
+			Handler:    _SharedCatalogManagePlus_BindShopSeller_Handler,
+		},
+		{
+			MethodName: "ListSellerParties",
+			Handler:    _SharedCatalogManagePlus_ListSellerParties_Handler,
+		},
+		{
+			MethodName: "ListShopSellers",
+			Handler:    _SharedCatalogManagePlus_ListShopSellers_Handler,
+		},
+		{
+			MethodName: "SaveLocation",
+			Handler:    _SharedCatalogManagePlus_SaveLocation_Handler,
+		},
+		{
+			MethodName: "ListLocations",
+			Handler:    _SharedCatalogManagePlus_ListLocations_Handler,
+		},
+		{
+			MethodName: "BindLocation",
+			Handler:    _SharedCatalogManagePlus_BindLocation_Handler,
+		},
+		{
+			MethodName: "ListMyOperatingLocations",
+			Handler:    _SharedCatalogManagePlus_ListMyOperatingLocations_Handler,
+		},
+		{
+			MethodName: "SaveShopGroup",
+			Handler:    _SharedCatalogManagePlus_SaveShopGroup_Handler,
+		},
+		{
+			MethodName: "SetShopGroupItems",
+			Handler:    _SharedCatalogManagePlus_SetShopGroupItems_Handler,
+		},
+		{
+			MethodName: "ListShopGroups",
+			Handler:    _SharedCatalogManagePlus_ListShopGroups_Handler,
+		},
+		{
+			MethodName: "StopProductVersion",
+			Handler:    _SharedCatalogManagePlus_StopProductVersion_Handler,
+		},
+		{
+			MethodName: "ReleaseProductVersion",
+			Handler:    _SharedCatalogManagePlus_ReleaseProductVersion_Handler,
+		},
+		{
+			MethodName: "ListSelectableProductVersions",
+			Handler:    _SharedCatalogManagePlus_ListSelectableProductVersions_Handler,
+		},
+		{
+			MethodName: "PreviewShopProductChange",
+			Handler:    _SharedCatalogManagePlus_PreviewShopProductChange_Handler,
+		},
+		{
+			MethodName: "ApplyShopProductChange",
+			Handler:    _SharedCatalogManagePlus_ApplyShopProductChange_Handler,
+		},
+		{
+			MethodName: "ResumeShopProduct",
+			Handler:    _SharedCatalogManagePlus_ResumeShopProduct_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -110,9 +110,15 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 
 ## 商品目录部署
 
-启用 `services.catalog` 前指定目录镜像，使用受控账号在独立 MySQL 库建表并检查 `utf8mb4_0900_bin` 排序规则。运行账号仅授权本库 SELECT、INSERT、UPDATE，保留 `data.noCreateSchema: true`。在 `shared-catalog-runtime` 的 `config.yaml` 配置数据库和审计。登记店铺后，获权的本单位管理员在[店铺授权](../../docker/base/README.md#商品目录)中为在职员工按店分配经营、收款绑定、业务复核和财务动作，变更后由各服务在线核验。开店只授予创建人目录经营权，新店默认停用。未使用[交易入站策略](#交易入站策略)时，按[目录入站示例](../examples/catalog-ingress.yaml)限定网关、交易和支付来源。未开启 Base 交易入站时，按 [Base 入口示例](../examples/catalog-base-values.yaml) 将 IAM、租户、审计授权追加到现有列表，避免 Helm 覆盖原授权。成员服务另放行本环境目录 Pod 到 10114 的会话核验。
+启用 `services.catalog` 前指定目录镜像，使用受控账号在独立 MySQL 库建表并检查 `utf8mb4_0900_bin` 排序规则。运行账号仅授权本库 SELECT、INSERT、UPDATE，保留 `data.noCreateSchema: true`。在 `shared-catalog-runtime` 的 `config.yaml` 配置数据库和审计。目录、交易和前端使用同版契约，首次按空库初始化。
 
-Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 仅授予员工 HTTP 对应的操作。
+按 [IAM 操作清单](../base/examples/README.md)和[店铺授权](../../../backend/shared/catalog/README.md#开店授权和营业)分配权限。新店默认停用。创建人取得本店启停、选品、价格、上架、陈列和网点关联权限。另行授予销方绑定权限，核准主体并完成生效绑定后才能启用。先选整款发布版，再配置规格价格和受众。实物自提需先关联营业网点。
+
+目录经 `base-static:10004` 签发私有图片上传凭证、确认临时对象和生成短期预览。Chart 注入 `data.objectStore` 和服务地址，目录无需桶密钥。Base 的 `static.storageClients` 按工作负载放行，与交易开关独立。若有额外出站策略或外置存储服务，确认目录能连接该端口。
+
+未使用[交易入站策略](#交易入站策略)时，按[目录入站示例](../examples/catalog-ingress.yaml)限定网关、交易和支付来源。未开启 Base 交易入站时，按 [Base 入口示例](../examples/catalog-base-values.yaml) 将 IAM、租户、审计授权追加到现有列表，避免 Helm 覆盖原授权。成员服务另放行本环境目录 Pod 到 10114 的会话核验。
+
+Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 按员工操作授权。图片上传 `UploadCredential` 复用普通或订阅草稿权限，不另授予。
 
 启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用具体店铺与财务动作核验。内网方法禁止通过公网网关转发。
 

@@ -18,9 +18,9 @@ AI 和工作室使用双向 TLS 连接 `base-knowledge:10013`，知识服务回�
 
 ## 订阅购买部署检查
 
-1. 先核对各服务目标版本的数据库结构。Shared 交易相关服务保留 `data.noCreateSchema: true`，建表与变更使用独立受控账号。首次切换独立履约时按[交易部署说明](shared/README.md#交易入站策略)隔离新旧写入。核对目录的商品类型、版本订阅快照、上架履约类型及约束，支付的交易用途和退款审批字段。Helm 不执行数据库变更。
+1. 先核对各服务目标版本的数据库结构。Shared 交易相关服务保留 `data.noCreateSchema: true`，建表与变更使用独立受控账号。首次切换独立履约时按[交易部署说明](shared/README.md#交易入站策略)隔离新旧写入。[商品目录](shared/README.md#商品目录部署)按空库初始化十六张表，成组切换目录、交易和前端消费者，核对版本订阅快照、销方绑定、整款选版、支付的交易用途和退款审批字段。Helm 不执行数据库变更。
 2. 在 [Base](base/README.md#官方店订阅商业入口) 和 [Shared](shared/README.md#官方店订阅购买) 同时配置 `subscriptionPurchase.enabled`。核对官方店与渠道、支付回调域名、业务库、工作流和镜像摘要。各服务的 `existingSecret` 引用保存在环境 values 中。凭据、商户密钥和双向 TLS 证书分别由对应服务的 Secret 提供，换证后重启工作负载。
-3. 按[入站策略交接步骤](shared/README.md#交易入站策略)核对新旧 NetworkPolicy 的实际允许范围。检查 IAM、租户、审计、期限校验和商业端口。已有 IAM 按[操作清单](base/examples/README.md)增量授权。套餐、价格、测试账号及订单属于环境数据，不随部署重建。
+3. 按[入站策略交接步骤](shared/README.md#交易入站策略)核对新旧 NetworkPolicy 的实际允许范围。检查 IAM、租户、审计、静态存储、期限校验和商业端口。已有 IAM 按[操作清单](base/examples/README.md)增量授权。套餐、价格、测试账号及订单属于环境数据，不随部署重建。
 4. 安装[独立员工站](web/README.md#独立员工站)，分别以买方、卖方及财务身份验证。检查 Base 和 Shared 的 `tenantValidity.observeOnly`。观察模式只记录结果，正式启用到期拦截需关闭观察模式并复验到期与续费入口。升级预演只能检查配置，真实支付、履约与退款需要另行联验。
 
 在仓库根目录安装好 Helm、Python 3 和 PyYAML 后运行三套 Chart 回归。

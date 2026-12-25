@@ -80,7 +80,7 @@ stat:
 static:
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
-  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-ai, shared-operations, shared-facility, shared-assessment]
+  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-catalog, shared-ai, shared-operations, shared-facility, shared-assessment]
   ports: {grpc: 10004, manage: 11004, portal: 12004}
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]

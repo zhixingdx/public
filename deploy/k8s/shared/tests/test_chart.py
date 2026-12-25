@@ -13,7 +13,7 @@ CHART = Path(__file__).resolve().parents[1]
 
 class SharedChartTest(unittest.TestCase):
     def test_storage_selectors_are_per_service(self):
-        services = ("member", "content", "operations", "studio", "ai", "assessment")
+        services = ("member", "content", "catalog", "operations", "studio", "ai", "assessment")
         values = {"gateway": {"managed": False}, "redis": {"address": "redis:6379"},
                   "services": {name: {"enabled": True, "image": "example:test"} for name in services},
                   "storagePrefixes": ["https://trusted.example/files/"]}
@@ -350,6 +350,14 @@ class SharedChartTest(unittest.TestCase):
         cfg = yaml.safe_load(docs["ConfigMap", "shared-catalog-config"]["data"]["config.yaml"])
         expected = {"base-iam": 10006, "base-audit": 10012, "base-tenant": 10017}
         addresses = {name: f"{name}.dev-base.svc.cluster.local:{port}" for name, port in expected.items()}
+        # 存储服务由 Base 清单按调用方放行，不重复写入人工 extraIngress。
+        addresses["base-static"] = "base-static.dev-base.svc.cluster.local:10004"
+        storage = yaml.safe_load((CHART.parent / "base/catalog.yaml").read_text())["static"]
+        self.assertIn("shared-catalog", storage["storageClients"])
+        self.assertEqual(cfg["data"]["objectStore"], {
+            "mode": "static", "service": "shared-catalog",
+            "s3Presign": {"confirmTemporary": True, "matchPrefixes": ["static://managed/shared-catalog"]},
+        })
         addresses["shared-member"] = "shared-member.dev-shared.svc.cluster.local:10114"
         addresses["base-subscription"] = "base-subscription.dev-base.svc.cluster.local:10011"
         self.assertEqual(cfg["services"], addresses)
@@ -385,20 +393,26 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/catalog/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 23)
+        self.assertEqual(len(paths), 41)
         self.assertCountEqual(route["uris"], paths)
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.catalog\.SharedCatalogManagePlus/(\w+)'", policies)
         actions = re.findall(r"rpc (\w+)\([^\n]+\{", proto)
         self.assertEqual(len(actions), len(paths))
-        self.assertCountEqual(assigned, actions)
+        # 图片上传按资源分别核验普通商品或订阅草稿权限，不能另授通用上传权。
+        self.assertIn("UploadCredential", actions)
+        self.assertIn("SaveProductDraft", assigned)
+        self.assertIn("SaveSubscriptionDraft", assigned)
+        self.assertCountEqual(assigned, [action for action in actions if action != "UploadCredential"])
         for filename in ("nginx.conf.template", "site.local.conf"):
             gateway = (root / "deploy/docker/tenant-web" / filename).read_text()
             prefix = "/api/shared/catalog/manage/"
             pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
             self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $service")[0])
             self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
-            for action in ("health", "resolveOffers", "listing/add", "shop/delete"):
+            for action in ("health", "resolveOffers", "listTradeShopGrants", "checkShopFinance",
+                           "resolveSubscriptionOffer", "listVisibleSubscriptionOffers", "listing/add",
+                           "shop/delete", "shop/product/delete", "location/delete", "sellerParty/approve"):
                 self.assertIsNone(re.fullmatch(pattern, prefix + action))
 
         route = active["shared-catalog-portal"]

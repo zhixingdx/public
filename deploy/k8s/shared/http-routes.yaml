@@ -88,18 +88,36 @@ catalog:
       - listing/price/list
       - listing/price/replace
       - listing/save
+      - location/list
+      - location/save
       - product/draft/save
       - product/list
       - product/publish
       - product/version/detail
       - product/version/list
+      - product/version/release
+      - product/version/stop
+      - sellerParty/list
+      - sellerParty/review
       - shop/create
       - shop/enable
       - shop/grant/list
       - shop/grant/set
+      - shop/group/items/set
+      - shop/group/list
+      - shop/group/save
       - shop/list
+      - shop/location/bind
+      - shop/location/list
+      - shop/product/apply
+      - shop/product/preview
+      - shop/product/resume
+      - shop/product/versions
+      - shop/seller/bind
+      - shop/seller/list
       - subscription/draft/save
       - subscription/plan/list
+      - uploadCredential
   portal:
     listener: portal
     upstreamPrefix: portal

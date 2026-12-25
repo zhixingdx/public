@@ -75,7 +75,7 @@
 {{- $_ := set $data "search" (dict "addr" $.Values.search.address "prefix" (printf "%s_" $.Release.Namespace)) }}
 {{- $_ := set $cfg "data" $data }}
 {{- end }}
-{{- if has $key (list "member" "content" "operations" "studio" "ai" "assessment") }}
+{{- if has $key (list "member" "content" "catalog" "operations" "studio" "ai" "assessment") }}
 {{- $data := $cfg.data | default dict }}
 {{- range $.Values.storagePrefixes }}
 {{- if hasPrefix "static://" (lower (trim .)) }}{{ fail "storagePrefixes 只接受受信域名或 URL 前缀，受管路径由服务自动注入" }}{{ end }}

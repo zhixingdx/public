@@ -235,6 +235,49 @@ message ListListingRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message LocationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message LocationMultiReply {
+  repeated LocationDetailReply data = 1;
+}
+
+message LocationListReply {
+  // 数据
+  repeated LocationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneLocationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiLocationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message PriceDetailReply {
   // ID
   string id = 1;
@@ -275,8 +318,6 @@ message MultiPriceRequest {
 message ProductDetailReply {
   // ID
   string id = 1;
-  // 所属店铺
-  string shopID = 2;
   // 业务编码
   string code = 3;
   // 当前草稿版
@@ -309,8 +350,6 @@ message ProductMultiReply {
 message ProductRowsItem {
   // ID
   string id = 1;
-  // 所属店铺
-  string shopID = 2;
   // 业务编码
   string code = 3;
   // 当前草稿版
@@ -363,16 +402,44 @@ message MultiProductRequest {
 }
 
 message ProductDraftInput {
-  // [必填] 店内类目
+  // 查收条件
+  string acceptanceTerms = 13;
+  // 自助售后自然日数
+  int32 afterSaleDays = 14;
+  // 售后规则与例外依据
+  string afterSaleTerms = 15;
+  // [必填] 有序描述属性
+  string attributes = 20 [(buf.validate.field).required = true];
+  // 品牌
+  string brand = 18;
+  // [必填] 租户商品分类
   string categoryID = 3 [(buf.validate.field).required = true];
+  // 需单独确认的提示
+  string confirmationNotice = 16;
+  // 人工交付粒度
+  string deliveryMode = 12;
+  // 商品描述
+  string description = 17;
   // 交付方式
   string fulfillmentKind = 6;
+  // 受控图片引用，首张为主图
+  repeated string imageRefs = 19;
+  // [必填] 销项单位
+  string invoiceUnit = 10 [(buf.validate.field).required = true];
+  // 支持自提
+  bool pickup = 21;
+  // [必填] 销售单位
+  string salesUnit = 9 [(buf.validate.field).required = true];
   // [必填] 服务条款
   string serviceTerms = 5 [(buf.validate.field).required = true];
-  // [必填] 规格引用和摘要集合
+  // 支持寄送
+  bool shipping = 22;
+  // [必填] 有序规格选择、发布标识、标签和库存耗量
   string skuSet = 7 [(buf.validate.field).required = true];
   // 订阅服务核准的套餐修订与公开权益摘要
   SubscriptionPlan subscription = 8;
+  // [必填] 商品税务分类引用
+  string taxCategory = 11 [(buf.validate.field).required = true];
   // [必填] 商品标题
   string title = 4 [(buf.validate.field).required = true];
 }
@@ -381,12 +448,20 @@ message AddProductDraftRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   optional string sourceVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
   ProductDraftInput draft = 20;
+  // 该发布版已紧急停售
+  optional bool saleBlocked = 23;
+  // 销售控制修订，解禁也递增
+  optional int64 saleRevision = 24;
 }
 
 message EditProductDraftRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
   ProductDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 该发布版已紧急停售
+  optional bool saleBlocked = 23;
+  // 销售控制修订，解禁也递增
+  optional int64 saleRevision = 24;
 }
 
 message PublishProductDraftRequest {
@@ -404,7 +479,7 @@ message ProductVersionDetailReply {
   string id = 1;
   // 所属商品
   string productID = 2;
-  // 店内类目
+  // 租户商品分类
   string categoryID = 3;
   // 商品标题
   string title = 4;
@@ -412,10 +487,42 @@ message ProductVersionDetailReply {
   string serviceTerms = 5;
   // 交付方式
   string fulfillmentKind = 6;
-  // 规格引用和摘要集合
+  // 有序规格选择、发布标识、标签和库存耗量
   string skuSet = 7;
   // 订阅服务核准的套餐修订与公开权益摘要
   SubscriptionPlan subscription = 8;
+  // 销售单位
+  string salesUnit = 9;
+  // 销项单位
+  string invoiceUnit = 10;
+  // 商品税务分类引用
+  string taxCategory = 11;
+  // 人工交付粒度
+  string deliveryMode = 12;
+  // 查收条件
+  string acceptanceTerms = 13;
+  // 自助售后自然日数
+  int32 afterSaleDays = 14;
+  // 售后规则与例外依据
+  string afterSaleTerms = 15;
+  // 需单独确认的提示
+  string confirmationNotice = 16;
+  // 商品描述
+  string description = 17;
+  // 品牌
+  string brand = 18;
+  // 受控图片引用，首张为主图
+  repeated string imageRefs = 19;
+  // 有序描述属性
+  string attributes = 20;
+  // 支持自提
+  bool pickup = 21;
+  // 支持寄送
+  bool shipping = 22;
+  // 该发布版已紧急停售
+  bool saleBlocked = 23;
+  // 销售控制修订，解禁也递增
+  int64 saleRevision = 24;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -447,12 +554,32 @@ message ProductVersionRowsItem {
   string id = 1;
   // 所属商品
   string productID = 2;
-  // 店内类目
+  // 租户商品分类
   string categoryID = 3;
   // 商品标题
   string title = 4;
   // 交付方式
   string fulfillmentKind = 6;
+  // 销售单位
+  string salesUnit = 9;
+  // 销项单位
+  string invoiceUnit = 10;
+  // 商品税务分类引用
+  string taxCategory = 11;
+  // 人工交付粒度
+  string deliveryMode = 12;
+  // 自助售后自然日数
+  int32 afterSaleDays = 14;
+  // 品牌
+  string brand = 18;
+  // 支持自提
+  bool pickup = 21;
+  // 支持寄送
+  bool shipping = 22;
+  // 该发布版已紧急停售
+  bool saleBlocked = 23;
+  // 销售控制修订，解禁也递增
+  int64 saleRevision = 24;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -501,6 +628,15 @@ message MultiProductVersionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message EditProductVersionMetadataRequest {
+  // Version ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 该发布版已紧急停售
+  optional bool saleBlocked = 23;
+  // 销售控制修订，解禁也递增
+  optional int64 saleRevision = 24;
+}
+
 message SKUDetailReply {
   // ID
   string id = 1;
@@ -535,6 +671,49 @@ message OneSKURequest {
 }
 
 message MultiSKURequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message SellerPartyDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message SellerPartyMultiReply {
+  repeated SellerPartyDetailReply data = 1;
+}
+
+message SellerPartyListReply {
+  // 数据
+  repeated SellerPartyDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneSellerPartyRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiSellerPartyRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
@@ -619,5 +798,214 @@ message OneShopGrantRequest {
 }
 
 message MultiShopGrantRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ShopGroupDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ShopGroupMultiReply {
+  repeated ShopGroupDetailReply data = 1;
+}
+
+message ShopGroupListReply {
+  // 数据
+  repeated ShopGroupDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneShopGroupRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiShopGroupRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ShopGroupItemDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ShopGroupItemMultiReply {
+  repeated ShopGroupItemDetailReply data = 1;
+}
+
+message ShopGroupItemListReply {
+  // 数据
+  repeated ShopGroupItemDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneShopGroupItemRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiShopGroupItemRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ShopLocationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ShopLocationMultiReply {
+  repeated ShopLocationDetailReply data = 1;
+}
+
+message ShopLocationListReply {
+  // 数据
+  repeated ShopLocationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneShopLocationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiShopLocationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ShopProductDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ShopProductMultiReply {
+  repeated ShopProductDetailReply data = 1;
+}
+
+message ShopProductListReply {
+  // 数据
+  repeated ShopProductDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneShopProductRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiShopProductRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ShopSellerBindingDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ShopSellerBindingMultiReply {
+  repeated ShopSellerBindingDetailReply data = 1;
+}
+
+message ShopSellerBindingListReply {
+  // 数据
+  repeated ShopSellerBindingDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneShopSellerBindingRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiShopSellerBindingRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }

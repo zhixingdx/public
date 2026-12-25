@@ -30,13 +30,19 @@ class BaseChartTest(unittest.TestCase):
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)
         self.assertEqual(expected["platform-base-iam", 10006], {"shared-payment"})
+        # 图片存储按工作负载独立放行，未开启交易的环境也能维护商品。
+        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog"})
+        storage_clients = {"shared-" + name for name, spec in shared.items()
+                           if "base-static" in spec.get("dependencies", {})}
         prior = {"from": [{"podSelector": {"matchLabels": {"app": "other"}}}], "ports": [{"port": 10012}]}
         values = {
             "gateway": {"managed": False}, "sharedNamespace": "shop",
             "commerce": None,  # 旧 release 复用 values 时缺少新增配置块。
-            "shared": {"mysql": "mysql:3306", "redis": "redis:6379", "auditProject": "example"},
+            "shared": {"mysql": "mysql:3306", "redis": "redis:6379", "auditProject": "example",
+                       "objectStore": {"endpoint": "https://s3.example.invalid", "region": "test", "bucket": "test-base"}},
             "platformIAM": {"enabled": True},
-            "services": {key: {"enabled": True} for key in ("audit", "subscription", "iam", "tenant", "safe", "user")},
+            "services": {key: {"enabled": True} for key in
+                         ("audit", "subscription", "iam", "tenant", "safe", "user", "artifact", "static")},
         }
         values["services"]["audit"]["extraIngress"] = [prior]
         values["services"]["subscription"]["config"] = {"tenantValidity": {"allowedIssuers": ["shared-trade"]}}
@@ -63,6 +69,7 @@ class BaseChartTest(unittest.TestCase):
                         self.assertEqual(port["protocol"], "TCP")
                         self.assertNotIn((name, port["port"]), actual)
                         actual[name, port["port"]] = set(expression["values"])
+                self.assertEqual(actual.pop(("base-static", 10004)), storage_clients)
                 self.assertEqual(actual.pop(("base-subscription", 10011)), {"shared-trade"})
                 if switch == "subscriptionPurchase":
                     self.assertEqual(actual.pop(("base-subscription", 13011)),

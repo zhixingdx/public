@@ -426,7 +426,7 @@ def enable_project_dependencies(target):
 
 STORAGE_CLIENTS = (
     "base-iam", "base-tenant", "base-user", "base-dataset", "base-static", "base-device",
-    "base-analysis", "shared-member", "shared-content", "shared-operations",
+    "base-analysis", "shared-member", "shared-content", "shared-catalog", "shared-operations",
     "shared-ai", "shared-studio", "shared-assessment",
 )
 

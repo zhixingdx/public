@@ -86,8 +86,13 @@ shared-catalog-post:
     - product/version/detail
     - product/version/list
     - shop/list
+    - shop/product/apply
+    - shop/product/preview
+    - shop/product/resume
+    - shop/product/versions
     - subscription/draft/save
     - subscription/plan/list
+    - uploadCredential
 shared-payment-post:
   port: 12111
   finance: [trade/payments/list, trade/refunds/list, trade/refunds/review]

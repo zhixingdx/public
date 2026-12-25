@@ -7,9 +7,14 @@ option java_multiple_files = true;
 option java_package = "api.shared.catalog";
 
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "shared/catalog/v1/plus_message.proto";
 
 service SharedCatalogManagePlus {
+  // 依据商品草稿编辑权限签发私有临时图片上传凭证
+  rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/uploadCredential" body: "*"};
+  }
   // 登记停用店铺
   rpc CreateShop(CreateShopRequest) returns (CommandResult) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/create" body: "*"};
@@ -112,4 +117,72 @@ service SharedCatalogManagePlus {
   rpc ResolveSubscriptionOffer(ResolveSubscriptionOfferRequest) returns (ResolveOffersReply);
   // 仅限内网 shared-trade 按受信买方身份批量核价
   rpc ResolveOffers(ResolveOffersRequest) returns (ResolveOffersReply);
+  // 核准或停用租户销售主体
+  rpc ReviewSellerParty(ReviewSellerPartyRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/sellerParty/review" body: "*"};
+  }
+  // 为店铺绑定核准销售主体
+  rpc BindShopSeller(BindShopSellerRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/seller/bind" body: "*"};
+  }
+  // 查阅租户销售主体
+  rpc ListSellerParties(ListSellerPartiesRequest) returns (SellerPartyPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/sellerParty/list" body: "*"};
+  }
+  // 查阅店铺销售主体绑定
+  rpc ListShopSellers(ListShopSellersRequest) returns (ShopSellerPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/seller/list" body: "*"};
+  }
+  // 维护租户经营网点
+  rpc SaveLocation(SaveLocationRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/location/save" body: "*"};
+  }
+  // 查阅租户经营网点
+  rpc ListLocations(ListLocationsRequest) returns (LocationPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/location/list" body: "*"};
+  }
+  // 设置本店网点关联
+  rpc BindLocation(BindLocationRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/location/bind" body: "*"};
+  }
+  // 查看获授权的经营网点
+  rpc ListMyOperatingLocations(ListMyOperatingLocationsRequest) returns (LocationPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/location/list" body: "*"};
+  }
+  // 维护本店商品分组
+  rpc SaveShopGroup(SaveShopGroupRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/group/save" body: "*"};
+  }
+  // 设置本店分组内的商品
+  rpc SetShopGroupItems(SetShopGroupItemsRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/group/items/set" body: "*"};
+  }
+  // 列出本店商品分组
+  rpc ListShopGroups(ListShopGroupsRequest) returns (ShopGroupPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/group/list" body: "*"};
+  }
+  // 紧急停止指定商品版本销售
+  rpc StopProductVersion(StopProductVersionRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/version/stop" body: "*"};
+  }
+  // 解除指定商品版本禁售
+  rpc ReleaseProductVersion(ReleaseProductVersionRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/version/release" body: "*"};
+  }
+  // 查阅本店可选商品发布版
+  rpc ListSelectableProductVersions(ListSelectableProductVersionsRequest) returns (VersionPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/product/versions" body: "*"};
+  }
+  // 预览整款选版或复售差异
+  rpc PreviewShopProductChange(PreviewShopProductChangeRequest) returns (ShopProductChange) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/product/preview" body: "*"};
+  }
+  // 确认本店整款选版
+  rpc ApplyShopProductChange(ApplyShopProductChangeRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/product/apply" body: "*"};
+  }
+  // 核实本店商品后复售
+  rpc ResumeShopProduct(ResumeShopProductRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/product/resume" body: "*"};
+  }
 }

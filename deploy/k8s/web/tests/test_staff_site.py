@@ -78,7 +78,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 14)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 83)
+        self.assertEqual(len(paths(rules)), 88)
         for rule in rules:
             value = rule["value"]
             self.assertIn(["scheme", "==", "https"], value["vars"])
@@ -142,6 +142,16 @@ class StaffSiteTest(unittest.TestCase):
         self.assertIn("/api/base/subscription/portal/term/current", paths(buyer))
         self.assertTrue(personal <= paths(buyer))
         self.assertTrue(subscription <= paths(seller))
+        # 独立卖方站保留订阅经营范围，开店、主体核准、店铺授权和网点配置仍走管理入口。
+        catalog = "/api/shared/catalog/manage/"
+        seller_catalog = {
+            "category/list", "listing/detail", "listing/enable", "listing/list", "listing/price/list",
+            "listing/price/replace", "listing/save", "product/list", "product/publish", "product/version/detail",
+            "product/version/list", "shop/list", "shop/product/apply", "shop/product/preview", "shop/product/resume",
+            "shop/product/versions", "subscription/draft/save", "subscription/plan/list", "uploadCredential",
+        }
+        self.assertEqual({p for p in paths(seller) if p.startswith(catalog)}, {catalog + p for p in seller_catalog})
+        self.assertTrue(seller_catalog <= set(shared["catalog"]["manage"]["paths"]))
         self.assertNotIn(trade + "seller/gate/set", paths(seller))
         self.assertFalse(any("/payment/portal/" in p for p in paths(seller)))
         self.assertEqual(paths(finance) - paths(buyer), {
