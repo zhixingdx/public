@@ -371,8 +371,8 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 58),
-                                                 ("portal", "_portal", "member.test", 12117, 16)):
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 62),
+                                                 ("portal", "_portal", "member.test", 12117, 18)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
             self.assertEqual(route["hosts"], [host])
@@ -511,7 +511,7 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/catalog/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 42)
+        self.assertEqual(len(paths), 43)
         self.assertCountEqual(route["uris"], paths)
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.catalog\.SharedCatalogManagePlus/(\w+)'", policies)
@@ -542,7 +542,7 @@ class SharedChartTest(unittest.TestCase):
         })
         proto = (root / "backend/api/shared/catalog/v1/plus_portal_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 2)
+        self.assertEqual(len(paths), 3)
         self.assertCountEqual(route["uris"], paths)
         gateway = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
         pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^/api/shared/catalog/" in line)

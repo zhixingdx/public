@@ -388,7 +388,7 @@ message RequestTradeRefundRequest {
   // 操作者按原卖方租户内员工账号区分。支付只接受受信交易服务冻结的原始账号。
   string businessReviewerStaffID = 6 [(buf.validate.field).string = {min_bytes:1, max_bytes:15, pattern:"^[A-Za-z0-9_-]+$"}];
   string reasonCode = 7 [(buf.validate.field).string = {
-    in: ["not_started", "quality", "agreed_cancel", "duplicate_payment", "late_payment"]
+    in: ["not_started", "quality", "agreed_cancel", "duplicate_payment", "late_payment", "time_conflict", "payment_held"]
   }];
   string winningAttemptID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
   int64 closedAt = 10 [(buf.validate.field).int64.gte = 0];

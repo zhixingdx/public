@@ -9963,7 +9963,8 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x17CreateTradePaymentReply\x12>\n" +
 	"\apayment\x18\x01 \x01(\v2$.api.shared.payment.TradePaymentViewR\apayment\x12\x18\n" +
 	"\acodeURL\x18\x02 \x01(\tR\acodeURL\x12 \n" +
-	"\vcheckoutURL\x18\x03 \x01(\tR\vcheckoutURL\"\xfb\t\n" +
+	"\vcheckoutURL\x18\x03 \x01(\tR\vcheckoutURL\"\x99\n" +
+	"\n" +
 	"\x19RequestTradeRefundRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12=\n" +
 	"\x0frefundAttemptID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x0frefundAttemptID\x12%\n" +
@@ -9972,9 +9973,9 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\bcurrency\x18\x05 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
 	"\x03CNYR\bcurrency\x12U\n" +
-	"\x17businessReviewerStaffID\x18\x06 \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[A-Za-z0-9_-]+$R\x17businessReviewerStaffID\x12k\n" +
+	"\x17businessReviewerStaffID\x18\x06 \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[A-Za-z0-9_-]+$R\x17businessReviewerStaffID\x12\x88\x01\n" +
 	"\n" +
-	"reasonCode\x18\a \x01(\tBK\xbaHHrFR\vnot_startedR\aqualityR\ragreed_cancelR\x11duplicate_paymentR\flate_paymentR\n" +
+	"reasonCode\x18\a \x01(\tBh\xbaHercR\vnot_startedR\aqualityR\ragreed_cancelR\x11duplicate_paymentR\flate_paymentR\rtime_conflictR\fpayment_heldR\n" +
 	"reasonCode\x12=\n" +
 	"\x10winningAttemptID\x18\t \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\x10winningAttemptID\x12#\n" +
 	"\bclosedAt\x18\n" +

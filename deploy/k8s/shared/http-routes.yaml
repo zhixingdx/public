@@ -15,9 +15,13 @@ trade:
       - buyer/order/detail
       - buyer/order/list
       - buyer/payment/close
+      - buyer/payment/confirmPayee
       - buyer/payment/detail
       - buyer/payment/resume
       - buyer/payment/start
+      - buyer/pickup/issue
+      - buyer/pickup/revoke
+      - buyer/purchase/cancel
       - buyer/quote/create
       - buyer/quote/detail
       - buyer/service/batches
@@ -78,6 +82,8 @@ trade:
       - buyer/payment/detail
       - buyer/payment/resume
       - buyer/payment/start
+      - buyer/pickup/issue
+      - buyer/pickup/revoke
       - buyer/quote/create
       - buyer/quote/detail
       - buyer/service/batches
@@ -198,6 +204,7 @@ catalog:
       - category/save
       - listing/accessible/detail
       - listing/accessible/list
+      - listing/accessible/pickup-points
       - listing/detail
       - listing/enable
       - listing/list
@@ -241,6 +248,7 @@ catalog:
     paths:
       - listing/accessible/detail
       - listing/accessible/list
+      - listing/accessible/pickup-points
 payment:
   manage: # 平台排障、核准特约商户和确认解约
     listener: manage

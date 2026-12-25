@@ -646,7 +646,7 @@ class BaseChartTest(unittest.TestCase):
         for group in ("base", "shared"):
             registered = set()
             for src in (ROOT / "backend" / group).glob("*/internal/server/*.go"):
-                if not src.name.endswith("_test.go") and ".WithTenantValidity(" in src.read_text():
+                if not src.name.endswith("_test.go") and re.search(r"\.(?:WithTenantValidity|WithTenantContinuity)\(", src.read_text()):
                     registered.add(src.parents[2].name)
             catalog = yaml.safe_load((CHART.parent / group / "catalog.yaml").read_text())
             self.assertEqual(registered, {name for name, spec in catalog.items() if spec.get("tenantValidity")})
