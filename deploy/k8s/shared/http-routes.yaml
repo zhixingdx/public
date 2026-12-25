@@ -75,6 +75,22 @@ trade:
       - buyer/payment/start
       - buyer/quote/create
       - buyer/quote/detail
+inventory:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - grant/list
+      - grant/locations
+      - grant/save
+      - item/list
+      - item/save
+      - location/create
+      - location/list
+      - location/save
+      - supply/list
+      - supply/options
+      - supply/save
 catalog:
   manage:
     listener: manage

@@ -1,0 +1,188 @@
+syntax = "proto3";
+
+package api.shared.inventory;
+
+option go_package = "github.com/zhixingdx/public/api/shared/inventory/v1;inventory";
+option java_multiple_files = true;
+option java_package = "api.shared.inventory";
+
+import "buf/validate/validate.proto";
+
+// 同一员工同一动作的命令回执，仅含操作对象与当时修订。
+message StockResult {
+  string resourceID = 1;
+  int64 revision = 2;
+}
+
+// stockItemID 为不可复用的租户品号，stockRevision 标识计量语义，revision 用于并发编辑。
+message StockItemView {
+  string stockItemID = 1;
+  string name = 2;
+  string stockUnit = 3;
+  bool enabled = 4;
+  int64 revision = 5;
+  int64 stockRevision = 6;
+}
+
+message ListStockItemsRequest {
+  string cursor = 1 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 63}];
+  bool enabledOnly = 4;
+}
+
+message StockItemPage {
+  repeated StockItemView data = 1;
+  string nextCursor = 2;
+}
+
+// 新建传零。修改时库存品号和基础单位不变。
+message SaveStockItemRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string stockUnit = 4 [(buf.validate.field).string = {min_len: 1, max_len: 16}];
+  bool enabled = 5;
+  int64 expectedRevision = 6 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+// 选择时回传 scopeRevision，写入前按当前员工重新核验。绑定截止时间为 UTC 秒，零表示无截止。
+message SupplyOption {
+  string shopID = 1;
+  string shopName = 2;
+  string locationID = 3;
+  string locationName = 4;
+  string shopLocationID = 5;
+  string sellerPartyID = 6;
+  string sellerName = 7;
+  string sellerBindingID = 8;
+  int64 bindingUntil = 9;
+  string scopeRevision = 10;
+}
+
+message ListSupplyOptionsRequest {
+  string cursor = 1 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message SupplyOptionPage {
+  repeated SupplyOption data = 1;
+  string nextCursor = 2;
+}
+
+// 按选中的网点核实货主，货主永久固定。相同场地允许分属不同货主的库点分账。
+message CreateStockLocationRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string code = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string facilityID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  bool enabled = 5;
+  string shopID = 6 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string locationID = 7 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string scopeRevision = 8 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+}
+
+// operations 仅代表本人的库内授权，仍需对应 IAM 操作权。
+message StockLocationView {
+  string stockLocationID = 1;
+  string code = 2;
+  string name = 3;
+  string facilityID = 4;
+  string sellerPartyID = 5;
+  string sellerName = 6;
+  bool enabled = 7;
+  int64 revision = 8;
+  repeated string operations = 9;
+}
+
+message ListGrantLocationsRequest {
+  string cursor = 1 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message ListStockLocationsRequest {
+  string cursor = 1 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message StockLocationPage {
+  repeated StockLocationView data = 1;
+  string nextCursor = 2;
+}
+
+message SaveStockLocationRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string facilityID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  bool enabled = 5;
+  int64 expectedRevision = 6 [(buf.validate.field).int64 = {gte: 1}];
+}
+
+message StockGrantView {
+  string stockGrantID = 1;
+  string stockLocationID = 2;
+  string staffID = 3;
+  repeated string operations = 4;
+  int64 revision = 5;
+}
+
+message ListStockGrantsRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string staffID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  string cursor = 3 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message StockGrantPage {
+  repeated StockGrantView data = 1;
+  string nextCursor = 2;
+}
+
+// 空动作撤销，修改时带原授权修订。授予配置或供货时须同时授予查看。
+message SaveStockGrantRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 3, unique: true, items: {string: {in: ["read", "configure", "supply"]}}}];
+  int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+// 展示已登记供货关系，实际可供性依赖当前店点、销方和仓库状态。
+message SupplyBindingView {
+  string supplyBindingID = 1;
+  string stockLocationID = 2;
+  string shopID = 3;
+  string shopName = 4;
+  string locationID = 5;
+  string locationName = 6;
+  string shopLocationID = 7;
+  string sellerPartyID = 8;
+  string sellerBindingID = 9;
+  bool enabled = 10;
+  int64 revision = 11;
+}
+
+message ListSupplyBindingsRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message SupplyBindingPage {
+  repeated SupplyBindingView data = 1;
+  string nextCursor = 2;
+}
+
+// 同一销方绑定的自提网点对应一个供货库点。换库须持有新旧库点的供货权限并提交原修订。
+message SaveSupplyBindingRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string shopID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string locationID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string scopeRevision = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  bool enabled = 6;
+  int64 expectedRevision = 7 [(buf.validate.field).int64 = {gte: 0}];
+}

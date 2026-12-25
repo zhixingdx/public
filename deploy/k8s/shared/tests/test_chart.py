@@ -379,6 +379,47 @@ class SharedChartTest(unittest.TestCase):
                                             if line.strip().startswith("~^/api/shared/") and
                                             line.endswith(" $http_x_md_global_" + key + ";")))
 
+    def test_inventory_is_employee_only(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.catalog.enabled=true,services.catalog.image=shared-catalog:test",
+            "--set", "services.inventory.enabled=true,services.inventory.image=shared-inventory:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=member.test",
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        active = {r["id"]: r["value"] for r in rules if r["enabled"] and r["id"].startswith("shared-inventory")}
+        self.assertEqual(set(active), {"shared-inventory-manage"})
+        route = active["shared-inventory-manage"]
+        self.assertEqual(route["methods"], ["POST"])
+        self.assertEqual(route["hosts"], ["manage.test"])
+        self.assertEqual(route["upstream"]["nodes"][0]["port"], 11119)
+        for key in ("Staff-Id", "Service-Id", "Identity"):
+            self.assertIn("X-Md-Global-" + key, route["plugins"]["proxy-rewrite"]["headers"]["remove"])
+        root = CHART.parents[2]
+        proto = (root / "backend/api/shared/inventory/v1/plus_service.proto").read_text()
+        paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
+        self.assertEqual(len(paths), 11)
+        self.assertCountEqual(route["uris"], paths)
+        menus = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        assigned = re.findall(r"'/api\.shared\.inventory\.SharedInventoryManagePlus/(\w+)'", menus)
+        self.assertCountEqual(assigned, re.findall(r"rpc (\w+)\(", proto))
+        self.assertNotIn("shared-inventory", (CHART.parent / "web/staff-http.yaml").read_text())
+        for filename in ("nginx.conf.template", "site.local.conf"):
+            gateway = (root / "deploy/docker/tenant-web" / filename).read_text()
+            prefix = "/api/shared/inventory/manage/"
+            pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
+            self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $service")[0])
+            self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
+            for action in ("health", "grant/delete", "item/create", "supply/delete", "reserve", "ship"):
+                self.assertIsNone(re.fullmatch(pattern, prefix + action))
+            if filename.endswith(".template"):
+                for field in ("tenantid", "realm"):
+                    self.assertTrue(any(re.match(line.split()[0][1:], paths[0]) for line in gateway.splitlines()
+                                        if line.strip().startswith("~^/api/shared/") and
+                                        line.endswith(" $http_x_md_global_" + field + ";")))
+        self.assertNotIn("shared-inventory", (root / "deploy/docker/member-web/nginx.conf.template").read_text())
+
     def test_catalog_audience_routes_and_internal_pricing(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",

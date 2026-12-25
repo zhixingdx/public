@@ -29,6 +29,8 @@ services:
               - {name: shared-ai-agents, level: menu, service: shared-ai, title: 智能体管理, parent_id: app-console, root_id: app-console, path: /system/ai/agents, sort: 390, switch: true}
               - {name: payment-partner, level: menu, service: shared-payment, title: 收款管理, parent_id: app-console, root_id: app-console, path: /system/wechat-partner, sort: 101, switch: true}
               # 卖方员工的经营入口。操作清单与升级步骤见本目录 README.md。
+              - {name: shared-inventory-items, level: menu, service: shared-inventory, title: 库存品查询, parent_id: app-console, root_id: app-console, sort: 301, switch: true}
+              - {name: shared-inventory, level: menu, service: shared-inventory, title: 库存管理, parent_id: app-console, root_id: app-console, path: /admin/inventory, sort: 309, switch: true}
               - {name: shared-catalog-scope, level: menu, service: shared-catalog, title: 本人店铺和原单范围, parent_id: app-console, root_id: app-console, sort: 302, switch: true}
               - {name: shared-catalog, level: menu, service: shared-catalog, title: 商品目录, parent_id: app-console, root_id: app-console, path: /admin/catalog, sort: 303, switch: true}
               - {name: shared-trade, level: menu, service: shared-trade, title: 销售订单, parent_id: app-console, root_id: app-console, path: /admin/trade, sort: 304, switch: true}

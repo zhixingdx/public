@@ -44,8 +44,9 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 
 | 服务 | 路由与授权 |
 | --- | --- |
-| catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的交易核价、店铺授权和支付财务核验 |
+| catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的交易核价、店铺授权、配货范围和支付财务核验 |
 | trade | 员工 Manage 11117（53 条业务路径），成员 Portal 12117（14 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
+| inventory | 只监听员工 Manage 11119，精确开放 11 个 POST 路径。依赖 IAM、租户、审计、有效期核验和目录。由库存服务经双向 TLS 向目录查证配货范围 |
 | fulfillment | 只监听内网 gRPC 10118，限经双向证书核验的交易服务。无需网关、IAM 或成员站。普通人工交付无需订阅服务，官方店订阅交付需要订阅商业入口 |
 | payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
@@ -123,22 +124,32 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 
 Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 按员工操作授权。图片上传 `UploadCredential` 复用普通或订阅草稿权限，不另授予。
 
-启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用收款销方查询和店铺财务权限核验。内网方法禁止通过公网网关转发。
+启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易或同一 release 开启库存时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用收款销方查询和店铺财务权限核验。内网方法禁止通过公网网关转发。
+
+## 库存部署
+
+[库存示例](../examples/inventory-shared-values.yaml)在同一 release 启用目录和库存。员工从通用租户管理台办理。独立员工站与成员站没有库存入口。启用库存不自动开通交易、支付、订阅购买或出入库。
+
+1. 先按 [Base 交易服务入站](../base/README.md#交易服务入站)授权访问 10006、10012、10017。核对订阅服务的 `tenantValidity.allowedIssuers` 包含 `shared-inventory`。自定义清单需与原名单合并并重启订阅服务。所有服务使用同一个 `project`。
+2. 目录和库存使用同版镜像和独立 MySQL 8.4 库。先通过受控账号初始化库存五表，核对 `utf8mb4_0900_bin` 和 UTC。运行配置保留 `data.noCreateSchema: true`，只授予库存本库 SELECT、INSERT、UPDATE。在 `shared-inventory-runtime` 的 `config.yaml` 配置 `data.database.source`、`data.secret` 及审计。
+3. 在库存 Secret 提供 `catalog-client.crt`、`catalog-client.key` 和 `catalog-ca.crt`。客户端证书按本环境信任域签发 `shared-inventory` 工作负载身份，服务端名称为 `shared-catalog`。目录 Secret 的 `ca.crt` 应信任库存客户端签发链并保留已授权交易和支付来源。不同 release 时显式指定 `services.inventory.config.services.shared-catalog`，另在目录侧开放该库存工作负载至 10116 并启用同等证书校验。
+4. 检查租户员工登录和已授权网点查询。若商品与库存服务无法互认，先检查双方证书与来源名单。若员工操作返回 `SUBSCRIPTION_UNAVAILABLE`，检查 10011 的实际授权及项目配置。上线后才按需授权员工。停用时先撤下入口，停止全部写入，再按[同点恢复验收](../../../docker/acceptance/inventory/README.md)验证空库恢复。
 
 ## 交易入站策略
 
-设置 `commerce.enabled: true`、启用订阅购买、或在同一 release 中同时启用交易与履约，均会为已启用的交易相关服务生成下表策略和证书文件引用。独立部署履约也始终生成履约策略。其他服务和独立部署的非托管目录、交易、支付沿用各自原配置。集群 CNI 必须支持 NetworkPolicy。
+设置 `commerce.enabled: true`、启用订阅购买、或在同一 release 中同时启用交易与履约，均会为已启用的交易相关服务生成下表策略和证书文件引用。独立部署履约也始终生成履约策略。启用库存会单独生成库存策略并为同一 release 的目录启用双向校验，未启用交易策略时仅为库存放行 10116。其他服务和独立部署的非托管目录、交易、支付沿用各自原配置。集群 CNI 必须支持 NetworkPolicy。
 
 | 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 同一命名空间、同一 release 的内网工作负载 |
 | --- | --- | --- |
-| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限 |
+| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主 |
+| shared-inventory | 11119 | 无 |
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
 | shared-trade | 11117、12117 | 无。10117 只供探测 |
 | shared-fulfillment | 无 | `shared-trade` 经 10118 派单、履约查证 |
 
 按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、支付、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。
 
-在 [Base 交易入站](../base/README.md#交易服务入站)配置 `commerce.enabled` 或 `subscriptionPurchase.enabled`，由 Chart 按各自依赖放行审计、租户和两套 IAM。目录、支付、交易的 10011 核验权限仍取决于 Base 的 `allowedIssuers`。履约仅需要审计和按需启用的订阅商业入口。若设置出站隔离，另按[服务清单](catalog.yaml)放行成员、Temporal 等依赖。
+在 [Base 交易入站](../base/README.md#交易服务入站)配置 `commerce.enabled` 或 `subscriptionPurchase.enabled`，由 Chart 按各自依赖放行审计、租户和两套 IAM。目录、库存、支付、交易的 10011 核验权限仍取决于 Base 的 `allowedIssuers`。履约仅需要审计和按需启用的订阅商业入口。若设置出站隔离，另按[服务清单](catalog.yaml)放行成员、Temporal 等依赖。
 
 **核对现有调用方**　启用上表策略前，检查两类需要额外授权的部署。以下独立策略由环境按需维护，Chart 不会自动安装。
 

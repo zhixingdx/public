@@ -73,7 +73,7 @@ docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps -
 
 首次使用独立履约时，先停旧交易入口及 Worker，使用空的交易库与履约库。不要让两版同时写入。履约只向交易开放内网 10118，主 Compose 已为双方挂载各自的证书。目录和支付有其他 gRPC 调用者，启用交易前要先为这些调用者准备客户端证书。未准备好时保持店铺停卖。
 
-在新项目中，按上面的首次启动步骤初始化配置与依赖。运行 `./base/start.sh shared-trade` 准备业务库。然后在部署包根目录叠加 `base/compose.trade.yaml`，它将 `base/trade-server.yaml` 分别挂载到目录与支付，启用双向 TLS，另为支付访问目录挂载专用客户端证书。平台配置直联白名单和服务商凭据，租户管理员在员工管理台逐店授权，获权员工按支付方式绑定已核准商户。以下命令适用于默认本地模式，使用域名、精简模式或 JWT 时要保留相应的环境变量和叠加文件。
+在新项目中，按上面的首次启动步骤初始化配置与依赖。运行 `./base/start.sh shared-trade` 准备业务库。然后在部署包根目录叠加 `base/compose.trade.yaml`，目录的双向 TLS 由主 Compose 配置，叠加层将 `base/trade-server.yaml` 挂载到支付，另为支付访问目录挂载专用客户端证书。库存可[独立启用](base/README.md#库存管理)。平台配置直联白名单和服务商凭据，租户管理员在员工管理台逐店授权，获权员工按支付方式绑定已核准商户。以下命令适用于默认本地模式，使用域名、精简模式或 JWT 时要保留相应的环境变量和叠加文件。
 
 官方店订阅购买默认为关闭。需启用时，在 `base/.env.local` 写入 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，使用 `local` 或 `header` 模式。用 `python3 base/init-local.py --print-dir` 初始化本机独立证书，在本地目录的 `extended/subscription/config.yaml` 合并 `{"extra":{"commerce":{"shops":[{"realm":"default","sellerTenantID":"10000","shopID":"shop001"}]}}}`，用实际官方单位和店铺 ID 替换示例。执行 `./base/start.sh shared-trade` 时会自动叠加交易配置。目录、交易和履约各自使用独立客户端证书访问 `base-subscription:13011`。官方店也需在管理台完成员工授权和收款绑定。停止新销售时先移除登记，保留监听器处理在途订单和售后。手动部署普通交易的精简模式需将 `compose.lite.yaml` 放在交易叠加文件之后。
 

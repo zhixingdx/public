@@ -149,6 +149,34 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "材料不完整"):
                 INIT_LOCAL.prepare_subscription_tls(root)
 
+    def test_inventory_identity_does_not_replace_trade_or_extend_payment_trust(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.prepare_trade_tls(root)
+            directory = root / "commerce-tls"
+            server = directory / "catalog-server-tls"
+            payment = directory / "payment-server-tls"
+            before = {path: path.read_bytes() for path in directory.glob("*/*.pem")}
+            INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+            client = directory / "inventory-client-tls"
+            self.assertEqual((client / "catalog-ca.pem").read_bytes(), (server / "ca.pem").read_bytes())
+            self.assertNotEqual((client / "ca.pem").read_bytes(), (payment / "ca.pem").read_bytes())
+            self.assertEqual((server / "clients.pem").read_bytes(),
+                             (server / "ca.pem").read_bytes() + (client / "ca.pem").read_bytes())
+            self.assertFalse((payment / "clients.pem").exists())
+            self.assertFalse((client / "ca.key").exists())
+            for path, data in before.items():
+                self.assertEqual(path.read_bytes(), data)
+            san = subprocess.check_output(["openssl", "x509", "-in", client / "cert.pem", "-noout",
+                                           "-ext", "subjectAltName"], text=True)
+            self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-inventory")
+            key = (client / "key.pem").read_bytes()
+            INIT_LOCAL.initialize_extended(root, ("shared-inventory", "shared-catalog"))
+            self.assertEqual(key, (client / "key.pem").read_bytes())
+            (client / "key.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+
     def test_fulfillment_uses_a_separate_ca_and_preserves_trade(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -508,11 +536,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-catalog", "shared-fulfillment", "shared-payment", "shared-trade"):
+                if name in ("shared-calendar", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-catalog", "shared-fulfillment", "shared-payment", "shared-trade"):
+                if name in ("shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
                     for removed in ("sellerScopes", "tradeRoutes", "tradeFinanceScopes", "tradeLedgerScopes"):
                         self.assertNotIn(removed, cfg["extra"])
@@ -553,7 +581,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertIn("shared-catalog: shared-catalog:10116", overlay)
             self.assertIn("serverNames: {shared-catalog: shared-catalog}", overlay)
             for peer in ("catalog-server-tls", "payment-server-tls", "payment-client-tls"):
-                self.assertIn(f"/commerce-tls/{peer}:", overlay)
+                self.assertIn(f"/commerce-tls/{peer}:", compose if peer == "catalog-server-tls" else overlay)
                 self.assertEqual((client / "ca.pem").read_bytes(), (commerce / peer / "ca.pem").read_bytes())
                 keys.add((commerce / peer / "key.pem").read_bytes())
                 self.assertFalse((commerce / peer / "ca.key").exists())
@@ -606,7 +634,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
             for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-catalog", "shared-comment",
-                          "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-member", "shared-operations",
+                          "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations",
                           "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 

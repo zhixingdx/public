@@ -92,6 +92,10 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/frontend/zzzzz.validity.jwt.yaml:ro
+  shared-inventory:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/inventory/zzzzz.validity.jwt.yaml:ro
   shared-member:
     volumes:
       - *verifier

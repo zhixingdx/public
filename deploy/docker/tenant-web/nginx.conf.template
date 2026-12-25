@@ -31,7 +31,7 @@ map $uri $upstream_host {
 }
 # 内容门户沿用 Accept-Language 选择发布语言，宿主显式语言仍由服务优先处理。
 map $uri $content_accept_language {
-    ~^/api/shared/(?:catalog|trade)/manage/ $http_accept_language;
+    ~^/api/shared/(?:catalog|inventory|trade)/manage/ $http_accept_language;
     default "";
     ~^/api/shared/content/portal/ $http_accept_language;
     ~^/api/shared/operations/(?:manage|portal)/announcement/accessible/ $http_accept_language;
@@ -45,7 +45,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -57,7 +57,7 @@ map $arg_name $profile_realm {
 map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
@@ -425,6 +425,11 @@ server {
     location ~ ^/api/shared/catalog/manage/(?:category/(?:enable|list|save)|listing/(?:accessible/(?:detail|list)|detail|enable|list|price/(?:list|replace)|save)|location/(?:list|save)|product/(?:draft/save|list|publish|version/(?:detail|list|release|stop))|sellerParty/(?:list|review)|shop/(?:create|enable|list|scope/list|grant/(?:list|set)|group/(?:items/set|list|save)|location/(?:bind|list)|product/(?:apply|preview|resume|versions)|seller/(?:bind|list))|subscription/(?:draft/save|plan/list)|uploadCredential)$ {
         limit_except POST { deny all; }
         set $service shared-catalog:11116;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/shared/inventory/manage/(?:grant/(?:list|locations|save)|item/(?:list|save)|location/(?:create|list|save)|supply/(?:list|options|save))$ {
+        limit_except POST { deny all; }
+        set $service shared-inventory:11119;
         proxy_pass http://$service;
     }
     location ~ ^/api/shared/trade/manage/(?:buyer/afterSale/detail|buyer/afterSale/request|buyer/afterSale/withdraw|buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/order/detail|buyer/order/list|buyer/payment/close|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/quote/create|buyer/quote/detail|seller/afterSale/detail|seller/afterSale/list|seller/afterSale/record|seller/afterSale/review|seller/check/list|seller/check/retry|seller/collection/detail|seller/collection/set|seller/delivery/start|seller/delivery/submit|seller/gate/detail|seller/gate/set|seller/issue/detail|seller/issue/list|seller/issue/review|seller/order/detail|seller/order/list|subscription/confirm|subscription/offers/list|subscription/order/cancel|subscription/order/detail|subscription/order/list|subscription/payment/close|subscription/payment/detail|subscription/payment/resume|subscription/payment/start|subscription/quote|subscription/quote/detail|subscription/refund/confirm|subscription/refund/detail|subscription/refund/preview|subscription/refund/request|subscription/refund/withdraw|subscription/seller/exception|subscription/seller/preview|subscription/seller/record|subscription/seller/review)$ {

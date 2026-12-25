@@ -49,6 +49,9 @@ INSERT INTO menu_seed VALUES
   -- 销售与店铺财务共用本人范围查询。无页面，避免给这两类员工附带商品目录入口。
   ('shared-catalog-scope', '本人店铺和原单范围', 'shared-catalog', 'app-console', NULL, 302, 1),
   ('shared-catalog', '商品目录', 'shared-catalog', 'app-console', '/admin/catalog', 303, 1),
+  -- 目录选品只授予品号查询，不随之开放库存管理入口。
+  ('shared-inventory-items', '库存品查询', 'shared-inventory', 'app-console', NULL, 301, 1),
+  ('shared-inventory', '库存管理', 'shared-inventory', 'app-console', '/admin/inventory', 309, 1),
   ('personal-catalog', '选购商品', 'shared-catalog', 'app-personal', '/workspace/catalog', 18, 1),
   ('personal-trade', '我的订单', 'shared-trade', 'app-personal', '/workspace/trade', 19, 1),
   ('personal-subscription', '订阅采购', 'shared-trade', 'app-personal', '/workspace/subscription', 20, 1),
@@ -82,7 +85,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants')) OR menu IN ('shared-ai-models','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants')) OR menu IN ('shared-ai-models','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -208,6 +211,17 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('payment-partner', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/SetRefundLimit', '设置收款商户单人退款限额'),
   ('payment-partner', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant', '查看商户总账授权'),
   ('payment-partner', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant', '管理商户总账授权'),
+  ('shared-inventory-items', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListStockItems', '按租户查询库存品，无仓库数量'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SaveStockItem', '登记库存品、修改名称或启停'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListSupplyOptions', '查找本人可配置供货的店铺网点与销方'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/CreateStockLocation', '为已核准销方开立空库点'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListGrantLocations', '为授权选择本租户库点'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListStockLocations', '查看本人获权库点'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SaveStockLocation', '维护获权库点'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListStockGrants', '查询库点员工授权'),
+  ('shared-inventory', 'manage', '/api.shared.inventory.SharedInventoryManagePlus/SaveStockGrant', '设置或撤销本租户员工的库点权限'),
+  ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListSupplyBindings', '列出本库点的供货关系'),
+  ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SaveSupplyBinding', '核实店、网点与货主后设置或停用供货'),
   ('shared-catalog-scope', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListMyShopScopes', '查看本人店铺和原单授权范围'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants', '查看店铺员工授权'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant', '管理店铺员工授权'),
@@ -1240,7 +1254,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
        CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants')) OR menu IN ('shared-ai-models','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants')) OR menu IN ('shared-ai-models','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

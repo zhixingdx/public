@@ -56,6 +56,8 @@ message SKUInput {
   string stockItemID = 5 [(buf.validate.field).string = {max_bytes: 63}];
   string stockUnit = 6 [(buf.validate.field).string = {max_len: 16}];
   int32 stockQuantity = 7 [(buf.validate.field).int32 = {gte: 0, lte: 1000000}];
+  // 库存品计量语义修订。实物草稿可整组留空，发布时四项必填。
+  int64 stockRevision = 8 [(buf.validate.field).int64 = {gte: 0}];
 }
 
 message SKUView {
@@ -67,6 +69,7 @@ message SKUView {
   string stockItemID = 6;
   string stockUnit = 7;
   int32 stockQuantity = 8;
+  int64 stockRevision = 9;
 }
 
 message PriceInput {
@@ -267,7 +270,7 @@ message ShopGroupPage {
 }
 
 message LocationGrant {
-  string operation = 1 [(buf.validate.field).string = {const: "location"}];
+  string operation = 1 [(buf.validate.field).string = {in: ["location", "stockBind", "stockRead"]}];
   repeated string locationIDs = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
 }
 
@@ -349,6 +352,7 @@ message PickupPoint {
   repeated string hours = 5;
   int64 revision = 6;
   int64 bindingRevision = 7;
+  string shopLocationID = 8;
 }
 
 message ShopProductPriceChoice {
@@ -557,6 +561,7 @@ message ResolvedOffer {
   string confirmationNotice = 43;
   // 绑定的生效起点，含该 Unix 秒。旧订单以本次成交的完整绑定期为准。
   int64 sellerBindingFrom = 44;
+  int64 stockRevision = 45;
 }
 
 message ResolveOffersReply {
@@ -927,10 +932,10 @@ message SetShopGrantRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string staffID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 18, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 20, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
   bool revoke = 6;
-  repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 1}];
+  repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 3}];
   repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 10}];
 }
 
@@ -993,6 +998,52 @@ message ShopFinanceReply {
   bool allowed = 1;
   repeated SellerScope sellerScopes = 2;
   int64 revision = 3;
+}
+
+// 未指定网点时按店筛选。未指定候选时分页查询本人全部获权的店铺网点。
+message OperatingCandidate {
+  string shopID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string locationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+}
+
+// 仅 shared-inventory 使用，员工与租户必须与经认证的调用元数据一致。
+message OperatingScopeRequest {
+  string tenantID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string realm = 2 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string operation = 4 [(buf.validate.field).string = {in: ["stockBind", "stockRead"]}];
+  repeated OperatingCandidate candidates = 5 [(buf.validate.field).repeated = {max_items: 100}];
+  int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 7 [(buf.validate.field).string = {max_bytes: 512}];
+}
+
+message OperatingScope {
+  string shopID = 1;
+  string shopName = 2;
+  int64 shopRevision = 3;
+  string locationID = 4;
+  string locationName = 5;
+  int64 locationRevision = 6;
+  string shopLocationID = 7;
+  int64 shopLocationRevision = 8;
+  string sellerPartyID = 9;
+  string sellerName = 10;
+  int64 sellerPartyRevision = 11;
+  string sellerBindingID = 12;
+  int64 sellerBindingRevision = 13;
+  int64 bindingUntil = 14;
+  int64 grantRevision = 15;
+  // 临时打烊仍允许配置供货，但不能作为当前可售依据。
+  bool available = 16;
+}
+
+message OperatingScopeReply {
+  string tenantID = 1;
+  string realm = 2;
+  string operation = 3;
+  repeated OperatingScope data = 4;
+  string nextCursor = 5;
+  int64 checkedAt = 6;
 }
 
 // 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。

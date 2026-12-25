@@ -25,7 +25,7 @@ class BaseChartTest(unittest.TestCase):
     def test_commerce_ingress_matches_shared_dependencies(self):
         shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
         expected = {}
-        for service in ("catalog", "trade", "payment", "fulfillment"):
+        for service in ("catalog", "trade", "payment", "fulfillment", "inventory"):
             for dep, port in shared[service]["dependencies"].items():
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)

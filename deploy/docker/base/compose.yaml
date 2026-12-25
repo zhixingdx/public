@@ -49,6 +49,21 @@ configs:
       extra:
         knowledgeTLS: {certFile: /knowledge-tls/cert.pem, keyFile: /knowledge-tls/key.pem, caFile: /knowledge-tls/ca.pem}
   # 只声明路径，两端分别挂载自己的证书目录。既有交易配置无需改写。
+  catalog-server:
+    content: |
+      server:
+        grpc:
+          mtls: {certFile: /catalog/cert.pem, keyFile: /catalog/key.pem, clientCAFile: /catalog/clients.pem}
+  inventory-client:
+    content: |
+      services:
+        shared-catalog: shared-catalog:10116
+      extra:
+        commerceTLS:
+          certFile: /inventory/cert.pem
+          keyFile: /inventory/key.pem
+          caFile: /inventory/catalog-ca.pem
+          serverNames: {shared-catalog: shared-catalog}
   fulfillment-client:
     content: |
       extra:
@@ -623,7 +638,10 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/password.pem:/run/password.pem:ro
   shared-catalog:
     <<: *service
+    environment:
+      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
     configs:
+      - {source: catalog-server, target: /etc/oipivot/catalog/zzz.server.yaml}
       - {source: oipivot-project, target: /etc/oipivot/catalog/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/catalog/zzzz.validity.yaml}
     profiles: [extended]
@@ -637,6 +655,24 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/shared-catalog.storage.yaml:/etc/oipivot/catalog/zz.storage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-catalog/config.yaml:/etc/oipivot/catalog/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/catalog-server-tls:/catalog:ro
+  shared-inventory:
+    <<: *service
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/inventory/zzz.project.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/inventory/zzzz.validity.yaml}
+      - {source: inventory-client, target: /etc/oipivot/inventory/zzz.catalog.yaml}
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-inventory:${OIPIVOT_TAG:-dev}
+    depends_on:
+      mysql: {condition: service_healthy}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-catalog: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-inventory/config.yaml:/etc/oipivot/inventory/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/inventory-client-tls:/inventory:ro
   shared-fulfillment:
     <<: *service
     configs:

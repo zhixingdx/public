@@ -1,0 +1,12 @@
+# 已有 Base 租户、IAM、审计和有效期校验，Shared 有成员服务，已有网关和成员路由时合并原配置。
+# 启动前按 shared/README.md 准备两份运行 Secret 和独立的空库结构。
+gateway:
+  manageHost: staff.dev.example.com
+services:
+  catalog:
+    enabled: true
+    image: registry.example.com/shared-catalog:stock-release
+  inventory:
+    enabled: true
+    image: registry.example.com/shared-inventory:stock-release
+    replicas: 2

@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package api.shared.inventory;
+
+option go_package = "github.com/zhixingdx/public/api/shared/inventory/v1;inventory";
+option java_multiple_files = true;
+option java_package = "api.shared.inventory";
+
+import "google/api/annotations.proto";
+import "shared/inventory/v1/plus_message.proto";
+
+service SharedInventoryManagePlus {
+  // 按租户查询库存品，无仓库数量
+  rpc ListStockItems(ListStockItemsRequest) returns (StockItemPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/item/list" body: "*"};
+  }
+  // 登记库存品、修改名称或启停
+  rpc SaveStockItem(SaveStockItemRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/item/save" body: "*"};
+  }
+  // 查找本人可配置供货的店铺网点与销方
+  rpc ListSupplyOptions(ListSupplyOptionsRequest) returns (SupplyOptionPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/supply/options" body: "*"};
+  }
+  // 为已核准销方开立空库点
+  rpc CreateStockLocation(CreateStockLocationRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/location/create" body: "*"};
+  }
+  // 为授权选择本租户库点
+  rpc ListGrantLocations(ListGrantLocationsRequest) returns (StockLocationPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/grant/locations" body: "*"};
+  }
+  // 查看本人获权库点
+  rpc ListStockLocations(ListStockLocationsRequest) returns (StockLocationPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/location/list" body: "*"};
+  }
+  // 维护获权库点
+  rpc SaveStockLocation(SaveStockLocationRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/location/save" body: "*"};
+  }
+  // 查询库点员工授权
+  rpc ListStockGrants(ListStockGrantsRequest) returns (StockGrantPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/grant/list" body: "*"};
+  }
+  // 设置或撤销本租户员工的库点权限
+  rpc SaveStockGrant(SaveStockGrantRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/grant/save" body: "*"};
+  }
+  // 列出本库点的供货关系
+  rpc ListSupplyBindings(ListSupplyBindingsRequest) returns (SupplyBindingPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/supply/list" body: "*"};
+  }
+  // 核实店、网点与货主后设置或停用供货
+  rpc SaveSupplyBinding(SaveSupplyBindingRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/supply/save" body: "*"};
+  }
+}

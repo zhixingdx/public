@@ -92,6 +92,45 @@ class CommerceChartTest(unittest.TestCase):
                     "serverNames": {"shared-fulfillment": "shared-fulfillment"},
                 })
 
+    def test_inventory_has_only_staff_listener_and_catalog_client(self):
+        docs = objects(["catalog", "inventory"], commerce=None)
+        server = config(docs, "catalog")["server"]["grpc"]["mtls"]
+        self.assertEqual(server["clientCAFile"], "/run/service-secret/ca.crt")
+        cfg = config(docs, "inventory")
+        self.assertNotIn("grpc", cfg["server"])
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        self.assertEqual(set(cfg["services"]), {"base-iam", "base-tenant", "base-audit", "base-subscription", "shared-catalog"})
+        self.assertEqual(cfg["services"]["shared-catalog"], "shared-catalog.sandbox-shared.svc.cluster.example:10116")
+        self.assertEqual(cfg["extra"]["commerceTLS"], {
+            "certFile": "/run/service-secret/catalog-client.crt",
+            "keyFile": "/run/service-secret/catalog-client.key",
+            "caFile": "/run/service-secret/catalog-ca.crt",
+            "serverNames": {"shared-catalog": "shared-catalog"},
+        })
+        self.assertEqual(docs["Service", "shared-inventory"]["spec"]["ports"],
+                         [{"name": "manage", "port": 11119, "targetPort": "manage"}])
+        container, = docs["Deployment", "shared-inventory"]["spec"]["template"]["spec"]["containers"]
+        for phase in ("startupProbe", "readinessProbe"):
+            self.assertEqual(container[phase]["tcpSocket"]["port"], "manage")
+        rule, = docs["NetworkPolicy", "shared-inventory-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 11119}])
+        self.assertEqual(set(rule["from"][0]), {"namespaceSelector"})
+        for names in (["catalog", "inventory"], [*SERVICES, "inventory"]):
+            docs = objects(names, commerce=None)
+            policy = docs["NetworkPolicy", "shared-catalog-commerce-ingress"]["spec"]["ingress"]
+            self.assertEqual(policy[-1]["ports"], [{"protocol": "TCP", "port": 10116}])
+            clients = {p["podSelector"]["matchLabels"][APP] for p in policy[-1]["from"]}
+            expected = {"shared-inventory"}
+            if "trade" in names:
+                expected |= {"shared-trade", "shared-payment"}
+            self.assertEqual(clients, expected)
+        result = render(["inventory"])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("shared-catalog", result.stderr)
+        external = objects(services={"inventory": {"enabled": True, "image": "example:test",
+                                                   "config": {"services": {"shared-catalog": "external:10116"}}}})
+        self.assertEqual(config(external, "inventory")["services"]["shared-catalog"], "external:10116")
+
     def test_standalone_fulfillment_and_unmanaged_deployments(self):
         docs = objects(["fulfillment"], commerce=None)
         policy = docs["NetworkPolicy", "shared-fulfillment-commerce-ingress"]["spec"]

@@ -41,6 +41,8 @@ service SharedCatalogManagePlus {
   rpc CheckShopFinance(ShopFinanceRequest) returns (ShopFinanceReply);
   // 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
   rpc ResolveCollectionSeller(CollectionSellerRequest) returns (CollectionSellerReply);
+  // 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
+  rpc ResolveOperatingScope(OperatingScopeRequest) returns (OperatingScopeReply);
   // 启用或停用店铺
   rpc SetShopEnabled(SetShopEnabledRequest) returns (CommandResult) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/enable" body: "*"};

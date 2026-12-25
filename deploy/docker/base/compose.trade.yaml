@@ -48,14 +48,10 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-fulfillment-tls:/subscription:ro
   shared-catalog:
-    environment:
-      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
     configs:
       - {source: subscription-client, target: /etc/oipivot/catalog/zzz.commerce.yaml}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-catalog-tls:/subscription:ro
-      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/catalog-server-tls:/trade-server:ro
-      - ./trade-server.yaml:/etc/oipivot/catalog/zz.trade.yaml:ro
   shared-payment:
     depends_on:
       shared-catalog: {condition: service_started}

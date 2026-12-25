@@ -83,11 +83,19 @@ extra:
 
 1. 获权员工进入 `/t/tw-local-east/admin/catalog` 开店。新店默认停用，创建者获得本店的启停、选品、上架、定价、陈列和网点关联权限。授权管理员在「店铺授权」分配本店动作，员工另需相应 IAM 权限。开店不会授予租户主档、销方绑定、交易或财务权限。办理销售、复核、收款配置或店铺财务时须给租户和对应员工角色授予 `shared-catalog-scope-read` 供员工自查，无需开通商品目录页面。换绑后如需继续处理旧单，请按[原绑定期授权](../../../backend/shared/catalog/README.md#换绑后的原单权限)逐项指定。
 2. 由租户核准销售主体，具有本店绑定权限的员工将店铺绑定到该主体，再启用店铺。主档人员建立并启用分类、保存草稿和发布。店员按整款预览并确认选版，再逐个规格配置受众、价格和上下架。实物还需建立可用自提网点、关联本店并在选版时选择网点。当前实物仅可展示与目录核价。
-3. 另一单位员工从 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应 Web 容器。两端仅代理各自的 HTTP 路径。本地 10116 缺少双向证书时只注册探针。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
+3. 另一单位员工从 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应 Web 容器。两端仅代理各自的 HTTP 路径。本地目录的 10116 强制双向证书，客户端须使用各自的工作负载身份。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
+
+## 库存管理
+
+在仓库根执行 `deploy/docker/tenant-web/start.sh shared-inventory`。使用同一项目的租户、IAM、审计、目录和库存镜像。已部署过订阅服务的环境，先确认其生效的[期限核验清单](tenant-validity/subscription.yaml)包含 `shared-inventory`。更新清单后须让订阅服务重新加载。遗漏时库存操作会返回 `SUBSCRIPTION_UNAVAILABLE`。
+
+初始化会保留原有交易和支付证书，在 `commerce-tls/inventory-client-tls` 单独签发库存客户端，目录使用 `catalog-server-tls/clients.pem` 合并信任。首次启用时确认目录已按新版主 Compose 重建，支付不会信任额外签发方。员工网关只向 `shared-inventory:11119` 转发员工操作。
+
+员工在 `/t/tw-local-east/admin/inventory` 新建库存品。库存品选择还需开通 `shared-inventory-items` 菜单对应的查询动作。启用店铺、销方和自提网点后，在店铺授权授予 `stockBind`。开空仓不会自动授予库内权限。授权管理员明确授予查看、配置、供货，换库时需要原库和新库两边的供货权。本期只维护计量主档、空库点和供货关系。停用和恢复见[库存验收](../../../docker/acceptance/inventory/README.md)。
 
 ## 订单与交易
 
-交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 查询收款销方、店铺绑定并按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
+交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 查询收款销方、店铺绑定并按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。主 Compose 已为目录强制双向 TLS，这个覆盖层为支付启用相同校验，已有明文支付调用方需先准备客户端证书。
 
 **可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。
 

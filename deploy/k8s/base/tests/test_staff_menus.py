@@ -11,7 +11,7 @@ CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
 MODEL = ("shared-ai-models", "shared-ai-agents", "project-settings")
-PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-trade", "trade-finance", "payment-partner")
+PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-trade", "trade-finance", "payment-partner")
 
 
 class StaffMenusTest(unittest.TestCase):
@@ -90,7 +90,7 @@ class StaffMenusTest(unittest.TestCase):
             with self.subTest(menu=name):
                 pattern = rf"^  \('{name}', '([^']+)', '([^']+)', '(app-[a-z]+)', (?:'([^']+)'|NULL), (\d+), ([01])\)"
                 title, service, app, path, sort, enabled = re.search(pattern, sql, re.MULTILINE).groups()
-                self.assertEqual(path is None, name == "shared-catalog-scope")
+                self.assertEqual(path is None, name in ("shared-catalog-scope", "shared-inventory-items"))
                 root = menus[app]["id"]
                 self.assertEqual(menus[name], {
                     "name": name, "level": "menu", "service": service, "title": title,

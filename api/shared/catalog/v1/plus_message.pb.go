@@ -390,6 +390,8 @@ type SKUInput struct {
 	StockItemID   string                 `protobuf:"bytes,5,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
 	StockUnit     string                 `protobuf:"bytes,6,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
 	StockQuantity int32                  `protobuf:"varint,7,opt,name=stockQuantity,proto3" json:"stockQuantity,omitempty"`
+	// 库存品计量语义修订。实物草稿可整组留空，发布时四项必填。
+	StockRevision int64 `protobuf:"varint,8,opt,name=stockRevision,proto3" json:"stockRevision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -473,6 +475,13 @@ func (x *SKUInput) GetStockQuantity() int32 {
 	return 0
 }
 
+func (x *SKUInput) GetStockRevision() int64 {
+	if x != nil {
+		return x.StockRevision
+	}
+	return 0
+}
+
 type SKUView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SkuID         string                 `protobuf:"bytes,1,opt,name=skuID,proto3" json:"skuID,omitempty"`
@@ -483,6 +492,7 @@ type SKUView struct {
 	StockItemID   string                 `protobuf:"bytes,6,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
 	StockUnit     string                 `protobuf:"bytes,7,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
 	StockQuantity int32                  `protobuf:"varint,8,opt,name=stockQuantity,proto3" json:"stockQuantity,omitempty"`
+	StockRevision int64                  `protobuf:"varint,9,opt,name=stockRevision,proto3" json:"stockRevision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -569,6 +579,13 @@ func (x *SKUView) GetStockUnit() string {
 func (x *SKUView) GetStockQuantity() int32 {
 	if x != nil {
 		return x.StockQuantity
+	}
+	return 0
+}
+
+func (x *SKUView) GetStockRevision() int64 {
+	if x != nil {
+		return x.StockRevision
 	}
 	return 0
 }
@@ -3027,6 +3044,7 @@ type PickupPoint struct {
 	Hours           []string               `protobuf:"bytes,5,rep,name=hours,proto3" json:"hours,omitempty"`
 	Revision        int64                  `protobuf:"varint,6,opt,name=revision,proto3" json:"revision,omitempty"`
 	BindingRevision int64                  `protobuf:"varint,7,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
+	ShopLocationID  string                 `protobuf:"bytes,8,opt,name=shopLocationID,proto3" json:"shopLocationID,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -3108,6 +3126,13 @@ func (x *PickupPoint) GetBindingRevision() int64 {
 		return x.BindingRevision
 	}
 	return 0
+}
+
+func (x *PickupPoint) GetShopLocationID() string {
+	if x != nil {
+		return x.ShopLocationID
+	}
+	return ""
 }
 
 type ShopProductPriceChoice struct {
@@ -4560,6 +4585,7 @@ type ResolvedOffer struct {
 	ConfirmationNotice string                 `protobuf:"bytes,43,opt,name=confirmationNotice,proto3" json:"confirmationNotice,omitempty"`
 	// 绑定的生效起点，含该 Unix 秒。旧订单以本次成交的完整绑定期为准。
 	SellerBindingFrom int64 `protobuf:"varint,44,opt,name=sellerBindingFrom,proto3" json:"sellerBindingFrom,omitempty"`
+	StockRevision     int64 `protobuf:"varint,45,opt,name=stockRevision,proto3" json:"stockRevision,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -4898,6 +4924,13 @@ func (x *ResolvedOffer) GetConfirmationNotice() string {
 func (x *ResolvedOffer) GetSellerBindingFrom() int64 {
 	if x != nil {
 		return x.SellerBindingFrom
+	}
+	return 0
+}
+
+func (x *ResolvedOffer) GetStockRevision() int64 {
+	if x != nil {
+		return x.StockRevision
 	}
 	return 0
 }
@@ -8862,6 +8895,401 @@ func (x *ShopFinanceReply) GetRevision() int64 {
 	return 0
 }
 
+// 未指定网点时按店筛选。未指定候选时分页查询本人全部获权的店铺网点。
+type OperatingCandidate struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	LocationID    string                 `protobuf:"bytes,2,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OperatingCandidate) Reset() {
+	*x = OperatingCandidate{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OperatingCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OperatingCandidate) ProtoMessage() {}
+
+func (x *OperatingCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OperatingCandidate.ProtoReflect.Descriptor instead.
+func (*OperatingCandidate) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *OperatingCandidate) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *OperatingCandidate) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+// 仅 shared-inventory 使用，员工与租户必须与经认证的调用元数据一致。
+type OperatingScopeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	StaffID       string                 `protobuf:"bytes,3,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Operation     string                 `protobuf:"bytes,4,opt,name=operation,proto3" json:"operation,omitempty"`
+	Candidates    []*OperatingCandidate  `protobuf:"bytes,5,rep,name=candidates,proto3" json:"candidates,omitempty"`
+	PageSize      int32                  `protobuf:"varint,6,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Cursor        string                 `protobuf:"bytes,7,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OperatingScopeRequest) Reset() {
+	*x = OperatingScopeRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OperatingScopeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OperatingScopeRequest) ProtoMessage() {}
+
+func (x *OperatingScopeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OperatingScopeRequest.ProtoReflect.Descriptor instead.
+func (*OperatingScopeRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *OperatingScopeRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *OperatingScopeRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *OperatingScopeRequest) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *OperatingScopeRequest) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *OperatingScopeRequest) GetCandidates() []*OperatingCandidate {
+	if x != nil {
+		return x.Candidates
+	}
+	return nil
+}
+
+func (x *OperatingScopeRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *OperatingScopeRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+type OperatingScope struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	ShopID                string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ShopName              string                 `protobuf:"bytes,2,opt,name=shopName,proto3" json:"shopName,omitempty"`
+	ShopRevision          int64                  `protobuf:"varint,3,opt,name=shopRevision,proto3" json:"shopRevision,omitempty"`
+	LocationID            string                 `protobuf:"bytes,4,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	LocationName          string                 `protobuf:"bytes,5,opt,name=locationName,proto3" json:"locationName,omitempty"`
+	LocationRevision      int64                  `protobuf:"varint,6,opt,name=locationRevision,proto3" json:"locationRevision,omitempty"`
+	ShopLocationID        string                 `protobuf:"bytes,7,opt,name=shopLocationID,proto3" json:"shopLocationID,omitempty"`
+	ShopLocationRevision  int64                  `protobuf:"varint,8,opt,name=shopLocationRevision,proto3" json:"shopLocationRevision,omitempty"`
+	SellerPartyID         string                 `protobuf:"bytes,9,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerName            string                 `protobuf:"bytes,10,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,11,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingID       string                 `protobuf:"bytes,12,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,13,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	BindingUntil          int64                  `protobuf:"varint,14,opt,name=bindingUntil,proto3" json:"bindingUntil,omitempty"`
+	GrantRevision         int64                  `protobuf:"varint,15,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	// 临时打烊仍允许配置供货，但不能作为当前可售依据。
+	Available     bool `protobuf:"varint,16,opt,name=available,proto3" json:"available,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OperatingScope) Reset() {
+	*x = OperatingScope{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OperatingScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OperatingScope) ProtoMessage() {}
+
+func (x *OperatingScope) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OperatingScope.ProtoReflect.Descriptor instead.
+func (*OperatingScope) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{101}
+}
+
+func (x *OperatingScope) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetShopName() string {
+	if x != nil {
+		return x.ShopName
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetShopRevision() int64 {
+	if x != nil {
+		return x.ShopRevision
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetLocationName() string {
+	if x != nil {
+		return x.LocationName
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetLocationRevision() int64 {
+	if x != nil {
+		return x.LocationRevision
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetShopLocationID() string {
+	if x != nil {
+		return x.ShopLocationID
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetShopLocationRevision() int64 {
+	if x != nil {
+		return x.ShopLocationRevision
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetSellerName() string {
+	if x != nil {
+		return x.SellerName
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *OperatingScope) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetBindingUntil() int64 {
+	if x != nil {
+		return x.BindingUntil
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetGrantRevision() int64 {
+	if x != nil {
+		return x.GrantRevision
+	}
+	return 0
+}
+
+func (x *OperatingScope) GetAvailable() bool {
+	if x != nil {
+		return x.Available
+	}
+	return false
+}
+
+type OperatingScopeReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Operation     string                 `protobuf:"bytes,3,opt,name=operation,proto3" json:"operation,omitempty"`
+	Data          []*OperatingScope      `protobuf:"bytes,4,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,5,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	CheckedAt     int64                  `protobuf:"varint,6,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OperatingScopeReply) Reset() {
+	*x = OperatingScopeReply{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OperatingScopeReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OperatingScopeReply) ProtoMessage() {}
+
+func (x *OperatingScopeReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OperatingScopeReply.ProtoReflect.Descriptor instead.
+func (*OperatingScopeReply) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *OperatingScopeReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *OperatingScopeReply) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *OperatingScopeReply) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *OperatingScopeReply) GetData() []*OperatingScope {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *OperatingScopeReply) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+func (x *OperatingScopeReply) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
 // 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。
 type CollectionSellerRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -8874,7 +9302,7 @@ type CollectionSellerRequest struct {
 
 func (x *CollectionSellerRequest) Reset() {
 	*x = CollectionSellerRequest{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8886,7 +9314,7 @@ func (x *CollectionSellerRequest) String() string {
 func (*CollectionSellerRequest) ProtoMessage() {}
 
 func (x *CollectionSellerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8899,7 +9327,7 @@ func (x *CollectionSellerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CollectionSellerRequest.ProtoReflect.Descriptor instead.
 func (*CollectionSellerRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{99}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *CollectionSellerRequest) GetRealm() string {
@@ -8942,7 +9370,7 @@ type CollectionSellerReply struct {
 
 func (x *CollectionSellerReply) Reset() {
 	*x = CollectionSellerReply{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8954,7 +9382,7 @@ func (x *CollectionSellerReply) String() string {
 func (*CollectionSellerReply) ProtoMessage() {}
 
 func (x *CollectionSellerReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8967,7 +9395,7 @@ func (x *CollectionSellerReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CollectionSellerReply.ProtoReflect.Descriptor instead.
 func (*CollectionSellerReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{100}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *CollectionSellerReply) GetSellerPartyID() string {
@@ -9058,7 +9486,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\tproductID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\tproductID\x12H\n" +
 	"\x10productVersionID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x10productVersionID\x12;\n" +
 	"\x14expectedSaleRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedSaleRevision\x124\n" +
-	"\x06caseID\x18\x05 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,63}$R\x06caseID\"\xd7\x02\n" +
+	"\x06caseID\x18\x05 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,63}$R\x06caseID\"\x86\x03\n" +
 	"\bSKUInput\x12:\n" +
 	"\askuCode\x18\x01 \x01(\tB \xbaH\x1dr\x1b \x01(?2\x15^[a-zA-Z0-9_-]{1,63}$R\askuCode\x128\n" +
 	"\x05specs\x18\x02 \x03(\v2\x18.api.shared.catalog.SpecB\b\xbaH\x05\x92\x01\x02\x10\x03R\x05specs\x12-\n" +
@@ -9066,7 +9494,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\abarcode\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\abarcode\x12)\n" +
 	"\vstockItemID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\vstockItemID\x12%\n" +
 	"\tstockUnit\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x10R\tstockUnit\x121\n" +
-	"\rstockQuantity\x18\a \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\rstockQuantity\"\x8f\x02\n" +
+	"\rstockQuantity\x18\a \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\rstockQuantity\x12-\n" +
+	"\rstockRevision\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rstockRevision\"\xb5\x02\n" +
 	"\aSKUView\x12\x14\n" +
 	"\x05skuID\x18\x01 \x01(\tR\x05skuID\x12\x18\n" +
 	"\askuCode\x18\x02 \x01(\tR\askuCode\x12.\n" +
@@ -9075,7 +9504,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\abarcode\x18\x05 \x01(\tR\abarcode\x12 \n" +
 	"\vstockItemID\x18\x06 \x01(\tR\vstockItemID\x12\x1c\n" +
 	"\tstockUnit\x18\a \x01(\tR\tstockUnit\x12$\n" +
-	"\rstockQuantity\x18\b \x01(\x05R\rstockQuantity\"\xbd\x01\n" +
+	"\rstockQuantity\x18\b \x01(\x05R\rstockQuantity\x12$\n" +
+	"\rstockRevision\x18\t \x01(\x03R\rstockRevision\"\xbd\x01\n" +
 	"\n" +
 	"PriceInput\x12%\n" +
 	"\tvalidFrom\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tvalidFrom\x12'\n" +
@@ -9267,11 +9697,9 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2!.api.shared.catalog.ShopGroupViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\x8d\x01\n" +
-	"\rLocationGrant\x12-\n" +
-	"\toperation\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"\n" +
-	"\blocationR\toperation\x12M\n" +
+	"nextCursor\"\xa3\x01\n" +
+	"\rLocationGrant\x12C\n" +
+	"\toperation\x18\x01 \x01(\tB%\xbaH\"r R\blocationR\tstockBindR\tstockReadR\toperation\x12M\n" +
 	"\vlocationIDs\x18\x02 \x03(\tB+\xbaH(\x92\x01%\b\x01\x10d\x18\x01\"\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\vlocationIDs\"\xd9\x03\n" +
 	"\bShopView\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x12\n" +
@@ -9345,7 +9773,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\bshipping\x18\x1b \x01(\bR\bshipping\x12 \n" +
 	"\vsaleBlocked\x18\x1c \x01(\bR\vsaleBlocked\x12\"\n" +
 	"\fsaleRevision\x18\x1d \x01(\x03R\fsaleRevision\x12\x1c\n" +
-	"\timageURLs\x18\x1e \x03(\tR\timageURLs\"\xd3\x01\n" +
+	"\timageURLs\x18\x1e \x03(\tR\timageURLs\"\xfb\x01\n" +
 	"\vPickupPoint\x12\x1e\n" +
 	"\n" +
 	"locationID\x18\x01 \x01(\tR\n" +
@@ -9355,7 +9783,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\btimeZone\x18\x04 \x01(\tR\btimeZone\x12\x14\n" +
 	"\x05hours\x18\x05 \x03(\tR\x05hours\x12\x1a\n" +
 	"\brevision\x18\x06 \x01(\x03R\brevision\x12(\n" +
-	"\x0fbindingRevision\x18\a \x01(\x03R\x0fbindingRevision\"\x9b\x01\n" +
+	"\x0fbindingRevision\x18\a \x01(\x03R\x0fbindingRevision\x12&\n" +
+	"\x0eshopLocationID\x18\b \x01(\tR\x0eshopLocationID\"\x9b\x01\n" +
 	"\x16ShopProductPriceChoice\x12\x1f\n" +
 	"\x05skuID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05skuID\x12\x1e\n" +
 	"\n" +
@@ -9510,7 +9939,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x1a\n" +
 	"\bshopName\x18\x03 \x01(\tR\bshopName\x12\x1c\n" +
 	"\tcheckedAt\x18\x04 \x01(\x03R\tcheckedAt\x12-\n" +
-	"\x04item\x18\x05 \x01(\v2\x19.api.shared.catalog.OfferR\x04item\"\x8c\r\n" +
+	"\x04item\x18\x05 \x01(\v2\x19.api.shared.catalog.OfferR\x04item\"\xb2\r\n" +
 	"\rResolvedOffer\x12\x1c\n" +
 	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
@@ -9560,7 +9989,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\rstockQuantity\x18) \x01(\x05R\rstockQuantity\x12(\n" +
 	"\x0facceptanceTerms\x18* \x01(\tR\x0facceptanceTerms\x12.\n" +
 	"\x12confirmationNotice\x18+ \x01(\tR\x12confirmationNotice\x12,\n" +
-	"\x11sellerBindingFrom\x18, \x01(\x03R\x11sellerBindingFrom\"\xf1\x02\n" +
+	"\x11sellerBindingFrom\x18, \x01(\x03R\x11sellerBindingFrom\x12$\n" +
+	"\rstockRevision\x18- \x01(\x03R\rstockRevision\"\xf1\x02\n" +
 	"\x12ResolveOffersReply\x12\x14\n" +
 	"\x05realm\x18\x01 \x01(\tR\x05realm\x12$\n" +
 	"\rbuyerTenantID\x18\x02 \x01(\tR\rbuyerTenantID\x12\"\n" +
@@ -9890,11 +10320,11 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x02 \x01(\tB \xbaH\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x12:\n" +
 	"\astaffID\x18\x03 \x01(\tB \xbaH\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12I\n" +
 	"\n" +
-	"operations\x18\x04 \x03(\tB)\xbaH&\x92\x01#\x10\x12\x18\x01\"\x1dr\x1b \x01(?2\x15^[A-Za-z0-9_-]{1,63}$R\n" +
+	"operations\x18\x04 \x03(\tB)\xbaH&\x92\x01#\x10\x14\x18\x01\"\x1dr\x1b \x01(?2\x15^[A-Za-z0-9_-]{1,63}$R\n" +
 	"operations\x123\n" +
 	"\x10expectedRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x16\n" +
 	"\x06revoke\x18\x06 \x01(\bR\x06revoke\x12W\n" +
-	"\x10scopedOperations\x18\a \x03(\v2!.api.shared.catalog.LocationGrantB\b\xbaH\x05\x92\x01\x02\x10\x01R\x10scopedOperations\x12Y\n" +
+	"\x10scopedOperations\x18\a \x03(\v2!.api.shared.catalog.LocationGrantB\b\xbaH\x05\x92\x01\x02\x10\x03R\x10scopedOperations\x12Y\n" +
 	"\x10historicalGrants\x18\b \x03(\v2#.api.shared.catalog.HistoricalGrantB\b\xbaH\x05\x92\x01\x02\x10\n" +
 	"R\x10historicalGrants\"\x95\x01\n" +
 	"\x17ListMyShopScopesRequest\x121\n" +
@@ -9940,7 +10370,53 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x10ShopFinanceReply\x12\x18\n" +
 	"\aallowed\x18\x01 \x01(\bR\aallowed\x12C\n" +
 	"\fsellerScopes\x18\x02 \x03(\v2\x1f.api.shared.catalog.SellerScopeR\fsellerScopes\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\x03R\brevision\"\xc2\x02\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\x88\x01\n" +
+	"\x12OperatingCandidate\x124\n" +
+	"\x06shopID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x12<\n" +
+	"\n" +
+	"locationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\n" +
+	"locationID\"\x94\x03\n" +
+	"\x15OperatingScopeRequest\x128\n" +
+	"\btenantID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\btenantID\x123\n" +
+	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x126\n" +
+	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x129\n" +
+	"\toperation\x18\x04 \x01(\tB\x1b\xbaH\x18r\x16R\tstockBindR\tstockReadR\toperation\x12P\n" +
+	"\n" +
+	"candidates\x18\x05 \x03(\v2&.api.shared.catalog.OperatingCandidateB\b\xbaH\x05\x92\x01\x02\x10dR\n" +
+	"candidates\x12%\n" +
+	"\bpageSize\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12 \n" +
+	"\x06cursor\x18\a \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\"\xf4\x04\n" +
+	"\x0eOperatingScope\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1a\n" +
+	"\bshopName\x18\x02 \x01(\tR\bshopName\x12\"\n" +
+	"\fshopRevision\x18\x03 \x01(\x03R\fshopRevision\x12\x1e\n" +
+	"\n" +
+	"locationID\x18\x04 \x01(\tR\n" +
+	"locationID\x12\"\n" +
+	"\flocationName\x18\x05 \x01(\tR\flocationName\x12*\n" +
+	"\x10locationRevision\x18\x06 \x01(\x03R\x10locationRevision\x12&\n" +
+	"\x0eshopLocationID\x18\a \x01(\tR\x0eshopLocationID\x122\n" +
+	"\x14shopLocationRevision\x18\b \x01(\x03R\x14shopLocationRevision\x12$\n" +
+	"\rsellerPartyID\x18\t \x01(\tR\rsellerPartyID\x12\x1e\n" +
+	"\n" +
+	"sellerName\x18\n" +
+	" \x01(\tR\n" +
+	"sellerName\x120\n" +
+	"\x13sellerPartyRevision\x18\v \x01(\x03R\x13sellerPartyRevision\x12(\n" +
+	"\x0fsellerBindingID\x18\f \x01(\tR\x0fsellerBindingID\x124\n" +
+	"\x15sellerBindingRevision\x18\r \x01(\x03R\x15sellerBindingRevision\x12\"\n" +
+	"\fbindingUntil\x18\x0e \x01(\x03R\fbindingUntil\x12$\n" +
+	"\rgrantRevision\x18\x0f \x01(\x03R\rgrantRevision\x12\x1c\n" +
+	"\tavailable\x18\x10 \x01(\bR\tavailable\"\xdb\x01\n" +
+	"\x13OperatingScopeReply\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
+	"\toperation\x18\x03 \x01(\tR\toperation\x126\n" +
+	"\x04data\x18\x04 \x03(\v2\".api.shared.catalog.OperatingScopeR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x05 \x01(\tR\n" +
+	"nextCursor\x12\x1c\n" +
+	"\tcheckedAt\x18\x06 \x01(\x03R\tcheckedAt\"\xc2\x02\n" +
 	"\x17CollectionSellerRequest\x123\n" +
 	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x121\n" +
 	"\x06shopID\x18\x02 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x06shopID\x12?\n" +
@@ -9971,7 +10447,7 @@ func file_shared_catalog_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_catalog_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 102)
+var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 106)
 var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*Spec)(nil),             // 0: api.shared.catalog.Spec
 	(*ProductAttribute)(nil), // 1: api.shared.catalog.ProductAttribute
@@ -10072,9 +10548,13 @@ var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*TradeShopGrantsReply)(nil),                 // 96: api.shared.catalog.TradeShopGrantsReply
 	(*ShopFinanceRequest)(nil),                   // 97: api.shared.catalog.ShopFinanceRequest
 	(*ShopFinanceReply)(nil),                     // 98: api.shared.catalog.ShopFinanceReply
-	(*CollectionSellerRequest)(nil),              // 99: api.shared.catalog.CollectionSellerRequest
-	(*CollectionSellerReply)(nil),                // 100: api.shared.catalog.CollectionSellerReply
-	nil,                                          // 101: api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	(*OperatingCandidate)(nil),                   // 99: api.shared.catalog.OperatingCandidate
+	(*OperatingScopeRequest)(nil),                // 100: api.shared.catalog.OperatingScopeRequest
+	(*OperatingScope)(nil),                       // 101: api.shared.catalog.OperatingScope
+	(*OperatingScopeReply)(nil),                  // 102: api.shared.catalog.OperatingScopeReply
+	(*CollectionSellerRequest)(nil),              // 103: api.shared.catalog.CollectionSellerRequest
+	(*CollectionSellerReply)(nil),                // 104: api.shared.catalog.CollectionSellerReply
+	nil,                                          // 105: api.shared.catalog.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	0,   // 0: api.shared.catalog.SKUInput.specs:type_name -> api.shared.catalog.Spec
@@ -10119,7 +10599,7 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 39: api.shared.catalog.SaveProductDraftRequest.attributes:type_name -> api.shared.catalog.ProductAttribute
 	7,   // 40: api.shared.catalog.ReplacePricesRequest.prices:type_name -> api.shared.catalog.PriceInput
 	41,  // 41: api.shared.catalog.ResolveOffersRequest.items:type_name -> api.shared.catalog.OfferItem
-	101, // 42: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	105, // 42: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
 	76,  // 43: api.shared.catalog.SubscriptionPlanPage.data:type_name -> api.shared.catalog.SubscriptionPlan
 	60,  // 44: api.shared.catalog.SaveSubscriptionDraftRequest.draft:type_name -> api.shared.catalog.SaveProductDraftRequest
 	46,  // 45: api.shared.catalog.SubscriptionOffer.item:type_name -> api.shared.catalog.ResolvedOffer
@@ -10139,11 +10619,13 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	94,  // 59: api.shared.catalog.TradeShopGrant.sellerScopes:type_name -> api.shared.catalog.SellerScope
 	95,  // 60: api.shared.catalog.TradeShopGrantsReply.data:type_name -> api.shared.catalog.TradeShopGrant
 	94,  // 61: api.shared.catalog.ShopFinanceReply.sellerScopes:type_name -> api.shared.catalog.SellerScope
-	62,  // [62:62] is the sub-list for method output_type
-	62,  // [62:62] is the sub-list for method input_type
-	62,  // [62:62] is the sub-list for extension type_name
-	62,  // [62:62] is the sub-list for extension extendee
-	0,   // [0:62] is the sub-list for field type_name
+	99,  // 62: api.shared.catalog.OperatingScopeRequest.candidates:type_name -> api.shared.catalog.OperatingCandidate
+	101, // 63: api.shared.catalog.OperatingScopeReply.data:type_name -> api.shared.catalog.OperatingScope
+	64,  // [64:64] is the sub-list for method output_type
+	64,  // [64:64] is the sub-list for method input_type
+	64,  // [64:64] is the sub-list for extension type_name
+	64,  // [64:64] is the sub-list for extension extendee
+	0,   // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_shared_catalog_v1_plus_message_proto_init() }
@@ -10159,7 +10641,7 @@ func file_shared_catalog_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_catalog_v1_plus_message_proto_rawDesc), len(file_shared_catalog_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   102,
+			NumMessages:   106,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

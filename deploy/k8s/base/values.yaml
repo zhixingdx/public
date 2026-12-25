@@ -93,6 +93,7 @@ services:
           - shared-elearning
           - shared-facility
           - shared-frontend
+          - shared-inventory
           - shared-member
           - shared-operations
           - shared-payment

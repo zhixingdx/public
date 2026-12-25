@@ -7,6 +7,7 @@
 {{- if not (kindIs "bool" $managed) }}{{ fail "commerce.enabled 必须是布尔值" }}{{ end }}
 {{- $localTrade := and (.Values.services.trade | default dict).enabled (.Values.services.fulfillment | default dict).enabled }}
 {{- $commerce := or $managed .Values.subscriptionPurchase.enabled $localTrade }}
+{{- $inventory := (.Values.services.inventory | default dict).enabled }}
 {{- /* 只在本次发布同时启用两端且项目未显式关闭 AI 时装配正反向通道。 */}}
 {{- $projectAI := and (.Values.services.project | default dict).enabled (.Values.services.ai | default dict).enabled (ne (dig "config" "services" "shared-ai" "auto" .Values.services.project) "") }}
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
@@ -21,7 +22,7 @@
 {{- $_ := unset $ports "project" }}
 {{- end }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
-{{- $requireMTLS := or $spec.requireGrpcMTLS (and $commerce (eq $key "catalog")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $inventory) (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
@@ -53,7 +54,10 @@
 {{- $_ := set $cfg "extra" (dict "callbackBaseURL" (printf "https://%s" $item.callbackHost)) }}
 {{- end }}
 {{- end }}
-{{- if and $commerce (eq $key "payment") }}
+{{- if and (eq $key "inventory") (not ($.Values.services.catalog | default dict).enabled) (not (dig "config" "services" "shared-catalog" "" $item)) }}
+{{- fail "共享库存依赖 shared-catalog，请启用 services.catalog 或指定 services.inventory.config.services.shared-catalog" }}
+{{- end }}
+{{- if or (eq $key "inventory") (and $commerce (eq $key "payment")) }}
 {{- $extra := $cfg.extra | default dict }}
 {{- $_ := set $extra "commerceTLS" (dict "certFile" "/run/service-secret/catalog-client.crt" "keyFile" "/run/service-secret/catalog-client.key" "caFile" "/run/service-secret/catalog-ca.crt" "serverNames" (dict "shared-catalog" "shared-catalog")) }}
 {{- $_ := set $cfg "extra" $extra }}
@@ -222,8 +226,8 @@ spec:
             {{- range $role, $port := $ports }}
             - {name: {{ $role }}, containerPort: {{ $port }}}
             {{- end }}
-          startupProbe: {tcpSocket: {port: grpc}, periodSeconds: 3, failureThreshold: 80}
-          readinessProbe: {tcpSocket: {port: grpc}, periodSeconds: 5}
+          startupProbe: {tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}, periodSeconds: 3, failureThreshold: 80}
+          readinessProbe: {tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}, periodSeconds: 5}
           volumeMounts:
             - {name: config, mountPath: /etc/oipivot/{{ $key }}/zz-10-deploy.yaml, subPath: config.yaml, readOnly: true}
             - {name: credentials, mountPath: /etc/oipivot/{{ $key }}/zz-90-secret.yaml, subPath: config.yaml, readOnly: true}
@@ -269,7 +273,7 @@ spec:
       ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
     {{- end }}
 {{- end }}
-{{- if or (eq $key "fulfillment") (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+{{- if or (has $key (list "fulfillment" "inventory")) (and $inventory (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -284,15 +288,23 @@ spec:
             matchLabels: {kubernetes.io/metadata.name: {{ required "请设置 gateway.namespace" $.Values.gateway.namespace | quote }}}
       ports:
         - {protocol: TCP, port: {{ $spec.ports.manage }}}
+        {{- if $spec.ports.portal }}
         - {protocol: TCP, port: {{ $spec.ports.portal }}}
+        {{- end }}
     {{- end }}
-    {{- if ne $key "trade" }}
+    {{- if and $spec.ports.grpc (ne $key "trade") }}
     - from:
+        {{- if or $commerce (eq $key "fulfillment") }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-trade}
-        {{- if eq $key "catalog" }}
+        {{- end }}
+        {{- if and $commerce (eq $key "catalog") }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-payment}
+        {{- end }}
+        {{- if and $inventory (eq $key "catalog") }}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-inventory}
         {{- end }}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}
