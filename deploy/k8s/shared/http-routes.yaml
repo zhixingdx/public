@@ -99,6 +99,9 @@ inventory:
       - receipt/inspections
       - receipt/list
       - receipt/receive
+      - return/detail
+      - return/inspect
+      - return/list
       - shop/availability
       - supply/list
       - supply/options

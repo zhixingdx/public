@@ -399,13 +399,13 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/inventory/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 23)
+        self.assertEqual(len(paths), 26)
         self.assertCountEqual(route["uris"], paths)
         menus = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.inventory\.SharedInventoryManagePlus/(\w+)'", menus)
         operations = re.findall(r"rpc (\w+)\(", proto)
         internal = {"GetAvailability", "Reserve", "GetReservation", "Commit", "Release",
-                    "Ship", "CloseShipment", "GetMovement"}
+                    "Ship", "CloseShipment", "GetMovement", "ReceiveReturn"}
         self.assertCountEqual(operations, [*assigned, *internal])
         self.assertTrue(internal.isdisjoint(assigned))
         self.assertNotIn("shared-inventory", (CHART.parent / "web/staff-http.yaml").read_text())
@@ -415,7 +415,9 @@ class SharedChartTest(unittest.TestCase):
             pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
             self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $service")[0])
             self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
-            for action in ("health", "grant/delete", "item/create", "supply/delete", "balance/save", "movement/delete", "receipt/delete", "getAvailability", "reserve", "getReservation", "commit", "release", "ship"):
+            for action in ("health", "grant/delete", "item/create", "supply/delete", "balance/save", "movement/delete", "receipt/delete",
+                           "return/receive", "return/save", "return/delete", "getAvailability", "reserve", "getReservation", "commit",
+                           "release", "ship", "closeShipment", "getMovement", "receiveReturn"):
                 self.assertIsNone(re.fullmatch(pattern, prefix + action))
             if filename.endswith(".template"):
                 for field in ("tenantid", "realm"):

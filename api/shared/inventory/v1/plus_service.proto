@@ -118,4 +118,18 @@ service SharedInventoryManagePlus {
   rpc CloseShipment(CloseShipmentRequest) returns (CloseShipmentReply);
   // 仅限内网履约服务。按原发运依据批量核实出库裁决。
   rpc GetMovement(GetMovementRequest) returns (GetMovementReply);
+  // 按原库点列出退回及未交收回。
+  rpc ListReturns(ListReturnsRequest) returns (ReturnPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/return/list" body: "*"};
+  }
+  // 查看本次退回的历次实收与质检。
+  rpc GetReturn(GetReturnRequest) returns (ReturnDetail) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/return/detail" body: "*"};
+  }
+  // 登记退回检验、确认归属或实际退还。
+  rpc InspectReturn(InspectReturnRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/return/inspect" body: "*"};
+  }
+  // 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
+  rpc ReceiveReturn(ReceiveReturnRequest) returns (ReceiveReturnReply);
 }

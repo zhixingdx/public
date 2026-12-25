@@ -50,6 +50,10 @@ const (
 	SharedInventoryManagePlus_Ship_FullMethodName                   = "/api.shared.inventory.SharedInventoryManagePlus/Ship"
 	SharedInventoryManagePlus_CloseShipment_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/CloseShipment"
 	SharedInventoryManagePlus_GetMovement_FullMethodName            = "/api.shared.inventory.SharedInventoryManagePlus/GetMovement"
+	SharedInventoryManagePlus_ListReturns_FullMethodName            = "/api.shared.inventory.SharedInventoryManagePlus/ListReturns"
+	SharedInventoryManagePlus_GetReturn_FullMethodName              = "/api.shared.inventory.SharedInventoryManagePlus/GetReturn"
+	SharedInventoryManagePlus_InspectReturn_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/InspectReturn"
+	SharedInventoryManagePlus_ReceiveReturn_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/ReceiveReturn"
 )
 
 // SharedInventoryManagePlusClient is the client API for SharedInventoryManagePlus service.
@@ -118,6 +122,14 @@ type SharedInventoryManagePlusClient interface {
 	CloseShipment(ctx context.Context, in *CloseShipmentRequest, opts ...grpc.CallOption) (*CloseShipmentReply, error)
 	// 仅限内网履约服务。按原发运依据批量核实出库裁决。
 	GetMovement(ctx context.Context, in *GetMovementRequest, opts ...grpc.CallOption) (*GetMovementReply, error)
+	// 按原库点列出退回及未交收回。
+	ListReturns(ctx context.Context, in *ListReturnsRequest, opts ...grpc.CallOption) (*ReturnPage, error)
+	// 查看本次退回的历次实收与质检。
+	GetReturn(ctx context.Context, in *GetReturnRequest, opts ...grpc.CallOption) (*ReturnDetail, error)
+	// 登记退回检验、确认归属或实际退还。
+	InspectReturn(ctx context.Context, in *InspectReturnRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
+	ReceiveReturn(ctx context.Context, in *ReceiveReturnRequest, opts ...grpc.CallOption) (*ReceiveReturnReply, error)
 }
 
 type sharedInventoryManagePlusClient struct {
@@ -438,6 +450,46 @@ func (c *sharedInventoryManagePlusClient) GetMovement(ctx context.Context, in *G
 	return out, nil
 }
 
+func (c *sharedInventoryManagePlusClient) ListReturns(ctx context.Context, in *ListReturnsRequest, opts ...grpc.CallOption) (*ReturnPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListReturns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) GetReturn(ctx context.Context, in *GetReturnRequest, opts ...grpc.CallOption) (*ReturnDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnDetail)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) InspectReturn(ctx context.Context, in *InspectReturnRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_InspectReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ReceiveReturn(ctx context.Context, in *ReceiveReturnRequest, opts ...grpc.CallOption) (*ReceiveReturnReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReceiveReturnReply)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ReceiveReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedInventoryManagePlusServer is the server API for SharedInventoryManagePlus service.
 // All implementations must embed UnimplementedSharedInventoryManagePlusServer
 // for forward compatibility.
@@ -504,6 +556,14 @@ type SharedInventoryManagePlusServer interface {
 	CloseShipment(context.Context, *CloseShipmentRequest) (*CloseShipmentReply, error)
 	// 仅限内网履约服务。按原发运依据批量核实出库裁决。
 	GetMovement(context.Context, *GetMovementRequest) (*GetMovementReply, error)
+	// 按原库点列出退回及未交收回。
+	ListReturns(context.Context, *ListReturnsRequest) (*ReturnPage, error)
+	// 查看本次退回的历次实收与质检。
+	GetReturn(context.Context, *GetReturnRequest) (*ReturnDetail, error)
+	// 登记退回检验、确认归属或实际退还。
+	InspectReturn(context.Context, *InspectReturnRequest) (*StockResult, error)
+	// 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
+	ReceiveReturn(context.Context, *ReceiveReturnRequest) (*ReceiveReturnReply, error)
 	mustEmbedUnimplementedSharedInventoryManagePlusServer()
 }
 
@@ -606,6 +666,18 @@ func (UnimplementedSharedInventoryManagePlusServer) CloseShipment(context.Contex
 }
 func (UnimplementedSharedInventoryManagePlusServer) GetMovement(context.Context, *GetMovementRequest) (*GetMovementReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMovement not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListReturns(context.Context, *ListReturnsRequest) (*ReturnPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReturns not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetReturn(context.Context, *GetReturnRequest) (*ReturnDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReturn not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) InspectReturn(context.Context, *InspectReturnRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectReturn not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ReceiveReturn(context.Context, *ReceiveReturnRequest) (*ReceiveReturnReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReceiveReturn not implemented")
 }
 func (UnimplementedSharedInventoryManagePlusServer) mustEmbedUnimplementedSharedInventoryManagePlusServer() {
 }
@@ -1187,6 +1259,78 @@ func _SharedInventoryManagePlus_GetMovement_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedInventoryManagePlus_ListReturns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReturnsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListReturns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListReturns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListReturns(ctx, req.(*ListReturnsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_GetReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetReturnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetReturn(ctx, req.(*GetReturnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_InspectReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectReturnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).InspectReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_InspectReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).InspectReturn(ctx, req.(*InspectReturnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ReceiveReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReceiveReturnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ReceiveReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ReceiveReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ReceiveReturn(ctx, req.(*ReceiveReturnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedInventoryManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedInventoryManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1317,6 +1461,22 @@ var SharedInventoryManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMovement",
 			Handler:    _SharedInventoryManagePlus_GetMovement_Handler,
+		},
+		{
+			MethodName: "ListReturns",
+			Handler:    _SharedInventoryManagePlus_ListReturns_Handler,
+		},
+		{
+			MethodName: "GetReturn",
+			Handler:    _SharedInventoryManagePlus_GetReturn_Handler,
+		},
+		{
+			MethodName: "InspectReturn",
+			Handler:    _SharedInventoryManagePlus_InspectReturn_Handler,
+		},
+		{
+			MethodName: "ReceiveReturn",
+			Handler:    _SharedInventoryManagePlus_ReceiveReturn_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

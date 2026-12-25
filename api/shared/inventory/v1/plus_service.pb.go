@@ -25,7 +25,7 @@ var File_shared_inventory_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_inventory_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"&shared/inventory/v1/plus_service.proto\x12\x14api.shared.inventory\x1a\x1cgoogle/api/annotations.proto\x1a&shared/inventory/v1/plus_message.proto2\x9e#\n" +
+	"&shared/inventory/v1/plus_service.proto\x12\x14api.shared.inventory\x1a\x1cgoogle/api/annotations.proto\x1a&shared/inventory/v1/plus_message.proto2\xc0'\n" +
 	"\x19SharedInventoryManagePlus\x12\x95\x01\n" +
 	"\x0eListStockItems\x12+.api.shared.inventory.ListStockItemsRequest\x1a#.api.shared.inventory.StockItemPage\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/inventory/manage/item/list\x12\x91\x01\n" +
 	"\rSaveStockItem\x12*.api.shared.inventory.SaveStockItemRequest\x1a!.api.shared.inventory.StockResult\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/inventory/manage/item/save\x12\xa3\x01\n" +
@@ -57,7 +57,11 @@ const file_shared_inventory_v1_plus_service_proto_rawDesc = "" +
 	"\aRelease\x12$.api.shared.inventory.ReleaseRequest\x1a\".api.shared.inventory.ReleaseReply\x12J\n" +
 	"\x04Ship\x12!.api.shared.inventory.ShipRequest\x1a\x1f.api.shared.inventory.ShipReply\x12e\n" +
 	"\rCloseShipment\x12*.api.shared.inventory.CloseShipmentRequest\x1a(.api.shared.inventory.CloseShipmentReply\x12_\n" +
-	"\vGetMovement\x12(.api.shared.inventory.GetMovementRequest\x1a&.api.shared.inventory.GetMovementReplyBW\n" +
+	"\vGetMovement\x12(.api.shared.inventory.GetMovementRequest\x1a&.api.shared.inventory.GetMovementReply\x12\x8e\x01\n" +
+	"\vListReturns\x12(.api.shared.inventory.ListReturnsRequest\x1a .api.shared.inventory.ReturnPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/inventory/manage/return/list\x12\x8e\x01\n" +
+	"\tGetReturn\x12&.api.shared.inventory.GetReturnRequest\x1a\".api.shared.inventory.ReturnDetail\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/inventory/manage/return/detail\x12\x96\x01\n" +
+	"\rInspectReturn\x12*.api.shared.inventory.InspectReturnRequest\x1a!.api.shared.inventory.StockResult\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/inventory/manage/return/inspect\x12e\n" +
+	"\rReceiveReturn\x12*.api.shared.inventory.ReceiveReturnRequest\x1a(.api.shared.inventory.ReceiveReturnReplyBW\n" +
 	"\x14api.shared.inventoryP\x01Z=github.com/zhixingdx/public/api/shared/inventory/v1;inventoryb\x06proto3"
 
 var file_shared_inventory_v1_plus_service_proto_goTypes = []any{
@@ -92,29 +96,36 @@ var file_shared_inventory_v1_plus_service_proto_goTypes = []any{
 	(*ShipRequest)(nil),                   // 28: api.shared.inventory.ShipRequest
 	(*CloseShipmentRequest)(nil),          // 29: api.shared.inventory.CloseShipmentRequest
 	(*GetMovementRequest)(nil),            // 30: api.shared.inventory.GetMovementRequest
-	(*StockItemPage)(nil),                 // 31: api.shared.inventory.StockItemPage
-	(*StockResult)(nil),                   // 32: api.shared.inventory.StockResult
-	(*SupplyOptionPage)(nil),              // 33: api.shared.inventory.SupplyOptionPage
-	(*StockLocationPage)(nil),             // 34: api.shared.inventory.StockLocationPage
-	(*StockGrantPage)(nil),                // 35: api.shared.inventory.StockGrantPage
-	(*SupplyBindingPage)(nil),             // 36: api.shared.inventory.SupplyBindingPage
-	(*StockEvidenceUpload)(nil),           // 37: api.shared.inventory.StockEvidenceUpload
-	(*StockEvidencePreview)(nil),          // 38: api.shared.inventory.StockEvidencePreview
-	(*StockReceiptPage)(nil),              // 39: api.shared.inventory.StockReceiptPage
-	(*ReceiptInspectionPage)(nil),         // 40: api.shared.inventory.ReceiptInspectionPage
-	(*StockBalancePage)(nil),              // 41: api.shared.inventory.StockBalancePage
-	(*SafetyPreview)(nil),                 // 42: api.shared.inventory.SafetyPreview
-	(*StockMovementPage)(nil),             // 43: api.shared.inventory.StockMovementPage
-	(*StockDayCheck)(nil),                 // 44: api.shared.inventory.StockDayCheck
-	(*ShopAvailabilityPage)(nil),          // 45: api.shared.inventory.ShopAvailabilityPage
-	(*GetAvailabilityReply)(nil),          // 46: api.shared.inventory.GetAvailabilityReply
-	(*ReserveReply)(nil),                  // 47: api.shared.inventory.ReserveReply
-	(*GetReservationReply)(nil),           // 48: api.shared.inventory.GetReservationReply
-	(*CommitReply)(nil),                   // 49: api.shared.inventory.CommitReply
-	(*ReleaseReply)(nil),                  // 50: api.shared.inventory.ReleaseReply
-	(*ShipReply)(nil),                     // 51: api.shared.inventory.ShipReply
-	(*CloseShipmentReply)(nil),            // 52: api.shared.inventory.CloseShipmentReply
-	(*GetMovementReply)(nil),              // 53: api.shared.inventory.GetMovementReply
+	(*ListReturnsRequest)(nil),            // 31: api.shared.inventory.ListReturnsRequest
+	(*GetReturnRequest)(nil),              // 32: api.shared.inventory.GetReturnRequest
+	(*InspectReturnRequest)(nil),          // 33: api.shared.inventory.InspectReturnRequest
+	(*ReceiveReturnRequest)(nil),          // 34: api.shared.inventory.ReceiveReturnRequest
+	(*StockItemPage)(nil),                 // 35: api.shared.inventory.StockItemPage
+	(*StockResult)(nil),                   // 36: api.shared.inventory.StockResult
+	(*SupplyOptionPage)(nil),              // 37: api.shared.inventory.SupplyOptionPage
+	(*StockLocationPage)(nil),             // 38: api.shared.inventory.StockLocationPage
+	(*StockGrantPage)(nil),                // 39: api.shared.inventory.StockGrantPage
+	(*SupplyBindingPage)(nil),             // 40: api.shared.inventory.SupplyBindingPage
+	(*StockEvidenceUpload)(nil),           // 41: api.shared.inventory.StockEvidenceUpload
+	(*StockEvidencePreview)(nil),          // 42: api.shared.inventory.StockEvidencePreview
+	(*StockReceiptPage)(nil),              // 43: api.shared.inventory.StockReceiptPage
+	(*ReceiptInspectionPage)(nil),         // 44: api.shared.inventory.ReceiptInspectionPage
+	(*StockBalancePage)(nil),              // 45: api.shared.inventory.StockBalancePage
+	(*SafetyPreview)(nil),                 // 46: api.shared.inventory.SafetyPreview
+	(*StockMovementPage)(nil),             // 47: api.shared.inventory.StockMovementPage
+	(*StockDayCheck)(nil),                 // 48: api.shared.inventory.StockDayCheck
+	(*ShopAvailabilityPage)(nil),          // 49: api.shared.inventory.ShopAvailabilityPage
+	(*GetAvailabilityReply)(nil),          // 50: api.shared.inventory.GetAvailabilityReply
+	(*ReserveReply)(nil),                  // 51: api.shared.inventory.ReserveReply
+	(*GetReservationReply)(nil),           // 52: api.shared.inventory.GetReservationReply
+	(*CommitReply)(nil),                   // 53: api.shared.inventory.CommitReply
+	(*ReleaseReply)(nil),                  // 54: api.shared.inventory.ReleaseReply
+	(*ShipReply)(nil),                     // 55: api.shared.inventory.ShipReply
+	(*CloseShipmentReply)(nil),            // 56: api.shared.inventory.CloseShipmentReply
+	(*GetMovementReply)(nil),              // 57: api.shared.inventory.GetMovementReply
+	(*ReturnPage)(nil),                    // 58: api.shared.inventory.ReturnPage
+	(*ReturnDetail)(nil),                  // 59: api.shared.inventory.ReturnDetail
+	(*ReceiveReturnReply)(nil),            // 60: api.shared.inventory.ReceiveReturnReply
 }
 var file_shared_inventory_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.inventory.SharedInventoryManagePlus.ListStockItems:input_type -> api.shared.inventory.ListStockItemsRequest
@@ -148,39 +159,47 @@ var file_shared_inventory_v1_plus_service_proto_depIdxs = []int32{
 	28, // 28: api.shared.inventory.SharedInventoryManagePlus.Ship:input_type -> api.shared.inventory.ShipRequest
 	29, // 29: api.shared.inventory.SharedInventoryManagePlus.CloseShipment:input_type -> api.shared.inventory.CloseShipmentRequest
 	30, // 30: api.shared.inventory.SharedInventoryManagePlus.GetMovement:input_type -> api.shared.inventory.GetMovementRequest
-	31, // 31: api.shared.inventory.SharedInventoryManagePlus.ListStockItems:output_type -> api.shared.inventory.StockItemPage
-	32, // 32: api.shared.inventory.SharedInventoryManagePlus.SaveStockItem:output_type -> api.shared.inventory.StockResult
-	33, // 33: api.shared.inventory.SharedInventoryManagePlus.ListSupplyOptions:output_type -> api.shared.inventory.SupplyOptionPage
-	32, // 34: api.shared.inventory.SharedInventoryManagePlus.CreateStockLocation:output_type -> api.shared.inventory.StockResult
-	34, // 35: api.shared.inventory.SharedInventoryManagePlus.ListGrantLocations:output_type -> api.shared.inventory.StockLocationPage
-	34, // 36: api.shared.inventory.SharedInventoryManagePlus.ListStockLocations:output_type -> api.shared.inventory.StockLocationPage
-	32, // 37: api.shared.inventory.SharedInventoryManagePlus.SaveStockLocation:output_type -> api.shared.inventory.StockResult
-	35, // 38: api.shared.inventory.SharedInventoryManagePlus.ListStockGrants:output_type -> api.shared.inventory.StockGrantPage
-	32, // 39: api.shared.inventory.SharedInventoryManagePlus.SaveStockGrant:output_type -> api.shared.inventory.StockResult
-	36, // 40: api.shared.inventory.SharedInventoryManagePlus.ListSupplyBindings:output_type -> api.shared.inventory.SupplyBindingPage
-	32, // 41: api.shared.inventory.SharedInventoryManagePlus.SaveSupplyBinding:output_type -> api.shared.inventory.StockResult
-	37, // 42: api.shared.inventory.SharedInventoryManagePlus.PrepareStockEvidence:output_type -> api.shared.inventory.StockEvidenceUpload
-	38, // 43: api.shared.inventory.SharedInventoryManagePlus.PreviewStockEvidence:output_type -> api.shared.inventory.StockEvidencePreview
-	32, // 44: api.shared.inventory.SharedInventoryManagePlus.ReceiveStock:output_type -> api.shared.inventory.StockResult
-	32, // 45: api.shared.inventory.SharedInventoryManagePlus.InspectReceipt:output_type -> api.shared.inventory.StockResult
-	39, // 46: api.shared.inventory.SharedInventoryManagePlus.ListReceipts:output_type -> api.shared.inventory.StockReceiptPage
-	40, // 47: api.shared.inventory.SharedInventoryManagePlus.ListReceiptInspections:output_type -> api.shared.inventory.ReceiptInspectionPage
-	41, // 48: api.shared.inventory.SharedInventoryManagePlus.ListBalances:output_type -> api.shared.inventory.StockBalancePage
-	42, // 49: api.shared.inventory.SharedInventoryManagePlus.PreviewSafetyStock:output_type -> api.shared.inventory.SafetyPreview
-	32, // 50: api.shared.inventory.SharedInventoryManagePlus.SetSafetyStock:output_type -> api.shared.inventory.StockResult
-	43, // 51: api.shared.inventory.SharedInventoryManagePlus.ListMovements:output_type -> api.shared.inventory.StockMovementPage
-	44, // 52: api.shared.inventory.SharedInventoryManagePlus.CheckStockDay:output_type -> api.shared.inventory.StockDayCheck
-	45, // 53: api.shared.inventory.SharedInventoryManagePlus.GetShopAvailability:output_type -> api.shared.inventory.ShopAvailabilityPage
-	46, // 54: api.shared.inventory.SharedInventoryManagePlus.GetAvailability:output_type -> api.shared.inventory.GetAvailabilityReply
-	47, // 55: api.shared.inventory.SharedInventoryManagePlus.Reserve:output_type -> api.shared.inventory.ReserveReply
-	48, // 56: api.shared.inventory.SharedInventoryManagePlus.GetReservation:output_type -> api.shared.inventory.GetReservationReply
-	49, // 57: api.shared.inventory.SharedInventoryManagePlus.Commit:output_type -> api.shared.inventory.CommitReply
-	50, // 58: api.shared.inventory.SharedInventoryManagePlus.Release:output_type -> api.shared.inventory.ReleaseReply
-	51, // 59: api.shared.inventory.SharedInventoryManagePlus.Ship:output_type -> api.shared.inventory.ShipReply
-	52, // 60: api.shared.inventory.SharedInventoryManagePlus.CloseShipment:output_type -> api.shared.inventory.CloseShipmentReply
-	53, // 61: api.shared.inventory.SharedInventoryManagePlus.GetMovement:output_type -> api.shared.inventory.GetMovementReply
-	31, // [31:62] is the sub-list for method output_type
-	0,  // [0:31] is the sub-list for method input_type
+	31, // 31: api.shared.inventory.SharedInventoryManagePlus.ListReturns:input_type -> api.shared.inventory.ListReturnsRequest
+	32, // 32: api.shared.inventory.SharedInventoryManagePlus.GetReturn:input_type -> api.shared.inventory.GetReturnRequest
+	33, // 33: api.shared.inventory.SharedInventoryManagePlus.InspectReturn:input_type -> api.shared.inventory.InspectReturnRequest
+	34, // 34: api.shared.inventory.SharedInventoryManagePlus.ReceiveReturn:input_type -> api.shared.inventory.ReceiveReturnRequest
+	35, // 35: api.shared.inventory.SharedInventoryManagePlus.ListStockItems:output_type -> api.shared.inventory.StockItemPage
+	36, // 36: api.shared.inventory.SharedInventoryManagePlus.SaveStockItem:output_type -> api.shared.inventory.StockResult
+	37, // 37: api.shared.inventory.SharedInventoryManagePlus.ListSupplyOptions:output_type -> api.shared.inventory.SupplyOptionPage
+	36, // 38: api.shared.inventory.SharedInventoryManagePlus.CreateStockLocation:output_type -> api.shared.inventory.StockResult
+	38, // 39: api.shared.inventory.SharedInventoryManagePlus.ListGrantLocations:output_type -> api.shared.inventory.StockLocationPage
+	38, // 40: api.shared.inventory.SharedInventoryManagePlus.ListStockLocations:output_type -> api.shared.inventory.StockLocationPage
+	36, // 41: api.shared.inventory.SharedInventoryManagePlus.SaveStockLocation:output_type -> api.shared.inventory.StockResult
+	39, // 42: api.shared.inventory.SharedInventoryManagePlus.ListStockGrants:output_type -> api.shared.inventory.StockGrantPage
+	36, // 43: api.shared.inventory.SharedInventoryManagePlus.SaveStockGrant:output_type -> api.shared.inventory.StockResult
+	40, // 44: api.shared.inventory.SharedInventoryManagePlus.ListSupplyBindings:output_type -> api.shared.inventory.SupplyBindingPage
+	36, // 45: api.shared.inventory.SharedInventoryManagePlus.SaveSupplyBinding:output_type -> api.shared.inventory.StockResult
+	41, // 46: api.shared.inventory.SharedInventoryManagePlus.PrepareStockEvidence:output_type -> api.shared.inventory.StockEvidenceUpload
+	42, // 47: api.shared.inventory.SharedInventoryManagePlus.PreviewStockEvidence:output_type -> api.shared.inventory.StockEvidencePreview
+	36, // 48: api.shared.inventory.SharedInventoryManagePlus.ReceiveStock:output_type -> api.shared.inventory.StockResult
+	36, // 49: api.shared.inventory.SharedInventoryManagePlus.InspectReceipt:output_type -> api.shared.inventory.StockResult
+	43, // 50: api.shared.inventory.SharedInventoryManagePlus.ListReceipts:output_type -> api.shared.inventory.StockReceiptPage
+	44, // 51: api.shared.inventory.SharedInventoryManagePlus.ListReceiptInspections:output_type -> api.shared.inventory.ReceiptInspectionPage
+	45, // 52: api.shared.inventory.SharedInventoryManagePlus.ListBalances:output_type -> api.shared.inventory.StockBalancePage
+	46, // 53: api.shared.inventory.SharedInventoryManagePlus.PreviewSafetyStock:output_type -> api.shared.inventory.SafetyPreview
+	36, // 54: api.shared.inventory.SharedInventoryManagePlus.SetSafetyStock:output_type -> api.shared.inventory.StockResult
+	47, // 55: api.shared.inventory.SharedInventoryManagePlus.ListMovements:output_type -> api.shared.inventory.StockMovementPage
+	48, // 56: api.shared.inventory.SharedInventoryManagePlus.CheckStockDay:output_type -> api.shared.inventory.StockDayCheck
+	49, // 57: api.shared.inventory.SharedInventoryManagePlus.GetShopAvailability:output_type -> api.shared.inventory.ShopAvailabilityPage
+	50, // 58: api.shared.inventory.SharedInventoryManagePlus.GetAvailability:output_type -> api.shared.inventory.GetAvailabilityReply
+	51, // 59: api.shared.inventory.SharedInventoryManagePlus.Reserve:output_type -> api.shared.inventory.ReserveReply
+	52, // 60: api.shared.inventory.SharedInventoryManagePlus.GetReservation:output_type -> api.shared.inventory.GetReservationReply
+	53, // 61: api.shared.inventory.SharedInventoryManagePlus.Commit:output_type -> api.shared.inventory.CommitReply
+	54, // 62: api.shared.inventory.SharedInventoryManagePlus.Release:output_type -> api.shared.inventory.ReleaseReply
+	55, // 63: api.shared.inventory.SharedInventoryManagePlus.Ship:output_type -> api.shared.inventory.ShipReply
+	56, // 64: api.shared.inventory.SharedInventoryManagePlus.CloseShipment:output_type -> api.shared.inventory.CloseShipmentReply
+	57, // 65: api.shared.inventory.SharedInventoryManagePlus.GetMovement:output_type -> api.shared.inventory.GetMovementReply
+	58, // 66: api.shared.inventory.SharedInventoryManagePlus.ListReturns:output_type -> api.shared.inventory.ReturnPage
+	59, // 67: api.shared.inventory.SharedInventoryManagePlus.GetReturn:output_type -> api.shared.inventory.ReturnDetail
+	36, // 68: api.shared.inventory.SharedInventoryManagePlus.InspectReturn:output_type -> api.shared.inventory.StockResult
+	60, // 69: api.shared.inventory.SharedInventoryManagePlus.ReceiveReturn:output_type -> api.shared.inventory.ReceiveReturnReply
+	35, // [35:70] is the sub-list for method output_type
+	0,  // [0:35] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

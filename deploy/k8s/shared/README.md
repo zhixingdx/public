@@ -46,7 +46,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的交易核价、店铺授权、配货范围和支付财务核验 |
 | trade | 员工 Manage 11117（53 条业务路径），成员 Portal 12117（14 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
-| inventory | 员工 Manage 11119 仅开放 23 个 POST 路径。库存预留和发运使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
+| inventory | 员工 Manage 11119 仅开放 26 个 POST 路径，含退回查看和质检。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
 | fulfillment | 只监听内网 gRPC 10118，限经双向证书核验的交易服务。无需网关、IAM 或成员站。普通人工交付无需订阅服务，官方店订阅交付需要订阅商业入口 |
 | payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
@@ -131,7 +131,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 [库存示例](../examples/inventory-shared-values.yaml)在同一 release 启用目录和库存。员工从通用租户管理台办理。独立员工站与成员站没有库存入口。启用库存会同时部署内网预留和发运接口。交易、支付和订阅购买须由各自服务另行启用。
 
 1. 先按 [Base 交易服务入站](../base/README.md#交易服务入站)授权访问 10004、10006、10012、10017。核对订阅服务的 `tenantValidity.allowedIssuers` 包含 `shared-inventory`。自定义清单需与原名单合并并重启订阅服务。所有服务使用同一个 `project`。
-2. 目录和库存使用同版镜像和独立 MySQL 8.4 库。先通过受控账号初始化库存十三表，核对 `utf8mb4_0900_bin` 和 UTC。运行配置保留 `data.noCreateSchema: true`，只授予库存本库 SELECT、INSERT、UPDATE。在 `shared-inventory-runtime` 的 `config.yaml` 配置 `data.database.source`、`data.secret` 及审计。
+2. 目录和库存使用同版镜像和独立 MySQL 8.4 库。先通过受控账号初始化库存十六表，核对 `utf8mb4_0900_bin` 和 UTC。运行配置保留 `data.noCreateSchema: true`，只授予库存本库 SELECT、INSERT、UPDATE。在 `shared-inventory-runtime` 的 `config.yaml` 配置 `data.database.source`、`data.secret` 及审计。
 3. 在库存 Secret 提供入站 `service.crt`、`service.key` 和 `ca.crt`，服务端名称为 `shared-inventory`。入站只允许同一 release 的 `shared-trade` 和 `shared-fulfillment` 工作负载访问 10119，禁止通过员工或成员网关转发。`ca.crt` 合并这两个调用方的客户端签发链，交易和履约用各自完整的 SPIFFE 服务身份，按方法独立授权。独立提供出站 `catalog-client.crt`、`catalog-client.key` 和 `catalog-ca.crt`。客户端证书按本环境信任域签发 `shared-inventory` 工作负载身份，服务端名称为 `shared-catalog`。目录 Secret 的 `ca.crt` 应信任库存客户端签发链并保留已授权交易和支付来源。交易或履约不在同一 release 时须另建精确限定其命名空间和实例的入站策略。目录与库存不同 release 时显式指定 `services.inventory.config.services.shared-catalog`，另在目录侧开放该库存工作负载至 10116 并启用同等证书校验。
 4. Base Chart 的 `storageClients` 放行 `shared-inventory`。通过 `services.base-static` 调用 10004，库存服务不持有对象存储密钥。库存 Pod 还需能访问对象存储内网下载地址以复验归档凭证。浏览器上传和预览只使用短期 HTTPS 地址。
 5. 检查租户员工登录、已授权网点、收货凭证和日核。若商品与库存服务无法互认，先检查双方证书与来源名单。若员工操作返回 `SUBSCRIPTION_UNAVAILABLE`，检查 10011 的实际授权及项目配置。上线后才按需授权员工。停用时先撤下入口，停止全部写入，再按[同点恢复验收](../../../docker/acceptance/inventory/README.md)验证空库恢复。
@@ -143,7 +143,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 | 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 同一命名空间、同一 release 的内网工作负载 |
 | --- | --- | --- |
 | shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主 |
-| shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作或查证流水 |
+| shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作、登记退回或查证流水 |
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
 | shared-trade | 11117、12117 | 无。10117 只供探测 |
 | shared-fulfillment | 无 | `shared-trade` 经 10118 派单、履约查证 |

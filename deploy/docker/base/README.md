@@ -91,7 +91,7 @@ extra:
 
 初始化会保留原有交易和支付证书，在 `commerce-tls/inventory-client-tls` 单独签发库存客户端，目录使用 `catalog-server-tls/clients.pem` 合并信任。首次启用时确认目录已按新版主 Compose 重建，支付不会信任额外签发方。员工网关只向 `shared-inventory:11119` 转发员工操作。库存内网 10119 独立启用双向认证，不向宿主或网关发布。`inventory-server-tls` 仅挂到库存服务，使用 `clients.pem` 同时验证交易及履约客户端。首次使用发运功能前重新运行初始化并重建库存，保留已有交易证书。交易使用 `inventory-trade-tls`，履约使用 `inventory-fulfillment-tls` 和其中的 `inventory-ca.pem` 核验库存服务端。各目录均不包含 CA 私钥。此处只准备服务端和调用条件，交易下单和实际派发由对应的调用方另行接入。
 
-员工在 `/t/tw-local-east/admin/inventory` 新建库存品。库存品选择还需开通 `shared-inventory-items` 菜单对应的查询动作。启用店铺、销方和自提网点后，在店铺授权授予 `stockBind`。开空仓不会自动授予库内权限。授权管理员明确授予查看、配置、供货、收货和质检，换库时需要原库和新库两边的供货权。配置员工先看影响再改安全库存。营业员只需库存摘要入口及对应店点的 `stockRead`，看不到其他店点和库内余额。停用和恢复见[库存验收](../../../docker/acceptance/inventory/README.md)。
+员工在 `/t/tw-local-east/admin/inventory` 新建库存品。库存品选择还需开通 `shared-inventory-items` 菜单对应的查询动作。启用店铺、销方和自提网点后，在店铺授权授予 `stockBind`。开空仓不会自动授予库内权限。授权管理员明确授予查看、配置、供货、收货和质检，换库时需要原库和新库两边的供货权。配置员工先看影响再改安全库存。顾客退回由履约通过原有内网证书登记，实收先进隔离。员工在管理台按原库点权限查看和检验退回，凭证通过原有私有存储入口上传和预览。营业员只需库存摘要入口及对应店点的 `stockRead`，看不到其他店点和库内余额。停用和恢复见[库存验收](../../../docker/acceptance/inventory/README.md)。
 
 ## 订单与交易
 

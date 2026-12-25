@@ -238,17 +238,18 @@ message ReceiptInspectionInput {
   int64 sentBackQty = 7 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
 }
 
-// 必须且仅可选择到货或质检一项，commandID 与正式提交相同。
+// 必须且仅可选择到货、到货质检或退回验收一项，commandID 与正式提交相同。
 message PrepareStockEvidenceRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   StockReceiptInput receipt = 2;
   ReceiptInspectionInput inspection = 3;
   StockEvidenceFile file = 4;
+  ReturnInspectionInput returnInspection = 5;
 }
 
 message PreviewStockEvidenceRequest {
   string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  string documentType = 2 [(buf.validate.field).string = {in:["receipt","inspection"]}];
+  string documentType = 2 [(buf.validate.field).string = {in:["receipt","inspection","returnInspection"]}];
   string documentID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
 }
 
@@ -718,10 +719,12 @@ message ShipmentView {
 message ShipReply { ShipmentView result = 1; }
 message CloseShipmentReply { ShipmentView result = 1; }
 
-// 按原业务号或已知库存发运单号查询同一原单。每项仅提供一个标识。
+// 按发运或退回实收标识查询同一原单。每项仅提供一个标识。
 message MovementReference {
   string shipmentKey = 1;
   string shipmentID = 2;
+  string receiptKey = 3;
+  string returnReceiptID = 4;
 }
 
 message GetMovementRequest {
@@ -735,7 +738,150 @@ message GetMovementRequest {
 message MovementLookup {
   bool found = 1;
   ShipmentView result = 2;
+  ReturnProgress returned = 3;
 }
 message GetMovementReply {
   repeated MovementLookup data = 1;
+}
+
+// 对应一段连续的原销售件序。退货与交接前收回共用同一出库上限。
+// returned 需买方原交付依据，recalled 需停止决定和未交接核实记录。
+message ReturnPlan {
+  ReservationSource source = 1;
+  string stockLocationID = 2;
+  string shipmentActionID = 3;
+  string movementID = 4;
+  AllocationRange units = 5;
+  string authorizationID = 6;
+  string reason = 7;
+  string deliveryID = 8;
+  string stopID = 9;
+  string noHandoverID = 10;
+}
+
+// receiptKey 为履约收货动作，voucherID 和 occurrence 唯一指向实际收货分次。
+// 错货和多收单列异常，实际物品以履约差异记录为准。
+message ReceiveReturnRequest {
+  string tenantID = 1;
+  string realm = 2;
+  string commandID = 3;
+  ReturnPlan plan = 4;
+  string receiptKey = 5;
+  string voucherID = 6;
+  string occurrence = 7;
+  int64 matchedQty = 8;
+  int64 excessQty = 9;
+  int64 wrongQty = 10;
+  string discrepancyID = 11;
+}
+
+message ReturnView {
+  string returnID = 1;
+  string stockLocationID = 2;
+  string stockItemID = 3;
+  string stockUnit = 4;
+  string orderID = 5;
+  string orderLineID = 6;
+  string shipmentActionID = 7;
+  string movementID = 8;
+  AllocationRange units = 9;
+  string authorizationID = 10;
+  string reason = 11;
+  string deliveryID = 12;
+  int64 expectedQty = 13;
+  int64 receivedQty = 14;
+  int64 excessQty = 15;
+  int64 wrongQty = 16;
+  int64 inspectedGood = 17;
+  int64 inspectedDamaged = 18;
+  int64 isolatedQty = 19;
+  // pending 待处理、accepted 已认可归商家、sentBack 已实际退还。
+  string state = 20;
+  string inspectionID = 21;
+  int64 revision = 22;
+  int64 recordedAt = 23;
+}
+
+message ReturnReceiptView {
+  string receiptID = 1;
+  string receiptKey = 2;
+  string voucherID = 3;
+  string occurrence = 4;
+  int64 matchedQty = 5;
+  int64 excessQty = 6;
+  int64 wrongQty = 7;
+  string discrepancyID = 8;
+  int64 inspectedGood = 9;
+  int64 inspectedDamaged = 10;
+  int64 recordedAt = 11;
+}
+
+// 内网可查收货与验收结论，不返回员工资料和私有证据。
+message ReturnProgress {
+  ReturnView summary = 1;
+  ReturnReceiptView receipt = 2;
+}
+
+message ReceiveReturnReply { ReturnProgress result = 1; }
+
+// inspect 仅记录本行新增质检量。accept 在全部收齐并完成检验后确认归属。
+// sendBack 针对整份退回，须有退还决定和实际交接回执，不能同时增加质检量。
+message ReturnInspectionInput {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string returnID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string receiptID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 1}];
+  string occurrence = 5 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,63}$"}];
+  string decision = 6 [(buf.validate.field).string = {in:["inspect","accept","sendBack"]}];
+  int64 goodQty = 7 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+  int64 damagedQty = 8 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
+  string decisionID = 9 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,63}$"}];
+  string handoverID = 10 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,63}$"}];
+}
+
+message InspectReturnRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  ReturnInspectionInput inspection = 2;
+  StockEvidenceSubmission evidence = 3;
+}
+
+message ReturnInspectionView {
+  string inspectionID = 1;
+  string receiptID = 2;
+  string occurrence = 3;
+  string decision = 4;
+  int64 goodQty = 5;
+  int64 damagedQty = 6;
+  string decisionID = 7;
+  string handoverID = 8;
+  int64 revision = 9;
+  string staffID = 10;
+  int64 recordedAt = 11;
+}
+
+message ListReturnsRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string stockItemID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,63}$"}];
+  bool pendingOnly = 3;
+  string cursor = 4 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 5 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+message ReturnPage {
+  repeated ReturnView data = 1;
+  string nextCursor = 2;
+}
+
+message GetReturnRequest {
+  string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string returnID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string receiptCursor = 3 [(buf.validate.field).string = {max_bytes: 1024}];
+  string inspectionCursor = 4 [(buf.validate.field).string = {max_bytes: 1024}];
+  int32 pageSize = 5 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+message ReturnDetail {
+  ReturnView summary = 1;
+  repeated ReturnReceiptView receipts = 2;
+  repeated ReturnInspectionView inspections = 3;
+  string nextReceiptCursor = 4;
+  string nextInspectionCursor = 5;
 }

@@ -19,13 +19,16 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationSharedInventoryManagePlusCheckStockDay = "/api.shared.inventory.SharedInventoryManagePlus/CheckStockDay"
 const OperationSharedInventoryManagePlusCreateStockLocation = "/api.shared.inventory.SharedInventoryManagePlus/CreateStockLocation"
+const OperationSharedInventoryManagePlusGetReturn = "/api.shared.inventory.SharedInventoryManagePlus/GetReturn"
 const OperationSharedInventoryManagePlusGetShopAvailability = "/api.shared.inventory.SharedInventoryManagePlus/GetShopAvailability"
 const OperationSharedInventoryManagePlusInspectReceipt = "/api.shared.inventory.SharedInventoryManagePlus/InspectReceipt"
+const OperationSharedInventoryManagePlusInspectReturn = "/api.shared.inventory.SharedInventoryManagePlus/InspectReturn"
 const OperationSharedInventoryManagePlusListBalances = "/api.shared.inventory.SharedInventoryManagePlus/ListBalances"
 const OperationSharedInventoryManagePlusListGrantLocations = "/api.shared.inventory.SharedInventoryManagePlus/ListGrantLocations"
 const OperationSharedInventoryManagePlusListMovements = "/api.shared.inventory.SharedInventoryManagePlus/ListMovements"
 const OperationSharedInventoryManagePlusListReceiptInspections = "/api.shared.inventory.SharedInventoryManagePlus/ListReceiptInspections"
 const OperationSharedInventoryManagePlusListReceipts = "/api.shared.inventory.SharedInventoryManagePlus/ListReceipts"
+const OperationSharedInventoryManagePlusListReturns = "/api.shared.inventory.SharedInventoryManagePlus/ListReturns"
 const OperationSharedInventoryManagePlusListStockGrants = "/api.shared.inventory.SharedInventoryManagePlus/ListStockGrants"
 const OperationSharedInventoryManagePlusListStockItems = "/api.shared.inventory.SharedInventoryManagePlus/ListStockItems"
 const OperationSharedInventoryManagePlusListStockLocations = "/api.shared.inventory.SharedInventoryManagePlus/ListStockLocations"
@@ -46,10 +49,14 @@ type SharedInventoryManagePlusHTTPServer interface {
 	CheckStockDay(context.Context, *CheckStockDayRequest) (*StockDayCheck, error)
 	// CreateStockLocation 为已核准销方开立空库点
 	CreateStockLocation(context.Context, *CreateStockLocationRequest) (*StockResult, error)
+	// GetReturn 查看本次退回的历次实收与质检。
+	GetReturn(context.Context, *GetReturnRequest) (*ReturnDetail, error)
 	// GetShopAvailability 查询本店当前自提规格的可售摘要
 	GetShopAvailability(context.Context, *GetShopAvailabilityRequest) (*ShopAvailabilityPage, error)
 	// InspectReceipt 分次检验待检到货或登记退供
 	InspectReceipt(context.Context, *InspectReceiptRequest) (*StockResult, error)
+	// InspectReturn 登记退回检验、确认归属或实际退还。
+	InspectReturn(context.Context, *InspectReturnRequest) (*StockResult, error)
 	// ListBalances 查看库点库存及销售限制
 	ListBalances(context.Context, *ListBalancesRequest) (*StockBalancePage, error)
 	// ListGrantLocations 为授权选择本租户库点
@@ -60,6 +67,8 @@ type SharedInventoryManagePlusHTTPServer interface {
 	ListReceiptInspections(context.Context, *ListReceiptInspectionsRequest) (*ReceiptInspectionPage, error)
 	// ListReceipts 查看本库到货记录及待检量
 	ListReceipts(context.Context, *ListReceiptsRequest) (*StockReceiptPage, error)
+	// ListReturns 按原库点列出退回及未交收回。
+	ListReturns(context.Context, *ListReturnsRequest) (*ReturnPage, error)
 	// ListStockGrants 查询库点员工授权
 	ListStockGrants(context.Context, *ListStockGrantsRequest) (*StockGrantPage, error)
 	// ListStockItems 按租户查询库存品，无仓库数量
@@ -115,6 +124,9 @@ func RegisterSharedInventoryManagePlusHTTPServer(s *http.Server, srv SharedInven
 	r.Handle("POST", "/api/shared/inventory/manage/movement/list", _SharedInventoryManagePlus_ListMovements0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/inventory/manage/balance/checkDay", _SharedInventoryManagePlus_CheckStockDay0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/inventory/manage/shop/availability", _SharedInventoryManagePlus_GetShopAvailability0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/inventory/manage/return/list", _SharedInventoryManagePlus_ListReturns0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/inventory/manage/return/detail", _SharedInventoryManagePlus_GetReturn0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/inventory/manage/return/inspect", _SharedInventoryManagePlus_InspectReturn0_HTTP_Handler(srv))
 }
 
 func _SharedInventoryManagePlus_ListStockItems0_HTTP_Handler(srv SharedInventoryManagePlusHTTPServer) func(ctx http.Context) error {
@@ -554,15 +566,76 @@ func _SharedInventoryManagePlus_GetShopAvailability0_HTTP_Handler(srv SharedInve
 	}
 }
 
+func _SharedInventoryManagePlus_ListReturns0_HTTP_Handler(srv SharedInventoryManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListReturnsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInventoryManagePlusListReturns)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListReturns(ctx, req.(*ListReturnsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReturnPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInventoryManagePlus_GetReturn0_HTTP_Handler(srv SharedInventoryManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetReturnRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInventoryManagePlusGetReturn)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetReturn(ctx, req.(*GetReturnRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReturnDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInventoryManagePlus_InspectReturn0_HTTP_Handler(srv SharedInventoryManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in InspectReturnRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInventoryManagePlusInspectReturn)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.InspectReturn(ctx, req.(*InspectReturnRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StockResult)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedInventoryManagePlusHTTPClient interface {
 	// CheckStockDay 按北京时间核对一个库存品的单日流水和账面数量
 	CheckStockDay(ctx context.Context, req *CheckStockDayRequest, opts ...http.CallOption) (rsp *StockDayCheck, err error)
 	// CreateStockLocation 为已核准销方开立空库点
 	CreateStockLocation(ctx context.Context, req *CreateStockLocationRequest, opts ...http.CallOption) (rsp *StockResult, err error)
+	// GetReturn 查看本次退回的历次实收与质检。
+	GetReturn(ctx context.Context, req *GetReturnRequest, opts ...http.CallOption) (rsp *ReturnDetail, err error)
 	// GetShopAvailability 查询本店当前自提规格的可售摘要
 	GetShopAvailability(ctx context.Context, req *GetShopAvailabilityRequest, opts ...http.CallOption) (rsp *ShopAvailabilityPage, err error)
 	// InspectReceipt 分次检验待检到货或登记退供
 	InspectReceipt(ctx context.Context, req *InspectReceiptRequest, opts ...http.CallOption) (rsp *StockResult, err error)
+	// InspectReturn 登记退回检验、确认归属或实际退还。
+	InspectReturn(ctx context.Context, req *InspectReturnRequest, opts ...http.CallOption) (rsp *StockResult, err error)
 	// ListBalances 查看库点库存及销售限制
 	ListBalances(ctx context.Context, req *ListBalancesRequest, opts ...http.CallOption) (rsp *StockBalancePage, err error)
 	// ListGrantLocations 为授权选择本租户库点
@@ -573,6 +646,8 @@ type SharedInventoryManagePlusHTTPClient interface {
 	ListReceiptInspections(ctx context.Context, req *ListReceiptInspectionsRequest, opts ...http.CallOption) (rsp *ReceiptInspectionPage, err error)
 	// ListReceipts 查看本库到货记录及待检量
 	ListReceipts(ctx context.Context, req *ListReceiptsRequest, opts ...http.CallOption) (rsp *StockReceiptPage, err error)
+	// ListReturns 按原库点列出退回及未交收回。
+	ListReturns(ctx context.Context, req *ListReturnsRequest, opts ...http.CallOption) (rsp *ReturnPage, err error)
 	// ListStockGrants 查询库点员工授权
 	ListStockGrants(ctx context.Context, req *ListStockGrantsRequest, opts ...http.CallOption) (rsp *StockGrantPage, err error)
 	// ListStockItems 按租户查询库存品，无仓库数量
@@ -647,6 +722,24 @@ func (c *SharedInventoryManagePlusHTTPClientImpl) CreateStockLocation(ctx contex
 	return &out, nil
 }
 
+// GetReturn 查看本次退回的历次实收与质检。
+func (c *SharedInventoryManagePlusHTTPClientImpl) GetReturn(ctx context.Context, in *GetReturnRequest, opts ...http.CallOption) (*ReturnDetail, error) {
+	var out ReturnDetail
+	pattern := "/api/shared/inventory/manage/return/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInventoryManagePlusGetReturn),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetShopAvailability 查询本店当前自提规格的可售摘要
 func (c *SharedInventoryManagePlusHTTPClientImpl) GetShopAvailability(ctx context.Context, in *GetShopAvailabilityRequest, opts ...http.CallOption) (*ShopAvailabilityPage, error) {
 	var out ShopAvailabilityPage
@@ -674,6 +767,24 @@ func (c *SharedInventoryManagePlusHTTPClientImpl) InspectReceipt(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedInventoryManagePlusInspectReceipt),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// InspectReturn 登记退回检验、确认归属或实际退还。
+func (c *SharedInventoryManagePlusHTTPClientImpl) InspectReturn(ctx context.Context, in *InspectReturnRequest, opts ...http.CallOption) (*StockResult, error) {
+	var out StockResult
+	pattern := "/api/shared/inventory/manage/return/inspect"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInventoryManagePlusInspectReturn),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -764,6 +875,24 @@ func (c *SharedInventoryManagePlusHTTPClientImpl) ListReceipts(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedInventoryManagePlusListReceipts),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListReturns 按原库点列出退回及未交收回。
+func (c *SharedInventoryManagePlusHTTPClientImpl) ListReturns(ctx context.Context, in *ListReturnsRequest, opts ...http.CallOption) (*ReturnPage, error) {
+	var out ReturnPage
+	pattern := "/api/shared/inventory/manage/return/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInventoryManagePlusListReturns),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
