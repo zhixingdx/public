@@ -3,6 +3,8 @@ scoped:
   - subscription/detail
   - term/current
   POST:
+  - budget/list
+  - budget/set
   - credits/balance
   - subscription/list
   - term/resourcePacks

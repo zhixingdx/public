@@ -65,22 +65,30 @@ def prepare_trade_tls(root):
     }, "Trade")
 
 
-def prepare_inventory_tls(root):
-    """库存访问目录。沿用交易的目录服务端证书，库存客户端独立签发，不扩展支付信任范围。"""
+def prepare_catalog_clients(root, *, fulfillment=False):
+    """库存和履约访问目录各自签发，不扩展支付的信任范围。"""
     directory = root / "commerce-tls"
+    clients = [directory / "inventory-client-tls"]
     prepare_identities(directory, {
         "inventory-client-tls": ("shared-inventory", "URI:spiffe://oipivot.local/service/shared-inventory", "clientAuth"),
     }, "Inventory")
-    server = directory / "catalog-server-tls"
-    client = directory / "inventory-client-tls"
-    _add_workload_trust(directory, server, client, "catalog-ca.pem")
+    # 重跑单端初始化也要保留已开通的身份，不能用后一次调用覆盖另一方的 CA。
+    worker = directory / "fulfillment-client-tls"
+    if fulfillment or worker.exists():
+        prepare_identities(directory, {
+            worker.name: ("shared-fulfillment", "URI:spiffe://oipivot.local/service/shared-fulfillment", "clientAuth"),
+        }, "Fulfillment Scope")
+        clients.append(worker)
+    _add_workload_trust(directory, directory / "catalog-server-tls", clients, "catalog-ca.pem")
 
 
-def _add_workload_trust(directory, server, client, server_ca_file):
-    """新增客户端单独签发，只交换公开信任根。不改变服务端或原客户端的叶证书。"""
+def _add_workload_trust(directory, server, clients, server_ca_file):
+    """只交换公开信任根，按调用方清单一次生成服务端信任文件。"""
     server_ca = (server / "ca.pem").read_bytes()
-    clients = server_ca + (client / "ca.pem").read_bytes()
-    for path, data in ((client / server_ca_file, server_ca), (server / "clients.pem", clients)):
+    bundle = server_ca + b"".join((client / "ca.pem").read_bytes() for client in clients)
+    files = [(client / server_ca_file, server_ca) for client in clients]
+    files.append((server / "clients.pem", bundle))
+    for path, data in files:
         if path.exists() and path.read_bytes() == data:
             continue
         with tempfile.TemporaryDirectory(dir=directory) as staging:
@@ -99,7 +107,7 @@ def prepare_stock_server_tls(root):
     prepare_identities(root, {
         "inventory-fulfillment-tls": ("shared-fulfillment", "URI:spiffe://oipivot.local/service/shared-fulfillment", "clientAuth"),
     }, "Shipment")
-    _add_workload_trust(root, root / "inventory-server-tls", root / "inventory-fulfillment-tls", "inventory-ca.pem")
+    _add_workload_trust(root, root / "inventory-server-tls", [root / "inventory-fulfillment-tls"], "inventory-ca.pem")
 
 
 def prepare_fulfillment_tls(root):

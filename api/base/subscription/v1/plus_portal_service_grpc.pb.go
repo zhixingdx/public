@@ -38,6 +38,8 @@ const (
 	BaseSubscriptionPortalPlus_ReleaseRevocation_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortalPlus/ReleaseRevocation"
 	BaseSubscriptionPortalPlus_GetRevocation_FullMethodName              = "/api.base.subscription.BaseSubscriptionPortalPlus/GetRevocation"
 	BaseSubscriptionPortalPlus_MyCreditBalance_FullMethodName            = "/api.base.subscription.BaseSubscriptionPortalPlus/MyCreditBalance"
+	BaseSubscriptionPortalPlus_ListBudgets_FullMethodName                = "/api.base.subscription.BaseSubscriptionPortalPlus/ListBudgets"
+	BaseSubscriptionPortalPlus_SetBudget_FullMethodName                  = "/api.base.subscription.BaseSubscriptionPortalPlus/SetBudget"
 	BaseSubscriptionPortalPlus_ReserveCredits_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/ReserveCredits"
 	BaseSubscriptionPortalPlus_GetCreditReservation_FullMethodName       = "/api.base.subscription.BaseSubscriptionPortalPlus/GetCreditReservation"
 	BaseSubscriptionPortalPlus_CommitCredits_FullMethodName              = "/api.base.subscription.BaseSubscriptionPortalPlus/CommitCredits"
@@ -84,6 +86,10 @@ type BaseSubscriptionPortalPlusClient interface {
 	GetRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error)
 	// 员工按受信会话查询本单位当前有效的模型点数。
 	MyCreditBalance(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*CreditBalance, error)
+	// 查询本单位的点数预算和当前窗口。
+	ListBudgets(ctx context.Context, in *ListBudgetsRequest, opts ...grpc.CallOption) (*ListBudgetsReply, error)
+	// 按修订设置本单位的点数预算。
+	SetBudget(ctx context.Context, in *SetBudgetRequest, opts ...grpc.CallOption) (*BudgetRule, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
 	ReserveCredits(ctx context.Context, in *ReserveCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
@@ -282,6 +288,26 @@ func (c *baseSubscriptionPortalPlusClient) MyCreditBalance(ctx context.Context, 
 	return out, nil
 }
 
+func (c *baseSubscriptionPortalPlusClient) ListBudgets(ctx context.Context, in *ListBudgetsRequest, opts ...grpc.CallOption) (*ListBudgetsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBudgetsReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ListBudgets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) SetBudget(ctx context.Context, in *SetBudgetRequest, opts ...grpc.CallOption) (*BudgetRule, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BudgetRule)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_SetBudget_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseSubscriptionPortalPlusClient) ReserveCredits(ctx context.Context, in *ReserveCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreditReservation)
@@ -362,6 +388,10 @@ type BaseSubscriptionPortalPlusServer interface {
 	GetRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error)
 	// 员工按受信会话查询本单位当前有效的模型点数。
 	MyCreditBalance(context.Context, *emptypb.Empty) (*CreditBalance, error)
+	// 查询本单位的点数预算和当前窗口。
+	ListBudgets(context.Context, *ListBudgetsRequest) (*ListBudgetsReply, error)
+	// 按修订设置本单位的点数预算。
+	SetBudget(context.Context, *SetBudgetRequest) (*BudgetRule, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
 	ReserveCredits(context.Context, *ReserveCreditsRequest) (*CreditReservation, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
@@ -433,6 +463,12 @@ func (UnimplementedBaseSubscriptionPortalPlusServer) GetRevocation(context.Conte
 }
 func (UnimplementedBaseSubscriptionPortalPlusServer) MyCreditBalance(context.Context, *emptypb.Empty) (*CreditBalance, error) {
 	return nil, status.Error(codes.Unimplemented, "method MyCreditBalance not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ListBudgets(context.Context, *ListBudgetsRequest) (*ListBudgetsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBudgets not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) SetBudget(context.Context, *SetBudgetRequest) (*BudgetRule, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetBudget not implemented")
 }
 func (UnimplementedBaseSubscriptionPortalPlusServer) ReserveCredits(context.Context, *ReserveCreditsRequest) (*CreditReservation, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReserveCredits not implemented")
@@ -792,6 +828,42 @@ func _BaseSubscriptionPortalPlus_MyCreditBalance_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseSubscriptionPortalPlus_ListBudgets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBudgetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ListBudgets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ListBudgets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ListBudgets(ctx, req.(*ListBudgetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_SetBudget_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetBudgetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).SetBudget(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_SetBudget_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).SetBudget(ctx, req.(*SetBudgetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseSubscriptionPortalPlus_ReserveCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ReserveCreditsRequest)
 	if err := dec(in); err != nil {
@@ -942,6 +1014,14 @@ var BaseSubscriptionPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MyCreditBalance",
 			Handler:    _BaseSubscriptionPortalPlus_MyCreditBalance_Handler,
+		},
+		{
+			MethodName: "ListBudgets",
+			Handler:    _BaseSubscriptionPortalPlus_ListBudgets_Handler,
+		},
+		{
+			MethodName: "SetBudget",
+			Handler:    _BaseSubscriptionPortalPlus_SetBudget_Handler,
 		},
 		{
 			MethodName: "ReserveCredits",

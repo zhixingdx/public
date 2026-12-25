@@ -8,6 +8,7 @@
 {{- $localTrade := and (.Values.services.trade | default dict).enabled (.Values.services.fulfillment | default dict).enabled }}
 {{- $commerce := or $managed .Values.subscriptionPurchase.enabled $localTrade }}
 {{- $inventory := (.Values.services.inventory | default dict).enabled }}
+{{- $fulfillment := .Values.services.fulfillment | default dict }}
 {{- /* 只在本次发布同时启用两端且项目未显式关闭 AI 时装配正反向通道。 */}}
 {{- $projectAI := and (.Values.services.project | default dict).enabled (.Values.services.ai | default dict).enabled (ne (dig "config" "services" "shared-ai" "auto" .Values.services.project) "") }}
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
@@ -22,7 +23,7 @@
 {{- $_ := unset $ports "project" }}
 {{- end }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
-{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $inventory) (eq $key "catalog")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $inventory $fulfillment.enabled) (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
@@ -61,7 +62,13 @@
 {{- if and (eq $key "inventory") (not ($.Values.services.catalog | default dict).enabled) (not (dig "config" "services" "shared-catalog" "" $item)) }}
 {{- fail "共享库存依赖 shared-catalog，请启用 services.catalog 或指定 services.inventory.config.services.shared-catalog" }}
 {{- end }}
-{{- if or (eq $key "inventory") (and $commerce (eq $key "payment")) }}
+{{- if eq $key "fulfillment" }}
+{{- if and (not ($.Values.services.catalog | default dict).enabled) (not (dig "config" "services" "shared-catalog" "" $item)) }}
+{{- fail "履约工作台依赖 shared-catalog，请启用 services.catalog 或指定 services.fulfillment.config.services.shared-catalog" }}
+{{- end }}
+{{- $_ := set $cfg.server "httpManage" (dict "addr" (printf "0.0.0.0:%v" $ports.manage) "timeout" "15s") }}
+{{- end }}
+{{- if or (eq $key "inventory") (and $commerce (eq $key "payment")) (eq $key "fulfillment") }}
 {{- $extra := $cfg.extra | default dict }}
 {{- $_ := set $extra "commerceTLS" (dict "certFile" "/run/service-secret/catalog-client.crt" "keyFile" "/run/service-secret/catalog-client.key" "caFile" "/run/service-secret/catalog-ca.crt" "serverNames" (dict "shared-catalog" "shared-catalog")) }}
 {{- $_ := set $cfg "extra" $extra }}
@@ -111,6 +118,7 @@
 {{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $base $.Values.clusterDomain) $.Values.subscriptionAddress) }}
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
+{{- if and (eq $key "fulfillment") (hasKey ($item.config.server | default dict) "httpManage") }}{{ fail "履约员工入口由图表统一配置，请勿覆盖 server.httpManage" }}{{ end }}
 {{- if $projectPeer }}
 {{- $extra := $merged.extra | default dict }}
 {{- $server := dict "certFile" "/run/service-secret/project-ai.crt" "keyFile" "/run/service-secret/project-ai.key" "clientCAFile" "/run/service-secret/project-ai-ca.crt" }}
@@ -277,7 +285,7 @@ spec:
       ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
     {{- end }}
 {{- end }}
-{{- if or (has $key (list "fulfillment" "inventory")) (and $inventory (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+{{- if or (has $key (list "fulfillment" "inventory")) (and (or $inventory $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -286,7 +294,7 @@ spec:
   podSelector: {matchLabels: {{ $labels | toJson }}}
   policyTypes: [Ingress]
   ingress:
-    {{- if ne $key "fulfillment" }}
+    {{- if $ports.manage }}
     - from:
         - namespaceSelector:
             matchLabels: {kubernetes.io/metadata.name: {{ required "请设置 gateway.namespace" $.Values.gateway.namespace | quote }}}
@@ -313,6 +321,10 @@ spec:
         {{- if and $inventory (eq $key "catalog") }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-inventory}
+        {{- end }}
+        {{- if and (eq $key "catalog") ($.Values.services.fulfillment | default dict).enabled }}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-fulfillment}
         {{- end }}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}

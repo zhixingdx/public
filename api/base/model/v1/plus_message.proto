@@ -29,6 +29,8 @@ message Selection {
   repeated string allowedRegions = 5;
   string sensitivity = 6;
   bool requireFixedVersion = 7;
+  // 仅由受信 shared-ai 在只读试跑的发现、报价、复核和执行中设置。
+  bool readonlyTrial = 8;
 }
 
 message ResolveRequest {
@@ -66,6 +68,9 @@ message Plan {
   // 点价排他截止 Unix 秒，0 表示无固定截止。计划变更会提前失效。
   int64 quoteUntil = 16;
   string quoteDigest = 17;
+  // 试跑计划只公开已核验的提供方和实际区域，禁止包含地址、账号和凭据。
+  string provider = 18;
+  string region = 19;
 }
 
 message AvailableReply { repeated Plan data = 1; }
@@ -95,6 +100,15 @@ message Message {
   string toolCallID = 4;
 }
 
+// 仅供通过双向认证的 shared-ai 传入。一次试跑绑定一条获准批次命令和用户确认的清单。
+message ReadonlyTrialProof {
+  string confirmationDigest = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  int64 expiresAt = 2 [(buf.validate.field).int64.gt = 0];
+  string batchID = 3 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,32}$"];
+  int32 ordinal = 4 [(buf.validate.field).int32 = {gte: 1, lte: 100}];
+  string path = 5 [(buf.validate.field).string = {in: ["direct", "adk"]}];
+}
+
 message GenerateRequest {
   InvocationContext context = 1 [(buf.validate.field).required = true];
   Selection selection = 2 [(buf.validate.field).required = true];
@@ -111,6 +125,7 @@ message GenerateRequest {
   optional int64 maxChargeMicros = 12 [(buf.validate.field).int64.gte = 0];
   // 提供时须匹配本次计划、输出限制与报价。
   string expectedQuoteDigest = 13 [(buf.validate.field).string.max_bytes = 64];
+  ReadonlyTrialProof trial = 14;
 }
 
 message CallKey {

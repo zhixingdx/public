@@ -91,6 +91,8 @@ extra:
 
 初始化会保留原有交易和支付证书，在 `commerce-tls/inventory-client-tls` 单独签发库存客户端，目录使用 `catalog-server-tls/clients.pem` 合并信任。首次启用时确认目录已按新版主 Compose 重建，支付不会信任额外签发方。员工网关只向 `shared-inventory:11119` 转发员工操作。库存内网 10119 独立启用双向认证，不向宿主或网关发布。`inventory-server-tls` 仅挂到库存服务，使用 `clients.pem` 同时验证交易及履约客户端。首次使用发运功能前重新运行初始化并重建库存，保留已有交易证书。交易使用 `inventory-trade-tls`，履约使用 `inventory-fulfillment-tls` 和其中的 `inventory-ca.pem` 核验库存服务端。各目录均不包含 CA 私钥。此处只准备服务端和调用条件，交易下单和实际派发由对应的调用方另行接入。
 
+单人调账默认关闭。确需开通时，在 `OIPIVOT_LOCAL_DIR` 指向的 `extended/shared-inventory/config.yaml` 中合并 `extra.singleOwnerAdjustment`，按库存品基础单位同时填写 `perEventLimit` 和 `dailyLimit` 两个正整数，单次不高于当日，当日不超过一万亿。重建库存并核对各副本一致。平台上限不赋予员工权限，租户仍须设置库点与库存品政策。关闭时删除整个配置项，勿填零值。
+
 员工在 `/t/tw-local-east/admin/inventory` 新建库存品。库存品选择还需开通 `shared-inventory-items` 菜单对应的查询动作。启用店铺、销方和自提网点后，在店铺授权授予 `stockBind`。开空仓不会自动授予库内权限。授权管理员明确授予查看、配置、供货、收货和质检，换库时需要原库和新库两边的供货权。配置员工先看影响再改安全库存。顾客退回由履约通过原有内网证书登记，实收先进隔离。员工在管理台按原库点权限查看和检验退回，凭证通过原有私有存储入口上传和预览。营业员只需库存摘要入口及对应店点的 `stockRead`，看不到其他店点和库内余额。停用和恢复见[库存验收](../../../docker/acceptance/inventory/README.md)。
 
 ## 订单与交易
@@ -107,7 +109,13 @@ extra:
 
 初始化生成 `subscription-server-tls` 和 `subscription-{catalog,trade,fulfillment}-tls`，每个容器只读自己的叶证书和同组 CA 公钥。生成过程不持久化 CA 私钥，材料缺失时拒绝部分重签。不同环境必须独立签发，禁止将本机材料复制到集群。订阅仅登记店铺准入，仍需在线授权员工并为店铺绑定已核准的收款商户。停卖时先关闭套餐销售或移除店铺登记，核对待付、待交付和退款中的原单后再关闭整条商业链路。
 
-启动 `shared-trade` 会带上 `shared-fulfillment`。履约只在 Compose 网络监听 10118，依赖 MySQL 和审计。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。两端私钥各自只读挂载。已有环境重新执行初始化会补齐履约库和证书材料，保留已有店铺配置和目录、支付证书。履约无需配置期限校验，交易 HTTP 仍沿用宿主的统一配置。
+目录、履约和交易使用各自的通信凭据。`commerce-tls/fulfillment-client-tls` 单独签发履约查询目录的客户端身份。目录沿用 `/catalog/clients.pem`，同时信任原交易与支付、库存和履约的公开根。更换该文件后应重启目录使信任生效。履约证书只允许核验该员工当前获授的履约动作，不可查库存映射或核价。
+
+启动 `shared-trade` 会带上 `shared-fulfillment`。履约依赖 MySQL、审计、目录、租户和动态 IAM。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。10118 只接受经证书核实的 `shared-trade`。入站密钥挂载在 `/fulfillment`，访问目录 10116 的独立客户端密钥挂载在 `/catalog-client`。不同角色不得共用私钥。
+
+**人工履约工作台**　工作台监听内网 11118，网关只转发 `/api/shared/fulfillment/manage/work/` 下的五项 POST。员工以 IAM 会话和目录对原单店铺、销方绑定的独立授权办理。履约只处理原单，不接入 10011 租户期限校验。交易 HTTP 仍沿用统一配置。首次销售人工服务前，须先在交易配置店铺接单和服务时限。如需按次销售，在交易的独立配置中显式设置 `extra.perUnitService: true`。
+
+切换同版交易、目录、履约和两端宿主。停用前停止新派单，核清未完成批次、待同步命令和冻结后备份全部履约表。详见[仓外双副本验收](../../../docker/acceptance/fulfillment/README.md)。
 
 解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的两套客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。
 

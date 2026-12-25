@@ -42,6 +42,7 @@ const OperationSharedAiManagePlusGetMyConversation = "/api.shared.ai.SharedAiMan
 const OperationSharedAiManagePlusGetMyRun = "/api.shared.ai.SharedAiManagePlus/GetMyRun"
 const OperationSharedAiManagePlusGetMySpeechProfile = "/api.shared.ai.SharedAiManagePlus/GetMySpeechProfile"
 const OperationSharedAiManagePlusGetPlazaAgent = "/api.shared.ai.SharedAiManagePlus/GetPlazaAgent"
+const OperationSharedAiManagePlusGetReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/GetReadonlyTrial"
 const OperationSharedAiManagePlusGetRun = "/api.shared.ai.SharedAiManagePlus/GetRun"
 const OperationSharedAiManagePlusGetTrial = "/api.shared.ai.SharedAiManagePlus/GetTrial"
 const OperationSharedAiManagePlusGetUsageSummary = "/api.shared.ai.SharedAiManagePlus/GetUsageSummary"
@@ -70,6 +71,7 @@ const OperationSharedAiManagePlusListRuns = "/api.shared.ai.SharedAiManagePlus/L
 const OperationSharedAiManagePlusListSteps = "/api.shared.ai.SharedAiManagePlus/ListSteps"
 const OperationSharedAiManagePlusMyTextToSpeech = "/api.shared.ai.SharedAiManagePlus/MyTextToSpeech"
 const OperationSharedAiManagePlusNominateSample = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+const OperationSharedAiManagePlusPrepareReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
 const OperationSharedAiManagePlusPrepareTrial = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
 const OperationSharedAiManagePlusPublishAgentPublication = "/api.shared.ai.SharedAiManagePlus/PublishAgentPublication"
 const OperationSharedAiManagePlusPublishConfigShare = "/api.shared.ai.SharedAiManagePlus/PublishConfigShare"
@@ -86,6 +88,7 @@ const OperationSharedAiManagePlusSetMyAgentFavorite = "/api.shared.ai.SharedAiMa
 const OperationSharedAiManagePlusSetMyConversationFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
 const OperationSharedAiManagePlusSetSkillVisibility = "/api.shared.ai.SharedAiManagePlus/SetSkillVisibility"
 const OperationSharedAiManagePlusSetVoiceToneVisibility = "/api.shared.ai.SharedAiManagePlus/SetVoiceToneVisibility"
+const OperationSharedAiManagePlusStartReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial"
 const OperationSharedAiManagePlusStartTrial = "/api.shared.ai.SharedAiManagePlus/StartTrial"
 const OperationSharedAiManagePlusStreamSpeechASR = "/api.shared.ai.SharedAiManagePlus/StreamSpeechASR"
 const OperationSharedAiManagePlusStreamSpeechRealtime = "/api.shared.ai.SharedAiManagePlus/StreamSpeechRealtime"
@@ -115,7 +118,7 @@ type SharedAiManagePlusHTTPServer interface {
 	BindAgentSkill(context.Context, *BindAgentSkillRequest) (*AgentSkillSummary, error)
 	// BindAgentVoiceTone 为智能体挂载可访问音色
 	BindAgentVoiceTone(context.Context, *BindAgentVoiceToneRequest) (*AgentVoiceToneSummary, error)
-	// CancelRun 按预期修订取消本人隔离试验。
+	// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
 	CancelRun(context.Context, *TrialKey) (*TrialRun, error)
 	// CompareRuns 对照本人两次试验。
 	CompareRuns(context.Context, *ComparisonRequest) (*TrialComparison, error)
@@ -151,6 +154,8 @@ type SharedAiManagePlusHTTPServer interface {
 	GetMySpeechProfile(context.Context, *GetMySpeechProfileRequest) (*AgentSpeechProfileReply, error)
 	// GetPlazaAgent [免权限] 获取员工可见智能体广场详情
 	GetPlazaAgent(context.Context, *GetPlazaAgentRequest) (*PlazaAgentItem, error)
+	// GetReadonlyTrial 按本人命令号或运行号查状态，不重放答案。
+	GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error)
 	// GetRun 读取单次运行的诊断结论
 	GetRun(context.Context, *GetRunRequest) (*RunSummary, error)
 	// GetTrial 查看本人的隔离试验。
@@ -207,6 +212,8 @@ type SharedAiManagePlusHTTPServer interface {
 	MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
+	PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error)
 	// PrepareTrial 校验隔离试验或分叉并预览合成输入。
 	PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error)
 	// PublishAgentPublication 发布或更新智能体市场上架记录
@@ -239,6 +246,8 @@ type SharedAiManagePlusHTTPServer interface {
 	SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error)
+	// StartReadonlyTrial 确认密封计划并执行一次真实推理。
+	StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error)
 	// StartTrial 启动本人零外发试验。
 	StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error)
 	// StreamSpeechASR 调用租户智能体流式语音识别（WebSocket 权限锚点）
@@ -280,6 +289,9 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/prepare", _SharedAiManagePlus_PrepareTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/start", _SharedAiManagePlus_StartTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/detail", _SharedAiManagePlus_GetTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/readonly/prepare", _SharedAiManagePlus_PrepareReadonlyTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/readonly/start", _SharedAiManagePlus_StartReadonlyTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/readonly/detail", _SharedAiManagePlus_GetReadonlyTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/cancel", _SharedAiManagePlus_CancelRun0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/compare", _SharedAiManagePlus_CompareRuns0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/nominate", _SharedAiManagePlus_NominateSample0_HTTP_Handler(srv))
@@ -416,6 +428,63 @@ func _SharedAiManagePlus_GetTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer
 			return err
 		}
 		reply := out.(*TrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_PrepareReadonlyTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReadonlyTrialSpec
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPrepareReadonlyTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareReadonlyTrial(ctx, req.(*ReadonlyTrialSpec))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReadonlyTrialPlan)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_StartReadonlyTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartReadonlyTrialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusStartReadonlyTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartReadonlyTrial(ctx, req.(*StartReadonlyTrialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReadonlyTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_GetReadonlyTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReadonlyTrialKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusGetReadonlyTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetReadonlyTrial(ctx, req.(*ReadonlyTrialKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReadonlyTrialRun)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1970,7 +2039,7 @@ type SharedAiManagePlusHTTPClient interface {
 	BindAgentSkill(ctx context.Context, req *BindAgentSkillRequest, opts ...http.CallOption) (rsp *AgentSkillSummary, err error)
 	// BindAgentVoiceTone 为智能体挂载可访问音色
 	BindAgentVoiceTone(ctx context.Context, req *BindAgentVoiceToneRequest, opts ...http.CallOption) (rsp *AgentVoiceToneSummary, err error)
-	// CancelRun 按预期修订取消本人隔离试验。
+	// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
 	CancelRun(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *TrialRun, err error)
 	// CompareRuns 对照本人两次试验。
 	CompareRuns(ctx context.Context, req *ComparisonRequest, opts ...http.CallOption) (rsp *TrialComparison, err error)
@@ -2006,6 +2075,8 @@ type SharedAiManagePlusHTTPClient interface {
 	GetMySpeechProfile(ctx context.Context, req *GetMySpeechProfileRequest, opts ...http.CallOption) (rsp *AgentSpeechProfileReply, err error)
 	// GetPlazaAgent [免权限] 获取员工可见智能体广场详情
 	GetPlazaAgent(ctx context.Context, req *GetPlazaAgentRequest, opts ...http.CallOption) (rsp *PlazaAgentItem, err error)
+	// GetReadonlyTrial 按本人命令号或运行号查状态，不重放答案。
+	GetReadonlyTrial(ctx context.Context, req *ReadonlyTrialKey, opts ...http.CallOption) (rsp *ReadonlyTrialRun, err error)
 	// GetRun 读取单次运行的诊断结论
 	GetRun(ctx context.Context, req *GetRunRequest, opts ...http.CallOption) (rsp *RunSummary, err error)
 	// GetTrial 查看本人的隔离试验。
@@ -2062,6 +2133,8 @@ type SharedAiManagePlusHTTPClient interface {
 	MyTextToSpeech(ctx context.Context, req *MyTextToSpeechRequest, opts ...http.CallOption) (rsp *TextToSpeechReply, err error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *SamplePreview, err error)
+	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
+	PrepareReadonlyTrial(ctx context.Context, req *ReadonlyTrialSpec, opts ...http.CallOption) (rsp *ReadonlyTrialPlan, err error)
 	// PrepareTrial 校验隔离试验或分叉并预览合成输入。
 	PrepareTrial(ctx context.Context, req *TrialSpec, opts ...http.CallOption) (rsp *TrialPlan, err error)
 	// PublishAgentPublication 发布或更新智能体市场上架记录
@@ -2094,6 +2167,8 @@ type SharedAiManagePlusHTTPClient interface {
 	SetSkillVisibility(ctx context.Context, req *SetSkillVisibilityRequest, opts ...http.CallOption) (rsp *SkillVisibilityReply, err error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(ctx context.Context, req *SetVoiceToneVisibilityRequest, opts ...http.CallOption) (rsp *VoiceToneVisibilityReply, err error)
+	// StartReadonlyTrial 确认密封计划并执行一次真实推理。
+	StartReadonlyTrial(ctx context.Context, req *StartReadonlyTrialRequest, opts ...http.CallOption) (rsp *ReadonlyTrialRun, err error)
 	// StartTrial 启动本人零外发试验。
 	StartTrial(ctx context.Context, req *StartTrialRequest, opts ...http.CallOption) (rsp *TrialRun, err error)
 	// StreamSpeechASR 调用租户智能体流式语音识别（WebSocket 权限锚点）
@@ -2228,7 +2303,7 @@ func (c *SharedAiManagePlusHTTPClientImpl) BindAgentVoiceTone(ctx context.Contex
 	return &out, nil
 }
 
-// CancelRun 按预期修订取消本人隔离试验。
+// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
 func (c *SharedAiManagePlusHTTPClientImpl) CancelRun(ctx context.Context, in *TrialKey, opts ...http.CallOption) (*TrialRun, error) {
 	var out TrialRun
 	pattern := "/api/shared/ai/manage/run/trial/cancel"
@@ -2543,6 +2618,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) GetPlazaAgent(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusGetPlazaAgent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetReadonlyTrial 按本人命令号或运行号查状态，不重放答案。
+func (c *SharedAiManagePlusHTTPClientImpl) GetReadonlyTrial(ctx context.Context, in *ReadonlyTrialKey, opts ...http.CallOption) (*ReadonlyTrialRun, error) {
+	var out ReadonlyTrialRun
+	pattern := "/api/shared/ai/manage/run/readonly/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusGetReadonlyTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3056,6 +3149,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) NominateSample(ctx context.Context, i
 	return &out, nil
 }
 
+// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
+func (c *SharedAiManagePlusHTTPClientImpl) PrepareReadonlyTrial(ctx context.Context, in *ReadonlyTrialSpec, opts ...http.CallOption) (*ReadonlyTrialPlan, error) {
+	var out ReadonlyTrialPlan
+	pattern := "/api/shared/ai/manage/run/readonly/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPrepareReadonlyTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PrepareTrial 校验隔离试验或分叉并预览合成输入。
 func (c *SharedAiManagePlusHTTPClientImpl) PrepareTrial(ctx context.Context, in *TrialSpec, opts ...http.CallOption) (*TrialPlan, error) {
 	var out TrialPlan
@@ -3335,6 +3446,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) SetVoiceToneVisibility(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusSetVoiceToneVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartReadonlyTrial 确认密封计划并执行一次真实推理。
+func (c *SharedAiManagePlusHTTPClientImpl) StartReadonlyTrial(ctx context.Context, in *StartReadonlyTrialRequest, opts ...http.CallOption) (*ReadonlyTrialRun, error) {
+	var out ReadonlyTrialRun
+	pattern := "/api/shared/ai/manage/run/readonly/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusStartReadonlyTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

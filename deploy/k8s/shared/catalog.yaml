@@ -17,8 +17,9 @@ trade:
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116, shared-payment: 10111, shared-fulfillment: 10118}
 fulfillment:
   requireGrpcMTLS: true
-  ports: {grpc: 10118}
-  dependencies: {base-audit: 10012}
+  ports: {grpc: 10118, manage: 11118}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-catalog: 10116}
 inventory:
   tenantValidity: true
   requireGrpcMTLS: true

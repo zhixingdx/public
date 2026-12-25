@@ -10,8 +10,8 @@ import yaml
 CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
-MODEL = ("shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
-PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-trade", "trade-finance", "payment-partner")
+MODEL = ("base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
+PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
 
 
 class StaffMenusTest(unittest.TestCase):
@@ -52,6 +52,15 @@ class StaffMenusTest(unittest.TestCase):
         for op in ("CurrentTerm", "ListResourcePacks"):
             self.assertIn(f"('base-subscription-overview', 'read', '/api.base.subscription.BaseSubscriptionPortalPlus/{op}'", sql)
 
+    def test_credit_budgets_are_separate_from_balance(self):
+        actions = re.findall(
+            r"\('([^']+)', '([^']*)', '/api\.base\.subscription\.BaseSubscriptionPortalPlus/(ListBudgets|SetBudget)'",
+            WEB_MENUS.read_text())
+        self.assertCountEqual(actions, [
+            ("base-subscription-budgets", "read", "ListBudgets"),
+            ("base-subscription-budgets", "write", "SetBudget"),
+        ])
+
     def test_ai_diagnostics_are_independent_of_personal_access(self):
         sql = WEB_MENUS.read_text()
         self.assertNotIn('/api.shared.ai.SharedAiManagePlus/GetMyRun', sql)
@@ -64,6 +73,7 @@ class StaffMenusTest(unittest.TestCase):
         sql = WEB_MENUS.read_text()
         expected = {
             "PrepareTrial": "read", "StartTrial": "write", "GetTrial": "read", "CancelRun": "write",
+            "PrepareReadonlyTrial": "read", "StartReadonlyTrial": "write", "GetReadonlyTrial": "read",
             "CompareRuns": "read", "NominateSample": "write", "ApplyCandidate": "write",
         }
         trial_rpcs = "|".join(expected)

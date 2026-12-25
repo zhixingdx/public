@@ -3794,6 +3794,100 @@ func (x *StorageCapacityReply) GetLimitBytes() int64 {
 	return 0
 }
 
+// 仅由 base-model 根据已核验的调用上下文填写。实际用途与工作负载同时校验。
+type CreditAttribution struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Caller    string                 `protobuf:"bytes,1,opt,name=caller,proto3" json:"caller,omitempty"`
+	ActorType string                 `protobuf:"bytes,2,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	ActorID   string                 `protobuf:"bytes,3,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	Purpose   string                 `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 预留应用与实验引用，未开放时禁止填写。
+	ApplicationTenantID string `protobuf:"bytes,5,opt,name=applicationTenantID,proto3" json:"applicationTenantID,omitempty"`
+	ApplicationID       string `protobuf:"bytes,6,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	ExperimentID        string `protobuf:"bytes,7,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *CreditAttribution) Reset() {
+	*x = CreditAttribution{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreditAttribution) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreditAttribution) ProtoMessage() {}
+
+func (x *CreditAttribution) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreditAttribution.ProtoReflect.Descriptor instead.
+func (*CreditAttribution) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *CreditAttribution) GetCaller() string {
+	if x != nil {
+		return x.Caller
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetApplicationTenantID() string {
+	if x != nil {
+		return x.ApplicationTenantID
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetExperimentID() string {
+	if x != nil {
+		return x.ExperimentID
+	}
+	return ""
+}
+
 // 项目、费率版本及摘要随首次预占冻结。tenantID 唯一来自双向认证调用的 metadata。
 type ReserveCreditsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -3808,14 +3902,15 @@ type ReserveCreditsRequest struct {
 	RateUntil int64 `protobuf:"varint,8,opt,name=rateUntil,proto3" json:"rateUntil,omitempty"`
 	MaxMicros int64 `protobuf:"varint,9,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
 	// 仅代表核查时限，到期不自动扣减或释放。
-	ReviewAt      int64 `protobuf:"varint,10,opt,name=reviewAt,proto3" json:"reviewAt,omitempty"`
+	ReviewAt      int64              `protobuf:"varint,10,opt,name=reviewAt,proto3" json:"reviewAt,omitempty"`
+	Attribution   *CreditAttribution `protobuf:"bytes,11,opt,name=attribution,proto3" json:"attribution,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReserveCreditsRequest) Reset() {
 	*x = ReserveCreditsRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[44]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3827,7 +3922,7 @@ func (x *ReserveCreditsRequest) String() string {
 func (*ReserveCreditsRequest) ProtoMessage() {}
 
 func (x *ReserveCreditsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[44]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3840,7 +3935,7 @@ func (x *ReserveCreditsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveCreditsRequest.ProtoReflect.Descriptor instead.
 func (*ReserveCreditsRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ReserveCreditsRequest) GetProject() string {
@@ -3913,6 +4008,368 @@ func (x *ReserveCreditsRequest) GetReviewAt() int64 {
 	return 0
 }
 
+func (x *ReserveCreditsRequest) GetAttribution() *CreditAttribution {
+	if x != nil {
+		return x.Attribution
+	}
+	return nil
+}
+
+// 员工只能读取本单位的规则。个人默认值按实际账号分别占用，无共享余额。
+type BudgetRule struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Scope         string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	ScopeID       string                 `protobuf:"bytes,3,opt,name=scopeID,proto3" json:"scopeID,omitempty"`
+	Purpose       string                 `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	Period        string                 `protobuf:"bytes,5,opt,name=period,proto3" json:"period,omitempty"`
+	LimitMicros   int64                  `protobuf:"varint,6,opt,name=limitMicros,proto3" json:"limitMicros,omitempty"`
+	Enabled       bool                   `protobuf:"varint,7,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Rev           int64                  `protobuf:"varint,8,opt,name=rev,proto3" json:"rev,omitempty"`
+	EffectiveAt   int64                  `protobuf:"varint,9,opt,name=effectiveAt,proto3" json:"effectiveAt,omitempty"`
+	Start         int64                  `protobuf:"varint,10,opt,name=start,proto3" json:"start,omitempty"`
+	End           int64                  `protobuf:"varint,11,opt,name=end,proto3" json:"end,omitempty"`
+	HeldMicros    *int64                 `protobuf:"varint,12,opt,name=heldMicros,proto3,oneof" json:"heldMicros,omitempty"`
+	UsedMicros    *int64                 `protobuf:"varint,13,opt,name=usedMicros,proto3,oneof" json:"usedMicros,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetRule) Reset() {
+	*x = BudgetRule{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetRule) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetRule) ProtoMessage() {}
+
+func (x *BudgetRule) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetRule.ProtoReflect.Descriptor instead.
+func (*BudgetRule) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *BudgetRule) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BudgetRule) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *BudgetRule) GetScopeID() string {
+	if x != nil {
+		return x.ScopeID
+	}
+	return ""
+}
+
+func (x *BudgetRule) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *BudgetRule) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+func (x *BudgetRule) GetLimitMicros() int64 {
+	if x != nil {
+		return x.LimitMicros
+	}
+	return 0
+}
+
+func (x *BudgetRule) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *BudgetRule) GetRev() int64 {
+	if x != nil {
+		return x.Rev
+	}
+	return 0
+}
+
+func (x *BudgetRule) GetEffectiveAt() int64 {
+	if x != nil {
+		return x.EffectiveAt
+	}
+	return 0
+}
+
+func (x *BudgetRule) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *BudgetRule) GetEnd() int64 {
+	if x != nil {
+		return x.End
+	}
+	return 0
+}
+
+func (x *BudgetRule) GetHeldMicros() int64 {
+	if x != nil && x.HeldMicros != nil {
+		return *x.HeldMicros
+	}
+	return 0
+}
+
+func (x *BudgetRule) GetUsedMicros() int64 {
+	if x != nil && x.UsedMicros != nil {
+		return *x.UsedMicros
+	}
+	return 0
+}
+
+type ListBudgetsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	After         string                 `protobuf:"bytes,1,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBudgetsRequest) Reset() {
+	*x = ListBudgetsRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBudgetsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBudgetsRequest) ProtoMessage() {}
+
+func (x *ListBudgetsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBudgetsRequest.ProtoReflect.Descriptor instead.
+func (*ListBudgetsRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *ListBudgetsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListBudgetsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListBudgetsReply struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Data       []*BudgetRule          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next       string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	ServerTime int64                  `protobuf:"varint,3,opt,name=serverTime,proto3" json:"serverTime,omitempty"`
+	// 仅用于操作按钮展示，提交仍单独核验权限。
+	CanSet        bool `protobuf:"varint,4,opt,name=canSet,proto3" json:"canSet,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBudgetsReply) Reset() {
+	*x = ListBudgetsReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBudgetsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBudgetsReply) ProtoMessage() {}
+
+func (x *ListBudgetsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBudgetsReply.ProtoReflect.Descriptor instead.
+func (*ListBudgetsReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ListBudgetsReply) GetData() []*BudgetRule {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListBudgetsReply) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+func (x *ListBudgetsReply) GetServerTime() int64 {
+	if x != nil {
+		return x.ServerTime
+	}
+	return 0
+}
+
+func (x *ListBudgetsReply) GetCanSet() bool {
+	if x != nil {
+		return x.CanSet
+	}
+	return false
+}
+
+// 按稳定范围设置预算。新建传修订 0，更新传原修订，额度为 0 明确禁止新增。
+type SetBudgetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         string                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	ScopeID       string                 `protobuf:"bytes,2,opt,name=scopeID,proto3" json:"scopeID,omitempty"`
+	Purpose       string                 `protobuf:"bytes,3,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	Period        string                 `protobuf:"bytes,4,opt,name=period,proto3" json:"period,omitempty"`
+	LimitMicros   *int64                 `protobuf:"varint,5,opt,name=limitMicros,proto3,oneof" json:"limitMicros,omitempty"`
+	Enabled       *bool                  `protobuf:"varint,6,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	Rev           *int64                 `protobuf:"varint,7,opt,name=rev,proto3,oneof" json:"rev,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetBudgetRequest) Reset() {
+	*x = SetBudgetRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetBudgetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetBudgetRequest) ProtoMessage() {}
+
+func (x *SetBudgetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetBudgetRequest.ProtoReflect.Descriptor instead.
+func (*SetBudgetRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *SetBudgetRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *SetBudgetRequest) GetScopeID() string {
+	if x != nil {
+		return x.ScopeID
+	}
+	return ""
+}
+
+func (x *SetBudgetRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *SetBudgetRequest) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+func (x *SetBudgetRequest) GetLimitMicros() int64 {
+	if x != nil && x.LimitMicros != nil {
+		return *x.LimitMicros
+	}
+	return 0
+}
+
+func (x *SetBudgetRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *SetBudgetRequest) GetRev() int64 {
+	if x != nil && x.Rev != nil {
+		return *x.Rev
+	}
+	return 0
+}
+
 type GetCreditReservationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
@@ -3924,7 +4381,7 @@ type GetCreditReservationRequest struct {
 
 func (x *GetCreditReservationRequest) Reset() {
 	*x = GetCreditReservationRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[45]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3936,7 +4393,7 @@ func (x *GetCreditReservationRequest) String() string {
 func (*GetCreditReservationRequest) ProtoMessage() {}
 
 func (x *GetCreditReservationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[45]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3949,7 +4406,7 @@ func (x *GetCreditReservationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCreditReservationRequest.ProtoReflect.Descriptor instead.
 func (*GetCreditReservationRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{45}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetCreditReservationRequest) GetProject() string {
@@ -3989,7 +4446,7 @@ type CommitCreditsRequest struct {
 
 func (x *CommitCreditsRequest) Reset() {
 	*x = CommitCreditsRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[46]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4001,7 +4458,7 @@ func (x *CommitCreditsRequest) String() string {
 func (*CommitCreditsRequest) ProtoMessage() {}
 
 func (x *CommitCreditsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[46]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4014,7 +4471,7 @@ func (x *CommitCreditsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitCreditsRequest.ProtoReflect.Descriptor instead.
 func (*CommitCreditsRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *CommitCreditsRequest) GetProject() string {
@@ -4087,7 +4544,7 @@ type ReleaseCreditsRequest struct {
 
 func (x *ReleaseCreditsRequest) Reset() {
 	*x = ReleaseCreditsRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[47]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4099,7 +4556,7 @@ func (x *ReleaseCreditsRequest) String() string {
 func (*ReleaseCreditsRequest) ProtoMessage() {}
 
 func (x *ReleaseCreditsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[47]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4112,7 +4569,7 @@ func (x *ReleaseCreditsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseCreditsRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseCreditsRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ReleaseCreditsRequest) GetProject() string {
@@ -4186,7 +4643,7 @@ type CreditReservation struct {
 
 func (x *CreditReservation) Reset() {
 	*x = CreditReservation{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[48]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4198,7 +4655,7 @@ func (x *CreditReservation) String() string {
 func (*CreditReservation) ProtoMessage() {}
 
 func (x *CreditReservation) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[48]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4211,7 +4668,7 @@ func (x *CreditReservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreditReservation.ProtoReflect.Descriptor instead.
 func (*CreditReservation) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *CreditReservation) GetProject() string {
@@ -4362,7 +4819,7 @@ type CreditBalance struct {
 
 func (x *CreditBalance) Reset() {
 	*x = CreditBalance{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[49]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4374,7 +4831,7 @@ func (x *CreditBalance) String() string {
 func (*CreditBalance) ProtoMessage() {}
 
 func (x *CreditBalance) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[49]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4387,7 +4844,7 @@ func (x *CreditBalance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreditBalance.ProtoReflect.Descriptor instead.
 func (*CreditBalance) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *CreditBalance) GetTenantID() string {
@@ -4442,7 +4899,7 @@ type ReconcileCreditsRequest struct {
 
 func (x *ReconcileCreditsRequest) Reset() {
 	*x = ReconcileCreditsRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[50]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4454,7 +4911,7 @@ func (x *ReconcileCreditsRequest) String() string {
 func (*ReconcileCreditsRequest) ProtoMessage() {}
 
 func (x *ReconcileCreditsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[50]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4467,7 +4924,7 @@ func (x *ReconcileCreditsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReconcileCreditsRequest.ProtoReflect.Descriptor instead.
 func (*ReconcileCreditsRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{50}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ReconcileCreditsRequest) GetTenantID() string {
@@ -4500,7 +4957,7 @@ type ReverseCreditsRequest struct {
 
 func (x *ReverseCreditsRequest) Reset() {
 	*x = ReverseCreditsRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[51]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4512,7 +4969,7 @@ func (x *ReverseCreditsRequest) String() string {
 func (*ReverseCreditsRequest) ProtoMessage() {}
 
 func (x *ReverseCreditsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[51]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4525,7 +4982,7 @@ func (x *ReverseCreditsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseCreditsRequest.ProtoReflect.Descriptor instead.
 func (*ReverseCreditsRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{51}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ReverseCreditsRequest) GetTenantID() string {
@@ -4588,7 +5045,7 @@ type CreditReconciliation struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Reservation    *CreditReservation     `protobuf:"bytes,1,opt,name=reservation,proto3" json:"reservation,omitempty"`
 	RefundedMicros int64                  `protobuf:"varint,2,opt,name=refundedMicros,proto3" json:"refundedMicros,omitempty"`
-	// 原单各池的分录与回执一致，且涉及的余额均与对应全量流水一致。
+	// 原单各池的分录、余额与回执一致，命中的预算窗口分别与同期原单净额一致。
 	Consistent bool `protobuf:"varint,3,opt,name=consistent,proto3" json:"consistent,omitempty"`
 	// 最近 200 个已生效的差异号。
 	DifferenceIDs []string `protobuf:"bytes,4,rep,name=differenceIDs,proto3" json:"differenceIDs,omitempty"`
@@ -4598,7 +5055,7 @@ type CreditReconciliation struct {
 
 func (x *CreditReconciliation) Reset() {
 	*x = CreditReconciliation{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[52]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4610,7 +5067,7 @@ func (x *CreditReconciliation) String() string {
 func (*CreditReconciliation) ProtoMessage() {}
 
 func (x *CreditReconciliation) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[52]
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4623,7 +5080,7 @@ func (x *CreditReconciliation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreditReconciliation.ProtoReflect.Descriptor instead.
 func (*CreditReconciliation) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{52}
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *CreditReconciliation) GetReservation() *CreditReservation {
@@ -5080,7 +5537,15 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\x04mode\x18\x02 \x01(\tR\x04mode\x12\x1e\n" +
 	"\n" +
 	"limitBytes\x18\x03 \x01(\x03R\n" +
-	"limitBytes\"\xc3\x03\n" +
+	"limitBytes\"\xf9\x01\n" +
+	"\x11CreditAttribution\x12\x16\n" +
+	"\x06caller\x18\x01 \x01(\tR\x06caller\x12\x1c\n" +
+	"\tactorType\x18\x02 \x01(\tR\tactorType\x12\x18\n" +
+	"\aactorID\x18\x03 \x01(\tR\aactorID\x12\x18\n" +
+	"\apurpose\x18\x04 \x01(\tR\apurpose\x120\n" +
+	"\x13applicationTenantID\x18\x05 \x01(\tR\x13applicationTenantID\x12$\n" +
+	"\rapplicationID\x18\x06 \x01(\tR\rapplicationID\x12\"\n" +
+	"\fexperimentID\x18\a \x01(\tR\fexperimentID\"\x97\x04\n" +
 	"\x15ReserveCreditsRequest\x12#\n" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aproject\x123\n" +
 	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12!\n" +
@@ -5094,7 +5559,54 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\trateUntil\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\trateUntil\x12%\n" +
 	"\tmaxMicros\x18\t \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tmaxMicros\x12#\n" +
 	"\breviewAt\x18\n" +
-	" \x01(\x03B\a\xbaH\x04\"\x02 \x00R\breviewAt\"\x94\x01\n" +
+	" \x01(\x03B\a\xbaH\x04\"\x02 \x00R\breviewAt\x12R\n" +
+	"\vattribution\x18\v \x01(\v2(.api.base.subscription.CreditAttributionB\x06\xbaH\x03\xc8\x01\x01R\vattribution\"\xfe\x02\n" +
+	"\n" +
+	"BudgetRule\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x18\n" +
+	"\ascopeID\x18\x03 \x01(\tR\ascopeID\x12\x18\n" +
+	"\apurpose\x18\x04 \x01(\tR\apurpose\x12\x16\n" +
+	"\x06period\x18\x05 \x01(\tR\x06period\x12 \n" +
+	"\vlimitMicros\x18\x06 \x01(\x03R\vlimitMicros\x12\x18\n" +
+	"\aenabled\x18\a \x01(\bR\aenabled\x12\x10\n" +
+	"\x03rev\x18\b \x01(\x03R\x03rev\x12 \n" +
+	"\veffectiveAt\x18\t \x01(\x03R\veffectiveAt\x12\x14\n" +
+	"\x05start\x18\n" +
+	" \x01(\x03R\x05start\x12\x10\n" +
+	"\x03end\x18\v \x01(\x03R\x03end\x12#\n" +
+	"\n" +
+	"heldMicros\x18\f \x01(\x03H\x00R\n" +
+	"heldMicros\x88\x01\x01\x12#\n" +
+	"\n" +
+	"usedMicros\x18\r \x01(\x03H\x01R\n" +
+	"usedMicros\x88\x01\x01B\r\n" +
+	"\v_heldMicrosB\r\n" +
+	"\v_usedMicros\"T\n" +
+	"\x12ListBudgetsRequest\x12\x1d\n" +
+	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05after\x12\x1f\n" +
+	"\x05limit\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\x95\x01\n" +
+	"\x10ListBudgetsReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.subscription.BudgetRuleR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\x12\x1e\n" +
+	"\n" +
+	"serverTime\x18\x03 \x01(\x03R\n" +
+	"serverTime\x12\x16\n" +
+	"\x06canSet\x18\x04 \x01(\bR\x06canSet\"\x95\x02\n" +
+	"\x10SetBudgetRequest\x12\x14\n" +
+	"\x05scope\x18\x01 \x01(\tR\x05scope\x12\x18\n" +
+	"\ascopeID\x18\x02 \x01(\tR\ascopeID\x12\x18\n" +
+	"\apurpose\x18\x03 \x01(\tR\apurpose\x12\x16\n" +
+	"\x06period\x18\x04 \x01(\tR\x06period\x121\n" +
+	"\vlimitMicros\x18\x05 \x01(\x03B\n" +
+	"\xbaH\a\xc8\x01\x01\"\x02(\x00H\x00R\vlimitMicros\x88\x01\x01\x12%\n" +
+	"\aenabled\x18\x06 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x01R\aenabled\x88\x01\x01\x12!\n" +
+	"\x03rev\x18\a \x01(\x03B\n" +
+	"\xbaH\a\xc8\x01\x01\"\x02(\x00H\x02R\x03rev\x88\x01\x01B\x0e\n" +
+	"\f_limitMicrosB\n" +
+	"\n" +
+	"\b_enabledB\x06\n" +
+	"\x04_rev\"\x94\x01\n" +
 	"\x1bGetCreditReservationRequest\x12#\n" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aproject\x12!\n" +
 	"\x06callID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x06callID\x12-\n" +
@@ -5193,7 +5705,7 @@ func file_base_subscription_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_subscription_v1_plus_message_proto_rawDescData
 }
 
-var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 66)
+var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
 var file_base_subscription_v1_plus_message_proto_goTypes = []any{
 	(*ProductAllowance)(nil),            // 0: api.base.subscription.ProductAllowance
 	(*ProductMetric)(nil),               // 1: api.base.subscription.ProductMetric
@@ -5239,63 +5751,68 @@ var file_base_subscription_v1_plus_message_proto_goTypes = []any{
 	(*PurchaseReceipt)(nil),             // 41: api.base.subscription.PurchaseReceipt
 	(*StorageCapacityRequest)(nil),      // 42: api.base.subscription.StorageCapacityRequest
 	(*StorageCapacityReply)(nil),        // 43: api.base.subscription.StorageCapacityReply
-	(*ReserveCreditsRequest)(nil),       // 44: api.base.subscription.ReserveCreditsRequest
-	(*GetCreditReservationRequest)(nil), // 45: api.base.subscription.GetCreditReservationRequest
-	(*CommitCreditsRequest)(nil),        // 46: api.base.subscription.CommitCreditsRequest
-	(*ReleaseCreditsRequest)(nil),       // 47: api.base.subscription.ReleaseCreditsRequest
-	(*CreditReservation)(nil),           // 48: api.base.subscription.CreditReservation
-	(*CreditBalance)(nil),               // 49: api.base.subscription.CreditBalance
-	(*ReconcileCreditsRequest)(nil),     // 50: api.base.subscription.ReconcileCreditsRequest
-	(*ReverseCreditsRequest)(nil),       // 51: api.base.subscription.ReverseCreditsRequest
-	(*CreditReconciliation)(nil),        // 52: api.base.subscription.CreditReconciliation
-	nil,                                 // 53: api.base.subscription.PlanSnapshot.NameI18nEntry
-	nil,                                 // 54: api.base.subscription.TermStatus.PlanNameI18nEntry
-	nil,                                 // 55: api.base.subscription.TermStatus.PublicNoteI18nEntry
-	nil,                                 // 56: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
-	nil,                                 // 57: api.base.subscription.TermSummary.PlanNameI18nEntry
-	nil,                                 // 58: api.base.subscription.TermSummary.PublicNoteI18nEntry
-	nil,                                 // 59: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
-	nil,                                 // 60: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
-	nil,                                 // 61: api.base.subscription.ResourcePack.PlanNameI18nEntry
-	nil,                                 // 62: api.base.subscription.ResourcePack.PublicNoteI18nEntry
-	nil,                                 // 63: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
-	nil,                                 // 64: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
-	nil,                                 // 65: api.base.subscription.SellablePlan.NameI18nEntry
+	(*CreditAttribution)(nil),           // 44: api.base.subscription.CreditAttribution
+	(*ReserveCreditsRequest)(nil),       // 45: api.base.subscription.ReserveCreditsRequest
+	(*BudgetRule)(nil),                  // 46: api.base.subscription.BudgetRule
+	(*ListBudgetsRequest)(nil),          // 47: api.base.subscription.ListBudgetsRequest
+	(*ListBudgetsReply)(nil),            // 48: api.base.subscription.ListBudgetsReply
+	(*SetBudgetRequest)(nil),            // 49: api.base.subscription.SetBudgetRequest
+	(*GetCreditReservationRequest)(nil), // 50: api.base.subscription.GetCreditReservationRequest
+	(*CommitCreditsRequest)(nil),        // 51: api.base.subscription.CommitCreditsRequest
+	(*ReleaseCreditsRequest)(nil),       // 52: api.base.subscription.ReleaseCreditsRequest
+	(*CreditReservation)(nil),           // 53: api.base.subscription.CreditReservation
+	(*CreditBalance)(nil),               // 54: api.base.subscription.CreditBalance
+	(*ReconcileCreditsRequest)(nil),     // 55: api.base.subscription.ReconcileCreditsRequest
+	(*ReverseCreditsRequest)(nil),       // 56: api.base.subscription.ReverseCreditsRequest
+	(*CreditReconciliation)(nil),        // 57: api.base.subscription.CreditReconciliation
+	nil,                                 // 58: api.base.subscription.PlanSnapshot.NameI18nEntry
+	nil,                                 // 59: api.base.subscription.TermStatus.PlanNameI18nEntry
+	nil,                                 // 60: api.base.subscription.TermStatus.PublicNoteI18nEntry
+	nil,                                 // 61: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	nil,                                 // 62: api.base.subscription.TermSummary.PlanNameI18nEntry
+	nil,                                 // 63: api.base.subscription.TermSummary.PublicNoteI18nEntry
+	nil,                                 // 64: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	nil,                                 // 65: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	nil,                                 // 66: api.base.subscription.ResourcePack.PlanNameI18nEntry
+	nil,                                 // 67: api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	nil,                                 // 68: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	nil,                                 // 69: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	nil,                                 // 70: api.base.subscription.SellablePlan.NameI18nEntry
 }
 var file_base_subscription_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.base.subscription.ProductMetricsReply.data:type_name -> api.base.subscription.ProductMetric
 	0,  // 1: api.base.subscription.PlanSnapshot.productAllowances:type_name -> api.base.subscription.ProductAllowance
-	53, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
+	58, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
 	0,  // 3: api.base.subscription.TermStatus.productAllowances:type_name -> api.base.subscription.ProductAllowance
 	5,  // 4: api.base.subscription.TermStatus.next:type_name -> api.base.subscription.TermStatus
-	54, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
-	55, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
-	56, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	59, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
+	60, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
+	61, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
 	5,  // 8: api.base.subscription.ChangeTermReply.before:type_name -> api.base.subscription.TermStatus
 	5,  // 9: api.base.subscription.ChangeTermReply.after:type_name -> api.base.subscription.TermStatus
 	3,  // 10: api.base.subscription.ChangeTermReply.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
 	22, // 11: api.base.subscription.ChangeTermReply.resource:type_name -> api.base.subscription.ResourcePack
 	13, // 12: api.base.subscription.TermSummary.next:type_name -> api.base.subscription.TermSummary
-	57, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
-	58, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
+	62, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
+	63, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
 	13, // 15: api.base.subscription.TermsReply.data:type_name -> api.base.subscription.TermSummary
 	5,  // 16: api.base.subscription.TermChangeRecord.before:type_name -> api.base.subscription.TermStatus
 	5,  // 17: api.base.subscription.TermChangeRecord.after:type_name -> api.base.subscription.TermStatus
 	3,  // 18: api.base.subscription.TermChangeRecord.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
 	22, // 19: api.base.subscription.TermChangeRecord.resource:type_name -> api.base.subscription.ResourcePack
-	59, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	64, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
 	13, // 21: api.base.subscription.TermChangeSummary.before:type_name -> api.base.subscription.TermSummary
 	13, // 22: api.base.subscription.TermChangeSummary.after:type_name -> api.base.subscription.TermSummary
-	60, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	65, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
 	17, // 24: api.base.subscription.TermChangesReply.data:type_name -> api.base.subscription.TermChangeSummary
 	0,  // 25: api.base.subscription.ResourcePack.productAllowances:type_name -> api.base.subscription.ProductAllowance
-	61, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
-	62, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	66, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
+	67, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
 	22, // 28: api.base.subscription.ResourcePacksReply.data:type_name -> api.base.subscription.ResourcePack
-	63, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
-	64, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	68, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	69, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
 	26, // 31: api.base.subscription.ResourcePackSummariesReply.data:type_name -> api.base.subscription.ResourcePackSummary
-	65, // 32: api.base.subscription.SellablePlan.nameI18n:type_name -> api.base.subscription.SellablePlan.NameI18nEntry
+	70, // 32: api.base.subscription.SellablePlan.nameI18n:type_name -> api.base.subscription.SellablePlan.NameI18nEntry
 	29, // 33: api.base.subscription.ResolveSellablePlansRequest.plans:type_name -> api.base.subscription.SellablePlanRef
 	30, // 34: api.base.subscription.SellablePlansReply.data:type_name -> api.base.subscription.SellablePlan
 	34, // 35: api.base.subscription.PreviewFulfillmentRequest.scope:type_name -> api.base.subscription.PurchaseScope
@@ -5305,12 +5822,14 @@ var file_base_subscription_v1_plus_message_proto_depIdxs = []int32{
 	34, // 39: api.base.subscription.ReservationRef.scope:type_name -> api.base.subscription.PurchaseScope
 	39, // 40: api.base.subscription.RevocationRequest.ref:type_name -> api.base.subscription.ReservationRef
 	39, // 41: api.base.subscription.PurchaseReceipt.ref:type_name -> api.base.subscription.ReservationRef
-	48, // 42: api.base.subscription.CreditReconciliation.reservation:type_name -> api.base.subscription.CreditReservation
-	43, // [43:43] is the sub-list for method output_type
-	43, // [43:43] is the sub-list for method input_type
-	43, // [43:43] is the sub-list for extension type_name
-	43, // [43:43] is the sub-list for extension extendee
-	0,  // [0:43] is the sub-list for field type_name
+	44, // 42: api.base.subscription.ReserveCreditsRequest.attribution:type_name -> api.base.subscription.CreditAttribution
+	46, // 43: api.base.subscription.ListBudgetsReply.data:type_name -> api.base.subscription.BudgetRule
+	53, // 44: api.base.subscription.CreditReconciliation.reservation:type_name -> api.base.subscription.CreditReservation
+	45, // [45:45] is the sub-list for method output_type
+	45, // [45:45] is the sub-list for method input_type
+	45, // [45:45] is the sub-list for extension type_name
+	45, // [45:45] is the sub-list for extension extendee
+	0,  // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_plus_message_proto_init() }
@@ -5321,13 +5840,15 @@ func file_base_subscription_v1_plus_message_proto_init() {
 	file_base_subscription_v1_plus_message_proto_msgTypes[0].OneofWrappers = []any{}
 	file_base_subscription_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
 	file_base_subscription_v1_plus_message_proto_msgTypes[28].OneofWrappers = []any{}
+	file_base_subscription_v1_plus_message_proto_msgTypes[46].OneofWrappers = []any{}
+	file_base_subscription_v1_plus_message_proto_msgTypes[49].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_subscription_v1_plus_message_proto_rawDesc), len(file_base_subscription_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   66,
+			NumMessages:   71,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

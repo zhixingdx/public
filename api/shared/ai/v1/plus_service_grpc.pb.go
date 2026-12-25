@@ -24,6 +24,9 @@ const (
 	SharedAiManagePlus_PrepareTrial_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
 	SharedAiManagePlus_StartTrial_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/StartTrial"
 	SharedAiManagePlus_GetTrial_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/GetTrial"
+	SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
+	SharedAiManagePlus_StartReadonlyTrial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial"
+	SharedAiManagePlus_GetReadonlyTrial_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/GetReadonlyTrial"
 	SharedAiManagePlus_CancelRun_FullMethodName                       = "/api.shared.ai.SharedAiManagePlus/CancelRun"
 	SharedAiManagePlus_CompareRuns_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/CompareRuns"
 	SharedAiManagePlus_NominateSample_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/NominateSample"
@@ -125,7 +128,13 @@ type SharedAiManagePlusClient interface {
 	StartTrial(ctx context.Context, in *StartTrialRequest, opts ...grpc.CallOption) (*TrialRun, error)
 	// 查看本人的隔离试验。
 	GetTrial(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
-	// 按预期修订取消本人隔离试验。
+	// 准备本人一次有界文本试跑，不产生真实调用。
+	PrepareReadonlyTrial(ctx context.Context, in *ReadonlyTrialSpec, opts ...grpc.CallOption) (*ReadonlyTrialPlan, error)
+	// 确认密封计划并执行一次真实推理。
+	StartReadonlyTrial(ctx context.Context, in *StartReadonlyTrialRequest, opts ...grpc.CallOption) (*ReadonlyTrialRun, error)
+	// 按本人命令号或运行号查状态，不重放答案。
+	GetReadonlyTrial(ctx context.Context, in *ReadonlyTrialKey, opts ...grpc.CallOption) (*ReadonlyTrialRun, error)
+	// 按预期修订取消本人隔离试验或已授权的真实试跑。
 	CancelRun(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
 	// 对照本人两次试验。
 	CompareRuns(ctx context.Context, in *ComparisonRequest, opts ...grpc.CallOption) (*TrialComparison, error)
@@ -343,6 +352,36 @@ func (c *sharedAiManagePlusClient) GetTrial(ctx context.Context, in *TrialKey, o
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TrialRun)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareReadonlyTrial(ctx context.Context, in *ReadonlyTrialSpec, opts ...grpc.CallOption) (*ReadonlyTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadonlyTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartReadonlyTrial(ctx context.Context, in *StartReadonlyTrialRequest, opts ...grpc.CallOption) (*ReadonlyTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadonlyTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartReadonlyTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetReadonlyTrial(ctx context.Context, in *ReadonlyTrialKey, opts ...grpc.CallOption) (*ReadonlyTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadonlyTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetReadonlyTrial_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1249,7 +1288,13 @@ type SharedAiManagePlusServer interface {
 	StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error)
 	// 查看本人的隔离试验。
 	GetTrial(context.Context, *TrialKey) (*TrialRun, error)
-	// 按预期修订取消本人隔离试验。
+	// 准备本人一次有界文本试跑，不产生真实调用。
+	PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error)
+	// 确认密封计划并执行一次真实推理。
+	StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error)
+	// 按本人命令号或运行号查状态，不重放答案。
+	GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error)
+	// 按预期修订取消本人隔离试验或已授权的真实试跑。
 	CancelRun(context.Context, *TrialKey) (*TrialRun, error)
 	// 对照本人两次试验。
 	CompareRuns(context.Context, *ComparisonRequest) (*TrialComparison, error)
@@ -1451,6 +1496,15 @@ func (UnimplementedSharedAiManagePlusServer) StartTrial(context.Context, *StartT
 }
 func (UnimplementedSharedAiManagePlusServer) GetTrial(context.Context, *TrialKey) (*TrialRun, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareReadonlyTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartReadonlyTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReadonlyTrial not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) CancelRun(context.Context, *TrialKey) (*TrialRun, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelRun not implemented")
@@ -1790,6 +1844,60 @@ func _SharedAiManagePlus_GetTrial_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).GetTrial(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareReadonlyTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadonlyTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareReadonlyTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareReadonlyTrial(ctx, req.(*ReadonlyTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartReadonlyTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartReadonlyTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartReadonlyTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartReadonlyTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartReadonlyTrial(ctx, req.(*StartReadonlyTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetReadonlyTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadonlyTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetReadonlyTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetReadonlyTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetReadonlyTrial(ctx, req.(*ReadonlyTrialKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3414,6 +3522,18 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTrial",
 			Handler:    _SharedAiManagePlus_GetTrial_Handler,
+		},
+		{
+			MethodName: "PrepareReadonlyTrial",
+			Handler:    _SharedAiManagePlus_PrepareReadonlyTrial_Handler,
+		},
+		{
+			MethodName: "StartReadonlyTrial",
+			Handler:    _SharedAiManagePlus_StartReadonlyTrial_Handler,
+		},
+		{
+			MethodName: "GetReadonlyTrial",
+			Handler:    _SharedAiManagePlus_GetReadonlyTrial_Handler,
 		},
 		{
 			MethodName: "CancelRun",

@@ -44,6 +44,70 @@ message BalancePortalListReply {
   int32 totalPages = 5;
 }
 
+message OneBudgetPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBudgetPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message BudgetPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message BudgetPortalMultiReply {
+  repeated BudgetPortalDetailReply data = 1;
+}
+
+message BudgetPortalListReply {
+  repeated BudgetPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message OneBudgetWindowPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBudgetWindowPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message BudgetWindowPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message BudgetWindowPortalMultiReply {
+  repeated BudgetWindowPortalDetailReply data = 1;
+}
+
+message BudgetWindowPortalListReply {
+  repeated BudgetWindowPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
 message OneEntryPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];

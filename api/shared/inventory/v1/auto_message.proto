@@ -10,6 +10,84 @@ option go_package = "github.com/zhixingdx/public/api/shared/inventory/v1;invento
 option java_multiple_files = true;
 option java_package = "api.shared.inventory";
 
+message AdjustmentPolicyDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message AdjustmentPolicyMultiReply {
+  repeated AdjustmentPolicyDetailReply data = 1;
+}
+
+message AdjustmentPolicyListReply {
+  // 数据
+  repeated AdjustmentPolicyDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAdjustmentPolicyRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAdjustmentPolicyRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AdjustmentReviewDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 创建人
+  optional string creatorByStaff = 220;
+
+  // 边
+}
+
+message AdjustmentReviewMultiReply {
+  repeated AdjustmentReviewDetailReply data = 1;
+}
+
+message AdjustmentReviewListReply {
+  // 数据
+  repeated AdjustmentReviewDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAdjustmentReviewRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAdjustmentReviewRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message CommandReceiptDetailReply {
   // ID
   string id = 1;
@@ -153,6 +231,47 @@ message OneReturnReceiptRequest {
 }
 
 message MultiReturnReceiptRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message StockAdjustmentDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message StockAdjustmentMultiReply {
+  repeated StockAdjustmentDetailReply data = 1;
+}
+
+message StockAdjustmentListReply {
+  // 数据
+  repeated StockAdjustmentDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneStockAdjustmentRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiStockAdjustmentRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

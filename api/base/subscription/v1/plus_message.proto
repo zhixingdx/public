@@ -453,6 +453,18 @@ message StorageCapacityReply {
   int64 limitBytes = 3;
 }
 
+// 仅由 base-model 根据已核验的调用上下文填写。实际用途与工作负载同时校验。
+message CreditAttribution {
+  string caller = 1;
+  string actorType = 2;
+  string actorID = 3;
+  string purpose = 4;
+  // 预留应用与实验引用，未开放时禁止填写。
+  string applicationTenantID = 5;
+  string applicationID = 6;
+  string experimentID = 7;
+}
+
 // 项目、费率版本及摘要随首次预占冻结。tenantID 唯一来自双向认证调用的 metadata。
 message ReserveCreditsRequest {
   string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
@@ -467,6 +479,48 @@ message ReserveCreditsRequest {
   int64 maxMicros = 9 [(buf.validate.field).int64.gt = 0];
   // 仅代表核查时限，到期不自动扣减或释放。
   int64 reviewAt = 10 [(buf.validate.field).int64.gt = 0];
+  CreditAttribution attribution = 11 [(buf.validate.field).required = true];
+}
+
+// 员工只能读取本单位的规则。个人默认值按实际账号分别占用，无共享余额。
+message BudgetRule {
+  string id = 1;
+  string scope = 2;
+  string scopeID = 3;
+  string purpose = 4;
+  string period = 5;
+  int64 limitMicros = 6;
+  bool enabled = 7;
+  int64 rev = 8;
+  int64 effectiveAt = 9;
+  int64 start = 10;
+  int64 end = 11;
+  optional int64 heldMicros = 12;
+  optional int64 usedMicros = 13;
+}
+
+message ListBudgetsRequest {
+  string after = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 limit = 2 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+
+message ListBudgetsReply {
+  repeated BudgetRule data = 1;
+  string next = 2;
+  int64 serverTime = 3;
+  // 仅用于操作按钮展示，提交仍单独核验权限。
+  bool canSet = 4;
+}
+
+// 按稳定范围设置预算。新建传修订 0，更新传原修订，额度为 0 明确禁止新增。
+message SetBudgetRequest {
+  string scope = 1;
+  string scopeID = 2;
+  string purpose = 3;
+  string period = 4;
+  optional int64 limitMicros = 5 [(buf.validate.field).required = true, (buf.validate.field).int64.gte = 0];
+  optional bool enabled = 6 [(buf.validate.field).required = true];
+  optional int64 rev = 7 [(buf.validate.field).required = true, (buf.validate.field).int64.gte = 0];
 }
 
 message GetCreditReservationRequest {
@@ -548,7 +602,7 @@ message ReverseCreditsRequest {
 message CreditReconciliation {
   CreditReservation reservation = 1;
   int64 refundedMicros = 2;
-  // 原单各池的分录与回执一致，且涉及的余额均与对应全量流水一致。
+  // 原单各池的分录、余额与回执一致，命中的预算窗口分别与同期原单净额一致。
   bool consistent = 3;
   // 最近 200 个已生效的差异号。
   repeated string differenceIDs = 4;

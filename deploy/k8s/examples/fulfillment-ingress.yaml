@@ -14,3 +14,7 @@ spec:
         - podSelector:
             matchLabels: {app.kubernetes.io/name: shared-trade}
       ports: [{protocol: TCP, port: 10118}]
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gateway}
+      ports: [{protocol: TCP, port: 11118}]

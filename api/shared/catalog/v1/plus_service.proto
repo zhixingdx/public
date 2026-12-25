@@ -41,7 +41,7 @@ service SharedCatalogManagePlus {
   rpc CheckShopFinance(ShopFinanceRequest) returns (ShopFinanceReply);
   // 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
   rpc ResolveCollectionSeller(CollectionSellerRequest) returns (CollectionSellerReply);
-  // 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
+  // 内网按动作核验库存或履约的店铺、销方和执行点范围，两类调用方不能互用
   rpc ResolveOperatingScope(OperatingScopeRequest) returns (OperatingScopeReply);
   // 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
   rpc ResolveStockSupply(StockSupplyRequest) returns (StockSupplyReply);

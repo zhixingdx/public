@@ -274,11 +274,13 @@ class SharedChartTest(unittest.TestCase):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",
             "--set", "services.fulfillment.enabled=true,services.fulfillment.image=shared-fulfillment:test",
+            "--set", "services.fulfillment.config.services.shared-catalog=directory:10116",
             "--set", "gateway.manageHost=manage.test,gateway.portalHost=member.test",
         ], text=True)
         docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
         cfg = yaml.safe_load(docs["ConfigMap", "shared-fulfillment-config"]["data"]["config.yaml"])
-        self.assertEqual(cfg["services"], {"base-audit": "base-audit.dev-base.svc.cluster.local:10012"})
+        self.assertEqual(cfg["services"]["shared-catalog"], "directory:10116")
+        self.assertEqual(cfg["services"]["base-audit"], "base-audit.dev-base.svc.cluster.local:10012")
         self.assertTrue(cfg["data"]["noCreateSchema"])
         self.assertNotIn("tenantValidity", cfg)
         self.assertEqual(cfg["server"]["grpc"]["mtls"], {
@@ -289,11 +291,14 @@ class SharedChartTest(unittest.TestCase):
         self.assertIn({"name": "credentials", "secret": {"secretName": "shared-fulfillment-runtime"}}, pod["volumes"])
         app, = pod["containers"]
         self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"}, app["env"])
-        self.assertEqual(app["ports"], [{"name": "grpc", "containerPort": 10118}])
+        self.assertEqual({p["name"]: p["containerPort"] for p in app["ports"]}, {"grpc": 10118, "manage": 11118})
         self.assertEqual(app["readinessProbe"]["tcpSocket"]["port"], "grpc")
-        self.assertEqual(docs["Service", "shared-fulfillment"]["spec"]["ports"],
-                         [{"name": "grpc", "port": 10118, "targetPort": "grpc"}])
-        self.assertNotIn("shared-fulfillment", docs["ConfigMap", "shared-routes"]["data"]["apply.json"])
+        self.assertCountEqual(docs["Service", "shared-fulfillment"]["spec"]["ports"],
+                              [{"name": "grpc", "port": 10118, "targetPort": "grpc"},
+                               {"name": "manage", "port": 11118, "targetPort": "manage"}])
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        self.assertEqual([r["id"] for r in rules if r["enabled"] and r["id"].startswith("shared-fulfillment")],
+                         ["shared-fulfillment-manage"])
         base = yaml.safe_load((CHART.parent / "examples/fulfillment-base-values.yaml").read_text())
         audit, = base["services"]["audit"]["extraIngress"]
         caller, = audit["from"]
@@ -302,7 +307,9 @@ class SharedChartTest(unittest.TestCase):
         self.assertEqual(audit["ports"], [{"protocol": "TCP", "port": 10012}])
         policy = yaml.safe_load((CHART.parent / "examples/fulfillment-ingress.yaml").read_text())
         self.assertEqual(policy["spec"]["podSelector"]["matchLabels"]["app.kubernetes.io/name"], "shared-fulfillment")
-        rule, = policy["spec"]["ingress"]
+        rule, employee = policy["spec"]["ingress"]
+        self.assertEqual(employee["from"], [{"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "gateway"}}}])
+        self.assertEqual(employee["ports"], [{"protocol": "TCP", "port": 11118}])
         self.assertEqual(rule["from"], [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": "shared-trade"}}}])
         self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 10118}])
 
@@ -341,8 +348,8 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 53),
-                                                 ("portal", "_portal", "member.test", 12117, 14)):
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 58),
+                                                 ("portal", "_portal", "member.test", 12117, 16)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
             self.assertEqual(route["hosts"], [host])
@@ -399,7 +406,7 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/inventory/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 26)
+        self.assertEqual(len(paths), 35)
         self.assertCountEqual(route["uris"], paths)
         menus = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.inventory\.SharedInventoryManagePlus/(\w+)'", menus)
@@ -416,6 +423,7 @@ class SharedChartTest(unittest.TestCase):
             self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $service")[0])
             self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
             for action in ("health", "grant/delete", "item/create", "supply/delete", "balance/save", "movement/delete", "receipt/delete",
+                           "adjustment/save", "adjustment/delete", "reservation/release", "reservation/get",
                            "return/receive", "return/save", "return/delete", "getAvailability", "reserve", "getReservation", "commit",
                            "release", "ship", "closeShipment", "getMovement", "receiveReturn"):
                 self.assertIsNone(re.fullmatch(pattern, prefix + action))

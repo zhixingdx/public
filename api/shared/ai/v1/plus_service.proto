@@ -33,7 +33,28 @@ service SharedAiManagePlus {
       body: "*"
     };
   }
-  // 按预期修订取消本人隔离试验。
+  // 准备本人一次有界文本试跑，不产生真实调用。
+  rpc PrepareReadonlyTrial(ReadonlyTrialSpec) returns (ReadonlyTrialPlan) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/readonly/prepare"
+      body: "*"
+    };
+  }
+  // 确认密封计划并执行一次真实推理。
+  rpc StartReadonlyTrial(StartReadonlyTrialRequest) returns (ReadonlyTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/readonly/start"
+      body: "*"
+    };
+  }
+  // 按本人命令号或运行号查状态，不重放答案。
+  rpc GetReadonlyTrial(ReadonlyTrialKey) returns (ReadonlyTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/readonly/detail"
+      body: "*"
+    };
+  }
+  // 按预期修订取消本人隔离试验或已授权的真实试跑。
   rpc CancelRun(TrialKey) returns (TrialRun) {
     option (google.api.http) = {
       post: "/api/shared/ai/manage/run/trial/cancel"

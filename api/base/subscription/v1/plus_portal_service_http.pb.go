@@ -19,16 +19,22 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseSubscriptionPortalPlusCurrentTerm = "/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm"
+const OperationBaseSubscriptionPortalPlusListBudgets = "/api.base.subscription.BaseSubscriptionPortalPlus/ListBudgets"
 const OperationBaseSubscriptionPortalPlusListResourcePacks = "/api.base.subscription.BaseSubscriptionPortalPlus/ListResourcePacks"
 const OperationBaseSubscriptionPortalPlusMyCreditBalance = "/api.base.subscription.BaseSubscriptionPortalPlus/MyCreditBalance"
+const OperationBaseSubscriptionPortalPlusSetBudget = "/api.base.subscription.BaseSubscriptionPortalPlus/SetBudget"
 
 type BaseSubscriptionPortalPlusHTTPServer interface {
 	// CurrentTerm 员工查询本单位服务状态，套餐到期后仍可访问。
 	CurrentTerm(context.Context, *CurrentTermRequest) (*TermStatus, error)
+	// ListBudgets 查询本单位的点数预算和当前窗口。
+	ListBudgets(context.Context, *ListBudgetsRequest) (*ListBudgetsReply, error)
 	// ListResourcePacks 员工只查本单位的资源包，不接受客户端指定的单位编号。
 	ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error)
 	// MyCreditBalance 员工按受信会话查询本单位当前有效的模型点数。
 	MyCreditBalance(context.Context, *emptypb.Empty) (*CreditBalance, error)
+	// SetBudget 按修订设置本单位的点数预算。
+	SetBudget(context.Context, *SetBudgetRequest) (*BudgetRule, error)
 }
 
 func RegisterBaseSubscriptionPortalPlusHTTPServer(s *http.Server, srv BaseSubscriptionPortalPlusHTTPServer) {
@@ -36,6 +42,8 @@ func RegisterBaseSubscriptionPortalPlusHTTPServer(s *http.Server, srv BaseSubscr
 	r.Handle("POST", "/api/base/subscription/portal/term/resourcePacks", _BaseSubscriptionPortalPlus_ListResourcePacks0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/subscription/portal/term/current", _BaseSubscriptionPortalPlus_CurrentTerm0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/portal/credits/balance", _BaseSubscriptionPortalPlus_MyCreditBalance0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/portal/budget/list", _BaseSubscriptionPortalPlus_ListBudgets0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/portal/budget/set", _BaseSubscriptionPortalPlus_SetBudget0_HTTP_Handler(srv))
 }
 
 func _BaseSubscriptionPortalPlus_ListResourcePacks0_HTTP_Handler(srv BaseSubscriptionPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -95,13 +103,55 @@ func _BaseSubscriptionPortalPlus_MyCreditBalance0_HTTP_Handler(srv BaseSubscript
 	}
 }
 
+func _BaseSubscriptionPortalPlus_ListBudgets0_HTTP_Handler(srv BaseSubscriptionPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListBudgetsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionPortalPlusListBudgets)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListBudgets(ctx, req.(*ListBudgetsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListBudgetsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionPortalPlus_SetBudget0_HTTP_Handler(srv BaseSubscriptionPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SetBudgetRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionPortalPlusSetBudget)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetBudget(ctx, req.(*SetBudgetRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BudgetRule)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseSubscriptionPortalPlusHTTPClient interface {
 	// CurrentTerm 员工查询本单位服务状态，套餐到期后仍可访问。
 	CurrentTerm(ctx context.Context, req *CurrentTermRequest, opts ...http.CallOption) (rsp *TermStatus, err error)
+	// ListBudgets 查询本单位的点数预算和当前窗口。
+	ListBudgets(ctx context.Context, req *ListBudgetsRequest, opts ...http.CallOption) (rsp *ListBudgetsReply, err error)
 	// ListResourcePacks 员工只查本单位的资源包，不接受客户端指定的单位编号。
 	ListResourcePacks(ctx context.Context, req *ListMyResourcePacksRequest, opts ...http.CallOption) (rsp *ResourcePacksReply, err error)
 	// MyCreditBalance 员工按受信会话查询本单位当前有效的模型点数。
 	MyCreditBalance(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *CreditBalance, err error)
+	// SetBudget 按修订设置本单位的点数预算。
+	SetBudget(ctx context.Context, req *SetBudgetRequest, opts ...http.CallOption) (rsp *BudgetRule, err error)
 }
 
 type BaseSubscriptionPortalPlusHTTPClientImpl struct {
@@ -123,6 +173,24 @@ func (c *BaseSubscriptionPortalPlusHTTPClientImpl) CurrentTerm(ctx context.Conte
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListBudgets 查询本单位的点数预算和当前窗口。
+func (c *BaseSubscriptionPortalPlusHTTPClientImpl) ListBudgets(ctx context.Context, in *ListBudgetsRequest, opts ...http.CallOption) (*ListBudgetsReply, error) {
+	var out ListBudgetsReply
+	pattern := "/api/base/subscription/portal/budget/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionPortalPlusListBudgets),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -156,6 +224,24 @@ func (c *BaseSubscriptionPortalPlusHTTPClientImpl) MyCreditBalance(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionPortalPlusMyCreditBalance),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetBudget 按修订设置本单位的点数预算。
+func (c *BaseSubscriptionPortalPlusHTTPClientImpl) SetBudget(ctx context.Context, in *SetBudgetRequest, opts ...http.CallOption) (*BudgetRule, error) {
+	var out BudgetRule
+	pattern := "/api/base/subscription/portal/budget/set"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionPortalPlusSetBudget),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -120,7 +120,7 @@ subscriptionPurchase:
 | 目标 | 来自 Shared 的工作负载 |
 | --- | --- |
 | base-audit 10012 | shared-catalog、shared-inventory、shared-trade、shared-payment、shared-fulfillment |
-| base-tenant 10017、base-iam 10006 | shared-catalog、shared-inventory、shared-trade、shared-payment |
+| base-tenant 10017、base-iam 10006 | shared-catalog、shared-inventory、shared-trade、shared-payment、shared-fulfillment（工作台） |
 | platform-base-iam 10006 | shared-payment |
 
 单独打开 `commerce.enabled` 不启用 13011，不改变 10011 的 `allowedIssuers`。撤下订阅后保留普通交易时，Base 仍需设置该项。只需审计履约的独立部署可仅追加[履约审计规则](../examples/fulfillment-base-values.yaml)。上线前核对所有自定义规则，尤其检查平台 IAM 和业务 IAM，避免额外来源被其他策略放行。迁移顺序见[交易入站策略](../shared/README.md#交易入站策略)。

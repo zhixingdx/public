@@ -54,7 +54,7 @@
 {{- end }}
 {{- $node := dict "host" (printf "shared-%s.%s.svc.%s" $service $.Release.Namespace $.Values.clusterDomain) "port" (required "缺少上游 Service 端口" $port) "weight" 1 }}
 {{- $_ := set $value "uris" $uris }}
-{{- if has $service (list "catalog" "trade" "inventory") }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
+{{- if has $service (list "catalog" "trade" "inventory" "fulfillment") }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
 {{- $_ := set $value "hosts" (list $host) }}
 {{- $_ := set $value "priority" 10 }}
 {{- $_ := set $value "upstream" (dict "type" "roundrobin" "scheme" "http" "pass_host" "pass" "nodes" (list $node)) }}

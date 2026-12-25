@@ -86,21 +86,103 @@ message CancelOrderRequest {
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
 }
 
+// 成交时固定接单方式和相对承诺。商户配置时长，不从文字条款推断。
+message ServicePolicy {
+  string mode = 1;
+  int64 responseSeconds = 2;
+  int64 serviceSeconds = 3;
+  int64 revision = 4;
+}
+
+message SetServicePolicyRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
+  ServicePolicy policy = 4 [(buf.validate.field).required = true];
+  string reason = 5 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
+}
+
+message ServiceDecisionRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  string reason = 4 [(buf.validate.field).string = {max_len: 255, max_bytes: 1020, pattern: "^(?:\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?)?$"}];
+}
+
+message ProposeExtensionRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  int64 dueAt = 4 [(buf.validate.field).int64 = {gt: 0, lte: 253402300799}];
+  string reason = 5 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
+}
+
+message DecideExtensionRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  string proposalID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  bool agree = 5;
+}
+
+message ServiceBatchesRequest {
+  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+  string afterBatchID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+}
+
+message ServiceRange {
+  string lineID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int32 first = 2 [(buf.validate.field).int32 = {gt: 0, lte: 999}];
+  int32 last = 3 [(buf.validate.field).int32 = {gt: 0, lte: 999}];
+}
+
+// 仅接受买方见到的原批次、当前举证和完整件序。不接受买方自行输入交付金额或经办人。
 message DeliveryRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
+  string batchID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 batchRevision = 4 [(buf.validate.field).int64.gt = 0];
+  string proofRecordID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  repeated ServiceRange ranges = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
 }
 
-message SubmitDeliveryRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
-  int64 deliveredAt = 5 [(buf.validate.field).int64 = {gt: 0, lte: 253402300799}];
-  string proofRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[a-zA-Z0-9_-]{1,127}$"}];
-  string summary = 7 [(buf.validate.field).string = {min_len: 1, max_len: 500, max_bytes: 2000, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
+message ServiceBatch {
+  string batchID = 1;
+  int64 revision = 2;
+  string state = 3;
+  bool frozen = 4;
+  int64 startedAt = 5;
+  int64 deliveredAt = 6;
+  int64 submittedAt = 7;
+  string proofRef = 8;
+  string summary = 9;
+  string proofRecordID = 10;
+  int64 acceptedAt = 11;
+  repeated ServiceRange ranges = 12;
+}
+
+message ServiceWork {
+  string workID = 1;
+  int64 revision = 2;
+  string state = 3;
+  string syncState = 4;
+  int32 accepted = 5;
+  int32 pending = 6;
+  int32 inProgress = 7;
+  int32 cancelled = 8;
+  bool frozen = 9;
+  bool overdue = 10;
+  repeated ServiceBatch batches = 11;
+  string nextBatchID = 12;
+}
+
+message ServiceExtension {
+  string proposalID = 1;
+  int64 revision = 2;
+  int64 dueAt = 3;
+  string reason = 4;
+  string state = 5;
 }
 
 message GetShopGateRequest {
@@ -138,6 +220,10 @@ message ItemSnapshot {
   int64 lineAmount = 14;
   string currency = 15;
   SubscriptionPlan subscription = 16;
+  string salesUnit = 17;
+  string deliveryMode = 18;
+  string acceptanceTerms = 19;
+  string confirmationNotice = 20;
 }
 
 message QuoteLineView {
@@ -183,6 +269,7 @@ message QuoteView {
   SubscriptionPreview subscription = 12;
   SellerSnapshot seller = 13;
   repeated PaymentOption paymentCandidates = 14;
+  ServicePolicy servicePolicy = 15;
 }
 
 message OrderSummary {
@@ -206,6 +293,13 @@ message OrderSummary {
   string purpose = 18;
   string reservationState = 19;
   SellerSnapshot seller = 20;
+  ServicePolicy servicePolicy = 21;
+  string serviceState = 22;
+  int64 responseDueAt = 23;
+  int64 serviceAcceptedAt = 24;
+  int64 serviceDueAt = 25;
+  bool responseOverdue = 26;
+  bool serviceOverdue = 27;
 }
 
 message OrderPage {
@@ -248,6 +342,8 @@ message OrderView {
   repeated PaymentOption paymentCandidates = 11;
   // 本次支付方式查询失败，订单仍可阅读和取消。
   bool paymentUnavailable = 12;
+  ServiceWork serviceWork = 13;
+  ServiceExtension extension = 14;
 }
 
 message PaymentView {
@@ -292,6 +388,7 @@ message ShopGateView {
   string shopID = 1;
   string state = 2;
   int64 revision = 3;
+  ServicePolicy servicePolicy = 4;
 }
 
 // 售后申请沿用原订单身份和行余额，复核与实际出款分离。
@@ -436,6 +533,8 @@ message CaseView {
   // 最新执行轮，尚未发起退款为 0。重审期间仍显示上一轮结果。
   string decisionSource = 29;
   int32 round = 30;
+  // pending 待核，unassigned 未派单，ready 未开工，started 已开工或已交，partial_batch 未覆盖全部开工批次。其余场景为空。
+  string serviceHoldState = 31;
 }
 
 message CasePage {

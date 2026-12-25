@@ -298,6 +298,550 @@ func (x *BalancePortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
+type OneBudgetPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneBudgetPortalRequest) Reset() {
+	*x = OneBudgetPortalRequest{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneBudgetPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneBudgetPortalRequest) ProtoMessage() {}
+
+func (x *OneBudgetPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneBudgetPortalRequest.ProtoReflect.Descriptor instead.
+func (*OneBudgetPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *OneBudgetPortalRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiBudgetPortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiBudgetPortalRequest) Reset() {
+	*x = MultiBudgetPortalRequest{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiBudgetPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiBudgetPortalRequest) ProtoMessage() {}
+
+func (x *MultiBudgetPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiBudgetPortalRequest.ProtoReflect.Descriptor instead.
+func (*MultiBudgetPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MultiBudgetPortalRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type BudgetPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetPortalDetailReply) Reset() {
+	*x = BudgetPortalDetailReply{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetPortalDetailReply) ProtoMessage() {}
+
+func (x *BudgetPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*BudgetPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *BudgetPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BudgetPortalDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *BudgetPortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type BudgetPortalMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*BudgetPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetPortalMultiReply) Reset() {
+	*x = BudgetPortalMultiReply{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetPortalMultiReply) ProtoMessage() {}
+
+func (x *BudgetPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*BudgetPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *BudgetPortalMultiReply) GetData() []*BudgetPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type BudgetPortalListReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*BudgetPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                      `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                      `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                      `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                      `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetPortalListReply) Reset() {
+	*x = BudgetPortalListReply{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetPortalListReply) ProtoMessage() {}
+
+func (x *BudgetPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetPortalListReply.ProtoReflect.Descriptor instead.
+func (*BudgetPortalListReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *BudgetPortalListReply) GetData() []*BudgetPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BudgetPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *BudgetPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *BudgetPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *BudgetPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneBudgetWindowPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneBudgetWindowPortalRequest) Reset() {
+	*x = OneBudgetWindowPortalRequest{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneBudgetWindowPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneBudgetWindowPortalRequest) ProtoMessage() {}
+
+func (x *OneBudgetWindowPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneBudgetWindowPortalRequest.ProtoReflect.Descriptor instead.
+func (*OneBudgetWindowPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *OneBudgetWindowPortalRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiBudgetWindowPortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiBudgetWindowPortalRequest) Reset() {
+	*x = MultiBudgetWindowPortalRequest{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiBudgetWindowPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiBudgetWindowPortalRequest) ProtoMessage() {}
+
+func (x *MultiBudgetWindowPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiBudgetWindowPortalRequest.ProtoReflect.Descriptor instead.
+func (*MultiBudgetWindowPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *MultiBudgetWindowPortalRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type BudgetWindowPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetWindowPortalDetailReply) Reset() {
+	*x = BudgetWindowPortalDetailReply{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetWindowPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetWindowPortalDetailReply) ProtoMessage() {}
+
+func (x *BudgetWindowPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetWindowPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*BudgetWindowPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *BudgetWindowPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BudgetWindowPortalDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *BudgetWindowPortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type BudgetWindowPortalMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*BudgetWindowPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetWindowPortalMultiReply) Reset() {
+	*x = BudgetWindowPortalMultiReply{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetWindowPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetWindowPortalMultiReply) ProtoMessage() {}
+
+func (x *BudgetWindowPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetWindowPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*BudgetWindowPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *BudgetWindowPortalMultiReply) GetData() []*BudgetWindowPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type BudgetWindowPortalListReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*BudgetWindowPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                            `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                            `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                            `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                            `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BudgetWindowPortalListReply) Reset() {
+	*x = BudgetWindowPortalListReply{}
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BudgetWindowPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BudgetWindowPortalListReply) ProtoMessage() {}
+
+func (x *BudgetWindowPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BudgetWindowPortalListReply.ProtoReflect.Descriptor instead.
+func (*BudgetWindowPortalListReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *BudgetWindowPortalListReply) GetData() []*BudgetWindowPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BudgetWindowPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *BudgetWindowPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *BudgetWindowPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *BudgetWindowPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 type OneEntryPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -308,7 +852,7 @@ type OneEntryPortalRequest struct {
 
 func (x *OneEntryPortalRequest) Reset() {
 	*x = OneEntryPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[5]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -320,7 +864,7 @@ func (x *OneEntryPortalRequest) String() string {
 func (*OneEntryPortalRequest) ProtoMessage() {}
 
 func (x *OneEntryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[5]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -333,7 +877,7 @@ func (x *OneEntryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEntryPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneEntryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{5}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *OneEntryPortalRequest) GetId() string {
@@ -352,7 +896,7 @@ type MultiEntryPortalRequest struct {
 
 func (x *MultiEntryPortalRequest) Reset() {
 	*x = MultiEntryPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[6]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -364,7 +908,7 @@ func (x *MultiEntryPortalRequest) String() string {
 func (*MultiEntryPortalRequest) ProtoMessage() {}
 
 func (x *MultiEntryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[6]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -377,7 +921,7 @@ func (x *MultiEntryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiEntryPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiEntryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{6}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *MultiEntryPortalRequest) GetIds() []string {
@@ -399,7 +943,7 @@ type EntryPortalDetailReply struct {
 
 func (x *EntryPortalDetailReply) Reset() {
 	*x = EntryPortalDetailReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[7]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -411,7 +955,7 @@ func (x *EntryPortalDetailReply) String() string {
 func (*EntryPortalDetailReply) ProtoMessage() {}
 
 func (x *EntryPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[7]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -424,7 +968,7 @@ func (x *EntryPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*EntryPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{7}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *EntryPortalDetailReply) GetId() string {
@@ -450,7 +994,7 @@ type EntryPortalMultiReply struct {
 
 func (x *EntryPortalMultiReply) Reset() {
 	*x = EntryPortalMultiReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[8]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -462,7 +1006,7 @@ func (x *EntryPortalMultiReply) String() string {
 func (*EntryPortalMultiReply) ProtoMessage() {}
 
 func (x *EntryPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[8]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -475,7 +1019,7 @@ func (x *EntryPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*EntryPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{8}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *EntryPortalMultiReply) GetData() []*EntryPortalDetailReply {
@@ -498,7 +1042,7 @@ type EntryPortalListReply struct {
 
 func (x *EntryPortalListReply) Reset() {
 	*x = EntryPortalListReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[9]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -510,7 +1054,7 @@ func (x *EntryPortalListReply) String() string {
 func (*EntryPortalListReply) ProtoMessage() {}
 
 func (x *EntryPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[9]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -523,7 +1067,7 @@ func (x *EntryPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryPortalListReply.ProtoReflect.Descriptor instead.
 func (*EntryPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{9}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *EntryPortalListReply) GetData() []*EntryPortalDetailReply {
@@ -571,7 +1115,7 @@ type OneReservationPortalRequest struct {
 
 func (x *OneReservationPortalRequest) Reset() {
 	*x = OneReservationPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[10]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -583,7 +1127,7 @@ func (x *OneReservationPortalRequest) String() string {
 func (*OneReservationPortalRequest) ProtoMessage() {}
 
 func (x *OneReservationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[10]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -596,7 +1140,7 @@ func (x *OneReservationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneReservationPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneReservationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{10}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *OneReservationPortalRequest) GetId() string {
@@ -615,7 +1159,7 @@ type MultiReservationPortalRequest struct {
 
 func (x *MultiReservationPortalRequest) Reset() {
 	*x = MultiReservationPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[11]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -627,7 +1171,7 @@ func (x *MultiReservationPortalRequest) String() string {
 func (*MultiReservationPortalRequest) ProtoMessage() {}
 
 func (x *MultiReservationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[11]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -640,7 +1184,7 @@ func (x *MultiReservationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiReservationPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiReservationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{11}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *MultiReservationPortalRequest) GetIds() []string {
@@ -664,7 +1208,7 @@ type ReservationPortalDetailReply struct {
 
 func (x *ReservationPortalDetailReply) Reset() {
 	*x = ReservationPortalDetailReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[12]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -676,7 +1220,7 @@ func (x *ReservationPortalDetailReply) String() string {
 func (*ReservationPortalDetailReply) ProtoMessage() {}
 
 func (x *ReservationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[12]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -689,7 +1233,7 @@ func (x *ReservationPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReservationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ReservationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{12}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ReservationPortalDetailReply) GetId() string {
@@ -722,7 +1266,7 @@ type ReservationPortalMultiReply struct {
 
 func (x *ReservationPortalMultiReply) Reset() {
 	*x = ReservationPortalMultiReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[13]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -734,7 +1278,7 @@ func (x *ReservationPortalMultiReply) String() string {
 func (*ReservationPortalMultiReply) ProtoMessage() {}
 
 func (x *ReservationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[13]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -747,7 +1291,7 @@ func (x *ReservationPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReservationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ReservationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{13}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ReservationPortalMultiReply) GetData() []*ReservationPortalDetailReply {
@@ -770,7 +1314,7 @@ type ReservationPortalListReply struct {
 
 func (x *ReservationPortalListReply) Reset() {
 	*x = ReservationPortalListReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[14]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -782,7 +1326,7 @@ func (x *ReservationPortalListReply) String() string {
 func (*ReservationPortalListReply) ProtoMessage() {}
 
 func (x *ReservationPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[14]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -795,7 +1339,7 @@ func (x *ReservationPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReservationPortalListReply.ProtoReflect.Descriptor instead.
 func (*ReservationPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{14}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ReservationPortalListReply) GetData() []*ReservationPortalDetailReply {
@@ -843,7 +1387,7 @@ type OneSubscriptionPortalRequest struct {
 
 func (x *OneSubscriptionPortalRequest) Reset() {
 	*x = OneSubscriptionPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[15]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -855,7 +1399,7 @@ func (x *OneSubscriptionPortalRequest) String() string {
 func (*OneSubscriptionPortalRequest) ProtoMessage() {}
 
 func (x *OneSubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[15]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -868,7 +1412,7 @@ func (x *OneSubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSubscriptionPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneSubscriptionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{15}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *OneSubscriptionPortalRequest) GetId() string {
@@ -887,7 +1431,7 @@ type MultiSubscriptionPortalRequest struct {
 
 func (x *MultiSubscriptionPortalRequest) Reset() {
 	*x = MultiSubscriptionPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[16]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -899,7 +1443,7 @@ func (x *MultiSubscriptionPortalRequest) String() string {
 func (*MultiSubscriptionPortalRequest) ProtoMessage() {}
 
 func (x *MultiSubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[16]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -912,7 +1456,7 @@ func (x *MultiSubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSubscriptionPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiSubscriptionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{16}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MultiSubscriptionPortalRequest) GetIds() []string {
@@ -1002,7 +1546,7 @@ type QuerySubscriptionPortalRequest struct {
 
 func (x *QuerySubscriptionPortalRequest) Reset() {
 	*x = QuerySubscriptionPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[17]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1014,7 +1558,7 @@ func (x *QuerySubscriptionPortalRequest) String() string {
 func (*QuerySubscriptionPortalRequest) ProtoMessage() {}
 
 func (x *QuerySubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[17]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1027,7 +1571,7 @@ func (x *QuerySubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySubscriptionPortalRequest.ProtoReflect.Descriptor instead.
 func (*QuerySubscriptionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{17}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *QuerySubscriptionPortalRequest) GetId() string {
@@ -1362,7 +1906,7 @@ type ListSubscriptionPortalRequest struct {
 
 func (x *ListSubscriptionPortalRequest) Reset() {
 	*x = ListSubscriptionPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[18]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1374,7 +1918,7 @@ func (x *ListSubscriptionPortalRequest) String() string {
 func (*ListSubscriptionPortalRequest) ProtoMessage() {}
 
 func (x *ListSubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[18]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1387,7 +1931,7 @@ func (x *ListSubscriptionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSubscriptionPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListSubscriptionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{18}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListSubscriptionPortalRequest) GetId() string {
@@ -1676,7 +2220,7 @@ type SubscriptionPortalDetailReply struct {
 
 func (x *SubscriptionPortalDetailReply) Reset() {
 	*x = SubscriptionPortalDetailReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[19]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1688,7 +2232,7 @@ func (x *SubscriptionPortalDetailReply) String() string {
 func (*SubscriptionPortalDetailReply) ProtoMessage() {}
 
 func (x *SubscriptionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[19]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1701,7 +2245,7 @@ func (x *SubscriptionPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{19}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SubscriptionPortalDetailReply) GetId() string {
@@ -1804,7 +2348,7 @@ type SubscriptionPortalMultiReply struct {
 
 func (x *SubscriptionPortalMultiReply) Reset() {
 	*x = SubscriptionPortalMultiReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[20]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1816,7 +2360,7 @@ func (x *SubscriptionPortalMultiReply) String() string {
 func (*SubscriptionPortalMultiReply) ProtoMessage() {}
 
 func (x *SubscriptionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[20]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1829,7 +2373,7 @@ func (x *SubscriptionPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{20}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *SubscriptionPortalMultiReply) GetData() []*SubscriptionPortalDetailReply {
@@ -1852,7 +2396,7 @@ type SubscriptionPortalListReply struct {
 
 func (x *SubscriptionPortalListReply) Reset() {
 	*x = SubscriptionPortalListReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[21]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1864,7 +2408,7 @@ func (x *SubscriptionPortalListReply) String() string {
 func (*SubscriptionPortalListReply) ProtoMessage() {}
 
 func (x *SubscriptionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[21]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1877,7 +2421,7 @@ func (x *SubscriptionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionPortalListReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{21}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *SubscriptionPortalListReply) GetData() []*SubscriptionPortalDetailReply {
@@ -1925,7 +2469,7 @@ type OneSubscriptionChangePortalRequest struct {
 
 func (x *OneSubscriptionChangePortalRequest) Reset() {
 	*x = OneSubscriptionChangePortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[22]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1937,7 +2481,7 @@ func (x *OneSubscriptionChangePortalRequest) String() string {
 func (*OneSubscriptionChangePortalRequest) ProtoMessage() {}
 
 func (x *OneSubscriptionChangePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[22]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1950,7 +2494,7 @@ func (x *OneSubscriptionChangePortalRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use OneSubscriptionChangePortalRequest.ProtoReflect.Descriptor instead.
 func (*OneSubscriptionChangePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{22}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *OneSubscriptionChangePortalRequest) GetId() string {
@@ -1969,7 +2513,7 @@ type MultiSubscriptionChangePortalRequest struct {
 
 func (x *MultiSubscriptionChangePortalRequest) Reset() {
 	*x = MultiSubscriptionChangePortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[23]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1981,7 +2525,7 @@ func (x *MultiSubscriptionChangePortalRequest) String() string {
 func (*MultiSubscriptionChangePortalRequest) ProtoMessage() {}
 
 func (x *MultiSubscriptionChangePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[23]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1994,7 +2538,7 @@ func (x *MultiSubscriptionChangePortalRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MultiSubscriptionChangePortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiSubscriptionChangePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{23}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *MultiSubscriptionChangePortalRequest) GetIds() []string {
@@ -2026,7 +2570,7 @@ type SubscriptionChangePortalDetailReply struct {
 
 func (x *SubscriptionChangePortalDetailReply) Reset() {
 	*x = SubscriptionChangePortalDetailReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[24]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2038,7 +2582,7 @@ func (x *SubscriptionChangePortalDetailReply) String() string {
 func (*SubscriptionChangePortalDetailReply) ProtoMessage() {}
 
 func (x *SubscriptionChangePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[24]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2051,7 +2595,7 @@ func (x *SubscriptionChangePortalDetailReply) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SubscriptionChangePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionChangePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{24}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *SubscriptionChangePortalDetailReply) GetId() string {
@@ -2112,7 +2656,7 @@ type SubscriptionChangePortalMultiReply struct {
 
 func (x *SubscriptionChangePortalMultiReply) Reset() {
 	*x = SubscriptionChangePortalMultiReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[25]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2124,7 +2668,7 @@ func (x *SubscriptionChangePortalMultiReply) String() string {
 func (*SubscriptionChangePortalMultiReply) ProtoMessage() {}
 
 func (x *SubscriptionChangePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[25]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2137,7 +2681,7 @@ func (x *SubscriptionChangePortalMultiReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SubscriptionChangePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionChangePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{25}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *SubscriptionChangePortalMultiReply) GetData() []*SubscriptionChangePortalDetailReply {
@@ -2160,7 +2704,7 @@ type SubscriptionChangePortalListReply struct {
 
 func (x *SubscriptionChangePortalListReply) Reset() {
 	*x = SubscriptionChangePortalListReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[26]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2172,7 +2716,7 @@ func (x *SubscriptionChangePortalListReply) String() string {
 func (*SubscriptionChangePortalListReply) ProtoMessage() {}
 
 func (x *SubscriptionChangePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[26]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2185,7 +2729,7 @@ func (x *SubscriptionChangePortalListReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SubscriptionChangePortalListReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionChangePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{26}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *SubscriptionChangePortalListReply) GetData() []*SubscriptionChangePortalDetailReply {
@@ -2233,7 +2777,7 @@ type OneTenantSubscriptionAccountPortalRequest struct {
 
 func (x *OneTenantSubscriptionAccountPortalRequest) Reset() {
 	*x = OneTenantSubscriptionAccountPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[27]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2245,7 +2789,7 @@ func (x *OneTenantSubscriptionAccountPortalRequest) String() string {
 func (*OneTenantSubscriptionAccountPortalRequest) ProtoMessage() {}
 
 func (x *OneTenantSubscriptionAccountPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[27]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2258,7 +2802,7 @@ func (x *OneTenantSubscriptionAccountPortalRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use OneTenantSubscriptionAccountPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneTenantSubscriptionAccountPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{27}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *OneTenantSubscriptionAccountPortalRequest) GetId() string {
@@ -2277,7 +2821,7 @@ type MultiTenantSubscriptionAccountPortalRequest struct {
 
 func (x *MultiTenantSubscriptionAccountPortalRequest) Reset() {
 	*x = MultiTenantSubscriptionAccountPortalRequest{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[28]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2289,7 +2833,7 @@ func (x *MultiTenantSubscriptionAccountPortalRequest) String() string {
 func (*MultiTenantSubscriptionAccountPortalRequest) ProtoMessage() {}
 
 func (x *MultiTenantSubscriptionAccountPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[28]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2302,7 +2846,7 @@ func (x *MultiTenantSubscriptionAccountPortalRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MultiTenantSubscriptionAccountPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiTenantSubscriptionAccountPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{28}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *MultiTenantSubscriptionAccountPortalRequest) GetIds() []string {
@@ -2330,7 +2874,7 @@ type TenantSubscriptionAccountPortalDetailReply struct {
 
 func (x *TenantSubscriptionAccountPortalDetailReply) Reset() {
 	*x = TenantSubscriptionAccountPortalDetailReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[29]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2342,7 +2886,7 @@ func (x *TenantSubscriptionAccountPortalDetailReply) String() string {
 func (*TenantSubscriptionAccountPortalDetailReply) ProtoMessage() {}
 
 func (x *TenantSubscriptionAccountPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[29]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2355,7 +2899,7 @@ func (x *TenantSubscriptionAccountPortalDetailReply) ProtoReflect() protoreflect
 
 // Deprecated: Use TenantSubscriptionAccountPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*TenantSubscriptionAccountPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{29}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *TenantSubscriptionAccountPortalDetailReply) GetId() string {
@@ -2402,7 +2946,7 @@ type TenantSubscriptionAccountPortalMultiReply struct {
 
 func (x *TenantSubscriptionAccountPortalMultiReply) Reset() {
 	*x = TenantSubscriptionAccountPortalMultiReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[30]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2414,7 +2958,7 @@ func (x *TenantSubscriptionAccountPortalMultiReply) String() string {
 func (*TenantSubscriptionAccountPortalMultiReply) ProtoMessage() {}
 
 func (x *TenantSubscriptionAccountPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[30]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2427,7 +2971,7 @@ func (x *TenantSubscriptionAccountPortalMultiReply) ProtoReflect() protoreflect.
 
 // Deprecated: Use TenantSubscriptionAccountPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*TenantSubscriptionAccountPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{30}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *TenantSubscriptionAccountPortalMultiReply) GetData() []*TenantSubscriptionAccountPortalDetailReply {
@@ -2450,7 +2994,7 @@ type TenantSubscriptionAccountPortalListReply struct {
 
 func (x *TenantSubscriptionAccountPortalListReply) Reset() {
 	*x = TenantSubscriptionAccountPortalListReply{}
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[31]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2462,7 +3006,7 @@ func (x *TenantSubscriptionAccountPortalListReply) String() string {
 func (*TenantSubscriptionAccountPortalListReply) ProtoMessage() {}
 
 func (x *TenantSubscriptionAccountPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[31]
+	mi := &file_base_subscription_v1_auto_portal_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2475,7 +3019,7 @@ func (x *TenantSubscriptionAccountPortalListReply) ProtoReflect() protoreflect.M
 
 // Deprecated: Use TenantSubscriptionAccountPortalListReply.ProtoReflect.Descriptor instead.
 func (*TenantSubscriptionAccountPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{31}
+	return file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *TenantSubscriptionAccountPortalListReply) GetData() []*TenantSubscriptionAccountPortalDetailReply {
@@ -2534,6 +3078,50 @@ const file_base_subscription_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2/.api.base.subscription.BalancePortalDetailReplyR\x04data\"\xc3\x01\n" +
 	"\x16BalancePortalListReply\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2/.api.base.subscription.BalancePortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneBudgetPortalRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiBudgetPortalRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"k\n" +
+	"\x17BudgetPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"\\\n" +
+	"\x16BudgetPortalMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.base.subscription.BudgetPortalDetailReplyR\x04data\"\xc1\x01\n" +
+	"\x15BudgetPortalListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.base.subscription.BudgetPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"7\n" +
+	"\x1cOneBudgetWindowPortalRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1eMultiBudgetWindowPortalRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"q\n" +
+	"\x1dBudgetWindowPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"h\n" +
+	"\x1cBudgetWindowPortalMultiReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.api.base.subscription.BudgetWindowPortalDetailReplyR\x04data\"\xcd\x01\n" +
+	"\x1bBudgetWindowPortalListReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.api.base.subscription.BudgetWindowPortalDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -2857,64 +3445,78 @@ func file_base_subscription_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 	return file_base_subscription_v1_auto_portal_message_proto_rawDescData
 }
 
-var file_base_subscription_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_base_subscription_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_base_subscription_v1_auto_portal_message_proto_goTypes = []any{
 	(*OneBalancePortalRequest)(nil),                     // 0: api.base.subscription.OneBalancePortalRequest
 	(*MultiBalancePortalRequest)(nil),                   // 1: api.base.subscription.MultiBalancePortalRequest
 	(*BalancePortalDetailReply)(nil),                    // 2: api.base.subscription.BalancePortalDetailReply
 	(*BalancePortalMultiReply)(nil),                     // 3: api.base.subscription.BalancePortalMultiReply
 	(*BalancePortalListReply)(nil),                      // 4: api.base.subscription.BalancePortalListReply
-	(*OneEntryPortalRequest)(nil),                       // 5: api.base.subscription.OneEntryPortalRequest
-	(*MultiEntryPortalRequest)(nil),                     // 6: api.base.subscription.MultiEntryPortalRequest
-	(*EntryPortalDetailReply)(nil),                      // 7: api.base.subscription.EntryPortalDetailReply
-	(*EntryPortalMultiReply)(nil),                       // 8: api.base.subscription.EntryPortalMultiReply
-	(*EntryPortalListReply)(nil),                        // 9: api.base.subscription.EntryPortalListReply
-	(*OneReservationPortalRequest)(nil),                 // 10: api.base.subscription.OneReservationPortalRequest
-	(*MultiReservationPortalRequest)(nil),               // 11: api.base.subscription.MultiReservationPortalRequest
-	(*ReservationPortalDetailReply)(nil),                // 12: api.base.subscription.ReservationPortalDetailReply
-	(*ReservationPortalMultiReply)(nil),                 // 13: api.base.subscription.ReservationPortalMultiReply
-	(*ReservationPortalListReply)(nil),                  // 14: api.base.subscription.ReservationPortalListReply
-	(*OneSubscriptionPortalRequest)(nil),                // 15: api.base.subscription.OneSubscriptionPortalRequest
-	(*MultiSubscriptionPortalRequest)(nil),              // 16: api.base.subscription.MultiSubscriptionPortalRequest
-	(*QuerySubscriptionPortalRequest)(nil),              // 17: api.base.subscription.QuerySubscriptionPortalRequest
-	(*ListSubscriptionPortalRequest)(nil),               // 18: api.base.subscription.ListSubscriptionPortalRequest
-	(*SubscriptionPortalDetailReply)(nil),               // 19: api.base.subscription.SubscriptionPortalDetailReply
-	(*SubscriptionPortalMultiReply)(nil),                // 20: api.base.subscription.SubscriptionPortalMultiReply
-	(*SubscriptionPortalListReply)(nil),                 // 21: api.base.subscription.SubscriptionPortalListReply
-	(*OneSubscriptionChangePortalRequest)(nil),          // 22: api.base.subscription.OneSubscriptionChangePortalRequest
-	(*MultiSubscriptionChangePortalRequest)(nil),        // 23: api.base.subscription.MultiSubscriptionChangePortalRequest
-	(*SubscriptionChangePortalDetailReply)(nil),         // 24: api.base.subscription.SubscriptionChangePortalDetailReply
-	(*SubscriptionChangePortalMultiReply)(nil),          // 25: api.base.subscription.SubscriptionChangePortalMultiReply
-	(*SubscriptionChangePortalListReply)(nil),           // 26: api.base.subscription.SubscriptionChangePortalListReply
-	(*OneTenantSubscriptionAccountPortalRequest)(nil),   // 27: api.base.subscription.OneTenantSubscriptionAccountPortalRequest
-	(*MultiTenantSubscriptionAccountPortalRequest)(nil), // 28: api.base.subscription.MultiTenantSubscriptionAccountPortalRequest
-	(*TenantSubscriptionAccountPortalDetailReply)(nil),  // 29: api.base.subscription.TenantSubscriptionAccountPortalDetailReply
-	(*TenantSubscriptionAccountPortalMultiReply)(nil),   // 30: api.base.subscription.TenantSubscriptionAccountPortalMultiReply
-	(*TenantSubscriptionAccountPortalListReply)(nil),    // 31: api.base.subscription.TenantSubscriptionAccountPortalListReply
-	nil,                  // 32: api.base.subscription.SubscriptionChangePortalDetailReply.PublicNoteI18nEntry
-	(*v1.SortOrder)(nil), // 33: api.apicommon.SortOrder
+	(*OneBudgetPortalRequest)(nil),                      // 5: api.base.subscription.OneBudgetPortalRequest
+	(*MultiBudgetPortalRequest)(nil),                    // 6: api.base.subscription.MultiBudgetPortalRequest
+	(*BudgetPortalDetailReply)(nil),                     // 7: api.base.subscription.BudgetPortalDetailReply
+	(*BudgetPortalMultiReply)(nil),                      // 8: api.base.subscription.BudgetPortalMultiReply
+	(*BudgetPortalListReply)(nil),                       // 9: api.base.subscription.BudgetPortalListReply
+	(*OneBudgetWindowPortalRequest)(nil),                // 10: api.base.subscription.OneBudgetWindowPortalRequest
+	(*MultiBudgetWindowPortalRequest)(nil),              // 11: api.base.subscription.MultiBudgetWindowPortalRequest
+	(*BudgetWindowPortalDetailReply)(nil),               // 12: api.base.subscription.BudgetWindowPortalDetailReply
+	(*BudgetWindowPortalMultiReply)(nil),                // 13: api.base.subscription.BudgetWindowPortalMultiReply
+	(*BudgetWindowPortalListReply)(nil),                 // 14: api.base.subscription.BudgetWindowPortalListReply
+	(*OneEntryPortalRequest)(nil),                       // 15: api.base.subscription.OneEntryPortalRequest
+	(*MultiEntryPortalRequest)(nil),                     // 16: api.base.subscription.MultiEntryPortalRequest
+	(*EntryPortalDetailReply)(nil),                      // 17: api.base.subscription.EntryPortalDetailReply
+	(*EntryPortalMultiReply)(nil),                       // 18: api.base.subscription.EntryPortalMultiReply
+	(*EntryPortalListReply)(nil),                        // 19: api.base.subscription.EntryPortalListReply
+	(*OneReservationPortalRequest)(nil),                 // 20: api.base.subscription.OneReservationPortalRequest
+	(*MultiReservationPortalRequest)(nil),               // 21: api.base.subscription.MultiReservationPortalRequest
+	(*ReservationPortalDetailReply)(nil),                // 22: api.base.subscription.ReservationPortalDetailReply
+	(*ReservationPortalMultiReply)(nil),                 // 23: api.base.subscription.ReservationPortalMultiReply
+	(*ReservationPortalListReply)(nil),                  // 24: api.base.subscription.ReservationPortalListReply
+	(*OneSubscriptionPortalRequest)(nil),                // 25: api.base.subscription.OneSubscriptionPortalRequest
+	(*MultiSubscriptionPortalRequest)(nil),              // 26: api.base.subscription.MultiSubscriptionPortalRequest
+	(*QuerySubscriptionPortalRequest)(nil),              // 27: api.base.subscription.QuerySubscriptionPortalRequest
+	(*ListSubscriptionPortalRequest)(nil),               // 28: api.base.subscription.ListSubscriptionPortalRequest
+	(*SubscriptionPortalDetailReply)(nil),               // 29: api.base.subscription.SubscriptionPortalDetailReply
+	(*SubscriptionPortalMultiReply)(nil),                // 30: api.base.subscription.SubscriptionPortalMultiReply
+	(*SubscriptionPortalListReply)(nil),                 // 31: api.base.subscription.SubscriptionPortalListReply
+	(*OneSubscriptionChangePortalRequest)(nil),          // 32: api.base.subscription.OneSubscriptionChangePortalRequest
+	(*MultiSubscriptionChangePortalRequest)(nil),        // 33: api.base.subscription.MultiSubscriptionChangePortalRequest
+	(*SubscriptionChangePortalDetailReply)(nil),         // 34: api.base.subscription.SubscriptionChangePortalDetailReply
+	(*SubscriptionChangePortalMultiReply)(nil),          // 35: api.base.subscription.SubscriptionChangePortalMultiReply
+	(*SubscriptionChangePortalListReply)(nil),           // 36: api.base.subscription.SubscriptionChangePortalListReply
+	(*OneTenantSubscriptionAccountPortalRequest)(nil),   // 37: api.base.subscription.OneTenantSubscriptionAccountPortalRequest
+	(*MultiTenantSubscriptionAccountPortalRequest)(nil), // 38: api.base.subscription.MultiTenantSubscriptionAccountPortalRequest
+	(*TenantSubscriptionAccountPortalDetailReply)(nil),  // 39: api.base.subscription.TenantSubscriptionAccountPortalDetailReply
+	(*TenantSubscriptionAccountPortalMultiReply)(nil),   // 40: api.base.subscription.TenantSubscriptionAccountPortalMultiReply
+	(*TenantSubscriptionAccountPortalListReply)(nil),    // 41: api.base.subscription.TenantSubscriptionAccountPortalListReply
+	nil,                  // 42: api.base.subscription.SubscriptionChangePortalDetailReply.PublicNoteI18nEntry
+	(*v1.SortOrder)(nil), // 43: api.apicommon.SortOrder
 }
 var file_base_subscription_v1_auto_portal_message_proto_depIdxs = []int32{
 	2,  // 0: api.base.subscription.BalancePortalMultiReply.data:type_name -> api.base.subscription.BalancePortalDetailReply
 	2,  // 1: api.base.subscription.BalancePortalListReply.data:type_name -> api.base.subscription.BalancePortalDetailReply
-	7,  // 2: api.base.subscription.EntryPortalMultiReply.data:type_name -> api.base.subscription.EntryPortalDetailReply
-	7,  // 3: api.base.subscription.EntryPortalListReply.data:type_name -> api.base.subscription.EntryPortalDetailReply
-	12, // 4: api.base.subscription.ReservationPortalMultiReply.data:type_name -> api.base.subscription.ReservationPortalDetailReply
-	12, // 5: api.base.subscription.ReservationPortalListReply.data:type_name -> api.base.subscription.ReservationPortalDetailReply
-	33, // 6: api.base.subscription.QuerySubscriptionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	33, // 7: api.base.subscription.ListSubscriptionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	19, // 8: api.base.subscription.SubscriptionPortalMultiReply.data:type_name -> api.base.subscription.SubscriptionPortalDetailReply
-	19, // 9: api.base.subscription.SubscriptionPortalListReply.data:type_name -> api.base.subscription.SubscriptionPortalDetailReply
-	32, // 10: api.base.subscription.SubscriptionChangePortalDetailReply.publicNoteI18n:type_name -> api.base.subscription.SubscriptionChangePortalDetailReply.PublicNoteI18nEntry
-	24, // 11: api.base.subscription.SubscriptionChangePortalMultiReply.data:type_name -> api.base.subscription.SubscriptionChangePortalDetailReply
-	24, // 12: api.base.subscription.SubscriptionChangePortalListReply.data:type_name -> api.base.subscription.SubscriptionChangePortalDetailReply
-	29, // 13: api.base.subscription.TenantSubscriptionAccountPortalMultiReply.data:type_name -> api.base.subscription.TenantSubscriptionAccountPortalDetailReply
-	29, // 14: api.base.subscription.TenantSubscriptionAccountPortalListReply.data:type_name -> api.base.subscription.TenantSubscriptionAccountPortalDetailReply
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	7,  // 2: api.base.subscription.BudgetPortalMultiReply.data:type_name -> api.base.subscription.BudgetPortalDetailReply
+	7,  // 3: api.base.subscription.BudgetPortalListReply.data:type_name -> api.base.subscription.BudgetPortalDetailReply
+	12, // 4: api.base.subscription.BudgetWindowPortalMultiReply.data:type_name -> api.base.subscription.BudgetWindowPortalDetailReply
+	12, // 5: api.base.subscription.BudgetWindowPortalListReply.data:type_name -> api.base.subscription.BudgetWindowPortalDetailReply
+	17, // 6: api.base.subscription.EntryPortalMultiReply.data:type_name -> api.base.subscription.EntryPortalDetailReply
+	17, // 7: api.base.subscription.EntryPortalListReply.data:type_name -> api.base.subscription.EntryPortalDetailReply
+	22, // 8: api.base.subscription.ReservationPortalMultiReply.data:type_name -> api.base.subscription.ReservationPortalDetailReply
+	22, // 9: api.base.subscription.ReservationPortalListReply.data:type_name -> api.base.subscription.ReservationPortalDetailReply
+	43, // 10: api.base.subscription.QuerySubscriptionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	43, // 11: api.base.subscription.ListSubscriptionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	29, // 12: api.base.subscription.SubscriptionPortalMultiReply.data:type_name -> api.base.subscription.SubscriptionPortalDetailReply
+	29, // 13: api.base.subscription.SubscriptionPortalListReply.data:type_name -> api.base.subscription.SubscriptionPortalDetailReply
+	42, // 14: api.base.subscription.SubscriptionChangePortalDetailReply.publicNoteI18n:type_name -> api.base.subscription.SubscriptionChangePortalDetailReply.PublicNoteI18nEntry
+	34, // 15: api.base.subscription.SubscriptionChangePortalMultiReply.data:type_name -> api.base.subscription.SubscriptionChangePortalDetailReply
+	34, // 16: api.base.subscription.SubscriptionChangePortalListReply.data:type_name -> api.base.subscription.SubscriptionChangePortalDetailReply
+	39, // 17: api.base.subscription.TenantSubscriptionAccountPortalMultiReply.data:type_name -> api.base.subscription.TenantSubscriptionAccountPortalDetailReply
+	39, // 18: api.base.subscription.TenantSubscriptionAccountPortalListReply.data:type_name -> api.base.subscription.TenantSubscriptionAccountPortalDetailReply
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_auto_portal_message_proto_init() }
@@ -2923,17 +3525,17 @@ func file_base_subscription_v1_auto_portal_message_proto_init() {
 		return
 	}
 	file_base_subscription_v1_plus_message_proto_init()
-	file_base_subscription_v1_auto_portal_message_proto_msgTypes[17].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_portal_message_proto_msgTypes[18].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_portal_message_proto_msgTypes[19].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_portal_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_portal_message_proto_msgTypes[27].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_portal_message_proto_msgTypes[28].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_portal_message_proto_msgTypes[29].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_portal_message_proto_msgTypes[34].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_subscription_v1_auto_portal_message_proto_rawDesc), len(file_base_subscription_v1_auto_portal_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   33,
+			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

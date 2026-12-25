@@ -59,9 +59,17 @@ service SharedTradeManagePlus {
   rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/cancel" body: "*"};
   }
-  // 主动查收已举证的服务
-  rpc AcceptDelivery(DeliveryRequest) returns (DeliveryView) {
+  // 核对实际举证并查收本批全部份额
+  rpc AcceptServiceBatch(DeliveryRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/delivery/accept" body: "*"};
+  }
+  // 查看采购订单后续交付批次
+  rpc GetDeliveryBatches(ServiceBatchesRequest) returns (ServiceWork) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/service/batches" body: "*"};
+  }
+  // 答复未交付份额延期提议
+  rpc DecideExtension(DecideExtensionRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/service/extension" body: "*"};
   }
   // 按支付方式查看本店收款绑定与可用商户
   rpc GetShopCollection(GetShopCollectionRequest) returns (.api.shared.payment.ShopCollectionView) {
@@ -87,13 +95,25 @@ service SharedTradeManagePlus {
   rpc GetSalesOrder(OrderKey) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/order/detail" body: "*"};
   }
-  // 按订单行开始提供服务
-  rpc StartDelivery(DeliveryRequest) returns (DeliveryView) {
-    option (google.api.http) = {post: "/api/shared/trade/manage/seller/delivery/start" body: "*"};
+  // 设置本店人工服务接单和交付时限
+  rpc SetServicePolicy(SetServicePolicyRequest) returns (ShopGateView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/service/policy" body: "*"};
   }
-  // 提交本行交付凭证
-  rpc SubmitDelivery(SubmitDeliveryRequest) returns (DeliveryView) {
-    option (google.api.http) = {post: "/api/shared/trade/manage/seller/delivery/submit" body: "*"};
+  // 确认接单并安排人工服务
+  rpc AcceptOrder(ServiceDecisionRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/service/accept" body: "*"};
+  }
+  // 整单拒单并转退款处理
+  rpc RejectOrder(ServiceDecisionRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/service/reject" body: "*"};
+  }
+  // 向买方提议顺延未交份额
+  rpc ProposeExtension(ProposeExtensionRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/service/extend" body: "*"};
+  }
+  // 查看本店商单后续交付批次
+  rpc GetSalesBatches(ServiceBatchesRequest) returns (ServiceWork) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/service/batches" body: "*"};
   }
   // 按订单行申请售后
   rpc RequestAfterSale(RequestAfterSaleRequest) returns (CaseView) {

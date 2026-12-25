@@ -32,15 +32,20 @@ const (
 	SharedTradeManagePlus_ResumePayment_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
 	SharedTradeManagePlus_ClosePaymentAttempt_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/ClosePaymentAttempt"
 	SharedTradeManagePlus_CancelOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
-	SharedTradeManagePlus_AcceptDelivery_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
+	SharedTradeManagePlus_AcceptServiceBatch_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/AcceptServiceBatch"
+	SharedTradeManagePlus_GetDeliveryBatches_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetDeliveryBatches"
+	SharedTradeManagePlus_DecideExtension_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/DecideExtension"
 	SharedTradeManagePlus_GetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
 	SharedTradeManagePlus_SetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
 	SharedTradeManagePlus_GetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
 	SharedTradeManagePlus_SetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
 	SharedTradeManagePlus_ListSalesOrders_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
 	SharedTradeManagePlus_GetSalesOrder_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
-	SharedTradeManagePlus_StartDelivery_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
-	SharedTradeManagePlus_SubmitDelivery_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
+	SharedTradeManagePlus_SetServicePolicy_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/SetServicePolicy"
+	SharedTradeManagePlus_AcceptOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/AcceptOrder"
+	SharedTradeManagePlus_RejectOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/RejectOrder"
+	SharedTradeManagePlus_ProposeExtension_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ProposeExtension"
+	SharedTradeManagePlus_GetSalesBatches_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/GetSalesBatches"
 	SharedTradeManagePlus_RequestAfterSale_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
 	SharedTradeManagePlus_WithdrawAfterSale_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
 	SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale"
@@ -103,8 +108,12 @@ type SharedTradeManagePlusClient interface {
 	ClosePaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 申请取消未付订单
 	CancelOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
-	// 主动查收已举证的服务
-	AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
+	// 核对实际举证并查收本批全部份额
+	AcceptServiceBatch(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 查看采购订单后续交付批次
+	GetDeliveryBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...grpc.CallOption) (*ServiceWork, error)
+	// 答复未交付份额延期提议
+	DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 按支付方式查看本店收款绑定与可用商户
 	GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error)
 	// 按支付方式绑定本店商户或启停收款
@@ -117,10 +126,16 @@ type SharedTradeManagePlusClient interface {
 	ListSalesOrders(ctx context.Context, in *ListOrdersRequest, opts ...grpc.CallOption) (*OrderPage, error)
 	// 读取本店销售明细
 	GetSalesOrder(ctx context.Context, in *OrderKey, opts ...grpc.CallOption) (*OrderView, error)
-	// 按订单行开始提供服务
-	StartDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
-	// 提交本行交付凭证
-	SubmitDelivery(ctx context.Context, in *SubmitDeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
+	// 设置本店人工服务接单和交付时限
+	SetServicePolicy(ctx context.Context, in *SetServicePolicyRequest, opts ...grpc.CallOption) (*ShopGateView, error)
+	// 确认接单并安排人工服务
+	AcceptOrder(ctx context.Context, in *ServiceDecisionRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 整单拒单并转退款处理
+	RejectOrder(ctx context.Context, in *ServiceDecisionRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 向买方提议顺延未交份额
+	ProposeExtension(ctx context.Context, in *ProposeExtensionRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 查看本店商单后续交付批次
+	GetSalesBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...grpc.CallOption) (*ServiceWork, error)
 	// 按订单行申请售后
 	RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
 	// 撤回本人申请
@@ -315,10 +330,30 @@ func (c *sharedTradeManagePlusClient) CancelOrder(ctx context.Context, in *Cance
 	return out, nil
 }
 
-func (c *sharedTradeManagePlusClient) AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error) {
+func (c *sharedTradeManagePlusClient) AcceptServiceBatch(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*OrderView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DeliveryView)
-	err := c.cc.Invoke(ctx, SharedTradeManagePlus_AcceptDelivery_FullMethodName, in, out, cOpts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_AcceptServiceBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetDeliveryBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...grpc.CallOption) (*ServiceWork, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ServiceWork)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetDeliveryBatches_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_DecideExtension_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -385,20 +420,50 @@ func (c *sharedTradeManagePlusClient) GetSalesOrder(ctx context.Context, in *Ord
 	return out, nil
 }
 
-func (c *sharedTradeManagePlusClient) StartDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error) {
+func (c *sharedTradeManagePlusClient) SetServicePolicy(ctx context.Context, in *SetServicePolicyRequest, opts ...grpc.CallOption) (*ShopGateView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DeliveryView)
-	err := c.cc.Invoke(ctx, SharedTradeManagePlus_StartDelivery_FullMethodName, in, out, cOpts...)
+	out := new(ShopGateView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SetServicePolicy_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedTradeManagePlusClient) SubmitDelivery(ctx context.Context, in *SubmitDeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error) {
+func (c *sharedTradeManagePlusClient) AcceptOrder(ctx context.Context, in *ServiceDecisionRequest, opts ...grpc.CallOption) (*OrderView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DeliveryView)
-	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SubmitDelivery_FullMethodName, in, out, cOpts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_AcceptOrder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) RejectOrder(ctx context.Context, in *ServiceDecisionRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RejectOrder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ProposeExtension(ctx context.Context, in *ProposeExtensionRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ProposeExtension_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetSalesBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...grpc.CallOption) (*ServiceWork, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ServiceWork)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetSalesBatches_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -753,8 +818,12 @@ type SharedTradeManagePlusServer interface {
 	ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
 	// 申请取消未付订单
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
-	// 主动查收已举证的服务
-	AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
+	// 核对实际举证并查收本批全部份额
+	AcceptServiceBatch(context.Context, *DeliveryRequest) (*OrderView, error)
+	// 查看采购订单后续交付批次
+	GetDeliveryBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error)
+	// 答复未交付份额延期提议
+	DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error)
 	// 按支付方式查看本店收款绑定与可用商户
 	GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error)
 	// 按支付方式绑定本店商户或启停收款
@@ -767,10 +836,16 @@ type SharedTradeManagePlusServer interface {
 	ListSalesOrders(context.Context, *ListOrdersRequest) (*OrderPage, error)
 	// 读取本店销售明细
 	GetSalesOrder(context.Context, *OrderKey) (*OrderView, error)
-	// 按订单行开始提供服务
-	StartDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
-	// 提交本行交付凭证
-	SubmitDelivery(context.Context, *SubmitDeliveryRequest) (*DeliveryView, error)
+	// 设置本店人工服务接单和交付时限
+	SetServicePolicy(context.Context, *SetServicePolicyRequest) (*ShopGateView, error)
+	// 确认接单并安排人工服务
+	AcceptOrder(context.Context, *ServiceDecisionRequest) (*OrderView, error)
+	// 整单拒单并转退款处理
+	RejectOrder(context.Context, *ServiceDecisionRequest) (*OrderView, error)
+	// 向买方提议顺延未交份额
+	ProposeExtension(context.Context, *ProposeExtensionRequest) (*OrderView, error)
+	// 查看本店商单后续交付批次
+	GetSalesBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error)
 	// 按订单行申请售后
 	RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error)
 	// 撤回本人申请
@@ -881,8 +956,14 @@ func (UnimplementedSharedTradeManagePlusServer) ClosePaymentAttempt(context.Cont
 func (UnimplementedSharedTradeManagePlusServer) CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelOrder not implemented")
 }
-func (UnimplementedSharedTradeManagePlusServer) AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error) {
-	return nil, status.Error(codes.Unimplemented, "method AcceptDelivery not implemented")
+func (UnimplementedSharedTradeManagePlusServer) AcceptServiceBatch(context.Context, *DeliveryRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AcceptServiceBatch not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetDeliveryBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDeliveryBatches not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DecideExtension not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetShopCollection not implemented")
@@ -902,11 +983,20 @@ func (UnimplementedSharedTradeManagePlusServer) ListSalesOrders(context.Context,
 func (UnimplementedSharedTradeManagePlusServer) GetSalesOrder(context.Context, *OrderKey) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSalesOrder not implemented")
 }
-func (UnimplementedSharedTradeManagePlusServer) StartDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error) {
-	return nil, status.Error(codes.Unimplemented, "method StartDelivery not implemented")
+func (UnimplementedSharedTradeManagePlusServer) SetServicePolicy(context.Context, *SetServicePolicyRequest) (*ShopGateView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetServicePolicy not implemented")
 }
-func (UnimplementedSharedTradeManagePlusServer) SubmitDelivery(context.Context, *SubmitDeliveryRequest) (*DeliveryView, error) {
-	return nil, status.Error(codes.Unimplemented, "method SubmitDelivery not implemented")
+func (UnimplementedSharedTradeManagePlusServer) AcceptOrder(context.Context, *ServiceDecisionRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AcceptOrder not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RejectOrder(context.Context, *ServiceDecisionRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RejectOrder not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ProposeExtension(context.Context, *ProposeExtensionRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProposeExtension not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetSalesBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSalesBatches not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error) {
 	return nil, status.Error(codes.Unimplemented, "method RequestAfterSale not implemented")
@@ -1241,20 +1331,56 @@ func _SharedTradeManagePlus_CancelOrder_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedTradeManagePlus_AcceptDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SharedTradeManagePlus_AcceptServiceBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeliveryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedTradeManagePlusServer).AcceptDelivery(ctx, in)
+		return srv.(SharedTradeManagePlusServer).AcceptServiceBatch(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedTradeManagePlus_AcceptDelivery_FullMethodName,
+		FullMethod: SharedTradeManagePlus_AcceptServiceBatch_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedTradeManagePlusServer).AcceptDelivery(ctx, req.(*DeliveryRequest))
+		return srv.(SharedTradeManagePlusServer).AcceptServiceBatch(ctx, req.(*DeliveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetDeliveryBatches_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ServiceBatchesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetDeliveryBatches(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetDeliveryBatches_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetDeliveryBatches(ctx, req.(*ServiceBatchesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_DecideExtension_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DecideExtensionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).DecideExtension(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_DecideExtension_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).DecideExtension(ctx, req.(*DecideExtensionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1367,38 +1493,92 @@ func _SharedTradeManagePlus_GetSalesOrder_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedTradeManagePlus_StartDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeliveryRequest)
+func _SharedTradeManagePlus_SetServicePolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetServicePolicyRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedTradeManagePlusServer).StartDelivery(ctx, in)
+		return srv.(SharedTradeManagePlusServer).SetServicePolicy(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedTradeManagePlus_StartDelivery_FullMethodName,
+		FullMethod: SharedTradeManagePlus_SetServicePolicy_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedTradeManagePlusServer).StartDelivery(ctx, req.(*DeliveryRequest))
+		return srv.(SharedTradeManagePlusServer).SetServicePolicy(ctx, req.(*SetServicePolicyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedTradeManagePlus_SubmitDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SubmitDeliveryRequest)
+func _SharedTradeManagePlus_AcceptOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ServiceDecisionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedTradeManagePlusServer).SubmitDelivery(ctx, in)
+		return srv.(SharedTradeManagePlusServer).AcceptOrder(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedTradeManagePlus_SubmitDelivery_FullMethodName,
+		FullMethod: SharedTradeManagePlus_AcceptOrder_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedTradeManagePlusServer).SubmitDelivery(ctx, req.(*SubmitDeliveryRequest))
+		return srv.(SharedTradeManagePlusServer).AcceptOrder(ctx, req.(*ServiceDecisionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_RejectOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ServiceDecisionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RejectOrder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RejectOrder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RejectOrder(ctx, req.(*ServiceDecisionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ProposeExtension_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProposeExtensionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ProposeExtension(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ProposeExtension_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ProposeExtension(ctx, req.(*ProposeExtensionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetSalesBatches_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ServiceBatchesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetSalesBatches(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetSalesBatches_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetSalesBatches(ctx, req.(*ServiceBatchesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2035,8 +2215,16 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedTradeManagePlus_CancelOrder_Handler,
 		},
 		{
-			MethodName: "AcceptDelivery",
-			Handler:    _SharedTradeManagePlus_AcceptDelivery_Handler,
+			MethodName: "AcceptServiceBatch",
+			Handler:    _SharedTradeManagePlus_AcceptServiceBatch_Handler,
+		},
+		{
+			MethodName: "GetDeliveryBatches",
+			Handler:    _SharedTradeManagePlus_GetDeliveryBatches_Handler,
+		},
+		{
+			MethodName: "DecideExtension",
+			Handler:    _SharedTradeManagePlus_DecideExtension_Handler,
 		},
 		{
 			MethodName: "GetShopCollection",
@@ -2063,12 +2251,24 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedTradeManagePlus_GetSalesOrder_Handler,
 		},
 		{
-			MethodName: "StartDelivery",
-			Handler:    _SharedTradeManagePlus_StartDelivery_Handler,
+			MethodName: "SetServicePolicy",
+			Handler:    _SharedTradeManagePlus_SetServicePolicy_Handler,
 		},
 		{
-			MethodName: "SubmitDelivery",
-			Handler:    _SharedTradeManagePlus_SubmitDelivery_Handler,
+			MethodName: "AcceptOrder",
+			Handler:    _SharedTradeManagePlus_AcceptOrder_Handler,
+		},
+		{
+			MethodName: "RejectOrder",
+			Handler:    _SharedTradeManagePlus_RejectOrder_Handler,
+		},
+		{
+			MethodName: "ProposeExtension",
+			Handler:    _SharedTradeManagePlus_ProposeExtension_Handler,
+		},
+		{
+			MethodName: "GetSalesBatches",
+			Handler:    _SharedTradeManagePlus_GetSalesBatches_Handler,
 		},
 		{
 			MethodName: "RequestAfterSale",

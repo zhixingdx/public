@@ -26,7 +26,7 @@ var File_base_knowledge_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_knowledge_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+base/knowledge/v1/plus_portal_service.proto\x12\x12api.base.knowledge\x1a$base/knowledge/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xddN\n" +
+	"+base/knowledge/v1/plus_portal_service.proto\x12\x12api.base.knowledge\x1a$base/knowledge/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xb8O\n" +
 	"\x17BaseKnowledgePortalPlus\x12\x99\x01\n" +
 	"\rListLibraries\x12*.api.base.knowledge.BrowseLibrariesRequest\x1a(.api.base.knowledge.BrowseLibrariesReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/knowledge/portal/library/list\x12\xa9\x01\n" +
 	"\x17ListAccessibleLibraries\x12*.api.base.knowledge.BrowseLibrariesRequest\x1a(.api.base.knowledge.BrowseLibrariesReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/knowledge/portal/library/accessible\x12\x91\x01\n" +
@@ -98,7 +98,8 @@ const file_base_knowledge_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x13SearchAgentEvidence\x12 .api.base.knowledge.ServiceQuery\x1a&.api.base.knowledge.AgentEvidenceReply\x12Y\n" +
 	"\x12ReadKnowledgeNodes\x12 .api.base.knowledge.ServiceQuery\x1a!.api.base.knowledge.EvidenceReply\x12Z\n" +
 	"\x13GetKnowledgeOutline\x12 .api.base.knowledge.ServiceQuery\x1a!.api.base.knowledge.EvidenceReply\x12T\n" +
-	"\rCheckEvidence\x12 .api.base.knowledge.ServiceQuery\x1a!.api.base.knowledge.EvidenceReply\x12b\n" +
+	"\rCheckEvidence\x12 .api.base.knowledge.ServiceQuery\x1a!.api.base.knowledge.EvidenceReply\x12Y\n" +
+	"\x12CheckLocalEvidence\x12 .api.base.knowledge.ServiceQuery\x1a!.api.base.knowledge.EvidenceReply\x12b\n" +
 	"\x17RegisterBusinessLibrary\x12#.api.base.knowledge.BusinessLibrary\x1a\".api.base.knowledge.RuntimeReceipt\x12]\n" +
 	"\x12GetBusinessLibrary\x12#.api.base.knowledge.BusinessLibrary\x1a\".api.base.knowledge.RuntimeReceipt\x12`\n" +
 	"\x15DeleteBusinessLibrary\x12#.api.base.knowledge.BusinessLibrary\x1a\".api.base.knowledge.RuntimeReceipt\x12V\n" +
@@ -239,91 +240,93 @@ var file_base_knowledge_v1_plus_portal_service_proto_depIdxs = []int32{
 	33, // 66: api.base.knowledge.BaseKnowledgePortalPlus.ReadKnowledgeNodes:input_type -> api.base.knowledge.ServiceQuery
 	33, // 67: api.base.knowledge.BaseKnowledgePortalPlus.GetKnowledgeOutline:input_type -> api.base.knowledge.ServiceQuery
 	33, // 68: api.base.knowledge.BaseKnowledgePortalPlus.CheckEvidence:input_type -> api.base.knowledge.ServiceQuery
-	34, // 69: api.base.knowledge.BaseKnowledgePortalPlus.RegisterBusinessLibrary:input_type -> api.base.knowledge.BusinessLibrary
-	34, // 70: api.base.knowledge.BaseKnowledgePortalPlus.GetBusinessLibrary:input_type -> api.base.knowledge.BusinessLibrary
-	34, // 71: api.base.knowledge.BaseKnowledgePortalPlus.DeleteBusinessLibrary:input_type -> api.base.knowledge.BusinessLibrary
-	35, // 72: api.base.knowledge.BaseKnowledgePortalPlus.SubmitSource:input_type -> api.base.knowledge.BusinessSource
-	35, // 73: api.base.knowledge.BaseKnowledgePortalPlus.GetSourceState:input_type -> api.base.knowledge.BusinessSource
-	35, // 74: api.base.knowledge.BaseKnowledgePortalPlus.RemoveSource:input_type -> api.base.knowledge.BusinessSource
-	35, // 75: api.base.knowledge.BaseKnowledgePortalPlus.RetrySource:input_type -> api.base.knowledge.BusinessSource
-	36, // 76: api.base.knowledge.BaseKnowledgePortalPlus.ListLibraries:output_type -> api.base.knowledge.BrowseLibrariesReply
-	36, // 77: api.base.knowledge.BaseKnowledgePortalPlus.ListAccessibleLibraries:output_type -> api.base.knowledge.BrowseLibrariesReply
-	37, // 78: api.base.knowledge.BaseKnowledgePortalPlus.GetLibrarySettings:output_type -> api.base.knowledge.LibrarySettings
-	37, // 79: api.base.knowledge.BaseKnowledgePortalPlus.SaveLibraryDraft:output_type -> api.base.knowledge.LibrarySettings
-	37, // 80: api.base.knowledge.BaseKnowledgePortalPlus.PublishLibrary:output_type -> api.base.knowledge.LibrarySettings
-	37, // 81: api.base.knowledge.BaseKnowledgePortalPlus.ActivateLibraryVersion:output_type -> api.base.knowledge.LibrarySettings
-	37, // 82: api.base.knowledge.BaseKnowledgePortalPlus.ListLibrary:output_type -> api.base.knowledge.LibrarySettings
-	37, // 83: api.base.knowledge.BaseKnowledgePortalPlus.UnlistLibrary:output_type -> api.base.knowledge.LibrarySettings
-	37, // 84: api.base.knowledge.BaseKnowledgePortalPlus.EnableLibrary:output_type -> api.base.knowledge.LibrarySettings
-	37, // 85: api.base.knowledge.BaseKnowledgePortalPlus.DisableLibrary:output_type -> api.base.knowledge.LibrarySettings
-	38, // 86: api.base.knowledge.BaseKnowledgePortalPlus.RemoveLibrary:output_type -> google.protobuf.Empty
-	37, // 87: api.base.knowledge.BaseKnowledgePortalPlus.RestoreCatalog:output_type -> api.base.knowledge.LibrarySettings
-	37, // 88: api.base.knowledge.BaseKnowledgePortalPlus.SetAudience:output_type -> api.base.knowledge.LibrarySettings
-	37, // 89: api.base.knowledge.BaseKnowledgePortalPlus.TransferOwnership:output_type -> api.base.knowledge.LibrarySettings
-	37, // 90: api.base.knowledge.BaseKnowledgePortalPlus.TakeOwnership:output_type -> api.base.knowledge.LibrarySettings
-	37, // 91: api.base.knowledge.BaseKnowledgePortalPlus.SetLibraryOptions:output_type -> api.base.knowledge.LibrarySettings
-	39, // 92: api.base.knowledge.BaseKnowledgePortalPlus.ListGrants:output_type -> api.base.knowledge.GrantRows
-	40, // 93: api.base.knowledge.BaseKnowledgePortalPlus.GrantAccess:output_type -> api.base.knowledge.GrantItem
-	38, // 94: api.base.knowledge.BaseKnowledgePortalPlus.RevokeAccess:output_type -> google.protobuf.Empty
-	41, // 95: api.base.knowledge.BaseKnowledgePortalPlus.ListCategories:output_type -> api.base.knowledge.CategoryRows
-	11, // 96: api.base.knowledge.BaseKnowledgePortalPlus.SaveCategory:output_type -> api.base.knowledge.CategoryEntry
-	38, // 97: api.base.knowledge.BaseKnowledgePortalPlus.RemoveCategory:output_type -> google.protobuf.Empty
-	42, // 98: api.base.knowledge.BaseKnowledgePortalPlus.ListTemplates:output_type -> api.base.knowledge.TemplateRows
-	43, // 99: api.base.knowledge.BaseKnowledgePortalPlus.SaveTemplateDraft:output_type -> api.base.knowledge.TemplateView
-	43, // 100: api.base.knowledge.BaseKnowledgePortalPlus.PublishTemplate:output_type -> api.base.knowledge.TemplateView
-	43, // 101: api.base.knowledge.BaseKnowledgePortalPlus.SetTemplateAudience:output_type -> api.base.knowledge.TemplateView
-	44, // 102: api.base.knowledge.BaseKnowledgePortalPlus.ListDocuments:output_type -> api.base.knowledge.DocRows
-	44, // 103: api.base.knowledge.BaseKnowledgePortalPlus.ListDocumentVersions:output_type -> api.base.knowledge.DocRows
-	45, // 104: api.base.knowledge.BaseKnowledgePortalPlus.ReadDraft:output_type -> api.base.knowledge.OriginalReply
-	46, // 105: api.base.knowledge.BaseKnowledgePortalPlus.SaveDocumentDraft:output_type -> api.base.knowledge.DocView
-	47, // 106: api.base.knowledge.BaseKnowledgePortalPlus.PrepareDocument:output_type -> api.base.knowledge.JobView
-	47, // 107: api.base.knowledge.BaseKnowledgePortalPlus.PublishDocument:output_type -> api.base.knowledge.JobView
-	46, // 108: api.base.knowledge.BaseKnowledgePortalPlus.WithdrawDocument:output_type -> api.base.knowledge.DocView
-	46, // 109: api.base.knowledge.BaseKnowledgePortalPlus.DiscardDocumentDraft:output_type -> api.base.knowledge.DocView
-	47, // 110: api.base.knowledge.BaseKnowledgePortalPlus.ActivateDocumentVersion:output_type -> api.base.knowledge.JobView
-	47, // 111: api.base.knowledge.BaseKnowledgePortalPlus.RemoveDocument:output_type -> api.base.knowledge.JobView
-	45, // 112: api.base.knowledge.BaseKnowledgePortalPlus.ReadOriginal:output_type -> api.base.knowledge.OriginalReply
-	45, // 113: api.base.knowledge.BaseKnowledgePortalPlus.DownloadOriginal:output_type -> api.base.knowledge.OriginalReply
-	44, // 114: api.base.knowledge.BaseKnowledgePortalPlus.ImportPackage:output_type -> api.base.knowledge.DocRows
-	20, // 115: api.base.knowledge.BaseKnowledgePortalPlus.ExportPackage:output_type -> api.base.knowledge.KnowledgePackage
-	48, // 116: api.base.knowledge.BaseKnowledgePortalPlus.ListConnections:output_type -> api.base.knowledge.ConnectionRows
-	49, // 117: api.base.knowledge.BaseKnowledgePortalPlus.SaveConnectionDraft:output_type -> api.base.knowledge.ConnectionView
-	49, // 118: api.base.knowledge.BaseKnowledgePortalPlus.PublishConnection:output_type -> api.base.knowledge.ConnectionView
-	50, // 119: api.base.knowledge.BaseKnowledgePortalPlus.TransferConnection:output_type -> api.base.knowledge.ConnectionOwnerReceipt
-	50, // 120: api.base.knowledge.BaseKnowledgePortalPlus.TakeConnection:output_type -> api.base.knowledge.ConnectionOwnerReceipt
-	49, // 121: api.base.knowledge.BaseKnowledgePortalPlus.RotateCredential:output_type -> api.base.knowledge.ConnectionView
-	49, // 122: api.base.knowledge.BaseKnowledgePortalPlus.SwitchConnection:output_type -> api.base.knowledge.ConnectionView
-	51, // 123: api.base.knowledge.BaseKnowledgePortalPlus.ProbeTarget:output_type -> api.base.knowledge.ProbeReply
-	47, // 124: api.base.knowledge.BaseKnowledgePortalPlus.PrepareBinding:output_type -> api.base.knowledge.JobView
-	37, // 125: api.base.knowledge.BaseKnowledgePortalPlus.ActivateBinding:output_type -> api.base.knowledge.LibrarySettings
-	47, // 126: api.base.knowledge.BaseKnowledgePortalPlus.RetireBinding:output_type -> api.base.knowledge.JobView
-	52, // 127: api.base.knowledge.BaseKnowledgePortalPlus.ListOptions:output_type -> api.base.knowledge.CatalogOptions
-	53, // 128: api.base.knowledge.BaseKnowledgePortalPlus.ListJobs:output_type -> api.base.knowledge.JobRows
-	47, // 129: api.base.knowledge.BaseKnowledgePortalPlus.RetryJob:output_type -> api.base.knowledge.JobView
-	47, // 130: api.base.knowledge.BaseKnowledgePortalPlus.CancelJob:output_type -> api.base.knowledge.JobView
-	54, // 131: api.base.knowledge.BaseKnowledgePortalPlus.Search:output_type -> api.base.knowledge.EvidenceReply
-	55, // 132: api.base.knowledge.BaseKnowledgePortalPlus.GetUploadCredential:output_type -> api.base.knowledge.DocUploadReply
-	54, // 133: api.base.knowledge.BaseKnowledgePortalPlus.GetOutline:output_type -> api.base.knowledge.EvidenceReply
-	54, // 134: api.base.knowledge.BaseKnowledgePortalPlus.ReadNodes:output_type -> api.base.knowledge.EvidenceReply
-	54, // 135: api.base.knowledge.BaseKnowledgePortalPlus.ResolveCitation:output_type -> api.base.knowledge.EvidenceReply
-	36, // 136: api.base.knowledge.BaseKnowledgePortalPlus.ListServiceLibraries:output_type -> api.base.knowledge.BrowseLibrariesReply
-	56, // 137: api.base.knowledge.BaseKnowledgePortalPlus.ReserveReference:output_type -> api.base.knowledge.ReferenceReceipt
-	56, // 138: api.base.knowledge.BaseKnowledgePortalPlus.ConfirmReference:output_type -> api.base.knowledge.ReferenceReceipt
-	56, // 139: api.base.knowledge.BaseKnowledgePortalPlus.ReleaseReference:output_type -> api.base.knowledge.ReferenceReceipt
-	54, // 140: api.base.knowledge.BaseKnowledgePortalPlus.SearchKnowledge:output_type -> api.base.knowledge.EvidenceReply
-	57, // 141: api.base.knowledge.BaseKnowledgePortalPlus.SearchAgentEvidence:output_type -> api.base.knowledge.AgentEvidenceReply
-	54, // 142: api.base.knowledge.BaseKnowledgePortalPlus.ReadKnowledgeNodes:output_type -> api.base.knowledge.EvidenceReply
-	54, // 143: api.base.knowledge.BaseKnowledgePortalPlus.GetKnowledgeOutline:output_type -> api.base.knowledge.EvidenceReply
-	54, // 144: api.base.knowledge.BaseKnowledgePortalPlus.CheckEvidence:output_type -> api.base.knowledge.EvidenceReply
-	58, // 145: api.base.knowledge.BaseKnowledgePortalPlus.RegisterBusinessLibrary:output_type -> api.base.knowledge.RuntimeReceipt
-	58, // 146: api.base.knowledge.BaseKnowledgePortalPlus.GetBusinessLibrary:output_type -> api.base.knowledge.RuntimeReceipt
-	58, // 147: api.base.knowledge.BaseKnowledgePortalPlus.DeleteBusinessLibrary:output_type -> api.base.knowledge.RuntimeReceipt
-	58, // 148: api.base.knowledge.BaseKnowledgePortalPlus.SubmitSource:output_type -> api.base.knowledge.RuntimeReceipt
-	58, // 149: api.base.knowledge.BaseKnowledgePortalPlus.GetSourceState:output_type -> api.base.knowledge.RuntimeReceipt
-	58, // 150: api.base.knowledge.BaseKnowledgePortalPlus.RemoveSource:output_type -> api.base.knowledge.RuntimeReceipt
-	58, // 151: api.base.knowledge.BaseKnowledgePortalPlus.RetrySource:output_type -> api.base.knowledge.RuntimeReceipt
-	76, // [76:152] is the sub-list for method output_type
-	0,  // [0:76] is the sub-list for method input_type
+	33, // 69: api.base.knowledge.BaseKnowledgePortalPlus.CheckLocalEvidence:input_type -> api.base.knowledge.ServiceQuery
+	34, // 70: api.base.knowledge.BaseKnowledgePortalPlus.RegisterBusinessLibrary:input_type -> api.base.knowledge.BusinessLibrary
+	34, // 71: api.base.knowledge.BaseKnowledgePortalPlus.GetBusinessLibrary:input_type -> api.base.knowledge.BusinessLibrary
+	34, // 72: api.base.knowledge.BaseKnowledgePortalPlus.DeleteBusinessLibrary:input_type -> api.base.knowledge.BusinessLibrary
+	35, // 73: api.base.knowledge.BaseKnowledgePortalPlus.SubmitSource:input_type -> api.base.knowledge.BusinessSource
+	35, // 74: api.base.knowledge.BaseKnowledgePortalPlus.GetSourceState:input_type -> api.base.knowledge.BusinessSource
+	35, // 75: api.base.knowledge.BaseKnowledgePortalPlus.RemoveSource:input_type -> api.base.knowledge.BusinessSource
+	35, // 76: api.base.knowledge.BaseKnowledgePortalPlus.RetrySource:input_type -> api.base.knowledge.BusinessSource
+	36, // 77: api.base.knowledge.BaseKnowledgePortalPlus.ListLibraries:output_type -> api.base.knowledge.BrowseLibrariesReply
+	36, // 78: api.base.knowledge.BaseKnowledgePortalPlus.ListAccessibleLibraries:output_type -> api.base.knowledge.BrowseLibrariesReply
+	37, // 79: api.base.knowledge.BaseKnowledgePortalPlus.GetLibrarySettings:output_type -> api.base.knowledge.LibrarySettings
+	37, // 80: api.base.knowledge.BaseKnowledgePortalPlus.SaveLibraryDraft:output_type -> api.base.knowledge.LibrarySettings
+	37, // 81: api.base.knowledge.BaseKnowledgePortalPlus.PublishLibrary:output_type -> api.base.knowledge.LibrarySettings
+	37, // 82: api.base.knowledge.BaseKnowledgePortalPlus.ActivateLibraryVersion:output_type -> api.base.knowledge.LibrarySettings
+	37, // 83: api.base.knowledge.BaseKnowledgePortalPlus.ListLibrary:output_type -> api.base.knowledge.LibrarySettings
+	37, // 84: api.base.knowledge.BaseKnowledgePortalPlus.UnlistLibrary:output_type -> api.base.knowledge.LibrarySettings
+	37, // 85: api.base.knowledge.BaseKnowledgePortalPlus.EnableLibrary:output_type -> api.base.knowledge.LibrarySettings
+	37, // 86: api.base.knowledge.BaseKnowledgePortalPlus.DisableLibrary:output_type -> api.base.knowledge.LibrarySettings
+	38, // 87: api.base.knowledge.BaseKnowledgePortalPlus.RemoveLibrary:output_type -> google.protobuf.Empty
+	37, // 88: api.base.knowledge.BaseKnowledgePortalPlus.RestoreCatalog:output_type -> api.base.knowledge.LibrarySettings
+	37, // 89: api.base.knowledge.BaseKnowledgePortalPlus.SetAudience:output_type -> api.base.knowledge.LibrarySettings
+	37, // 90: api.base.knowledge.BaseKnowledgePortalPlus.TransferOwnership:output_type -> api.base.knowledge.LibrarySettings
+	37, // 91: api.base.knowledge.BaseKnowledgePortalPlus.TakeOwnership:output_type -> api.base.knowledge.LibrarySettings
+	37, // 92: api.base.knowledge.BaseKnowledgePortalPlus.SetLibraryOptions:output_type -> api.base.knowledge.LibrarySettings
+	39, // 93: api.base.knowledge.BaseKnowledgePortalPlus.ListGrants:output_type -> api.base.knowledge.GrantRows
+	40, // 94: api.base.knowledge.BaseKnowledgePortalPlus.GrantAccess:output_type -> api.base.knowledge.GrantItem
+	38, // 95: api.base.knowledge.BaseKnowledgePortalPlus.RevokeAccess:output_type -> google.protobuf.Empty
+	41, // 96: api.base.knowledge.BaseKnowledgePortalPlus.ListCategories:output_type -> api.base.knowledge.CategoryRows
+	11, // 97: api.base.knowledge.BaseKnowledgePortalPlus.SaveCategory:output_type -> api.base.knowledge.CategoryEntry
+	38, // 98: api.base.knowledge.BaseKnowledgePortalPlus.RemoveCategory:output_type -> google.protobuf.Empty
+	42, // 99: api.base.knowledge.BaseKnowledgePortalPlus.ListTemplates:output_type -> api.base.knowledge.TemplateRows
+	43, // 100: api.base.knowledge.BaseKnowledgePortalPlus.SaveTemplateDraft:output_type -> api.base.knowledge.TemplateView
+	43, // 101: api.base.knowledge.BaseKnowledgePortalPlus.PublishTemplate:output_type -> api.base.knowledge.TemplateView
+	43, // 102: api.base.knowledge.BaseKnowledgePortalPlus.SetTemplateAudience:output_type -> api.base.knowledge.TemplateView
+	44, // 103: api.base.knowledge.BaseKnowledgePortalPlus.ListDocuments:output_type -> api.base.knowledge.DocRows
+	44, // 104: api.base.knowledge.BaseKnowledgePortalPlus.ListDocumentVersions:output_type -> api.base.knowledge.DocRows
+	45, // 105: api.base.knowledge.BaseKnowledgePortalPlus.ReadDraft:output_type -> api.base.knowledge.OriginalReply
+	46, // 106: api.base.knowledge.BaseKnowledgePortalPlus.SaveDocumentDraft:output_type -> api.base.knowledge.DocView
+	47, // 107: api.base.knowledge.BaseKnowledgePortalPlus.PrepareDocument:output_type -> api.base.knowledge.JobView
+	47, // 108: api.base.knowledge.BaseKnowledgePortalPlus.PublishDocument:output_type -> api.base.knowledge.JobView
+	46, // 109: api.base.knowledge.BaseKnowledgePortalPlus.WithdrawDocument:output_type -> api.base.knowledge.DocView
+	46, // 110: api.base.knowledge.BaseKnowledgePortalPlus.DiscardDocumentDraft:output_type -> api.base.knowledge.DocView
+	47, // 111: api.base.knowledge.BaseKnowledgePortalPlus.ActivateDocumentVersion:output_type -> api.base.knowledge.JobView
+	47, // 112: api.base.knowledge.BaseKnowledgePortalPlus.RemoveDocument:output_type -> api.base.knowledge.JobView
+	45, // 113: api.base.knowledge.BaseKnowledgePortalPlus.ReadOriginal:output_type -> api.base.knowledge.OriginalReply
+	45, // 114: api.base.knowledge.BaseKnowledgePortalPlus.DownloadOriginal:output_type -> api.base.knowledge.OriginalReply
+	44, // 115: api.base.knowledge.BaseKnowledgePortalPlus.ImportPackage:output_type -> api.base.knowledge.DocRows
+	20, // 116: api.base.knowledge.BaseKnowledgePortalPlus.ExportPackage:output_type -> api.base.knowledge.KnowledgePackage
+	48, // 117: api.base.knowledge.BaseKnowledgePortalPlus.ListConnections:output_type -> api.base.knowledge.ConnectionRows
+	49, // 118: api.base.knowledge.BaseKnowledgePortalPlus.SaveConnectionDraft:output_type -> api.base.knowledge.ConnectionView
+	49, // 119: api.base.knowledge.BaseKnowledgePortalPlus.PublishConnection:output_type -> api.base.knowledge.ConnectionView
+	50, // 120: api.base.knowledge.BaseKnowledgePortalPlus.TransferConnection:output_type -> api.base.knowledge.ConnectionOwnerReceipt
+	50, // 121: api.base.knowledge.BaseKnowledgePortalPlus.TakeConnection:output_type -> api.base.knowledge.ConnectionOwnerReceipt
+	49, // 122: api.base.knowledge.BaseKnowledgePortalPlus.RotateCredential:output_type -> api.base.knowledge.ConnectionView
+	49, // 123: api.base.knowledge.BaseKnowledgePortalPlus.SwitchConnection:output_type -> api.base.knowledge.ConnectionView
+	51, // 124: api.base.knowledge.BaseKnowledgePortalPlus.ProbeTarget:output_type -> api.base.knowledge.ProbeReply
+	47, // 125: api.base.knowledge.BaseKnowledgePortalPlus.PrepareBinding:output_type -> api.base.knowledge.JobView
+	37, // 126: api.base.knowledge.BaseKnowledgePortalPlus.ActivateBinding:output_type -> api.base.knowledge.LibrarySettings
+	47, // 127: api.base.knowledge.BaseKnowledgePortalPlus.RetireBinding:output_type -> api.base.knowledge.JobView
+	52, // 128: api.base.knowledge.BaseKnowledgePortalPlus.ListOptions:output_type -> api.base.knowledge.CatalogOptions
+	53, // 129: api.base.knowledge.BaseKnowledgePortalPlus.ListJobs:output_type -> api.base.knowledge.JobRows
+	47, // 130: api.base.knowledge.BaseKnowledgePortalPlus.RetryJob:output_type -> api.base.knowledge.JobView
+	47, // 131: api.base.knowledge.BaseKnowledgePortalPlus.CancelJob:output_type -> api.base.knowledge.JobView
+	54, // 132: api.base.knowledge.BaseKnowledgePortalPlus.Search:output_type -> api.base.knowledge.EvidenceReply
+	55, // 133: api.base.knowledge.BaseKnowledgePortalPlus.GetUploadCredential:output_type -> api.base.knowledge.DocUploadReply
+	54, // 134: api.base.knowledge.BaseKnowledgePortalPlus.GetOutline:output_type -> api.base.knowledge.EvidenceReply
+	54, // 135: api.base.knowledge.BaseKnowledgePortalPlus.ReadNodes:output_type -> api.base.knowledge.EvidenceReply
+	54, // 136: api.base.knowledge.BaseKnowledgePortalPlus.ResolveCitation:output_type -> api.base.knowledge.EvidenceReply
+	36, // 137: api.base.knowledge.BaseKnowledgePortalPlus.ListServiceLibraries:output_type -> api.base.knowledge.BrowseLibrariesReply
+	56, // 138: api.base.knowledge.BaseKnowledgePortalPlus.ReserveReference:output_type -> api.base.knowledge.ReferenceReceipt
+	56, // 139: api.base.knowledge.BaseKnowledgePortalPlus.ConfirmReference:output_type -> api.base.knowledge.ReferenceReceipt
+	56, // 140: api.base.knowledge.BaseKnowledgePortalPlus.ReleaseReference:output_type -> api.base.knowledge.ReferenceReceipt
+	54, // 141: api.base.knowledge.BaseKnowledgePortalPlus.SearchKnowledge:output_type -> api.base.knowledge.EvidenceReply
+	57, // 142: api.base.knowledge.BaseKnowledgePortalPlus.SearchAgentEvidence:output_type -> api.base.knowledge.AgentEvidenceReply
+	54, // 143: api.base.knowledge.BaseKnowledgePortalPlus.ReadKnowledgeNodes:output_type -> api.base.knowledge.EvidenceReply
+	54, // 144: api.base.knowledge.BaseKnowledgePortalPlus.GetKnowledgeOutline:output_type -> api.base.knowledge.EvidenceReply
+	54, // 145: api.base.knowledge.BaseKnowledgePortalPlus.CheckEvidence:output_type -> api.base.knowledge.EvidenceReply
+	54, // 146: api.base.knowledge.BaseKnowledgePortalPlus.CheckLocalEvidence:output_type -> api.base.knowledge.EvidenceReply
+	58, // 147: api.base.knowledge.BaseKnowledgePortalPlus.RegisterBusinessLibrary:output_type -> api.base.knowledge.RuntimeReceipt
+	58, // 148: api.base.knowledge.BaseKnowledgePortalPlus.GetBusinessLibrary:output_type -> api.base.knowledge.RuntimeReceipt
+	58, // 149: api.base.knowledge.BaseKnowledgePortalPlus.DeleteBusinessLibrary:output_type -> api.base.knowledge.RuntimeReceipt
+	58, // 150: api.base.knowledge.BaseKnowledgePortalPlus.SubmitSource:output_type -> api.base.knowledge.RuntimeReceipt
+	58, // 151: api.base.knowledge.BaseKnowledgePortalPlus.GetSourceState:output_type -> api.base.knowledge.RuntimeReceipt
+	58, // 152: api.base.knowledge.BaseKnowledgePortalPlus.RemoveSource:output_type -> api.base.knowledge.RuntimeReceipt
+	58, // 153: api.base.knowledge.BaseKnowledgePortalPlus.RetrySource:output_type -> api.base.knowledge.RuntimeReceipt
+	77, // [77:154] is the sub-list for method output_type
+	0,  // [0:77] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

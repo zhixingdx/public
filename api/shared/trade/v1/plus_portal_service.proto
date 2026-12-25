@@ -50,9 +50,17 @@ service SharedTradePortalPlus {
   rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/order/cancel" body: "*"};
   }
-  // [免权限] 本站成员主动查收已举证的服务
-  rpc AcceptDelivery(DeliveryRequest) returns (DeliveryView) {
+  // 核对实际举证并查收本批全部份额
+  rpc AcceptDelivery(DeliveryRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/delivery/accept" body: "*"};
+  }
+  // 查看采购订单后续交付批次
+  rpc GetDeliveryBatches(ServiceBatchesRequest) returns (ServiceWork) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/service/batches" body: "*"};
+  }
+  // 答复未交付份额延期提议
+  rpc DecideExtension(DecideExtensionRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/service/extension" body: "*"};
   }
   // [免权限] 本站成员按订单行申请售后
   rpc RequestAfterSale(RequestAfterSaleRequest) returns (CaseView) {

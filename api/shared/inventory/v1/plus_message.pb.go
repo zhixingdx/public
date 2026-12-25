@@ -2107,7 +2107,7 @@ func (x *ReceiptInspectionInput) GetSentBackQty() int64 {
 	return 0
 }
 
-// 必须且仅可选择到货、到货质检或退回验收一项，commandID 与正式提交相同。
+// 必须且仅可选择到货、到货质检、退回验收或库存调整一项，commandID 与正式提交相同。
 type PrepareStockEvidenceRequest struct {
 	state            protoimpl.MessageState  `protogen:"open.v1"`
 	CommandID        string                  `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
@@ -2115,6 +2115,7 @@ type PrepareStockEvidenceRequest struct {
 	Inspection       *ReceiptInspectionInput `protobuf:"bytes,3,opt,name=inspection,proto3" json:"inspection,omitempty"`
 	File             *StockEvidenceFile      `protobuf:"bytes,4,opt,name=file,proto3" json:"file,omitempty"`
 	ReturnInspection *ReturnInspectionInput  `protobuf:"bytes,5,opt,name=returnInspection,proto3" json:"returnInspection,omitempty"`
+	Adjustment       *StockAdjustmentInput   `protobuf:"bytes,6,opt,name=adjustment,proto3" json:"adjustment,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -2180,6 +2181,13 @@ func (x *PrepareStockEvidenceRequest) GetFile() *StockEvidenceFile {
 func (x *PrepareStockEvidenceRequest) GetReturnInspection() *ReturnInspectionInput {
 	if x != nil {
 		return x.ReturnInspection
+	}
+	return nil
+}
+
+func (x *PrepareStockEvidenceRequest) GetAdjustment() *StockAdjustmentInput {
+	if x != nil {
+		return x.Adjustment
 	}
 	return nil
 }
@@ -2384,8 +2392,10 @@ type StockReceiptView struct {
 	Revision         int64                  `protobuf:"varint,15,opt,name=revision,proto3" json:"revision,omitempty"`
 	StaffID          string                 `protobuf:"bytes,16,opt,name=staffID,proto3" json:"staffID,omitempty"`
 	RecordedAt       int64                  `protobuf:"varint,17,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 经独立复核的隔离短缺，原始实收不改。
+	LostQty       int64 `protobuf:"varint,18,opt,name=lostQty,proto3" json:"lostQty,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StockReceiptView) Reset() {
@@ -2533,6 +2543,13 @@ func (x *StockReceiptView) GetStaffID() string {
 func (x *StockReceiptView) GetRecordedAt() int64 {
 	if x != nil {
 		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *StockReceiptView) GetLostQty() int64 {
+	if x != nil {
+		return x.LostQty
 	}
 	return 0
 }
@@ -6998,10 +7015,12 @@ type ReturnView struct {
 	InspectedDamaged int64                  `protobuf:"varint,18,opt,name=inspectedDamaged,proto3" json:"inspectedDamaged,omitempty"`
 	IsolatedQty      int64                  `protobuf:"varint,19,opt,name=isolatedQty,proto3" json:"isolatedQty,omitempty"`
 	// pending 待处理、accepted 已认可归商家、sentBack 已实际退还。
-	State         string `protobuf:"bytes,20,opt,name=state,proto3" json:"state,omitempty"`
-	InspectionID  string `protobuf:"bytes,21,opt,name=inspectionID,proto3" json:"inspectionID,omitempty"`
-	Revision      int64  `protobuf:"varint,22,opt,name=revision,proto3" json:"revision,omitempty"`
-	RecordedAt    int64  `protobuf:"varint,23,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	State        string `protobuf:"bytes,20,opt,name=state,proto3" json:"state,omitempty"`
+	InspectionID string `protobuf:"bytes,21,opt,name=inspectionID,proto3" json:"inspectionID,omitempty"`
+	Revision     int64  `protobuf:"varint,22,opt,name=revision,proto3" json:"revision,omitempty"`
+	RecordedAt   int64  `protobuf:"varint,23,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	// 经独立复核的隔离短缺，原始实收不改。
+	LostQty       int64 `protobuf:"varint,24,opt,name=lostQty,proto3" json:"lostQty,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7197,6 +7216,13 @@ func (x *ReturnView) GetRecordedAt() int64 {
 	return 0
 }
 
+func (x *ReturnView) GetLostQty() int64 {
+	if x != nil {
+		return x.LostQty
+	}
+	return 0
+}
+
 type ReturnReceiptView struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ReceiptID        string                 `protobuf:"bytes,1,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
@@ -7210,8 +7236,10 @@ type ReturnReceiptView struct {
 	InspectedGood    int64                  `protobuf:"varint,9,opt,name=inspectedGood,proto3" json:"inspectedGood,omitempty"`
 	InspectedDamaged int64                  `protobuf:"varint,10,opt,name=inspectedDamaged,proto3" json:"inspectedDamaged,omitempty"`
 	RecordedAt       int64                  `protobuf:"varint,11,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 经独立复核的隔离短缺，原始实收不改。
+	LostQty       int64 `protobuf:"varint,12,opt,name=lostQty,proto3" json:"lostQty,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReturnReceiptView) Reset() {
@@ -7317,6 +7345,13 @@ func (x *ReturnReceiptView) GetInspectedDamaged() int64 {
 func (x *ReturnReceiptView) GetRecordedAt() int64 {
 	if x != nil {
 		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *ReturnReceiptView) GetLostQty() int64 {
+	if x != nil {
+		return x.LostQty
 	}
 	return 0
 }
@@ -8000,6 +8035,1480 @@ func (x *ReturnDetail) GetNextInspectionCursor() string {
 	return ""
 }
 
+// 平台不指定单人上限时按零处理。店主由获权管理员核实，独立于退款资格。
+type GetAdjustmentPolicyRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetAdjustmentPolicyRequest) Reset() {
+	*x = GetAdjustmentPolicyRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAdjustmentPolicyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAdjustmentPolicyRequest) ProtoMessage() {}
+
+func (x *GetAdjustmentPolicyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAdjustmentPolicyRequest.ProtoReflect.Descriptor instead.
+func (*GetAdjustmentPolicyRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *GetAdjustmentPolicyRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *GetAdjustmentPolicyRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+type SetAdjustmentPolicyRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	StockLocationID  string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID      string                 `protobuf:"bytes,3,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	OwnerStaffID     string                 `protobuf:"bytes,5,opt,name=ownerStaffID,proto3" json:"ownerStaffID,omitempty"`
+	VerificationID   string                 `protobuf:"bytes,6,opt,name=verificationID,proto3" json:"verificationID,omitempty"`
+	Inherit          bool                   `protobuf:"varint,7,opt,name=inherit,proto3" json:"inherit,omitempty"`
+	PerEventLimit    int64                  `protobuf:"varint,8,opt,name=perEventLimit,proto3" json:"perEventLimit,omitempty"`
+	DailyLimit       int64                  `protobuf:"varint,9,opt,name=dailyLimit,proto3" json:"dailyLimit,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SetAdjustmentPolicyRequest) Reset() {
+	*x = SetAdjustmentPolicyRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAdjustmentPolicyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAdjustmentPolicyRequest) ProtoMessage() {}
+
+func (x *SetAdjustmentPolicyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAdjustmentPolicyRequest.ProtoReflect.Descriptor instead.
+func (*SetAdjustmentPolicyRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *SetAdjustmentPolicyRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SetAdjustmentPolicyRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *SetAdjustmentPolicyRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *SetAdjustmentPolicyRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *SetAdjustmentPolicyRequest) GetOwnerStaffID() string {
+	if x != nil {
+		return x.OwnerStaffID
+	}
+	return ""
+}
+
+func (x *SetAdjustmentPolicyRequest) GetVerificationID() string {
+	if x != nil {
+		return x.VerificationID
+	}
+	return ""
+}
+
+func (x *SetAdjustmentPolicyRequest) GetInherit() bool {
+	if x != nil {
+		return x.Inherit
+	}
+	return false
+}
+
+func (x *SetAdjustmentPolicyRequest) GetPerEventLimit() int64 {
+	if x != nil {
+		return x.PerEventLimit
+	}
+	return 0
+}
+
+func (x *SetAdjustmentPolicyRequest) GetDailyLimit() int64 {
+	if x != nil {
+		return x.DailyLimit
+	}
+	return 0
+}
+
+type AdjustmentPolicyView struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID        string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID            string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit              string                 `protobuf:"bytes,3,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Revision               int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	OwnerStaffID           string                 `protobuf:"bytes,5,opt,name=ownerStaffID,proto3" json:"ownerStaffID,omitempty"`
+	VerificationID         string                 `protobuf:"bytes,6,opt,name=verificationID,proto3" json:"verificationID,omitempty"`
+	Inherit                bool                   `protobuf:"varint,7,opt,name=inherit,proto3" json:"inherit,omitempty"`
+	PerEventLimit          int64                  `protobuf:"varint,8,opt,name=perEventLimit,proto3" json:"perEventLimit,omitempty"`
+	DailyLimit             int64                  `protobuf:"varint,9,opt,name=dailyLimit,proto3" json:"dailyLimit,omitempty"`
+	PlatformPerEventLimit  int64                  `protobuf:"varint,10,opt,name=platformPerEventLimit,proto3" json:"platformPerEventLimit,omitempty"`
+	PlatformDailyLimit     int64                  `protobuf:"varint,11,opt,name=platformDailyLimit,proto3" json:"platformDailyLimit,omitempty"`
+	EffectivePerEventLimit int64                  `protobuf:"varint,12,opt,name=effectivePerEventLimit,proto3" json:"effectivePerEventLimit,omitempty"`
+	EffectiveDailyLimit    int64                  `protobuf:"varint,13,opt,name=effectiveDailyLimit,proto3" json:"effectiveDailyLimit,omitempty"`
+	DailyUsed              int64                  `protobuf:"varint,14,opt,name=dailyUsed,proto3" json:"dailyUsed,omitempty"`
+	BusinessDay            string                 `protobuf:"bytes,15,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *AdjustmentPolicyView) Reset() {
+	*x = AdjustmentPolicyView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdjustmentPolicyView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdjustmentPolicyView) ProtoMessage() {}
+
+func (x *AdjustmentPolicyView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AdjustmentPolicyView.ProtoReflect.Descriptor instead.
+func (*AdjustmentPolicyView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{101}
+}
+
+func (x *AdjustmentPolicyView) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *AdjustmentPolicyView) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *AdjustmentPolicyView) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *AdjustmentPolicyView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetOwnerStaffID() string {
+	if x != nil {
+		return x.OwnerStaffID
+	}
+	return ""
+}
+
+func (x *AdjustmentPolicyView) GetVerificationID() string {
+	if x != nil {
+		return x.VerificationID
+	}
+	return ""
+}
+
+func (x *AdjustmentPolicyView) GetInherit() bool {
+	if x != nil {
+		return x.Inherit
+	}
+	return false
+}
+
+func (x *AdjustmentPolicyView) GetPerEventLimit() int64 {
+	if x != nil {
+		return x.PerEventLimit
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetDailyLimit() int64 {
+	if x != nil {
+		return x.DailyLimit
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetPlatformPerEventLimit() int64 {
+	if x != nil {
+		return x.PlatformPerEventLimit
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetPlatformDailyLimit() int64 {
+	if x != nil {
+		return x.PlatformDailyLimit
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetEffectivePerEventLimit() int64 {
+	if x != nil {
+		return x.EffectivePerEventLimit
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetEffectiveDailyLimit() int64 {
+	if x != nil {
+		return x.EffectiveDailyLimit
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetDailyUsed() int64 {
+	if x != nil {
+		return x.DailyUsed
+	}
+	return 0
+}
+
+func (x *AdjustmentPolicyView) GetBusinessDay() string {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return ""
+}
+
+// 一笔调整绑定一个库存品的账面修订，按基础单位填报。
+// count 记录三个实盘分桶。damage 从良品转不良。scrap 将已报废实物从不良转出。
+type StockAdjustmentInput struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID  string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID      string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	EventID          string                 `protobuf:"bytes,4,opt,name=eventID,proto3" json:"eventID,omitempty"`
+	Kind             string                 `protobuf:"bytes,5,opt,name=kind,proto3" json:"kind,omitempty"`
+	ObservedAt       int64                  `protobuf:"varint,6,opt,name=observedAt,proto3" json:"observedAt,omitempty"`
+	Reason           string                 `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"`
+	GoodQty          int64                  `protobuf:"varint,8,opt,name=goodQty,proto3" json:"goodQty,omitempty"`
+	IsolatedQty      int64                  `protobuf:"varint,9,opt,name=isolatedQty,proto3" json:"isolatedQty,omitempty"`
+	DamagedQty       int64                  `protobuf:"varint,10,opt,name=damagedQty,proto3" json:"damagedQty,omitempty"`
+	Quantity         int64                  `protobuf:"varint,11,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	RequestOwner     bool                   `protobuf:"varint,12,opt,name=requestOwner,proto3" json:"requestOwner,omitempty"`
+	// 重盘引用待重盘申请。更正引用原已生效调整。重盘找回隔离短缺时可补填原调整单。
+	RecountOf    string `protobuf:"bytes,13,opt,name=recountOf,proto3" json:"recountOf,omitempty"`
+	CorrectionOf string `protobuf:"bytes,14,opt,name=correctionOf,proto3" json:"correctionOf,omitempty"`
+	// 盘点隔离量有差异时绑定原到货行 receipt 或退回实收行 returnReceipt。
+	IsolationType string `protobuf:"bytes,15,opt,name=isolationType,proto3" json:"isolationType,omitempty"`
+	IsolationID   string `protobuf:"bytes,16,opt,name=isolationID,proto3" json:"isolationID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAdjustmentInput) Reset() {
+	*x = StockAdjustmentInput{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAdjustmentInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAdjustmentInput) ProtoMessage() {}
+
+func (x *StockAdjustmentInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAdjustmentInput.ProtoReflect.Descriptor instead.
+func (*StockAdjustmentInput) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *StockAdjustmentInput) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *StockAdjustmentInput) GetEventID() string {
+	if x != nil {
+		return x.EventID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetObservedAt() int64 {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return 0
+}
+
+func (x *StockAdjustmentInput) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetGoodQty() int64 {
+	if x != nil {
+		return x.GoodQty
+	}
+	return 0
+}
+
+func (x *StockAdjustmentInput) GetIsolatedQty() int64 {
+	if x != nil {
+		return x.IsolatedQty
+	}
+	return 0
+}
+
+func (x *StockAdjustmentInput) GetDamagedQty() int64 {
+	if x != nil {
+		return x.DamagedQty
+	}
+	return 0
+}
+
+func (x *StockAdjustmentInput) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *StockAdjustmentInput) GetRequestOwner() bool {
+	if x != nil {
+		return x.RequestOwner
+	}
+	return false
+}
+
+func (x *StockAdjustmentInput) GetRecountOf() string {
+	if x != nil {
+		return x.RecountOf
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetCorrectionOf() string {
+	if x != nil {
+		return x.CorrectionOf
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetIsolationType() string {
+	if x != nil {
+		return x.IsolationType
+	}
+	return ""
+}
+
+func (x *StockAdjustmentInput) GetIsolationID() string {
+	if x != nil {
+		return x.IsolationID
+	}
+	return ""
+}
+
+type SubmitCountRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	CommandID     string                   `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Adjustment    *StockAdjustmentInput    `protobuf:"bytes,2,opt,name=adjustment,proto3" json:"adjustment,omitempty"`
+	Evidence      *StockEvidenceSubmission `protobuf:"bytes,3,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmitCountRequest) Reset() {
+	*x = SubmitCountRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[103]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitCountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitCountRequest) ProtoMessage() {}
+
+func (x *SubmitCountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[103]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitCountRequest.ProtoReflect.Descriptor instead.
+func (*SubmitCountRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{103}
+}
+
+func (x *SubmitCountRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SubmitCountRequest) GetAdjustment() *StockAdjustmentInput {
+	if x != nil {
+		return x.Adjustment
+	}
+	return nil
+}
+
+func (x *SubmitCountRequest) GetEvidence() *StockEvidenceSubmission {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+type ReportDamageRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	CommandID     string                   `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Adjustment    *StockAdjustmentInput    `protobuf:"bytes,2,opt,name=adjustment,proto3" json:"adjustment,omitempty"`
+	Evidence      *StockEvidenceSubmission `protobuf:"bytes,3,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportDamageRequest) Reset() {
+	*x = ReportDamageRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportDamageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportDamageRequest) ProtoMessage() {}
+
+func (x *ReportDamageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportDamageRequest.ProtoReflect.Descriptor instead.
+func (*ReportDamageRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{104}
+}
+
+func (x *ReportDamageRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReportDamageRequest) GetAdjustment() *StockAdjustmentInput {
+	if x != nil {
+		return x.Adjustment
+	}
+	return nil
+}
+
+func (x *ReportDamageRequest) GetEvidence() *StockEvidenceSubmission {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+type ReviewAdjustmentRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	StockLocationID  string                 `protobuf:"bytes,2,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	AdjustmentID     string                 `protobuf:"bytes,3,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	// approve 批准差额，reject 驳回并要求重盘。拒绝不直接撤销短缺。
+	Decision      string `protobuf:"bytes,5,opt,name=decision,proto3" json:"decision,omitempty"`
+	Reason        string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReviewAdjustmentRequest) Reset() {
+	*x = ReviewAdjustmentRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewAdjustmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewAdjustmentRequest) ProtoMessage() {}
+
+func (x *ReviewAdjustmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewAdjustmentRequest.ProtoReflect.Descriptor instead.
+func (*ReviewAdjustmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{105}
+}
+
+func (x *ReviewAdjustmentRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReviewAdjustmentRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ReviewAdjustmentRequest) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+func (x *ReviewAdjustmentRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReviewAdjustmentRequest) GetDecision() string {
+	if x != nil {
+		return x.Decision
+	}
+	return ""
+}
+
+func (x *ReviewAdjustmentRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type StockAdjustmentView struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	AdjustmentID string                 `protobuf:"bytes,1,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	Adjustment   *StockAdjustmentInput  `protobuf:"bytes,2,opt,name=adjustment,proto3" json:"adjustment,omitempty"`
+	StockUnit    string                 `protobuf:"bytes,3,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	Baseline     *StockAmounts          `protobuf:"bytes,4,opt,name=baseline,proto3" json:"baseline,omitempty"`
+	Delta        *StockAmounts          `protobuf:"bytes,5,opt,name=delta,proto3" json:"delta,omitempty"`
+	// pending 待复核、recount 待重盘、replaced 已重盘、applied 已记账、matched 账实相符。
+	State                  string `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	RestrictedQty          int64  `protobuf:"varint,7,opt,name=restrictedQty,proto3" json:"restrictedQty,omitempty"`
+	UsageQty               int64  `protobuf:"varint,8,opt,name=usageQty,proto3" json:"usageQty,omitempty"`
+	StaffID                string `protobuf:"bytes,9,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	RecordedAt             int64  `protobuf:"varint,10,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	Revision               int64  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
+	ReviewID               string `protobuf:"bytes,12,opt,name=reviewID,proto3" json:"reviewID,omitempty"`
+	ReviewerID             string `protobuf:"bytes,13,opt,name=reviewerID,proto3" json:"reviewerID,omitempty"`
+	Decision               string `protobuf:"bytes,14,opt,name=decision,proto3" json:"decision,omitempty"`
+	ReviewReason           string `protobuf:"bytes,15,opt,name=reviewReason,proto3" json:"reviewReason,omitempty"`
+	DecidedAt              int64  `protobuf:"varint,16,opt,name=decidedAt,proto3" json:"decidedAt,omitempty"`
+	BusinessDay            string `protobuf:"bytes,17,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	BalanceRevision        int64  `protobuf:"varint,18,opt,name=balanceRevision,proto3" json:"balanceRevision,omitempty"`
+	ReplacedBy             string `protobuf:"bytes,19,opt,name=replacedBy,proto3" json:"replacedBy,omitempty"`
+	EventUsed              int64  `protobuf:"varint,20,opt,name=eventUsed,proto3" json:"eventUsed,omitempty"`
+	DailyUsed              int64  `protobuf:"varint,21,opt,name=dailyUsed,proto3" json:"dailyUsed,omitempty"`
+	EffectivePerEventLimit int64  `protobuf:"varint,22,opt,name=effectivePerEventLimit,proto3" json:"effectivePerEventLimit,omitempty"`
+	EffectiveDailyLimit    int64  `protobuf:"varint,23,opt,name=effectiveDailyLimit,proto3" json:"effectiveDailyLimit,omitempty"`
+	PolicyRevision         int64  `protobuf:"varint,24,opt,name=policyRevision,proto3" json:"policyRevision,omitempty"`
+	// 仅本次员工拥有复核权、待审且满足分人条件时为真。最终提交重验。
+	CanReview     bool `protobuf:"varint,25,opt,name=canReview,proto3" json:"canReview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAdjustmentView) Reset() {
+	*x = StockAdjustmentView{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAdjustmentView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAdjustmentView) ProtoMessage() {}
+
+func (x *StockAdjustmentView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAdjustmentView.ProtoReflect.Descriptor instead.
+func (*StockAdjustmentView) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *StockAdjustmentView) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetAdjustment() *StockAdjustmentInput {
+	if x != nil {
+		return x.Adjustment
+	}
+	return nil
+}
+
+func (x *StockAdjustmentView) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetBaseline() *StockAmounts {
+	if x != nil {
+		return x.Baseline
+	}
+	return nil
+}
+
+func (x *StockAdjustmentView) GetDelta() *StockAmounts {
+	if x != nil {
+		return x.Delta
+	}
+	return nil
+}
+
+func (x *StockAdjustmentView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetRestrictedQty() int64 {
+	if x != nil {
+		return x.RestrictedQty
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetUsageQty() int64 {
+	if x != nil {
+		return x.UsageQty
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetReviewID() string {
+	if x != nil {
+		return x.ReviewID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetReviewerID() string {
+	if x != nil {
+		return x.ReviewerID
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetDecision() string {
+	if x != nil {
+		return x.Decision
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetReviewReason() string {
+	if x != nil {
+		return x.ReviewReason
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetDecidedAt() int64 {
+	if x != nil {
+		return x.DecidedAt
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetBusinessDay() string {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetBalanceRevision() int64 {
+	if x != nil {
+		return x.BalanceRevision
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetReplacedBy() string {
+	if x != nil {
+		return x.ReplacedBy
+	}
+	return ""
+}
+
+func (x *StockAdjustmentView) GetEventUsed() int64 {
+	if x != nil {
+		return x.EventUsed
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetDailyUsed() int64 {
+	if x != nil {
+		return x.DailyUsed
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetEffectivePerEventLimit() int64 {
+	if x != nil {
+		return x.EffectivePerEventLimit
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetEffectiveDailyLimit() int64 {
+	if x != nil {
+		return x.EffectiveDailyLimit
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetPolicyRevision() int64 {
+	if x != nil {
+		return x.PolicyRevision
+	}
+	return 0
+}
+
+func (x *StockAdjustmentView) GetCanReview() bool {
+	if x != nil {
+		return x.CanReview
+	}
+	return false
+}
+
+type ListAdjustmentsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	PendingOnly     bool                   `protobuf:"varint,3,opt,name=pendingOnly,proto3" json:"pendingOnly,omitempty"`
+	Cursor          string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize        int32                  `protobuf:"varint,5,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListAdjustmentsRequest) Reset() {
+	*x = ListAdjustmentsRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAdjustmentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAdjustmentsRequest) ProtoMessage() {}
+
+func (x *ListAdjustmentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAdjustmentsRequest.ProtoReflect.Descriptor instead.
+func (*ListAdjustmentsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *ListAdjustmentsRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ListAdjustmentsRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ListAdjustmentsRequest) GetPendingOnly() bool {
+	if x != nil {
+		return x.PendingOnly
+	}
+	return false
+}
+
+func (x *ListAdjustmentsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListAdjustmentsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type StockAdjustmentPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*StockAdjustmentView `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockAdjustmentPage) Reset() {
+	*x = StockAdjustmentPage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockAdjustmentPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockAdjustmentPage) ProtoMessage() {}
+
+func (x *StockAdjustmentPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockAdjustmentPage.ProtoReflect.Descriptor instead.
+func (*StockAdjustmentPage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *StockAdjustmentPage) GetData() []*StockAdjustmentView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StockAdjustmentPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type GetAdjustmentRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	AdjustmentID    string                 `protobuf:"bytes,2,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetAdjustmentRequest) Reset() {
+	*x = GetAdjustmentRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAdjustmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAdjustmentRequest) ProtoMessage() {}
+
+func (x *GetAdjustmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAdjustmentRequest.ProtoReflect.Descriptor instead.
+func (*GetAdjustmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *GetAdjustmentRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *GetAdjustmentRequest) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+// 仅包含已获权的库点数据。最多 5000 行，超过时缩小筛选范围。
+type ExportAdjustmentsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	FromDay         string                 `protobuf:"bytes,3,opt,name=fromDay,proto3" json:"fromDay,omitempty"`
+	ThroughDay      string                 `protobuf:"bytes,4,opt,name=throughDay,proto3" json:"throughDay,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ExportAdjustmentsRequest) Reset() {
+	*x = ExportAdjustmentsRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[110]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExportAdjustmentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportAdjustmentsRequest) ProtoMessage() {}
+
+func (x *ExportAdjustmentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[110]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExportAdjustmentsRequest.ProtoReflect.Descriptor instead.
+func (*ExportAdjustmentsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{110}
+}
+
+func (x *ExportAdjustmentsRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ExportAdjustmentsRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ExportAdjustmentsRequest) GetFromDay() string {
+	if x != nil {
+		return x.FromDay
+	}
+	return ""
+}
+
+func (x *ExportAdjustmentsRequest) GetThroughDay() string {
+	if x != nil {
+		return x.ThroughDay
+	}
+	return ""
+}
+
+type AdjustmentExport struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Csv           string                 `protobuf:"bytes,1,opt,name=csv,proto3" json:"csv,omitempty"`
+	RowCount      int32                  `protobuf:"varint,2,opt,name=rowCount,proto3" json:"rowCount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AdjustmentExport) Reset() {
+	*x = AdjustmentExport{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[111]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdjustmentExport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdjustmentExport) ProtoMessage() {}
+
+func (x *AdjustmentExport) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[111]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AdjustmentExport.ProtoReflect.Descriptor instead.
+func (*AdjustmentExport) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{111}
+}
+
+func (x *AdjustmentExport) GetCsv() string {
+	if x != nil {
+		return x.Csv
+	}
+	return ""
+}
+
+func (x *AdjustmentExport) GetRowCount() int32 {
+	if x != nil {
+		return x.RowCount
+	}
+	return 0
+}
+
+// 按获权库点和库存品提供尚未释放或出库的分配，不扩展买方资料。
+type ListReservationsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StockLocationID string                 `protobuf:"bytes,1,opt,name=stockLocationID,proto3" json:"stockLocationID,omitempty"`
+	StockItemID     string                 `protobuf:"bytes,2,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	Cursor          string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize        int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListReservationsRequest) Reset() {
+	*x = ListReservationsRequest{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReservationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReservationsRequest) ProtoMessage() {}
+
+func (x *ListReservationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReservationsRequest.ProtoReflect.Descriptor instead.
+func (*ListReservationsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{112}
+}
+
+func (x *ListReservationsRequest) GetStockLocationID() string {
+	if x != nil {
+		return x.StockLocationID
+	}
+	return ""
+}
+
+func (x *ListReservationsRequest) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *ListReservationsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListReservationsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type OutstandingAllocation struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrderID        string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	OrderLineID    string                 `protobuf:"bytes,2,opt,name=orderLineID,proto3" json:"orderLineID,omitempty"`
+	ReservationKey string                 `protobuf:"bytes,3,opt,name=reservationKey,proto3" json:"reservationKey,omitempty"`
+	AllocationID   string                 `protobuf:"bytes,4,opt,name=allocationID,proto3" json:"allocationID,omitempty"`
+	StockItemID    string                 `protobuf:"bytes,5,opt,name=stockItemID,proto3" json:"stockItemID,omitempty"`
+	StockUnit      string                 `protobuf:"bytes,6,opt,name=stockUnit,proto3" json:"stockUnit,omitempty"`
+	HeldQty        int64                  `protobuf:"varint,7,opt,name=heldQty,proto3" json:"heldQty,omitempty"`
+	CommittedQty   int64                  `protobuf:"varint,8,opt,name=committedQty,proto3" json:"committedQty,omitempty"`
+	BlockedQty     int64                  `protobuf:"varint,9,opt,name=blockedQty,proto3" json:"blockedQty,omitempty"`
+	NeedsReview    bool                   `protobuf:"varint,10,opt,name=needsReview,proto3" json:"needsReview,omitempty"`
+	CheckAt        int64                  `protobuf:"varint,11,opt,name=checkAt,proto3" json:"checkAt,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *OutstandingAllocation) Reset() {
+	*x = OutstandingAllocation{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OutstandingAllocation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OutstandingAllocation) ProtoMessage() {}
+
+func (x *OutstandingAllocation) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OutstandingAllocation.ProtoReflect.Descriptor instead.
+func (*OutstandingAllocation) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *OutstandingAllocation) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *OutstandingAllocation) GetOrderLineID() string {
+	if x != nil {
+		return x.OrderLineID
+	}
+	return ""
+}
+
+func (x *OutstandingAllocation) GetReservationKey() string {
+	if x != nil {
+		return x.ReservationKey
+	}
+	return ""
+}
+
+func (x *OutstandingAllocation) GetAllocationID() string {
+	if x != nil {
+		return x.AllocationID
+	}
+	return ""
+}
+
+func (x *OutstandingAllocation) GetStockItemID() string {
+	if x != nil {
+		return x.StockItemID
+	}
+	return ""
+}
+
+func (x *OutstandingAllocation) GetStockUnit() string {
+	if x != nil {
+		return x.StockUnit
+	}
+	return ""
+}
+
+func (x *OutstandingAllocation) GetHeldQty() int64 {
+	if x != nil {
+		return x.HeldQty
+	}
+	return 0
+}
+
+func (x *OutstandingAllocation) GetCommittedQty() int64 {
+	if x != nil {
+		return x.CommittedQty
+	}
+	return 0
+}
+
+func (x *OutstandingAllocation) GetBlockedQty() int64 {
+	if x != nil {
+		return x.BlockedQty
+	}
+	return 0
+}
+
+func (x *OutstandingAllocation) GetNeedsReview() bool {
+	if x != nil {
+		return x.NeedsReview
+	}
+	return false
+}
+
+func (x *OutstandingAllocation) GetCheckAt() int64 {
+	if x != nil {
+		return x.CheckAt
+	}
+	return 0
+}
+
+type OutstandingPage struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*OutstandingAllocation `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                   `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OutstandingPage) Reset() {
+	*x = OutstandingPage{}
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[114]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OutstandingPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OutstandingPage) ProtoMessage() {}
+
+func (x *OutstandingPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_inventory_v1_plus_message_proto_msgTypes[114]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OutstandingPage.ProtoReflect.Descriptor instead.
+func (*OutstandingPage) Descriptor() ([]byte, []int) {
+	return file_shared_inventory_v1_plus_message_proto_rawDescGZIP(), []int{114}
+}
+
+func (x *OutstandingPage) GetData() []*OutstandingAllocation {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *OutstandingPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
 var File_shared_inventory_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
@@ -8126,13 +9635,13 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2$.api.shared.inventory.StockGrantViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xda\x02\n" +
+	"nextCursor\"\xf9\x02\n" +
 	"\x15SaveStockGrantRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12F\n" +
 	"\x0fstockLocationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x126\n" +
-	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12Y\n" +
+	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12x\n" +
 	"\n" +
-	"operations\x18\x04 \x03(\tB9\xbaH6\x92\x013\x10\x05\x18\x01\"-r+R\x04readR\tconfigureR\x06supplyR\areceiveR\ainspectR\n" +
+	"operations\x18\x04 \x03(\tBX\xbaHU\x92\x01R\x10\t\x18\x01\"LrJR\x04readR\tconfigureR\x06supplyR\areceiveR\ainspectR\x05countR\x06damageR\x06reviewR\x06exportR\n" +
 	"operations\x123\n" +
 	"\x10expectedRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\"\x8d\x03\n" +
 	"\x11SupplyBindingView\x12(\n" +
@@ -8216,7 +9725,7 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"damagedQty\x18\x06 \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\n" +
 	"damagedQty\x120\n" +
-	"\vsentBackQty\x18\a \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\vsentBackQty\"\xf7\x02\n" +
+	"\vsentBackQty\x18\a \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\vsentBackQty\"\xc3\x03\n" +
 	"\x1bPrepareStockEvidenceRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12A\n" +
 	"\areceipt\x18\x02 \x01(\v2'.api.shared.inventory.StockReceiptInputR\areceipt\x12L\n" +
@@ -8224,11 +9733,15 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"inspection\x18\x03 \x01(\v2,.api.shared.inventory.ReceiptInspectionInputR\n" +
 	"inspection\x12;\n" +
 	"\x04file\x18\x04 \x01(\v2'.api.shared.inventory.StockEvidenceFileR\x04file\x12W\n" +
-	"\x10returnInspection\x18\x05 \x01(\v2+.api.shared.inventory.ReturnInspectionInputR\x10returnInspection\"\xf5\x01\n" +
+	"\x10returnInspection\x18\x05 \x01(\v2+.api.shared.inventory.ReturnInspectionInputR\x10returnInspection\x12J\n" +
+	"\n" +
+	"adjustment\x18\x06 \x01(\v2*.api.shared.inventory.StockAdjustmentInputR\n" +
+	"adjustment\"\x81\x02\n" +
 	"\x1bPreviewStockEvidenceRequest\x12F\n" +
-	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12P\n" +
-	"\fdocumentType\x18\x02 \x01(\tB,\xbaH)r'R\areceiptR\n" +
-	"inspectionR\x10returnInspectionR\fdocumentType\x12<\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12\\\n" +
+	"\fdocumentType\x18\x02 \x01(\tB8\xbaH5r3R\areceiptR\n" +
+	"inspectionR\x10returnInspectionR\n" +
+	"adjustmentR\fdocumentType\x12<\n" +
 	"\n" +
 	"documentID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\n" +
 	"documentID\"\xd6\x01\n" +
@@ -8241,7 +9754,7 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"inspection\x18\x02 \x01(\v2,.api.shared.inventory.ReceiptInspectionInputR\n" +
 	"inspection\x12I\n" +
-	"\bevidence\x18\x03 \x01(\v2-.api.shared.inventory.StockEvidenceSubmissionR\bevidence\"\xbc\x04\n" +
+	"\bevidence\x18\x03 \x01(\v2-.api.shared.inventory.StockEvidenceSubmissionR\bevidence\"\xd6\x04\n" +
 	"\x10StockReceiptView\x12\x1c\n" +
 	"\treceiptID\x18\x01 \x01(\tR\treceiptID\x12(\n" +
 	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
@@ -8268,7 +9781,8 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\astaffID\x18\x10 \x01(\tR\astaffID\x12\x1e\n" +
 	"\n" +
 	"recordedAt\x18\x11 \x01(\x03R\n" +
-	"recordedAt\"\x88\x02\n" +
+	"recordedAt\x12\x18\n" +
+	"\alostQty\x18\x12 \x01(\x03R\alostQty\"\x88\x02\n" +
 	"\x13ListReceiptsRequest\x12F\n" +
 	"\x0fstockLocationID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0fstockLocationID\x12>\n" +
 	"\vstockItemID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,63}$R\vstockItemID\x12 \n" +
@@ -8708,7 +10222,7 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\texcessQty\x18\t \x01(\x03R\texcessQty\x12\x1a\n" +
 	"\bwrongQty\x18\n" +
 	" \x01(\x03R\bwrongQty\x12$\n" +
-	"\rdiscrepancyID\x18\v \x01(\tR\rdiscrepancyID\"\xa1\x06\n" +
+	"\rdiscrepancyID\x18\v \x01(\tR\rdiscrepancyID\"\xbb\x06\n" +
 	"\n" +
 	"ReturnView\x12\x1a\n" +
 	"\breturnID\x18\x01 \x01(\tR\breturnID\x12(\n" +
@@ -8740,7 +10254,8 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\x16 \x01(\x03R\brevision\x12\x1e\n" +
 	"\n" +
 	"recordedAt\x18\x17 \x01(\x03R\n" +
-	"recordedAt\"\x81\x03\n" +
+	"recordedAt\x12\x18\n" +
+	"\alostQty\x18\x18 \x01(\x03R\alostQty\"\x9b\x03\n" +
 	"\x11ReturnReceiptView\x12\x1c\n" +
 	"\treceiptID\x18\x01 \x01(\tR\treceiptID\x12\x1e\n" +
 	"\n" +
@@ -8761,7 +10276,8 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\x03R\x10inspectedDamaged\x12\x1e\n" +
 	"\n" +
 	"recordedAt\x18\v \x01(\x03R\n" +
-	"recordedAt\"\x8f\x01\n" +
+	"recordedAt\x12\x18\n" +
+	"\alostQty\x18\f \x01(\x03R\alostQty\"\x8f\x01\n" +
 	"\x0eReturnProgress\x12:\n" +
 	"\asummary\x18\x01 \x01(\v2 .api.shared.inventory.ReturnViewR\asummary\x12A\n" +
 	"\areceipt\x18\x02 \x01(\v2'.api.shared.inventory.ReturnReceiptViewR\areceipt\"R\n" +
@@ -8839,7 +10355,166 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\breceipts\x18\x02 \x03(\v2'.api.shared.inventory.ReturnReceiptViewR\breceipts\x12L\n" +
 	"\vinspections\x18\x03 \x03(\v2*.api.shared.inventory.ReturnInspectionViewR\vinspections\x12,\n" +
 	"\x11nextReceiptCursor\x18\x04 \x01(\tR\x11nextReceiptCursor\x122\n" +
-	"\x14nextInspectionCursor\x18\x05 \x01(\tR\x14nextInspectionCursorBW\n" +
+	"\x14nextInspectionCursor\x18\x05 \x01(\tR\x14nextInspectionCursor\"h\n" +
+	"\x1aGetAdjustmentPolicyRequest\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\"\xde\x02\n" +
+	"\x1aSetAdjustmentPolicyRequest\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x03 \x01(\tR\vstockItemID\x12*\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03R\x10expectedRevision\x12\"\n" +
+	"\fownerStaffID\x18\x05 \x01(\tR\fownerStaffID\x12&\n" +
+	"\x0everificationID\x18\x06 \x01(\tR\x0everificationID\x12\x18\n" +
+	"\ainherit\x18\a \x01(\bR\ainherit\x12$\n" +
+	"\rperEventLimit\x18\b \x01(\x03R\rperEventLimit\x12\x1e\n" +
+	"\n" +
+	"dailyLimit\x18\t \x01(\x03R\n" +
+	"dailyLimit\"\xd8\x04\n" +
+	"\x14AdjustmentPolicyView\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x03 \x01(\tR\tstockUnit\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12\"\n" +
+	"\fownerStaffID\x18\x05 \x01(\tR\fownerStaffID\x12&\n" +
+	"\x0everificationID\x18\x06 \x01(\tR\x0everificationID\x12\x18\n" +
+	"\ainherit\x18\a \x01(\bR\ainherit\x12$\n" +
+	"\rperEventLimit\x18\b \x01(\x03R\rperEventLimit\x12\x1e\n" +
+	"\n" +
+	"dailyLimit\x18\t \x01(\x03R\n" +
+	"dailyLimit\x124\n" +
+	"\x15platformPerEventLimit\x18\n" +
+	" \x01(\x03R\x15platformPerEventLimit\x12.\n" +
+	"\x12platformDailyLimit\x18\v \x01(\x03R\x12platformDailyLimit\x126\n" +
+	"\x16effectivePerEventLimit\x18\f \x01(\x03R\x16effectivePerEventLimit\x120\n" +
+	"\x13effectiveDailyLimit\x18\r \x01(\x03R\x13effectiveDailyLimit\x12\x1c\n" +
+	"\tdailyUsed\x18\x0e \x01(\x03R\tdailyUsed\x12 \n" +
+	"\vbusinessDay\x18\x0f \x01(\tR\vbusinessDay\"\x9a\x04\n" +
+	"\x14StockAdjustmentInput\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\x12*\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03R\x10expectedRevision\x12\x18\n" +
+	"\aeventID\x18\x04 \x01(\tR\aeventID\x12\x12\n" +
+	"\x04kind\x18\x05 \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"observedAt\x18\x06 \x01(\x03R\n" +
+	"observedAt\x12\x16\n" +
+	"\x06reason\x18\a \x01(\tR\x06reason\x12\x18\n" +
+	"\agoodQty\x18\b \x01(\x03R\agoodQty\x12 \n" +
+	"\visolatedQty\x18\t \x01(\x03R\visolatedQty\x12\x1e\n" +
+	"\n" +
+	"damagedQty\x18\n" +
+	" \x01(\x03R\n" +
+	"damagedQty\x12\x1a\n" +
+	"\bquantity\x18\v \x01(\x03R\bquantity\x12\"\n" +
+	"\frequestOwner\x18\f \x01(\bR\frequestOwner\x12\x1c\n" +
+	"\trecountOf\x18\r \x01(\tR\trecountOf\x12\"\n" +
+	"\fcorrectionOf\x18\x0e \x01(\tR\fcorrectionOf\x12$\n" +
+	"\risolationType\x18\x0f \x01(\tR\risolationType\x12 \n" +
+	"\visolationID\x18\x10 \x01(\tR\visolationID\"\xc9\x01\n" +
+	"\x12SubmitCountRequest\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12J\n" +
+	"\n" +
+	"adjustment\x18\x02 \x01(\v2*.api.shared.inventory.StockAdjustmentInputR\n" +
+	"adjustment\x12I\n" +
+	"\bevidence\x18\x03 \x01(\v2-.api.shared.inventory.StockEvidenceSubmissionR\bevidence\"\xca\x01\n" +
+	"\x13ReportDamageRequest\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12J\n" +
+	"\n" +
+	"adjustment\x18\x02 \x01(\v2*.api.shared.inventory.StockAdjustmentInputR\n" +
+	"adjustment\x12I\n" +
+	"\bevidence\x18\x03 \x01(\v2-.api.shared.inventory.StockEvidenceSubmissionR\bevidence\"\xe5\x01\n" +
+	"\x17ReviewAdjustmentRequest\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12(\n" +
+	"\x0fstockLocationID\x18\x02 \x01(\tR\x0fstockLocationID\x12\"\n" +
+	"\fadjustmentID\x18\x03 \x01(\tR\fadjustmentID\x12*\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03R\x10expectedRevision\x12\x1a\n" +
+	"\bdecision\x18\x05 \x01(\tR\bdecision\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\"\xbd\a\n" +
+	"\x13StockAdjustmentView\x12\"\n" +
+	"\fadjustmentID\x18\x01 \x01(\tR\fadjustmentID\x12J\n" +
+	"\n" +
+	"adjustment\x18\x02 \x01(\v2*.api.shared.inventory.StockAdjustmentInputR\n" +
+	"adjustment\x12\x1c\n" +
+	"\tstockUnit\x18\x03 \x01(\tR\tstockUnit\x12>\n" +
+	"\bbaseline\x18\x04 \x01(\v2\".api.shared.inventory.StockAmountsR\bbaseline\x128\n" +
+	"\x05delta\x18\x05 \x01(\v2\".api.shared.inventory.StockAmountsR\x05delta\x12\x14\n" +
+	"\x05state\x18\x06 \x01(\tR\x05state\x12$\n" +
+	"\rrestrictedQty\x18\a \x01(\x03R\rrestrictedQty\x12\x1a\n" +
+	"\busageQty\x18\b \x01(\x03R\busageQty\x12\x18\n" +
+	"\astaffID\x18\t \x01(\tR\astaffID\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\n" +
+	" \x01(\x03R\n" +
+	"recordedAt\x12\x1a\n" +
+	"\brevision\x18\v \x01(\x03R\brevision\x12\x1a\n" +
+	"\breviewID\x18\f \x01(\tR\breviewID\x12\x1e\n" +
+	"\n" +
+	"reviewerID\x18\r \x01(\tR\n" +
+	"reviewerID\x12\x1a\n" +
+	"\bdecision\x18\x0e \x01(\tR\bdecision\x12\"\n" +
+	"\freviewReason\x18\x0f \x01(\tR\freviewReason\x12\x1c\n" +
+	"\tdecidedAt\x18\x10 \x01(\x03R\tdecidedAt\x12 \n" +
+	"\vbusinessDay\x18\x11 \x01(\tR\vbusinessDay\x12(\n" +
+	"\x0fbalanceRevision\x18\x12 \x01(\x03R\x0fbalanceRevision\x12\x1e\n" +
+	"\n" +
+	"replacedBy\x18\x13 \x01(\tR\n" +
+	"replacedBy\x12\x1c\n" +
+	"\teventUsed\x18\x14 \x01(\x03R\teventUsed\x12\x1c\n" +
+	"\tdailyUsed\x18\x15 \x01(\x03R\tdailyUsed\x126\n" +
+	"\x16effectivePerEventLimit\x18\x16 \x01(\x03R\x16effectivePerEventLimit\x120\n" +
+	"\x13effectiveDailyLimit\x18\x17 \x01(\x03R\x13effectiveDailyLimit\x12&\n" +
+	"\x0epolicyRevision\x18\x18 \x01(\x03R\x0epolicyRevision\x12\x1c\n" +
+	"\tcanReview\x18\x19 \x01(\bR\tcanReview\"\xba\x01\n" +
+	"\x16ListAdjustmentsRequest\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\x12 \n" +
+	"\vpendingOnly\x18\x03 \x01(\bR\vpendingOnly\x12\x16\n" +
+	"\x06cursor\x18\x04 \x01(\tR\x06cursor\x12\x1a\n" +
+	"\bpageSize\x18\x05 \x01(\x05R\bpageSize\"t\n" +
+	"\x13StockAdjustmentPage\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.inventory.StockAdjustmentViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"d\n" +
+	"\x14GetAdjustmentRequest\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12\"\n" +
+	"\fadjustmentID\x18\x02 \x01(\tR\fadjustmentID\"\xa0\x01\n" +
+	"\x18ExportAdjustmentsRequest\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\x12\x18\n" +
+	"\afromDay\x18\x03 \x01(\tR\afromDay\x12\x1e\n" +
+	"\n" +
+	"throughDay\x18\x04 \x01(\tR\n" +
+	"throughDay\"@\n" +
+	"\x10AdjustmentExport\x12\x10\n" +
+	"\x03csv\x18\x01 \x01(\tR\x03csv\x12\x1a\n" +
+	"\browCount\x18\x02 \x01(\x05R\browCount\"\x99\x01\n" +
+	"\x17ListReservationsRequest\x12(\n" +
+	"\x0fstockLocationID\x18\x01 \x01(\tR\x0fstockLocationID\x12 \n" +
+	"\vstockItemID\x18\x02 \x01(\tR\vstockItemID\x12\x16\n" +
+	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\"\xf9\x02\n" +
+	"\x15OutstandingAllocation\x12\x18\n" +
+	"\aorderID\x18\x01 \x01(\tR\aorderID\x12 \n" +
+	"\vorderLineID\x18\x02 \x01(\tR\vorderLineID\x12&\n" +
+	"\x0ereservationKey\x18\x03 \x01(\tR\x0ereservationKey\x12\"\n" +
+	"\fallocationID\x18\x04 \x01(\tR\fallocationID\x12 \n" +
+	"\vstockItemID\x18\x05 \x01(\tR\vstockItemID\x12\x1c\n" +
+	"\tstockUnit\x18\x06 \x01(\tR\tstockUnit\x12\x18\n" +
+	"\aheldQty\x18\a \x01(\x03R\aheldQty\x12\"\n" +
+	"\fcommittedQty\x18\b \x01(\x03R\fcommittedQty\x12\x1e\n" +
+	"\n" +
+	"blockedQty\x18\t \x01(\x03R\n" +
+	"blockedQty\x12 \n" +
+	"\vneedsReview\x18\n" +
+	" \x01(\bR\vneedsReview\x12\x18\n" +
+	"\acheckAt\x18\v \x01(\x03R\acheckAt\"r\n" +
+	"\x0fOutstandingPage\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.shared.inventory.OutstandingAllocationR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursorBW\n" +
 	"\x14api.shared.inventoryP\x01Z=github.com/zhixingdx/public/api/shared/inventory/v1;inventoryb\x06proto3"
 
 var (
@@ -8854,7 +10529,7 @@ func file_shared_inventory_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_inventory_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_inventory_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 99)
+var file_shared_inventory_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 115)
 var file_shared_inventory_v1_plus_message_proto_goTypes = []any{
 	(*StockResult)(nil),                   // 0: api.shared.inventory.StockResult
 	(*StockItemView)(nil),                 // 1: api.shared.inventory.StockItemView
@@ -8955,91 +10630,117 @@ var file_shared_inventory_v1_plus_message_proto_goTypes = []any{
 	(*ReturnPage)(nil),                    // 96: api.shared.inventory.ReturnPage
 	(*GetReturnRequest)(nil),              // 97: api.shared.inventory.GetReturnRequest
 	(*ReturnDetail)(nil),                  // 98: api.shared.inventory.ReturnDetail
+	(*GetAdjustmentPolicyRequest)(nil),    // 99: api.shared.inventory.GetAdjustmentPolicyRequest
+	(*SetAdjustmentPolicyRequest)(nil),    // 100: api.shared.inventory.SetAdjustmentPolicyRequest
+	(*AdjustmentPolicyView)(nil),          // 101: api.shared.inventory.AdjustmentPolicyView
+	(*StockAdjustmentInput)(nil),          // 102: api.shared.inventory.StockAdjustmentInput
+	(*SubmitCountRequest)(nil),            // 103: api.shared.inventory.SubmitCountRequest
+	(*ReportDamageRequest)(nil),           // 104: api.shared.inventory.ReportDamageRequest
+	(*ReviewAdjustmentRequest)(nil),       // 105: api.shared.inventory.ReviewAdjustmentRequest
+	(*StockAdjustmentView)(nil),           // 106: api.shared.inventory.StockAdjustmentView
+	(*ListAdjustmentsRequest)(nil),        // 107: api.shared.inventory.ListAdjustmentsRequest
+	(*StockAdjustmentPage)(nil),           // 108: api.shared.inventory.StockAdjustmentPage
+	(*GetAdjustmentRequest)(nil),          // 109: api.shared.inventory.GetAdjustmentRequest
+	(*ExportAdjustmentsRequest)(nil),      // 110: api.shared.inventory.ExportAdjustmentsRequest
+	(*AdjustmentExport)(nil),              // 111: api.shared.inventory.AdjustmentExport
+	(*ListReservationsRequest)(nil),       // 112: api.shared.inventory.ListReservationsRequest
+	(*OutstandingAllocation)(nil),         // 113: api.shared.inventory.OutstandingAllocation
+	(*OutstandingPage)(nil),               // 114: api.shared.inventory.OutstandingPage
 }
 var file_shared_inventory_v1_plus_message_proto_depIdxs = []int32{
-	1,  // 0: api.shared.inventory.StockItemPage.data:type_name -> api.shared.inventory.StockItemView
-	5,  // 1: api.shared.inventory.SupplyOptionPage.data:type_name -> api.shared.inventory.SupplyOption
-	9,  // 2: api.shared.inventory.StockLocationPage.data:type_name -> api.shared.inventory.StockLocationView
-	14, // 3: api.shared.inventory.StockGrantPage.data:type_name -> api.shared.inventory.StockGrantView
-	18, // 4: api.shared.inventory.SupplyBindingPage.data:type_name -> api.shared.inventory.SupplyBindingView
-	22, // 5: api.shared.inventory.StockEvidenceSubmission.file:type_name -> api.shared.inventory.StockEvidenceFile
-	26, // 6: api.shared.inventory.PrepareStockEvidenceRequest.receipt:type_name -> api.shared.inventory.StockReceiptInput
-	27, // 7: api.shared.inventory.PrepareStockEvidenceRequest.inspection:type_name -> api.shared.inventory.ReceiptInspectionInput
-	22, // 8: api.shared.inventory.PrepareStockEvidenceRequest.file:type_name -> api.shared.inventory.StockEvidenceFile
-	92, // 9: api.shared.inventory.PrepareStockEvidenceRequest.returnInspection:type_name -> api.shared.inventory.ReturnInspectionInput
-	26, // 10: api.shared.inventory.ReceiveStockRequest.receipt:type_name -> api.shared.inventory.StockReceiptInput
-	23, // 11: api.shared.inventory.ReceiveStockRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
-	27, // 12: api.shared.inventory.InspectReceiptRequest.inspection:type_name -> api.shared.inventory.ReceiptInspectionInput
-	23, // 13: api.shared.inventory.InspectReceiptRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
-	32, // 14: api.shared.inventory.StockReceiptPage.data:type_name -> api.shared.inventory.StockReceiptView
-	35, // 15: api.shared.inventory.ReceiptInspectionPage.data:type_name -> api.shared.inventory.ReceiptInspectionView
-	38, // 16: api.shared.inventory.StockBalanceView.amounts:type_name -> api.shared.inventory.StockAmounts
-	39, // 17: api.shared.inventory.StockBalancePage.data:type_name -> api.shared.inventory.StockBalanceView
-	38, // 18: api.shared.inventory.StockMovementView.delta:type_name -> api.shared.inventory.StockAmounts
-	38, // 19: api.shared.inventory.StockMovementView.after:type_name -> api.shared.inventory.StockAmounts
-	45, // 20: api.shared.inventory.StockMovementPage.data:type_name -> api.shared.inventory.StockMovementView
-	38, // 21: api.shared.inventory.StockDayCheck.opening:type_name -> api.shared.inventory.StockAmounts
-	38, // 22: api.shared.inventory.StockDayCheck.change:type_name -> api.shared.inventory.StockAmounts
-	38, // 23: api.shared.inventory.StockDayCheck.closing:type_name -> api.shared.inventory.StockAmounts
-	51, // 24: api.shared.inventory.ShopAvailabilityPage.points:type_name -> api.shared.inventory.ShopStockPoint
-	52, // 25: api.shared.inventory.ShopAvailabilityPage.data:type_name -> api.shared.inventory.ShopStockView
-	55, // 26: api.shared.inventory.GetAvailabilityRequest.destination:type_name -> api.shared.inventory.StockDestination
-	54, // 27: api.shared.inventory.GetAvailabilityRequest.lines:type_name -> api.shared.inventory.StockDemand
-	56, // 28: api.shared.inventory.GetAvailabilityReply.route:type_name -> api.shared.inventory.StockSupplyRoute
-	57, // 29: api.shared.inventory.GetAvailabilityReply.needs:type_name -> api.shared.inventory.StockNeed
-	55, // 30: api.shared.inventory.ReservationSource.destination:type_name -> api.shared.inventory.StockDestination
-	60, // 31: api.shared.inventory.ReserveRequest.source:type_name -> api.shared.inventory.ReservationSource
-	56, // 32: api.shared.inventory.ReserveRequest.route:type_name -> api.shared.inventory.StockSupplyRoute
-	54, // 33: api.shared.inventory.ReserveRequest.lines:type_name -> api.shared.inventory.StockDemand
-	62, // 34: api.shared.inventory.StockShares.data:type_name -> api.shared.inventory.StockShare
-	54, // 35: api.shared.inventory.AllocationView.demand:type_name -> api.shared.inventory.StockDemand
-	62, // 36: api.shared.inventory.AllocationView.shares:type_name -> api.shared.inventory.StockShare
-	60, // 37: api.shared.inventory.ReservationView.source:type_name -> api.shared.inventory.ReservationSource
-	56, // 38: api.shared.inventory.ReservationView.route:type_name -> api.shared.inventory.StockSupplyRoute
-	64, // 39: api.shared.inventory.ReservationView.lines:type_name -> api.shared.inventory.AllocationView
-	65, // 40: api.shared.inventory.ReservationResult.current:type_name -> api.shared.inventory.ReservationView
-	66, // 41: api.shared.inventory.ReserveReply.result:type_name -> api.shared.inventory.ReservationResult
-	60, // 42: api.shared.inventory.GetReservationRequest.source:type_name -> api.shared.inventory.ReservationSource
-	65, // 43: api.shared.inventory.GetReservationReply.current:type_name -> api.shared.inventory.ReservationView
-	60, // 44: api.shared.inventory.CommitRequest.source:type_name -> api.shared.inventory.ReservationSource
-	70, // 45: api.shared.inventory.CommitRequest.ranges:type_name -> api.shared.inventory.AllocationRange
-	66, // 46: api.shared.inventory.CommitReply.result:type_name -> api.shared.inventory.ReservationResult
-	60, // 47: api.shared.inventory.ReleaseRequest.source:type_name -> api.shared.inventory.ReservationSource
-	70, // 48: api.shared.inventory.ReleaseRequest.ranges:type_name -> api.shared.inventory.AllocationRange
-	66, // 49: api.shared.inventory.ReleaseReply.result:type_name -> api.shared.inventory.ReservationResult
-	60, // 50: api.shared.inventory.ShipmentPlan.source:type_name -> api.shared.inventory.ReservationSource
-	70, // 51: api.shared.inventory.ShipmentPlan.ranges:type_name -> api.shared.inventory.AllocationRange
-	75, // 52: api.shared.inventory.ShipRequest.shipment:type_name -> api.shared.inventory.ShipmentPlan
-	75, // 53: api.shared.inventory.CloseShipmentRequest.shipment:type_name -> api.shared.inventory.ShipmentPlan
-	70, // 54: api.shared.inventory.CloseShipmentRequest.cancelled:type_name -> api.shared.inventory.AllocationRange
-	75, // 55: api.shared.inventory.ShipmentView.shipment:type_name -> api.shared.inventory.ShipmentPlan
-	78, // 56: api.shared.inventory.ShipmentView.movements:type_name -> api.shared.inventory.ShipmentMovement
-	70, // 57: api.shared.inventory.ShipmentView.cancelled:type_name -> api.shared.inventory.AllocationRange
-	79, // 58: api.shared.inventory.ShipReply.result:type_name -> api.shared.inventory.ShipmentView
-	79, // 59: api.shared.inventory.CloseShipmentReply.result:type_name -> api.shared.inventory.ShipmentView
-	60, // 60: api.shared.inventory.GetMovementRequest.source:type_name -> api.shared.inventory.ReservationSource
-	82, // 61: api.shared.inventory.GetMovementRequest.refs:type_name -> api.shared.inventory.MovementReference
-	79, // 62: api.shared.inventory.MovementLookup.result:type_name -> api.shared.inventory.ShipmentView
-	90, // 63: api.shared.inventory.MovementLookup.returned:type_name -> api.shared.inventory.ReturnProgress
-	84, // 64: api.shared.inventory.GetMovementReply.data:type_name -> api.shared.inventory.MovementLookup
-	60, // 65: api.shared.inventory.ReturnPlan.source:type_name -> api.shared.inventory.ReservationSource
-	70, // 66: api.shared.inventory.ReturnPlan.units:type_name -> api.shared.inventory.AllocationRange
-	86, // 67: api.shared.inventory.ReceiveReturnRequest.plan:type_name -> api.shared.inventory.ReturnPlan
-	70, // 68: api.shared.inventory.ReturnView.units:type_name -> api.shared.inventory.AllocationRange
-	88, // 69: api.shared.inventory.ReturnProgress.summary:type_name -> api.shared.inventory.ReturnView
-	89, // 70: api.shared.inventory.ReturnProgress.receipt:type_name -> api.shared.inventory.ReturnReceiptView
-	90, // 71: api.shared.inventory.ReceiveReturnReply.result:type_name -> api.shared.inventory.ReturnProgress
-	92, // 72: api.shared.inventory.InspectReturnRequest.inspection:type_name -> api.shared.inventory.ReturnInspectionInput
-	23, // 73: api.shared.inventory.InspectReturnRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
-	88, // 74: api.shared.inventory.ReturnPage.data:type_name -> api.shared.inventory.ReturnView
-	88, // 75: api.shared.inventory.ReturnDetail.summary:type_name -> api.shared.inventory.ReturnView
-	89, // 76: api.shared.inventory.ReturnDetail.receipts:type_name -> api.shared.inventory.ReturnReceiptView
-	94, // 77: api.shared.inventory.ReturnDetail.inspections:type_name -> api.shared.inventory.ReturnInspectionView
-	78, // [78:78] is the sub-list for method output_type
-	78, // [78:78] is the sub-list for method input_type
-	78, // [78:78] is the sub-list for extension type_name
-	78, // [78:78] is the sub-list for extension extendee
-	0,  // [0:78] is the sub-list for field type_name
+	1,   // 0: api.shared.inventory.StockItemPage.data:type_name -> api.shared.inventory.StockItemView
+	5,   // 1: api.shared.inventory.SupplyOptionPage.data:type_name -> api.shared.inventory.SupplyOption
+	9,   // 2: api.shared.inventory.StockLocationPage.data:type_name -> api.shared.inventory.StockLocationView
+	14,  // 3: api.shared.inventory.StockGrantPage.data:type_name -> api.shared.inventory.StockGrantView
+	18,  // 4: api.shared.inventory.SupplyBindingPage.data:type_name -> api.shared.inventory.SupplyBindingView
+	22,  // 5: api.shared.inventory.StockEvidenceSubmission.file:type_name -> api.shared.inventory.StockEvidenceFile
+	26,  // 6: api.shared.inventory.PrepareStockEvidenceRequest.receipt:type_name -> api.shared.inventory.StockReceiptInput
+	27,  // 7: api.shared.inventory.PrepareStockEvidenceRequest.inspection:type_name -> api.shared.inventory.ReceiptInspectionInput
+	22,  // 8: api.shared.inventory.PrepareStockEvidenceRequest.file:type_name -> api.shared.inventory.StockEvidenceFile
+	92,  // 9: api.shared.inventory.PrepareStockEvidenceRequest.returnInspection:type_name -> api.shared.inventory.ReturnInspectionInput
+	102, // 10: api.shared.inventory.PrepareStockEvidenceRequest.adjustment:type_name -> api.shared.inventory.StockAdjustmentInput
+	26,  // 11: api.shared.inventory.ReceiveStockRequest.receipt:type_name -> api.shared.inventory.StockReceiptInput
+	23,  // 12: api.shared.inventory.ReceiveStockRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	27,  // 13: api.shared.inventory.InspectReceiptRequest.inspection:type_name -> api.shared.inventory.ReceiptInspectionInput
+	23,  // 14: api.shared.inventory.InspectReceiptRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	32,  // 15: api.shared.inventory.StockReceiptPage.data:type_name -> api.shared.inventory.StockReceiptView
+	35,  // 16: api.shared.inventory.ReceiptInspectionPage.data:type_name -> api.shared.inventory.ReceiptInspectionView
+	38,  // 17: api.shared.inventory.StockBalanceView.amounts:type_name -> api.shared.inventory.StockAmounts
+	39,  // 18: api.shared.inventory.StockBalancePage.data:type_name -> api.shared.inventory.StockBalanceView
+	38,  // 19: api.shared.inventory.StockMovementView.delta:type_name -> api.shared.inventory.StockAmounts
+	38,  // 20: api.shared.inventory.StockMovementView.after:type_name -> api.shared.inventory.StockAmounts
+	45,  // 21: api.shared.inventory.StockMovementPage.data:type_name -> api.shared.inventory.StockMovementView
+	38,  // 22: api.shared.inventory.StockDayCheck.opening:type_name -> api.shared.inventory.StockAmounts
+	38,  // 23: api.shared.inventory.StockDayCheck.change:type_name -> api.shared.inventory.StockAmounts
+	38,  // 24: api.shared.inventory.StockDayCheck.closing:type_name -> api.shared.inventory.StockAmounts
+	51,  // 25: api.shared.inventory.ShopAvailabilityPage.points:type_name -> api.shared.inventory.ShopStockPoint
+	52,  // 26: api.shared.inventory.ShopAvailabilityPage.data:type_name -> api.shared.inventory.ShopStockView
+	55,  // 27: api.shared.inventory.GetAvailabilityRequest.destination:type_name -> api.shared.inventory.StockDestination
+	54,  // 28: api.shared.inventory.GetAvailabilityRequest.lines:type_name -> api.shared.inventory.StockDemand
+	56,  // 29: api.shared.inventory.GetAvailabilityReply.route:type_name -> api.shared.inventory.StockSupplyRoute
+	57,  // 30: api.shared.inventory.GetAvailabilityReply.needs:type_name -> api.shared.inventory.StockNeed
+	55,  // 31: api.shared.inventory.ReservationSource.destination:type_name -> api.shared.inventory.StockDestination
+	60,  // 32: api.shared.inventory.ReserveRequest.source:type_name -> api.shared.inventory.ReservationSource
+	56,  // 33: api.shared.inventory.ReserveRequest.route:type_name -> api.shared.inventory.StockSupplyRoute
+	54,  // 34: api.shared.inventory.ReserveRequest.lines:type_name -> api.shared.inventory.StockDemand
+	62,  // 35: api.shared.inventory.StockShares.data:type_name -> api.shared.inventory.StockShare
+	54,  // 36: api.shared.inventory.AllocationView.demand:type_name -> api.shared.inventory.StockDemand
+	62,  // 37: api.shared.inventory.AllocationView.shares:type_name -> api.shared.inventory.StockShare
+	60,  // 38: api.shared.inventory.ReservationView.source:type_name -> api.shared.inventory.ReservationSource
+	56,  // 39: api.shared.inventory.ReservationView.route:type_name -> api.shared.inventory.StockSupplyRoute
+	64,  // 40: api.shared.inventory.ReservationView.lines:type_name -> api.shared.inventory.AllocationView
+	65,  // 41: api.shared.inventory.ReservationResult.current:type_name -> api.shared.inventory.ReservationView
+	66,  // 42: api.shared.inventory.ReserveReply.result:type_name -> api.shared.inventory.ReservationResult
+	60,  // 43: api.shared.inventory.GetReservationRequest.source:type_name -> api.shared.inventory.ReservationSource
+	65,  // 44: api.shared.inventory.GetReservationReply.current:type_name -> api.shared.inventory.ReservationView
+	60,  // 45: api.shared.inventory.CommitRequest.source:type_name -> api.shared.inventory.ReservationSource
+	70,  // 46: api.shared.inventory.CommitRequest.ranges:type_name -> api.shared.inventory.AllocationRange
+	66,  // 47: api.shared.inventory.CommitReply.result:type_name -> api.shared.inventory.ReservationResult
+	60,  // 48: api.shared.inventory.ReleaseRequest.source:type_name -> api.shared.inventory.ReservationSource
+	70,  // 49: api.shared.inventory.ReleaseRequest.ranges:type_name -> api.shared.inventory.AllocationRange
+	66,  // 50: api.shared.inventory.ReleaseReply.result:type_name -> api.shared.inventory.ReservationResult
+	60,  // 51: api.shared.inventory.ShipmentPlan.source:type_name -> api.shared.inventory.ReservationSource
+	70,  // 52: api.shared.inventory.ShipmentPlan.ranges:type_name -> api.shared.inventory.AllocationRange
+	75,  // 53: api.shared.inventory.ShipRequest.shipment:type_name -> api.shared.inventory.ShipmentPlan
+	75,  // 54: api.shared.inventory.CloseShipmentRequest.shipment:type_name -> api.shared.inventory.ShipmentPlan
+	70,  // 55: api.shared.inventory.CloseShipmentRequest.cancelled:type_name -> api.shared.inventory.AllocationRange
+	75,  // 56: api.shared.inventory.ShipmentView.shipment:type_name -> api.shared.inventory.ShipmentPlan
+	78,  // 57: api.shared.inventory.ShipmentView.movements:type_name -> api.shared.inventory.ShipmentMovement
+	70,  // 58: api.shared.inventory.ShipmentView.cancelled:type_name -> api.shared.inventory.AllocationRange
+	79,  // 59: api.shared.inventory.ShipReply.result:type_name -> api.shared.inventory.ShipmentView
+	79,  // 60: api.shared.inventory.CloseShipmentReply.result:type_name -> api.shared.inventory.ShipmentView
+	60,  // 61: api.shared.inventory.GetMovementRequest.source:type_name -> api.shared.inventory.ReservationSource
+	82,  // 62: api.shared.inventory.GetMovementRequest.refs:type_name -> api.shared.inventory.MovementReference
+	79,  // 63: api.shared.inventory.MovementLookup.result:type_name -> api.shared.inventory.ShipmentView
+	90,  // 64: api.shared.inventory.MovementLookup.returned:type_name -> api.shared.inventory.ReturnProgress
+	84,  // 65: api.shared.inventory.GetMovementReply.data:type_name -> api.shared.inventory.MovementLookup
+	60,  // 66: api.shared.inventory.ReturnPlan.source:type_name -> api.shared.inventory.ReservationSource
+	70,  // 67: api.shared.inventory.ReturnPlan.units:type_name -> api.shared.inventory.AllocationRange
+	86,  // 68: api.shared.inventory.ReceiveReturnRequest.plan:type_name -> api.shared.inventory.ReturnPlan
+	70,  // 69: api.shared.inventory.ReturnView.units:type_name -> api.shared.inventory.AllocationRange
+	88,  // 70: api.shared.inventory.ReturnProgress.summary:type_name -> api.shared.inventory.ReturnView
+	89,  // 71: api.shared.inventory.ReturnProgress.receipt:type_name -> api.shared.inventory.ReturnReceiptView
+	90,  // 72: api.shared.inventory.ReceiveReturnReply.result:type_name -> api.shared.inventory.ReturnProgress
+	92,  // 73: api.shared.inventory.InspectReturnRequest.inspection:type_name -> api.shared.inventory.ReturnInspectionInput
+	23,  // 74: api.shared.inventory.InspectReturnRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	88,  // 75: api.shared.inventory.ReturnPage.data:type_name -> api.shared.inventory.ReturnView
+	88,  // 76: api.shared.inventory.ReturnDetail.summary:type_name -> api.shared.inventory.ReturnView
+	89,  // 77: api.shared.inventory.ReturnDetail.receipts:type_name -> api.shared.inventory.ReturnReceiptView
+	94,  // 78: api.shared.inventory.ReturnDetail.inspections:type_name -> api.shared.inventory.ReturnInspectionView
+	102, // 79: api.shared.inventory.SubmitCountRequest.adjustment:type_name -> api.shared.inventory.StockAdjustmentInput
+	23,  // 80: api.shared.inventory.SubmitCountRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	102, // 81: api.shared.inventory.ReportDamageRequest.adjustment:type_name -> api.shared.inventory.StockAdjustmentInput
+	23,  // 82: api.shared.inventory.ReportDamageRequest.evidence:type_name -> api.shared.inventory.StockEvidenceSubmission
+	102, // 83: api.shared.inventory.StockAdjustmentView.adjustment:type_name -> api.shared.inventory.StockAdjustmentInput
+	38,  // 84: api.shared.inventory.StockAdjustmentView.baseline:type_name -> api.shared.inventory.StockAmounts
+	38,  // 85: api.shared.inventory.StockAdjustmentView.delta:type_name -> api.shared.inventory.StockAmounts
+	106, // 86: api.shared.inventory.StockAdjustmentPage.data:type_name -> api.shared.inventory.StockAdjustmentView
+	113, // 87: api.shared.inventory.OutstandingPage.data:type_name -> api.shared.inventory.OutstandingAllocation
+	88,  // [88:88] is the sub-list for method output_type
+	88,  // [88:88] is the sub-list for method input_type
+	88,  // [88:88] is the sub-list for extension type_name
+	88,  // [88:88] is the sub-list for extension extendee
+	0,   // [0:88] is the sub-list for field type_name
 }
 
 func init() { file_shared_inventory_v1_plus_message_proto_init() }
@@ -9053,7 +10754,7 @@ func file_shared_inventory_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_inventory_v1_plus_message_proto_rawDesc), len(file_shared_inventory_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   99,
+			NumMessages:   115,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -140,8 +140,10 @@ type Selection struct {
 	AllowedRegions      []string               `protobuf:"bytes,5,rep,name=allowedRegions,proto3" json:"allowedRegions,omitempty"`
 	Sensitivity         string                 `protobuf:"bytes,6,opt,name=sensitivity,proto3" json:"sensitivity,omitempty"`
 	RequireFixedVersion bool                   `protobuf:"varint,7,opt,name=requireFixedVersion,proto3" json:"requireFixedVersion,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 仅由受信 shared-ai 在只读试跑的发现、报价、复核和执行中设置。
+	ReadonlyTrial bool `protobuf:"varint,8,opt,name=readonlyTrial,proto3" json:"readonlyTrial,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Selection) Reset() {
@@ -219,6 +221,13 @@ func (x *Selection) GetSensitivity() string {
 func (x *Selection) GetRequireFixedVersion() bool {
 	if x != nil {
 		return x.RequireFixedVersion
+	}
+	return false
+}
+
+func (x *Selection) GetReadonlyTrial() bool {
+	if x != nil {
+		return x.ReadonlyTrial
 	}
 	return false
 }
@@ -372,8 +381,11 @@ type Plan struct {
 	MaxChargeMicros    *int64 `protobuf:"varint,14,opt,name=maxChargeMicros,proto3,oneof" json:"maxChargeMicros,omitempty"`
 	QuotedOutputTokens int32  `protobuf:"varint,15,opt,name=quotedOutputTokens,proto3" json:"quotedOutputTokens,omitempty"`
 	// 点价排他截止 Unix 秒，0 表示无固定截止。计划变更会提前失效。
-	QuoteUntil    int64  `protobuf:"varint,16,opt,name=quoteUntil,proto3" json:"quoteUntil,omitempty"`
-	QuoteDigest   string `protobuf:"bytes,17,opt,name=quoteDigest,proto3" json:"quoteDigest,omitempty"`
+	QuoteUntil  int64  `protobuf:"varint,16,opt,name=quoteUntil,proto3" json:"quoteUntil,omitempty"`
+	QuoteDigest string `protobuf:"bytes,17,opt,name=quoteDigest,proto3" json:"quoteDigest,omitempty"`
+	// 试跑计划只公开已核验的提供方和实际区域，禁止包含地址、账号和凭据。
+	Provider      string `protobuf:"bytes,18,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region        string `protobuf:"bytes,19,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -523,6 +535,20 @@ func (x *Plan) GetQuoteUntil() int64 {
 func (x *Plan) GetQuoteDigest() string {
 	if x != nil {
 		return x.QuoteDigest
+	}
+	return ""
+}
+
+func (x *Plan) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *Plan) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -819,6 +845,83 @@ func (x *Message) GetToolCallID() string {
 	return ""
 }
 
+// 仅供通过双向认证的 shared-ai 传入。一次试跑绑定一条获准批次命令和用户确认的清单。
+type ReadonlyTrialProof struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ConfirmationDigest string                 `protobuf:"bytes,1,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	ExpiresAt          int64                  `protobuf:"varint,2,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	BatchID            string                 `protobuf:"bytes,3,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	Ordinal            int32                  `protobuf:"varint,4,opt,name=ordinal,proto3" json:"ordinal,omitempty"`
+	Path               string                 `protobuf:"bytes,5,opt,name=path,proto3" json:"path,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ReadonlyTrialProof) Reset() {
+	*x = ReadonlyTrialProof{}
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadonlyTrialProof) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadonlyTrialProof) ProtoMessage() {}
+
+func (x *ReadonlyTrialProof) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadonlyTrialProof.ProtoReflect.Descriptor instead.
+func (*ReadonlyTrialProof) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ReadonlyTrialProof) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialProof) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialProof) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialProof) GetOrdinal() int32 {
+	if x != nil {
+		return x.Ordinal
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialProof) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
 type GenerateRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Context            *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -835,14 +938,15 @@ type GenerateRequest struct {
 	// shared-ai 单次授权的最大微点。点数模式不得缺失，0 仅允许不扣点。
 	MaxChargeMicros *int64 `protobuf:"varint,12,opt,name=maxChargeMicros,proto3,oneof" json:"maxChargeMicros,omitempty"`
 	// 提供时须匹配本次计划、输出限制与报价。
-	ExpectedQuoteDigest string `protobuf:"bytes,13,opt,name=expectedQuoteDigest,proto3" json:"expectedQuoteDigest,omitempty"`
+	ExpectedQuoteDigest string              `protobuf:"bytes,13,opt,name=expectedQuoteDigest,proto3" json:"expectedQuoteDigest,omitempty"`
+	Trial               *ReadonlyTrialProof `protobuf:"bytes,14,opt,name=trial,proto3" json:"trial,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GenerateRequest) Reset() {
 	*x = GenerateRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +958,7 @@ func (x *GenerateRequest) String() string {
 func (*GenerateRequest) ProtoMessage() {}
 
 func (x *GenerateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +971,7 @@ func (x *GenerateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateRequest.ProtoReflect.Descriptor instead.
 func (*GenerateRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GenerateRequest) GetContext() *InvocationContext {
@@ -961,6 +1065,13 @@ func (x *GenerateRequest) GetExpectedQuoteDigest() string {
 	return ""
 }
 
+func (x *GenerateRequest) GetTrial() *ReadonlyTrialProof {
+	if x != nil {
+		return x.Trial
+	}
+	return nil
+}
+
 type CallKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -973,7 +1084,7 @@ type CallKey struct {
 
 func (x *CallKey) Reset() {
 	*x = CallKey{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -985,7 +1096,7 @@ func (x *CallKey) String() string {
 func (*CallKey) ProtoMessage() {}
 
 func (x *CallKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -998,7 +1109,7 @@ func (x *CallKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallKey.ProtoReflect.Descriptor instead.
 func (*CallKey) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CallKey) GetContext() *InvocationContext {
@@ -1056,7 +1167,7 @@ type Receipt struct {
 
 func (x *Receipt) Reset() {
 	*x = Receipt{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1068,7 +1179,7 @@ func (x *Receipt) String() string {
 func (*Receipt) ProtoMessage() {}
 
 func (x *Receipt) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1081,7 +1192,7 @@ func (x *Receipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Receipt.ProtoReflect.Descriptor instead.
 func (*Receipt) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *Receipt) GetCallID() string {
@@ -1214,7 +1325,7 @@ type GenerateReply struct {
 
 func (x *GenerateReply) Reset() {
 	*x = GenerateReply{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1226,7 +1337,7 @@ func (x *GenerateReply) String() string {
 func (*GenerateReply) ProtoMessage() {}
 
 func (x *GenerateReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1239,7 +1350,7 @@ func (x *GenerateReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateReply.ProtoReflect.Descriptor instead.
 func (*GenerateReply) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GenerateReply) GetText() string {
@@ -1276,7 +1387,7 @@ type GenerateEvent struct {
 
 func (x *GenerateEvent) Reset() {
 	*x = GenerateEvent{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1288,7 +1399,7 @@ func (x *GenerateEvent) String() string {
 func (*GenerateEvent) ProtoMessage() {}
 
 func (x *GenerateEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1301,7 +1412,7 @@ func (x *GenerateEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateEvent.ProtoReflect.Descriptor instead.
 func (*GenerateEvent) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GenerateEvent) GetSeq() int64 {
@@ -1352,7 +1463,7 @@ type Limits struct {
 
 func (x *Limits) Reset() {
 	*x = Limits{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1364,7 +1475,7 @@ func (x *Limits) String() string {
 func (*Limits) ProtoMessage() {}
 
 func (x *Limits) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1377,7 +1488,7 @@ func (x *Limits) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Limits.ProtoReflect.Descriptor instead.
 func (*Limits) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Limits) GetMaxInputBytes() int32 {
@@ -1422,7 +1533,7 @@ type RouteRule struct {
 
 func (x *RouteRule) Reset() {
 	*x = RouteRule{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1434,7 +1545,7 @@ func (x *RouteRule) String() string {
 func (*RouteRule) ProtoMessage() {}
 
 func (x *RouteRule) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1447,7 +1558,7 @@ func (x *RouteRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouteRule.ProtoReflect.Descriptor instead.
 func (*RouteRule) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *RouteRule) GetService() string {
@@ -1508,7 +1619,7 @@ type RatePeriod struct {
 
 func (x *RatePeriod) Reset() {
 	*x = RatePeriod{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1520,7 +1631,7 @@ func (x *RatePeriod) String() string {
 func (*RatePeriod) ProtoMessage() {}
 
 func (x *RatePeriod) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1533,7 +1644,7 @@ func (x *RatePeriod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RatePeriod.ProtoReflect.Descriptor instead.
 func (*RatePeriod) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RatePeriod) GetDeploymentVersionID() string {
@@ -1632,7 +1743,7 @@ type ResourceSpec struct {
 
 func (x *ResourceSpec) Reset() {
 	*x = ResourceSpec{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1644,7 +1755,7 @@ func (x *ResourceSpec) String() string {
 func (*ResourceSpec) ProtoMessage() {}
 
 func (x *ResourceSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1657,7 +1768,7 @@ func (x *ResourceSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceSpec.ProtoReflect.Descriptor instead.
 func (*ResourceSpec) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ResourceSpec) GetTitle() string {
@@ -1895,7 +2006,7 @@ type ResourceKey struct {
 
 func (x *ResourceKey) Reset() {
 	*x = ResourceKey{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1907,7 +2018,7 @@ func (x *ResourceKey) String() string {
 func (*ResourceKey) ProtoMessage() {}
 
 func (x *ResourceKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1920,7 +2031,7 @@ func (x *ResourceKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceKey.ProtoReflect.Descriptor instead.
 func (*ResourceKey) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ResourceKey) GetType() string {
@@ -1965,7 +2076,7 @@ type ResourceView struct {
 
 func (x *ResourceView) Reset() {
 	*x = ResourceView{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1977,7 +2088,7 @@ func (x *ResourceView) String() string {
 func (*ResourceView) ProtoMessage() {}
 
 func (x *ResourceView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1990,7 +2101,7 @@ func (x *ResourceView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceView.ProtoReflect.Descriptor instead.
 func (*ResourceView) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ResourceView) GetType() string {
@@ -2096,7 +2207,7 @@ type ListResourcesRequest struct {
 
 func (x *ListResourcesRequest) Reset() {
 	*x = ListResourcesRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2108,7 +2219,7 @@ func (x *ListResourcesRequest) String() string {
 func (*ListResourcesRequest) ProtoMessage() {}
 
 func (x *ListResourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2121,7 +2232,7 @@ func (x *ListResourcesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResourcesRequest.ProtoReflect.Descriptor instead.
 func (*ListResourcesRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListResourcesRequest) GetType() string {
@@ -2162,7 +2273,7 @@ type ResourcePage struct {
 
 func (x *ResourcePage) Reset() {
 	*x = ResourcePage{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2174,7 +2285,7 @@ func (x *ResourcePage) String() string {
 func (*ResourcePage) ProtoMessage() {}
 
 func (x *ResourcePage) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2187,7 +2298,7 @@ func (x *ResourcePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourcePage.ProtoReflect.Descriptor instead.
 func (*ResourcePage) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ResourcePage) GetData() []*ResourceView {
@@ -2217,7 +2328,7 @@ type SaveDraftRequest struct {
 
 func (x *SaveDraftRequest) Reset() {
 	*x = SaveDraftRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2229,7 +2340,7 @@ func (x *SaveDraftRequest) String() string {
 func (*SaveDraftRequest) ProtoMessage() {}
 
 func (x *SaveDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2242,7 +2353,7 @@ func (x *SaveDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveDraftRequest.ProtoReflect.Descriptor instead.
 func (*SaveDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *SaveDraftRequest) GetType() string {
@@ -2295,7 +2406,7 @@ type ResourceCommand struct {
 
 func (x *ResourceCommand) Reset() {
 	*x = ResourceCommand{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2307,7 +2418,7 @@ func (x *ResourceCommand) String() string {
 func (*ResourceCommand) ProtoMessage() {}
 
 func (x *ResourceCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2320,7 +2431,7 @@ func (x *ResourceCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceCommand.ProtoReflect.Descriptor instead.
 func (*ResourceCommand) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ResourceCommand) GetType() string {
@@ -2382,7 +2493,7 @@ type RestoreConnectionRequest struct {
 
 func (x *RestoreConnectionRequest) Reset() {
 	*x = RestoreConnectionRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2394,7 +2505,7 @@ func (x *RestoreConnectionRequest) String() string {
 func (*RestoreConnectionRequest) ProtoMessage() {}
 
 func (x *RestoreConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2407,7 +2518,7 @@ func (x *RestoreConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreConnectionRequest.ProtoReflect.Descriptor instead.
 func (*RestoreConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RestoreConnectionRequest) GetRecordID() string {
@@ -2436,7 +2547,7 @@ type RotateCredentialRequest struct {
 
 func (x *RotateCredentialRequest) Reset() {
 	*x = RotateCredentialRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2448,7 +2559,7 @@ func (x *RotateCredentialRequest) String() string {
 func (*RotateCredentialRequest) ProtoMessage() {}
 
 func (x *RotateCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2461,7 +2572,7 @@ func (x *RotateCredentialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RotateCredentialRequest.ProtoReflect.Descriptor instead.
 func (*RotateCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RotateCredentialRequest) GetId() string {
@@ -2503,7 +2614,7 @@ type RoutePreview struct {
 
 func (x *RoutePreview) Reset() {
 	*x = RoutePreview{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2515,7 +2626,7 @@ func (x *RoutePreview) String() string {
 func (*RoutePreview) ProtoMessage() {}
 
 func (x *RoutePreview) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2528,7 +2639,7 @@ func (x *RoutePreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoutePreview.ProtoReflect.Descriptor instead.
 func (*RoutePreview) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *RoutePreview) GetPreviewDigest() string {
@@ -2563,7 +2674,7 @@ type OptionRequest struct {
 
 func (x *OptionRequest) Reset() {
 	*x = OptionRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2575,7 +2686,7 @@ func (x *OptionRequest) String() string {
 func (*OptionRequest) ProtoMessage() {}
 
 func (x *OptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2588,7 +2699,7 @@ func (x *OptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptionRequest.ProtoReflect.Descriptor instead.
 func (*OptionRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{28}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *OptionRequest) GetService() string {
@@ -2627,7 +2738,7 @@ type EndpointOption struct {
 
 func (x *EndpointOption) Reset() {
 	*x = EndpointOption{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2639,7 +2750,7 @@ func (x *EndpointOption) String() string {
 func (*EndpointOption) ProtoMessage() {}
 
 func (x *EndpointOption) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2652,7 +2763,7 @@ func (x *EndpointOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EndpointOption.ProtoReflect.Descriptor instead.
 func (*EndpointOption) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *EndpointOption) GetCode() string {
@@ -2717,7 +2828,7 @@ type OptionReply struct {
 
 func (x *OptionReply) Reset() {
 	*x = OptionReply{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2729,7 +2840,7 @@ func (x *OptionReply) String() string {
 func (*OptionReply) ProtoMessage() {}
 
 func (x *OptionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2742,7 +2853,7 @@ func (x *OptionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptionReply.ProtoReflect.Descriptor instead.
 func (*OptionReply) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OptionReply) GetData() []*Plan {
@@ -2792,7 +2903,7 @@ type ProbeReply struct {
 
 func (x *ProbeReply) Reset() {
 	*x = ProbeReply{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2804,7 +2915,7 @@ func (x *ProbeReply) String() string {
 func (*ProbeReply) ProtoMessage() {}
 
 func (x *ProbeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2817,7 +2928,7 @@ func (x *ProbeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProbeReply.ProtoReflect.Descriptor instead.
 func (*ProbeReply) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ProbeReply) GetState() string {
@@ -2860,7 +2971,7 @@ type TestRequest struct {
 
 func (x *TestRequest) Reset() {
 	*x = TestRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2872,7 +2983,7 @@ func (x *TestRequest) String() string {
 func (*TestRequest) ProtoMessage() {}
 
 func (x *TestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2885,7 +2996,7 @@ func (x *TestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestRequest.ProtoReflect.Descriptor instead.
 func (*TestRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *TestRequest) GetDeploymentVersionID() string {
@@ -2930,7 +3041,7 @@ type UsageRequest struct {
 
 func (x *UsageRequest) Reset() {
 	*x = UsageRequest{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2942,7 +3053,7 @@ func (x *UsageRequest) String() string {
 func (*UsageRequest) ProtoMessage() {}
 
 func (x *UsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2955,7 +3066,7 @@ func (x *UsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageRequest.ProtoReflect.Descriptor instead.
 func (*UsageRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *UsageRequest) GetTenantID() string {
@@ -3014,7 +3125,7 @@ type UsageItem struct {
 
 func (x *UsageItem) Reset() {
 	*x = UsageItem{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3026,7 +3137,7 @@ func (x *UsageItem) String() string {
 func (*UsageItem) ProtoMessage() {}
 
 func (x *UsageItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3039,7 +3150,7 @@ func (x *UsageItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageItem.ProtoReflect.Descriptor instead.
 func (*UsageItem) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *UsageItem) GetItem() string {
@@ -3099,7 +3210,7 @@ type CallDetail struct {
 
 func (x *CallDetail) Reset() {
 	*x = CallDetail{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3111,7 +3222,7 @@ func (x *CallDetail) String() string {
 func (*CallDetail) ProtoMessage() {}
 
 func (x *CallDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3124,7 +3235,7 @@ func (x *CallDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallDetail.ProtoReflect.Descriptor instead.
 func (*CallDetail) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{35}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CallDetail) GetReceipt() *Receipt {
@@ -3186,7 +3297,7 @@ type UsagePage struct {
 
 func (x *UsagePage) Reset() {
 	*x = UsagePage{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3198,7 +3309,7 @@ func (x *UsagePage) String() string {
 func (*UsagePage) ProtoMessage() {}
 
 func (x *UsagePage) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3211,7 +3322,7 @@ func (x *UsagePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsagePage.ProtoReflect.Descriptor instead.
 func (*UsagePage) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UsagePage) GetData() []*CallDetail {
@@ -3241,7 +3352,7 @@ type Purpose struct {
 
 func (x *Purpose) Reset() {
 	*x = Purpose{}
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3253,7 +3364,7 @@ func (x *Purpose) String() string {
 func (*Purpose) ProtoMessage() {}
 
 func (x *Purpose) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_model_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3266,7 +3377,7 @@ func (x *Purpose) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Purpose.ProtoReflect.Descriptor instead.
 func (*Purpose) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{37}
+	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Purpose) GetService() string {
@@ -3318,7 +3429,7 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\aservice\x18\x06 \x01(\tR\aservice\x12\x16\n" +
 	"\x06action\x18\a \x01(\tR\x06action\x12\x14\n" +
 	"\x05bizID\x18\b \x01(\tR\x05bizID\x124\n" +
-	"\x15authorizationRevision\x18\t \x01(\tR\x15authorizationRevision\"\xad\x02\n" +
+	"\x15authorizationRevision\x18\t \x01(\tR\x15authorizationRevision\"\xd3\x02\n" +
 	"\tSelection\x12\x1e\n" +
 	"\n" +
 	"capability\x18\x01 \x01(\tR\n" +
@@ -3328,7 +3439,8 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\x10requiredFeatures\x18\x04 \x03(\tR\x10requiredFeatures\x12&\n" +
 	"\x0eallowedRegions\x18\x05 \x03(\tR\x0eallowedRegions\x12 \n" +
 	"\vsensitivity\x18\x06 \x01(\tR\vsensitivity\x120\n" +
-	"\x13requireFixedVersion\x18\a \x01(\bR\x13requireFixedVersion\"\xcd\x01\n" +
+	"\x13requireFixedVersion\x18\a \x01(\bR\x13requireFixedVersion\x12$\n" +
+	"\rreadonlyTrial\x18\b \x01(\bR\rreadonlyTrial\"\xcd\x01\n" +
 	"\x0eResolveRequest\x12C\n" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12?\n" +
 	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x125\n" +
@@ -3337,7 +3449,7 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12?\n" +
 	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x127\n" +
 	"\x12expectedPlanDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12expectedPlanDigest\x125\n" +
-	"\x0fmaxOutputTokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xeb\x04\n" +
+	"\x0fmaxOutputTokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\x9f\x05\n" +
 	"\x04Plan\x12\x1e\n" +
 	"\n" +
 	"planDigest\x18\x01 \x01(\tR\n" +
@@ -3362,7 +3474,9 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"quoteUntil\x18\x10 \x01(\x03R\n" +
 	"quoteUntil\x12 \n" +
-	"\vquoteDigest\x18\x11 \x01(\tR\vquoteDigestB\x12\n" +
+	"\vquoteDigest\x18\x11 \x01(\tR\vquoteDigest\x12\x1a\n" +
+	"\bprovider\x18\x12 \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\x13 \x01(\tR\x06regionB\x12\n" +
 	"\x10_maxChargeMicros\":\n" +
 	"\x0eAvailableReply\x12(\n" +
 	"\x04data\x18\x01 \x03(\v2\x14.api.base.model.PlanR\x04data\"b\n" +
@@ -3386,7 +3500,13 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\ttoolCalls\x18\x03 \x03(\v2\x18.api.base.model.ToolCallR\ttoolCalls\x12\x1e\n" +
 	"\n" +
 	"toolCallID\x18\x04 \x01(\tR\n" +
-	"toolCallID\"\xd2\x05\n" +
+	"toolCallID\"\x87\x02\n" +
+	"\x12ReadonlyTrialProof\x12E\n" +
+	"\x12confirmationDigest\x18\x01 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x12confirmationDigest\x12%\n" +
+	"\texpiresAt\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\texpiresAt\x126\n" +
+	"\abatchID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,32}$R\abatchID\x12#\n" +
+	"\aordinal\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01R\aordinal\x12&\n" +
+	"\x04path\x18\x05 \x01(\tB\x12\xbaH\x0fr\rR\x06directR\x03adkR\x04path\"\x8c\x06\n" +
 	"\x0fGenerateRequest\x12C\n" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12?\n" +
 	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x12)\n" +
@@ -3403,7 +3523,8 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"deadlineAt\x12%\n" +
 	"\vtemperature\x18\v \x01(\x01H\x00R\vtemperature\x88\x01\x01\x126\n" +
 	"\x0fmaxChargeMicros\x18\f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x01R\x0fmaxChargeMicros\x88\x01\x01\x129\n" +
-	"\x13expectedQuoteDigest\x18\r \x01(\tB\a\xbaH\x04r\x02(@R\x13expectedQuoteDigestB\x0e\n" +
+	"\x13expectedQuoteDigest\x18\r \x01(\tB\a\xbaH\x04r\x02(@R\x13expectedQuoteDigest\x128\n" +
+	"\x05trial\x18\x0e \x01(\v2\".api.base.model.ReadonlyTrialProofR\x05trialB\x0e\n" +
 	"\f_temperatureB\x12\n" +
 	"\x10_maxChargeMicros\"\xb7\x01\n" +
 	"\aCallKey\x12C\n" +
@@ -3659,7 +3780,7 @@ func file_base_model_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_model_v1_plus_message_proto_rawDescData
 }
 
-var file_base_model_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
+var file_base_model_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_base_model_v1_plus_message_proto_goTypes = []any{
 	(*InvocationContext)(nil),        // 0: api.base.model.InvocationContext
 	(*Selection)(nil),                // 1: api.base.model.Selection
@@ -3671,34 +3792,35 @@ var file_base_model_v1_plus_message_proto_goTypes = []any{
 	(*Tool)(nil),                     // 7: api.base.model.Tool
 	(*MessagePart)(nil),              // 8: api.base.model.MessagePart
 	(*Message)(nil),                  // 9: api.base.model.Message
-	(*GenerateRequest)(nil),          // 10: api.base.model.GenerateRequest
-	(*CallKey)(nil),                  // 11: api.base.model.CallKey
-	(*Receipt)(nil),                  // 12: api.base.model.Receipt
-	(*GenerateReply)(nil),            // 13: api.base.model.GenerateReply
-	(*GenerateEvent)(nil),            // 14: api.base.model.GenerateEvent
-	(*Limits)(nil),                   // 15: api.base.model.Limits
-	(*RouteRule)(nil),                // 16: api.base.model.RouteRule
-	(*RatePeriod)(nil),               // 17: api.base.model.RatePeriod
-	(*ResourceSpec)(nil),             // 18: api.base.model.ResourceSpec
-	(*ResourceKey)(nil),              // 19: api.base.model.ResourceKey
-	(*ResourceView)(nil),             // 20: api.base.model.ResourceView
-	(*ListResourcesRequest)(nil),     // 21: api.base.model.ListResourcesRequest
-	(*ResourcePage)(nil),             // 22: api.base.model.ResourcePage
-	(*SaveDraftRequest)(nil),         // 23: api.base.model.SaveDraftRequest
-	(*ResourceCommand)(nil),          // 24: api.base.model.ResourceCommand
-	(*RestoreConnectionRequest)(nil), // 25: api.base.model.RestoreConnectionRequest
-	(*RotateCredentialRequest)(nil),  // 26: api.base.model.RotateCredentialRequest
-	(*RoutePreview)(nil),             // 27: api.base.model.RoutePreview
-	(*OptionRequest)(nil),            // 28: api.base.model.OptionRequest
-	(*EndpointOption)(nil),           // 29: api.base.model.EndpointOption
-	(*OptionReply)(nil),              // 30: api.base.model.OptionReply
-	(*ProbeReply)(nil),               // 31: api.base.model.ProbeReply
-	(*TestRequest)(nil),              // 32: api.base.model.TestRequest
-	(*UsageRequest)(nil),             // 33: api.base.model.UsageRequest
-	(*UsageItem)(nil),                // 34: api.base.model.UsageItem
-	(*CallDetail)(nil),               // 35: api.base.model.CallDetail
-	(*UsagePage)(nil),                // 36: api.base.model.UsagePage
-	(*Purpose)(nil),                  // 37: api.base.model.Purpose
+	(*ReadonlyTrialProof)(nil),       // 10: api.base.model.ReadonlyTrialProof
+	(*GenerateRequest)(nil),          // 11: api.base.model.GenerateRequest
+	(*CallKey)(nil),                  // 12: api.base.model.CallKey
+	(*Receipt)(nil),                  // 13: api.base.model.Receipt
+	(*GenerateReply)(nil),            // 14: api.base.model.GenerateReply
+	(*GenerateEvent)(nil),            // 15: api.base.model.GenerateEvent
+	(*Limits)(nil),                   // 16: api.base.model.Limits
+	(*RouteRule)(nil),                // 17: api.base.model.RouteRule
+	(*RatePeriod)(nil),               // 18: api.base.model.RatePeriod
+	(*ResourceSpec)(nil),             // 19: api.base.model.ResourceSpec
+	(*ResourceKey)(nil),              // 20: api.base.model.ResourceKey
+	(*ResourceView)(nil),             // 21: api.base.model.ResourceView
+	(*ListResourcesRequest)(nil),     // 22: api.base.model.ListResourcesRequest
+	(*ResourcePage)(nil),             // 23: api.base.model.ResourcePage
+	(*SaveDraftRequest)(nil),         // 24: api.base.model.SaveDraftRequest
+	(*ResourceCommand)(nil),          // 25: api.base.model.ResourceCommand
+	(*RestoreConnectionRequest)(nil), // 26: api.base.model.RestoreConnectionRequest
+	(*RotateCredentialRequest)(nil),  // 27: api.base.model.RotateCredentialRequest
+	(*RoutePreview)(nil),             // 28: api.base.model.RoutePreview
+	(*OptionRequest)(nil),            // 29: api.base.model.OptionRequest
+	(*EndpointOption)(nil),           // 30: api.base.model.EndpointOption
+	(*OptionReply)(nil),              // 31: api.base.model.OptionReply
+	(*ProbeReply)(nil),               // 32: api.base.model.ProbeReply
+	(*TestRequest)(nil),              // 33: api.base.model.TestRequest
+	(*UsageRequest)(nil),             // 34: api.base.model.UsageRequest
+	(*UsageItem)(nil),                // 35: api.base.model.UsageItem
+	(*CallDetail)(nil),               // 36: api.base.model.CallDetail
+	(*UsagePage)(nil),                // 37: api.base.model.UsagePage
+	(*Purpose)(nil),                  // 38: api.base.model.Purpose
 }
 var file_base_model_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.model.ResolveRequest.context:type_name -> api.base.model.InvocationContext
@@ -3712,32 +3834,33 @@ var file_base_model_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 8: api.base.model.GenerateRequest.selection:type_name -> api.base.model.Selection
 	9,  // 9: api.base.model.GenerateRequest.messages:type_name -> api.base.model.Message
 	7,  // 10: api.base.model.GenerateRequest.tools:type_name -> api.base.model.Tool
-	0,  // 11: api.base.model.CallKey.context:type_name -> api.base.model.InvocationContext
-	6,  // 12: api.base.model.GenerateReply.toolCalls:type_name -> api.base.model.ToolCall
-	12, // 13: api.base.model.GenerateReply.receipt:type_name -> api.base.model.Receipt
-	6,  // 14: api.base.model.GenerateEvent.toolCall:type_name -> api.base.model.ToolCall
-	12, // 15: api.base.model.GenerateEvent.receipt:type_name -> api.base.model.Receipt
-	15, // 16: api.base.model.RouteRule.limits:type_name -> api.base.model.Limits
-	15, // 17: api.base.model.ResourceSpec.limits:type_name -> api.base.model.Limits
-	16, // 18: api.base.model.ResourceSpec.rules:type_name -> api.base.model.RouteRule
-	17, // 19: api.base.model.ResourceSpec.schedule:type_name -> api.base.model.RatePeriod
-	18, // 20: api.base.model.ResourceView.spec:type_name -> api.base.model.ResourceSpec
-	20, // 21: api.base.model.ResourcePage.data:type_name -> api.base.model.ResourceView
-	18, // 22: api.base.model.SaveDraftRequest.spec:type_name -> api.base.model.ResourceSpec
-	4,  // 23: api.base.model.OptionReply.data:type_name -> api.base.model.Plan
-	29, // 24: api.base.model.OptionReply.endpoints:type_name -> api.base.model.EndpointOption
-	20, // 25: api.base.model.OptionReply.models:type_name -> api.base.model.ResourceView
-	37, // 26: api.base.model.OptionReply.purposes:type_name -> api.base.model.Purpose
-	12, // 27: api.base.model.ProbeReply.receipt:type_name -> api.base.model.Receipt
-	12, // 28: api.base.model.CallDetail.receipt:type_name -> api.base.model.Receipt
-	34, // 29: api.base.model.CallDetail.items:type_name -> api.base.model.UsageItem
-	35, // 30: api.base.model.UsagePage.data:type_name -> api.base.model.CallDetail
-	4,  // 31: api.base.model.Purpose.plan:type_name -> api.base.model.Plan
-	32, // [32:32] is the sub-list for method output_type
-	32, // [32:32] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	10, // 11: api.base.model.GenerateRequest.trial:type_name -> api.base.model.ReadonlyTrialProof
+	0,  // 12: api.base.model.CallKey.context:type_name -> api.base.model.InvocationContext
+	6,  // 13: api.base.model.GenerateReply.toolCalls:type_name -> api.base.model.ToolCall
+	13, // 14: api.base.model.GenerateReply.receipt:type_name -> api.base.model.Receipt
+	6,  // 15: api.base.model.GenerateEvent.toolCall:type_name -> api.base.model.ToolCall
+	13, // 16: api.base.model.GenerateEvent.receipt:type_name -> api.base.model.Receipt
+	16, // 17: api.base.model.RouteRule.limits:type_name -> api.base.model.Limits
+	16, // 18: api.base.model.ResourceSpec.limits:type_name -> api.base.model.Limits
+	17, // 19: api.base.model.ResourceSpec.rules:type_name -> api.base.model.RouteRule
+	18, // 20: api.base.model.ResourceSpec.schedule:type_name -> api.base.model.RatePeriod
+	19, // 21: api.base.model.ResourceView.spec:type_name -> api.base.model.ResourceSpec
+	21, // 22: api.base.model.ResourcePage.data:type_name -> api.base.model.ResourceView
+	19, // 23: api.base.model.SaveDraftRequest.spec:type_name -> api.base.model.ResourceSpec
+	4,  // 24: api.base.model.OptionReply.data:type_name -> api.base.model.Plan
+	30, // 25: api.base.model.OptionReply.endpoints:type_name -> api.base.model.EndpointOption
+	21, // 26: api.base.model.OptionReply.models:type_name -> api.base.model.ResourceView
+	38, // 27: api.base.model.OptionReply.purposes:type_name -> api.base.model.Purpose
+	13, // 28: api.base.model.ProbeReply.receipt:type_name -> api.base.model.Receipt
+	13, // 29: api.base.model.CallDetail.receipt:type_name -> api.base.model.Receipt
+	35, // 30: api.base.model.CallDetail.items:type_name -> api.base.model.UsageItem
+	36, // 31: api.base.model.UsagePage.data:type_name -> api.base.model.CallDetail
+	4,  // 32: api.base.model.Purpose.plan:type_name -> api.base.model.Plan
+	33, // [33:33] is the sub-list for method output_type
+	33, // [33:33] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_base_model_v1_plus_message_proto_init() }
@@ -3746,16 +3869,16 @@ func file_base_model_v1_plus_message_proto_init() {
 		return
 	}
 	file_base_model_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
-	file_base_model_v1_plus_message_proto_msgTypes[10].OneofWrappers = []any{}
-	file_base_model_v1_plus_message_proto_msgTypes[12].OneofWrappers = []any{}
-	file_base_model_v1_plus_message_proto_msgTypes[34].OneofWrappers = []any{}
+	file_base_model_v1_plus_message_proto_msgTypes[11].OneofWrappers = []any{}
+	file_base_model_v1_plus_message_proto_msgTypes[13].OneofWrappers = []any{}
+	file_base_model_v1_plus_message_proto_msgTypes[35].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_model_v1_plus_message_proto_rawDesc), len(file_base_model_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   38,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

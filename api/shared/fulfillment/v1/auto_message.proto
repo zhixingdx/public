@@ -87,3 +87,186 @@ message OneTaskRequest {
 message MultiTaskRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
+
+message WorkAllocationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message WorkAllocationMultiReply {
+  repeated WorkAllocationDetailReply data = 1;
+}
+
+message WorkAllocationListReply {
+  // 数据
+  repeated WorkAllocationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneWorkAllocationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiWorkAllocationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message WorkBatchDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message WorkBatchMultiReply {
+  repeated WorkBatchDetailReply data = 1;
+}
+
+message WorkBatchListReply {
+  // 数据
+  repeated WorkBatchDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneWorkBatchRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiWorkBatchRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message WorkHoldDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message WorkHoldMultiReply {
+  repeated WorkHoldDetailReply data = 1;
+}
+
+message WorkHoldListReply {
+  // 数据
+  repeated WorkHoldDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneWorkHoldRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiWorkHoldRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message WorkOrderDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message WorkOrderMultiReply {
+  repeated WorkOrderDetailReply data = 1;
+}
+
+message WorkOrderListReply {
+  // 数据
+  repeated WorkOrderDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneWorkOrderRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiWorkOrderRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message WorkRecordDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message WorkRecordMultiReply {
+  repeated WorkRecordDetailReply data = 1;
+}
+
+message WorkRecordListReply {
+  // 数据
+  repeated WorkRecordDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneWorkRecordRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiWorkRecordRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}

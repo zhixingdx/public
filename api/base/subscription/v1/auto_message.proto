@@ -53,6 +53,88 @@ message MultiBalanceRequest {
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
+message BudgetDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message BudgetMultiReply {
+  repeated BudgetDetailReply data = 1;
+}
+
+message BudgetListReply {
+  // 数据
+  repeated BudgetDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneBudgetRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBudgetRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message BudgetWindowDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message BudgetWindowMultiReply {
+  repeated BudgetWindowDetailReply data = 1;
+}
+
+message BudgetWindowListReply {
+  // 数据
+  repeated BudgetWindowDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneBudgetWindowRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBudgetWindowRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
 message EntryDetailReply {
   // ID
   string id = 1;

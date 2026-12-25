@@ -270,6 +270,8 @@ service BaseKnowledgePortalPlus {
   rpc GetKnowledgeOutline(ServiceQuery) returns (EvidenceReply);
   // 仅内网 gRPC，shared-ai重验历史消息的完整知识依赖。
   rpc CheckEvidence(ServiceQuery) returns (EvidenceReply);
+  // 仅内网 gRPC，shared-ai 以当前员工身份核对本地索引引用，禁止下载正文、云复核及模型调用。
+  rpc CheckLocalEvidence(ServiceQuery) returns (EvidenceReply);
   // 仅内网 gRPC，shared-studio登记独占业务资料库。
   rpc RegisterBusinessLibrary(BusinessLibrary) returns (RuntimeReceipt);
   // 仅内网 gRPC，shared-studio查询本业务资料库状态。

@@ -78,7 +78,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 14)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 102)
+        self.assertEqual(len(paths(rules)), 107)
         scopes = [p for r in rules for p in r.get("value", {}).get("uris", []) if p.endswith("/shop/scope/list")]
         self.assertEqual(scopes, ["/api/shared/catalog/manage/shop/scope/list"])
         for rule in rules:
@@ -135,12 +135,14 @@ class StaffSiteTest(unittest.TestCase):
         personal = {"/api/shared/ai/manage/" + path for path in (
             "plaza/my/list", "plaza/my/detail", "conversation/my/list", "message/my/list",
             "run/my/detail", "run/list", "run/detail", "run/steps", "run/evidence",
+            "run/readonly/prepare", "run/readonly/start", "run/readonly/detail",
             "run/trial/prepare", "run/trial/start", "run/trial/detail", "run/trial/cancel",
             "run/trial/compare", "run/trial/nominate", "run/trial/apply",
             "agentPublication/*", "listAgentGrants", "upsertAgentGrant", "translation/translate",
         )}
         personal.add("/api/shared/project/manage/project/listProgressAgents")
-        self.assertIn("/api/base/subscription/portal/credits/balance", paths(buyer))
+        for name in ("credits/balance", "budget/list", "budget/set"):
+            self.assertIn("/api/base/subscription/portal/" + name, paths(buyer))
         self.assertEqual({p for p in paths(buyer) if "/shared/" in p} - personal,
                          {p for p in subscription if "/seller/" not in p})
         self.assertIn("/api/base/subscription/portal/term/resourcePacks", paths(buyer))

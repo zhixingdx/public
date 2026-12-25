@@ -1904,6 +1904,64 @@ message TrialPlan {
   int64 maxMicros = 14;
   string candidate = 15; // 仅为允许附加的固定指令。
 }
+// 只允许固定文本和无工具的两条执行路径。目标、额度、身份和可用次数由服务端决定。
+message ReadonlyTrialSpec {
+  string path = 1 [(buf.validate.field).string = {in: ["direct", "adk"]}];
+}
+message ReadonlyTrialPlan {
+  string plan = 1;
+  string commandID = 2;
+  string confirmationDigest = 3;
+  int64 expiresAt = 4;
+  string path = 5;
+  string instruction = 6;
+  string input = 7;
+  string tenantID = 8;
+  string staffID = 9;
+  string source = 10;
+  string deploymentVersionID = 11;
+  string provider = 12;
+  string region = 13;
+  string chargeMode = 14;
+  int64 maxMicros = 15;
+  int32 maxOutputTokens = 16;
+  int32 ordinal = 17;
+  int32 limit = 18;
+  bool canStart = 19;
+  int32 timeoutSeconds = 20;
+  int32 maxInputBytes = 21;
+}
+message StartReadonlyTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 4096}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message ReadonlyTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  // 同一批次名额可能有多份不同的预览。按命令查单须同时提交当次确认摘要。
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+}
+// output 只在启动命令首次成功并再次通过授权校验后交付。查询和重放均无正文。
+message ReadonlyTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string path = 4;
+  string output = 5;
+  string reason = 6;
+  string delivery = 7;
+  bool canCancel = 8;
+  string source = 9;
+  string chargeMode = 10;
+  int64 maxMicros = 11;
+  optional int64 chargedMicros = 12;
+  string settlement = 13;
+  string dispatch = 14;
+  string result = 15;
+}
+
 message StartTrialRequest {
   string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 4096}];
   string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
@@ -2016,6 +2074,7 @@ message ListRunsRequest {
 message ListRunsReply {
   repeated RunSummary data = 1;
   string next = 2;
+  bool canPrepareReadonlyTrial = 3;
 }
 
 message GetRunRequest {
@@ -2052,6 +2111,7 @@ message RunSummary {
   bool canPrepareTrial = 20;
   bool simulation = 21;
   bool canReadTrial = 22; // 仅单次详情重新核验材料与来源后给出。
+  bool readonlyTrial = 23;
 }
 
 message ListStepsRequest {

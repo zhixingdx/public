@@ -20,6 +20,8 @@ trade:
       - buyer/payment/start
       - buyer/quote/create
       - buyer/quote/detail
+      - buyer/service/batches
+      - buyer/service/extension
       - seller/afterSale/detail
       - seller/afterSale/list
       - seller/afterSale/record
@@ -28,8 +30,6 @@ trade:
       - seller/check/retry
       - seller/collection/detail
       - seller/collection/set
-      - seller/delivery/start
-      - seller/delivery/submit
       - seller/gate/detail
       - seller/gate/set
       - seller/issue/detail
@@ -37,6 +37,11 @@ trade:
       - seller/issue/review
       - seller/order/detail
       - seller/order/list
+      - seller/service/accept
+      - seller/service/batches
+      - seller/service/extend
+      - seller/service/policy
+      - seller/service/reject
       - subscription/confirm
       - subscription/offers/list
       - subscription/order/cancel
@@ -75,11 +80,31 @@ trade:
       - buyer/payment/start
       - buyer/quote/create
       - buyer/quote/detail
+      - buyer/service/batches
+      - buyer/service/extension
+fulfillment:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - work/detail
+      - work/list
+      - work/shops
+      - work/start
+      - work/submit
 inventory:
   manage:
     listener: manage
     upstreamPrefix: manage
     paths:
+      - adjustment/count
+      - adjustment/damage
+      - adjustment/detail
+      - adjustment/export
+      - adjustment/getPolicy
+      - adjustment/list
+      - adjustment/review
+      - adjustment/setPolicy
       - balance/checkDay
       - balance/list
       - balance/previewSafety
@@ -99,6 +124,7 @@ inventory:
       - receipt/inspections
       - receipt/list
       - receipt/receive
+      - reservation/list
       - return/detail
       - return/inspect
       - return/list
@@ -304,6 +330,9 @@ ai:
       - run/detail
       - run/steps
       - run/evidence
+      - run/readonly/prepare
+      - run/readonly/start
+      - run/readonly/detail
       - run/trial/prepare
       - run/trial/start
       - run/trial/detail

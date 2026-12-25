@@ -89,6 +89,7 @@ const (
 	BaseKnowledgePortalPlus_ReadKnowledgeNodes_FullMethodName      = "/api.base.knowledge.BaseKnowledgePortalPlus/ReadKnowledgeNodes"
 	BaseKnowledgePortalPlus_GetKnowledgeOutline_FullMethodName     = "/api.base.knowledge.BaseKnowledgePortalPlus/GetKnowledgeOutline"
 	BaseKnowledgePortalPlus_CheckEvidence_FullMethodName           = "/api.base.knowledge.BaseKnowledgePortalPlus/CheckEvidence"
+	BaseKnowledgePortalPlus_CheckLocalEvidence_FullMethodName      = "/api.base.knowledge.BaseKnowledgePortalPlus/CheckLocalEvidence"
 	BaseKnowledgePortalPlus_RegisterBusinessLibrary_FullMethodName = "/api.base.knowledge.BaseKnowledgePortalPlus/RegisterBusinessLibrary"
 	BaseKnowledgePortalPlus_GetBusinessLibrary_FullMethodName      = "/api.base.knowledge.BaseKnowledgePortalPlus/GetBusinessLibrary"
 	BaseKnowledgePortalPlus_DeleteBusinessLibrary_FullMethodName   = "/api.base.knowledge.BaseKnowledgePortalPlus/DeleteBusinessLibrary"
@@ -242,6 +243,8 @@ type BaseKnowledgePortalPlusClient interface {
 	GetKnowledgeOutline(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-ai重验历史消息的完整知识依赖。
 	CheckEvidence(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
+	// 仅内网 gRPC，shared-ai 以当前员工身份核对本地索引引用，禁止下载正文、云复核及模型调用。
+	CheckLocalEvidence(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-studio登记独占业务资料库。
 	RegisterBusinessLibrary(ctx context.Context, in *BusinessLibrary, opts ...grpc.CallOption) (*RuntimeReceipt, error)
 	// 仅内网 gRPC，shared-studio查询本业务资料库状态。
@@ -956,6 +959,16 @@ func (c *baseKnowledgePortalPlusClient) CheckEvidence(ctx context.Context, in *S
 	return out, nil
 }
 
+func (c *baseKnowledgePortalPlusClient) CheckLocalEvidence(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvidenceReply)
+	err := c.cc.Invoke(ctx, BaseKnowledgePortalPlus_CheckLocalEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseKnowledgePortalPlusClient) RegisterBusinessLibrary(ctx context.Context, in *BusinessLibrary, opts ...grpc.CallOption) (*RuntimeReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RuntimeReceipt)
@@ -1170,6 +1183,8 @@ type BaseKnowledgePortalPlusServer interface {
 	GetKnowledgeOutline(context.Context, *ServiceQuery) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-ai重验历史消息的完整知识依赖。
 	CheckEvidence(context.Context, *ServiceQuery) (*EvidenceReply, error)
+	// 仅内网 gRPC，shared-ai 以当前员工身份核对本地索引引用，禁止下载正文、云复核及模型调用。
+	CheckLocalEvidence(context.Context, *ServiceQuery) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-studio登记独占业务资料库。
 	RegisterBusinessLibrary(context.Context, *BusinessLibrary) (*RuntimeReceipt, error)
 	// 仅内网 gRPC，shared-studio查询本业务资料库状态。
@@ -1400,6 +1415,9 @@ func (UnimplementedBaseKnowledgePortalPlusServer) GetKnowledgeOutline(context.Co
 }
 func (UnimplementedBaseKnowledgePortalPlusServer) CheckEvidence(context.Context, *ServiceQuery) (*EvidenceReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckEvidence not implemented")
+}
+func (UnimplementedBaseKnowledgePortalPlusServer) CheckLocalEvidence(context.Context, *ServiceQuery) (*EvidenceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckLocalEvidence not implemented")
 }
 func (UnimplementedBaseKnowledgePortalPlusServer) RegisterBusinessLibrary(context.Context, *BusinessLibrary) (*RuntimeReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method RegisterBusinessLibrary not implemented")
@@ -2686,6 +2704,24 @@ func _BaseKnowledgePortalPlus_CheckEvidence_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseKnowledgePortalPlus_CheckLocalEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ServiceQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseKnowledgePortalPlusServer).CheckLocalEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseKnowledgePortalPlus_CheckLocalEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseKnowledgePortalPlusServer).CheckLocalEvidence(ctx, req.(*ServiceQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseKnowledgePortalPlus_RegisterBusinessLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BusinessLibrary)
 	if err := dec(in); err != nil {
@@ -3094,6 +3130,10 @@ var BaseKnowledgePortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckEvidence",
 			Handler:    _BaseKnowledgePortalPlus_CheckEvidence_Handler,
+		},
+		{
+			MethodName: "CheckLocalEvidence",
+			Handler:    _BaseKnowledgePortalPlus_CheckLocalEvidence_Handler,
 		},
 		{
 			MethodName: "RegisterBusinessLibrary",

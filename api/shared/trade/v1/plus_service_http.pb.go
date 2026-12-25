@@ -18,7 +18,8 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedTradeManagePlusAcceptDelivery = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
+const OperationSharedTradeManagePlusAcceptOrder = "/api.shared.trade.SharedTradeManagePlus/AcceptOrder"
+const OperationSharedTradeManagePlusAcceptServiceBatch = "/api.shared.trade.SharedTradeManagePlus/AcceptServiceBatch"
 const OperationSharedTradeManagePlusApproveSubscriptionException = "/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException"
 const OperationSharedTradeManagePlusCancelOrder = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
 const OperationSharedTradeManagePlusCancelSubscriptionOrder = "/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder"
@@ -28,6 +29,8 @@ const OperationSharedTradeManagePlusConfirmQuote = "/api.shared.trade.SharedTrad
 const OperationSharedTradeManagePlusConfirmSubscription = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscription"
 const OperationSharedTradeManagePlusConfirmSubscriptionAdjustment = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscriptionAdjustment"
 const OperationSharedTradeManagePlusCreateQuote = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
+const OperationSharedTradeManagePlusDecideExtension = "/api.shared.trade.SharedTradeManagePlus/DecideExtension"
+const OperationSharedTradeManagePlusGetDeliveryBatches = "/api.shared.trade.SharedTradeManagePlus/GetDeliveryBatches"
 const OperationSharedTradeManagePlusGetIssue = "/api.shared.trade.SharedTradeManagePlus/GetIssue"
 const OperationSharedTradeManagePlusGetMyOrder = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
 const OperationSharedTradeManagePlusGetPayment = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
@@ -35,6 +38,7 @@ const OperationSharedTradeManagePlusGetPurchaseAfterSale = "/api.shared.trade.Sh
 const OperationSharedTradeManagePlusGetPurchaseOrder = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
 const OperationSharedTradeManagePlusGetQuote = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
 const OperationSharedTradeManagePlusGetSalesAfterSale = "/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale"
+const OperationSharedTradeManagePlusGetSalesBatches = "/api.shared.trade.SharedTradeManagePlus/GetSalesBatches"
 const OperationSharedTradeManagePlusGetSalesOrder = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
 const OperationSharedTradeManagePlusGetShopCollection = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
 const OperationSharedTradeManagePlusGetShopGate = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
@@ -52,10 +56,12 @@ const OperationSharedTradeManagePlusListSubscriptionOffers = "/api.shared.trade.
 const OperationSharedTradeManagePlusListSubscriptionOrders = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOrders"
 const OperationSharedTradeManagePlusPreviewSalesSubscriptionRefund = "/api.shared.trade.SharedTradeManagePlus/PreviewSalesSubscriptionRefund"
 const OperationSharedTradeManagePlusPreviewSubscriptionRefund = "/api.shared.trade.SharedTradeManagePlus/PreviewSubscriptionRefund"
+const OperationSharedTradeManagePlusProposeExtension = "/api.shared.trade.SharedTradeManagePlus/ProposeExtension"
 const OperationSharedTradeManagePlusQuoteSubscription = "/api.shared.trade.SharedTradeManagePlus/QuoteSubscription"
 const OperationSharedTradeManagePlusRecheckDay = "/api.shared.trade.SharedTradeManagePlus/RecheckDay"
 const OperationSharedTradeManagePlusRecordAfterSale = "/api.shared.trade.SharedTradeManagePlus/RecordAfterSale"
 const OperationSharedTradeManagePlusRecordSubscriptionRefund = "/api.shared.trade.SharedTradeManagePlus/RecordSubscriptionRefund"
+const OperationSharedTradeManagePlusRejectOrder = "/api.shared.trade.SharedTradeManagePlus/RejectOrder"
 const OperationSharedTradeManagePlusRequestAfterSale = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
 const OperationSharedTradeManagePlusRequestSubscriptionRefund = "/api.shared.trade.SharedTradeManagePlus/RequestSubscriptionRefund"
 const OperationSharedTradeManagePlusResumePayment = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
@@ -63,18 +69,19 @@ const OperationSharedTradeManagePlusResumeSubscriptionPayment = "/api.shared.tra
 const OperationSharedTradeManagePlusReviewAfterSale = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
 const OperationSharedTradeManagePlusReviewIssue = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
 const OperationSharedTradeManagePlusReviewSubscriptionRefund = "/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund"
+const OperationSharedTradeManagePlusSetServicePolicy = "/api.shared.trade.SharedTradeManagePlus/SetServicePolicy"
 const OperationSharedTradeManagePlusSetShopCollection = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
 const OperationSharedTradeManagePlusSetShopGate = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
-const OperationSharedTradeManagePlusStartDelivery = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
 const OperationSharedTradeManagePlusStartPayment = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
 const OperationSharedTradeManagePlusStartSubscriptionPayment = "/api.shared.trade.SharedTradeManagePlus/StartSubscriptionPayment"
-const OperationSharedTradeManagePlusSubmitDelivery = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
 const OperationSharedTradeManagePlusWithdrawAfterSale = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
 const OperationSharedTradeManagePlusWithdrawSubscriptionAfterSale = "/api.shared.trade.SharedTradeManagePlus/WithdrawSubscriptionAfterSale"
 
 type SharedTradeManagePlusHTTPServer interface {
-	// AcceptDelivery 主动查收已举证的服务
-	AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
+	// AcceptOrder 确认接单并安排人工服务
+	AcceptOrder(context.Context, *ServiceDecisionRequest) (*OrderView, error)
+	// AcceptServiceBatch 核对实际举证并查收本批全部份额
+	AcceptServiceBatch(context.Context, *DeliveryRequest) (*OrderView, error)
 	// ApproveSubscriptionException 特批订阅退款及补偿
 	ApproveSubscriptionException(context.Context, *ReviewAfterSaleRequest) (*CaseView, error)
 	// CancelOrder 申请取消未付订单
@@ -93,6 +100,10 @@ type SharedTradeManagePlusHTTPServer interface {
 	ConfirmSubscriptionAdjustment(context.Context, *ConfirmSubscriptionAdjustmentRequest) (*CaseView, error)
 	// CreateQuote 报价并核对所选规格
 	CreateQuote(context.Context, *CreateQuoteRequest) (*QuoteView, error)
+	// DecideExtension 答复未交付份额延期提议
+	DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error)
+	// GetDeliveryBatches 查看采购订单后续交付批次
+	GetDeliveryBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error)
 	// GetIssue 查询异常原单和核验凭据
 	GetIssue(context.Context, *IssueKey) (*IssueView, error)
 	// GetMyOrder 读取本人发起的订单
@@ -107,6 +118,8 @@ type SharedTradeManagePlusHTTPServer interface {
 	GetQuote(context.Context, *GetQuoteRequest) (*QuoteView, error)
 	// GetSalesAfterSale 读取店铺售后明细
 	GetSalesAfterSale(context.Context, *AfterSaleKey) (*CaseView, error)
+	// GetSalesBatches 查看本店商单后续交付批次
+	GetSalesBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error)
 	// GetSalesOrder 读取本店销售明细
 	GetSalesOrder(context.Context, *OrderKey) (*OrderView, error)
 	// GetShopCollection 按支付方式查看本店收款绑定与可用商户
@@ -141,6 +154,8 @@ type SharedTradeManagePlusHTTPServer interface {
 	PreviewSalesSubscriptionRefund(context.Context, *SubscriptionRefundTerms) (*SubscriptionRefundPreview, error)
 	// PreviewSubscriptionRefund 试算本单位订阅售后
 	PreviewSubscriptionRefund(context.Context, *SubscriptionRefundTerms) (*SubscriptionRefundPreview, error)
+	// ProposeExtension 向买方提议顺延未交份额
+	ProposeExtension(context.Context, *ProposeExtensionRequest) (*OrderView, error)
 	// QuoteSubscription 试算本单位订阅
 	QuoteSubscription(context.Context, *QuoteSubscriptionRequest) (*QuoteView, error)
 	// RecheckDay 发起店铺单日重核
@@ -149,6 +164,8 @@ type SharedTradeManagePlusHTTPServer interface {
 	RecordAfterSale(context.Context, *RecordAfterSaleRequest) (*CaseView, error)
 	// RecordSubscriptionRefund 凭买方授权代录订阅售后
 	RecordSubscriptionRefund(context.Context, *SubscriptionRefundRequest) (*CaseView, error)
+	// RejectOrder 整单拒单并转退款处理
+	RejectOrder(context.Context, *ServiceDecisionRequest) (*OrderView, error)
 	// RequestAfterSale 按订单行申请售后
 	RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error)
 	// RequestSubscriptionRefund 申请本单位订阅售后
@@ -163,18 +180,16 @@ type SharedTradeManagePlusHTTPServer interface {
 	ReviewIssue(context.Context, *ReviewIssueRequest) (*IssueView, error)
 	// ReviewSubscriptionRefund 业务复核订阅售后
 	ReviewSubscriptionRefund(context.Context, *ReviewAfterSaleRequest) (*CaseView, error)
+	// SetServicePolicy 设置本店人工服务接单和交付时限
+	SetServicePolicy(context.Context, *SetServicePolicyRequest) (*ShopGateView, error)
 	// SetShopCollection 按支付方式绑定本店商户或启停收款
 	SetShopCollection(context.Context, *SetShopCollectionRequest) (*v1.ShopCollectionView, error)
 	// SetShopGate 变更整店交易开关
 	SetShopGate(context.Context, *SetShopGateRequest) (*ShopGateView, error)
-	// StartDelivery 按订单行开始提供服务
-	StartDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
 	// StartPayment 为待付订单发起付款
 	StartPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
 	// StartSubscriptionPayment 发起本单位订阅付款
 	StartSubscriptionPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
-	// SubmitDelivery 提交本行交付凭证
-	SubmitDelivery(context.Context, *SubmitDeliveryRequest) (*DeliveryView, error)
 	// WithdrawAfterSale 撤回本人申请
 	WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
 	// WithdrawSubscriptionAfterSale 撤回订阅售后申请
@@ -195,15 +210,20 @@ func RegisterSharedTradeManagePlusHTTPServer(s *http.Server, srv SharedTradeMana
 	r.Handle("POST", "/api/shared/trade/manage/buyer/payment/resume", _SharedTradeManagePlus_ResumePayment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/payment/close", _SharedTradeManagePlus_ClosePaymentAttempt1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/order/cancel", _SharedTradeManagePlus_CancelOrder1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/trade/manage/buyer/delivery/accept", _SharedTradeManagePlus_AcceptDelivery1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/buyer/delivery/accept", _SharedTradeManagePlus_AcceptServiceBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/buyer/service/batches", _SharedTradeManagePlus_GetDeliveryBatches1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/buyer/service/extension", _SharedTradeManagePlus_DecideExtension1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/detail", _SharedTradeManagePlus_GetShopCollection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/set", _SharedTradeManagePlus_SetShopCollection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/gate/detail", _SharedTradeManagePlus_GetShopGate0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/gate/set", _SharedTradeManagePlus_SetShopGate0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/order/list", _SharedTradeManagePlus_ListSalesOrders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/order/detail", _SharedTradeManagePlus_GetSalesOrder0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/trade/manage/seller/delivery/start", _SharedTradeManagePlus_StartDelivery0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/trade/manage/seller/delivery/submit", _SharedTradeManagePlus_SubmitDelivery0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/service/policy", _SharedTradeManagePlus_SetServicePolicy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/service/accept", _SharedTradeManagePlus_AcceptOrder0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/service/reject", _SharedTradeManagePlus_RejectOrder0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/service/extend", _SharedTradeManagePlus_ProposeExtension0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/service/batches", _SharedTradeManagePlus_GetSalesBatches0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/afterSale/request", _SharedTradeManagePlus_RequestAfterSale1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/afterSale/withdraw", _SharedTradeManagePlus_WithdrawAfterSale1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/afterSale/detail", _SharedTradeManagePlus_GetPurchaseAfterSale1_HTTP_Handler(srv))
@@ -466,21 +486,59 @@ func _SharedTradeManagePlus_CancelOrder1_HTTP_Handler(srv SharedTradeManagePlusH
 	}
 }
 
-func _SharedTradeManagePlus_AcceptDelivery1_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTradeManagePlus_AcceptServiceBatch0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in DeliveryRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTradeManagePlusAcceptDelivery)
+		http.SetOperation(ctx, OperationSharedTradeManagePlusAcceptServiceBatch)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AcceptDelivery(ctx, req.(*DeliveryRequest))
+			return srv.AcceptServiceBatch(ctx, req.(*DeliveryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DeliveryView)
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_GetDeliveryBatches1_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ServiceBatchesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusGetDeliveryBatches)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDeliveryBatches(ctx, req.(*ServiceBatchesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ServiceWork)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_DecideExtension1_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DecideExtensionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusDecideExtension)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DecideExtension(ctx, req.(*DecideExtensionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -599,40 +657,97 @@ func _SharedTradeManagePlus_GetSalesOrder0_HTTP_Handler(srv SharedTradeManagePlu
 	}
 }
 
-func _SharedTradeManagePlus_StartDelivery0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTradeManagePlus_SetServicePolicy0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in DeliveryRequest
+		var in SetServicePolicyRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTradeManagePlusStartDelivery)
+		http.SetOperation(ctx, OperationSharedTradeManagePlusSetServicePolicy)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.StartDelivery(ctx, req.(*DeliveryRequest))
+			return srv.SetServicePolicy(ctx, req.(*SetServicePolicyRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DeliveryView)
+		reply := out.(*ShopGateView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTradeManagePlus_SubmitDelivery0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTradeManagePlus_AcceptOrder0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in SubmitDeliveryRequest
+		var in ServiceDecisionRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTradeManagePlusSubmitDelivery)
+		http.SetOperation(ctx, OperationSharedTradeManagePlusAcceptOrder)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SubmitDelivery(ctx, req.(*SubmitDeliveryRequest))
+			return srv.AcceptOrder(ctx, req.(*ServiceDecisionRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DeliveryView)
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_RejectOrder0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ServiceDecisionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusRejectOrder)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RejectOrder(ctx, req.(*ServiceDecisionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_ProposeExtension0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ProposeExtensionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusProposeExtension)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ProposeExtension(ctx, req.(*ProposeExtensionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_GetSalesBatches0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ServiceBatchesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusGetSalesBatches)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSalesBatches(ctx, req.(*ServiceBatchesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ServiceWork)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1246,8 +1361,10 @@ func _SharedTradeManagePlus_ApproveSubscriptionException0_HTTP_Handler(srv Share
 }
 
 type SharedTradeManagePlusHTTPClient interface {
-	// AcceptDelivery 主动查收已举证的服务
-	AcceptDelivery(ctx context.Context, req *DeliveryRequest, opts ...http.CallOption) (rsp *DeliveryView, err error)
+	// AcceptOrder 确认接单并安排人工服务
+	AcceptOrder(ctx context.Context, req *ServiceDecisionRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// AcceptServiceBatch 核对实际举证并查收本批全部份额
+	AcceptServiceBatch(ctx context.Context, req *DeliveryRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ApproveSubscriptionException 特批订阅退款及补偿
 	ApproveSubscriptionException(ctx context.Context, req *ReviewAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 	// CancelOrder 申请取消未付订单
@@ -1266,6 +1383,10 @@ type SharedTradeManagePlusHTTPClient interface {
 	ConfirmSubscriptionAdjustment(ctx context.Context, req *ConfirmSubscriptionAdjustmentRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 	// CreateQuote 报价并核对所选规格
 	CreateQuote(ctx context.Context, req *CreateQuoteRequest, opts ...http.CallOption) (rsp *QuoteView, err error)
+	// DecideExtension 答复未交付份额延期提议
+	DecideExtension(ctx context.Context, req *DecideExtensionRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// GetDeliveryBatches 查看采购订单后续交付批次
+	GetDeliveryBatches(ctx context.Context, req *ServiceBatchesRequest, opts ...http.CallOption) (rsp *ServiceWork, err error)
 	// GetIssue 查询异常原单和核验凭据
 	GetIssue(ctx context.Context, req *IssueKey, opts ...http.CallOption) (rsp *IssueView, err error)
 	// GetMyOrder 读取本人发起的订单
@@ -1280,6 +1401,8 @@ type SharedTradeManagePlusHTTPClient interface {
 	GetQuote(ctx context.Context, req *GetQuoteRequest, opts ...http.CallOption) (rsp *QuoteView, err error)
 	// GetSalesAfterSale 读取店铺售后明细
 	GetSalesAfterSale(ctx context.Context, req *AfterSaleKey, opts ...http.CallOption) (rsp *CaseView, err error)
+	// GetSalesBatches 查看本店商单后续交付批次
+	GetSalesBatches(ctx context.Context, req *ServiceBatchesRequest, opts ...http.CallOption) (rsp *ServiceWork, err error)
 	// GetSalesOrder 读取本店销售明细
 	GetSalesOrder(ctx context.Context, req *OrderKey, opts ...http.CallOption) (rsp *OrderView, err error)
 	// GetShopCollection 按支付方式查看本店收款绑定与可用商户
@@ -1314,6 +1437,8 @@ type SharedTradeManagePlusHTTPClient interface {
 	PreviewSalesSubscriptionRefund(ctx context.Context, req *SubscriptionRefundTerms, opts ...http.CallOption) (rsp *SubscriptionRefundPreview, err error)
 	// PreviewSubscriptionRefund 试算本单位订阅售后
 	PreviewSubscriptionRefund(ctx context.Context, req *SubscriptionRefundTerms, opts ...http.CallOption) (rsp *SubscriptionRefundPreview, err error)
+	// ProposeExtension 向买方提议顺延未交份额
+	ProposeExtension(ctx context.Context, req *ProposeExtensionRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// QuoteSubscription 试算本单位订阅
 	QuoteSubscription(ctx context.Context, req *QuoteSubscriptionRequest, opts ...http.CallOption) (rsp *QuoteView, err error)
 	// RecheckDay 发起店铺单日重核
@@ -1322,6 +1447,8 @@ type SharedTradeManagePlusHTTPClient interface {
 	RecordAfterSale(ctx context.Context, req *RecordAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 	// RecordSubscriptionRefund 凭买方授权代录订阅售后
 	RecordSubscriptionRefund(ctx context.Context, req *SubscriptionRefundRequest, opts ...http.CallOption) (rsp *CaseView, err error)
+	// RejectOrder 整单拒单并转退款处理
+	RejectOrder(ctx context.Context, req *ServiceDecisionRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// RequestAfterSale 按订单行申请售后
 	RequestAfterSale(ctx context.Context, req *RequestAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 	// RequestSubscriptionRefund 申请本单位订阅售后
@@ -1336,18 +1463,16 @@ type SharedTradeManagePlusHTTPClient interface {
 	ReviewIssue(ctx context.Context, req *ReviewIssueRequest, opts ...http.CallOption) (rsp *IssueView, err error)
 	// ReviewSubscriptionRefund 业务复核订阅售后
 	ReviewSubscriptionRefund(ctx context.Context, req *ReviewAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
+	// SetServicePolicy 设置本店人工服务接单和交付时限
+	SetServicePolicy(ctx context.Context, req *SetServicePolicyRequest, opts ...http.CallOption) (rsp *ShopGateView, err error)
 	// SetShopCollection 按支付方式绑定本店商户或启停收款
 	SetShopCollection(ctx context.Context, req *SetShopCollectionRequest, opts ...http.CallOption) (rsp *v1.ShopCollectionView, err error)
 	// SetShopGate 变更整店交易开关
 	SetShopGate(ctx context.Context, req *SetShopGateRequest, opts ...http.CallOption) (rsp *ShopGateView, err error)
-	// StartDelivery 按订单行开始提供服务
-	StartDelivery(ctx context.Context, req *DeliveryRequest, opts ...http.CallOption) (rsp *DeliveryView, err error)
 	// StartPayment 为待付订单发起付款
 	StartPayment(ctx context.Context, req *StartPaymentRequest, opts ...http.CallOption) (rsp *PaymentAction, err error)
 	// StartSubscriptionPayment 发起本单位订阅付款
 	StartSubscriptionPayment(ctx context.Context, req *StartPaymentRequest, opts ...http.CallOption) (rsp *PaymentAction, err error)
-	// SubmitDelivery 提交本行交付凭证
-	SubmitDelivery(ctx context.Context, req *SubmitDeliveryRequest, opts ...http.CallOption) (rsp *DeliveryView, err error)
 	// WithdrawAfterSale 撤回本人申请
 	WithdrawAfterSale(ctx context.Context, req *WithdrawAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 	// WithdrawSubscriptionAfterSale 撤回订阅售后申请
@@ -1362,15 +1487,33 @@ func NewSharedTradeManagePlusHTTPClient(client *http.Client) SharedTradeManagePl
 	return &SharedTradeManagePlusHTTPClientImpl{client}
 }
 
-// AcceptDelivery 主动查收已举证的服务
-func (c *SharedTradeManagePlusHTTPClientImpl) AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...http.CallOption) (*DeliveryView, error) {
-	var out DeliveryView
+// AcceptOrder 确认接单并安排人工服务
+func (c *SharedTradeManagePlusHTTPClientImpl) AcceptOrder(ctx context.Context, in *ServiceDecisionRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/manage/seller/service/accept"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusAcceptOrder),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AcceptServiceBatch 核对实际举证并查收本批全部份额
+func (c *SharedTradeManagePlusHTTPClientImpl) AcceptServiceBatch(ctx context.Context, in *DeliveryRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
 	pattern := "/api/shared/trade/manage/buyer/delivery/accept"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTradeManagePlusAcceptDelivery),
+		http.Operation(OperationSharedTradeManagePlusAcceptServiceBatch),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1542,6 +1685,42 @@ func (c *SharedTradeManagePlusHTTPClientImpl) CreateQuote(ctx context.Context, i
 	return &out, nil
 }
 
+// DecideExtension 答复未交付份额延期提议
+func (c *SharedTradeManagePlusHTTPClientImpl) DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/manage/buyer/service/extension"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusDecideExtension),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetDeliveryBatches 查看采购订单后续交付批次
+func (c *SharedTradeManagePlusHTTPClientImpl) GetDeliveryBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...http.CallOption) (*ServiceWork, error) {
+	var out ServiceWork
+	pattern := "/api/shared/trade/manage/buyer/service/batches"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusGetDeliveryBatches),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetIssue 查询异常原单和核验凭据
 func (c *SharedTradeManagePlusHTTPClientImpl) GetIssue(ctx context.Context, in *IssueKey, opts ...http.CallOption) (*IssueView, error) {
 	var out IssueView
@@ -1659,6 +1838,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) GetSalesAfterSale(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusGetSalesAfterSale),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetSalesBatches 查看本店商单后续交付批次
+func (c *SharedTradeManagePlusHTTPClientImpl) GetSalesBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...http.CallOption) (*ServiceWork, error) {
+	var out ServiceWork
+	pattern := "/api/shared/trade/manage/seller/service/batches"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusGetSalesBatches),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1974,6 +2171,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) PreviewSubscriptionRefund(ctx cont
 	return &out, nil
 }
 
+// ProposeExtension 向买方提议顺延未交份额
+func (c *SharedTradeManagePlusHTTPClientImpl) ProposeExtension(ctx context.Context, in *ProposeExtensionRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/manage/seller/service/extend"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusProposeExtension),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // QuoteSubscription 试算本单位订阅
 func (c *SharedTradeManagePlusHTTPClientImpl) QuoteSubscription(ctx context.Context, in *QuoteSubscriptionRequest, opts ...http.CallOption) (*QuoteView, error) {
 	var out QuoteView
@@ -2037,6 +2252,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) RecordSubscriptionRefund(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusRecordSubscriptionRefund),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RejectOrder 整单拒单并转退款处理
+func (c *SharedTradeManagePlusHTTPClientImpl) RejectOrder(ctx context.Context, in *ServiceDecisionRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/manage/seller/service/reject"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusRejectOrder),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2172,6 +2405,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) ReviewSubscriptionRefund(ctx conte
 	return &out, nil
 }
 
+// SetServicePolicy 设置本店人工服务接单和交付时限
+func (c *SharedTradeManagePlusHTTPClientImpl) SetServicePolicy(ctx context.Context, in *SetServicePolicyRequest, opts ...http.CallOption) (*ShopGateView, error) {
+	var out ShopGateView
+	pattern := "/api/shared/trade/manage/seller/service/policy"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusSetServicePolicy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SetShopCollection 按支付方式绑定本店商户或启停收款
 func (c *SharedTradeManagePlusHTTPClientImpl) SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...http.CallOption) (*v1.ShopCollectionView, error) {
 	var out v1.ShopCollectionView
@@ -2208,24 +2459,6 @@ func (c *SharedTradeManagePlusHTTPClientImpl) SetShopGate(ctx context.Context, i
 	return &out, nil
 }
 
-// StartDelivery 按订单行开始提供服务
-func (c *SharedTradeManagePlusHTTPClientImpl) StartDelivery(ctx context.Context, in *DeliveryRequest, opts ...http.CallOption) (*DeliveryView, error) {
-	var out DeliveryView
-	pattern := "/api/shared/trade/manage/seller/delivery/start"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTradeManagePlusStartDelivery),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // StartPayment 为待付订单发起付款
 func (c *SharedTradeManagePlusHTTPClientImpl) StartPayment(ctx context.Context, in *StartPaymentRequest, opts ...http.CallOption) (*PaymentAction, error) {
 	var out PaymentAction
@@ -2253,24 +2486,6 @@ func (c *SharedTradeManagePlusHTTPClientImpl) StartSubscriptionPayment(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusStartSubscriptionPayment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SubmitDelivery 提交本行交付凭证
-func (c *SharedTradeManagePlusHTTPClientImpl) SubmitDelivery(ctx context.Context, in *SubmitDeliveryRequest, opts ...http.CallOption) (*DeliveryView, error) {
-	var out DeliveryView
-	pattern := "/api/shared/trade/manage/seller/delivery/submit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTradeManagePlusSubmitDelivery),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

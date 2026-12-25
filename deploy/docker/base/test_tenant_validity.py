@@ -141,6 +141,24 @@ class TenantValidityTest(unittest.TestCase):
             for identity in ("inventory-trade-tls", "inventory-fulfillment-tls"):
                 self.assertNotIn(identity, [Path(v["source"]).name for v in svc["volumes"]])
 
+    def test_fulfillment_workbench(self):
+        spec = render("local", "shared-trade")
+        service = spec["services"]["shared-fulfillment"]
+        self.assertNotIn("ports", service)
+        self.assertEqual({"mysql", "base-audit", "base-iam", "base-tenant", "shared-catalog"}, set(service["depends_on"]))
+        files = {c["source"] for c in service["configs"]}
+        self.assertEqual(files, {"oipivot-project", "fulfillment-server", "fulfillment-workbench"})
+        cfg = yaml.safe_load(spec["configs"]["fulfillment-workbench"]["content"])
+        self.assertEqual(cfg["server"]["httpManage"]["addr"], "0.0.0.0:11118")
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": "base-iam:10006"})
+        self.assertEqual(cfg["services"], {"base-tenant": "base-tenant:10017", "shared-catalog": "shared-catalog:10116"})
+        tls = cfg["extra"]["commerceTLS"]
+        self.assertEqual(tls["serverNames"], {"shared-catalog": "shared-catalog"})
+        self.assertEqual(tls["caFile"], "/catalog-client/catalog-ca.pem")
+        client, = [v for v in service["volumes"] if v["target"] == "/catalog-client"]
+        self.assertTrue(client["read_only"])
+        self.assertEqual(Path(client["source"]).parts[-2:], ("commerce-tls", "fulfillment-client-tls"))
+
     def test_fulfillment_private_grpc(self):
         spec = render("local", "shared-trade")
         services = spec["services"]
@@ -148,7 +166,7 @@ class TenantValidityTest(unittest.TestCase):
         self.assertIn("shared-fulfillment", trade["depends_on"])
         fulfillment = services["shared-fulfillment"]
         self.assertNotIn("ports", fulfillment)
-        self.assertEqual(set(fulfillment["depends_on"]), {"mysql", "base-audit"})
+        self.assertNotIn("base-subscription", fulfillment["depends_on"])
         self.assertEqual(fulfillment["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
         for service, role, folder in ((trade, "client", "trade"), (fulfillment, "server", "fulfillment")):
             mount, = [v for v in service["volumes"] if v["target"] == "/fulfillment"]

@@ -18,68 +18,6 @@ message OrderScope {
   string buyerID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
 }
 
-// 派单时任务号为空，后续动作必须提供原任务号和修订。
-message TaskLine {
-  string lineID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  int32 batch = 2 [(buf.validate.field).int32.const = 1];
-  string kind = 3 [(buf.validate.field).string.const = "manual_service"];
-  int32 quantity = 4 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
-  string deliveryID = 5 [(buf.validate.field).string.max_bytes = 15];
-  int64 expectedRevision = 6 [(buf.validate.field).int64.gte = 0];
-}
-
-message ExecuteRequest {
-  OrderScope scope = 1 [(buf.validate.field).required = true];
-  string commandID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  // ensure 可一次派发整单，start、submit、accept、stop 每次一行。
-  string action = 3 [(buf.validate.field).string = {in: ["ensure", "start", "submit", "accept", "stop"]}];
-  repeated TaskLine lines = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
-  string actorTenantID = 5 [(buf.validate.field).string.max_bytes = 15];
-  string actorType = 6 [(buf.validate.field).string = {in: ["", "staff", "member"]}];
-  string actorID = 7 [(buf.validate.field).string.max_bytes = 15];
-  int64 deliveredAt = 8 [(buf.validate.field).int64.gte = 0];
-  string proofRef = 9 [(buf.validate.field).string.max_bytes = 127];
-  string summary = 10 [(buf.validate.field).string.max_len = 500];
-  string afterSaleID = 11 [(buf.validate.field).string.max_bytes = 15];
-}
-
-// 执行回执只含事实摘要。订单详情在授权后按单批量获取凭证。
-message TaskView {
-  string lineID = 1;
-  string deliveryID = 2;
-  int32 batch = 3;
-  string kind = 4;
-  int32 quantity = 5;
-  string state = 6;
-  int64 revision = 7;
-  int64 startedAt = 8;
-  int64 deliveredAt = 9;
-  int64 acceptedAt = 10;
-  int64 stoppedAt = 11;
-  string proofRef = 12;
-  string summary = 13;
-  int64 submittedAt = 14;
-}
-
-message ExecuteReply {
-  OrderScope scope = 1;
-  string commandID = 2;
-  string action = 3;
-  repeated TaskView data = 4;
-  // 仅 invalid_evidence 表示已持久确认本命令未生效。
-  string rejection = 5;
-}
-
-message GetTasksRequest {
-  OrderScope scope = 1 [(buf.validate.field).required = true];
-  repeated string lineIDs = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
-}
-
-message GetTasksReply {
-  OrderScope scope = 1;
-  repeated TaskView data = 2;
-}
-
 // 交易从采纳实收的原单生成。派单、查证、退订始终核对整个绑定。
 message SubscriptionBinding {
   string lineID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
@@ -134,4 +72,263 @@ message SubscriptionReply {
   string freezeReceiptID = 14;
   int64 stopAt = 15;
   int64 accountRevision = 16;
+}
+
+// 原行和件序只由交易给出。分配内序号从 1 开始，人工整行不允许拆交。
+message WorkLine {
+  string lineID = 1;
+  // 稳定分配编号，最多 36 位 ASCII 字母、数字、下划线或连字符。
+  string allocationID = 2;
+  string productVersionID = 3;
+  string skuID = 4;
+  string title = 5;
+  string salesUnit = 6;
+  int32 quantity = 7;
+  string deliveryMode = 8;
+}
+
+message WorkRange {
+  string allocationID = 1;
+  int32 first = 2;
+  int32 last = 3;
+}
+
+// 商单第一份正向执行依据。续授仅能调整授权期限，双方确认后可顺延未交份额的承诺。
+message WorkBasis {
+  string project = 1;
+  string shopID = 2;
+  string sellerPartyID = 3;
+  string sellerBindingID = 4;
+  string authorizationID = 5;
+  string method = 6;
+  string settlement = 7;
+  string proofID = 8;
+  int64 settledAt = 9;
+  string acceptanceID = 10;
+  int64 acceptedAt = 11;
+  string resourceReceiptID = 12;
+  repeated WorkLine lines = 13;
+}
+
+message PlanRequest {
+  OrderScope scope = 1;
+  string project = 2;
+  string shopID = 3;
+  string method = 4;
+  repeated WorkLine lines = 5;
+  int64 dueAt = 6;
+}
+
+message PlanReply {
+  string method = 1;
+  repeated WorkLine lines = 2;
+  int64 dueAt = 3;
+  int64 validUntil = 4;
+  string basisHash = 5;
+}
+
+message DispatchRequest {
+  OrderScope scope = 1;
+  string commandID = 2;
+  WorkBasis basis = 3;
+  int64 authorizationRevision = 4;
+  int64 validUntil = 5;
+  int64 dueAt = 6;
+  string extensionID = 7;
+  int64 expectedRevision = 8;
+}
+
+// 冻结、解冻和最终取消共用处置编号、轮次与件序。先到的终决禁止被迟到冻结覆盖。
+message HoldRequest {
+  OrderScope scope = 1;
+  string commandID = 2;
+  WorkBasis basis = 3;
+  string decisionID = 4;
+  int32 round = 5;
+  int64 decisionRevision = 6;
+  repeated WorkRange ranges = 7;
+}
+
+message DeliveryAcceptance {
+  OrderScope scope = 1;
+  string commandID = 2;
+  string authorizationID = 3;
+  string batchID = 4;
+  int64 batchRevision = 5;
+  string proofRecordID = 6;
+  repeated WorkRange ranges = 7;
+  string actorID = 8;
+}
+
+// 回执只含此次动作的事实引用。最新履约状态通过 GetProgress 查证。
+message WorkResult {
+  string workID = 1;
+  int64 revision = 2;
+  string recordID = 3;
+  string batchID = 4;
+  int64 batchRevision = 5;
+  string state = 6;
+  int64 recordedAt = 7;
+  string holdID = 8;
+  // 处置回执只统计请求范围在执行后的实际进度。state 为处置决定，不能据此把整批认定为未履约。
+  WorkOutcome outcome = 9;
+  // 仅交易内网回执返回原命令的确定性 PB 编码 SHA-256 小写十六进制，员工操作不返回。
+  string requestHash = 10;
+}
+
+message WorkOutcome {
+  int32 pending = 1;
+  int32 inProgress = 2;
+  int32 accepted = 3;
+  int32 cancelledBeforeStart = 4;
+  int32 stoppedAfterStart = 5;
+  // 已被冻结的未交量，是前两项的子集。
+  int32 frozen = 6;
+  // 冻结只覆盖仍在执行的某批中的部分份额，不能据此执行整批停止。
+  bool partialBatch = 7;
+}
+
+message GetProgressRequest {
+  OrderScope scope = 1;
+  string authorizationID = 2;
+  string batchID = 3;
+  int64 expectedRevision = 4;
+  int32 pageSize = 5;
+  string afterBatchID = 6;
+  string afterHoldID = 7;
+}
+
+// 正向状态与是否冻结分开。执行中停止保留实际服务进度。
+message WorkShare {
+  WorkRange range = 1;
+  string state = 2;
+  bool frozen = 3;
+}
+
+message WorkBatchView {
+  string batchID = 1;
+  int64 revision = 2;
+  string state = 3;
+  repeated WorkRange ranges = 4;
+  int64 startedAt = 5;
+  int64 submittedAt = 6;
+  string proofRecordID = 7;
+  string proofRef = 8;
+  string summary = 9;
+  int64 deliveredAt = 10;
+  int64 acceptedAt = 11;
+  string acceptedRecordID = 12;
+  bool frozen = 13;
+  bool overdue = 14;
+}
+
+message WorkHoldView {
+  string holdID = 1;
+  string decisionID = 2;
+  int32 round = 3;
+  int64 decisionRevision = 4;
+  string state = 5;
+  repeated WorkRange ranges = 6;
+  string recordID = 7;
+}
+
+message WorkOrderSummary {
+  string workID = 1;
+  string orderID = 2;
+  string shopID = 3;
+  string sellerPartyID = 4;
+  string sellerBindingID = 5;
+  string method = 6;
+  string state = 7;
+  int64 revision = 8;
+  int64 dueAt = 9;
+  int64 validUntil = 10;
+  int32 quantity = 11;
+  int32 pending = 12;
+  int32 inProgress = 13;
+  int32 accepted = 14;
+  int32 cancelled = 15;
+  bool overdue = 16;
+  bool frozen = 17;
+}
+
+message WorkDetail {
+  WorkOrderSummary order = 1;
+  repeated WorkLine lines = 2;
+  repeated WorkShare shares = 3;
+  repeated WorkBatchView batches = 4;
+  repeated WorkHoldView holds = 5;
+  string nextBatchID = 6;
+  string nextHoldID = 7;
+  bool canStart = 8;
+  bool canSubmit = 9;
+}
+
+message GetProgressReply {
+  OrderScope scope = 1;
+  WorkBasis basis = 2;
+  int64 authorizationRevision = 3;
+  WorkDetail detail = 4;
+  string extensionID = 5;
+}
+
+message ListWorkShopsRequest {
+  string cursor = 1;
+  int32 pageSize = 2;
+}
+
+message WorkShop {
+  string shopID = 1;
+  string shopName = 2;
+}
+
+message WorkShopPage {
+  repeated WorkShop data = 1;
+  string nextCursor = 2;
+}
+
+message ListWorkOrdersRequest {
+  string shopID = 1;
+  string state = 2;
+  string orderID = 3;
+  bool overdueOnly = 4;
+  int32 pageSize = 5;
+  string afterWorkID = 6;
+}
+
+message WorkOrderPage {
+  repeated WorkOrderSummary data = 1;
+  string nextWorkID = 2;
+}
+
+message GetWorkOrderRequest {
+  string shopID = 1;
+  string workID = 2;
+  string batchID = 3;
+  int64 expectedRevision = 4;
+  int32 pageSize = 5;
+  string afterBatchID = 6;
+  string afterHoldID = 7;
+}
+
+// 每次开工建立一批。引用指定工单修订和不重叠的分配范围。
+message StartWorkRequest {
+  string shopID = 1;
+  string workID = 2;
+  string commandID = 3;
+  int64 expectedRevision = 4;
+  repeated WorkRange ranges = 5;
+}
+
+// 更正须提交正在生效的凭证记录号，保留原件，已查收批次不可更正。
+message SubmitProofRequest {
+  string shopID = 1;
+  string workID = 2;
+  string batchID = 3;
+  string commandID = 4;
+  int64 batchRevision = 5;
+  string replacesRecordID = 6;
+  string proofRef = 7;
+  string summary = 8;
+  int64 deliveredAt = 9;
 }

@@ -80,6 +80,20 @@ configs:
           keyFile: /fulfillment/key.pem
           caFile: /fulfillment/ca.pem
           serverNames: {shared-fulfillment: shared-fulfillment}
+  fulfillment-workbench:
+    content: |
+      server:
+        httpManage: {addr: "0.0.0.0:11118", timeout: 15s}
+      manageAuth: {type: iam, addr: "base-iam:10006"}
+      services:
+        base-tenant: "base-tenant:10017"
+        shared-catalog: "shared-catalog:10116"
+      extra:
+        commerceTLS:
+          certFile: /catalog-client/cert.pem
+          keyFile: /catalog-client/key.pem
+          caFile: /catalog-client/catalog-ca.pem
+          serverNames: {shared-catalog: shared-catalog}
   fulfillment-server:
     content: |
       server:
@@ -688,11 +702,15 @@ services:
   shared-fulfillment:
     <<: *service
     configs:
+      - {source: fulfillment-workbench, target: /etc/oipivot/fulfillment/zzz.workbench.yaml}
       - {source: oipivot-project, target: /etc/oipivot/fulfillment/zzz.project.yaml}
       - {source: fulfillment-server, target: /etc/oipivot/fulfillment/zzz.fulfillment.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-fulfillment:${OIPIVOT_TAG:-dev}
     depends_on:
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-catalog: {condition: service_started}
       mysql: {condition: service_healthy}
       base-audit: {condition: service_started}
     environment:
@@ -700,6 +718,7 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-fulfillment/config.yaml:/etc/oipivot/fulfillment/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-server-tls:/fulfillment:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/fulfillment-client-tls:/catalog-client:ro
   shared-trade:
     <<: *service
     configs:

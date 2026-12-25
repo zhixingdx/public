@@ -51,6 +51,14 @@ service BaseSubscriptionPortalPlus {
   rpc MyCreditBalance(google.protobuf.Empty) returns (CreditBalance) {
     option (google.api.http) = {post: "/api/base/subscription/portal/credits/balance", body: "*"};
   }
+  // 查询本单位的点数预算和当前窗口。
+  rpc ListBudgets(ListBudgetsRequest) returns (ListBudgetsReply) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/budget/list", body: "*"};
+  }
+  // 按修订设置本单位的点数预算。
+  rpc SetBudget(SetBudgetRequest) returns (BudgetRule) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/budget/set", body: "*"};
+  }
   // 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
   rpc ReserveCredits(ReserveCreditsRequest) returns (CreditReservation);
   // 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。

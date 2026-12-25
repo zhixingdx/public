@@ -54,6 +54,15 @@ const (
 	SharedInventoryManagePlus_GetReturn_FullMethodName              = "/api.shared.inventory.SharedInventoryManagePlus/GetReturn"
 	SharedInventoryManagePlus_InspectReturn_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/InspectReturn"
 	SharedInventoryManagePlus_ReceiveReturn_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/ReceiveReturn"
+	SharedInventoryManagePlus_GetAdjustmentPolicy_FullMethodName    = "/api.shared.inventory.SharedInventoryManagePlus/GetAdjustmentPolicy"
+	SharedInventoryManagePlus_SetAdjustmentPolicy_FullMethodName    = "/api.shared.inventory.SharedInventoryManagePlus/SetAdjustmentPolicy"
+	SharedInventoryManagePlus_SubmitCount_FullMethodName            = "/api.shared.inventory.SharedInventoryManagePlus/SubmitCount"
+	SharedInventoryManagePlus_ReportDamage_FullMethodName           = "/api.shared.inventory.SharedInventoryManagePlus/ReportDamage"
+	SharedInventoryManagePlus_ReviewAdjustment_FullMethodName       = "/api.shared.inventory.SharedInventoryManagePlus/ReviewAdjustment"
+	SharedInventoryManagePlus_ListAdjustments_FullMethodName        = "/api.shared.inventory.SharedInventoryManagePlus/ListAdjustments"
+	SharedInventoryManagePlus_GetAdjustment_FullMethodName          = "/api.shared.inventory.SharedInventoryManagePlus/GetAdjustment"
+	SharedInventoryManagePlus_ExportAdjustments_FullMethodName      = "/api.shared.inventory.SharedInventoryManagePlus/ExportAdjustments"
+	SharedInventoryManagePlus_ListReservations_FullMethodName       = "/api.shared.inventory.SharedInventoryManagePlus/ListReservations"
 )
 
 // SharedInventoryManagePlusClient is the client API for SharedInventoryManagePlus service.
@@ -82,7 +91,7 @@ type SharedInventoryManagePlusClient interface {
 	ListSupplyBindings(ctx context.Context, in *ListSupplyBindingsRequest, opts ...grpc.CallOption) (*SupplyBindingPage, error)
 	// 核实店、网点与货主后设置或停用供货
 	SaveSupplyBinding(ctx context.Context, in *SaveSupplyBindingRequest, opts ...grpc.CallOption) (*StockResult, error)
-	// 为本次到货或质检签发员工私有上传凭据
+	// 为到货、质检、退回和调整签发员工私有上传凭据
 	PrepareStockEvidence(ctx context.Context, in *PrepareStockEvidenceRequest, opts ...grpc.CallOption) (*StockEvidenceUpload, error)
 	// 按原库点授权查看单据原件
 	PreviewStockEvidence(ctx context.Context, in *PreviewStockEvidenceRequest, opts ...grpc.CallOption) (*StockEvidencePreview, error)
@@ -130,6 +139,24 @@ type SharedInventoryManagePlusClient interface {
 	InspectReturn(ctx context.Context, in *InspectReturnRequest, opts ...grpc.CallOption) (*StockResult, error)
 	// 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
 	ReceiveReturn(ctx context.Context, in *ReceiveReturnRequest, opts ...grpc.CallOption) (*ReceiveReturnReply, error)
+	// 查看本库库存品的单人调整资格和额度。
+	GetAdjustmentPolicy(ctx context.Context, in *GetAdjustmentPolicyRequest, opts ...grpc.CallOption) (*AdjustmentPolicyView, error)
+	// 核实并指定店主或调低单人处理额度。
+	SetAdjustmentPolicy(ctx context.Context, in *SetAdjustmentPolicyRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 按实物分桶和账面修订登记盘点。
+	SubmitCount(ctx context.Context, in *SubmitCountRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 登记良品受损或不良实物报废。
+	ReportDamage(ctx context.Context, in *ReportDamageRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 由另一名获权员工复核处理或要求重盘。
+	ReviewAdjustment(ctx context.Context, in *ReviewAdjustmentRequest, opts ...grpc.CallOption) (*StockResult, error)
+	// 按库点查询盘点与报损。
+	ListAdjustments(ctx context.Context, in *ListAdjustmentsRequest, opts ...grpc.CallOption) (*StockAdjustmentPage, error)
+	// 核对调整依据、处理结果和限制量。
+	GetAdjustment(ctx context.Context, in *GetAdjustmentRequest, opts ...grpc.CallOption) (*StockAdjustmentView, error)
+	// 导出获权范围内的库存调整明细。
+	ExportAdjustments(ctx context.Context, in *ExportAdjustmentsRequest, opts ...grpc.CallOption) (*AdjustmentExport, error)
+	// 核实本库库存品的占用和待出分配。
+	ListReservations(ctx context.Context, in *ListReservationsRequest, opts ...grpc.CallOption) (*OutstandingPage, error)
 }
 
 type sharedInventoryManagePlusClient struct {
@@ -490,6 +517,96 @@ func (c *sharedInventoryManagePlusClient) ReceiveReturn(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *sharedInventoryManagePlusClient) GetAdjustmentPolicy(ctx context.Context, in *GetAdjustmentPolicyRequest, opts ...grpc.CallOption) (*AdjustmentPolicyView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AdjustmentPolicyView)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetAdjustmentPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) SetAdjustmentPolicy(ctx context.Context, in *SetAdjustmentPolicyRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_SetAdjustmentPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) SubmitCount(ctx context.Context, in *SubmitCountRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_SubmitCount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ReportDamage(ctx context.Context, in *ReportDamageRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ReportDamage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ReviewAdjustment(ctx context.Context, in *ReviewAdjustmentRequest, opts ...grpc.CallOption) (*StockResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockResult)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ReviewAdjustment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ListAdjustments(ctx context.Context, in *ListAdjustmentsRequest, opts ...grpc.CallOption) (*StockAdjustmentPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockAdjustmentPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListAdjustments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) GetAdjustment(ctx context.Context, in *GetAdjustmentRequest, opts ...grpc.CallOption) (*StockAdjustmentView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockAdjustmentView)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_GetAdjustment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ExportAdjustments(ctx context.Context, in *ExportAdjustmentsRequest, opts ...grpc.CallOption) (*AdjustmentExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AdjustmentExport)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ExportAdjustments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInventoryManagePlusClient) ListReservations(ctx context.Context, in *ListReservationsRequest, opts ...grpc.CallOption) (*OutstandingPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OutstandingPage)
+	err := c.cc.Invoke(ctx, SharedInventoryManagePlus_ListReservations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedInventoryManagePlusServer is the server API for SharedInventoryManagePlus service.
 // All implementations must embed UnimplementedSharedInventoryManagePlusServer
 // for forward compatibility.
@@ -516,7 +633,7 @@ type SharedInventoryManagePlusServer interface {
 	ListSupplyBindings(context.Context, *ListSupplyBindingsRequest) (*SupplyBindingPage, error)
 	// 核实店、网点与货主后设置或停用供货
 	SaveSupplyBinding(context.Context, *SaveSupplyBindingRequest) (*StockResult, error)
-	// 为本次到货或质检签发员工私有上传凭据
+	// 为到货、质检、退回和调整签发员工私有上传凭据
 	PrepareStockEvidence(context.Context, *PrepareStockEvidenceRequest) (*StockEvidenceUpload, error)
 	// 按原库点授权查看单据原件
 	PreviewStockEvidence(context.Context, *PreviewStockEvidenceRequest) (*StockEvidencePreview, error)
@@ -564,6 +681,24 @@ type SharedInventoryManagePlusServer interface {
 	InspectReturn(context.Context, *InspectReturnRequest) (*StockResult, error)
 	// 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
 	ReceiveReturn(context.Context, *ReceiveReturnRequest) (*ReceiveReturnReply, error)
+	// 查看本库库存品的单人调整资格和额度。
+	GetAdjustmentPolicy(context.Context, *GetAdjustmentPolicyRequest) (*AdjustmentPolicyView, error)
+	// 核实并指定店主或调低单人处理额度。
+	SetAdjustmentPolicy(context.Context, *SetAdjustmentPolicyRequest) (*StockResult, error)
+	// 按实物分桶和账面修订登记盘点。
+	SubmitCount(context.Context, *SubmitCountRequest) (*StockResult, error)
+	// 登记良品受损或不良实物报废。
+	ReportDamage(context.Context, *ReportDamageRequest) (*StockResult, error)
+	// 由另一名获权员工复核处理或要求重盘。
+	ReviewAdjustment(context.Context, *ReviewAdjustmentRequest) (*StockResult, error)
+	// 按库点查询盘点与报损。
+	ListAdjustments(context.Context, *ListAdjustmentsRequest) (*StockAdjustmentPage, error)
+	// 核对调整依据、处理结果和限制量。
+	GetAdjustment(context.Context, *GetAdjustmentRequest) (*StockAdjustmentView, error)
+	// 导出获权范围内的库存调整明细。
+	ExportAdjustments(context.Context, *ExportAdjustmentsRequest) (*AdjustmentExport, error)
+	// 核实本库库存品的占用和待出分配。
+	ListReservations(context.Context, *ListReservationsRequest) (*OutstandingPage, error)
 	mustEmbedUnimplementedSharedInventoryManagePlusServer()
 }
 
@@ -678,6 +813,33 @@ func (UnimplementedSharedInventoryManagePlusServer) InspectReturn(context.Contex
 }
 func (UnimplementedSharedInventoryManagePlusServer) ReceiveReturn(context.Context, *ReceiveReturnRequest) (*ReceiveReturnReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReceiveReturn not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetAdjustmentPolicy(context.Context, *GetAdjustmentPolicyRequest) (*AdjustmentPolicyView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAdjustmentPolicy not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) SetAdjustmentPolicy(context.Context, *SetAdjustmentPolicyRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAdjustmentPolicy not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) SubmitCount(context.Context, *SubmitCountRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitCount not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ReportDamage(context.Context, *ReportDamageRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReportDamage not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ReviewAdjustment(context.Context, *ReviewAdjustmentRequest) (*StockResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewAdjustment not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListAdjustments(context.Context, *ListAdjustmentsRequest) (*StockAdjustmentPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAdjustments not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) GetAdjustment(context.Context, *GetAdjustmentRequest) (*StockAdjustmentView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAdjustment not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ExportAdjustments(context.Context, *ExportAdjustmentsRequest) (*AdjustmentExport, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportAdjustments not implemented")
+}
+func (UnimplementedSharedInventoryManagePlusServer) ListReservations(context.Context, *ListReservationsRequest) (*OutstandingPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReservations not implemented")
 }
 func (UnimplementedSharedInventoryManagePlusServer) mustEmbedUnimplementedSharedInventoryManagePlusServer() {
 }
@@ -1331,6 +1493,168 @@ func _SharedInventoryManagePlus_ReceiveReturn_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedInventoryManagePlus_GetAdjustmentPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAdjustmentPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetAdjustmentPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetAdjustmentPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetAdjustmentPolicy(ctx, req.(*GetAdjustmentPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_SetAdjustmentPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetAdjustmentPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).SetAdjustmentPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_SetAdjustmentPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).SetAdjustmentPolicy(ctx, req.(*SetAdjustmentPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_SubmitCount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitCountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).SubmitCount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_SubmitCount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).SubmitCount(ctx, req.(*SubmitCountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ReportDamage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReportDamageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ReportDamage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ReportDamage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ReportDamage(ctx, req.(*ReportDamageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ReviewAdjustment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewAdjustmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ReviewAdjustment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ReviewAdjustment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ReviewAdjustment(ctx, req.(*ReviewAdjustmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ListAdjustments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAdjustmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListAdjustments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListAdjustments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListAdjustments(ctx, req.(*ListAdjustmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_GetAdjustment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAdjustmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).GetAdjustment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_GetAdjustment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).GetAdjustment(ctx, req.(*GetAdjustmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ExportAdjustments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExportAdjustmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ExportAdjustments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ExportAdjustments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ExportAdjustments(ctx, req.(*ExportAdjustmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInventoryManagePlus_ListReservations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReservationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInventoryManagePlusServer).ListReservations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInventoryManagePlus_ListReservations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInventoryManagePlusServer).ListReservations(ctx, req.(*ListReservationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedInventoryManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedInventoryManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1477,6 +1801,42 @@ var SharedInventoryManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReceiveReturn",
 			Handler:    _SharedInventoryManagePlus_ReceiveReturn_Handler,
+		},
+		{
+			MethodName: "GetAdjustmentPolicy",
+			Handler:    _SharedInventoryManagePlus_GetAdjustmentPolicy_Handler,
+		},
+		{
+			MethodName: "SetAdjustmentPolicy",
+			Handler:    _SharedInventoryManagePlus_SetAdjustmentPolicy_Handler,
+		},
+		{
+			MethodName: "SubmitCount",
+			Handler:    _SharedInventoryManagePlus_SubmitCount_Handler,
+		},
+		{
+			MethodName: "ReportDamage",
+			Handler:    _SharedInventoryManagePlus_ReportDamage_Handler,
+		},
+		{
+			MethodName: "ReviewAdjustment",
+			Handler:    _SharedInventoryManagePlus_ReviewAdjustment_Handler,
+		},
+		{
+			MethodName: "ListAdjustments",
+			Handler:    _SharedInventoryManagePlus_ListAdjustments_Handler,
+		},
+		{
+			MethodName: "GetAdjustment",
+			Handler:    _SharedInventoryManagePlus_GetAdjustment_Handler,
+		},
+		{
+			MethodName: "ExportAdjustments",
+			Handler:    _SharedInventoryManagePlus_ExportAdjustments_Handler,
+		},
+		{
+			MethodName: "ListReservations",
+			Handler:    _SharedInventoryManagePlus_ListReservations_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

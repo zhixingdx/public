@@ -46,8 +46,8 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的交易核价、店铺授权、配货范围和支付财务核验 |
 | trade | 员工 Manage 11117（53 条业务路径），成员 Portal 12117（14 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
-| inventory | 员工 Manage 11119 仅开放 26 个 POST 路径，含退回查看和质检。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
-| fulfillment | 只监听内网 gRPC 10118，限经双向证书核验的交易服务。无需网关、IAM 或成员站。普通人工交付无需订阅服务，官方店订阅交付需要订阅商业入口 |
+| inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
+| fulfillment | 员工 Manage 11118，内网 gRPC 10118 限经双向证书核实的交易服务。工作台核验目录经营权，官方店订阅交付另需订阅商业入口 |
 | payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
 | operations | 员工 Manage 11103（225 条业务路径），成员 Portal 12103（34 条业务路径），内网探测 10103。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；按下方联动部署核对审批、AI、统计、对象存储与可选任务投递 |
@@ -131,33 +131,40 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 [库存示例](../examples/inventory-shared-values.yaml)在同一 release 启用目录和库存。员工从通用租户管理台办理。独立员工站与成员站没有库存入口。启用库存会同时部署内网预留和发运接口。交易、支付和订阅购买须由各自服务另行启用。
 
 1. 先按 [Base 交易服务入站](../base/README.md#交易服务入站)授权访问 10004、10006、10012、10017。核对订阅服务的 `tenantValidity.allowedIssuers` 包含 `shared-inventory`。自定义清单需与原名单合并并重启订阅服务。所有服务使用同一个 `project`。
-2. 目录和库存使用同版镜像和独立 MySQL 8.4 库。先通过受控账号初始化库存十六表，核对 `utf8mb4_0900_bin` 和 UTC。运行配置保留 `data.noCreateSchema: true`，只授予库存本库 SELECT、INSERT、UPDATE。在 `shared-inventory-runtime` 的 `config.yaml` 配置 `data.database.source`、`data.secret` 及审计。
+2. 目录和库存使用同版镜像和独立 MySQL 8.4 库。先通过受控账号初始化库存十九表，核对 `utf8mb4_0900_bin` 和 UTC。运行配置保留 `data.noCreateSchema: true`，只授予库存本库 SELECT、INSERT、UPDATE。在 `shared-inventory-runtime` 的 `config.yaml` 配置 `data.database.source`、`data.secret` 及审计。
 3. 在库存 Secret 提供入站 `service.crt`、`service.key` 和 `ca.crt`，服务端名称为 `shared-inventory`。入站只允许同一 release 的 `shared-trade` 和 `shared-fulfillment` 工作负载访问 10119，禁止通过员工或成员网关转发。`ca.crt` 合并这两个调用方的客户端签发链，交易和履约用各自完整的 SPIFFE 服务身份，按方法独立授权。独立提供出站 `catalog-client.crt`、`catalog-client.key` 和 `catalog-ca.crt`。客户端证书按本环境信任域签发 `shared-inventory` 工作负载身份，服务端名称为 `shared-catalog`。目录 Secret 的 `ca.crt` 应信任库存客户端签发链并保留已授权交易和支付来源。交易或履约不在同一 release 时须另建精确限定其命名空间和实例的入站策略。目录与库存不同 release 时显式指定 `services.inventory.config.services.shared-catalog`，另在目录侧开放该库存工作负载至 10116 并启用同等证书校验。
 4. Base Chart 的 `storageClients` 放行 `shared-inventory`。通过 `services.base-static` 调用 10004，库存服务不持有对象存储密钥。库存 Pod 还需能访问对象存储内网下载地址以复验归档凭证。浏览器上传和预览只使用短期 HTTPS 地址。
-5. 检查租户员工登录、已授权网点、收货凭证和日核。若商品与库存服务无法互认，先检查双方证书与来源名单。若员工操作返回 `SUBSCRIPTION_UNAVAILABLE`，检查 10011 的实际授权及项目配置。上线后才按需授权员工。停用时先撤下入口，停止全部写入，再按[同点恢复验收](../../../docker/acceptance/inventory/README.md)验证空库恢复。
+5. 单人调账默认关闭。显式开通时在 `services.inventory.config.extra.singleOwnerAdjustment` 同时配置 `perEventLimit` 和 `dailyLimit`。二者按库存品基础单位取正整数，单次不高于当日，当日不超过一万亿。核对每个运行副本的上限一致。仅设置平台上限不能代替租户政策和员工授权。停用时移除整个配置项。
+6. 检查租户员工登录、已授权网点、收货凭证和日核。若商品与库存服务无法互认，先检查双方证书与来源名单。若员工操作返回 `SUBSCRIPTION_UNAVAILABLE`，检查 10011 的实际授权及项目配置。上线后才按需授权员工。停用时先撤下入口，停止全部写入，再按[同点恢复验收](../../../docker/acceptance/inventory/README.md)验证空库恢复。
 
 ## 交易入站策略
 
-设置 `commerce.enabled: true`、启用订阅购买、或在同一 release 中同时启用交易与履约，均会为已启用的交易相关服务生成下表策略和证书文件引用。独立部署履约也始终生成履约策略。启用库存会单独生成库存策略并为同一 release 的目录启用双向校验，未启用交易策略时仅为库存放行 10116。其他服务和独立部署的非托管目录、交易、支付沿用各自原配置。集群 CNI 必须支持 NetworkPolicy。
+目录 `ca.crt` 应包含各获准调用方的客户端信任根。履约使用独立客户证书和 URI SAN `spiffe://<信任域>/service/shared-fulfillment`，客户端仅信任目录服务端 CA。不得将此证书的签发根加入支付服务。目录按方法、动作、员工及店点、销方绑定期再次核验，不能凭网络通行读取交易、库存或财务信息。
+
+**人工履约工作台**　设置 `services.fulfillment.enabled: true`，并启用目录或显式填写 `services.fulfillment.config.services.shared-catalog`。与同版交易一同部署，不在 Secret 或自定义配置覆盖 `server.httpManage`。各店首次销售人工服务前须配置接单方式及服务时限。按次商品须额外设置 `services.trade.config.extra.perUnitService: true`。
+
+在 `shared-fulfillment-runtime` 除入站密钥外，单独提供 `catalog-client.crt`、`catalog-client.key` 和 `catalog-ca.crt`。客户端检查目录服务端名 `shared-catalog`。启用工作台会为同一 release 的目录打开强制双向认证。外置目录另行放行本部署、配置信任并保留已有调用方。员工按原单办理，订单归属和经营权限由目录 10116 复核。配置 `gateway.manageHost` 后只开放 `/api/shared/fulfillment/manage/work/` 下选店、列表、详情、开工、提交凭证五个 POST。无成员端入口。停用前先停派、确认在途及证据已处置，再成组备份履约表，停用路由并撤销不再需要的证书和入站许可。
+
+设置 `commerce.enabled: true`、启用订阅购买、或在同一 release 中同时启用交易与履约，均会为已启用的交易相关服务生成下表策略和证书文件引用。独立部署履约也始终生成履约策略。启用库存会单独生成库存策略并为同一 release 的目录启用双向校验，未启用交易策略时放行库存访问 10116。已启用目录双向校验的策略还允许同一 release 的履约服务访问 10116。仅同时部署目录和履约不会自动开启目录内网方法。其他服务和独立部署的非托管目录、交易、支付沿用各自原配置。集群 CNI 必须支持 NetworkPolicy。
 
 | 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 同一命名空间、同一 release 的内网工作负载 |
 | --- | --- | --- |
-| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主 |
+| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主。`shared-fulfillment` 仅可核验员工的履约经营范围 |
 | shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作、登记退回或查证流水 |
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
 | shared-trade | 11117、12117 | 无。10117 只供探测 |
-| shared-fulfillment | 无 | `shared-trade` 经 10118 派单、履约查证 |
+| shared-fulfillment | 11118 | `shared-trade` 经 10118 派单、履约查证。履约经 10116 核实原单员工经营权 |
 
 按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、支付、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。
 
-在 [Base 交易入站](../base/README.md#交易服务入站)配置 `commerce.enabled` 或 `subscriptionPurchase.enabled`，由 Chart 按各自依赖放行审计、租户和两套 IAM。目录、库存、支付、交易的 10011 核验权限仍取决于 Base 的 `allowedIssuers`。履约仅需要审计和按需启用的订阅商业入口。若设置出站隔离，另按[服务清单](catalog.yaml)放行成员、Temporal 等依赖。
+在 [Base 交易入站](../base/README.md#交易服务入站)配置 `commerce.enabled` 或 `subscriptionPurchase.enabled`，由 Chart 按各自依赖放行审计、租户和两套 IAM。目录、库存、支付、交易的 10011 核验权限仍取决于 Base 的 `allowedIssuers`。履约默认仅需要审计和按需启用的订阅商业入口，工作台另需业务 IAM、租户服务和目录。若设置出站隔离，另按[服务清单](catalog.yaml)放行成员、Temporal 等依赖。
 
 **核对现有调用方**　启用上表策略前，检查两类需要额外授权的部署。以下独立策略由环境按需维护，Chart 不会自动安装。
 
 - 支付还向其他业务提供 gRPC 时，逐个核对支付运行 Secret 中的 `extra.owners` 和客户端证书。按[支付业务来源示例](../examples/payment-owner-ingress.yaml)仅向已授权的调用方开放 TCP 10111。示例中的 `business-sales` 来自[支付配置示例](../../../backend/shared/payment/configs/examples/zz-deployment.yaml.example)。
 - 交易与下游分属不同 release 时，即使同一命名空间也须另行授权。单独安装的履约可按[独立交易来源示例](../examples/fulfillment-external-trade-ingress.yaml)允许指定的交易实例访问 TCP 10118。若目录或支付也分开安装，分别复制该示例，更换策略名、目标命名空间和目标实例，并将目标服务及端口成对改为 `shared-catalog` 与 10116 或 `shared-payment` 与 10111。交易仍须持有 `shared-trade` 工作负载证书。
 
-拆分部署时，同一网关的 Shared 路由只交给一个 release 同步。其他 release 设置 `gateway.managed: false`，避免同名 `shared-routes` 资源冲突或不同 release 相互清理路由。独立履约无需 HTTP 路由。外部维护的支付回调或业务入口仍须单独核对域名、路径、来源和回调地址。
+拆分部署时，同一网关的 Shared 路由只交给一个 release 同步。其他 release 设置 `gateway.managed: false`，避免同名 `shared-routes` 资源冲突或不同 release 相互清理路由。未开启工作台时独立履约无需 HTTP 路由。外部维护的支付回调或业务入口仍须单独核对域名、路径、来源和回调地址。
 
 逐项替换来源和目标的命名空间、实例与服务标签。来源的两个选择器须在同一个 `from` 条目中。已有入站隔离时，先追加所需规则并验证调用，再升级。此前没有隔离时，首条选中该 Pod 的策略会同时限制其他入站流量。先在一份临时策略中合并上表所需来源和全部例外，核实允许范围后再启用隔离。待 Chart 和独立策略都已生效，验证网关、交易和既有调用方能访问，其他来源被拒绝，再移除临时策略。停用调用方时同步撤下独立策略与业务授权。
 
@@ -166,7 +173,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 ## 履约与交易联动
 
 1. 为每个项目准备独立的履约库，使用 `utf8mb4_0900_bin` 和 UTC 时间。先用受控初始化账号建表，运行账号仅能访问履约库，保留 `data.noCreateSchema: true`。在 `shared-fulfillment-runtime` Secret 的 `config.yaml` 配置数据库、服务密钥和审计。向同一 Secret 放入服务证书 `service.crt`、私钥 `service.key` 和用于验证交易客户端的 `ca.crt`。服务证书 DNS 名需与交易端配置的 SNI 一致。
-2. 核对 [Base 交易入站](../base/README.md#交易服务入站)的 `sharedNamespace`。在 Shared 启用 `services.fulfillment.enabled` 并指定 `services.fulfillment.image`。TCP 探针就绪后，仍须用交易服务的证书实际验证派单和查证。仅手工部署时参考[履约入站](../examples/fulfillment-ingress.yaml)和[审计入站](../examples/fulfillment-base-values.yaml)。
+2. 核对 [Base 交易入站](../base/README.md#交易服务入站)的 `sharedNamespace`。在 Shared 启用 `services.fulfillment.enabled` 并指定 `services.fulfillment.image`。TCP 探针就绪后，仍须用交易服务的证书实际验证派单和查证。仅手工部署时需另放行履约到 IAM、租户、目录的入站，参考[履约入站](../examples/fulfillment-ingress.yaml)和[审计入站](../examples/fulfillment-base-values.yaml)。
 3. 更新 `shared-trade-runtime`。交易客户端证书的 SPIFFE 服务身份必须是 `shared-trade`。托管交易时 Chart 自动注入下列默认引用，文件放入交易自己的 Secret。可在 `services.trade.config.extra` 覆盖完整证书组，每组须同时提供证书、私钥和 CA 路径。已有 `services.trade.config.grpcClientTLS` 时，未显式配置的组沿用该全局客户端。仅在运行 Secret 中配置了全局证书的旧部署，升级前须把非敏感文件引用写入上述 values，或在 Secret 中显式指定专用组。证书内容和私钥不得写入 Helm values。
 
 ```yaml

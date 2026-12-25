@@ -146,7 +146,7 @@ message SaveStockGrantRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string stockLocationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 5, unique: true, items: {string: {in: ["read", "configure", "supply", "receive", "inspect"]}}}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 9, unique: true, items: {string: {in: ["read", "configure", "supply", "receive", "inspect", "count", "damage", "review", "export"]}}}];
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
 }
 
@@ -238,18 +238,19 @@ message ReceiptInspectionInput {
   int64 sentBackQty = 7 [(buf.validate.field).int64 = {gte:0,lte:1000000000000}];
 }
 
-// 必须且仅可选择到货、到货质检或退回验收一项，commandID 与正式提交相同。
+// 必须且仅可选择到货、到货质检、退回验收或库存调整一项，commandID 与正式提交相同。
 message PrepareStockEvidenceRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   StockReceiptInput receipt = 2;
   ReceiptInspectionInput inspection = 3;
   StockEvidenceFile file = 4;
   ReturnInspectionInput returnInspection = 5;
+  StockAdjustmentInput adjustment = 6;
 }
 
 message PreviewStockEvidenceRequest {
   string stockLocationID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  string documentType = 2 [(buf.validate.field).string = {in:["receipt","inspection","returnInspection"]}];
+  string documentType = 2 [(buf.validate.field).string = {in:["receipt","inspection","returnInspection","adjustment"]}];
   string documentID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
 }
 
@@ -284,6 +285,8 @@ message StockReceiptView {
   int64 revision = 15;
   string staffID = 16;
   int64 recordedAt = 17;
+  // 经独立复核的隔离短缺，原始实收不改。
+  int64 lostQty = 18;
 }
 
 message ListReceiptsRequest {
@@ -800,6 +803,8 @@ message ReturnView {
   string inspectionID = 21;
   int64 revision = 22;
   int64 recordedAt = 23;
+  // 经独立复核的隔离短缺，原始实收不改。
+  int64 lostQty = 24;
 }
 
 message ReturnReceiptView {
@@ -814,6 +819,8 @@ message ReturnReceiptView {
   int64 inspectedGood = 9;
   int64 inspectedDamaged = 10;
   int64 recordedAt = 11;
+  // 经独立复核的隔离短缺，原始实收不改。
+  int64 lostQty = 12;
 }
 
 // 内网可查收货与验收结论，不返回员工资料和私有证据。
@@ -884,4 +891,162 @@ message ReturnDetail {
   repeated ReturnInspectionView inspections = 3;
   string nextReceiptCursor = 4;
   string nextInspectionCursor = 5;
+}
+
+// 平台不指定单人上限时按零处理。店主由获权管理员核实，独立于退款资格。
+message GetAdjustmentPolicyRequest {
+  string stockLocationID = 1;
+  string stockItemID = 2;
+}
+message SetAdjustmentPolicyRequest {
+  string commandID = 1;
+  string stockLocationID = 2;
+  string stockItemID = 3;
+  int64 expectedRevision = 4;
+  string ownerStaffID = 5;
+  string verificationID = 6;
+  bool inherit = 7;
+  int64 perEventLimit = 8;
+  int64 dailyLimit = 9;
+}
+message AdjustmentPolicyView {
+  string stockLocationID = 1;
+  string stockItemID = 2;
+  string stockUnit = 3;
+  int64 revision = 4;
+  string ownerStaffID = 5;
+  string verificationID = 6;
+  bool inherit = 7;
+  int64 perEventLimit = 8;
+  int64 dailyLimit = 9;
+  int64 platformPerEventLimit = 10;
+  int64 platformDailyLimit = 11;
+  int64 effectivePerEventLimit = 12;
+  int64 effectiveDailyLimit = 13;
+  int64 dailyUsed = 14;
+  string businessDay = 15;
+}
+
+// 一笔调整绑定一个库存品的账面修订，按基础单位填报。
+// count 记录三个实盘分桶。damage 从良品转不良。scrap 将已报废实物从不良转出。
+message StockAdjustmentInput {
+  string stockLocationID = 1;
+  string stockItemID = 2;
+  int64 expectedRevision = 3;
+  string eventID = 4;
+  string kind = 5;
+  int64 observedAt = 6;
+  string reason = 7;
+  int64 goodQty = 8;
+  int64 isolatedQty = 9;
+  int64 damagedQty = 10;
+  int64 quantity = 11;
+  bool requestOwner = 12;
+  // 重盘引用待重盘申请。更正引用原已生效调整。重盘找回隔离短缺时可补填原调整单。
+  string recountOf = 13;
+  string correctionOf = 14;
+  // 盘点隔离量有差异时绑定原到货行 receipt 或退回实收行 returnReceipt。
+  string isolationType = 15;
+  string isolationID = 16;
+}
+message SubmitCountRequest {
+  string commandID = 1;
+  StockAdjustmentInput adjustment = 2;
+  StockEvidenceSubmission evidence = 3;
+}
+message ReportDamageRequest {
+  string commandID = 1;
+  StockAdjustmentInput adjustment = 2;
+  StockEvidenceSubmission evidence = 3;
+}
+message ReviewAdjustmentRequest {
+  string commandID = 1;
+  string stockLocationID = 2;
+  string adjustmentID = 3;
+  int64 expectedRevision = 4;
+  // approve 批准差额，reject 驳回并要求重盘。拒绝不直接撤销短缺。
+  string decision = 5;
+  string reason = 6;
+}
+
+message StockAdjustmentView {
+  string adjustmentID = 1;
+  StockAdjustmentInput adjustment = 2;
+  string stockUnit = 3;
+  StockAmounts baseline = 4;
+  StockAmounts delta = 5;
+  // pending 待复核、recount 待重盘、replaced 已重盘、applied 已记账、matched 账实相符。
+  string state = 6;
+  int64 restrictedQty = 7;
+  int64 usageQty = 8;
+  string staffID = 9;
+  int64 recordedAt = 10;
+  int64 revision = 11;
+  string reviewID = 12;
+  string reviewerID = 13;
+  string decision = 14;
+  string reviewReason = 15;
+  int64 decidedAt = 16;
+  string businessDay = 17;
+  int64 balanceRevision = 18;
+  string replacedBy = 19;
+  int64 eventUsed = 20;
+  int64 dailyUsed = 21;
+  int64 effectivePerEventLimit = 22;
+  int64 effectiveDailyLimit = 23;
+  int64 policyRevision = 24;
+  // 仅本次员工拥有复核权、待审且满足分人条件时为真。最终提交重验。
+  bool canReview = 25;
+}
+
+message ListAdjustmentsRequest {
+  string stockLocationID = 1;
+  string stockItemID = 2;
+  bool pendingOnly = 3;
+  string cursor = 4;
+  int32 pageSize = 5;
+}
+message StockAdjustmentPage {
+  repeated StockAdjustmentView data = 1;
+  string nextCursor = 2;
+}
+message GetAdjustmentRequest {
+  string stockLocationID = 1;
+  string adjustmentID = 2;
+}
+// 仅包含已获权的库点数据。最多 5000 行，超过时缩小筛选范围。
+message ExportAdjustmentsRequest {
+  string stockLocationID = 1;
+  string stockItemID = 2;
+  string fromDay = 3;
+  string throughDay = 4;
+}
+message AdjustmentExport {
+  string csv = 1;
+  int32 rowCount = 2;
+}
+
+// 按获权库点和库存品提供尚未释放或出库的分配，不扩展买方资料。
+message ListReservationsRequest {
+  string stockLocationID = 1;
+  string stockItemID = 2;
+  string cursor = 3;
+  int32 pageSize = 4;
+}
+message OutstandingAllocation {
+  string orderID = 1;
+  string orderLineID = 2;
+  string reservationKey = 3;
+  string allocationID = 4;
+  string stockItemID = 5;
+  string stockUnit = 6;
+  int64 heldQty = 7;
+  int64 committedQty = 8;
+  int64 blockedQty = 9;
+  bool needsReview = 10;
+  int64 checkAt = 11;
+}
+message OutstandingPage {
+  repeated OutstandingAllocation data = 1;
+  string nextCursor = 2;
 }

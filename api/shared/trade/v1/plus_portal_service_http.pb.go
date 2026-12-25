@@ -22,6 +22,8 @@ const OperationSharedTradePortalPlusCancelOrder = "/api.shared.trade.SharedTrade
 const OperationSharedTradePortalPlusClosePaymentAttempt = "/api.shared.trade.SharedTradePortalPlus/ClosePaymentAttempt"
 const OperationSharedTradePortalPlusConfirmQuote = "/api.shared.trade.SharedTradePortalPlus/ConfirmQuote"
 const OperationSharedTradePortalPlusCreateQuote = "/api.shared.trade.SharedTradePortalPlus/CreateQuote"
+const OperationSharedTradePortalPlusDecideExtension = "/api.shared.trade.SharedTradePortalPlus/DecideExtension"
+const OperationSharedTradePortalPlusGetDeliveryBatches = "/api.shared.trade.SharedTradePortalPlus/GetDeliveryBatches"
 const OperationSharedTradePortalPlusGetMyOrder = "/api.shared.trade.SharedTradePortalPlus/GetMyOrder"
 const OperationSharedTradePortalPlusGetPayment = "/api.shared.trade.SharedTradePortalPlus/GetPayment"
 const OperationSharedTradePortalPlusGetPurchaseAfterSale = "/api.shared.trade.SharedTradePortalPlus/GetPurchaseAfterSale"
@@ -33,8 +35,8 @@ const OperationSharedTradePortalPlusStartPayment = "/api.shared.trade.SharedTrad
 const OperationSharedTradePortalPlusWithdrawAfterSale = "/api.shared.trade.SharedTradePortalPlus/WithdrawAfterSale"
 
 type SharedTradePortalPlusHTTPServer interface {
-	// AcceptDelivery [免权限] 本站成员主动查收已举证的服务
-	AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
+	// AcceptDelivery 核对实际举证并查收本批全部份额
+	AcceptDelivery(context.Context, *DeliveryRequest) (*OrderView, error)
 	// CancelOrder [免权限] 本站成员申请取消未付订单
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// ClosePaymentAttempt [免权限] 本站成员关闭原付款尝试以便重新选择，保留待付订单
@@ -43,6 +45,10 @@ type SharedTradePortalPlusHTTPServer interface {
 	ConfirmQuote(context.Context, *ConfirmQuoteRequest) (*OrderView, error)
 	// CreateQuote [免权限] 本站成员报价并核对所选规格
 	CreateQuote(context.Context, *CreateMemberQuoteRequest) (*QuoteView, error)
+	// DecideExtension 答复未交付份额延期提议
+	DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error)
+	// GetDeliveryBatches 查看采购订单后续交付批次
+	GetDeliveryBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error)
 	// GetMyOrder [免权限] 本站成员读取本人发起的订单
 	GetMyOrder(context.Context, *OrderKey) (*OrderView, error)
 	// GetPayment [免权限] 本站成员核对原付款进度
@@ -76,6 +82,8 @@ func RegisterSharedTradePortalPlusHTTPServer(s *http.Server, srv SharedTradePort
 	r.Handle("POST", "/api/shared/trade/portal/buyer/payment/close", _SharedTradePortalPlus_ClosePaymentAttempt0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/order/cancel", _SharedTradePortalPlus_CancelOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/delivery/accept", _SharedTradePortalPlus_AcceptDelivery0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/portal/buyer/service/batches", _SharedTradePortalPlus_GetDeliveryBatches0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/portal/buyer/service/extension", _SharedTradePortalPlus_DecideExtension0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/request", _SharedTradePortalPlus_RequestAfterSale0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/withdraw", _SharedTradePortalPlus_WithdrawAfterSale0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/detail", _SharedTradePortalPlus_GetPurchaseAfterSale0_HTTP_Handler(srv))
@@ -285,7 +293,45 @@ func _SharedTradePortalPlus_AcceptDelivery0_HTTP_Handler(srv SharedTradePortalPl
 		if err != nil {
 			return err
 		}
-		reply := out.(*DeliveryView)
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradePortalPlus_GetDeliveryBatches0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ServiceBatchesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradePortalPlusGetDeliveryBatches)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDeliveryBatches(ctx, req.(*ServiceBatchesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ServiceWork)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradePortalPlus_DecideExtension0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DecideExtensionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradePortalPlusDecideExtension)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DecideExtension(ctx, req.(*DecideExtensionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -348,8 +394,8 @@ func _SharedTradePortalPlus_GetPurchaseAfterSale0_HTTP_Handler(srv SharedTradePo
 }
 
 type SharedTradePortalPlusHTTPClient interface {
-	// AcceptDelivery [免权限] 本站成员主动查收已举证的服务
-	AcceptDelivery(ctx context.Context, req *DeliveryRequest, opts ...http.CallOption) (rsp *DeliveryView, err error)
+	// AcceptDelivery 核对实际举证并查收本批全部份额
+	AcceptDelivery(ctx context.Context, req *DeliveryRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// CancelOrder [免权限] 本站成员申请取消未付订单
 	CancelOrder(ctx context.Context, req *CancelOrderRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ClosePaymentAttempt [免权限] 本站成员关闭原付款尝试以便重新选择，保留待付订单
@@ -358,6 +404,10 @@ type SharedTradePortalPlusHTTPClient interface {
 	ConfirmQuote(ctx context.Context, req *ConfirmQuoteRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// CreateQuote [免权限] 本站成员报价并核对所选规格
 	CreateQuote(ctx context.Context, req *CreateMemberQuoteRequest, opts ...http.CallOption) (rsp *QuoteView, err error)
+	// DecideExtension 答复未交付份额延期提议
+	DecideExtension(ctx context.Context, req *DecideExtensionRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// GetDeliveryBatches 查看采购订单后续交付批次
+	GetDeliveryBatches(ctx context.Context, req *ServiceBatchesRequest, opts ...http.CallOption) (rsp *ServiceWork, err error)
 	// GetMyOrder [免权限] 本站成员读取本人发起的订单
 	GetMyOrder(ctx context.Context, req *OrderKey, opts ...http.CallOption) (rsp *OrderView, err error)
 	// GetPayment [免权限] 本站成员核对原付款进度
@@ -386,9 +436,9 @@ func NewSharedTradePortalPlusHTTPClient(client *http.Client) SharedTradePortalPl
 	return &SharedTradePortalPlusHTTPClientImpl{client}
 }
 
-// AcceptDelivery [免权限] 本站成员主动查收已举证的服务
-func (c *SharedTradePortalPlusHTTPClientImpl) AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...http.CallOption) (*DeliveryView, error) {
-	var out DeliveryView
+// AcceptDelivery 核对实际举证并查收本批全部份额
+func (c *SharedTradePortalPlusHTTPClientImpl) AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
 	pattern := "/api/shared/trade/portal/buyer/delivery/accept"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -467,6 +517,42 @@ func (c *SharedTradePortalPlusHTTPClientImpl) CreateQuote(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradePortalPlusCreateQuote),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DecideExtension 答复未交付份额延期提议
+func (c *SharedTradePortalPlusHTTPClientImpl) DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/portal/buyer/service/extension"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradePortalPlusDecideExtension),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetDeliveryBatches 查看采购订单后续交付批次
+func (c *SharedTradePortalPlusHTTPClientImpl) GetDeliveryBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...http.CallOption) (*ServiceWork, error) {
+	var out ServiceWork
+	pattern := "/api/shared/trade/portal/buyer/service/batches"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradePortalPlusGetDeliveryBatches),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

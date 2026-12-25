@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 from workflow_tls import (prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
-                          prepare_trade_tls, prepare_inventory_tls, prepare_stock_server_tls,
+                          prepare_trade_tls, prepare_catalog_clients, prepare_stock_server_tls,
                           prepare_fulfillment_tls, prepare_subscription_tls)
 import secrets
 import shutil
@@ -387,9 +387,9 @@ def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
     if {"shared-project", "shared-ai"}.intersection(extended_services):
         prepare_project_ai_tls(target)
-    if {"shared-trade", "shared-catalog", "shared-inventory", "shared-payment"}.intersection(extended_services):
+    if {"shared-trade", "shared-catalog", "shared-inventory", "shared-payment", "shared-fulfillment"}.intersection(extended_services):
         prepare_trade_tls(target)
-        prepare_inventory_tls(target)
+        prepare_catalog_clients(target, fulfillment=bool({"shared-fulfillment", "shared-trade"}.intersection(extended_services)))
         prepare_subscription_tls(target)
     if "shared-inventory" in extended_services:
         prepare_stock_server_tls(target)

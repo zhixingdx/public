@@ -54,7 +54,7 @@ service SharedInventoryManagePlus {
   rpc SaveSupplyBinding(SaveSupplyBindingRequest) returns (StockResult) {
     option (google.api.http) = {post: "/api/shared/inventory/manage/supply/save" body: "*"};
   }
-  // 为本次到货或质检签发员工私有上传凭据
+  // 为到货、质检、退回和调整签发员工私有上传凭据
   rpc PrepareStockEvidence(PrepareStockEvidenceRequest) returns (StockEvidenceUpload) {
     option (google.api.http) = {post: "/api/shared/inventory/manage/evidence/prepare" body: "*"};
   }
@@ -132,4 +132,40 @@ service SharedInventoryManagePlus {
   }
   // 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
   rpc ReceiveReturn(ReceiveReturnRequest) returns (ReceiveReturnReply);
+  // 查看本库库存品的单人调整资格和额度。
+  rpc GetAdjustmentPolicy(GetAdjustmentPolicyRequest) returns (AdjustmentPolicyView) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/getPolicy" body: "*"};
+  }
+  // 核实并指定店主或调低单人处理额度。
+  rpc SetAdjustmentPolicy(SetAdjustmentPolicyRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/setPolicy" body: "*"};
+  }
+  // 按实物分桶和账面修订登记盘点。
+  rpc SubmitCount(SubmitCountRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/count" body: "*"};
+  }
+  // 登记良品受损或不良实物报废。
+  rpc ReportDamage(ReportDamageRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/damage" body: "*"};
+  }
+  // 由另一名获权员工复核处理或要求重盘。
+  rpc ReviewAdjustment(ReviewAdjustmentRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/review" body: "*"};
+  }
+  // 按库点查询盘点与报损。
+  rpc ListAdjustments(ListAdjustmentsRequest) returns (StockAdjustmentPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/list" body: "*"};
+  }
+  // 核对调整依据、处理结果和限制量。
+  rpc GetAdjustment(GetAdjustmentRequest) returns (StockAdjustmentView) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/detail" body: "*"};
+  }
+  // 导出获权范围内的库存调整明细。
+  rpc ExportAdjustments(ExportAdjustmentsRequest) returns (AdjustmentExport) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/export" body: "*"};
+  }
+  // 核实本库库存品的占用和待出分配。
+  rpc ListReservations(ListReservationsRequest) returns (OutstandingPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/reservation/list" body: "*"};
+  }
 }

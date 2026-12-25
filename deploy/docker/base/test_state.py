@@ -128,6 +128,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             INIT_LOCAL.initialize_extended(root, ("shared-trade",))
+            self.assertTrue((root / "commerce-tls/fulfillment-client-tls/cert.pem").is_file())
             server = root / "subscription-server-tls"
             ca = (server / "ca.pem").read_bytes()
             for other in ("commerce-tls/trade-client-tls", "commerce-tls/payment-client-tls", "fulfillment-client-tls"):
@@ -177,11 +178,63 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "材料不完整"):
                 INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
 
+    def test_fulfillment_scope_preserves_catalog_callers_and_does_not_extend_payment(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            directory = root / "commerce-tls"
+            server = directory / "catalog-server-tls"
+            payment = directory / "payment-server-tls"
+            worker = directory / "fulfillment-client-tls"
+            INIT_LOCAL.initialize_extended(root, ("shared-catalog",))
+            self.assertFalse(worker.exists())
+            old = {path: path.read_bytes() for path in directory.glob("*/*.pem")}
+            INIT_LOCAL.initialize_extended(root, ("shared-catalog", "shared-fulfillment"))
+            bundle = server / "clients.pem"
+            self.assertEqual(bundle.read_bytes(), old[bundle] + (worker / "ca.pem").read_bytes())
+            self.assertEqual((worker / "catalog-ca.pem").read_bytes(), (server / "ca.pem").read_bytes())
+            self.assertFalse((worker / "ca.key").exists())
+            self.assertFalse((payment / "clients.pem").exists())
+            self.assertNotEqual((worker / "ca.pem").read_bytes(), (root / "fulfillment-server-tls/ca.pem").read_bytes())
+            for path, data in old.items():
+                if path != bundle:
+                    self.assertEqual(path.read_bytes(), data)
+            cert = worker / "cert.pem"
+            san = subprocess.check_output(["openssl", "x509", "-in", cert, "-noout", "-ext", "subjectAltName"], text=True)
+            self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-fulfillment")
+            for caller in ("trade", "payment", "inventory", "fulfillment"):
+                leaf = directory / (caller + "-client-tls/cert.pem")
+                subprocess.check_output(["openssl", "verify", "-purpose", "sslclient", "-CAfile", bundle, leaf])
+            subprocess.check_output(["openssl", "verify", "-purpose", "sslserver", "-CAfile", worker / "catalog-ca.pem",
+                                     server / "cert.pem"])
+            self.assertNotEqual(subprocess.run(["openssl", "verify", "-purpose", "sslclient", "-CAfile",
+                                                payment / "ca.pem", cert], capture_output=True).returncode, 0)
+            before = {path: path.read_bytes() for path in directory.glob("*/*.pem")}
+            for names in (("shared-inventory",), ("shared-catalog",), ("shared-fulfillment",), ("shared-catalog", "shared-fulfillment")):
+                INIT_LOCAL.initialize_extended(root, names)
+                for path, data in before.items():
+                    self.assertEqual(path.read_bytes(), data)
+            cert.unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.initialize_extended(root, ("shared-catalog", "shared-fulfillment"))
+
+    def test_inventory_keeps_limits_absent_until_explicitly_configured(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+            source = root / "extended/shared-inventory/config.yaml"
+            data = json.loads(source.read_text())
+            self.assertNotIn("singleOwnerAdjustment", data.get("extra", {}))
+            limits = {"perEventLimit": 3, "dailyLimit": 5}
+            data.setdefault("extra", {})["singleOwnerAdjustment"] = limits
+            source.write_text(json.dumps(data))
+            INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
+            self.assertEqual(json.loads(source.read_text())["extra"]["singleOwnerAdjustment"], limits)
+
     def test_inventory_reservation_has_separate_server_and_client(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             INIT_LOCAL.prepare_trade_tls(root)
-            INIT_LOCAL.prepare_inventory_tls(root)
+            INIT_LOCAL.prepare_catalog_clients(root)
             existing = {path: path.read_bytes() for path in (root / "commerce-tls").glob("*/*.pem")}
             INIT_LOCAL.initialize_extended(root, ("shared-inventory",))
             server, client = root / "inventory-server-tls", root / "inventory-trade-tls"

@@ -50,12 +50,11 @@ class CommerceChartTest(unittest.TestCase):
                     policy = docs["NetworkPolicy", f"shared-{name}-commerce-ingress"]["spec"]
                     pod = docs["Deployment", "shared-" + name]["spec"]["template"]
                     self.assertEqual(policy["podSelector"], {"matchLabels": pod["metadata"]["labels"]})
-                    rules = []
-                    if name != "fulfillment":
-                        rules.append({
-                            "from": [{"namespaceSelector": {"matchLabels": {NS: "edge"}}}],
-                            "ports": [{"protocol": "TCP", "port": grpc + offset} for offset in (1000, 2000)],
-                        })
+                    offsets = (1000,) if name == "fulfillment" else (1000, 2000)
+                    rules = [{
+                        "from": [{"namespaceSelector": {"matchLabels": {NS: "edge"}}}],
+                        "ports": [{"protocol": "TCP", "port": grpc + offset} for offset in offsets],
+                    }]
                     if name != "trade":
                         rules.append({
                             "from": [{"podSelector": {"matchLabels": {APP: "shared-trade", INSTANCE: "shop"}}}],
@@ -65,6 +64,7 @@ class CommerceChartTest(unittest.TestCase):
                                       pod["spec"]["containers"][0]["env"])
                     if name == "catalog":
                         rules[-1]["from"].append({"podSelector": {"matchLabels": {APP: "shared-payment", INSTANCE: "shop"}}})
+                        rules[-1]["from"].append({"podSelector": {"matchLabels": {APP: "shared-fulfillment", INSTANCE: "shop"}}})
                     self.assertEqual(policy["ingress"], rules)
                     cfg = config(docs, name)
                     self.assertEqual("base-subscription-commerce" in cfg["services"], purchase and name != "payment")
@@ -91,6 +91,61 @@ class CommerceChartTest(unittest.TestCase):
                     "keyFile": "/run/service-secret/fulfillment-client.key",
                     "serverNames": {"shared-fulfillment": "shared-fulfillment"},
                 })
+
+    def test_fulfillment_workbench_is_default(self):
+        worker = {"enabled": True, "image": "work:test"}
+        catalog = {"enabled": True, "image": "catalog:test"}
+        services = {"fulfillment": worker, "catalog": catalog}
+        self.assertNotEqual(render(services={"fulfillment": worker}).returncode, 0)
+        worker["config"] = {"server": {"httpManage": {"addr": "0.0.0.0:13118"}}}
+        self.assertNotEqual(render(services=services).returncode, 0)
+        del worker["config"]
+        docs = objects(services=services, gateway={"managed": True, "namespace": "edge",
+                                                   "manageHost": "employees.test", "portalHost": "members.test"})
+        cfg = config(docs, "fulfillment")
+        self.assertEqual(set(cfg["services"]), {"base-audit", "base-iam", "base-tenant", "shared-catalog"})
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        self.assertNotIn("tenantValidity", cfg)
+        self.assertIn("mtls", cfg["server"]["grpc"])
+        self.assertEqual(cfg["server"]["httpManage"]["addr"], "0.0.0.0:11118")
+        self.assertEqual(cfg["extra"]["commerceTLS"], {
+            "certFile": "/run/service-secret/catalog-client.crt", "keyFile": "/run/service-secret/catalog-client.key",
+            "caFile": "/run/service-secret/catalog-ca.crt", "serverNames": {"shared-catalog": "shared-catalog"},
+        })
+        self.assertIn("mtls", config(docs, "catalog")["server"]["grpc"])
+        callers = docs["NetworkPolicy", "shared-catalog-commerce-ingress"]["spec"]["ingress"][-1]["from"]
+        self.assertEqual(callers, [{"podSelector": {"matchLabels": {APP: "shared-fulfillment", INSTANCE: "shop"}}}])
+        employee, internal = docs["NetworkPolicy", "shared-fulfillment-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual(employee, {"from": [{"namespaceSelector": {"matchLabels": {NS: "edge"}}}],
+                                    "ports": [{"protocol": "TCP", "port": 11118}]})
+        self.assertEqual(internal, {"from": [{"podSelector": {"matchLabels": {APP: "shared-trade", INSTANCE: "shop"}}}],
+                                    "ports": [{"protocol": "TCP", "port": 10118}]})
+        routes = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        rule, = [r for r in routes if r["enabled"] and r["id"].startswith("shared-fulfillment")]
+        self.assertEqual(rule["id"], "shared-fulfillment-manage")
+        self.assertEqual(rule["value"]["methods"], ["POST"])
+        self.assertEqual(rule["value"]["hosts"], ["employees.test"])
+        self.assertEqual(rule["value"]["upstream"]["nodes"][0]["port"], 11118)
+        paths = {"/api/shared/fulfillment/manage/work/" + p for p in ("shops", "list", "detail", "start", "submit")}
+        self.assertEqual(set(rule["value"]["uris"]), paths)
+        for name in ("nginx.conf.template", "site.local.conf"):
+            nginx = (CHART.parents[1] / "docker/tenant-web" / name).read_text()
+            rule, = [line.strip() for line in nginx.splitlines() if line.strip().startswith("location ~ ^/api/shared/fulfillment/")]
+            self.assertEqual(rule, "location ~ ^/api/shared/fulfillment/manage/work/(?:detail|list|shops|start|submit)$ {")
+            block = nginx.split(rule)[1].split("proxy_pass")[0]
+            self.assertIn("limit_except POST", block)
+            self.assertIn("shared-fulfillment:11118;", block)
+
+    def test_inventory_single_owner_adjustment_is_opt_in(self):
+        services = {key: {"enabled": True, "image": "example:test"} for key in ("inventory", "catalog")}
+        off = config(objects(services=services), "inventory")
+        self.assertNotIn("singleOwnerAdjustment", off["extra"])
+        limits = {"perEventLimit": 3, "dailyLimit": 5}
+        services["inventory"]["config"] = {"extra": {"singleOwnerAdjustment": limits}}
+        on = config(objects(services=services), "inventory")
+        self.assertEqual(on["extra"]["singleOwnerAdjustment"], limits)
+        self.assertEqual(on["extra"]["commerceTLS"], off["extra"]["commerceTLS"])
+        self.assertEqual(on["server"], off["server"])
 
     def test_inventory_staff_and_trade_are_isolated(self):
         docs = objects(["catalog", "inventory"], commerce=None)
@@ -125,7 +180,7 @@ class CommerceChartTest(unittest.TestCase):
                                              for caller in ("shared-trade", "shared-fulfillment")]})
         self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 11119}])
         self.assertEqual(set(rule["from"][0]), {"namespaceSelector"})
-        for names in (["catalog", "inventory"], [*SERVICES, "inventory"]):
+        for names in (["catalog", "inventory"], ["catalog", "inventory", "fulfillment"], [*SERVICES, "inventory"]):
             docs = objects(names, commerce=None)
             policy = docs["NetworkPolicy", "shared-catalog-commerce-ingress"]["spec"]["ingress"]
             self.assertEqual(policy[-1]["ports"], [{"protocol": "TCP", "port": 10116}])
@@ -133,6 +188,8 @@ class CommerceChartTest(unittest.TestCase):
             expected = {"shared-inventory"}
             if "trade" in names:
                 expected |= {"shared-trade", "shared-payment"}
+            if "fulfillment" in names:
+                expected.add("shared-fulfillment")
             self.assertEqual(clients, expected)
         result = render(["inventory"])
         self.assertNotEqual(result.returncode, 0)
@@ -142,11 +199,15 @@ class CommerceChartTest(unittest.TestCase):
         self.assertEqual(config(external, "inventory")["services"]["shared-catalog"], "external:10116")
 
     def test_standalone_fulfillment_and_unmanaged_deployments(self):
-        docs = objects(["fulfillment"], commerce=None)
+        docs = objects(["catalog", "fulfillment"], commerce=None)
         policy = docs["NetworkPolicy", "shared-fulfillment-commerce-ingress"]["spec"]
-        rule, = policy["ingress"]
+        employee, rule = policy["ingress"]
+        self.assertEqual(employee["ports"], [{"protocol": "TCP", "port": 11118}])
         self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 10118}])
         self.assertEqual(rule["from"], [{"podSelector": {"matchLabels": {APP: "shared-trade", INSTANCE: "shop"}}}])
+        self.assertIn(("NetworkPolicy", "shared-catalog-commerce-ingress"), docs)
+        self.assertIn("grpc", config(docs, "catalog")["server"])
+        self.assertIn("shared-catalog", config(docs, "fulfillment")["services"])
         docs = objects(["catalog", "trade", "payment"], commerce=None)
         self.assertFalse(any(kind == "NetworkPolicy" for kind, _ in docs))
         self.assertNotIn("grpc", config(docs, "catalog")["server"])
@@ -161,7 +222,7 @@ class CommerceChartTest(unittest.TestCase):
             ("fulfillment", "fulfillment-external-trade-ingress.yaml", "dev-shared", "checkout", "shared-trade"),
         ):
             with self.subTest(target=target):
-                docs = objects([target], commerce={"enabled": True})
+                docs = objects([target, "catalog"] if target == "fulfillment" else [target], commerce={"enabled": True})
                 name = "shared-" + target
                 managed = docs["NetworkPolicy", name + "-commerce-ingress"]
                 ports = docs["Service", name]["spec"]["ports"]

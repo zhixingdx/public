@@ -15,6 +15,7 @@ services:
               - {name: base-audit-records, level: menu, service: base-audit, title: 审计记录, parent_id: app-console, root_id: app-console, path: /system/audit/records, sort: 50, switch: true}
               - {name: base-notify-records, level: menu, service: base-notify, title: 通知记录, parent_id: app-console, root_id: app-console, path: /system/notify/records, sort: 60, switch: true}
               - {name: base-subscription-overview, level: menu, service: base-subscription, title: 服务概览, parent_id: app-console, root_id: app-console, path: /system/subscription/overview, sort: 70, switch: true}
+              - {name: base-subscription-budgets, level: menu, service: base-subscription, title: AI 点数预算, parent_id: app-console, root_id: app-console, path: /system/subscription/budgets, sort: 82, switch: true}
               - {name: base-static-usage, level: menu, service: base-static, title: 存储服务, parent_id: app-console, root_id: app-console, path: /system/storage/usage, sort: 75, switch: true}
               - {name: base-wechat-miniprograms, level: menu, service: base-wechat, title: 接入服务, parent_id: app-console, root_id: app-console, path: /system/wechat/miniprograms, sort: 80, switch: true}
               - {name: base-ontology-catalog, level: menu, service: base-ontology, title: 本体管理, parent_id: app-console, root_id: app-console, path: /system/ontology/catalog, sort: 90, switch: true}
@@ -31,6 +32,7 @@ services:
               - {name: payment-partner, level: menu, service: shared-payment, title: 收款管理, parent_id: app-console, root_id: app-console, path: /system/wechat-partner, sort: 101, switch: true}
               # 卖方员工的经营入口。操作清单与升级步骤见本目录 README.md。
               - {name: shared-inventory-items, level: menu, service: shared-inventory, title: 库存品查询, parent_id: app-console, root_id: app-console, sort: 301, switch: true}
+              - {name: shared-fulfillment, level: menu, service: shared-fulfillment, title: 履约工单, parent_id: app-console, root_id: app-console, path: /admin/fulfillment, sort: 311, switch: true}
               - {name: shared-inventory, level: menu, service: shared-inventory, title: 库存管理, parent_id: app-console, root_id: app-console, path: /admin/inventory, sort: 309, switch: true}
               - {name: shared-catalog-scope, level: menu, service: shared-catalog, title: 本人店铺和原单范围, parent_id: app-console, root_id: app-console, sort: 302, switch: true}
               - {name: shared-catalog, level: menu, service: shared-catalog, title: 商品目录, parent_id: app-console, root_id: app-console, path: /admin/catalog, sort: 303, switch: true}

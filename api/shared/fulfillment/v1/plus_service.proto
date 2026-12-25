@@ -6,13 +6,10 @@ option go_package = "github.com/zhixingdx/public/api/shared/fulfillment/v1;fulfi
 option java_multiple_files = true;
 option java_package = "api.shared.fulfillment";
 
+import "google/api/annotations.proto";
 import "shared/fulfillment/v1/plus_message.proto";
 
 service SharedFulfillmentManagePlus {
-  // 执行已获准的订单行命令并返回原键回执，仅允许 mTLS 核验的 shared-trade
-  rpc Execute(ExecuteRequest) returns (ExecuteReply);
-  // 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
-  rpc GetTasks(GetTasksRequest) returns (GetTasksReply);
   // 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
   rpc DispatchSubscription(SubscriptionRequest) returns (SubscriptionReply);
   // 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
@@ -25,4 +22,28 @@ service SharedFulfillmentManagePlus {
   rpc ReleaseSubscriptionRevocation(SubscriptionRequest) returns (SubscriptionReply);
   // 查询指定售后的冻结或最终决议，仅允许 mTLS 核验的 shared-trade
   rpc GetSubscriptionRevocation(SubscriptionRequest) returns (SubscriptionReply);
+
+  // 仅校验交付分组与交付粒度，不占用库存。
+  rpc Plan(PlanRequest) returns (PlanReply);
+  rpc Dispatch(DispatchRequest) returns (WorkResult);
+  rpc GetProgress(GetProgressRequest) returns (GetProgressReply);
+  rpc Freeze(HoldRequest) returns (WorkResult);
+  rpc ReleaseFreeze(HoldRequest) returns (WorkResult);
+  rpc Cancel(HoldRequest) returns (WorkResult);
+  rpc AcceptDelivery(DeliveryAcceptance) returns (WorkResult);
+  rpc ListWorkShops(ListWorkShopsRequest) returns (WorkShopPage) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/work/shops" body: "*"};
+  }
+  rpc ListWorkOrders(ListWorkOrdersRequest) returns (WorkOrderPage) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/work/list" body: "*"};
+  }
+  rpc GetWorkOrder(GetWorkOrderRequest) returns (WorkDetail) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/work/detail" body: "*"};
+  }
+  rpc StartWork(StartWorkRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/work/start" body: "*"};
+  }
+  rpc SubmitProof(SubmitProofRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/work/submit" body: "*"};
+  }
 }

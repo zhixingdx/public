@@ -94,7 +94,7 @@ type SharedCatalogManagePlusClient interface {
 	CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error)
 	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error)
-	// 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
+	// 内网按动作核验库存或履约的店铺、销方和执行点范围，两类调用方不能互用
 	ResolveOperatingScope(ctx context.Context, in *OperatingScopeRequest, opts ...grpc.CallOption) (*OperatingScopeReply, error)
 	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
 	ResolveStockSupply(ctx context.Context, in *StockSupplyRequest, opts ...grpc.CallOption) (*StockSupplyReply, error)
@@ -708,7 +708,7 @@ type SharedCatalogManagePlusServer interface {
 	CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error)
 	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error)
-	// 仅限内网 shared-inventory 查询获授权的供货配置或店内可售范围
+	// 内网按动作核验库存或履约的店铺、销方和执行点范围，两类调用方不能互用
 	ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error)
 	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
 	ResolveStockSupply(context.Context, *StockSupplyRequest) (*StockSupplyReply, error)

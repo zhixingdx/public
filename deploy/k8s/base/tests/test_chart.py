@@ -278,6 +278,7 @@ class BaseChartTest(unittest.TestCase):
                 self.assertEqual(limited, {prefix + "doc/saveDraft", prefix + "package/import"})
             if service == "subscription":
                 self.assertEqual(matched, {
+                    ("POST", prefix + "budget/list"), ("POST", prefix + "budget/set"),
                     ("POST", prefix + "credits/balance"),
                     ("GET", prefix + "term/current"), ("POST", prefix + "term/resourcePacks"),
                     ("GET", prefix + "subscription/detail"), ("POST", prefix + "subscription/list"),
@@ -320,6 +321,8 @@ class BaseChartTest(unittest.TestCase):
             expected = {(menu, "read", suffix) for suffix in portals}
             if host == "tenant-web":
                 expected.add(("shared-ai-models", "read", "Plus/MyCreditBalance"))
+                expected.add(("base-subscription-budgets", "read", "Plus/ListBudgets"))
+                expected.add(("base-subscription-budgets", "write", "Plus/SetBudget"))
             self.assertEqual(set(found), expected)
 
     def test_model_exclusive_listeners(self):

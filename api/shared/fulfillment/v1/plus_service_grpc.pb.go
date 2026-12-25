@@ -19,24 +19,30 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedFulfillmentManagePlus_Execute_FullMethodName                       = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Execute"
-	SharedFulfillmentManagePlus_GetTasks_FullMethodName                      = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetTasks"
 	SharedFulfillmentManagePlus_DispatchSubscription_FullMethodName          = "/api.shared.fulfillment.SharedFulfillmentManagePlus/DispatchSubscription"
 	SharedFulfillmentManagePlus_GetSubscriptionDelivery_FullMethodName       = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetSubscriptionDelivery"
 	SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_FullMethodName = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PrepareSubscriptionRevocation"
 	SharedFulfillmentManagePlus_CommitSubscriptionRevocation_FullMethodName  = "/api.shared.fulfillment.SharedFulfillmentManagePlus/CommitSubscriptionRevocation"
 	SharedFulfillmentManagePlus_ReleaseSubscriptionRevocation_FullMethodName = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ReleaseSubscriptionRevocation"
 	SharedFulfillmentManagePlus_GetSubscriptionRevocation_FullMethodName     = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetSubscriptionRevocation"
+	SharedFulfillmentManagePlus_Plan_FullMethodName                          = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Plan"
+	SharedFulfillmentManagePlus_Dispatch_FullMethodName                      = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Dispatch"
+	SharedFulfillmentManagePlus_GetProgress_FullMethodName                   = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetProgress"
+	SharedFulfillmentManagePlus_Freeze_FullMethodName                        = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Freeze"
+	SharedFulfillmentManagePlus_ReleaseFreeze_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ReleaseFreeze"
+	SharedFulfillmentManagePlus_Cancel_FullMethodName                        = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Cancel"
+	SharedFulfillmentManagePlus_AcceptDelivery_FullMethodName                = "/api.shared.fulfillment.SharedFulfillmentManagePlus/AcceptDelivery"
+	SharedFulfillmentManagePlus_ListWorkShops_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkShops"
+	SharedFulfillmentManagePlus_ListWorkOrders_FullMethodName                = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkOrders"
+	SharedFulfillmentManagePlus_GetWorkOrder_FullMethodName                  = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetWorkOrder"
+	SharedFulfillmentManagePlus_StartWork_FullMethodName                     = "/api.shared.fulfillment.SharedFulfillmentManagePlus/StartWork"
+	SharedFulfillmentManagePlus_SubmitProof_FullMethodName                   = "/api.shared.fulfillment.SharedFulfillmentManagePlus/SubmitProof"
 )
 
 // SharedFulfillmentManagePlusClient is the client API for SharedFulfillmentManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedFulfillmentManagePlusClient interface {
-	// 执行已获准的订单行命令并返回原键回执，仅允许 mTLS 核验的 shared-trade
-	Execute(ctx context.Context, in *ExecuteRequest, opts ...grpc.CallOption) (*ExecuteReply, error)
-	// 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
-	GetTasks(ctx context.Context, in *GetTasksRequest, opts ...grpc.CallOption) (*GetTasksReply, error)
 	// 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
 	DispatchSubscription(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
 	// 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
@@ -49,6 +55,19 @@ type SharedFulfillmentManagePlusClient interface {
 	ReleaseSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
 	// 查询指定售后的冻结或最终决议，仅允许 mTLS 核验的 shared-trade
 	GetSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
+	// 仅校验交付分组与交付粒度，不占用库存。
+	Plan(ctx context.Context, in *PlanRequest, opts ...grpc.CallOption) (*PlanReply, error)
+	Dispatch(ctx context.Context, in *DispatchRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	GetProgress(ctx context.Context, in *GetProgressRequest, opts ...grpc.CallOption) (*GetProgressReply, error)
+	Freeze(ctx context.Context, in *HoldRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	ReleaseFreeze(ctx context.Context, in *HoldRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	Cancel(ctx context.Context, in *HoldRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	AcceptDelivery(ctx context.Context, in *DeliveryAcceptance, opts ...grpc.CallOption) (*WorkResult, error)
+	ListWorkShops(ctx context.Context, in *ListWorkShopsRequest, opts ...grpc.CallOption) (*WorkShopPage, error)
+	ListWorkOrders(ctx context.Context, in *ListWorkOrdersRequest, opts ...grpc.CallOption) (*WorkOrderPage, error)
+	GetWorkOrder(ctx context.Context, in *GetWorkOrderRequest, opts ...grpc.CallOption) (*WorkDetail, error)
+	StartWork(ctx context.Context, in *StartWorkRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	SubmitProof(ctx context.Context, in *SubmitProofRequest, opts ...grpc.CallOption) (*WorkResult, error)
 }
 
 type sharedFulfillmentManagePlusClient struct {
@@ -57,26 +76,6 @@ type sharedFulfillmentManagePlusClient struct {
 
 func NewSharedFulfillmentManagePlusClient(cc grpc.ClientConnInterface) SharedFulfillmentManagePlusClient {
 	return &sharedFulfillmentManagePlusClient{cc}
-}
-
-func (c *sharedFulfillmentManagePlusClient) Execute(ctx context.Context, in *ExecuteRequest, opts ...grpc.CallOption) (*ExecuteReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ExecuteReply)
-	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_Execute_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedFulfillmentManagePlusClient) GetTasks(ctx context.Context, in *GetTasksRequest, opts ...grpc.CallOption) (*GetTasksReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetTasksReply)
-	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_GetTasks_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *sharedFulfillmentManagePlusClient) DispatchSubscription(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
@@ -139,14 +138,130 @@ func (c *sharedFulfillmentManagePlusClient) GetSubscriptionRevocation(ctx contex
 	return out, nil
 }
 
+func (c *sharedFulfillmentManagePlusClient) Plan(ctx context.Context, in *PlanRequest, opts ...grpc.CallOption) (*PlanReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_Plan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) Dispatch(ctx context.Context, in *DispatchRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_Dispatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) GetProgress(ctx context.Context, in *GetProgressRequest, opts ...grpc.CallOption) (*GetProgressReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetProgressReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_GetProgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) Freeze(ctx context.Context, in *HoldRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_Freeze_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ReleaseFreeze(ctx context.Context, in *HoldRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ReleaseFreeze_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) Cancel(ctx context.Context, in *HoldRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_Cancel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) AcceptDelivery(ctx context.Context, in *DeliveryAcceptance, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_AcceptDelivery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ListWorkShops(ctx context.Context, in *ListWorkShopsRequest, opts ...grpc.CallOption) (*WorkShopPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkShopPage)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ListWorkShops_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ListWorkOrders(ctx context.Context, in *ListWorkOrdersRequest, opts ...grpc.CallOption) (*WorkOrderPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkOrderPage)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ListWorkOrders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) GetWorkOrder(ctx context.Context, in *GetWorkOrderRequest, opts ...grpc.CallOption) (*WorkDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkDetail)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_GetWorkOrder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) StartWork(ctx context.Context, in *StartWorkRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_StartWork_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) SubmitProof(ctx context.Context, in *SubmitProofRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_SubmitProof_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedFulfillmentManagePlusServer is the server API for SharedFulfillmentManagePlus service.
 // All implementations must embed UnimplementedSharedFulfillmentManagePlusServer
 // for forward compatibility.
 type SharedFulfillmentManagePlusServer interface {
-	// 执行已获准的订单行命令并返回原键回执，仅允许 mTLS 核验的 shared-trade
-	Execute(context.Context, *ExecuteRequest) (*ExecuteReply, error)
-	// 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
-	GetTasks(context.Context, *GetTasksRequest) (*GetTasksReply, error)
 	// 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
 	DispatchSubscription(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
 	// 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
@@ -159,6 +274,19 @@ type SharedFulfillmentManagePlusServer interface {
 	ReleaseSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
 	// 查询指定售后的冻结或最终决议，仅允许 mTLS 核验的 shared-trade
 	GetSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
+	// 仅校验交付分组与交付粒度，不占用库存。
+	Plan(context.Context, *PlanRequest) (*PlanReply, error)
+	Dispatch(context.Context, *DispatchRequest) (*WorkResult, error)
+	GetProgress(context.Context, *GetProgressRequest) (*GetProgressReply, error)
+	Freeze(context.Context, *HoldRequest) (*WorkResult, error)
+	ReleaseFreeze(context.Context, *HoldRequest) (*WorkResult, error)
+	Cancel(context.Context, *HoldRequest) (*WorkResult, error)
+	AcceptDelivery(context.Context, *DeliveryAcceptance) (*WorkResult, error)
+	ListWorkShops(context.Context, *ListWorkShopsRequest) (*WorkShopPage, error)
+	ListWorkOrders(context.Context, *ListWorkOrdersRequest) (*WorkOrderPage, error)
+	GetWorkOrder(context.Context, *GetWorkOrderRequest) (*WorkDetail, error)
+	StartWork(context.Context, *StartWorkRequest) (*WorkResult, error)
+	SubmitProof(context.Context, *SubmitProofRequest) (*WorkResult, error)
 	mustEmbedUnimplementedSharedFulfillmentManagePlusServer()
 }
 
@@ -169,12 +297,6 @@ type SharedFulfillmentManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedFulfillmentManagePlusServer struct{}
 
-func (UnimplementedSharedFulfillmentManagePlusServer) Execute(context.Context, *ExecuteRequest) (*ExecuteReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method Execute not implemented")
-}
-func (UnimplementedSharedFulfillmentManagePlusServer) GetTasks(context.Context, *GetTasksRequest) (*GetTasksReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTasks not implemented")
-}
 func (UnimplementedSharedFulfillmentManagePlusServer) DispatchSubscription(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DispatchSubscription not implemented")
 }
@@ -192,6 +314,42 @@ func (UnimplementedSharedFulfillmentManagePlusServer) ReleaseSubscriptionRevocat
 }
 func (UnimplementedSharedFulfillmentManagePlusServer) GetSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionRevocation not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) Plan(context.Context, *PlanRequest) (*PlanReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method Plan not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) Dispatch(context.Context, *DispatchRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method Dispatch not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) GetProgress(context.Context, *GetProgressRequest) (*GetProgressReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetProgress not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) Freeze(context.Context, *HoldRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method Freeze not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ReleaseFreeze(context.Context, *HoldRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseFreeze not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) Cancel(context.Context, *HoldRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method Cancel not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) AcceptDelivery(context.Context, *DeliveryAcceptance) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method AcceptDelivery not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ListWorkShops(context.Context, *ListWorkShopsRequest) (*WorkShopPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListWorkShops not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ListWorkOrders(context.Context, *ListWorkOrdersRequest) (*WorkOrderPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListWorkOrders not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) GetWorkOrder(context.Context, *GetWorkOrderRequest) (*WorkDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetWorkOrder not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) StartWork(context.Context, *StartWorkRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartWork not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) SubmitProof(context.Context, *SubmitProofRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitProof not implemented")
 }
 func (UnimplementedSharedFulfillmentManagePlusServer) mustEmbedUnimplementedSharedFulfillmentManagePlusServer() {
 }
@@ -213,42 +371,6 @@ func RegisterSharedFulfillmentManagePlusServer(s grpc.ServiceRegistrar, srv Shar
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedFulfillmentManagePlus_ServiceDesc, srv)
-}
-
-func _SharedFulfillmentManagePlus_Execute_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ExecuteRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedFulfillmentManagePlusServer).Execute(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedFulfillmentManagePlus_Execute_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedFulfillmentManagePlusServer).Execute(ctx, req.(*ExecuteRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedFulfillmentManagePlus_GetTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetTasksRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedFulfillmentManagePlusServer).GetTasks(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedFulfillmentManagePlus_GetTasks_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedFulfillmentManagePlusServer).GetTasks(ctx, req.(*GetTasksRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedFulfillmentManagePlus_DispatchSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -359,6 +481,222 @@ func _SharedFulfillmentManagePlus_GetSubscriptionRevocation_Handler(srv interfac
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFulfillmentManagePlus_Plan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).Plan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_Plan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).Plan(ctx, req.(*PlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_Dispatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DispatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).Dispatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_Dispatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).Dispatch(ctx, req.(*DispatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_GetProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).GetProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_GetProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).GetProgress(ctx, req.(*GetProgressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_Freeze_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HoldRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).Freeze(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_Freeze_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).Freeze(ctx, req.(*HoldRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ReleaseFreeze_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HoldRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ReleaseFreeze(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ReleaseFreeze_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ReleaseFreeze(ctx, req.(*HoldRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_Cancel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HoldRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).Cancel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_Cancel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).Cancel(ctx, req.(*HoldRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_AcceptDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeliveryAcceptance)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).AcceptDelivery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_AcceptDelivery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).AcceptDelivery(ctx, req.(*DeliveryAcceptance))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ListWorkShops_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorkShopsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ListWorkShops(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ListWorkShops_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ListWorkShops(ctx, req.(*ListWorkShopsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ListWorkOrders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorkOrdersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ListWorkOrders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ListWorkOrders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ListWorkOrders(ctx, req.(*ListWorkOrdersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_GetWorkOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWorkOrderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).GetWorkOrder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_GetWorkOrder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).GetWorkOrder(ctx, req.(*GetWorkOrderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_StartWork_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartWorkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).StartWork(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_StartWork_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).StartWork(ctx, req.(*StartWorkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_SubmitProof_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitProofRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).SubmitProof(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_SubmitProof_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).SubmitProof(ctx, req.(*SubmitProofRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedFulfillmentManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedFulfillmentManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -366,14 +704,6 @@ var SharedFulfillmentManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.fulfillment.SharedFulfillmentManagePlus",
 	HandlerType: (*SharedFulfillmentManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "Execute",
-			Handler:    _SharedFulfillmentManagePlus_Execute_Handler,
-		},
-		{
-			MethodName: "GetTasks",
-			Handler:    _SharedFulfillmentManagePlus_GetTasks_Handler,
-		},
 		{
 			MethodName: "DispatchSubscription",
 			Handler:    _SharedFulfillmentManagePlus_DispatchSubscription_Handler,
@@ -397,6 +727,54 @@ var SharedFulfillmentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSubscriptionRevocation",
 			Handler:    _SharedFulfillmentManagePlus_GetSubscriptionRevocation_Handler,
+		},
+		{
+			MethodName: "Plan",
+			Handler:    _SharedFulfillmentManagePlus_Plan_Handler,
+		},
+		{
+			MethodName: "Dispatch",
+			Handler:    _SharedFulfillmentManagePlus_Dispatch_Handler,
+		},
+		{
+			MethodName: "GetProgress",
+			Handler:    _SharedFulfillmentManagePlus_GetProgress_Handler,
+		},
+		{
+			MethodName: "Freeze",
+			Handler:    _SharedFulfillmentManagePlus_Freeze_Handler,
+		},
+		{
+			MethodName: "ReleaseFreeze",
+			Handler:    _SharedFulfillmentManagePlus_ReleaseFreeze_Handler,
+		},
+		{
+			MethodName: "Cancel",
+			Handler:    _SharedFulfillmentManagePlus_Cancel_Handler,
+		},
+		{
+			MethodName: "AcceptDelivery",
+			Handler:    _SharedFulfillmentManagePlus_AcceptDelivery_Handler,
+		},
+		{
+			MethodName: "ListWorkShops",
+			Handler:    _SharedFulfillmentManagePlus_ListWorkShops_Handler,
+		},
+		{
+			MethodName: "ListWorkOrders",
+			Handler:    _SharedFulfillmentManagePlus_ListWorkOrders_Handler,
+		},
+		{
+			MethodName: "GetWorkOrder",
+			Handler:    _SharedFulfillmentManagePlus_GetWorkOrder_Handler,
+		},
+		{
+			MethodName: "StartWork",
+			Handler:    _SharedFulfillmentManagePlus_StartWork_Handler,
+		},
+		{
+			MethodName: "SubmitProof",
+			Handler:    _SharedFulfillmentManagePlus_SubmitProof_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
