@@ -29,6 +29,10 @@ configure_tenant_validity() {
     profile=$(sed -n "s/^OIPIVOT_${name}_PROFILE=//p" <<< "$settings")
     accounts=$(sed -n "s/^OIPIVOT_${name}_ACCOUNTS_ADDR=//p" <<< "$settings")
     verify_account_reader "$name" "$profile" "$accounts" || return 2
+    case "$name:$profile" in
+      CART:extended) compose+=(-f "$base_dir/compose.cart.yaml") ;;
+      PROMOTION:extended) compose+=(-f "$base_dir/compose.promotion.yaml") ;;
+    esac
     export "OIPIVOT_${name}_PROFILE=$profile" "OIPIVOT_${name}_ACCOUNTS_ADDR=$accounts"
   done
   export OIPIVOT_SUBSCRIPTION_PURCHASE=${purchase:-false}

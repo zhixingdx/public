@@ -159,6 +159,29 @@ class TenantValidityTest(unittest.TestCase):
             self.assertEqual("/run/tenant-validity.pem" in mounts, mode == "header")
             self.assertEqual("/etc/oipivot/cart/zzzzz.validity.jwt.yaml" in mounts, mode == "header")
 
+    def test_trade_uses_separate_checkout_credentials_only_for_enabled_services(self):
+        for cart, promo in (("", ""), ("extended", ""), ("", "extended"), ("extended", "extended")):
+            spec = render("local", "shared-trade", cart=cart, accounts="cart-accounts:10012",
+                          promotion=promo, member_accounts="promotion-accounts:10012")
+            trade = spec["services"]["shared-trade"]
+            mounts = {v["target"]: v for v in trade["volumes"]}
+            config = {v["source"]: v["target"] for v in trade["configs"]}
+            for name, on, port in (("cart", cart, 10120), ("promotion", promo, 10121)):
+                directory, source, service = f"/{name}-client", f"trade-{name}", f"shared-{name}"
+                self.assertEqual(source in config, bool(on))
+                self.assertEqual(directory in mounts, bool(on))
+                self.assertNotIn(service, trade["depends_on"])
+                if on:
+                    self.assertTrue(mounts[directory]["read_only"])
+                    self.assertFalse(mounts[directory]["bind"]["create_host_path"])
+                    self.assertTrue(mounts[directory]["source"].endswith(f"/{name}-trade-tls"))
+                    self.assertEqual(config[source], f"/etc/oipivot/trade/zzz.{name}.yaml")
+                    payload = yaml.safe_load(spec["configs"][source]["content"])
+                    self.assertEqual(payload["services"], {service: f"{service}:{port}"})
+                    self.assertEqual(payload["extra"][name + "TLS"], {
+                        "certFile": directory + "/cert.pem", "keyFile": directory + "/key.pem",
+                        "caFile": directory + "/ca.pem", "serverNames": {service: service}})
+
     def test_promotion_requires_account_authority_and_both_client_credentials(self):
         self.assertIn("shared-promotion", ISSUERS)
         self.assertNotIn("shared-promotion", render("local")["services"])

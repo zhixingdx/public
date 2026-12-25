@@ -1,0 +1,22 @@
+# 仅随对应业务启用，交易只挂载专用客户端身份。
+configs:
+  trade-promotion:
+    content: |
+      services:
+        shared-promotion: shared-promotion:10121
+      extra:
+        promotionTLS:
+          certFile: /promotion-client/cert.pem
+          keyFile: /promotion-client/key.pem
+          caFile: /promotion-client/ca.pem
+          serverNames: {shared-promotion: shared-promotion}
+services:
+  shared-trade:
+    configs:
+      - {source: trade-promotion, target: /etc/oipivot/trade/zzz.promotion.yaml}
+    volumes:
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/promotion-trade-tls
+        target: /promotion-client
+        read_only: true
+        bind: {create_host_path: false}

@@ -1,0 +1,22 @@
+# 仅随对应业务启用，交易只挂载专用客户端身份。
+configs:
+  trade-cart:
+    content: |
+      services:
+        shared-cart: shared-cart:10120
+      extra:
+        cartTLS:
+          certFile: /cart-client/cert.pem
+          keyFile: /cart-client/key.pem
+          caFile: /cart-client/ca.pem
+          serverNames: {shared-cart: shared-cart}
+services:
+  shared-trade:
+    configs:
+      - {source: trade-cart, target: /etc/oipivot/trade/zzz.cart.yaml}
+    volumes:
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/cart-trade-tls
+        target: /cart-client
+        read_only: true
+        bind: {create_host_path: false}

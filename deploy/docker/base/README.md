@@ -89,7 +89,7 @@ extra:
 
 ## 营销优惠
 
-服务与开卖分别控制。`OIPIVOT_PROMOTION_PROFILE` 留空时不随扩展组启动。当前交易尚未接入营销，禁止在真实门店启用和发券。
+服务与开卖分别控制。`OIPIVOT_PROMOTION_PROFILE` 留空时不随扩展组启动。启用此组会叠加 `compose.promotion.yaml`，向交易提供 10121 地址和独立只读挂载的 `promotion-trade-tls`。启用营销的门店必须持续核价。人工服务的接单前取消已接通，自提和接单后完整销退验收前仅用于隔离联调。
 
 1. 按[账号删除和恢复确认](../../../backend/base/audit/README.md#账号删除和恢复确认)登记本项目成员归档来源。为 `shared-promotion` 单独签发只允许读账号状态的凭据。在 `python3 init-local.py --print-dir` 所示目录下将客户端证书、私钥、服务端根分别放到 `promotion-account-tls/{cert.pem,key.pem,ca.pem}`。不要与购物车共用身份。
 2. 在 `.env.local` 设置 `OIPIVOT_PROMOTION_ACCOUNTS_ADDR` 指向对应强验证入口，并设置 `OIPIVOT_PROMOTION_PROFILE=extended`。重新初始化扩展服务。检查目录信任新增的 `commerce-tls/promotion-client-tls`。独立的 `promotion-server-tls` 用于内网 10121，`promotion-trade-tls` 供交易调用方验收，禁止暴露到浏览器。
@@ -103,7 +103,7 @@ extra:
 1. 拿到本项目的[账号归档核验入口](../../../backend/base/audit/README.md#账号删除和恢复确认)。该入口必须读取本项目实际账号删除确认、恢复记录所在的同一主库。逐租户确认 `base-iam`、`shared-member` 的证书、部署名和历史来源齐全。写入必须受控，禁止未验证调用方的内网写入口并行写同一库。为购物车客户端在 `extra.producer.identities` 绑定真实租户、`shared-cart` 和实际部署名，设置 `readAccountState: true`、`readPayload: false`。普通本机 `base-audit` 用于常规审计，不能给它另挂读证书就把普通内网写入作为可信的账号注销依据。没有上述独立权威入口时保持关闭。
 2. 先按默认模式完成本机初始化。在 `python3 init-local.py --print-dir` 返回目录下新建 `cart-account-tls`。将部署方签发的专用客户端证书、私钥和账号服务端签发根分别存为 `cert.pem`、`key.pem`、`ca.pem`。只读挂入购物车容器，服务端证书须匹配 `base-audit`。不要复用目录凭据。保持顶层 `OIPIVOT_PROJECT` 与账号审计项目一致。
 3. 在 `.env.local` 设置 `OIPIVOT_CART_PROFILE=extended`、`OIPIVOT_CART_ACCOUNTS_ADDR=账号核验内网主机:端口`，替换为可从容器访问的实际地址。使用 `TENANT_VALIDITY_MODE=local` 或 `header`。运行 `python3 init-local.py --print-dir` 会准备 `extended/shared-cart` 的独立 MySQL 库配置、操作签名密钥和 `commerce-tls/cart-client-tls`。目录在原有信任清单中追加该客户端的公开根，客户端验证 `shared-catalog`。已运行的目录和订阅服务须重新加载信任与租期调用方清单。沿用本项目的叠加文件重建这两个容器后，执行 `./start.sh shared-cart`。Redis 用于限频。
-4. 购物车内网 `shared-cart:10120` 强制双向认证。初始化单独签发 `cart-server-tls`（服务端 DNS `shared-cart`）和 `cart-trade-tls`（客户端 URI `spiffe://oipivot.local/service/shared-trade`）。购物车只读挂载前者到 `/cart-server`，通过 `server.grpc.mtls` 使用 `cert.pem`、`key.pem` 和 `ca.pem`。后者仅供独立验收，本批交易不加载它。缺少签发材料时须核对原文件，不要替换其他服务证书。
+4. 购物车内网 `shared-cart:10120` 强制双向认证。初始化单独签发 `cart-server-tls`（服务端 DNS `shared-cart`）和 `cart-trade-tls`（客户端 URI `spiffe://oipivot.local/service/shared-trade`）。购物车只读挂载前者到 `/cart-server`，通过 `server.grpc.mtls` 使用 `cert.pem`、`key.pem` 和 `ca.pem`。开启购物车后 `compose.cart.yaml` 将后者只读挂载至交易的 `/cart-client`，同时配置 10120 和固定证书名。人工服务整行结算须一并重建交易、员工工作台和成员 Web。订阅购买仍走专用入口。缺少签发材料时须核对原文件，不要替换其他服务证书。
 5. 仅向已核验的 `shared-trade` 开放 `ResolveSelection`、`HoldSelection`、`GetSelectionHold`、`ConsumeSelection` 和 `ReleaseSelection`。无需启动交易即可单独使用购物车。10120 不映射到宿主机，不接入 HTTP 网关。网关仅放行员工 Manage 11120 和成员 Portal 12120 各自的本人查询与修改 POST。为员工分别授权查询和修改。检查两个入口均能按原租户查证账号状态，模拟权威入口不可用时应拒绝处理，直购不受影响。
 
 6. 初始化会为购物车配置本机 Temporal 的 `default` 命名空间。核对[账号清理计划与消费者](../../../backend/shared/cart/README.md#账号清理与运行核对)，缺失或冲突时先排查队列、项目与归档连接。停用前暂停本项目计划，启用后手动恢复已暂停计划。
@@ -146,7 +146,7 @@ extra:
 
 切换同版交易、目录、履约和两端宿主。停用前停止新派单，核清未完成批次、待同步命令和冻结后备份全部履约表。详见[仓外双副本验收](../../../docker/acceptance/fulfillment/README.md)。
 
-解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的两套客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。
+解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的目录支付、履约以及已启用的购物车、营销客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。
 
 先登记店铺、授权并绑定已核准的销售主体。平台按[支付配置](../../../backend/shared/payment/README.md#平台直联与店铺收款)为该 `sellerPartyID` 配置直联渠道或核准签约商户。店铺员工按支付方式选择商户并启用收款，筹备店可提前配置，开售前须启用店铺。商户总账另行授权，店铺财务权限不能代替总账授权。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。用 `make verify SERVICE=shared-fulfillment` 验证内网履约，用 `make verify SERVICE=shared-trade` 在隔离网络联验模拟收款和真实派单。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
 

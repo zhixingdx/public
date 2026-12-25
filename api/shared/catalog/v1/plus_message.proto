@@ -564,6 +564,8 @@ message ResolvedOffer {
   // 绑定的生效起点，含该 Unix 秒。旧订单以本次成交的完整绑定期为准。
   int64 sellerBindingFrom = 44;
   int64 stockRevision = 45;
+  // 与 InspectSelections 的计量依据相同，供车购逐行核对。
+  string measureRef = 46;
 }
 
 message ResolveOffersReply {

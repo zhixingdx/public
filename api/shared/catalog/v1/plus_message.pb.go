@@ -4602,8 +4602,10 @@ type ResolvedOffer struct {
 	// 绑定的生效起点，含该 Unix 秒。旧订单以本次成交的完整绑定期为准。
 	SellerBindingFrom int64 `protobuf:"varint,44,opt,name=sellerBindingFrom,proto3" json:"sellerBindingFrom,omitempty"`
 	StockRevision     int64 `protobuf:"varint,45,opt,name=stockRevision,proto3" json:"stockRevision,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// 与 InspectSelections 的计量依据相同，供车购逐行核对。
+	MeasureRef    string `protobuf:"bytes,46,opt,name=measureRef,proto3" json:"measureRef,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ResolvedOffer) Reset() {
@@ -4949,6 +4951,13 @@ func (x *ResolvedOffer) GetStockRevision() int64 {
 		return x.StockRevision
 	}
 	return 0
+}
+
+func (x *ResolvedOffer) GetMeasureRef() string {
+	if x != nil {
+		return x.MeasureRef
+	}
+	return ""
 }
 
 type ResolveOffersReply struct {
@@ -12056,7 +12065,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x1a\n" +
 	"\bshopName\x18\x03 \x01(\tR\bshopName\x12\x1c\n" +
 	"\tcheckedAt\x18\x04 \x01(\x03R\tcheckedAt\x12-\n" +
-	"\x04item\x18\x05 \x01(\v2\x19.api.shared.catalog.OfferR\x04item\"\xb2\r\n" +
+	"\x04item\x18\x05 \x01(\v2\x19.api.shared.catalog.OfferR\x04item\"\xd2\r\n" +
 	"\rResolvedOffer\x12\x1c\n" +
 	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
@@ -12107,7 +12116,10 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x0facceptanceTerms\x18* \x01(\tR\x0facceptanceTerms\x12.\n" +
 	"\x12confirmationNotice\x18+ \x01(\tR\x12confirmationNotice\x12,\n" +
 	"\x11sellerBindingFrom\x18, \x01(\x03R\x11sellerBindingFrom\x12$\n" +
-	"\rstockRevision\x18- \x01(\x03R\rstockRevision\"\xf1\x02\n" +
+	"\rstockRevision\x18- \x01(\x03R\rstockRevision\x12\x1e\n" +
+	"\n" +
+	"measureRef\x18. \x01(\tR\n" +
+	"measureRef\"\xf1\x02\n" +
 	"\x12ResolveOffersReply\x12\x14\n" +
 	"\x05realm\x18\x01 \x01(\tR\x05realm\x12$\n" +
 	"\rbuyerTenantID\x18\x02 \x01(\tR\rbuyerTenantID\x12\"\n" +

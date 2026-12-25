@@ -17,17 +17,49 @@ message QuoteItem {
   string selectionLineID = 4 [(buf.validate.field).string = {pattern: "^[a-zA-Z0-9_-]{1,15}$"}];
 }
 
+// 车购只传本店已勾选的行和修订，交易用当前账号回源。与直购 items 互斥。
+message CartRow {
+  string selectionLineID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 revision = 2 [(buf.validate.field).int64.gt = 0];
+}
+
+message CartChoice {
+  string cartID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  repeated CartRow rows = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+message CouponChoice {
+  // recommend、none、select。省略默认推荐。
+  string mode = 1 [(buf.validate.field).string = {in: ["recommend", "none", "select"]}];
+  string couponID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 generation = 3 [(buf.validate.field).int64.gte = 0];
+}
+
 message CreateQuoteRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string sellerTenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string shopID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  repeated QuoteItem items = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  repeated QuoteItem items = 4 [(buf.validate.field).repeated = {max_items: 50}];
+  CartChoice cart = 5;
+  CouponChoice coupon = 6;
+  option (buf.validate.message).cel = {
+    id: "CreateQuoteRequest_source"
+    message: "choose direct items or cart rows"
+    expression: "has(this.cart) != (size(this.items) > 0)"
+  };
 }
 
 message CreateMemberQuoteRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  repeated QuoteItem items = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  repeated QuoteItem items = 3 [(buf.validate.field).repeated = {max_items: 50}];
+  CartChoice cart = 4;
+  CouponChoice coupon = 5;
+  option (buf.validate.message).cel = {
+    id: "CreateMemberQuoteRequest_source"
+    message: "choose direct items or cart rows"
+    expression: "has(this.cart) != (size(this.items) > 0)"
+  };
 }
 
 message GetQuoteRequest {
@@ -54,7 +86,7 @@ message ListOrdersRequest {
   };
   string cursor = 1 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string state = 3 [(buf.validate.field).string = {in: ["", "awaiting_payment", "closing", "paid", "closed", "completed"]}];
+  string state = 3 [(buf.validate.field).string = {in: ["", "reserving", "awaiting_payment", "closing", "paid", "closed", "completed"]}];
   int64 from = 4 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
   int64 until = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
   string shopID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
@@ -213,6 +245,7 @@ message SelectionSource {
   int32 displayNo = 2;
   int32 first = 3;
   int32 last = 4;
+  optional int64 referenceUnitAmount = 5;
 }
 
 // 自动优惠和券依次分摊。相邻且金额相同的原件共用一个区间。
@@ -286,6 +319,40 @@ message PaymentOption {
   string previousMerchantSuffix = 5;
 }
 
+message AppliedDiscount {
+  string trigger = 1;
+  string campaignID = 2;
+  string versionID = 3;
+  string title = 4;
+  int64 basis = 5;
+  int64 reduction = 6;
+  string sellerPartyID = 7;
+  string couponID = 8;
+  int64 generation = 9;
+  int64 threshold = 10;
+  int64 fixedAmount = 11;
+  int32 payRate = 12;
+  int64 cap = 13;
+}
+
+message CouponEstimate {
+  string couponID = 1;
+  int64 generation = 2;
+  string title = 3;
+  int64 endsAt = 4;
+  string unavailableReason = 5;
+  int64 payableAmount = 6;
+}
+
+message QuoteDiscounts {
+  CouponChoice choice = 1;
+  int64 goodsAmount = 2;
+  int64 totalReduction = 3;
+  int64 withoutCouponPayable = 4;
+  repeated AppliedDiscount applied = 5;
+  repeated CouponEstimate options = 6;
+}
+
 message QuoteView {
   string quoteID = 1;
   int64 revision = 2;
@@ -303,6 +370,10 @@ message QuoteView {
   repeated PaymentOption paymentCandidates = 14;
   ServicePolicy servicePolicy = 15;
   string confirmationDigest = 16;
+  CartChoice cart = 17;
+  QuoteDiscounts discounts = 18;
+  int64 paymentDeadline = 19;
+  bool waived = 20;
 }
 
 message OrderSummary {
@@ -333,6 +404,10 @@ message OrderSummary {
   int64 serviceDueAt = 25;
   bool responseOverdue = 26;
   bool serviceOverdue = 27;
+  int64 readyAt = 28;
+  int64 waivedAt = 29;
+  // 成交后等待资源核销，未接单时仍可取消。
+  bool resourcesPending = 30;
 }
 
 message OrderPage {
@@ -384,6 +459,7 @@ message OrderView {
   bool paymentUnavailable = 12;
   ServiceWork serviceWork = 13;
   ServiceExtension extension = 14;
+  repeated AppliedDiscount discounts = 15;
 }
 
 message PaymentView {
