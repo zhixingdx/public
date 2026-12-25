@@ -11,7 +11,28 @@ configs:
           keyFile: /stock-client/key.pem
           caFile: /stock-client/inventory-ca.pem
           serverNames: {shared-inventory: shared-inventory}
+  trade-inventory:
+    content: |
+      services:
+        shared-inventory: shared-inventory:10119
+      extra:
+        inventoryTLS:
+          certFile: /stock-client/cert.pem
+          keyFile: /stock-client/key.pem
+          caFile: /stock-client/ca.pem
+          serverNames: {shared-inventory: shared-inventory}
 services:
+  shared-trade:
+    depends_on:
+      shared-inventory: {condition: service_started}
+    configs:
+      - {source: trade-inventory, target: /etc/oipivot/trade/zzz.pickup.yaml}
+    volumes:
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/inventory-trade-tls
+        target: /stock-client
+        read_only: true
+        bind: {create_host_path: false}
   shared-fulfillment:
     depends_on:
       shared-inventory: {condition: service_started}

@@ -278,12 +278,13 @@ class TenantValidityTest(unittest.TestCase):
 
     def test_pickup_inventory_is_opt_in(self):
         for mode, purchase in (("local", "false"), ("header", "true")):
-            off = render(mode, "shared-fulfillment", purchase=purchase)
+            off = render(mode, "shared-fulfillment", "shared-trade", purchase=purchase)
+            self.assertNotIn("trade-inventory", off["configs"])
             self.assertNotIn("fulfillment-inventory", off["configs"])
             service = off["services"]["shared-fulfillment"]
             self.assertNotIn("shared-inventory", service["depends_on"])
             self.assertNotIn("/stock-client", {v["target"] for v in service["volumes"]})
-            spec = render(mode, "shared-fulfillment", pickup="true", purchase=purchase)
+            spec = render(mode, "shared-fulfillment", "shared-trade", pickup="true", purchase=purchase)
             service = spec["services"]["shared-fulfillment"]
             self.assertIn("shared-inventory", service["depends_on"])
             self.assertNotIn("ports", spec["services"]["shared-inventory"])
@@ -294,6 +295,14 @@ class TenantValidityTest(unittest.TestCase):
             self.assertEqual(files["fulfillment-inventory"], "/etc/oipivot/fulfillment/zzz.pickup.yaml")
             self.assertIn("fulfillment-workbench", files)
             self.assertEqual("subscription-client" in files, purchase == "true")
+            trade = spec["services"]["shared-trade"]
+            self.assertIn("shared-inventory", trade["depends_on"])
+            trade_client, = [v for v in trade["volumes"] if v["target"] == "/stock-client"]
+            self.assertEqual(Path(trade_client["source"]).name, "inventory-trade-tls")
+            self.assertTrue(trade_client["read_only"])
+            trade_cfg = yaml.safe_load(spec["configs"]["trade-inventory"]["content"])
+            self.assertEqual(trade_cfg["extra"]["inventoryTLS"]["caFile"], "/stock-client/ca.pem")
+            self.assertEqual(trade_cfg["services"], {"shared-inventory": "shared-inventory:10119"})
             cfg = yaml.safe_load(spec["configs"]["fulfillment-inventory"]["content"])
             self.assertEqual(cfg["services"], {"shared-inventory": "shared-inventory:10119"})
             self.assertIs(cfg["extra"]["pickupFulfillment"], True)

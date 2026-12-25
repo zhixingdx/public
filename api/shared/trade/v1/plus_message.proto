@@ -42,6 +42,8 @@ message CreateQuoteRequest {
   repeated QuoteItem items = 4 [(buf.validate.field).repeated = {max_items: 50}];
   CartChoice cart = 5;
   CouponChoice coupon = 6;
+  // 整单一个自提网点，省略为人工服务。供货库点只由服务端核验。
+  string pickupLocationID = 7 [(buf.validate.field).string.max_bytes = 15];
   option (buf.validate.message).cel = {
     id: "CreateQuoteRequest_source"
     message: "choose direct items or cart rows"
@@ -55,6 +57,7 @@ message CreateMemberQuoteRequest {
   repeated QuoteItem items = 3 [(buf.validate.field).repeated = {max_items: 50}];
   CartChoice cart = 4;
   CouponChoice coupon = 5;
+  string pickupLocationID = 6 [(buf.validate.field).string.max_bytes = 15];
   option (buf.validate.message).cel = {
     id: "CreateMemberQuoteRequest_source"
     message: "choose direct items or cart rows"
@@ -131,6 +134,7 @@ message ServicePolicy {
 }
 
 message SetServicePolicyRequest {
+  string deliveryMethod = 6 [(buf.validate.field).string = {in: ["", "manual_service", "pickup"]}];
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
@@ -353,6 +357,14 @@ message QuoteDiscounts {
   repeated CouponEstimate options = 6;
 }
 
+message PickupPoint {
+  string locationID = 1;
+  string name = 2;
+  string address = 3;
+  string timeZone = 4;
+  repeated string hours = 5;
+}
+
 message QuoteView {
   string quoteID = 1;
   int64 revision = 2;
@@ -374,6 +386,7 @@ message QuoteView {
   QuoteDiscounts discounts = 18;
   int64 paymentDeadline = 19;
   bool waived = 20;
+  PickupPoint pickup = 21;
 }
 
 message OrderSummary {
@@ -408,6 +421,7 @@ message OrderSummary {
   int64 waivedAt = 29;
   // 成交后等待资源核销，未接单时仍可取消。
   bool resourcesPending = 30;
+  PickupPoint pickup = 31;
 }
 
 message OrderPage {
@@ -505,6 +519,7 @@ message ShopGateView {
   string state = 2;
   int64 revision = 3;
   ServicePolicy servicePolicy = 4;
+  ServicePolicy pickupPolicy = 5;
 }
 
 // 售后申请沿用原订单身份和行余额，复核与实际出款分离。
