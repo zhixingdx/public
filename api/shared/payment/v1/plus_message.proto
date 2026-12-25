@@ -347,6 +347,7 @@ message CreateTradePaymentRequest {
   string currency = 3 [(buf.validate.field).string.const = "CNY"];
   int64 expiresAt = 4 [(buf.validate.field).int64.gt = 0];
   // 必须显式指定店铺已开通的支付方式。
+  PaymentCandidate expectedCandidate = 6 [(buf.validate.field).required = true];
   string paymentMethod = 5 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
 }
 
@@ -687,11 +688,29 @@ message ShopPaymentMethodsRequest {
   string realm = 1 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string currency = 3 [(buf.validate.field).string.const = "CNY"];
-  int64 amount = 4 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
-  string sellerPartyID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
-  string sellerBindingID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
+  int64 amount = 4 [(buf.validate.field).int64 = {gte: 0, lte: 999999999}];
+  string sellerPartyID = 5 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  string sellerBindingID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  // 启售只询问当前店铺是否具备经营和收款资格，不指定订单、金额或候选。
+  bool checkActivation = 7;
+  option (buf.validate.message).cel = {
+    id: "shop_payment_seller"
+    message: "incomplete seller scope"
+    expression: "this.checkActivation ? (this.amount == 0 && this.sellerPartyID == '' && this.sellerBindingID == '') : (this.amount > 0 && this.sellerPartyID != '' && this.sellerBindingID != '')"
+  };
 }
-message ShopPaymentMethodsReply { repeated string paymentMethods = 1; }
+// 仅供交易服务留存和对比，不含可轮换的证书、授权资料和商户号全文。
+message PaymentCandidate {
+  string paymentMethod = 1 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
+  string merchantRef = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]+$"}];
+  string merchantSuffix = 3 [(buf.validate.field).string.pattern = "^[0-9]{4}$"];
+  int64 bindingRevision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 grantRevision = 5 [(buf.validate.field).int64.gt = 0];
+}
+message ShopPaymentMethodsReply {
+  repeated PaymentCandidate candidates = 1;
+  bool canOpen = 2;
+}
 message MerchantGrantKey { string channelID = 1; string staffID = 2; }
 message MerchantGrantInput { MerchantGrantKey key = 1; repeated string operations = 2; int64 revision = 3; }
 message CollectionBinding {

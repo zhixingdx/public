@@ -301,8 +301,8 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 51),
-                                                 ("portal", "_portal", "member.test", 12117, 13)):
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 53),
+                                                 ("portal", "_portal", "member.test", 12117, 14)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
             self.assertEqual(route["hosts"], [host])

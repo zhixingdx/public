@@ -42,6 +42,10 @@ service SharedTradePortalPlus {
   rpc ResumePayment(ResumePaymentRequest) returns (PaymentAction) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/payment/resume" body: "*"};
   }
+  // [免权限] 本站成员关闭原付款尝试以便重新选择，保留待付订单
+  rpc ClosePaymentAttempt(ResumePaymentRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/payment/close" body: "*"};
+  }
   // [免权限] 本站成员申请取消未付订单
   rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/order/cancel" body: "*"};

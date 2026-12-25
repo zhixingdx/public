@@ -51,6 +51,7 @@ shared-trade-post:
     - subscription/order/cancel
     - subscription/order/detail
     - subscription/order/list
+    - subscription/payment/close
     - subscription/payment/detail
     - subscription/payment/resume
     - subscription/payment/start

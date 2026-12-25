@@ -20,57 +20,59 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedTradeManagePlus_CreateQuote_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
-	SharedTradeManagePlus_GetQuote_FullMethodName                       = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
-	SharedTradeManagePlus_ConfirmQuote_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
-	SharedTradeManagePlus_ListMyOrders_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ListMyOrders"
-	SharedTradeManagePlus_GetMyOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
-	SharedTradeManagePlus_ListPurchaseOrders_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders"
-	SharedTradeManagePlus_GetPurchaseOrder_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
-	SharedTradeManagePlus_StartPayment_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
-	SharedTradeManagePlus_GetPayment_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
-	SharedTradeManagePlus_ResumePayment_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
-	SharedTradeManagePlus_CancelOrder_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
-	SharedTradeManagePlus_AcceptDelivery_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
-	SharedTradeManagePlus_GetShopCollection_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
-	SharedTradeManagePlus_SetShopCollection_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
-	SharedTradeManagePlus_GetShopGate_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
-	SharedTradeManagePlus_SetShopGate_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
-	SharedTradeManagePlus_ListSalesOrders_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
-	SharedTradeManagePlus_GetSalesOrder_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
-	SharedTradeManagePlus_StartDelivery_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
-	SharedTradeManagePlus_SubmitDelivery_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
-	SharedTradeManagePlus_RequestAfterSale_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
-	SharedTradeManagePlus_WithdrawAfterSale_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
-	SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale"
-	SharedTradeManagePlus_ListAfterSales_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ListAfterSales"
-	SharedTradeManagePlus_GetSalesAfterSale_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale"
-	SharedTradeManagePlus_RecordAfterSale_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/RecordAfterSale"
-	SharedTradeManagePlus_ReviewAfterSale_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
-	SharedTradeManagePlus_ListIssues_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/ListIssues"
-	SharedTradeManagePlus_GetIssue_FullMethodName                       = "/api.shared.trade.SharedTradeManagePlus/GetIssue"
-	SharedTradeManagePlus_ReviewIssue_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
-	SharedTradeManagePlus_ListChecks_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/ListChecks"
-	SharedTradeManagePlus_RecheckDay_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/RecheckDay"
-	SharedTradeManagePlus_ListSubscriptionOffers_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOffers"
-	SharedTradeManagePlus_QuoteSubscription_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/QuoteSubscription"
-	SharedTradeManagePlus_GetSubscriptionQuote_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionQuote"
-	SharedTradeManagePlus_ConfirmSubscription_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscription"
-	SharedTradeManagePlus_ListSubscriptionOrders_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOrders"
-	SharedTradeManagePlus_GetSubscriptionOrder_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionOrder"
-	SharedTradeManagePlus_StartSubscriptionPayment_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/StartSubscriptionPayment"
-	SharedTradeManagePlus_ResumeSubscriptionPayment_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ResumeSubscriptionPayment"
-	SharedTradeManagePlus_GetSubscriptionPayment_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionPayment"
-	SharedTradeManagePlus_CancelSubscriptionOrder_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder"
-	SharedTradeManagePlus_PreviewSubscriptionRefund_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/PreviewSubscriptionRefund"
-	SharedTradeManagePlus_RequestSubscriptionRefund_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/RequestSubscriptionRefund"
-	SharedTradeManagePlus_ConfirmSubscriptionAdjustment_FullMethodName  = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscriptionAdjustment"
-	SharedTradeManagePlus_GetSubscriptionAfterSale_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionAfterSale"
-	SharedTradeManagePlus_WithdrawSubscriptionAfterSale_FullMethodName  = "/api.shared.trade.SharedTradeManagePlus/WithdrawSubscriptionAfterSale"
-	SharedTradeManagePlus_PreviewSalesSubscriptionRefund_FullMethodName = "/api.shared.trade.SharedTradeManagePlus/PreviewSalesSubscriptionRefund"
-	SharedTradeManagePlus_RecordSubscriptionRefund_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/RecordSubscriptionRefund"
-	SharedTradeManagePlus_ReviewSubscriptionRefund_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund"
-	SharedTradeManagePlus_ApproveSubscriptionException_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException"
+	SharedTradeManagePlus_CreateQuote_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
+	SharedTradeManagePlus_GetQuote_FullMethodName                        = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
+	SharedTradeManagePlus_ConfirmQuote_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
+	SharedTradeManagePlus_ListMyOrders_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/ListMyOrders"
+	SharedTradeManagePlus_GetMyOrder_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
+	SharedTradeManagePlus_ListPurchaseOrders_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders"
+	SharedTradeManagePlus_GetPurchaseOrder_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
+	SharedTradeManagePlus_StartPayment_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
+	SharedTradeManagePlus_GetPayment_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
+	SharedTradeManagePlus_ResumePayment_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
+	SharedTradeManagePlus_ClosePaymentAttempt_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/ClosePaymentAttempt"
+	SharedTradeManagePlus_CancelOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
+	SharedTradeManagePlus_AcceptDelivery_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
+	SharedTradeManagePlus_GetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
+	SharedTradeManagePlus_SetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
+	SharedTradeManagePlus_GetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
+	SharedTradeManagePlus_SetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
+	SharedTradeManagePlus_ListSalesOrders_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
+	SharedTradeManagePlus_GetSalesOrder_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
+	SharedTradeManagePlus_StartDelivery_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
+	SharedTradeManagePlus_SubmitDelivery_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
+	SharedTradeManagePlus_RequestAfterSale_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
+	SharedTradeManagePlus_WithdrawAfterSale_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
+	SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale"
+	SharedTradeManagePlus_ListAfterSales_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/ListAfterSales"
+	SharedTradeManagePlus_GetSalesAfterSale_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale"
+	SharedTradeManagePlus_RecordAfterSale_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/RecordAfterSale"
+	SharedTradeManagePlus_ReviewAfterSale_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
+	SharedTradeManagePlus_ListIssues_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/ListIssues"
+	SharedTradeManagePlus_GetIssue_FullMethodName                        = "/api.shared.trade.SharedTradeManagePlus/GetIssue"
+	SharedTradeManagePlus_ReviewIssue_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
+	SharedTradeManagePlus_ListChecks_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/ListChecks"
+	SharedTradeManagePlus_RecheckDay_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/RecheckDay"
+	SharedTradeManagePlus_ListSubscriptionOffers_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOffers"
+	SharedTradeManagePlus_QuoteSubscription_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/QuoteSubscription"
+	SharedTradeManagePlus_GetSubscriptionQuote_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionQuote"
+	SharedTradeManagePlus_ConfirmSubscription_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscription"
+	SharedTradeManagePlus_ListSubscriptionOrders_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOrders"
+	SharedTradeManagePlus_GetSubscriptionOrder_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionOrder"
+	SharedTradeManagePlus_StartSubscriptionPayment_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/StartSubscriptionPayment"
+	SharedTradeManagePlus_ResumeSubscriptionPayment_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ResumeSubscriptionPayment"
+	SharedTradeManagePlus_CloseSubscriptionPaymentAttempt_FullMethodName = "/api.shared.trade.SharedTradeManagePlus/CloseSubscriptionPaymentAttempt"
+	SharedTradeManagePlus_GetSubscriptionPayment_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionPayment"
+	SharedTradeManagePlus_CancelSubscriptionOrder_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder"
+	SharedTradeManagePlus_PreviewSubscriptionRefund_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/PreviewSubscriptionRefund"
+	SharedTradeManagePlus_RequestSubscriptionRefund_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/RequestSubscriptionRefund"
+	SharedTradeManagePlus_ConfirmSubscriptionAdjustment_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscriptionAdjustment"
+	SharedTradeManagePlus_GetSubscriptionAfterSale_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionAfterSale"
+	SharedTradeManagePlus_WithdrawSubscriptionAfterSale_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/WithdrawSubscriptionAfterSale"
+	SharedTradeManagePlus_PreviewSalesSubscriptionRefund_FullMethodName  = "/api.shared.trade.SharedTradeManagePlus/PreviewSalesSubscriptionRefund"
+	SharedTradeManagePlus_RecordSubscriptionRefund_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/RecordSubscriptionRefund"
+	SharedTradeManagePlus_ReviewSubscriptionRefund_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund"
+	SharedTradeManagePlus_ApproveSubscriptionException_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException"
 )
 
 // SharedTradeManagePlusClient is the client API for SharedTradeManagePlus service.
@@ -97,6 +99,8 @@ type SharedTradeManagePlusClient interface {
 	GetPayment(ctx context.Context, in *GetPaymentRequest, opts ...grpc.CallOption) (*PaymentView, error)
 	// 由原发起人续取付款码
 	ResumePayment(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
+	// 关闭原付款尝试以便重新选择，保留待付订单
+	ClosePaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 申请取消未付订单
 	CancelOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 主动查收已举证的服务
@@ -157,6 +161,8 @@ type SharedTradeManagePlusClient interface {
 	StartSubscriptionPayment(ctx context.Context, in *StartPaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
 	// 继续本人订阅付款
 	ResumeSubscriptionPayment(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
+	// 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
+	CloseSubscriptionPaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 查看本单位订阅付款
 	GetSubscriptionPayment(ctx context.Context, in *GetPaymentRequest, opts ...grpc.CallOption) (*PaymentView, error)
 	// 取消本人订阅订单
@@ -283,6 +289,16 @@ func (c *sharedTradeManagePlusClient) ResumePayment(ctx context.Context, in *Res
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PaymentAction)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ResumePayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ClosePaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ClosePaymentAttempt_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -589,6 +605,16 @@ func (c *sharedTradeManagePlusClient) ResumeSubscriptionPayment(ctx context.Cont
 	return out, nil
 }
 
+func (c *sharedTradeManagePlusClient) CloseSubscriptionPaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_CloseSubscriptionPaymentAttempt_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedTradeManagePlusClient) GetSubscriptionPayment(ctx context.Context, in *GetPaymentRequest, opts ...grpc.CallOption) (*PaymentView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PaymentView)
@@ -723,6 +749,8 @@ type SharedTradeManagePlusServer interface {
 	GetPayment(context.Context, *GetPaymentRequest) (*PaymentView, error)
 	// 由原发起人续取付款码
 	ResumePayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error)
+	// 关闭原付款尝试以便重新选择，保留待付订单
+	ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
 	// 申请取消未付订单
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// 主动查收已举证的服务
@@ -783,6 +811,8 @@ type SharedTradeManagePlusServer interface {
 	StartSubscriptionPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
 	// 继续本人订阅付款
 	ResumeSubscriptionPayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error)
+	// 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
+	CloseSubscriptionPaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
 	// 查看本单位订阅付款
 	GetSubscriptionPayment(context.Context, *GetPaymentRequest) (*PaymentView, error)
 	// 取消本人订阅订单
@@ -844,6 +874,9 @@ func (UnimplementedSharedTradeManagePlusServer) GetPayment(context.Context, *Get
 }
 func (UnimplementedSharedTradeManagePlusServer) ResumePayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResumePayment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClosePaymentAttempt not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelOrder not implemented")
@@ -934,6 +967,9 @@ func (UnimplementedSharedTradeManagePlusServer) StartSubscriptionPayment(context
 }
 func (UnimplementedSharedTradeManagePlusServer) ResumeSubscriptionPayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResumeSubscriptionPayment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) CloseSubscriptionPaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseSubscriptionPaymentAttempt not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) GetSubscriptionPayment(context.Context, *GetPaymentRequest) (*PaymentView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionPayment not implemented")
@@ -1165,6 +1201,24 @@ func _SharedTradeManagePlus_ResumePayment_Handler(srv interface{}, ctx context.C
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).ResumePayment(ctx, req.(*ResumePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ClosePaymentAttempt_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResumePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ClosePaymentAttempt(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ClosePaymentAttempt_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ClosePaymentAttempt(ctx, req.(*ResumePaymentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1709,6 +1763,24 @@ func _SharedTradeManagePlus_ResumeSubscriptionPayment_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTradeManagePlus_CloseSubscriptionPaymentAttempt_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResumePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).CloseSubscriptionPaymentAttempt(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_CloseSubscriptionPaymentAttempt_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).CloseSubscriptionPaymentAttempt(ctx, req.(*ResumePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedTradeManagePlus_GetSubscriptionPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetPaymentRequest)
 	if err := dec(in); err != nil {
@@ -1955,6 +2027,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedTradeManagePlus_ResumePayment_Handler,
 		},
 		{
+			MethodName: "ClosePaymentAttempt",
+			Handler:    _SharedTradeManagePlus_ClosePaymentAttempt_Handler,
+		},
+		{
 			MethodName: "CancelOrder",
 			Handler:    _SharedTradeManagePlus_CancelOrder_Handler,
 		},
@@ -2073,6 +2149,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResumeSubscriptionPayment",
 			Handler:    _SharedTradeManagePlus_ResumeSubscriptionPayment_Handler,
+		},
+		{
+			MethodName: "CloseSubscriptionPaymentAttempt",
+			Handler:    _SharedTradeManagePlus_CloseSubscriptionPaymentAttempt_Handler,
 		},
 		{
 			MethodName: "GetSubscriptionPayment",

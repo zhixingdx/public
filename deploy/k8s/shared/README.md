@@ -43,7 +43,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | 服务 | 路由与授权 |
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的交易核价、店铺授权和支付财务核验 |
-| trade | 员工 Manage 11117（51 条业务路径），成员 Portal 12117（13 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
+| trade | 员工 Manage 11117（53 条业务路径），成员 Portal 12117（14 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
 | fulfillment | 只监听内网 gRPC 10118，限经双向证书核验的交易服务。无需网关、IAM 或成员站。普通人工交付无需订阅服务，官方店订阅交付需要订阅商业入口 |
 | payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |

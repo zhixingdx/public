@@ -70,7 +70,7 @@ class MemberContractTest(unittest.TestCase):
                     self.assertEqual(method, allowed[1], path)
                 expected[service, method].add(path)
                 counts[method] += 1
-        self.assertEqual(counts, {"GET": 16, "POST": 215})
+        self.assertEqual(counts, {"GET": 16, "POST": 216})
         self.assertEqual(len(expected), 20)
         return expected, catalog
 

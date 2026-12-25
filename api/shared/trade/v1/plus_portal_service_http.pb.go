@@ -19,6 +19,7 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationSharedTradePortalPlusAcceptDelivery = "/api.shared.trade.SharedTradePortalPlus/AcceptDelivery"
 const OperationSharedTradePortalPlusCancelOrder = "/api.shared.trade.SharedTradePortalPlus/CancelOrder"
+const OperationSharedTradePortalPlusClosePaymentAttempt = "/api.shared.trade.SharedTradePortalPlus/ClosePaymentAttempt"
 const OperationSharedTradePortalPlusConfirmQuote = "/api.shared.trade.SharedTradePortalPlus/ConfirmQuote"
 const OperationSharedTradePortalPlusCreateQuote = "/api.shared.trade.SharedTradePortalPlus/CreateQuote"
 const OperationSharedTradePortalPlusGetMyOrder = "/api.shared.trade.SharedTradePortalPlus/GetMyOrder"
@@ -36,6 +37,8 @@ type SharedTradePortalPlusHTTPServer interface {
 	AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
 	// CancelOrder [免权限] 本站成员申请取消未付订单
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
+	// ClosePaymentAttempt [免权限] 本站成员关闭原付款尝试以便重新选择，保留待付订单
+	ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
 	// ConfirmQuote [免权限] 本站成员确认报价并下单
 	ConfirmQuote(context.Context, *ConfirmQuoteRequest) (*OrderView, error)
 	// CreateQuote [免权限] 本站成员报价并核对所选规格
@@ -70,6 +73,7 @@ func RegisterSharedTradePortalPlusHTTPServer(s *http.Server, srv SharedTradePort
 	r.Handle("POST", "/api/shared/trade/portal/buyer/payment/start", _SharedTradePortalPlus_StartPayment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/payment/detail", _SharedTradePortalPlus_GetPayment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/payment/resume", _SharedTradePortalPlus_ResumePayment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/portal/buyer/payment/close", _SharedTradePortalPlus_ClosePaymentAttempt0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/order/cancel", _SharedTradePortalPlus_CancelOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/delivery/accept", _SharedTradePortalPlus_AcceptDelivery0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/request", _SharedTradePortalPlus_RequestAfterSale0_HTTP_Handler(srv))
@@ -229,6 +233,25 @@ func _SharedTradePortalPlus_ResumePayment0_HTTP_Handler(srv SharedTradePortalPlu
 	}
 }
 
+func _SharedTradePortalPlus_ClosePaymentAttempt0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResumePaymentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradePortalPlusClosePaymentAttempt)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ClosePaymentAttempt(ctx, req.(*ResumePaymentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedTradePortalPlus_CancelOrder0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CancelOrderRequest
@@ -329,6 +352,8 @@ type SharedTradePortalPlusHTTPClient interface {
 	AcceptDelivery(ctx context.Context, req *DeliveryRequest, opts ...http.CallOption) (rsp *DeliveryView, err error)
 	// CancelOrder [免权限] 本站成员申请取消未付订单
 	CancelOrder(ctx context.Context, req *CancelOrderRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// ClosePaymentAttempt [免权限] 本站成员关闭原付款尝试以便重新选择，保留待付订单
+	ClosePaymentAttempt(ctx context.Context, req *ResumePaymentRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ConfirmQuote [免权限] 本站成员确认报价并下单
 	ConfirmQuote(ctx context.Context, req *ConfirmQuoteRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// CreateQuote [免权限] 本站成员报价并核对所选规格
@@ -388,6 +413,24 @@ func (c *SharedTradePortalPlusHTTPClientImpl) CancelOrder(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradePortalPlusCancelOrder),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ClosePaymentAttempt [免权限] 本站成员关闭原付款尝试以便重新选择，保留待付订单
+func (c *SharedTradePortalPlusHTTPClientImpl) ClosePaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/portal/buyer/payment/close"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradePortalPlusClosePaymentAttempt),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

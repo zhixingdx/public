@@ -14,6 +14,7 @@ trade:
       - buyer/order/confirm
       - buyer/order/detail
       - buyer/order/list
+      - buyer/payment/close
       - buyer/payment/detail
       - buyer/payment/resume
       - buyer/payment/start
@@ -41,6 +42,7 @@ trade:
       - subscription/order/cancel
       - subscription/order/detail
       - subscription/order/list
+      - subscription/payment/close
       - subscription/payment/detail
       - subscription/payment/resume
       - subscription/payment/start
@@ -67,6 +69,7 @@ trade:
       - buyer/my/list
       - buyer/order/cancel
       - buyer/order/confirm
+      - buyer/payment/close
       - buyer/payment/detail
       - buyer/payment/resume
       - buyer/payment/start

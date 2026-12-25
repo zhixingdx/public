@@ -78,7 +78,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 14)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 89)
+        self.assertEqual(len(paths(rules)), 90)
         scopes = [p for r in rules for p in r.get("value", {}).get("uris", []) if p.endswith("/shop/scope/list")]
         self.assertEqual(scopes, ["/api/shared/catalog/manage/shop/scope/list"])
         for rule in rules:

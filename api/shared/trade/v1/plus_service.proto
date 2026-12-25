@@ -51,6 +51,10 @@ service SharedTradeManagePlus {
   rpc ResumePayment(ResumePaymentRequest) returns (PaymentAction) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/resume" body: "*"};
   }
+  // 关闭原付款尝试以便重新选择，保留待付订单
+  rpc ClosePaymentAttempt(ResumePaymentRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/close" body: "*"};
+  }
   // 申请取消未付订单
   rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/cancel" body: "*"};
@@ -170,6 +174,10 @@ service SharedTradeManagePlus {
   // 继续本人订阅付款
   rpc ResumeSubscriptionPayment(ResumePaymentRequest) returns (PaymentAction) {
     option (google.api.http) = {post: "/api/shared/trade/manage/subscription/payment/resume" body: "*"};
+  }
+  // 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
+  rpc CloseSubscriptionPaymentAttempt(ResumePaymentRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/payment/close" body: "*"};
   }
   // 查看本单位订阅付款
   rpc GetSubscriptionPayment(GetPaymentRequest) returns (PaymentView) {

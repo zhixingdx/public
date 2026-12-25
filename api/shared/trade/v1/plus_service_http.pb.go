@@ -22,6 +22,8 @@ const OperationSharedTradeManagePlusAcceptDelivery = "/api.shared.trade.SharedTr
 const OperationSharedTradeManagePlusApproveSubscriptionException = "/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException"
 const OperationSharedTradeManagePlusCancelOrder = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
 const OperationSharedTradeManagePlusCancelSubscriptionOrder = "/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder"
+const OperationSharedTradeManagePlusClosePaymentAttempt = "/api.shared.trade.SharedTradeManagePlus/ClosePaymentAttempt"
+const OperationSharedTradeManagePlusCloseSubscriptionPaymentAttempt = "/api.shared.trade.SharedTradeManagePlus/CloseSubscriptionPaymentAttempt"
 const OperationSharedTradeManagePlusConfirmQuote = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
 const OperationSharedTradeManagePlusConfirmSubscription = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscription"
 const OperationSharedTradeManagePlusConfirmSubscriptionAdjustment = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscriptionAdjustment"
@@ -79,6 +81,10 @@ type SharedTradeManagePlusHTTPServer interface {
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// CancelSubscriptionOrder 取消本人订阅订单
 	CancelSubscriptionOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
+	// ClosePaymentAttempt 关闭原付款尝试以便重新选择，保留待付订单
+	ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
+	// CloseSubscriptionPaymentAttempt 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
+	CloseSubscriptionPaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
 	// ConfirmQuote 确认报价并下单
 	ConfirmQuote(context.Context, *ConfirmQuoteRequest) (*OrderView, error)
 	// ConfirmSubscription 确认本单位订阅
@@ -187,6 +193,7 @@ func RegisterSharedTradeManagePlusHTTPServer(s *http.Server, srv SharedTradeMana
 	r.Handle("POST", "/api/shared/trade/manage/buyer/payment/start", _SharedTradeManagePlus_StartPayment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/payment/detail", _SharedTradeManagePlus_GetPayment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/payment/resume", _SharedTradeManagePlus_ResumePayment1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/buyer/payment/close", _SharedTradeManagePlus_ClosePaymentAttempt1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/order/cancel", _SharedTradeManagePlus_CancelOrder1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/delivery/accept", _SharedTradeManagePlus_AcceptDelivery1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/detail", _SharedTradeManagePlus_GetShopCollection0_HTTP_Handler(srv))
@@ -217,6 +224,7 @@ func RegisterSharedTradeManagePlusHTTPServer(s *http.Server, srv SharedTradeMana
 	r.Handle("POST", "/api/shared/trade/manage/subscription/order/detail", _SharedTradeManagePlus_GetSubscriptionOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/subscription/payment/start", _SharedTradeManagePlus_StartSubscriptionPayment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/subscription/payment/resume", _SharedTradeManagePlus_ResumeSubscriptionPayment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/subscription/payment/close", _SharedTradeManagePlus_CloseSubscriptionPaymentAttempt0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/subscription/payment/detail", _SharedTradeManagePlus_GetSubscriptionPayment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/subscription/order/cancel", _SharedTradeManagePlus_CancelSubscriptionOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/subscription/refund/preview", _SharedTradeManagePlus_PreviewSubscriptionRefund0_HTTP_Handler(srv))
@@ -416,6 +424,25 @@ func _SharedTradeManagePlus_ResumePayment1_HTTP_Handler(srv SharedTradeManagePlu
 			return err
 		}
 		reply := out.(*PaymentAction)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_ClosePaymentAttempt1_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResumePaymentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusClosePaymentAttempt)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ClosePaymentAttempt(ctx, req.(*ResumePaymentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -990,6 +1017,25 @@ func _SharedTradeManagePlus_ResumeSubscriptionPayment0_HTTP_Handler(srv SharedTr
 	}
 }
 
+func _SharedTradeManagePlus_CloseSubscriptionPaymentAttempt0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResumePaymentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusCloseSubscriptionPaymentAttempt)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CloseSubscriptionPaymentAttempt(ctx, req.(*ResumePaymentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OrderView)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedTradeManagePlus_GetSubscriptionPayment0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in GetPaymentRequest
@@ -1208,6 +1254,10 @@ type SharedTradeManagePlusHTTPClient interface {
 	CancelOrder(ctx context.Context, req *CancelOrderRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// CancelSubscriptionOrder 取消本人订阅订单
 	CancelSubscriptionOrder(ctx context.Context, req *CancelOrderRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// ClosePaymentAttempt 关闭原付款尝试以便重新选择，保留待付订单
+	ClosePaymentAttempt(ctx context.Context, req *ResumePaymentRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// CloseSubscriptionPaymentAttempt 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
+	CloseSubscriptionPaymentAttempt(ctx context.Context, req *ResumePaymentRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ConfirmQuote 确认报价并下单
 	ConfirmQuote(ctx context.Context, req *ConfirmQuoteRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ConfirmSubscription 确认本单位订阅
@@ -1375,6 +1425,42 @@ func (c *SharedTradeManagePlusHTTPClientImpl) CancelSubscriptionOrder(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusCancelSubscriptionOrder),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ClosePaymentAttempt 关闭原付款尝试以便重新选择，保留待付订单
+func (c *SharedTradeManagePlusHTTPClientImpl) ClosePaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/manage/buyer/payment/close"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusClosePaymentAttempt),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CloseSubscriptionPaymentAttempt 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
+func (c *SharedTradeManagePlusHTTPClientImpl) CloseSubscriptionPaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...http.CallOption) (*OrderView, error) {
+	var out OrderView
+	pattern := "/api/shared/trade/manage/subscription/payment/close"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusCloseSubscriptionPaymentAttempt),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
