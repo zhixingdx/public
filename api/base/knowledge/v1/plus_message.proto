@@ -640,6 +640,94 @@ message RetrievalHit {
   // local 按实际问题分路，combined_cloud 由云端合并检索，不推断分路命中。
   string mode = 2;
   repeated RetrievalRank laneRanks = 3;
+  // 仅检索试跑逐项核对。节点正文超过摘录窗口，与整批裁剪独立。
+  bool excerptTruncated = 4;
+}
+
+// 受信员工通过当前挂载使用已批准的同单位语料。范围准备不接收问题或任意过滤条件。
+message KnowledgeTrialScope {
+  Consumer consumer = 1 [(buf.validate.field).required = true];
+  LibrarySelection selection = 2 [(buf.validate.field).required = true];
+  string corpusDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  string dataset = 4 [(buf.validate.field).string = {in: ["synthetic", "business"]}];
+  uint32 topK = 5 [(buf.validate.field).uint32 = {gte: 1, lte: 30}];
+  // 只复核历史范围，不签发新的执行快照。
+  bool reviewOnly = 6;
+  KnowledgeTrialLimits limits = 7 [(buf.validate.field).required = true];
+  // 空值仅检索。合成资料送模须另行登记精确的模型接收范围。
+  string recipientDigest = 8 [(buf.validate.field).string.pattern = "^([a-f0-9]{64})?$"];
+}
+
+message KnowledgeTrialLimits {
+  uint32 topK = 1 [(buf.validate.field).uint32 = {gte: 1, lte: 5}];
+  uint32 maxEvidenceBytes = 2 [(buf.validate.field).uint32 = {gte: 1, lte: 65536}];
+  uint32 maxObjects = 3 [(buf.validate.field).uint32 = {gte: 1, lte: 64}];
+  uint32 maxNodes = 4 [(buf.validate.field).uint32 = {gte: 1, lte: 2000}];
+  uint32 maxReadBytes = 5 [(buf.validate.field).uint32 = {gte: 1, lte: 16777216}];
+  uint32 maxParallel = 6 [(buf.validate.field).uint32 = {gte: 1, lte: 2}];
+  uint32 timeoutSeconds = 7 [(buf.validate.field).uint32 = {gte: 1, lte: 30}];
+}
+
+message KnowledgeTrialPlan {
+  string readSnapshot = 1;
+  string scopeDigest = 2;
+  string corpusDigest = 3;
+  string policyDigest = 4;
+  int64 expiresAt = 5;
+  KnowledgeTrialLimits limits = 6;
+}
+
+message ExecuteKnowledgeTrialRequest {
+  KnowledgeTrialScope scope = 1 [(buf.validate.field).required = true];
+  KnowledgeTrialPlan plan = 2 [(buf.validate.field).required = true];
+  string query = 3 [(buf.validate.field).string = {min_len: 1, max_len: 8000, max_bytes: 32000}];
+  repeated string subqueries = 4 [(buf.validate.field).repeated = {max_items: 2, items: {string: {min_len: 1, max_len: 8000, max_bytes: 32000}}}];
+  string commandID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string stepID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 deadlineAt = 7;
+}
+
+message KnowledgeTrialUsage {
+  uint32 signatures = 1;
+  uint32 downloads = 2;
+  uint32 readBytes = 3;
+  uint32 nodes = 4;
+  uint32 failures = 5;
+}
+
+message KnowledgeTrialReply {
+  KnowledgeTrialPlan plan = 1;
+  AgentEvidenceReply evidence = 2;
+  KnowledgeTrialUsage usage = 3;
+  // 执行期失败仅交付消耗与固定原因，不携带部分命中。空串为已完整执行。
+  string failure = 4;
+  // 仅本轮受限送模有候选时返回，用于实时复核，不能下载或复用为其他命令的许可。
+  string egressProof = 5;
+}
+
+message TrialEgressPart {
+  // 本次检索的最终排名，起始为 1，允许跳过未选入的候选。
+  uint32 rank = 1 [(buf.validate.field).uint32 = {gte: 1, lte: 5}];
+  Citation citation = 2 [(buf.validate.field).required = true];
+  // 对原始摘录的 UTF-8 字节计算 SHA-256，禁止二次截取或改写。
+  string excerptDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+}
+
+message CheckTrialEgressRequest {
+  KnowledgeTrialScope scope = 1 [(buf.validate.field).required = true];
+  KnowledgeTrialPlan plan = 2 [(buf.validate.field).required = true];
+  string commandID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string stepID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string egressProof = 5 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  // 按原排名递增。首个通过的序列固定本轮 S1 到 Sn 的材料。
+  repeated TrialEgressPart parts = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 5}];
+}
+
+message CheckTrialEgressReply {
+  string egressProof = 1;
+  int64 expiresAt = 2;
+  // 按入包顺序拼接各 excerptDigest 的 64 位小写十六进制字符，再计算 SHA-256。
+  string partsDigest = 3;
 }
 
 message RetrievalRank {

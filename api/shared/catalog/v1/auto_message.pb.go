@@ -3789,6 +3789,301 @@ func (x *EditProductVersionMetadataRequest) GetSaleRevision() int64 {
 	return 0
 }
 
+type PromotionHandoverDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PromotionHandoverDetailReply) Reset() {
+	*x = PromotionHandoverDetailReply{}
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionHandoverDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionHandoverDetailReply) ProtoMessage() {}
+
+func (x *PromotionHandoverDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionHandoverDetailReply.ProtoReflect.Descriptor instead.
+func (*PromotionHandoverDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *PromotionHandoverDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PromotionHandoverDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *PromotionHandoverDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *PromotionHandoverDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *PromotionHandoverDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type PromotionHandoverMultiReply struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Data          []*PromotionHandoverDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PromotionHandoverMultiReply) Reset() {
+	*x = PromotionHandoverMultiReply{}
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionHandoverMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionHandoverMultiReply) ProtoMessage() {}
+
+func (x *PromotionHandoverMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionHandoverMultiReply.ProtoReflect.Descriptor instead.
+func (*PromotionHandoverMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *PromotionHandoverMultiReply) GetData() []*PromotionHandoverDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type PromotionHandoverListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*PromotionHandoverDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PromotionHandoverListReply) Reset() {
+	*x = PromotionHandoverListReply{}
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionHandoverListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionHandoverListReply) ProtoMessage() {}
+
+func (x *PromotionHandoverListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionHandoverListReply.ProtoReflect.Descriptor instead.
+func (*PromotionHandoverListReply) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *PromotionHandoverListReply) GetData() []*PromotionHandoverDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *PromotionHandoverListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *PromotionHandoverListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *PromotionHandoverListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *PromotionHandoverListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OnePromotionHandoverRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OnePromotionHandoverRequest) Reset() {
+	*x = OnePromotionHandoverRequest{}
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OnePromotionHandoverRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OnePromotionHandoverRequest) ProtoMessage() {}
+
+func (x *OnePromotionHandoverRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OnePromotionHandoverRequest.ProtoReflect.Descriptor instead.
+func (*OnePromotionHandoverRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *OnePromotionHandoverRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiPromotionHandoverRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiPromotionHandoverRequest) Reset() {
+	*x = MultiPromotionHandoverRequest{}
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiPromotionHandoverRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiPromotionHandoverRequest) ProtoMessage() {}
+
+func (x *MultiPromotionHandoverRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiPromotionHandoverRequest.ProtoReflect.Descriptor instead.
+func (*MultiPromotionHandoverRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *MultiPromotionHandoverRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type SKUDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -3803,7 +4098,7 @@ type SKUDetailReply struct {
 
 func (x *SKUDetailReply) Reset() {
 	*x = SKUDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3815,7 +4110,7 @@ func (x *SKUDetailReply) String() string {
 func (*SKUDetailReply) ProtoMessage() {}
 
 func (x *SKUDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3828,7 +4123,7 @@ func (x *SKUDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SKUDetailReply.ProtoReflect.Descriptor instead.
 func (*SKUDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *SKUDetailReply) GetId() string {
@@ -3861,7 +4156,7 @@ type SKUMultiReply struct {
 
 func (x *SKUMultiReply) Reset() {
 	*x = SKUMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3873,7 +4168,7 @@ func (x *SKUMultiReply) String() string {
 func (*SKUMultiReply) ProtoMessage() {}
 
 func (x *SKUMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3886,7 +4181,7 @@ func (x *SKUMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SKUMultiReply.ProtoReflect.Descriptor instead.
 func (*SKUMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *SKUMultiReply) GetData() []*SKUDetailReply {
@@ -3914,7 +4209,7 @@ type SKUListReply struct {
 
 func (x *SKUListReply) Reset() {
 	*x = SKUListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3926,7 +4221,7 @@ func (x *SKUListReply) String() string {
 func (*SKUListReply) ProtoMessage() {}
 
 func (x *SKUListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3939,7 +4234,7 @@ func (x *SKUListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SKUListReply.ProtoReflect.Descriptor instead.
 func (*SKUListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SKUListReply) GetData() []*SKUDetailReply {
@@ -3987,7 +4282,7 @@ type OneSKURequest struct {
 
 func (x *OneSKURequest) Reset() {
 	*x = OneSKURequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3999,7 +4294,7 @@ func (x *OneSKURequest) String() string {
 func (*OneSKURequest) ProtoMessage() {}
 
 func (x *OneSKURequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4012,7 +4307,7 @@ func (x *OneSKURequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSKURequest.ProtoReflect.Descriptor instead.
 func (*OneSKURequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *OneSKURequest) GetId() string {
@@ -4031,7 +4326,7 @@ type MultiSKURequest struct {
 
 func (x *MultiSKURequest) Reset() {
 	*x = MultiSKURequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4043,7 +4338,7 @@ func (x *MultiSKURequest) String() string {
 func (*MultiSKURequest) ProtoMessage() {}
 
 func (x *MultiSKURequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4056,7 +4351,7 @@ func (x *MultiSKURequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSKURequest.ProtoReflect.Descriptor instead.
 func (*MultiSKURequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *MultiSKURequest) GetIds() []string {
@@ -4086,7 +4381,7 @@ type SellerPartyDetailReply struct {
 
 func (x *SellerPartyDetailReply) Reset() {
 	*x = SellerPartyDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4098,7 +4393,7 @@ func (x *SellerPartyDetailReply) String() string {
 func (*SellerPartyDetailReply) ProtoMessage() {}
 
 func (x *SellerPartyDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4111,7 +4406,7 @@ func (x *SellerPartyDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerPartyDetailReply.ProtoReflect.Descriptor instead.
 func (*SellerPartyDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *SellerPartyDetailReply) GetId() string {
@@ -4165,7 +4460,7 @@ type SellerPartyMultiReply struct {
 
 func (x *SellerPartyMultiReply) Reset() {
 	*x = SellerPartyMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4177,7 +4472,7 @@ func (x *SellerPartyMultiReply) String() string {
 func (*SellerPartyMultiReply) ProtoMessage() {}
 
 func (x *SellerPartyMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4190,7 +4485,7 @@ func (x *SellerPartyMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerPartyMultiReply.ProtoReflect.Descriptor instead.
 func (*SellerPartyMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SellerPartyMultiReply) GetData() []*SellerPartyDetailReply {
@@ -4218,7 +4513,7 @@ type SellerPartyListReply struct {
 
 func (x *SellerPartyListReply) Reset() {
 	*x = SellerPartyListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4230,7 +4525,7 @@ func (x *SellerPartyListReply) String() string {
 func (*SellerPartyListReply) ProtoMessage() {}
 
 func (x *SellerPartyListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4243,7 +4538,7 @@ func (x *SellerPartyListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerPartyListReply.ProtoReflect.Descriptor instead.
 func (*SellerPartyListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *SellerPartyListReply) GetData() []*SellerPartyDetailReply {
@@ -4291,7 +4586,7 @@ type OneSellerPartyRequest struct {
 
 func (x *OneSellerPartyRequest) Reset() {
 	*x = OneSellerPartyRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4303,7 +4598,7 @@ func (x *OneSellerPartyRequest) String() string {
 func (*OneSellerPartyRequest) ProtoMessage() {}
 
 func (x *OneSellerPartyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4316,7 +4611,7 @@ func (x *OneSellerPartyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSellerPartyRequest.ProtoReflect.Descriptor instead.
 func (*OneSellerPartyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *OneSellerPartyRequest) GetId() string {
@@ -4335,7 +4630,7 @@ type MultiSellerPartyRequest struct {
 
 func (x *MultiSellerPartyRequest) Reset() {
 	*x = MultiSellerPartyRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4347,7 +4642,7 @@ func (x *MultiSellerPartyRequest) String() string {
 func (*MultiSellerPartyRequest) ProtoMessage() {}
 
 func (x *MultiSellerPartyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4360,7 +4655,7 @@ func (x *MultiSellerPartyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSellerPartyRequest.ProtoReflect.Descriptor instead.
 func (*MultiSellerPartyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *MultiSellerPartyRequest) GetIds() []string {
@@ -4390,7 +4685,7 @@ type ShopDetailReply struct {
 
 func (x *ShopDetailReply) Reset() {
 	*x = ShopDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4402,7 +4697,7 @@ func (x *ShopDetailReply) String() string {
 func (*ShopDetailReply) ProtoMessage() {}
 
 func (x *ShopDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4415,7 +4710,7 @@ func (x *ShopDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ShopDetailReply) GetId() string {
@@ -4469,7 +4764,7 @@ type ShopMultiReply struct {
 
 func (x *ShopMultiReply) Reset() {
 	*x = ShopMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4481,7 +4776,7 @@ func (x *ShopMultiReply) String() string {
 func (*ShopMultiReply) ProtoMessage() {}
 
 func (x *ShopMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4494,7 +4789,7 @@ func (x *ShopMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ShopMultiReply) GetData() []*ShopDetailReply {
@@ -4522,7 +4817,7 @@ type ShopListReply struct {
 
 func (x *ShopListReply) Reset() {
 	*x = ShopListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4534,7 +4829,7 @@ func (x *ShopListReply) String() string {
 func (*ShopListReply) ProtoMessage() {}
 
 func (x *ShopListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4547,7 +4842,7 @@ func (x *ShopListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopListReply.ProtoReflect.Descriptor instead.
 func (*ShopListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ShopListReply) GetData() []*ShopDetailReply {
@@ -4595,7 +4890,7 @@ type OneShopRequest struct {
 
 func (x *OneShopRequest) Reset() {
 	*x = OneShopRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4607,7 +4902,7 @@ func (x *OneShopRequest) String() string {
 func (*OneShopRequest) ProtoMessage() {}
 
 func (x *OneShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4620,7 +4915,7 @@ func (x *OneShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopRequest.ProtoReflect.Descriptor instead.
 func (*OneShopRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *OneShopRequest) GetId() string {
@@ -4639,7 +4934,7 @@ type MultiShopRequest struct {
 
 func (x *MultiShopRequest) Reset() {
 	*x = MultiShopRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4651,7 +4946,7 @@ func (x *MultiShopRequest) String() string {
 func (*MultiShopRequest) ProtoMessage() {}
 
 func (x *MultiShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4664,7 +4959,7 @@ func (x *MultiShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *MultiShopRequest) GetIds() []string {
@@ -4692,7 +4987,7 @@ type ShopGrantDetailReply struct {
 
 func (x *ShopGrantDetailReply) Reset() {
 	*x = ShopGrantDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4704,7 +4999,7 @@ func (x *ShopGrantDetailReply) String() string {
 func (*ShopGrantDetailReply) ProtoMessage() {}
 
 func (x *ShopGrantDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4717,7 +5012,7 @@ func (x *ShopGrantDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGrantDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopGrantDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ShopGrantDetailReply) GetId() string {
@@ -4764,7 +5059,7 @@ type ShopGrantMultiReply struct {
 
 func (x *ShopGrantMultiReply) Reset() {
 	*x = ShopGrantMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4776,7 +5071,7 @@ func (x *ShopGrantMultiReply) String() string {
 func (*ShopGrantMultiReply) ProtoMessage() {}
 
 func (x *ShopGrantMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4789,7 +5084,7 @@ func (x *ShopGrantMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGrantMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopGrantMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ShopGrantMultiReply) GetData() []*ShopGrantDetailReply {
@@ -4817,7 +5112,7 @@ type ShopGrantListReply struct {
 
 func (x *ShopGrantListReply) Reset() {
 	*x = ShopGrantListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4829,7 +5124,7 @@ func (x *ShopGrantListReply) String() string {
 func (*ShopGrantListReply) ProtoMessage() {}
 
 func (x *ShopGrantListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4842,7 +5137,7 @@ func (x *ShopGrantListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGrantListReply.ProtoReflect.Descriptor instead.
 func (*ShopGrantListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ShopGrantListReply) GetData() []*ShopGrantDetailReply {
@@ -4890,7 +5185,7 @@ type OneShopGrantRequest struct {
 
 func (x *OneShopGrantRequest) Reset() {
 	*x = OneShopGrantRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4902,7 +5197,7 @@ func (x *OneShopGrantRequest) String() string {
 func (*OneShopGrantRequest) ProtoMessage() {}
 
 func (x *OneShopGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4915,7 +5210,7 @@ func (x *OneShopGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopGrantRequest.ProtoReflect.Descriptor instead.
 func (*OneShopGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *OneShopGrantRequest) GetId() string {
@@ -4934,7 +5229,7 @@ type MultiShopGrantRequest struct {
 
 func (x *MultiShopGrantRequest) Reset() {
 	*x = MultiShopGrantRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4946,7 +5241,7 @@ func (x *MultiShopGrantRequest) String() string {
 func (*MultiShopGrantRequest) ProtoMessage() {}
 
 func (x *MultiShopGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4959,7 +5254,7 @@ func (x *MultiShopGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopGrantRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *MultiShopGrantRequest) GetIds() []string {
@@ -4989,7 +5284,7 @@ type ShopGroupDetailReply struct {
 
 func (x *ShopGroupDetailReply) Reset() {
 	*x = ShopGroupDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5001,7 +5296,7 @@ func (x *ShopGroupDetailReply) String() string {
 func (*ShopGroupDetailReply) ProtoMessage() {}
 
 func (x *ShopGroupDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5014,7 +5309,7 @@ func (x *ShopGroupDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGroupDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopGroupDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ShopGroupDetailReply) GetId() string {
@@ -5068,7 +5363,7 @@ type ShopGroupMultiReply struct {
 
 func (x *ShopGroupMultiReply) Reset() {
 	*x = ShopGroupMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5080,7 +5375,7 @@ func (x *ShopGroupMultiReply) String() string {
 func (*ShopGroupMultiReply) ProtoMessage() {}
 
 func (x *ShopGroupMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5093,7 +5388,7 @@ func (x *ShopGroupMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGroupMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopGroupMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ShopGroupMultiReply) GetData() []*ShopGroupDetailReply {
@@ -5121,7 +5416,7 @@ type ShopGroupListReply struct {
 
 func (x *ShopGroupListReply) Reset() {
 	*x = ShopGroupListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5133,7 +5428,7 @@ func (x *ShopGroupListReply) String() string {
 func (*ShopGroupListReply) ProtoMessage() {}
 
 func (x *ShopGroupListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5146,7 +5441,7 @@ func (x *ShopGroupListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGroupListReply.ProtoReflect.Descriptor instead.
 func (*ShopGroupListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ShopGroupListReply) GetData() []*ShopGroupDetailReply {
@@ -5194,7 +5489,7 @@ type OneShopGroupRequest struct {
 
 func (x *OneShopGroupRequest) Reset() {
 	*x = OneShopGroupRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5206,7 +5501,7 @@ func (x *OneShopGroupRequest) String() string {
 func (*OneShopGroupRequest) ProtoMessage() {}
 
 func (x *OneShopGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5219,7 +5514,7 @@ func (x *OneShopGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopGroupRequest.ProtoReflect.Descriptor instead.
 func (*OneShopGroupRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *OneShopGroupRequest) GetId() string {
@@ -5238,7 +5533,7 @@ type MultiShopGroupRequest struct {
 
 func (x *MultiShopGroupRequest) Reset() {
 	*x = MultiShopGroupRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5250,7 +5545,7 @@ func (x *MultiShopGroupRequest) String() string {
 func (*MultiShopGroupRequest) ProtoMessage() {}
 
 func (x *MultiShopGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5263,7 +5558,7 @@ func (x *MultiShopGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopGroupRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopGroupRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *MultiShopGroupRequest) GetIds() []string {
@@ -5291,7 +5586,7 @@ type ShopGroupItemDetailReply struct {
 
 func (x *ShopGroupItemDetailReply) Reset() {
 	*x = ShopGroupItemDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5303,7 +5598,7 @@ func (x *ShopGroupItemDetailReply) String() string {
 func (*ShopGroupItemDetailReply) ProtoMessage() {}
 
 func (x *ShopGroupItemDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5316,7 +5611,7 @@ func (x *ShopGroupItemDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGroupItemDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopGroupItemDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ShopGroupItemDetailReply) GetId() string {
@@ -5363,7 +5658,7 @@ type ShopGroupItemMultiReply struct {
 
 func (x *ShopGroupItemMultiReply) Reset() {
 	*x = ShopGroupItemMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5375,7 +5670,7 @@ func (x *ShopGroupItemMultiReply) String() string {
 func (*ShopGroupItemMultiReply) ProtoMessage() {}
 
 func (x *ShopGroupItemMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5388,7 +5683,7 @@ func (x *ShopGroupItemMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGroupItemMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopGroupItemMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ShopGroupItemMultiReply) GetData() []*ShopGroupItemDetailReply {
@@ -5416,7 +5711,7 @@ type ShopGroupItemListReply struct {
 
 func (x *ShopGroupItemListReply) Reset() {
 	*x = ShopGroupItemListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5428,7 +5723,7 @@ func (x *ShopGroupItemListReply) String() string {
 func (*ShopGroupItemListReply) ProtoMessage() {}
 
 func (x *ShopGroupItemListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5441,7 +5736,7 @@ func (x *ShopGroupItemListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGroupItemListReply.ProtoReflect.Descriptor instead.
 func (*ShopGroupItemListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ShopGroupItemListReply) GetData() []*ShopGroupItemDetailReply {
@@ -5489,7 +5784,7 @@ type OneShopGroupItemRequest struct {
 
 func (x *OneShopGroupItemRequest) Reset() {
 	*x = OneShopGroupItemRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5501,7 +5796,7 @@ func (x *OneShopGroupItemRequest) String() string {
 func (*OneShopGroupItemRequest) ProtoMessage() {}
 
 func (x *OneShopGroupItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5514,7 +5809,7 @@ func (x *OneShopGroupItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopGroupItemRequest.ProtoReflect.Descriptor instead.
 func (*OneShopGroupItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *OneShopGroupItemRequest) GetId() string {
@@ -5533,7 +5828,7 @@ type MultiShopGroupItemRequest struct {
 
 func (x *MultiShopGroupItemRequest) Reset() {
 	*x = MultiShopGroupItemRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5545,7 +5840,7 @@ func (x *MultiShopGroupItemRequest) String() string {
 func (*MultiShopGroupItemRequest) ProtoMessage() {}
 
 func (x *MultiShopGroupItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5558,7 +5853,7 @@ func (x *MultiShopGroupItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopGroupItemRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopGroupItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *MultiShopGroupItemRequest) GetIds() []string {
@@ -5588,7 +5883,7 @@ type ShopLocationDetailReply struct {
 
 func (x *ShopLocationDetailReply) Reset() {
 	*x = ShopLocationDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5600,7 +5895,7 @@ func (x *ShopLocationDetailReply) String() string {
 func (*ShopLocationDetailReply) ProtoMessage() {}
 
 func (x *ShopLocationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5613,7 +5908,7 @@ func (x *ShopLocationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopLocationDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopLocationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ShopLocationDetailReply) GetId() string {
@@ -5667,7 +5962,7 @@ type ShopLocationMultiReply struct {
 
 func (x *ShopLocationMultiReply) Reset() {
 	*x = ShopLocationMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5679,7 +5974,7 @@ func (x *ShopLocationMultiReply) String() string {
 func (*ShopLocationMultiReply) ProtoMessage() {}
 
 func (x *ShopLocationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5692,7 +5987,7 @@ func (x *ShopLocationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopLocationMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopLocationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ShopLocationMultiReply) GetData() []*ShopLocationDetailReply {
@@ -5720,7 +6015,7 @@ type ShopLocationListReply struct {
 
 func (x *ShopLocationListReply) Reset() {
 	*x = ShopLocationListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[78]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5732,7 +6027,7 @@ func (x *ShopLocationListReply) String() string {
 func (*ShopLocationListReply) ProtoMessage() {}
 
 func (x *ShopLocationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[78]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5745,7 +6040,7 @@ func (x *ShopLocationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopLocationListReply.ProtoReflect.Descriptor instead.
 func (*ShopLocationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ShopLocationListReply) GetData() []*ShopLocationDetailReply {
@@ -5793,7 +6088,7 @@ type OneShopLocationRequest struct {
 
 func (x *OneShopLocationRequest) Reset() {
 	*x = OneShopLocationRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[79]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5805,7 +6100,7 @@ func (x *OneShopLocationRequest) String() string {
 func (*OneShopLocationRequest) ProtoMessage() {}
 
 func (x *OneShopLocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[79]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5818,7 +6113,7 @@ func (x *OneShopLocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopLocationRequest.ProtoReflect.Descriptor instead.
 func (*OneShopLocationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *OneShopLocationRequest) GetId() string {
@@ -5837,7 +6132,7 @@ type MultiShopLocationRequest struct {
 
 func (x *MultiShopLocationRequest) Reset() {
 	*x = MultiShopLocationRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[80]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5849,7 +6144,7 @@ func (x *MultiShopLocationRequest) String() string {
 func (*MultiShopLocationRequest) ProtoMessage() {}
 
 func (x *MultiShopLocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[80]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5862,7 +6157,7 @@ func (x *MultiShopLocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopLocationRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopLocationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *MultiShopLocationRequest) GetIds() []string {
@@ -5890,7 +6185,7 @@ type ShopProductDetailReply struct {
 
 func (x *ShopProductDetailReply) Reset() {
 	*x = ShopProductDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[81]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5902,7 +6197,7 @@ func (x *ShopProductDetailReply) String() string {
 func (*ShopProductDetailReply) ProtoMessage() {}
 
 func (x *ShopProductDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[81]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5915,7 +6210,7 @@ func (x *ShopProductDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopProductDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopProductDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ShopProductDetailReply) GetId() string {
@@ -5962,7 +6257,7 @@ type ShopProductMultiReply struct {
 
 func (x *ShopProductMultiReply) Reset() {
 	*x = ShopProductMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[82]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5974,7 +6269,7 @@ func (x *ShopProductMultiReply) String() string {
 func (*ShopProductMultiReply) ProtoMessage() {}
 
 func (x *ShopProductMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[82]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5987,7 +6282,7 @@ func (x *ShopProductMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopProductMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopProductMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ShopProductMultiReply) GetData() []*ShopProductDetailReply {
@@ -6015,7 +6310,7 @@ type ShopProductListReply struct {
 
 func (x *ShopProductListReply) Reset() {
 	*x = ShopProductListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[83]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6027,7 +6322,7 @@ func (x *ShopProductListReply) String() string {
 func (*ShopProductListReply) ProtoMessage() {}
 
 func (x *ShopProductListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[83]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6040,7 +6335,7 @@ func (x *ShopProductListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopProductListReply.ProtoReflect.Descriptor instead.
 func (*ShopProductListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ShopProductListReply) GetData() []*ShopProductDetailReply {
@@ -6088,7 +6383,7 @@ type OneShopProductRequest struct {
 
 func (x *OneShopProductRequest) Reset() {
 	*x = OneShopProductRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[84]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6100,7 +6395,7 @@ func (x *OneShopProductRequest) String() string {
 func (*OneShopProductRequest) ProtoMessage() {}
 
 func (x *OneShopProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[84]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6113,7 +6408,7 @@ func (x *OneShopProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopProductRequest.ProtoReflect.Descriptor instead.
 func (*OneShopProductRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *OneShopProductRequest) GetId() string {
@@ -6132,7 +6427,7 @@ type MultiShopProductRequest struct {
 
 func (x *MultiShopProductRequest) Reset() {
 	*x = MultiShopProductRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[85]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6144,7 +6439,7 @@ func (x *MultiShopProductRequest) String() string {
 func (*MultiShopProductRequest) ProtoMessage() {}
 
 func (x *MultiShopProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[85]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6157,7 +6452,7 @@ func (x *MultiShopProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopProductRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopProductRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *MultiShopProductRequest) GetIds() []string {
@@ -6185,7 +6480,7 @@ type ShopSellerBindingDetailReply struct {
 
 func (x *ShopSellerBindingDetailReply) Reset() {
 	*x = ShopSellerBindingDetailReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[86]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6197,7 +6492,7 @@ func (x *ShopSellerBindingDetailReply) String() string {
 func (*ShopSellerBindingDetailReply) ProtoMessage() {}
 
 func (x *ShopSellerBindingDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[86]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6210,7 +6505,7 @@ func (x *ShopSellerBindingDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopSellerBindingDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopSellerBindingDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ShopSellerBindingDetailReply) GetId() string {
@@ -6257,7 +6552,7 @@ type ShopSellerBindingMultiReply struct {
 
 func (x *ShopSellerBindingMultiReply) Reset() {
 	*x = ShopSellerBindingMultiReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[87]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6269,7 +6564,7 @@ func (x *ShopSellerBindingMultiReply) String() string {
 func (*ShopSellerBindingMultiReply) ProtoMessage() {}
 
 func (x *ShopSellerBindingMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[87]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6282,7 +6577,7 @@ func (x *ShopSellerBindingMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopSellerBindingMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopSellerBindingMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ShopSellerBindingMultiReply) GetData() []*ShopSellerBindingDetailReply {
@@ -6310,7 +6605,7 @@ type ShopSellerBindingListReply struct {
 
 func (x *ShopSellerBindingListReply) Reset() {
 	*x = ShopSellerBindingListReply{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[88]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6322,7 +6617,7 @@ func (x *ShopSellerBindingListReply) String() string {
 func (*ShopSellerBindingListReply) ProtoMessage() {}
 
 func (x *ShopSellerBindingListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[88]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6335,7 +6630,7 @@ func (x *ShopSellerBindingListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopSellerBindingListReply.ProtoReflect.Descriptor instead.
 func (*ShopSellerBindingListReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ShopSellerBindingListReply) GetData() []*ShopSellerBindingDetailReply {
@@ -6383,7 +6678,7 @@ type OneShopSellerBindingRequest struct {
 
 func (x *OneShopSellerBindingRequest) Reset() {
 	*x = OneShopSellerBindingRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[89]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6395,7 +6690,7 @@ func (x *OneShopSellerBindingRequest) String() string {
 func (*OneShopSellerBindingRequest) ProtoMessage() {}
 
 func (x *OneShopSellerBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[89]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6408,7 +6703,7 @@ func (x *OneShopSellerBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopSellerBindingRequest.ProtoReflect.Descriptor instead.
 func (*OneShopSellerBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *OneShopSellerBindingRequest) GetId() string {
@@ -6427,7 +6722,7 @@ type MultiShopSellerBindingRequest struct {
 
 func (x *MultiShopSellerBindingRequest) Reset() {
 	*x = MultiShopSellerBindingRequest{}
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[90]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6439,7 +6734,7 @@ func (x *MultiShopSellerBindingRequest) String() string {
 func (*MultiShopSellerBindingRequest) ProtoMessage() {}
 
 func (x *MultiShopSellerBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[90]
+	mi := &file_shared_catalog_v1_auto_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6452,7 +6747,7 @@ func (x *MultiShopSellerBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopSellerBindingRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopSellerBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{90}
+	return file_shared_catalog_v1_auto_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *MultiShopSellerBindingRequest) GetIds() []string {
@@ -6871,7 +7166,33 @@ const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\vsaleBlocked\x18\x17 \x01(\bH\x00R\vsaleBlocked\x88\x01\x01\x12'\n" +
 	"\fsaleRevision\x18\x18 \x01(\x03H\x01R\fsaleRevision\x88\x01\x01B\x0e\n" +
 	"\f_saleBlockedB\x0f\n" +
-	"\r_saleRevision\"\x82\x01\n" +
+	"\r_saleRevision\"\xf2\x01\n" +
+	"\x1cPromotionHandoverDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaff\"c\n" +
+	"\x1bPromotionHandoverMultiReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.shared.catalog.PromotionHandoverDetailReplyR\x04data\"\xc8\x01\n" +
+	"\x1aPromotionHandoverListReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.shared.catalog.PromotionHandoverDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"6\n" +
+	"\x1bOnePromotionHandoverRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x1dMultiPromotionHandoverRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x82\x01\n" +
 	"\x0eSKUDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
@@ -7119,7 +7440,7 @@ func file_shared_catalog_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_catalog_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_catalog_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 91)
+var file_shared_catalog_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 96)
 var file_shared_catalog_v1_auto_message_proto_goTypes = []any{
 	(*CategoryDetailReply)(nil),               // 0: api.shared.catalog.CategoryDetailReply
 	(*CategoryMultiReply)(nil),                // 1: api.shared.catalog.CategoryMultiReply
@@ -7167,53 +7488,58 @@ var file_shared_catalog_v1_auto_message_proto_goTypes = []any{
 	(*OneProductVersionRequest)(nil),          // 43: api.shared.catalog.OneProductVersionRequest
 	(*MultiProductVersionRequest)(nil),        // 44: api.shared.catalog.MultiProductVersionRequest
 	(*EditProductVersionMetadataRequest)(nil), // 45: api.shared.catalog.EditProductVersionMetadataRequest
-	(*SKUDetailReply)(nil),                    // 46: api.shared.catalog.SKUDetailReply
-	(*SKUMultiReply)(nil),                     // 47: api.shared.catalog.SKUMultiReply
-	(*SKUListReply)(nil),                      // 48: api.shared.catalog.SKUListReply
-	(*OneSKURequest)(nil),                     // 49: api.shared.catalog.OneSKURequest
-	(*MultiSKURequest)(nil),                   // 50: api.shared.catalog.MultiSKURequest
-	(*SellerPartyDetailReply)(nil),            // 51: api.shared.catalog.SellerPartyDetailReply
-	(*SellerPartyMultiReply)(nil),             // 52: api.shared.catalog.SellerPartyMultiReply
-	(*SellerPartyListReply)(nil),              // 53: api.shared.catalog.SellerPartyListReply
-	(*OneSellerPartyRequest)(nil),             // 54: api.shared.catalog.OneSellerPartyRequest
-	(*MultiSellerPartyRequest)(nil),           // 55: api.shared.catalog.MultiSellerPartyRequest
-	(*ShopDetailReply)(nil),                   // 56: api.shared.catalog.ShopDetailReply
-	(*ShopMultiReply)(nil),                    // 57: api.shared.catalog.ShopMultiReply
-	(*ShopListReply)(nil),                     // 58: api.shared.catalog.ShopListReply
-	(*OneShopRequest)(nil),                    // 59: api.shared.catalog.OneShopRequest
-	(*MultiShopRequest)(nil),                  // 60: api.shared.catalog.MultiShopRequest
-	(*ShopGrantDetailReply)(nil),              // 61: api.shared.catalog.ShopGrantDetailReply
-	(*ShopGrantMultiReply)(nil),               // 62: api.shared.catalog.ShopGrantMultiReply
-	(*ShopGrantListReply)(nil),                // 63: api.shared.catalog.ShopGrantListReply
-	(*OneShopGrantRequest)(nil),               // 64: api.shared.catalog.OneShopGrantRequest
-	(*MultiShopGrantRequest)(nil),             // 65: api.shared.catalog.MultiShopGrantRequest
-	(*ShopGroupDetailReply)(nil),              // 66: api.shared.catalog.ShopGroupDetailReply
-	(*ShopGroupMultiReply)(nil),               // 67: api.shared.catalog.ShopGroupMultiReply
-	(*ShopGroupListReply)(nil),                // 68: api.shared.catalog.ShopGroupListReply
-	(*OneShopGroupRequest)(nil),               // 69: api.shared.catalog.OneShopGroupRequest
-	(*MultiShopGroupRequest)(nil),             // 70: api.shared.catalog.MultiShopGroupRequest
-	(*ShopGroupItemDetailReply)(nil),          // 71: api.shared.catalog.ShopGroupItemDetailReply
-	(*ShopGroupItemMultiReply)(nil),           // 72: api.shared.catalog.ShopGroupItemMultiReply
-	(*ShopGroupItemListReply)(nil),            // 73: api.shared.catalog.ShopGroupItemListReply
-	(*OneShopGroupItemRequest)(nil),           // 74: api.shared.catalog.OneShopGroupItemRequest
-	(*MultiShopGroupItemRequest)(nil),         // 75: api.shared.catalog.MultiShopGroupItemRequest
-	(*ShopLocationDetailReply)(nil),           // 76: api.shared.catalog.ShopLocationDetailReply
-	(*ShopLocationMultiReply)(nil),            // 77: api.shared.catalog.ShopLocationMultiReply
-	(*ShopLocationListReply)(nil),             // 78: api.shared.catalog.ShopLocationListReply
-	(*OneShopLocationRequest)(nil),            // 79: api.shared.catalog.OneShopLocationRequest
-	(*MultiShopLocationRequest)(nil),          // 80: api.shared.catalog.MultiShopLocationRequest
-	(*ShopProductDetailReply)(nil),            // 81: api.shared.catalog.ShopProductDetailReply
-	(*ShopProductMultiReply)(nil),             // 82: api.shared.catalog.ShopProductMultiReply
-	(*ShopProductListReply)(nil),              // 83: api.shared.catalog.ShopProductListReply
-	(*OneShopProductRequest)(nil),             // 84: api.shared.catalog.OneShopProductRequest
-	(*MultiShopProductRequest)(nil),           // 85: api.shared.catalog.MultiShopProductRequest
-	(*ShopSellerBindingDetailReply)(nil),      // 86: api.shared.catalog.ShopSellerBindingDetailReply
-	(*ShopSellerBindingMultiReply)(nil),       // 87: api.shared.catalog.ShopSellerBindingMultiReply
-	(*ShopSellerBindingListReply)(nil),        // 88: api.shared.catalog.ShopSellerBindingListReply
-	(*OneShopSellerBindingRequest)(nil),       // 89: api.shared.catalog.OneShopSellerBindingRequest
-	(*MultiShopSellerBindingRequest)(nil),     // 90: api.shared.catalog.MultiShopSellerBindingRequest
-	(*v1.SortOrder)(nil),                      // 91: api.apicommon.SortOrder
-	(*SubscriptionPlan)(nil),                  // 92: api.shared.catalog.SubscriptionPlan
+	(*PromotionHandoverDetailReply)(nil),      // 46: api.shared.catalog.PromotionHandoverDetailReply
+	(*PromotionHandoverMultiReply)(nil),       // 47: api.shared.catalog.PromotionHandoverMultiReply
+	(*PromotionHandoverListReply)(nil),        // 48: api.shared.catalog.PromotionHandoverListReply
+	(*OnePromotionHandoverRequest)(nil),       // 49: api.shared.catalog.OnePromotionHandoverRequest
+	(*MultiPromotionHandoverRequest)(nil),     // 50: api.shared.catalog.MultiPromotionHandoverRequest
+	(*SKUDetailReply)(nil),                    // 51: api.shared.catalog.SKUDetailReply
+	(*SKUMultiReply)(nil),                     // 52: api.shared.catalog.SKUMultiReply
+	(*SKUListReply)(nil),                      // 53: api.shared.catalog.SKUListReply
+	(*OneSKURequest)(nil),                     // 54: api.shared.catalog.OneSKURequest
+	(*MultiSKURequest)(nil),                   // 55: api.shared.catalog.MultiSKURequest
+	(*SellerPartyDetailReply)(nil),            // 56: api.shared.catalog.SellerPartyDetailReply
+	(*SellerPartyMultiReply)(nil),             // 57: api.shared.catalog.SellerPartyMultiReply
+	(*SellerPartyListReply)(nil),              // 58: api.shared.catalog.SellerPartyListReply
+	(*OneSellerPartyRequest)(nil),             // 59: api.shared.catalog.OneSellerPartyRequest
+	(*MultiSellerPartyRequest)(nil),           // 60: api.shared.catalog.MultiSellerPartyRequest
+	(*ShopDetailReply)(nil),                   // 61: api.shared.catalog.ShopDetailReply
+	(*ShopMultiReply)(nil),                    // 62: api.shared.catalog.ShopMultiReply
+	(*ShopListReply)(nil),                     // 63: api.shared.catalog.ShopListReply
+	(*OneShopRequest)(nil),                    // 64: api.shared.catalog.OneShopRequest
+	(*MultiShopRequest)(nil),                  // 65: api.shared.catalog.MultiShopRequest
+	(*ShopGrantDetailReply)(nil),              // 66: api.shared.catalog.ShopGrantDetailReply
+	(*ShopGrantMultiReply)(nil),               // 67: api.shared.catalog.ShopGrantMultiReply
+	(*ShopGrantListReply)(nil),                // 68: api.shared.catalog.ShopGrantListReply
+	(*OneShopGrantRequest)(nil),               // 69: api.shared.catalog.OneShopGrantRequest
+	(*MultiShopGrantRequest)(nil),             // 70: api.shared.catalog.MultiShopGrantRequest
+	(*ShopGroupDetailReply)(nil),              // 71: api.shared.catalog.ShopGroupDetailReply
+	(*ShopGroupMultiReply)(nil),               // 72: api.shared.catalog.ShopGroupMultiReply
+	(*ShopGroupListReply)(nil),                // 73: api.shared.catalog.ShopGroupListReply
+	(*OneShopGroupRequest)(nil),               // 74: api.shared.catalog.OneShopGroupRequest
+	(*MultiShopGroupRequest)(nil),             // 75: api.shared.catalog.MultiShopGroupRequest
+	(*ShopGroupItemDetailReply)(nil),          // 76: api.shared.catalog.ShopGroupItemDetailReply
+	(*ShopGroupItemMultiReply)(nil),           // 77: api.shared.catalog.ShopGroupItemMultiReply
+	(*ShopGroupItemListReply)(nil),            // 78: api.shared.catalog.ShopGroupItemListReply
+	(*OneShopGroupItemRequest)(nil),           // 79: api.shared.catalog.OneShopGroupItemRequest
+	(*MultiShopGroupItemRequest)(nil),         // 80: api.shared.catalog.MultiShopGroupItemRequest
+	(*ShopLocationDetailReply)(nil),           // 81: api.shared.catalog.ShopLocationDetailReply
+	(*ShopLocationMultiReply)(nil),            // 82: api.shared.catalog.ShopLocationMultiReply
+	(*ShopLocationListReply)(nil),             // 83: api.shared.catalog.ShopLocationListReply
+	(*OneShopLocationRequest)(nil),            // 84: api.shared.catalog.OneShopLocationRequest
+	(*MultiShopLocationRequest)(nil),          // 85: api.shared.catalog.MultiShopLocationRequest
+	(*ShopProductDetailReply)(nil),            // 86: api.shared.catalog.ShopProductDetailReply
+	(*ShopProductMultiReply)(nil),             // 87: api.shared.catalog.ShopProductMultiReply
+	(*ShopProductListReply)(nil),              // 88: api.shared.catalog.ShopProductListReply
+	(*OneShopProductRequest)(nil),             // 89: api.shared.catalog.OneShopProductRequest
+	(*MultiShopProductRequest)(nil),           // 90: api.shared.catalog.MultiShopProductRequest
+	(*ShopSellerBindingDetailReply)(nil),      // 91: api.shared.catalog.ShopSellerBindingDetailReply
+	(*ShopSellerBindingMultiReply)(nil),       // 92: api.shared.catalog.ShopSellerBindingMultiReply
+	(*ShopSellerBindingListReply)(nil),        // 93: api.shared.catalog.ShopSellerBindingListReply
+	(*OneShopSellerBindingRequest)(nil),       // 94: api.shared.catalog.OneShopSellerBindingRequest
+	(*MultiShopSellerBindingRequest)(nil),     // 95: api.shared.catalog.MultiShopSellerBindingRequest
+	(*v1.SortOrder)(nil),                      // 96: api.apicommon.SortOrder
+	(*SubscriptionPlan)(nil),                  // 97: api.shared.catalog.SubscriptionPlan
 }
 var file_shared_catalog_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.catalog.CategoryMultiReply.data:type_name -> api.shared.catalog.CategoryDetailReply
@@ -7222,7 +7548,7 @@ var file_shared_catalog_v1_auto_message_proto_depIdxs = []int32{
 	5,  // 3: api.shared.catalog.CommandReceiptListReply.data:type_name -> api.shared.catalog.CommandReceiptDetailReply
 	10, // 4: api.shared.catalog.ListingMultiReply.data:type_name -> api.shared.catalog.ListingDetailReply
 	10, // 5: api.shared.catalog.ListingListReply.data:type_name -> api.shared.catalog.ListingDetailReply
-	91, // 6: api.shared.catalog.ListListingRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	96, // 6: api.shared.catalog.ListListingRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	16, // 7: api.shared.catalog.LocationMultiReply.data:type_name -> api.shared.catalog.LocationDetailReply
 	16, // 8: api.shared.catalog.LocationListReply.data:type_name -> api.shared.catalog.LocationDetailReply
 	21, // 9: api.shared.catalog.PriceMultiReply.data:type_name -> api.shared.catalog.PriceDetailReply
@@ -7234,36 +7560,38 @@ var file_shared_catalog_v1_auto_message_proto_depIdxs = []int32{
 	40, // 15: api.shared.catalog.ProductRowsItem.publishedVersion:type_name -> api.shared.catalog.ProductVersionRowsItem
 	28, // 16: api.shared.catalog.ProductRowsReply.data:type_name -> api.shared.catalog.ProductRowsItem
 	28, // 17: api.shared.catalog.ProductListReply.data:type_name -> api.shared.catalog.ProductRowsItem
-	92, // 18: api.shared.catalog.ProductDraftInput.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	97, // 18: api.shared.catalog.ProductDraftInput.subscription:type_name -> api.shared.catalog.SubscriptionPlan
 	33, // 19: api.shared.catalog.AddProductDraftRequest.draft:type_name -> api.shared.catalog.ProductDraftInput
 	33, // 20: api.shared.catalog.EditProductDraftRequest.draft:type_name -> api.shared.catalog.ProductDraftInput
-	92, // 21: api.shared.catalog.ProductVersionDetailReply.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	97, // 21: api.shared.catalog.ProductVersionDetailReply.subscription:type_name -> api.shared.catalog.SubscriptionPlan
 	38, // 22: api.shared.catalog.ProductVersionMultiReply.data:type_name -> api.shared.catalog.ProductVersionDetailReply
 	40, // 23: api.shared.catalog.ProductVersionRowsReply.data:type_name -> api.shared.catalog.ProductVersionRowsItem
 	40, // 24: api.shared.catalog.ProductVersionListReply.data:type_name -> api.shared.catalog.ProductVersionRowsItem
-	46, // 25: api.shared.catalog.SKUMultiReply.data:type_name -> api.shared.catalog.SKUDetailReply
-	46, // 26: api.shared.catalog.SKUListReply.data:type_name -> api.shared.catalog.SKUDetailReply
-	51, // 27: api.shared.catalog.SellerPartyMultiReply.data:type_name -> api.shared.catalog.SellerPartyDetailReply
-	51, // 28: api.shared.catalog.SellerPartyListReply.data:type_name -> api.shared.catalog.SellerPartyDetailReply
-	56, // 29: api.shared.catalog.ShopMultiReply.data:type_name -> api.shared.catalog.ShopDetailReply
-	56, // 30: api.shared.catalog.ShopListReply.data:type_name -> api.shared.catalog.ShopDetailReply
-	61, // 31: api.shared.catalog.ShopGrantMultiReply.data:type_name -> api.shared.catalog.ShopGrantDetailReply
-	61, // 32: api.shared.catalog.ShopGrantListReply.data:type_name -> api.shared.catalog.ShopGrantDetailReply
-	66, // 33: api.shared.catalog.ShopGroupMultiReply.data:type_name -> api.shared.catalog.ShopGroupDetailReply
-	66, // 34: api.shared.catalog.ShopGroupListReply.data:type_name -> api.shared.catalog.ShopGroupDetailReply
-	71, // 35: api.shared.catalog.ShopGroupItemMultiReply.data:type_name -> api.shared.catalog.ShopGroupItemDetailReply
-	71, // 36: api.shared.catalog.ShopGroupItemListReply.data:type_name -> api.shared.catalog.ShopGroupItemDetailReply
-	76, // 37: api.shared.catalog.ShopLocationMultiReply.data:type_name -> api.shared.catalog.ShopLocationDetailReply
-	76, // 38: api.shared.catalog.ShopLocationListReply.data:type_name -> api.shared.catalog.ShopLocationDetailReply
-	81, // 39: api.shared.catalog.ShopProductMultiReply.data:type_name -> api.shared.catalog.ShopProductDetailReply
-	81, // 40: api.shared.catalog.ShopProductListReply.data:type_name -> api.shared.catalog.ShopProductDetailReply
-	86, // 41: api.shared.catalog.ShopSellerBindingMultiReply.data:type_name -> api.shared.catalog.ShopSellerBindingDetailReply
-	86, // 42: api.shared.catalog.ShopSellerBindingListReply.data:type_name -> api.shared.catalog.ShopSellerBindingDetailReply
-	43, // [43:43] is the sub-list for method output_type
-	43, // [43:43] is the sub-list for method input_type
-	43, // [43:43] is the sub-list for extension type_name
-	43, // [43:43] is the sub-list for extension extendee
-	0,  // [0:43] is the sub-list for field type_name
+	46, // 25: api.shared.catalog.PromotionHandoverMultiReply.data:type_name -> api.shared.catalog.PromotionHandoverDetailReply
+	46, // 26: api.shared.catalog.PromotionHandoverListReply.data:type_name -> api.shared.catalog.PromotionHandoverDetailReply
+	51, // 27: api.shared.catalog.SKUMultiReply.data:type_name -> api.shared.catalog.SKUDetailReply
+	51, // 28: api.shared.catalog.SKUListReply.data:type_name -> api.shared.catalog.SKUDetailReply
+	56, // 29: api.shared.catalog.SellerPartyMultiReply.data:type_name -> api.shared.catalog.SellerPartyDetailReply
+	56, // 30: api.shared.catalog.SellerPartyListReply.data:type_name -> api.shared.catalog.SellerPartyDetailReply
+	61, // 31: api.shared.catalog.ShopMultiReply.data:type_name -> api.shared.catalog.ShopDetailReply
+	61, // 32: api.shared.catalog.ShopListReply.data:type_name -> api.shared.catalog.ShopDetailReply
+	66, // 33: api.shared.catalog.ShopGrantMultiReply.data:type_name -> api.shared.catalog.ShopGrantDetailReply
+	66, // 34: api.shared.catalog.ShopGrantListReply.data:type_name -> api.shared.catalog.ShopGrantDetailReply
+	71, // 35: api.shared.catalog.ShopGroupMultiReply.data:type_name -> api.shared.catalog.ShopGroupDetailReply
+	71, // 36: api.shared.catalog.ShopGroupListReply.data:type_name -> api.shared.catalog.ShopGroupDetailReply
+	76, // 37: api.shared.catalog.ShopGroupItemMultiReply.data:type_name -> api.shared.catalog.ShopGroupItemDetailReply
+	76, // 38: api.shared.catalog.ShopGroupItemListReply.data:type_name -> api.shared.catalog.ShopGroupItemDetailReply
+	81, // 39: api.shared.catalog.ShopLocationMultiReply.data:type_name -> api.shared.catalog.ShopLocationDetailReply
+	81, // 40: api.shared.catalog.ShopLocationListReply.data:type_name -> api.shared.catalog.ShopLocationDetailReply
+	86, // 41: api.shared.catalog.ShopProductMultiReply.data:type_name -> api.shared.catalog.ShopProductDetailReply
+	86, // 42: api.shared.catalog.ShopProductListReply.data:type_name -> api.shared.catalog.ShopProductDetailReply
+	91, // 43: api.shared.catalog.ShopSellerBindingMultiReply.data:type_name -> api.shared.catalog.ShopSellerBindingDetailReply
+	91, // 44: api.shared.catalog.ShopSellerBindingListReply.data:type_name -> api.shared.catalog.ShopSellerBindingDetailReply
+	45, // [45:45] is the sub-list for method output_type
+	45, // [45:45] is the sub-list for method input_type
+	45, // [45:45] is the sub-list for extension type_name
+	45, // [45:45] is the sub-list for extension extendee
+	0,  // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_shared_catalog_v1_auto_message_proto_init() }
@@ -7293,13 +7621,14 @@ func file_shared_catalog_v1_auto_message_proto_init() {
 	file_shared_catalog_v1_auto_message_proto_msgTypes[76].OneofWrappers = []any{}
 	file_shared_catalog_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
 	file_shared_catalog_v1_auto_message_proto_msgTypes[86].OneofWrappers = []any{}
+	file_shared_catalog_v1_auto_message_proto_msgTypes[91].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_catalog_v1_auto_message_proto_rawDesc), len(file_shared_catalog_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   91,
+			NumMessages:   96,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

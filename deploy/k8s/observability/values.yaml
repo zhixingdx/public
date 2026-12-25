@@ -6,6 +6,14 @@ persistence:
   prometheusMaxSize: 10GB
   warnPercent: 75
   intakeStopPercent: 85
+monitoring:
+  # 仅填写受信内网地址 host:port。默认不抓取外部目标，也不外发告警。
+  alertmanagerTargets: []
+  targets:
+    node: []
+    pvc: []
+    etcd: []
+    audit: []
 resources:
   requests: {cpu: 500m, memory: 2Gi, ephemeral-storage: 512Mi}
   limits: {cpu: "3", memory: 6Gi, ephemeral-storage: 2Gi}

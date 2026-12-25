@@ -1,0 +1,6 @@
+# 仅测试环境按需叠加。7 天前的日志可能在重建时被清除，先确认恢复和复制窗口。
+services:
+  mysql:
+    command: &binlog ["--binlog-expire-logs-seconds=604800"]
+  identity-mysql:
+    command: *binlog

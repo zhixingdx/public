@@ -221,6 +221,15 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-fulfillment', 'read', '/api.shared.fulfillment.SharedFulfillmentManagePlus/GetWorkOrder', '查看工单、服务批次和冻结记录'),
   ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/StartWork', '按工单及件序登记开工'),
   ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/SubmitProof', '提交或更正服务凭证'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/PreparePickup', '按自提工单件序备货'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/RebatchPickup', '重新拆分已备自提批次'),
+  ('shared-fulfillment', 'read', '/api.shared.fulfillment.SharedFulfillmentManagePlus/PreviewPickup', '凭取货码核对自提明细'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/BeginHandover', '发起自提出库和交接'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/RedeemPickup', '确认实物已交接并核销取货码'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/ResolvePickup', '核实自提交接差异'),
+  ('shared-fulfillment', 'read', '/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkReturns', '查看原单退回批次和交接记录'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/RecordReturnVisit', '登记原网点实物退回'),
+  ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/ConfirmReturnArrival', '确认原供货仓实际收货'),
   ('shared-inventory-items', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListStockItems', '按租户查询库存品，无仓库数量'),
   ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SaveStockItem', '登记库存品、修改名称或启停'),
   ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListSupplyOptions', '查找本人可配置供货的店铺网点与销方'),
@@ -828,6 +837,8 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListPrices', '查看历史价表'),
   ('personal-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListAccessibleListings', '浏览可购商品'),
   ('personal-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/DetailAccessibleListing', '查看可购商品详情'),
+  ('personal-catalog', 'read', '/api.shared.cart.SharedCartManagePlus/GetMyCart', '查看本店本人购物车'),
+  ('personal-catalog', 'write', '/api.shared.cart.SharedCartManagePlus/ChangeMyCart', '修改本店本人购物车'),
   ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOffers', '查询可购单位订阅'),
   ('personal-subscription', 'write', '/api.shared.trade.SharedTradeManagePlus/QuoteSubscription', '试算本单位订阅'),
   ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSubscriptionQuote', '查看本人订阅报价'),
@@ -1106,6 +1117,12 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/PrepareTrial', '预览隔离试验'),
   ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/StartTrial', '开始隔离试验'),
   ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetTrial', '查看本人试验'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/PrepareKnowledgeTrial', '预览本人单库检索计划'),
+  ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/StartKnowledgeTrial', '确认并执行一次单库检索'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetKnowledgeTrial', '核对本人检索试跑与对照'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial', '预览检索后生成的范围和费用'),
+  ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/StartGroundedTrial', '确认知识外发并执行一次检索后生成'),
+  ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetGroundedTrial', '核对本人送模证据与同题差异'),
   ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial', '预览真实模型试跑范围与费用'),
   ('shared-ai-runs', 'write', '/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial', '确认并调用一次真实模型'),
   ('shared-ai-runs', 'read', '/api.shared.ai.SharedAiManagePlus/GetReadonlyTrial', '核对本人真实模型试跑状态'),
@@ -1284,6 +1301,8 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('personal-logout', '', '/api.base.user.BaseUserPortalPlus/Logout', '退出本人账号');
 
 DELETE FROM menu_seed WHERE NOT FIND_IN_SET(service,@services);
+-- 选购菜单归目录。未部署购物车时仍保留原有目录入口，不登记购物车操作。
+DELETE FROM action_seed WHERE package='api.shared.cart' AND NOT FIND_IN_SET('shared-cart',@services);
 DELETE a FROM action_seed a LEFT JOIN menu_seed m ON m.name=a.menu WHERE m.name IS NULL;
 
 START TRANSACTION;

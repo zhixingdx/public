@@ -6,6 +6,9 @@ x-server: &server
   platform: linux/amd64
   user: "65532"
   restart: unless-stopped
+  logging: &logging
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
   cap_drop: [ALL]
   environment: &config
     GOMAXPROCS: "2"
@@ -41,6 +44,7 @@ x-bridge: &bridge
 
 services:
   openim-mongo:
+    logging: *logging
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mongo@sha256:1a9a2788f42f574f0f937c9c0c981fe84140a2b6bcb2777d9edcb7896ef19b97
     platform: linux/amd64
     restart: unless-stopped
@@ -60,6 +64,7 @@ services:
       retries: 20
 
   openim-redis:
+    logging: *logging
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
     platform: linux/amd64
     restart: unless-stopped
@@ -67,6 +72,7 @@ services:
     volumes: [redis:/data]
 
   openim-etcd:
+    logging: *logging
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-etcd@sha256:10547c8120e9d954bb992e59cc33466c23321ec284096be87538a431bcc629ff
     platform: linux/amd64
     restart: unless-stopped
@@ -75,6 +81,7 @@ services:
     volumes: [etcd:/volume]
 
   openim-kafka:
+    logging: *logging
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-kafka@sha256:5862db4a63a6dd7d46fd14771b10a1b39e069c2c47f17d8e4640f960720a0ead
     platform: linux/amd64
     restart: unless-stopped
@@ -101,6 +108,7 @@ services:
       retries: 40
 
   openim-minio:
+    logging: *logging
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-04-22T22-12-26Z@sha256:b76e28ad674bf58d312a11c4a60572f0fb243b42203e2a3a267b53b4e68f563e
     platform: linux/amd64
     command: [server, /data]

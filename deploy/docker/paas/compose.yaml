@@ -1,5 +1,11 @@
+# 长期服务和一次性初始化任务都限制容器日志，不影响数据库和对象卷。
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "20m", max-file: "5"}
+
 services:
   mysql:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mysql:8.4.4@sha256:574ea22c342e9f2160b862056ef7fce50979f04d0b9a23662d1ec7b3e16b3e9c
     restart: unless-stopped
@@ -15,11 +21,13 @@ services:
       timeout: 3s
       retries: 60
   redis:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
     restart: unless-stopped
     volumes: [redis:/data]
   engagement-redis:
+    logging: *logging
     profiles: [extended]
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
@@ -28,6 +36,7 @@ services:
     command: [redis-server, --appendonly, "yes", --appendfsync, always, --maxmemory-policy, noeviction]
     healthcheck: {test: [CMD, redis-cli, ping], interval: 2s, timeout: 2s, retries: 30}
   identity-mysql:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mysql:8.4.4@sha256:574ea22c342e9f2160b862056ef7fce50979f04d0b9a23662d1ec7b3e16b3e9c
     restart: unless-stopped
@@ -39,11 +48,13 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-../base/.local}/tenant-identity/init.sql:/docker-entrypoint-initdb.d/00-identity.sql:ro
     healthcheck: *mysql-health
   identity-redis:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
     restart: unless-stopped
     volumes: [identity-redis:/data]
   collector:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-otel-collector:0.166.0@sha256:eb2ba41336360f803f17538beaa916d3797f068a65a65f7efadaa0650be038b3
     restart: unless-stopped
@@ -53,6 +64,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-../base/.local}/collector-tls:/tls:ro
       - ${OIPIVOT_LOCAL_DIR:-../base/.local}/audit-events:/events
   object-store:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-04-22T22-12-26Z@sha256:b76e28ad674bf58d312a11c4a60572f0fb243b42203e2a3a267b53b4e68f563e
     command: [server, /data]
@@ -60,6 +72,7 @@ services:
     volumes: [objects:/data]
     restart: unless-stopped
   object-bucket:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-04-22T22-12-26Z@sha256:b76e28ad674bf58d312a11c4a60572f0fb243b42203e2a3a267b53b4e68f563e
     depends_on: [object-store]
@@ -68,6 +81,14 @@ services:
     command:
       - |
         until mc alias set local http://object-store:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" >/dev/null; do sleep 1; done
+        # 固定镜像由服务端统一清理未完成分片。只读核对，避免改到已有桶或把环境覆盖误认为默认值。
+        api=$$(mc admin config get local api 2>/dev/null || true)
+        case "$$api " in
+          *MINIO_API_STALE_UPLOADS_*) echo "MinIO 分片清理策略需核对，检测到环境变量覆盖" >&2 ;;
+          *" stale_uploads_cleanup_interval=6h "*"stale_uploads_expiry=24h "*)
+            echo "MinIO 未完成分片清理阈值 24h，扫描间隔 6h" ;;
+          *) echo "MinIO 分片清理策略需核对，未读到预期默认值，见 storage-policy.md" >&2 ;;
+        esac
         # 仅初始化新桶。已存在的桶需由所有者按实际路径合并授权和生命周期规则。
         if ! mc stat local/platform-files >/dev/null 2>&1; then
           mc mb local/platform-files
@@ -102,6 +123,7 @@ services:
           mc anonymous set-json /tmp/brand.json local/platform-files
         fi
   temporal:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-auto-setup:1.29.7@sha256:e6177198ce6031f289bf24d80c42bf6b50f19768a8833d043eb74422430b054e
     depends_on: {mysql: {condition: service_healthy}}
@@ -116,12 +138,14 @@ services:
       retries: 5
     restart: unless-stopped
   hydra-migrate:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v25.4.0@sha256:22f9bded0bfba97e2ce26bd19c926376b0c5280d415c3b31531d139d69cc97d1
     depends_on: {mysql: {condition: service_healthy}}
     env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/hydra.env
     command: [migrate, sql, up, --yes, --read-from-env]
   hydra:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v25.4.0@sha256:22f9bded0bfba97e2ce26bd19c926376b0c5280d415c3b31531d139d69cc97d1
     depends_on: {hydra-migrate: {condition: service_completed_successfully}}

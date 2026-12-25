@@ -70,9 +70,40 @@ class MemberContractTest(unittest.TestCase):
                     self.assertEqual(method, allowed[1], path)
                 expected[service, method].add(path)
                 counts[method] += 1
-        self.assertEqual(counts, {"GET": 16, "POST": 216})
-        self.assertEqual(len(expected), 20)
+        # 履约批次查询和延期决定已注册到交易 Portal。校验具体路径，避免总数掩盖错配。
+        for action in ("batches", "extension"):
+            self.assertIn(f"/api/shared/trade/portal/buyer/service/{action}", expected["trade", "POST"])
+        self.assertEqual(counts, {"GET": 16, "POST": 220})
+        self.assertEqual(len(expected), 21)
         return expected, catalog
+
+    def test_cart_is_personal_and_post_only(self):
+        docker = SHARED.parents[1] / "docker"
+        shared = yaml.safe_load((SHARED / "http-routes.yaml").read_text())["cart"]
+        self.assertEqual(set(shared), {"manage", "portal"})
+        for role, port, files in (
+            ("manage", 11120, ["tenant-web/nginx.conf.template", "tenant-web/site.local.conf"]),
+            ("portal", 12120, ["member-web/nginx.conf.template"]),
+        ):
+            paths = ["plus/myCart/change", "plus/myCart/get"]
+            self.assertEqual(shared[role], {"listener": role, "upstreamPrefix": role, "paths": paths})
+            for template in files:
+                nginx = (docker / template).read_text()
+                rules = re.findall(r"^    location (?:~ )?(\^?/api/shared/cart/\S+) \{(.*?)^    \}", nginx, re.M | re.S)
+                self.assertEqual(len(rules), 1, template)
+                route, body = rules[0]
+                self.assertEqual(route, f"^/api/shared/cart/{role}/plus/myCart/(?:change|get)$")
+                self.assertIn("limit_except POST { deny all; }", body)
+                self.assertIn(f"shared-cart:{port};", body)
+                self.assertIn("proxy_pass_request_headers off;", nginx)
+                self.assertNotRegex(nginx.lower(), r"proxy_set_header x-md-global-(staff|member|user)-?id\b")
+                if role == "portal":
+                    self.assertIn("proxy_set_header X-Md-Global-Identity $http_x_md_global_identity;", nginx)
+                elif template.endswith(".template"):
+                    for key in ("tenant", "realm"):
+                        block = nginx.split("map $uri $resource_" + key + " {", 1)[1].split("}", 1)[0]
+                        patterns = re.findall(r"~(\S+) \$http_x_md_global_(?:tenantid|realm);", block)
+                        self.assertTrue(any(re.match(p, "/api/shared/cart/manage/" + paths[0]) for p in patterns))
 
     def test_member_portal_contract(self):
         expected, catalog = self.expected_routes()
@@ -110,6 +141,13 @@ class MemberContractTest(unittest.TestCase):
             seen.add(key)
             self.assertCountEqual(paths, expected[key], key)
             self.assertEqual(value["upstream"]["retries"], 0)
+            if service == "cart":
+                self.assertEqual(key[1], "POST")
+                lua = value["plugins"]["serverless-pre-function"]["functions"][0]
+                self.assertIn('["x-md-global-identity"]=true', lua)
+                self.assertNotRegex(lua.lower(), r"x-md-global-(staff|member|user)-?id")
+                self.assertIn('set_header("X-Md-Global-Tenantid", "acme")', lua)
+                self.assertIn('set_header("X-Md-Global-Realm", "default")', lua)
             if service == "project":
                 self.assertEqual(value["upstream"]["timeout"]["read"], 610)
             self.assertEqual(value["upstream"]["nodes"], [{

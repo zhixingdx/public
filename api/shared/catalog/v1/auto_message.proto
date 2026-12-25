@@ -637,6 +637,47 @@ message EditProductVersionMetadataRequest {
   optional int64 saleRevision = 24;
 }
 
+message PromotionHandoverDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message PromotionHandoverMultiReply {
+  repeated PromotionHandoverDetailReply data = 1;
+}
+
+message PromotionHandoverListReply {
+  // 数据
+  repeated PromotionHandoverDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePromotionHandoverRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPromotionHandoverRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message SKUDetailReply {
   // ID
   string id = 1;

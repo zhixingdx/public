@@ -86,6 +86,9 @@ const (
 	BaseKnowledgePortalPlus_ReleaseReference_FullMethodName        = "/api.base.knowledge.BaseKnowledgePortalPlus/ReleaseReference"
 	BaseKnowledgePortalPlus_SearchKnowledge_FullMethodName         = "/api.base.knowledge.BaseKnowledgePortalPlus/SearchKnowledge"
 	BaseKnowledgePortalPlus_SearchAgentEvidence_FullMethodName     = "/api.base.knowledge.BaseKnowledgePortalPlus/SearchAgentEvidence"
+	BaseKnowledgePortalPlus_PrepareKnowledgeTrial_FullMethodName   = "/api.base.knowledge.BaseKnowledgePortalPlus/PrepareKnowledgeTrial"
+	BaseKnowledgePortalPlus_ExecuteKnowledgeTrial_FullMethodName   = "/api.base.knowledge.BaseKnowledgePortalPlus/ExecuteKnowledgeTrial"
+	BaseKnowledgePortalPlus_CheckTrialEgress_FullMethodName        = "/api.base.knowledge.BaseKnowledgePortalPlus/CheckTrialEgress"
 	BaseKnowledgePortalPlus_ReadKnowledgeNodes_FullMethodName      = "/api.base.knowledge.BaseKnowledgePortalPlus/ReadKnowledgeNodes"
 	BaseKnowledgePortalPlus_GetKnowledgeOutline_FullMethodName     = "/api.base.knowledge.BaseKnowledgePortalPlus/GetKnowledgeOutline"
 	BaseKnowledgePortalPlus_CheckEvidence_FullMethodName           = "/api.base.knowledge.BaseKnowledgePortalPlus/CheckEvidence"
@@ -237,6 +240,12 @@ type BaseKnowledgePortalPlusClient interface {
 	SearchKnowledge(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
 	// 仅 shared-ai 的正式智能体检索。随本轮已授权证据返回分路诊断。
 	SearchAgentEvidence(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*AgentEvidenceReply, error)
+	// 仅内网 gRPC，shared-ai 受托按当前员工身份准备单库词法试跑或复核其可见范围。
+	PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialScope, opts ...grpc.CallOption) (*KnowledgeTrialPlan, error)
+	// 仅内网 gRPC，shared-ai 受托按当前员工身份与已确认范围执行一次真实检索。
+	ExecuteKnowledgeTrial(ctx context.Context, in *ExecuteKnowledgeTrialRequest, opts ...grpc.CallOption) (*KnowledgeTrialReply, error)
+	// 仅内网 gRPC，shared-ai 受托按当前员工身份复核本次有序摘录与接收范围。
+	CheckTrialEgress(ctx context.Context, in *CheckTrialEgressRequest, opts ...grpc.CallOption) (*CheckTrialEgressReply, error)
 	// 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
 	ReadKnowledgeNodes(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-ai按当前授权提取目录。
@@ -929,6 +938,36 @@ func (c *baseKnowledgePortalPlusClient) SearchAgentEvidence(ctx context.Context,
 	return out, nil
 }
 
+func (c *baseKnowledgePortalPlusClient) PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialScope, opts ...grpc.CallOption) (*KnowledgeTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialPlan)
+	err := c.cc.Invoke(ctx, BaseKnowledgePortalPlus_PrepareKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseKnowledgePortalPlusClient) ExecuteKnowledgeTrial(ctx context.Context, in *ExecuteKnowledgeTrialRequest, opts ...grpc.CallOption) (*KnowledgeTrialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialReply)
+	err := c.cc.Invoke(ctx, BaseKnowledgePortalPlus_ExecuteKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseKnowledgePortalPlusClient) CheckTrialEgress(ctx context.Context, in *CheckTrialEgressRequest, opts ...grpc.CallOption) (*CheckTrialEgressReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckTrialEgressReply)
+	err := c.cc.Invoke(ctx, BaseKnowledgePortalPlus_CheckTrialEgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseKnowledgePortalPlusClient) ReadKnowledgeNodes(ctx context.Context, in *ServiceQuery, opts ...grpc.CallOption) (*EvidenceReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvidenceReply)
@@ -1177,6 +1216,12 @@ type BaseKnowledgePortalPlusServer interface {
 	SearchKnowledge(context.Context, *ServiceQuery) (*EvidenceReply, error)
 	// 仅 shared-ai 的正式智能体检索。随本轮已授权证据返回分路诊断。
 	SearchAgentEvidence(context.Context, *ServiceQuery) (*AgentEvidenceReply, error)
+	// 仅内网 gRPC，shared-ai 受托按当前员工身份准备单库词法试跑或复核其可见范围。
+	PrepareKnowledgeTrial(context.Context, *KnowledgeTrialScope) (*KnowledgeTrialPlan, error)
+	// 仅内网 gRPC，shared-ai 受托按当前员工身份与已确认范围执行一次真实检索。
+	ExecuteKnowledgeTrial(context.Context, *ExecuteKnowledgeTrialRequest) (*KnowledgeTrialReply, error)
+	// 仅内网 gRPC，shared-ai 受托按当前员工身份复核本次有序摘录与接收范围。
+	CheckTrialEgress(context.Context, *CheckTrialEgressRequest) (*CheckTrialEgressReply, error)
 	// 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
 	ReadKnowledgeNodes(context.Context, *ServiceQuery) (*EvidenceReply, error)
 	// 仅内网 gRPC，shared-ai按当前授权提取目录。
@@ -1406,6 +1451,15 @@ func (UnimplementedBaseKnowledgePortalPlusServer) SearchKnowledge(context.Contex
 }
 func (UnimplementedBaseKnowledgePortalPlusServer) SearchAgentEvidence(context.Context, *ServiceQuery) (*AgentEvidenceReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchAgentEvidence not implemented")
+}
+func (UnimplementedBaseKnowledgePortalPlusServer) PrepareKnowledgeTrial(context.Context, *KnowledgeTrialScope) (*KnowledgeTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareKnowledgeTrial not implemented")
+}
+func (UnimplementedBaseKnowledgePortalPlusServer) ExecuteKnowledgeTrial(context.Context, *ExecuteKnowledgeTrialRequest) (*KnowledgeTrialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExecuteKnowledgeTrial not implemented")
+}
+func (UnimplementedBaseKnowledgePortalPlusServer) CheckTrialEgress(context.Context, *CheckTrialEgressRequest) (*CheckTrialEgressReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckTrialEgress not implemented")
 }
 func (UnimplementedBaseKnowledgePortalPlusServer) ReadKnowledgeNodes(context.Context, *ServiceQuery) (*EvidenceReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadKnowledgeNodes not implemented")
@@ -2650,6 +2704,60 @@ func _BaseKnowledgePortalPlus_SearchAgentEvidence_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseKnowledgePortalPlus_PrepareKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgeTrialScope)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseKnowledgePortalPlusServer).PrepareKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseKnowledgePortalPlus_PrepareKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseKnowledgePortalPlusServer).PrepareKnowledgeTrial(ctx, req.(*KnowledgeTrialScope))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseKnowledgePortalPlus_ExecuteKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecuteKnowledgeTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseKnowledgePortalPlusServer).ExecuteKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseKnowledgePortalPlus_ExecuteKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseKnowledgePortalPlusServer).ExecuteKnowledgeTrial(ctx, req.(*ExecuteKnowledgeTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseKnowledgePortalPlus_CheckTrialEgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckTrialEgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseKnowledgePortalPlusServer).CheckTrialEgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseKnowledgePortalPlus_CheckTrialEgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseKnowledgePortalPlusServer).CheckTrialEgress(ctx, req.(*CheckTrialEgressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseKnowledgePortalPlus_ReadKnowledgeNodes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ServiceQuery)
 	if err := dec(in); err != nil {
@@ -3118,6 +3226,18 @@ var BaseKnowledgePortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchAgentEvidence",
 			Handler:    _BaseKnowledgePortalPlus_SearchAgentEvidence_Handler,
+		},
+		{
+			MethodName: "PrepareKnowledgeTrial",
+			Handler:    _BaseKnowledgePortalPlus_PrepareKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "ExecuteKnowledgeTrial",
+			Handler:    _BaseKnowledgePortalPlus_ExecuteKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "CheckTrialEgress",
+			Handler:    _BaseKnowledgePortalPlus_CheckTrialEgress_Handler,
 		},
 		{
 			MethodName: "ReadKnowledgeNodes",

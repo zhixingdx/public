@@ -28,6 +28,42 @@ docker compose --env-file .env.local -f compose.yaml up -d --no-deps --force-rec
 
 再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify` 或 `./base/start.sh shared-ai`，`./base/start.sh all` 启动当前部署版本编排的全部后端。租户宿主无参数调用 `./tenant-web/start.sh` 仅快速拉起默认核心依赖与 `tenant-web`；联调扩展或共享业务时可传入 `./tenant-web/start.sh shared-ai shared-facility` 或 `./tenant-web/start.sh --extended`（等价于 `all`），自动初始化对应 MySQL 库账号并拉起所选后端与 `tenant-web`。扩展服务所需的短信、RTC、设备云、支付渠道、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
 
+## 容器和网关日志轮转
+
+Docker 的 HTTPS 入口使用 Nginx。入口、后端、PaaS 及仓库中可选的成员站和 OpenIM 都使用 Docker [json-file 轮转](https://docs.docker.com/engine/logging/drivers/json-file/)。每个容器的标准输出和错误输出共用日志文件，每份 `20m`，最多 5 份，包含当前文件。按容器总数预算，每 50 个容器约需 5 GB，另留突发及元数据空间。外部网关、程序单独写入的文件要分别检查。审计文件继续按原有每份 20 MB、5 份备份轮换。
+
+升级时沿用原项目、环境变量和编排文件，用 `docker compose up -d` 分批重建配置变化的容器，涉及数据库时安排维护窗口。仅重启旧容器不会更新日志配置。若主机使用集中采集的日志驱动，升级前请在部署覆盖文件中用 [`logging: !override`](https://docs.docker.com/reference/compose-file/merge/#replace-value) 替换整个配置（Compose 2.24.4 及以上），保留原采集链路并核对本地缓存上限。
+
+在 `base` 目录检查运行中的平台和租户入口，确认 `max-size` 和 `max-file` 生效。
+
+```sh
+docker compose --env-file .env.local -f compose.yaml -f ../tenant-web/compose.yaml ps -q web tenant-web |
+  while read -r id; do
+    docker inspect --format '{{.Name}} {{.HostConfig.LogConfig.Type}} max-size={{index .HostConfig.LogConfig.Config "max-size"}} max-file={{index .HostConfig.LogConfig.Config "max-file"}}' "$id"
+  done
+```
+
+## 容量巡检
+
+先查[存储策略](storage-policy.md)中的 MySQL 选配、分片回收核验和独立工作盘。默认保留两库现有 binlog 周期。平台可写卷、临时文件和冷备份应分盘或单独设配额。对象卷需另查未完成分片和前缀增量，Redis 启用持久化时为 AOF 重写、快照和失败重试留空间。OpenIM 另查各主题分区的积压和保留配置、MongoDB 与 etcd 卷，不能用容器日志上限估算这些数据。
+
+部署包根目录运行以下只读巡检，源码目录 `deploy/docker` 将 `capacity.py` 换成 `../capacity.py`。按实际项目名、挂载点、已有备份目录替换参数。首次备份前用 `--path` 检查空盘，之后可用 `--backup-dir`。单独执行 `--inventory` 会统计当前 Docker 引擎上的所有项目。
+
+```sh
+python3 capacity.py --project oipivot-base --path . --path /srv/oipivot-work \
+  --backup-dir /mnt/backup/oipivot --min-free-gib 20 --history /var/lib/oipivot/disk.json
+python3 capacity.py --inventory
+```
+
+- 建议每 5～15 分钟运行一次，接入现有监控。70% 提醒，80% 告警，85% 严重，90% 紧急。可用字节低于设定下限也告警。退出码 0 正常或提醒，1 告警，2 采集不全或历史文件异常。遇到 2 也要检查同时输出的告警。按可容忍的处置时间和峰值写入量提高余量下限。
+- 可选 `--history` 只写专用文件，父目录需已存在且限制访问。每个环境使用固定路径和独立文件，避免并发运行。按小时记录最近 7 天的剩余空间及 inode，至少累积 6 小时后按净增长估算 7 天、24 小时内耗尽风险。扩容或断采超过一天会重新积累。突发上传、日志轮换等会影响估算。
+- `--project` 检查运行容器的日志配置、主要存储目录所在文件系统和两库 binlog。共享同一文件系统的数值不可相加。镜像缺少 `df`、底层没有 inode 数据或挂载点与编排不同时，到宿主机和存储侧补查。桌面虚拟机要同时看虚拟盘和宿主盘。
+- `--backup-dir` 按一级子目录中的备份清单检查文件是否齐全，汇总大小、清单年龄和再写一份等量全备的余量。另按备份计划核对最后成功时间，定期在空环境验证校验和及恢复。不要把同一物理盘上的副本当作异地备份。
+
+构建主机可参考[引擎配置](daemon-gc.example.json)合并到现有配置。示例使用 Docker 驱动的 [BuildKit GC](https://docs.docker.com/build/cache/garbage-collection/)，将构建缓存回收目标设为 20 GB。独立 BuildKit 实例在对应 builder 配置。先核对原日志驱动与采集器，再验证合并后的配置并安排维护窗口。回收目标不限制镜像和卷的容量。按 `docker system df -v`、`docker buildx du` 清点，保留在用镜像、回滚版本和待恢复卷。禁止无人值守全局清卷。
+
+发生高水位先核实挂载、写入速度及最大来源，暂停非必要构建、批量导入和新备份，优先扩容或迁移。紧急时限制高写入入口，保护数据库、工作流和审计。不要直接删除数据库文件、binlog、对象、队列或历史备份。处置后复查实际余量、写入及投递恢复情况。
+
 ## 前端运行配置
 
 平台宿主读取 `base/.local/platform-web/env.json`。租户宿主读取 `base/.local/tenant-web/env.json`，并从同目录的 `modules.json` 加载扩展模块。首次启动会创建这两个目录。文件使用可供浏览器读取的 JSON，省略时使用镜像默认配置。修改 `env.json` 后重启对应的 `web` 或 `tenant-web` 容器，再刷新页面。本地 HTTPS 网关按 Compose 服务名路由 API。
@@ -69,6 +105,10 @@ docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps -
 
 审计采集器以 UID 10001 写入和轮换日志。初始化使用本部署固定版本的 Redis 镜像设置审计挂载目录权限，宿主部署账号可读取日志用于冷备份。首次启动、升级旧版可公开写入的目录或跨主机恢复时，需要该镜像已缓存或可拉取。
 
+### 可选购物车
+
+购物车默认关闭，直购和订阅采购无需启用。先按[购物车部署](base/README.md#购物车)接通本项目受控写入的同源账号归档主库，核实真实租户及 IAM、成员服务的来源绑定，准备购物车专用双向证书。普通内网审计写入不能用作账号核验依据。在 `base/.env.local` 填写 `OIPIVOT_CART_ACCOUNTS_ADDR` 并设置 `OIPIVOT_CART_PROFILE=extended`，更新目录与订阅服务后再运行 `./base/start.sh shared-cart`。精简模式不提供购物车。
+
 ### 交易与履约
 
 首次使用独立履约时，先停旧交易入口及 Worker，使用空的交易库与履约库。不要让两版同时写入。履约只向交易开放内网 10118，主 Compose 已为双方挂载各自的证书。目录和支付有其他 gRPC 调用者，启用交易前要先为这些调用者准备客户端证书。未准备好时保持店铺停卖。
@@ -88,7 +128,9 @@ docker compose --env-file base/.env.local -f base/compose.yaml -f base/compose.t
 
 ## 备份与恢复
 
-在部署包目录执行下列命令。备份包含私钥与业务数据，目录应放在仅管理员可读的加密存储。先停止本项目全部容器，保留数据卷。备份工具会拒绝复制仍在使用的卷。
+在部署包目录执行下列命令。备份包含私钥与业务数据，目录应放在仅管理员可读的加密存储。先停止本项目全部容器，保留数据卷。备份工具在估算前后和归档后检查项目停机状态、卷占用、卷清单及创建时间，发现异常就中止。检查无法锁定 Docker，备份结束前请勿重启服务、增删卷或并发部署。
+
+目标父目录须已存在。写入前用打包镜像的 GNU tar 只读估算所有卷的归档字节数，加上未压缩配置及元数据，再预留 10% 或 1 GiB 中较大者。估算失败或空间不足会停止。扫描会延长冷备窗口，期间预留空间仍可能被其他任务占用。每次执行产生独立全备，不自动删除旧备份。
 
 ```sh
 docker compose --env-file base/.env.local -f base/compose.yaml --profile extended stop

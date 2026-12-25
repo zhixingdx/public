@@ -31,7 +31,7 @@ map $uri $upstream_host {
 }
 # 内容门户沿用 Accept-Language 选择发布语言，宿主显式语言仍由服务优先处理。
 map $uri $content_accept_language {
-    ~^/api/shared/(?:catalog|fulfillment|inventory|trade)/manage/ $http_accept_language;
+    ~^/api/shared/(?:cart|catalog|fulfillment|inventory|trade)/manage/ $http_accept_language;
     default "";
     ~^/api/shared/content/portal/ $http_accept_language;
     ~^/api/shared/operations/(?:manage|portal)/announcement/accessible/ $http_accept_language;
@@ -45,7 +45,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|cart|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -57,7 +57,7 @@ map $arg_name $profile_realm {
 map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|cart|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
@@ -422,12 +422,17 @@ server {
         set $service shared-frontend:12101;
         proxy_pass http://$service;
     }
+    location ~ ^/api/shared/cart/manage/plus/myCart/(?:change|get)$ {
+        limit_except POST { deny all; }
+        set $service shared-cart:11120;
+        proxy_pass http://$service;
+    }
     location ~ ^/api/shared/catalog/manage/(?:category/(?:enable|list|save)|listing/(?:accessible/(?:detail|list)|detail|enable|list|price/(?:list|replace)|save)|location/(?:list|save)|product/(?:draft/save|list|publish|version/(?:detail|list|release|stop))|sellerParty/(?:list|review)|shop/(?:create|enable|list|scope/list|grant/(?:list|set)|group/(?:items/set|list|save)|location/(?:bind|list)|product/(?:apply|preview|resume|versions)|seller/(?:bind|list))|subscription/(?:draft/save|plan/list)|uploadCredential)$ {
         limit_except POST { deny all; }
         set $service shared-catalog:11116;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/fulfillment/manage/work/(?:detail|list|shops|start|submit)$ {
+    location ~ ^/api/shared/fulfillment/manage/(?:work/(?:detail|list|shops|start|submit)|pickup/(?:begin|prepare|preview|rebatch|redeem|resolve)|return/(?:arrival|list|visit))$ {
         limit_except POST { deny all; }
         set $service shared-fulfillment:11118;
         proxy_pass http://$service;

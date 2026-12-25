@@ -28,7 +28,9 @@
 {{- $purchase := and (eq $service "subscription") $.Values.subscriptionPurchase.enabled }}
 {{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
+{{- $limits := mustMergeOverwrite (deepCopy ($.Values.resources.limits | default dict)) (dig "resources" "limits" (dict) $item) }}
 {{- $mounts := deepCopy ($item.secretMounts | default dict) }}
+{{- if and $item.tmpSizeLimit (hasKey $mounts "work-tmp") }}{{ fail (printf "%s 的 secretMounts.work-tmp 与临时卷重名" $name) }}{{ end }}
 {{- if eq $service "audit" }}{{ $_ := set $mounts "audit-client" $shared.auditClientSecret }}{{ end }}
 {{- $labels := dict "app.kubernetes.io/instance" $.Release.Name "app.kubernetes.io/name" $name }}
 {{- $targets := list }}
@@ -141,6 +143,10 @@ spec:
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
           resources:
             requests: {{ $requests | toJson }}
+            {{- /* 继续忽略历史 values 中的 CPU 和内存限制。 */}}
+            {{- with pick $limits "ephemeral-storage" }}
+            limits: {{ . | toJson }}
+            {{- end }}
           {{- if or $item.env (has $service (list "user" "tenant" "iam")) }}
           env:
             {{- if has $service (list "user" "tenant" "iam") }}
@@ -177,6 +183,9 @@ spec:
             periodSeconds: 5
             timeoutSeconds: 3
           volumeMounts:
+            {{- with $item.tmpSizeLimit }}
+            - {name: work-tmp, mountPath: /tmp}
+            {{- end }}
             - {name: config, mountPath: /etc/oipivot/{{ $service }}/zz-10-deploy.yaml, subPath: config.yaml, readOnly: true}
             - {name: credentials, mountPath: /etc/oipivot/{{ $service }}/zz-90-secret.yaml, subPath: config.yaml, readOnly: true}
             - {name: credentials, mountPath: /run/base-secret, readOnly: true}
@@ -184,6 +193,9 @@ spec:
             - {name: {{ $vol }}, mountPath: /run/{{ $vol }}, readOnly: true}
             {{- end }}
       volumes:
+        {{- with $item.tmpSizeLimit }}
+        - {name: work-tmp, emptyDir: {sizeLimit: {{ . | quote }}}}
+        {{- end }}
         - {name: config, configMap: {name: {{ $name }}-config}}
         - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
         {{- range $vol, $secret := $mounts }}

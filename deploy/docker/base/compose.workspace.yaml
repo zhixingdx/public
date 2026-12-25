@@ -1,0 +1,31 @@
+# 仅在宿主机准备好独立磁盘、目录配额和 UID 65532 的写权限后叠加。
+x-workspace: &workspace
+  type: bind
+  target: /tmp
+  bind: {create_host_path: false}
+
+services:
+  base-artifact:
+    volumes:
+      - <<: *workspace
+        source: ${OIPIVOT_WORK_DIR:?}/base-artifact
+  base-device:
+    volumes:
+      - <<: *workspace
+        source: ${OIPIVOT_WORK_DIR:?}/base-device
+  base-static:
+    volumes:
+      - <<: *workspace
+        source: ${OIPIVOT_WORK_DIR:?}/base-static
+  base-analysis:
+    volumes:
+      - <<: *workspace
+        source: ${OIPIVOT_WORK_DIR:?}/base-analysis
+  base-knowledge:
+    volumes:
+      - <<: *workspace
+        source: ${OIPIVOT_WORK_DIR:?}/base-knowledge
+  shared-resource:
+    volumes:
+      - <<: *workspace
+        source: ${OIPIVOT_WORK_DIR:?}/shared-resource

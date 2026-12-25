@@ -1,0 +1,168 @@
+rule_files: [volume-rules.yaml]
+evaluation_interval: 1m
+tests:
+  - name: "临界水位、无效分母和缺失的采集"
+    interval: 1m
+    input_series:
+      - series: 'system_filesystem_usage_bytes{mountpoint="/data",state="used"}'
+        values: '86x10'
+      - series: 'system_filesystem_usage_bytes{mountpoint="/data",state="free"}'
+        values: '14x10'
+      - series: 'node_filesystem_files_free{instance="n1",mountpoint="/",fstype="ext4"}'
+        values: '10x10'
+      - series: 'node_filesystem_files{instance="n1",mountpoint="/",fstype="ext4"}'
+        values: '100x10'
+      - series: 'node_filesystem_avail_bytes{fstype="tmpfs"}'
+        values: '0x10'
+      - series: 'node_filesystem_size_bytes{fstype="tmpfs"}'
+        values: '100x10'
+      - series: 'kubelet_volume_stats_available_bytes{persistentvolumeclaim="test"}'
+        values: '20x10'
+      - series: 'kubelet_volume_stats_capacity_bytes{persistentvolumeclaim="test"}'
+        values: '100x10'
+      - series: 'kubelet_volume_stats_inodes_free{persistentvolumeclaim="test"}'
+        values: '0x10'
+      - series: 'kubelet_volume_stats_inodes{persistentvolumeclaim="test"}'
+        values: '0x10'
+      - series: 'etcd_mvcc_db_total_size_in_bytes{instance="e1"}'
+        values: '900x10'
+      - series: 'etcd_server_quota_backend_bytes{instance="e1"}'
+        values: '1000x10'
+      - series: 'otelcol_exporter_queue_size{exporter="otlp_grpc/audit"}'
+        values: '9500x10'
+      - series: 'otelcol_exporter_queue_capacity{exporter="otlp_grpc/audit"}'
+        values: '10000x10'
+      - series: 'otelcol_exporter_send_failed_log_records_total{exporter="otlp_grpc/audit"}'
+        values: '0x7 1x3'
+      - series: 'up{job="oipivot-node",instance="n2"}'
+        values: '1x10'
+      - series: 'up{job="oipivot-pvc",instance="offline"}'
+        values: '0x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ObservabilityIntakeAtRisk
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "观测卷达到 OTLP 摘除水位，请核对采集端和审计队列"}
+      - eval_time: 10m
+        alertname: OIPivotAuditDeliveryFailed
+        exp_alerts:
+          - exp_labels: {severity: critical, exporter: otlp_grpc/audit}
+            exp_annotations: {summary: "审计队列入队失败、投递耗尽或事件被丢弃"}
+    promql_expr_test:
+      - expr: count(ALERTS{alertname="OIPivotStorageCritical",alertstate="firing"})
+        eval_time: 10m
+        exp_samples: [{labels: '{}', value: 3}]
+      - expr: count(ALERTS{alertname="OIPivotStorageFilling",alertstate="firing"})
+        eval_time: 10m
+        exp_samples: [{labels: '{}', value: 4}]
+      - expr: count(ALERTS{alertname="OIPivotStorageTargetUnavailable",alertstate="firing"})
+        eval_time: 10m
+        exp_samples: [{labels: '{}', value: 2}]
+  - name: "连续采集时识别第一笔错误，新接入的历史计数和断采恢复不误报"
+    interval: 1m
+    input_series:
+      - series: 'up{job="oipivot-audit",instance="active"}'
+        values: '1x25'
+      - series: 'oipivot_audit_ctyun_dropped_records_total{job="oipivot-audit",instance="active",reason="event_time_window"}'
+        values: '_x9 1x15'
+      - series: 'oipivot_audit_ctyun_dropped_records_total{job="oipivot-audit",instance="active",reason="previous"}'
+        values: '9x2 stale _x5 9x16'
+      - series: 'otelcol_exporter_enqueue_failed_log_records{job="oipivot-audit",instance="active",exporter="ctyun_lts/audit"}'
+        values: '_x9 2x15'
+      - series: 'otelcol_exporter_send_failed_log_records_total{job="oipivot-audit",instance="active",exporter="otlp_grpc/audit"}'
+        values: '_x9 3x15'
+      - series: 'otelcol_exporter_send_failed_log_records_total{job="oipivot-audit",instance="active",exporter="other"}'
+        values: '_x9 3x15'
+      - series: 'up{job="oipivot-audit",instance="new"}'
+        values: '_x9 1x15'
+      - series: 'oipivot_audit_ctyun_dropped_records{job="oipivot-audit",instance="new"}'
+        values: '_x9 4x15'
+      - series: 'up{job="oipivot-audit",instance="offline"}'
+        values: '1x6 0x2 1x15'
+      - series: 'oipivot_audit_ctyun_dropped_records{job="oipivot-audit",instance="offline"}'
+        values: '_x9 5x15'
+      - series: 'up{job="oipivot-audit",instance="sparse"}'
+        values: '1 _ _ _ _ 1 _ _ _ _ 1 _ _ _ _ 1'
+      - series: 'oipivot_audit_ctyun_dropped_records{job="oipivot-audit",instance="sparse"}'
+        values: '_x9 6x15'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: OIPivotAuditDeliveryFailed
+        exp_alerts:
+          - exp_labels: {severity: critical, job: oipivot-audit, instance: active, reason: event_time_window}
+            exp_annotations: {summary: "审计队列入队失败、投递耗尽或事件被丢弃"}
+          - exp_labels: {severity: critical, job: oipivot-audit, instance: active, exporter: ctyun_lts/audit}
+            exp_annotations: {summary: "审计队列入队失败、投递耗尽或事件被丢弃"}
+          - exp_labels: {severity: critical, job: oipivot-audit, instance: active, exporter: otlp_grpc/audit}
+            exp_annotations: {summary: "审计队列入队失败、投递耗尽或事件被丢弃"}
+      - eval_time: 16m
+        alertname: OIPivotAuditDeliveryFailed
+        exp_alerts: []
+  - name: "同名目标不能跨集群补足缺失指标，摘流告警与 df 的向上取整一致"
+    interval: 1m
+    input_series:
+      - series: 'system_filesystem_usage_bytes{mountpoint="/data",state="used"}'
+        values: '841x10'
+      - series: 'system_filesystem_usage_bytes{mountpoint="/data",state="free"}'
+        values: '159x10'
+      - series: 'up{job="oipivot-etcd",instance="one",cluster="primary"}'
+        values: '1x10'
+      - series: 'up{job="oipivot-etcd",instance="one",cluster="secondary"}'
+        values: '1x10'
+      - series: 'etcd_mvcc_db_total_size_in_bytes{job="oipivot-etcd",instance="one",cluster="primary"}'
+        values: '100x10'
+      - series: 'etcd_server_quota_backend_bytes{job="oipivot-etcd",instance="one",cluster="primary"}'
+        values: '1000x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ObservabilityIntakeAtRisk
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "观测卷达到 OTLP 摘除水位，请核对采集端和审计队列"}
+      - eval_time: 10m
+        alertname: OIPivotStorageTargetUnavailable
+        exp_alerts:
+          - exp_labels: {severity: warning, job: oipivot-etcd, instance: one, cluster: secondary, storage_source: etcd}
+            exp_annotations: {summary: "存储指标目标不可用或未提供有效容量数据"}
+  - name: "稳定数据不预测耗尽，短样本不告警"
+    interval: 1m
+    input_series:
+      - series: 'system_filesystem_usage_bytes{mountpoint="/data",state="used"}'
+        values: '2300x1440'
+      - series: 'node_filesystem_avail_bytes{instance="stable"}'
+        values: '9500x1440'
+      - series: 'node_filesystem_size_bytes{instance="stable"}'
+        values: '10000x1440'
+      - series: 'node_filesystem_avail_bytes{instance="slow"}'
+        values: '9000-1x1440'
+      - series: 'node_filesystem_size_bytes{instance="slow"}'
+        values: '10000x1440'
+      - series: 'kubelet_volume_stats_inodes_free{persistentvolumeclaim="fast"}'
+        values: '9000-4x1440'
+      - series: 'kubelet_volume_stats_inodes{persistentvolumeclaim="fast"}'
+        values: '10000x1440'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ObservabilityVolumeMetricsMissing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "缺少观测卷容量指标"}
+      - eval_time: 10m
+        alertname: ObservabilityIntakeAtRisk
+        exp_alerts: []
+      - eval_time: 1h
+        alertname: OIPivotStorageExhaustionWithin24h
+        exp_alerts: []
+      - eval_time: 24h
+        alertname: OIPivotStorageExhaustionWithin24h
+        exp_alerts:
+          - exp_labels: {severity: critical, persistentvolumeclaim: fast, storage_unit: inodes, storage_source: pvc}
+            exp_annotations: {summary: "按近 6 小时趋势预计 24 小时内耗尽"}
+      - eval_time: 24h
+        alertname: OIPivotStorageExhaustionWithin7d
+        exp_alerts:
+          - exp_labels: {severity: warning, persistentvolumeclaim: fast, storage_unit: inodes, storage_source: pvc}
+            exp_annotations: {summary: "按近 24 小时趋势预计 7 天内耗尽"}
+          - exp_labels: {severity: warning, instance: slow, storage_unit: bytes, storage_source: node}
+            exp_annotations: {summary: "按近 24 小时趋势预计 7 天内耗尽"}

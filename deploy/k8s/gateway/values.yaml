@@ -19,12 +19,19 @@ apisix:
   service:
     type: NodePort
   resources:
-    requests: {cpu: 100m, memory: 256Mi}
-    limits: {cpu: "2", memory: 1Gi}
+    # 每个副本为日志、缓存和请求临时文件预留空间，按真实并发与节点容量调整。
+    requests: {cpu: 100m, memory: 256Mi, ephemeral-storage: 256Mi}
+    limits: {cpu: "2", memory: 1Gi, ephemeral-storage: 4Gi}
   apisix:
     enableServerTokens: false
     nginx:
       logs:
+        # 交给节点 kubelet 轮转容器日志。四层访问日志默认关闭，启用时也走标准输出。
+        accessLog: /dev/stdout
+        errorLog: /dev/stderr
+        stream:
+          enableAccessLog: false
+          accessLog: /dev/stdout
         # 授权回调先经过网关。只记录请求方法与路径，排除查询串、上游 URI 和 Referer。
         accessLogFormat: '$remote_addr [$time_local] $host "$request_method $uri $server_protocol" $status $body_bytes_sent $request_time $upstream_addr $upstream_status $upstream_response_time'
     # 公网入口的 HTTPS 端口；redirect 插件需使用对外端口。

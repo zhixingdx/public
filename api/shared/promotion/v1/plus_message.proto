@@ -1,0 +1,230 @@
+syntax = "proto3";
+
+package api.shared.promotion;
+
+option go_package = "github.com/zhixingdx/public/api/shared/promotion/v1;promotion";
+option java_multiple_files = true;
+option java_package = "api.shared.promotion";
+
+import "buf/validate/validate.proto";
+
+// 目录经营权按店和网点生效，不由客户端指定租户或员工。
+message ListPromotionShopsRequest {
+  string shopID = 1;
+  string cursor = 2;
+  int32 pageSize = 3;
+}
+
+message PromotionShop {
+  string shopID = 1;
+  string name = 2;
+  bool allLocations = 3;
+  bool enabled = 4;
+  bool active = 5;
+  string sellerPartyID = 6;
+  string sellerName = 7;
+  string sellerBindingID = 8;
+  int64 bindingRevision = 9;
+  int64 partyRevision = 10;
+  int64 revision = 11;
+  int64 promotionRevision = 12;
+  string pendingID = 13;
+  int64 validUntil = 14;
+}
+
+message PromotionShopPage {
+  repeated PromotionShop data = 1;
+  string nextCursor = 2;
+}
+
+message ListPromotionChoicesRequest {
+  string shopID = 1;
+  string deliveryMethod = 2;
+  string locationID = 3;
+  string choices = 4;
+  int32 pageSize = 5;
+  string cursor = 6;
+}
+message ListingChoice {
+  string productID = 1;
+  string title = 2;
+  string skuID = 3;
+  string skuCode = 4;
+}
+message LocationChoice {
+  string locationID = 1;
+  string name = 2;
+}
+message PromotionChoices {
+  repeated ListingChoice listings = 1;
+  repeated LocationChoice locations = 2;
+  string nextCursor = 3;
+}
+
+// 指定款或规格采用并集。全店不能同时指定编号。同一规则内不同门店可有各自的范围。
+message ShopTarget {
+  string shopID = 1;
+  repeated string locationIDs = 2 [(buf.validate.field).repeated = {max_items: 20, unique: true}];
+  bool allProducts = 3;
+  repeated string productIDs = 4 [(buf.validate.field).repeated = {max_items: 100, unique: true}];
+  repeated string skuIDs = 5 [(buf.validate.field).repeated = {max_items: 100, unique: true}];
+}
+
+// 区间含起点不含终点，业务时间为 Unix 秒。金额为人民币分，折率为折后应付的万分数。
+message CampaignRule {
+  string title = 1;
+  string description = 2;
+  string deliveryMethod = 3;
+  repeated ShopTarget targets = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 20}];
+  bool members = 5;
+  repeated string identityCodes = 6 [(buf.validate.field).repeated = {max_items: 32, unique: true}];
+  bool procurement = 7;
+  repeated string buyerTenantIDs = 8 [(buf.validate.field).repeated = {max_items: 100, unique: true}];
+  int64 threshold = 9;
+  int64 amount = 10;
+  int32 payRate = 11;
+  int64 cap = 12;
+  bool combinable = 13;
+  int64 startsAt = 14;
+  int64 endsAt = 15;
+  int64 claimStartsAt = 16;
+  int64 claimEndsAt = 17;
+  string timeZone = 18;
+  int64 issueLimit = 19;
+  int64 perMemberLimit = 20;
+  int64 perBuyerLimit = 21;
+  int64 useLimit = 22;
+}
+
+// 归属店、触发方式和编码在创建后固定。空归属店须调用租户共享活动入口。
+message SaveCampaignRequest {
+  string commandID = 1;
+  string campaignID = 2;
+  int64 expectedRevision = 3;
+  string ownerShopID = 4;
+  string code = 5;
+  string trigger = 6;
+  CampaignRule rule = 7 [(buf.validate.field).required = true];
+}
+
+message CampaignRequest {
+  string campaignID = 1;
+  string versionID = 2;
+}
+
+message CampaignPageRequest {
+  string ownerShopID = 1;
+  string cursor = 2;
+  int32 pageSize = 3;
+}
+
+message CampaignSummary {
+  string campaignID = 1;
+  string ownerShopID = 2;
+  string code = 3;
+  string trigger = 4;
+  string state = 5;
+  int64 revision = 6;
+  string draftVersionID = 7;
+  string publishedVersionID = 8;
+  string title = 9;
+}
+
+message CampaignPage {
+  repeated CampaignSummary data = 1;
+  string nextCursor = 2;
+}
+
+message CampaignDetails {
+  CampaignSummary campaign = 1;
+  string versionID = 2;
+  int64 revision = 3;
+  CampaignRule rule = 4;
+  string termsHash = 5;
+  bool published = 6;
+  int64 publishedAt = 7;
+}
+
+message CampaignBudget {
+  string campaignID = 1;
+  int64 revision = 2;
+  int64 limitAmount = 3;
+  int64 guaranteed = 4;
+  int64 held = 5;
+  int64 redeemed = 6;
+  int64 retained = 7;
+  int64 available = 8;
+  int64 issued = 9;
+  int64 reservedUses = 10;
+  int64 netUses = 11;
+}
+
+message AdjustBudgetRequest {
+  string commandID = 1;
+  string campaignID = 2;
+  int64 expectedRevision = 3;
+  int64 expectedBudgetRevision = 4;
+  int64 limitAmount = 5;
+  string reason = 6;
+}
+
+// 预览必须与最终发布逐店同版。承接其他主体存量责任另行办理。
+message SellerConsent {
+  string shopID = 1;
+  string sellerPartyID = 2;
+  string sellerBindingID = 3;
+  int64 bindingRevision = 4;
+  int64 partyRevision = 5;
+  int64 promotionRevision = 6;
+}
+
+message CampaignPreview {
+  CampaignDetails draft = 1;
+  CampaignBudget budget = 2;
+  repeated PromotionShop shops = 3;
+  int64 guaranteedPerCoupon = 4;
+  int64 remainingCoupons = 5;
+  int64 checkedAt = 6;
+}
+
+message PublishCampaignRequest {
+  string commandID = 1;
+  string campaignID = 2;
+  int64 expectedRevision = 3;
+  string draftVersionID = 4;
+  string termsHash = 5;
+  int64 expectedBudgetRevision = 6;
+  // 经办人逐店明确接受对应版本、销方与折让责任，缺一项拒绝发布。
+  repeated SellerConsent consents = 7 [(buf.validate.field).repeated = {min_items: 1, max_items: 20}];
+}
+
+message ControlCampaignRequest {
+  string commandID = 1;
+  string campaignID = 2;
+  int64 expectedRevision = 3;
+  string reason = 4;
+}
+
+message CampaignReceipt {
+  string campaignID = 1;
+  int64 revision = 2;
+  string versionID = 3;
+  string termsHash = 4;
+  int64 budgetRevision = 5;
+  string state = 6;
+}
+
+message EnableShopPromotionRequest {
+  string shopID = 1;
+  string commandID = 2;
+  int64 expectedRevision = 3;
+  int64 expectedPromotionRevision = 4;
+  string sellerBindingID = 5;
+  int64 bindingRevision = 6;
+}
+message PromotionShopReceipt {
+  string shopID = 1;
+  int64 revision = 2;
+  int64 promotionRevision = 3;
+  string pendingID = 4;
+}

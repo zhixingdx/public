@@ -23,6 +23,7 @@ const (
 	BaseAuditPortalPlus_ConfirmSoftDelete_FullMethodName     = "/api.base.audit.BaseAuditPortalPlus/ConfirmSoftDelete"
 	BaseAuditPortalPlus_ConfirmArchiveRestore_FullMethodName = "/api.base.audit.BaseAuditPortalPlus/ConfirmArchiveRestore"
 	BaseAuditPortalPlus_GetPayload_FullMethodName            = "/api.base.audit.BaseAuditPortalPlus/GetPayload"
+	BaseAuditPortalPlus_ResolveAccountState_FullMethodName   = "/api.base.audit.BaseAuditPortalPlus/ResolveAccountState"
 	BaseAuditPortalPlus_QueryRecords_FullMethodName          = "/api.base.audit.BaseAuditPortalPlus/QueryRecords"
 	BaseAuditPortalPlus_ReadPayload_FullMethodName           = "/api.base.audit.BaseAuditPortalPlus/ReadPayload"
 )
@@ -39,6 +40,8 @@ type BaseAuditPortalPlusClient interface {
 	ConfirmArchiveRestore(ctx context.Context, in *ConfirmArchiveRestoreRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
 	// 仅内部RPC按租户读取并留存访问证据。
 	GetPayload(ctx context.Context, in *GetPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
+	// 只向获权证书提供账号永久归档确认状态，无 HTTP 入口。
+	ResolveAccountState(ctx context.Context, in *ResolveAccountStateRequest, opts ...grpc.CallOption) (*ResolveAccountStateReply, error)
 	// 只允许租户HTTP索引查询。
 	QueryRecords(ctx context.Context, in *PortalQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error)
 	// 校验租户员工操作权限并记录访问结果后回读审计正文。
@@ -93,6 +96,16 @@ func (c *baseAuditPortalPlusClient) GetPayload(ctx context.Context, in *GetPaylo
 	return out, nil
 }
 
+func (c *baseAuditPortalPlusClient) ResolveAccountState(ctx context.Context, in *ResolveAccountStateRequest, opts ...grpc.CallOption) (*ResolveAccountStateReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveAccountStateReply)
+	err := c.cc.Invoke(ctx, BaseAuditPortalPlus_ResolveAccountState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseAuditPortalPlusClient) QueryRecords(ctx context.Context, in *PortalQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(QueryRecordsReply)
@@ -125,6 +138,8 @@ type BaseAuditPortalPlusServer interface {
 	ConfirmArchiveRestore(context.Context, *ConfirmArchiveRestoreRequest) (*AppendRecordsReply, error)
 	// 仅内部RPC按租户读取并留存访问证据。
 	GetPayload(context.Context, *GetPayloadRequest) (*PayloadReply, error)
+	// 只向获权证书提供账号永久归档确认状态，无 HTTP 入口。
+	ResolveAccountState(context.Context, *ResolveAccountStateRequest) (*ResolveAccountStateReply, error)
 	// 只允许租户HTTP索引查询。
 	QueryRecords(context.Context, *PortalQueryRecordsRequest) (*QueryRecordsReply, error)
 	// 校验租户员工操作权限并记录访问结果后回读审计正文。
@@ -150,6 +165,9 @@ func (UnimplementedBaseAuditPortalPlusServer) ConfirmArchiveRestore(context.Cont
 }
 func (UnimplementedBaseAuditPortalPlusServer) GetPayload(context.Context, *GetPayloadRequest) (*PayloadReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPayload not implemented")
+}
+func (UnimplementedBaseAuditPortalPlusServer) ResolveAccountState(context.Context, *ResolveAccountStateRequest) (*ResolveAccountStateReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveAccountState not implemented")
 }
 func (UnimplementedBaseAuditPortalPlusServer) QueryRecords(context.Context, *PortalQueryRecordsRequest) (*QueryRecordsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryRecords not implemented")
@@ -250,6 +268,24 @@ func _BaseAuditPortalPlus_GetPayload_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseAuditPortalPlus_ResolveAccountState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveAccountStateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseAuditPortalPlusServer).ResolveAccountState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseAuditPortalPlus_ResolveAccountState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseAuditPortalPlusServer).ResolveAccountState(ctx, req.(*ResolveAccountStateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseAuditPortalPlus_QueryRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(PortalQueryRecordsRequest)
 	if err := dec(in); err != nil {
@@ -308,6 +344,10 @@ var BaseAuditPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPayload",
 			Handler:    _BaseAuditPortalPlus_GetPayload_Handler,
+		},
+		{
+			MethodName: "ResolveAccountState",
+			Handler:    _BaseAuditPortalPlus_ResolveAccountState_Handler,
 		},
 		{
 			MethodName: "QueryRecords",

@@ -30,6 +30,8 @@ const (
 	SharedCatalogManagePlus_CheckShopFinance_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/CheckShopFinance"
 	SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/ResolveCollectionSeller"
 	SharedCatalogManagePlus_ResolveOperatingScope_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOperatingScope"
+	SharedCatalogManagePlus_InspectPromotionTargets_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/InspectPromotionTargets"
+	SharedCatalogManagePlus_PromotionShopCommand_FullMethodName          = "/api.shared.catalog.SharedCatalogManagePlus/PromotionShopCommand"
 	SharedCatalogManagePlus_ResolveStockSupply_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/ResolveStockSupply"
 	SharedCatalogManagePlus_SetShopEnabled_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
 	SharedCatalogManagePlus_SaveCategory_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
@@ -52,6 +54,7 @@ const (
 	SharedCatalogManagePlus_DetailAccessibleListing_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/DetailAccessibleListing"
 	SharedCatalogManagePlus_ListVisibleSubscriptionOffers_FullMethodName = "/api.shared.catalog.SharedCatalogManagePlus/ListVisibleSubscriptionOffers"
 	SharedCatalogManagePlus_ResolveSubscriptionOffer_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/ResolveSubscriptionOffer"
+	SharedCatalogManagePlus_InspectSelections_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/InspectSelections"
 	SharedCatalogManagePlus_ResolveOffers_FullMethodName                 = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOffers"
 	SharedCatalogManagePlus_ReviewSellerParty_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/ReviewSellerParty"
 	SharedCatalogManagePlus_BindShopSeller_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/BindShopSeller"
@@ -94,8 +97,12 @@ type SharedCatalogManagePlusClient interface {
 	CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error)
 	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error)
-	// 内网按动作核验库存或履约的店铺、销方和执行点范围，两类调用方不能互用
+	// 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
 	ResolveOperatingScope(ctx context.Context, in *OperatingScopeRequest, opts ...grpc.CallOption) (*OperatingScopeReply, error)
+	// 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
+	InspectPromotionTargets(ctx context.Context, in *InspectPromotionTargetsRequest, opts ...grpc.CallOption) (*InspectPromotionTargetsReply, error)
+	// 仅限 shared-promotion 核实员工授权后启用营销、登记或处理销方切换
+	PromotionShopCommand(ctx context.Context, in *PromotionShopCommandRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
 	ResolveStockSupply(ctx context.Context, in *StockSupplyRequest, opts ...grpc.CallOption) (*StockSupplyReply, error)
 	// 启用或停用店铺
@@ -140,6 +147,8 @@ type SharedCatalogManagePlusClient interface {
 	ListVisibleSubscriptionOffers(ctx context.Context, in *ListVisibleSubscriptionOffersRequest, opts ...grpc.CallOption) (*SubscriptionOfferPage, error)
 	// 仅限内网 shared-trade 按受信员工身份和唯一上架项核对单位套餐
 	ResolveSubscriptionOffer(ctx context.Context, in *ResolveSubscriptionOfferRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error)
+	// 仅限内网 shared-cart 检查本店购买意向，不提供报价或资源承诺
+	InspectSelections(ctx context.Context, in *InspectSelectionsRequest, opts ...grpc.CallOption) (*InspectSelectionsReply, error)
 	// 仅限内网 shared-trade 按受信买方身份批量核价
 	ResolveOffers(ctx context.Context, in *ResolveOffersRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error)
 	// 核准或停用租户销售主体
@@ -280,6 +289,26 @@ func (c *sharedCatalogManagePlusClient) ResolveOperatingScope(ctx context.Contex
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperatingScopeReply)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResolveOperatingScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) InspectPromotionTargets(ctx context.Context, in *InspectPromotionTargetsRequest, opts ...grpc.CallOption) (*InspectPromotionTargetsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InspectPromotionTargetsReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_InspectPromotionTargets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) PromotionShopCommand(ctx context.Context, in *PromotionShopCommandRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_PromotionShopCommand_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -506,6 +535,16 @@ func (c *sharedCatalogManagePlusClient) ResolveSubscriptionOffer(ctx context.Con
 	return out, nil
 }
 
+func (c *sharedCatalogManagePlusClient) InspectSelections(ctx context.Context, in *InspectSelectionsRequest, opts ...grpc.CallOption) (*InspectSelectionsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InspectSelectionsReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_InspectSelections_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedCatalogManagePlusClient) ResolveOffers(ctx context.Context, in *ResolveOffersRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResolveOffersReply)
@@ -708,8 +747,12 @@ type SharedCatalogManagePlusServer interface {
 	CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error)
 	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error)
-	// 内网按动作核验库存或履约的店铺、销方和执行点范围，两类调用方不能互用
+	// 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
 	ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error)
+	// 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
+	InspectPromotionTargets(context.Context, *InspectPromotionTargetsRequest) (*InspectPromotionTargetsReply, error)
+	// 仅限 shared-promotion 核实员工授权后启用营销、登记或处理销方切换
+	PromotionShopCommand(context.Context, *PromotionShopCommandRequest) (*CommandResult, error)
 	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
 	ResolveStockSupply(context.Context, *StockSupplyRequest) (*StockSupplyReply, error)
 	// 启用或停用店铺
@@ -754,6 +797,8 @@ type SharedCatalogManagePlusServer interface {
 	ListVisibleSubscriptionOffers(context.Context, *ListVisibleSubscriptionOffersRequest) (*SubscriptionOfferPage, error)
 	// 仅限内网 shared-trade 按受信员工身份和唯一上架项核对单位套餐
 	ResolveSubscriptionOffer(context.Context, *ResolveSubscriptionOfferRequest) (*ResolveOffersReply, error)
+	// 仅限内网 shared-cart 检查本店购买意向，不提供报价或资源承诺
+	InspectSelections(context.Context, *InspectSelectionsRequest) (*InspectSelectionsReply, error)
 	// 仅限内网 shared-trade 按受信买方身份批量核价
 	ResolveOffers(context.Context, *ResolveOffersRequest) (*ResolveOffersReply, error)
 	// 核准或停用租户销售主体
@@ -830,6 +875,12 @@ func (UnimplementedSharedCatalogManagePlusServer) ResolveCollectionSeller(contex
 func (UnimplementedSharedCatalogManagePlusServer) ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveOperatingScope not implemented")
 }
+func (UnimplementedSharedCatalogManagePlusServer) InspectPromotionTargets(context.Context, *InspectPromotionTargetsRequest) (*InspectPromotionTargetsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectPromotionTargets not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) PromotionShopCommand(context.Context, *PromotionShopCommandRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method PromotionShopCommand not implemented")
+}
 func (UnimplementedSharedCatalogManagePlusServer) ResolveStockSupply(context.Context, *StockSupplyRequest) (*StockSupplyReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveStockSupply not implemented")
 }
@@ -895,6 +946,9 @@ func (UnimplementedSharedCatalogManagePlusServer) ListVisibleSubscriptionOffers(
 }
 func (UnimplementedSharedCatalogManagePlusServer) ResolveSubscriptionOffer(context.Context, *ResolveSubscriptionOfferRequest) (*ResolveOffersReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveSubscriptionOffer not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) InspectSelections(context.Context, *InspectSelectionsRequest) (*InspectSelectionsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectSelections not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) ResolveOffers(context.Context, *ResolveOffersRequest) (*ResolveOffersReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveOffers not implemented")
@@ -1148,6 +1202,42 @@ func _SharedCatalogManagePlus_ResolveOperatingScope_Handler(srv interface{}, ctx
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).ResolveOperatingScope(ctx, req.(*OperatingScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_InspectPromotionTargets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectPromotionTargetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).InspectPromotionTargets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_InspectPromotionTargets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).InspectPromotionTargets(ctx, req.(*InspectPromotionTargetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_PromotionShopCommand_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PromotionShopCommandRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).PromotionShopCommand(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_PromotionShopCommand_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).PromotionShopCommand(ctx, req.(*PromotionShopCommandRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1548,6 +1638,24 @@ func _SharedCatalogManagePlus_ResolveSubscriptionOffer_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCatalogManagePlus_InspectSelections_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectSelectionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).InspectSelections(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_InspectSelections_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).InspectSelections(ctx, req.(*InspectSelectionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedCatalogManagePlus_ResolveOffers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResolveOffersRequest)
 	if err := dec(in); err != nil {
@@ -1920,6 +2028,14 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedCatalogManagePlus_ResolveOperatingScope_Handler,
 		},
 		{
+			MethodName: "InspectPromotionTargets",
+			Handler:    _SharedCatalogManagePlus_InspectPromotionTargets_Handler,
+		},
+		{
+			MethodName: "PromotionShopCommand",
+			Handler:    _SharedCatalogManagePlus_PromotionShopCommand_Handler,
+		},
+		{
 			MethodName: "ResolveStockSupply",
 			Handler:    _SharedCatalogManagePlus_ResolveStockSupply_Handler,
 		},
@@ -2006,6 +2122,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveSubscriptionOffer",
 			Handler:    _SharedCatalogManagePlus_ResolveSubscriptionOffer_Handler,
+		},
+		{
+			MethodName: "InspectSelections",
+			Handler:    _SharedCatalogManagePlus_InspectSelections_Handler,
 		},
 		{
 			MethodName: "ResolveOffers",

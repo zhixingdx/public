@@ -1,2 +1,3 @@
+workflow: {hostPort: "temporal:7233", namespace: default}
 services:
   base-safe: "base-safe:10003"

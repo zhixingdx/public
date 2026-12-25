@@ -44,4 +44,5 @@ services:
               - {name: base-user-account, level: menu, service: base-user, title: 账号安全, parent_id: app-personal, root_id: app-personal, path: /workspace/account, sort: 10, switch: true}
               - {name: personal-agents, level: menu, service: shared-ai, title: 智能体广场, parent_id: app-personal, root_id: app-personal, path: /workspace/agents, sort: 14, switch: true}
               - {name: personal-approval, level: menu, service: shared-approval, title: 审批中心, parent_id: app-personal, root_id: app-personal, path: /workspace/audit, sort: 15, switch: true}
+              - {name: personal-catalog, level: menu, service: shared-catalog, title: 选购商品, parent_id: app-personal, root_id: app-personal, path: /workspace/catalog, sort: 18, switch: true}
               - {name: personal-subscription, level: menu, service: shared-trade, title: 订阅采购, parent_id: app-personal, root_id: app-personal, path: /workspace/subscription, sort: 20, switch: true}

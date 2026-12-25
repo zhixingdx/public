@@ -18,6 +18,10 @@ memberSite:
   realm: "" # 该单位所属的渠道。
 nginx:
   image: ""
+  tmpSizeLimit: 128Mi
+  resources:
+    requests: {cpu: 10m, memory: 16Mi, ephemeral-storage: 64Mi}
+    limits: {cpu: 250m, memory: 96Mi, ephemeral-storage: 512Mi}
   # 切换到 S3 时可暂留已有工作负载，验证后设为 false。
   keepWarm: false
   # 可选的浏览器公开配置，挂载为站点 /env.json。

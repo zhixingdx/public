@@ -65,8 +65,8 @@ def prepare_trade_tls(root):
     }, "Trade")
 
 
-def prepare_catalog_clients(root, *, fulfillment=False):
-    """库存和履约访问目录各自签发，不扩展支付的信任范围。"""
+def prepare_catalog_clients(root, *, fulfillment=False, cart=None):
+    """库存、履约、购物车访问目录各自签发，不扩展支付的信任范围。"""
     directory = root / "commerce-tls"
     clients = [directory / "inventory-client-tls"]
     prepare_identities(directory, {
@@ -79,6 +79,13 @@ def prepare_catalog_clients(root, *, fulfillment=False):
             worker.name: ("shared-fulfillment", "URI:spiffe://oipivot.local/service/shared-fulfillment", "clientAuth"),
         }, "Fulfillment Scope")
         clients.append(worker)
+    buyer = directory / "cart-client-tls"
+    # 主启动脚本关闭购物车时只移出信任根，保留本机证书；未指定的独立联验沿用原选择。
+    if cart or (cart is None and buyer.exists()):
+        prepare_identities(directory, {
+            buyer.name: ("shared-cart", "URI:spiffe://oipivot.local/service/shared-cart", "clientAuth"),
+        }, "Cart")
+        clients.append(buyer)
     _add_workload_trust(directory, directory / "catalog-server-tls", clients, "catalog-ca.pem")
 
 
@@ -98,6 +105,14 @@ def _add_workload_trust(directory, server, clients, server_ca_file):
             tmp.replace(path)
 
 
+def prepare_cart_server_tls(root):
+    """购物车选择暂留使用独立的交易调用证书，不复用目录、账号或支付凭据。"""
+    prepare_identities(root, {
+        "cart-server-tls": ("shared-cart", "DNS:shared-cart", "serverAuth"),
+        "cart-trade-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
+    }, "Cart Selection")
+
+
 def prepare_stock_server_tls(root):
     """交易预留使用独立信任根，新增内网入口不重签库存访问目录或交易支付的身份。"""
     prepare_identities(root, {
@@ -110,12 +125,21 @@ def prepare_stock_server_tls(root):
     _add_workload_trust(root, root / "inventory-server-tls", [root / "inventory-fulfillment-tls"], "inventory-ca.pem")
 
 
-def prepare_fulfillment_tls(root):
+def prepare_fulfillment_tls(root, *, finance=False):
     """履约单独签发，原目录与支付的证书和信任范围不变。"""
     prepare_identities(root, {
         "fulfillment-server-tls": ("shared-fulfillment", "DNS:shared-fulfillment", "serverAuth"),
         "fulfillment-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
     }, "Fulfillment")
+    # 默认只信交易。增配财务不替换原证书，例行初始化也不能丢失已配的信任链。
+    reader = root / "fulfillment-finance-tls"
+    clients = []
+    if finance or reader.exists():
+        prepare_identities(root, {
+            reader.name: ("shared-finance", "URI:spiffe://oipivot.local/service/shared-finance", "clientAuth"),
+        }, "Fulfillment Finance")
+        clients.append(reader)
+    _add_workload_trust(root, root / "fulfillment-server-tls", clients, "fulfillment-ca.pem")
 
 
 def prepare_subscription_tls(root):

@@ -1,6 +1,24 @@
 {{- if or (lt (.Values.retentionDays | int) 1) (lt (.Values.persistence.warnPercent | int) 1) (le (.Values.persistence.intakeStopPercent | int) (.Values.persistence.warnPercent | int)) (gt (.Values.persistence.intakeStopPercent | int) 99) }}
 {{- fail "retentionDays 须为正数，容量阈值须满足 0 < warnPercent < intakeStopPercent < 100" }}
 {{- end }}
+{{- $monitoring := .Values.monitoring | default dict }}
+{{- $metrics := dict
+  "node" "node_filesystem_(avail_bytes|size_bytes|files|files_free)"
+  "pvc" "kubelet_volume_stats_(available_bytes|capacity_bytes|inodes|inodes_free)"
+  "etcd" "etcd_(mvcc_db_total_size_in_bytes|server_quota_backend_bytes)"
+  "audit" "otelcol_exporter_queue_(size|capacity)|(otelcol_exporter_(enqueue|send)_failed_log_records|oipivot_audit_ctyun_dropped_records)(_total)?" }}
+{{- $jobs := dict }}
+{{- range $source, $targets := $monitoring.targets }}
+{{- if not (hasKey $metrics $source) }}{{ fail (printf "未知监控来源 %s" $source) }}{{ end }}
+{{- if not (kindIs "slice" $targets) }}{{ fail (printf "monitoring.targets.%s 应为地址数组" $source) }}{{ end }}
+{{- if $targets }}{{ $_ := set $jobs (printf "oipivot-%s" $source) $targets }}{{ end }}
+{{- end }}
+{{- range $name, $targets := set (deepCopy $jobs) "alertmanager" ($monitoring.alertmanagerTargets | default list) }}
+{{- if not (kindIs "slice" $targets) }}{{ fail (printf "%s 应为地址数组" $name) }}{{ end }}
+{{- range $addr := $targets }}
+{{- if or (not (kindIs "string" $addr)) (not (regexMatch `^(\[[0-9A-Fa-f:]+\]|[A-Za-z0-9.-]+):[1-9][0-9]{0,4}$` $addr)) (gt (regexFind `[0-9]+$` $addr | atoi) 65535) }}{{ fail (printf "%s 应使用 host:port 格式" $name) }}{{ end }}
+{{- end }}
+{{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -21,12 +39,55 @@ data:
   prometheus.yaml: |
 {{ .Files.Get "config/prometheus.yaml" | indent 4 }}
     rule_files: ["/otel-lgtm/volume-rules.yaml"]
+    {{- with $monitoring.alertmanagerTargets }}
+    alerting:
+      alertmanagers:
+        - static_configs:
+            - targets: {{ . | toJson }}
+    {{- end }}
+    {{- if $jobs }}
+    scrape_configs:
+      {{- range $name, $targets := $jobs }}
+      - job_name: {{ $name }}
+        scrape_interval: 30s
+        follow_redirects: false
+        static_configs:
+          - targets: {{ $targets | toJson }}
+        metric_relabel_configs:
+          - source_labels: [__name__]
+            regex: {{ get $metrics (trimPrefix "oipivot-" $name) | quote }}
+            action: keep
+      {{- end }}
+    {{- end }}
   volume-rules.yaml: |
     groups:
       - name: observability-volume
         rules:
+          - record: oipivot_lgtm_volume_used_percent
+            expr: |
+              100 * sum by (job, instance) (system_filesystem_usage_bytes{mountpoint="/data",state="used"})
+              / (sum by (job, instance) (system_filesystem_usage_bytes{mountpoint="/data",state=~"used|free"}) > 0)
+              and on (job, instance) system_filesystem_usage_bytes{mountpoint="/data",state="free"}
           - alert: ObservabilityVolumeFilling
-            expr: sum(system_filesystem_usage_bytes{mountpoint="/data",state="used"}) / sum(system_filesystem_usage_bytes{mountpoint="/data"}) * 100 >= {{ .Values.persistence.warnPercent }}
+            expr: oipivot_lgtm_volume_used_percent >= {{ .Values.persistence.warnPercent }}
             for: 5m
+            labels: {severity: warning}
             annotations:
               summary: "观测卷使用率超过 {{ .Values.persistence.warnPercent }}%"
+          - alert: ObservabilityIntakeAtRisk
+            expr: ceil(oipivot_lgtm_volume_used_percent) >= {{ .Values.persistence.intakeStopPercent }}
+            for: 1m
+            labels: {severity: critical}
+            annotations: {summary: "观测卷达到 OTLP 摘除水位，请核对采集端和审计队列"}
+          - alert: ObservabilityVolumeMetricsMissing
+            expr: absent(oipivot_lgtm_volume_used_percent)
+            for: 5m
+            labels: {severity: warning}
+            annotations: {summary: "缺少观测卷容量指标"}
+    {{- if $jobs }}
+    {{- range $group := (.Files.Get "config/storage-rules.yaml" | fromYaml).groups }}
+    {{- if or (eq $group.name "oipivot-storage") (hasKey $jobs $group.name) }}
+{{ list $group | toYaml | indent 6 }}
+    {{- end }}
+    {{- end }}
+    {{- end }}

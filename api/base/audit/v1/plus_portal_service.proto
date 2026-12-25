@@ -16,6 +16,8 @@ service BaseAuditPortalPlus {
   rpc ConfirmArchiveRestore(ConfirmArchiveRestoreRequest) returns (AppendRecordsReply);
   // 仅内部RPC按租户读取并留存访问证据。
   rpc GetPayload(GetPayloadRequest) returns (PayloadReply);
+  // 只向获权证书提供账号永久归档确认状态，无 HTTP 入口。
+  rpc ResolveAccountState(ResolveAccountStateRequest) returns (ResolveAccountStateReply);
   // 只允许租户HTTP索引查询。
   rpc QueryRecords(PortalQueryRecordsRequest) returns (QueryRecordsReply) {
     option (google.api.http) = {

@@ -8,6 +8,14 @@ catalog:
   ports: {grpc: 10116, manage: 11116, portal: 12116}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-static: 10004, base-tenant: 10017, shared-member: 10114}
+cart:
+  temporal: true
+  requireGrpcMTLS: true
+  tenantValidity: true
+  redis: true
+  ports: {grpc: 10120, manage: 11120, portal: 12120}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116}
 trade:
   tenantValidity: true
   redis: true

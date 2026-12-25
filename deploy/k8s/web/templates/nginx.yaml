@@ -73,9 +73,7 @@ spec:
           ports: [{name: http, containerPort: 8080}]
           readinessProbe:
             httpGet: {path: /index.html, port: http}
-          resources:
-            requests: {cpu: 10m, memory: 16Mi}
-            limits: {cpu: 250m, memory: 96Mi}
+          resources: {{ .Values.nginx.resources | toJson }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -89,5 +87,5 @@ spec:
       volumes:
         - name: config
           configMap: {name: {{ .Release.Name }}-nginx}
-        - {name: tmp, emptyDir: {}}
+        - {name: tmp, emptyDir: {sizeLimit: {{ .Values.nginx.tmpSizeLimit | quote }}}}
 {{- end }}

@@ -29,8 +29,18 @@ message Selection {
   repeated string allowedRegions = 5;
   string sensitivity = 6;
   bool requireFixedVersion = 7;
-  // 仅由受信 shared-ai 在只读试跑的发现、报价、复核和执行中设置。
+  // 仅由受信 shared-ai 在固定合成文本试跑中设置，与 grounded 互斥。
   bool readonlyTrial = 8;
+  // 仅由受信 shared-ai 在受限证据问答中设置，普通业务、探测和固定试跑禁填。
+  GroundedScope grounded = 9;
+}
+
+// 仅描述登记的合成范围和固定题面，不携带对象标识或读取凭据。
+message GroundedScope {
+  string template = 1;
+  string corpusDigest = 2;
+  string sampleDigest = 3;
+  string questionDigest = 4;
 }
 
 message ResolveRequest {
@@ -71,6 +81,10 @@ message Plan {
   // 试跑计划只公开已核验的提供方和实际区域，禁止包含地址、账号和凭据。
   string provider = 18;
   string region = 19;
+  // 以下字段仅供受托服务预检受限证据问答。接收方指纹独立于调用人、报价和本次命令。
+  string recipientDigest = 20;
+  string recipientLabel = 21;
+  int32 groundedMaxBytes = 22;
 }
 
 message AvailableReply { repeated Plan data = 1; }
@@ -107,6 +121,15 @@ message ReadonlyTrialProof {
   string batchID = 3 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,32}$"];
   int32 ordinal = 4 [(buf.validate.field).int32 = {gte: 1, lte: 100}];
   string path = 5 [(buf.validate.field).string = {in: ["direct", "adk"]}];
+  // 必须与 selection.grounded 同时出现。固定文本试跑禁填。
+  GroundedProof grounded = 6;
+}
+
+// 受托编排服务对已授权有序材料及实际消息的声明，不单独授予外发权限。
+message GroundedProof {
+  string recipientDigest = 1;
+  string partsDigest = 2;
+  string inputDigest = 3;
 }
 
 message GenerateRequest {
@@ -155,6 +178,8 @@ message Receipt {
   optional int64 chargedMicros = 16;
   // 同一原单的结算阶段修订，不代表执行或用量修订。
   int64 settlementRev = 17;
+  // 仅受托证据问答的完整回执。NOT_SENT、CLAIMED、RESPONDED 或 UNKNOWN。
+  string egress = 18;
 }
 
 message GenerateReply {

@@ -24,7 +24,7 @@ deploy/docker/base/start.sh all
 | --- | --- |
 | 指定 `base-*`、`shared-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
 | 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact、subscription（精简模式除外） |
-| `all` | 工作台及所有接入本地编排的后端。执行 `docker compose --env-file deploy/docker/base/.env.example -f deploy/docker/base/compose.yaml --profile extended config --no-env-resolution --services` 查看完整清单 |
+| `all` | 工作台及已加入扩展组的后端。执行 `docker compose --env-file deploy/docker/base/.env.local -f deploy/docker/base/compose.yaml --profile extended config --no-env-resolution --services` 查看本项目清单。购物车默认关闭 |
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台或通过 `deploy/docker/tenant-web/start.sh [--extended | all | base-* | shared-* ...]` 一并拉起租户宿主。
 
@@ -63,6 +63,8 @@ extra:
 
 扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（员工与设备均使用 Manage `:11113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 
+租户 IAM 等待 Temporal 健康，加载 [tenant-iam.yaml](tenant-iam.yaml) 中的 `default` namespace。平台 IAM 由初始化脚本设置 `extra.disable_join_openings: true`，不挂此文件。首次切换、异常排查和回退见 [IAM 部署](../../../backend/base/iam/README.md#部署)。
+
 业务 IAM 通过 `.local/tenant-identity/iam/config.local.yaml` 的 `extra.initTenants.data` 初始化官方单位 `10000`（`kind=official`、`realm=default`），与平台租户 `1000` 分开。首次初始化可通过环境变量 `OIPIVOT_OFFICIAL_ADMIN_PHONE` 指定管理员手机号，未设置时使用 `.local/iam/login.local.yaml` 中已配置的管理员手机号，口令独立生成。再次运行保留已有种子。已有本机部署重新运行初始化并重启 `base-iam` 后生效。使用自定义 YAML 或外部租户种子时请在对应来源维护官方单位。
 
 所有租户都可由具备 `SetTemplateVisibility` 权限的员工共享本单位任务模板。升级 `shared-task` 前，从实际挂载的任务配置（默认 `.local/extended/shared-task/config.yaml`）删除 `extra.officialTenantID`。初始化会保留已有配置，新镜像遇到旧键会拒绝启动。保留成员开关、流程授权和数据库连接，更新镜像与配置后重建任务容器。业务 IAM 的官方单位、审批和 AI 服务的配置不受影响。
@@ -79,11 +81,25 @@ extra:
 
 ## 商品目录
 
-在仓库根运行 `deploy/docker/tenant-web/start.sh shared-catalog`。[Compose](compose.yaml) 启动 IAM、租户、成员、存储和审计依赖，挂载目录的本地配置和存储配置。使用独立空库及同版镜像、菜单和前端，按[目录部署说明](../../../backend/shared/catalog/README.md#部署和恢复)核对十六张表及索引。
+在仓库根运行 `deploy/docker/tenant-web/start.sh shared-catalog`。[Compose](compose.yaml) 启动 IAM、租户、成员、存储和审计依赖，挂载目录的本地配置和存储配置。使用独立空库及同版镜像、菜单和前端，按[目录部署说明](../../../backend/shared/catalog/README.md#部署和恢复)核对十七张表及索引。
 
 1. 获权员工进入 `/t/tw-local-east/admin/catalog` 开店。新店默认停用，创建者获得本店的启停、选品、上架、定价、陈列和网点关联权限。授权管理员在「店铺授权」分配本店动作，员工另需相应 IAM 权限。开店不会授予租户主档、销方绑定、交易或财务权限。办理销售、复核、收款配置或店铺财务时须给租户和对应员工角色授予 `shared-catalog-scope-read` 供员工自查，无需开通商品目录页面。换绑后如需继续处理旧单，请按[原绑定期授权](../../../backend/shared/catalog/README.md#换绑后的原单权限)逐项指定。
 2. 由租户核准销售主体，具有本店绑定权限的员工将店铺绑定到该主体，再启用店铺。主档人员建立并启用分类、保存草稿和发布。店员按整款预览并确认选版，再逐个规格配置受众、价格和上下架。实物还需建立可用自提网点、关联本店并在选版时选择网点。当前实物仅可展示与目录核价。
 3. 另一单位员工从 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应 Web 容器。两端仅代理各自的 HTTP 路径。本地目录的 10116 强制双向证书，客户端须使用各自的工作负载身份。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
+
+## 购物车
+
+目录直购和订阅采购都可独立运行。`OIPIVOT_CART_PROFILE` 留空时，`all`、`--extended` 和单独启动交易均不拉起购物车。启用前须完成以下核对。
+
+1. 拿到本项目的[账号归档核验入口](../../../backend/base/audit/README.md#账号删除和恢复确认)。该入口必须读取本项目实际账号删除确认、恢复记录所在的同一主库。逐租户确认 `base-iam`、`shared-member` 的证书、部署名和历史来源齐全。写入必须受控，禁止未验证调用方的内网写入口并行写同一库。为购物车客户端在 `extra.producer.identities` 绑定真实租户、`shared-cart` 和实际部署名，设置 `readAccountState: true`、`readPayload: false`。普通本机 `base-audit` 用于常规审计，不能给它另挂读证书就把普通内网写入作为可信的账号注销依据。没有上述独立权威入口时保持关闭。
+2. 先按默认模式完成本机初始化。在 `python3 init-local.py --print-dir` 返回目录下新建 `cart-account-tls`。将部署方签发的专用客户端证书、私钥和账号服务端签发根分别存为 `cert.pem`、`key.pem`、`ca.pem`。只读挂入购物车容器，服务端证书须匹配 `base-audit`。不要复用目录凭据。保持顶层 `OIPIVOT_PROJECT` 与账号审计项目一致。
+3. 在 `.env.local` 设置 `OIPIVOT_CART_PROFILE=extended`、`OIPIVOT_CART_ACCOUNTS_ADDR=账号核验内网主机:端口`，替换为可从容器访问的实际地址。使用 `TENANT_VALIDITY_MODE=local` 或 `header`。运行 `python3 init-local.py --print-dir` 会准备 `extended/shared-cart` 的独立 MySQL 库配置、操作签名密钥和 `commerce-tls/cart-client-tls`。目录在原有信任清单中追加该客户端的公开根，客户端验证 `shared-catalog`。已运行的目录和订阅服务须重新加载信任与租期调用方清单。沿用本项目的叠加文件重建这两个容器后，执行 `./start.sh shared-cart`。Redis 用于限频。
+4. 购物车内网 `shared-cart:10120` 强制双向认证。初始化单独签发 `cart-server-tls`（服务端 DNS `shared-cart`）和 `cart-trade-tls`（客户端 URI `spiffe://oipivot.local/service/shared-trade`）。购物车只读挂载前者到 `/cart-server`，通过 `server.grpc.mtls` 使用 `cert.pem`、`key.pem` 和 `ca.pem`。后者仅供独立验收，本批交易不加载它。缺少签发材料时须核对原文件，不要替换其他服务证书。
+5. 仅向已核验的 `shared-trade` 开放 `ResolveSelection`、`HoldSelection`、`GetSelectionHold`、`ConsumeSelection` 和 `ReleaseSelection`。无需启动交易即可单独使用购物车。10120 不映射到宿主机，不接入 HTTP 网关。网关仅放行员工 Manage 11120 和成员 Portal 12120 各自的本人查询与修改 POST。为员工分别授权查询和修改。检查两个入口均能按原租户查证账号状态，模拟权威入口不可用时应拒绝处理，直购不受影响。
+
+6. 初始化会为购物车配置本机 Temporal 的 `default` 命名空间。核对[账号清理计划与消费者](../../../backend/shared/cart/README.md#账号清理与运行核对)，缺失或冲突时先排查队列、项目与归档连接。停用前暂停本项目计划，启用后手动恢复已暂停计划。
+
+暂停修改时在私有 `extended/shared-cart/config.yaml` 合并 `extra.disabledWrites: true` 并重启购物车。完全关闭前先核实所有暂留已有消费或释放终决，停止 `shared-cart` 容器，再清空上述两个购物车变量并重新运行初始化。重新加载目录后不再信任该客户端。保留原库、操作密钥、证书和账号归档记录，恢复时按同一项目与同一来源核对。
 
 ## 库存管理
 
@@ -111,9 +127,13 @@ extra:
 
 目录、履约和交易使用各自的通信凭据。`commerce-tls/fulfillment-client-tls` 单独签发履约查询目录的客户端身份。目录沿用 `/catalog/clients.pem`，同时信任原交易与支付、库存和履约的公开根。更换该文件后应重启目录使信任生效。履约证书只允许核验该员工当前获授的履约动作，不可查库存映射或核价。
 
-启动 `shared-trade` 会带上 `shared-fulfillment`。履约依赖 MySQL、审计、目录、租户和动态 IAM。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。10118 只接受经证书核实的 `shared-trade`。入站密钥挂载在 `/fulfillment`，访问目录 10116 的独立客户端密钥挂载在 `/catalog-client`。不同角色不得共用私钥。
+启动 `shared-trade` 会带上 `shared-fulfillment`。履约依赖 MySQL、审计、目录、租户和动态 IAM。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。10118 默认只接受经证书核实的 `shared-trade`，信任文件为 `/fulfillment/clients.pem`。入站密钥挂载在 `/fulfillment`，访问目录 10116 的独立客户端密钥挂载在 `/catalog-client`。不同角色不得共用私钥。
 
-**人工履约工作台**　工作台监听内网 11118，网关只转发 `/api/shared/fulfillment/manage/work/` 下的五项 POST。员工以 IAM 会话和目录对原单店铺、销方绑定的独立授权办理。履约只处理原单，不接入 10011 租户期限校验。交易 HTTP 仍沿用统一配置。首次销售人工服务前，须先在交易配置店铺接单和服务时限。如需按次销售，在交易的独立配置中显式设置 `extra.perUnitService: true`。
+**履约财务取数**　在本目录使用 `python3 -c 'from pathlib import Path; from workflow_tls import prepare_fulfillment_tls; prepare_fulfillment_tls(Path(".local"), finance=True)'` 可为隔离联验签发独立的财务身份，自定义本机目录时替换 `.local`。只将 `fulfillment-finance-tls` 的证书、私钥与 `fulfillment-ca.pem` 只读挂给财务消费者。履约端仍只挂载原服务端目录，`clients.pem` 合并两个公开签发根，不更换交易证书。按[授权配置](../../../backend/shared/fulfillment/README.md#财务只读取数)在本机私有 `extended/shared-fulfillment/config.yaml` 设置 `extra.financeReader`，重启履约后验证。撤权时移除该配置并重启，核对旧证书不能再取数。交易与员工网关不获财务访问权。
+
+**人工履约工作台**　工作台监听内网 11118，网关只转发履约 Manage 的 `work`、`pickup` 和 `return` 已列明 POST。员工以 IAM 会话和目录对原单店铺、销方绑定的独立授权办理。履约只处理原单，不接入 10011 租户期限校验。交易 HTTP 仍沿用统一配置。首次销售人工服务前，须先在交易配置店铺接单和服务时限。如需按次销售，在交易的独立配置中显式设置 `extra.perUnitService: true`。
+
+在 `.env.local` 设置 `OIPIVOT_PICKUP_FULFILLMENT=true` 并运行 `./start.sh shared-fulfillment`，脚本会叠加 [compose.pickup.yaml](compose.pickup.yaml)，启动库存并将 `inventory-fulfillment-tls` 只读挂载至履约的 `/stock-client`。履约使用专用身份访问 `shared-inventory:10119`，由 `inventory-ca.pem` 核实库存服务端。默认关闭时不挂此凭据，也不因启动履约而拉起库存。该开关只启用自提履约。关停前先停止新派单，核清出库待办、封闭、交接与现场差异，再移除客户端及授权。
 
 切换同版交易、目录、履约和两端宿主。停用前停止新派单，核清未完成批次、待同步命令和冻结后备份全部履约表。详见[仓外双副本验收](../../../docker/acceptance/fulfillment/README.md)。
 

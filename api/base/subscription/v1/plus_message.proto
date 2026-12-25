@@ -421,9 +421,38 @@ message RevocationRequest {
   int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 0];
   int64 stopAt = 5 [(buf.validate.field).int64.gte = 0];
   string freezeID = 6 [(buf.validate.field).string.max_bytes = 15];
+  // 每次独立退订处置从 1 起算。仅财务复审时沿用原冻结。
+  int32 decisionRound = 7 [(buf.validate.field).int32.gt = 0];
+  // 原段已登记时，准备冻结必须同时匹配最近查证的账户修订和业务边界。
+  int64 expectedFactRevision = 8 [(buf.validate.field).int64.gte = 0];
+  int64 expectedBoundary = 9 [(buf.validate.field).int64.gte = 0];
 }
 
-// 查询原来源同时返回初次交付回执与当前处置，查询退订则返回对应售后号的处置。
+// 含起点、不含终点的 Unix 秒区间。
+message TermInterval {
+  int64 start = 1;
+  int64 endExclusive = 2;
+}
+
+// 原付费段事实。按 revision、boundary 顺序比较，单独刷新 checkedAt 不改变事实版本。
+message TermFact {
+  int64 revision = 1;
+  // 已跨过的最近业务边界秒，含后续段解除冲突的自然截止。
+  int64 boundary = 2;
+  int64 checkedAt = 3;
+  // 首次实际可用秒。尚未生效或未核实为 0。
+  int64 activatedAt = 4;
+  bool laterTerm = 5;
+  bool pendingPurchase = 6;
+  // 只传已确认结束的中断，按开始秒排序合并重叠区间。
+  repeated TermInterval interruptions = 7;
+  // 仅含有独立证据的已补时区间。
+  repeated TermInterval restored = 8;
+  // reserved / scheduled / active / interrupted / expired / revoked / unverified
+  string status = 9;
+}
+
+// 原登记回执与当前处置。查询退订仅返回指定售后号与轮次的处置。
 message PurchaseReceipt {
   ReservationRef ref = 1;
   // reserved / released / fulfilled / frozen / revoked
@@ -439,6 +468,11 @@ message PurchaseReceipt {
   // prepared / committed / released
   string revocationState = 11;
   int64 stopAt = 12;
+  // 原操作的业务秒，与查询时刻分开。
+  int64 occurredAt = 13;
+  int32 decisionRound = 14;
+  // 仅 GetFulfillment 查证时提供，不写入命令回执。
+  TermFact fact = 15;
 }
 
 // 仅供 base-static 核对受益单位的平台存储容量，租户由服务元数据提供。

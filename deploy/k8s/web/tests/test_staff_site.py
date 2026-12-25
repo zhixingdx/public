@@ -29,6 +29,15 @@ def render(site=STAFF, name="web-acme", chart=CHART, namespace="test-web", **pat
     )
 
 
+def gateway_config(*args):
+    # 检查上游 Chart 实际生成的配置，避免字段放错 values 层级后被忽略。
+    config = subprocess.check_output([
+        "helm", "template", "gateway", str(K8S / "gateway"), "-n", "gateway",
+        "--show-only", "charts/apisix/templates/configmap.yaml", *args,
+    ], text=True)
+    return yaml.safe_load(yaml.safe_load(config)["data"]["config.yaml"])
+
+
 def objects(*args, **kwargs):
     result = render(*args, **kwargs)
     if result.returncode:
@@ -60,6 +69,27 @@ def upgrade_chart():
 
 
 class StaffSiteTest(unittest.TestCase):
+    def test_ingress_work_disks(self):
+        pod = subprocess.check_output([
+            "helm", "template", "gateway", str(K8S / "gateway"), "-n", "gateway",
+            "--show-only", "charts/apisix/templates/deployment.yaml",
+        ], text=True)
+        gateway = yaml.safe_load(pod)["spec"]["template"]["spec"]["containers"][0]
+        self.assertEqual(gateway["resources"]["requests"]["ephemeral-storage"], "256Mi")
+        self.assertEqual(gateway["resources"]["limits"]["ephemeral-storage"], "4Gi")
+        self.assertEqual(gateway_config()["nginx_config"]["http"]["client_max_body_size"], 0)
+        for tmp, limit, patch in (("128Mi", "512Mi", {}), ("256Mi", "1Gi", {
+                "tmpSizeLimit": "256Mi", "resources": {"limits": {"ephemeral-storage": "1Gi"}}})):
+            docs = objects(nginx={"image": "example:test", **patch})
+            pod = docs["web-acme"]["spec"]["template"]["spec"]
+            app = pod["containers"][0]
+            self.assertEqual(app["resources"], {
+                "requests": {"cpu": "10m", "memory": "16Mi", "ephemeral-storage": "64Mi"},
+                "limits": {"cpu": "250m", "memory": "96Mi", "ephemeral-storage": limit},
+            })
+            self.assertIn({"name": "tmp", "emptyDir": {"sizeLimit": tmp}}, pod["volumes"])
+            self.assertIn({"name": "tmp", "mountPath": "/tmp"}, app["volumeMounts"])
+
     def test_roots_and_default_release(self):
         ordinary = objects(None)
         staff = objects()
@@ -79,6 +109,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
         self.assertEqual(len(paths(rules)), 107)
+        self.assertFalse(any(p.startswith("/api/shared/cart/") for p in paths(rules)))
         scopes = [p for r in rules for p in r.get("value", {}).get("uris", []) if p.endswith("/shop/scope/list")]
         self.assertEqual(scopes, ["/api/shared/catalog/manage/shop/scope/list"])
         for rule in rules:
@@ -180,13 +211,18 @@ class StaffSiteTest(unittest.TestCase):
             result = render(nginx={"image": "employee:test", "env": {key: "other"}})
             self.assertIn("与员工站绑定冲突", result.stderr)
 
+    def test_gateway_container_logs(self):
+        config = gateway_config()
+        self.assertNotIn("log-rotate", config.get("plugins", []))
+        nginx = config["nginx_config"]
+        self.assertEqual(nginx["http"]["access_log"], "/dev/stdout")
+        self.assertEqual(nginx["error_log"], "/dev/stderr")
+        self.assertFalse(nginx["stream"]["enable_access_log"])
+        stream = gateway_config("--set", "apisix.apisix.nginx.logs.stream.enableAccessLog=true")
+        self.assertEqual(stream["nginx_config"]["stream"]["access_log"], "/dev/stdout")
+
     def test_gateway_logs_only_normalized_paths(self):
-        # 检查上游 Chart 实际生成的 APISIX 配置，避免日志字段放错 values 层级后被忽略。
-        config = subprocess.check_output([
-            "helm", "template", "gateway", str(K8S / "gateway"), "-n", "gateway",
-            "--show-only", "charts/apisix/templates/configmap.yaml",
-        ], text=True)
-        nginx = yaml.safe_load(yaml.safe_load(config)["data"]["config.yaml"])["nginx_config"]
+        nginx = gateway_config()["nginx_config"]
         fields = set(re.findall(r"\$([a-z_]+)", nginx["http"]["access_log_format"]))
         self.assertTrue({"request_method", "uri", "status"} <= fields)
         self.assertTrue(fields <= {

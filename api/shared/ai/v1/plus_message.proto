@@ -1962,6 +1962,207 @@ message ReadonlyTrialRun {
   string result = 15;
 }
 
+// 空请求列出核准的试跑目标。自定义问题仅允许明确授权的业务库，且不写入运行清单。
+message KnowledgeTrialSpec {
+  string target = 1 [(buf.validate.field).string.max_bytes = 32];
+  string sample = 2 [(buf.validate.field).string.max_bytes = 32];
+  string strategy = 3 [(buf.validate.field).string.max_bytes = 12]; // single / multi
+  string query = 4 [(buf.validate.field).string.max_bytes = 65536];
+}
+message KnowledgeTrialTarget {
+  string key = 1;
+  string label = 2;
+  string agent = 3;
+  string versionID = 4;
+  int64 referenceRevision = 5;
+  string dataset = 6; // synthetic / business
+  string corpus = 7; // 配置的语料版本标签。
+  repeated KnowledgeTrialSample samples = 8;
+}
+message KnowledgeTrialSample {
+  string key = 1;
+  string label = 2;
+}
+message KnowledgeTrialPlan {
+  repeated KnowledgeTrialTarget targets = 1;
+  string plan = 2;
+  string commandID = 3;
+  string confirmationDigest = 4;
+  int64 expiresAt = 5;
+  string tenantID = 6;
+  string staffID = 7;
+  KnowledgeTrialTarget target = 8;
+  string sample = 9;
+  string strategy = 10;
+  string input = 11;
+  repeated string queries = 12;
+  int32 ordinal = 13;
+  int32 limit = 14;
+  bool canStart = 15;
+  uint32 topK = 16;
+  uint32 maxEvidenceBytes = 17;
+  uint32 maxObjects = 18;
+  uint32 maxNodes = 19;
+  uint32 maxReadBytes = 20;
+  uint32 maxParallel = 21;
+  uint32 timeoutSeconds = 22;
+  bool shortened = 23; // 主查询只保留了原题的一部分。
+}
+message StartKnowledgeTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 8192}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+  string query = 5 [(buf.validate.field).string.max_bytes = 65536]; // 仅业务问题需原样重交。
+}
+message KnowledgeTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  string compareRunID = 4 [(buf.validate.field).string.max_bytes = 15]; // 同一本人已完成运行。
+}
+message KnowledgeTrialRank {
+  uint32 queryIndex = 1;
+  uint32 rank = 2;
+}
+message KnowledgeTrialHit {
+  string alias = 1; // 只在本次运行中有效。
+  uint32 rank = 2;
+  repeated KnowledgeTrialRank lanes = 3;
+  bool excerptTruncated = 4;
+}
+message KnowledgeTrialIntent {
+  string label = 1;
+  uint32 rank = 2; // 0 表示目标未进入本次返回集合。
+  bool covered = 3; // 已标注事实在返回摘录中。
+}
+message KnowledgeTrialCut {
+  string reason = 1;
+  uint32 queryIndex = 2;
+}
+message KnowledgeTrialResult {
+  string runID = 1;
+  string strategy = 2;
+  string dataset = 3;
+  string sample = 4; // 合成题标签，业务问题不回显。
+  uint32 topK = 5;
+  uint32 queryCount = 6;
+  bool shortened = 7;
+  repeated KnowledgeTrialHit hits = 8;
+  repeated KnowledgeTrialCut cuts = 9;
+  string assessment = 10; // labelled / absent / unjudged
+  repeated KnowledgeTrialIntent intents = 11;
+  uint32 signatures = 12;
+  uint32 downloads = 13;
+  uint32 readBytes = 14;
+  uint32 nodes = 15;
+  int64 elapsedMillis = 16;
+}
+message KnowledgeTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  bool canCancel = 4;
+  string reason = 5;
+  string dispatch = 6;
+  string result = 7;
+  KnowledgeTrialResult report = 8; // 当前核权通过的完整结果。
+  KnowledgeTrialResult compared = 9; // 仅当双方可比。
+  string incompatible = 10; // scope / question / limits / strategy / incomplete
+}
+
+// 仅登记过的合成题。target 唯一对应批准的挂载和调试部署，空请求发现当前允许的组合。
+message GroundedTrialSpec {
+  string target = 1 [(buf.validate.field).string.max_bytes = 32];
+  string sample = 2 [(buf.validate.field).string.max_bytes = 32];
+  string strategy = 3 [(buf.validate.field).string.max_bytes = 12];
+}
+message GroundedTrialPlan {
+  KnowledgeTrialPlan search = 1; // 确认凭据覆盖整轮，不能用于仅检索。
+  string source = 2;
+  string deploymentVersionID = 3;
+  string provider = 4;
+  string region = 5;
+  string recipient = 6;
+  string chargeMode = 7;
+  int64 maxMicros = 8;
+  int32 maxOutputTokens = 9;
+  int32 maxInputBytes = 10;
+  int32 timeoutSeconds = 11;
+  string instruction = 12;
+  string template = 13;
+}
+message StartGroundedTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 8192}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message GroundedTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  string compareRunID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message GroundedTrialClaim {
+  string text = 1;
+  repeated string refs = 2;
+}
+message GroundedTrialPart {
+  uint32 rank = 1; // 检索顺位。
+  string alias = 2; // 仅本轮选中项获得 S1 至 S5。
+  string dropped = 3;
+  bool authorized = 4;
+  bool packed = 5;
+  bool accepted = 6; // 模型服务受理，不表示厂商收件。
+  repeated uint32 claims = 7; // 声称引用本材料的陈述序号，起始为 1。
+}
+message GroundedTrialReport {
+  KnowledgeTrialResult search = 1;
+  repeated GroundedTrialPart parts = 2;
+  repeated bool packedCoverage = 3; // 与已标注意图一一对应，仅实际组包后提供。
+  string deploymentVersionID = 4;
+  string egress = 5;
+  string validation = 6; // complete / partial / abstained / format / citation，空为未评。
+  uint32 claimCount = 7;
+  uint32 missingCount = 8;
+  uint32 citations = 9;
+  uint32 located = 10;
+  uint32 invalid = 11;
+  int64 elapsedMillis = 12;
+  optional int64 inputTokens = 13;
+  optional int64 outputTokens = 14;
+  optional int64 firstTokenMillis = 15;
+  string source = 16;
+  string chargeMode = 17;
+  optional int64 chargedMicros = 18;
+  string settlement = 19;
+  string provider = 20;
+  string region = 21;
+}
+message GroundedTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string result = 4;
+  string reason = 5;
+  bool canCancel = 6;
+  string delivery = 7;
+  string searchDispatch = 8;
+  string modelDispatch = 9;
+  string settlement = 10;
+  GroundedTrialReport report = 11;
+  // 仅首次启动成功且交付复权通过时返回，查单和重放均为空。
+  repeated GroundedTrialClaim claims = 12;
+  repeated string missing = 13;
+  GroundedTrialReport compared = 14;
+  string comparison = 15; // retrieval / same_input / end_to_end / scope / question / limits
+  int64 maxMicros = 16;
+  string source = 17;
+  string chargeMode = 18;
+  optional int64 chargedMicros = 19;
+}
+
 message StartTrialRequest {
   string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 4096}];
   string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
@@ -2075,6 +2276,8 @@ message ListRunsReply {
   repeated RunSummary data = 1;
   string next = 2;
   bool canPrepareReadonlyTrial = 3;
+  bool canPrepareKnowledgeTrial = 4;
+  bool canPrepareGroundedTrial = 5;
 }
 
 message GetRunRequest {
@@ -2112,6 +2315,8 @@ message RunSummary {
   bool simulation = 21;
   bool canReadTrial = 22; // 仅单次详情重新核验材料与来源后给出。
   bool readonlyTrial = 23;
+  bool knowledgeTrial = 24;
+  bool groundedTrial = 25;
 }
 
 message ListStepsRequest {

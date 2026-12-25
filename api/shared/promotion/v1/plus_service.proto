@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package api.shared.promotion;
+
+option go_package = "github.com/zhixingdx/public/api/shared/promotion/v1;promotion";
+option java_multiple_files = true;
+option java_package = "api.shared.promotion";
+
+import "google/api/annotations.proto";
+import "shared/promotion/v1/plus_message.proto";
+
+service SharedPromotionManagePlus {
+  // 查看本人获权的营销门店
+  rpc ListPromotionShops(ListPromotionShopsRequest) returns (PromotionShopPage) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/shop/list" body: "*"};
+  }
+  // 确认当前销方并登记本店营销核价
+  rpc EnableShopPromotion(EnableShopPromotionRequest) returns (PromotionShopReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/shop/enable" body: "*"};
+  }
+  // 选择适用商品、规格和网点
+  rpc ListPromotionChoices(ListPromotionChoicesRequest) returns (PromotionChoices) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/shop/choices" body: "*"};
+  }
+  // 查看营销活动列表
+  rpc ListCampaigns(CampaignPageRequest) returns (CampaignPage) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/list" body: "*"};
+  }
+  // 查看活动规则及版本
+  rpc GetCampaign(CampaignRequest) returns (CampaignDetails) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/get" body: "*"};
+  }
+  // 核对租户共用活动规则及版本
+  rpc GetSharedCampaign(CampaignRequest) returns (CampaignDetails) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/getShared" body: "*"};
+  }
+  // 保存本店活动草稿
+  rpc SaveCampaign(SaveCampaignRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/save" body: "*"};
+  }
+  // 保存租户共享活动草稿
+  rpc SaveSharedCampaign(SaveCampaignRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/saveShared" body: "*"};
+  }
+  // 核对待发布规则和各店折让责任
+  rpc PreviewCampaign(CampaignRequest) returns (CampaignPreview) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/preview" body: "*"};
+  }
+  // 确认各店折让责任并发布活动
+  rpc PublishCampaign(PublishCampaignRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/publish" body: "*"};
+  }
+  // 暂停新优惠
+  rpc PauseCampaign(ControlCampaignRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/pause" body: "*"};
+  }
+  // 恢复新优惠
+  rpc ResumeCampaign(ControlCampaignRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/resume" body: "*"};
+  }
+  // 提前结束新优惠
+  rpc EndCampaign(ControlCampaignRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/campaign/end" body: "*"};
+  }
+  // 核对预算及全部未清承诺
+  rpc GetCampaignBudget(CampaignRequest) returns (CampaignBudget) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/budget/get" body: "*"};
+  }
+  // 调整活动全期预算
+  rpc AdjustBudget(AdjustBudgetRequest) returns (CampaignReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/budget/adjust" body: "*"};
+  }
+}

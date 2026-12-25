@@ -54,6 +54,48 @@ service SharedAiManagePlus {
       body: "*"
     };
   }
+  // 准备本人一次受限的单库检索或列出已获准目标。
+  rpc PrepareKnowledgeTrial(KnowledgeTrialSpec) returns (KnowledgeTrialPlan) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/knowledge/prepare"
+      body: "*"
+    };
+  }
+  // 按本次确认执行一次仅检索试跑。
+  rpc StartKnowledgeTrial(StartKnowledgeTrialRequest) returns (KnowledgeTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/knowledge/start"
+      body: "*"
+    };
+  }
+  // 查看本人检索试跑并对照同范围内的结果。
+  rpc GetKnowledgeTrial(KnowledgeTrialKey) returns (KnowledgeTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/knowledge/detail"
+      body: "*"
+    };
+  }
+  // 预览本人检索后生成的范围、接收方和最高费用。
+  rpc PrepareGroundedTrial(GroundedTrialSpec) returns (GroundedTrialPlan) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/grounded/prepare"
+      body: "*"
+    };
+  }
+  // 根据本人确认的外发范围检索并执行至多一次真实生成。
+  rpc StartGroundedTrial(StartGroundedTrialRequest) returns (GroundedTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/grounded/start"
+      body: "*"
+    };
+  }
+  // 查看本人检索后生成的诊断事实，查单不恢复回答。
+  rpc GetGroundedTrial(GroundedTrialKey) returns (GroundedTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/grounded/detail"
+      body: "*"
+    };
+  }
   // 按预期修订取消本人隔离试验或已授权的真实试跑。
   rpc CancelRun(TrialKey) returns (TrialRun) {
     option (google.api.http) = {

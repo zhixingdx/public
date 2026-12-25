@@ -1,0 +1,106 @@
+# 支持直接加载到已有 Prometheus。每组保留原有实例、节点、挂载点、卷名或出口标签。
+groups:
+  - name: oipivot-node
+    interval: 1m
+    rules:
+      - record: oipivot_storage_free_ratio
+        labels: {storage_source: node, storage_unit: bytes}
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"tmpfs|devtmpfs|squashfs|overlay|ramfs|nsfs"}
+          / (node_filesystem_size_bytes > 0)
+      - record: oipivot_storage_free_ratio
+        labels: {storage_source: node, storage_unit: inodes}
+        expr: |
+          node_filesystem_files_free{fstype!~"tmpfs|devtmpfs|squashfs|overlay|ramfs|nsfs"}
+          / (node_filesystem_files > 0)
+  - name: oipivot-pvc
+    interval: 1m
+    rules:
+      - record: oipivot_storage_free_ratio
+        labels: {storage_source: pvc, storage_unit: bytes}
+        expr: kubelet_volume_stats_available_bytes / (kubelet_volume_stats_capacity_bytes > 0)
+      - record: oipivot_storage_free_ratio
+        labels: {storage_source: pvc, storage_unit: inodes}
+        expr: kubelet_volume_stats_inodes_free / (kubelet_volume_stats_inodes > 0)
+  - name: oipivot-etcd
+    interval: 1m
+    rules:
+      - record: oipivot_storage_free_ratio
+        labels: {storage_source: etcd, storage_unit: bytes}
+        expr: (etcd_server_quota_backend_bytes - etcd_mvcc_db_total_size_in_bytes) / (etcd_server_quota_backend_bytes > 0)
+  - name: oipivot-audit
+    interval: 1m
+    rules:
+      - record: oipivot_storage_free_ratio
+        labels: {storage_source: audit, storage_unit: requests}
+        expr: |
+          (otelcol_exporter_queue_capacity{exporter=~".+/audit"} - otelcol_exporter_queue_size)
+          / (otelcol_exporter_queue_capacity > 0)
+      - alert: OIPivotAuditDeliveryFailed
+        # 部分计数器在第一次失败时才创建。补报前核对历史与目标采样，避免把存量计数当成新增失败。
+        expr: |
+          increase({__name__=~"otelcol_exporter_enqueue_failed_log_records(_total)?",exporter=~".+/audit"}[5m]) > 0
+          or increase({__name__=~"otelcol_exporter_send_failed_log_records(_total)?",exporter=~".+/audit"}[5m]) > 0
+          or increase({__name__=~"oipivot_audit_ctyun_dropped_records(_total)?"}[5m]) > 0
+          or (
+            (
+              ({__name__=~"otelcol_exporter_enqueue_failed_log_records(_total)?",exporter=~".+/audit"} > 0
+               unless present_over_time({__name__=~"otelcol_exporter_enqueue_failed_log_records(_total)?",exporter=~".+/audit"}[1h] offset 5m))
+              or ({__name__=~"otelcol_exporter_send_failed_log_records(_total)?",exporter=~".+/audit"} > 0
+                  unless present_over_time({__name__=~"otelcol_exporter_send_failed_log_records(_total)?",exporter=~".+/audit"}[1h] offset 5m))
+              or ({__name__=~"oipivot_audit_ctyun_dropped_records(_total)?"} > 0
+                  unless present_over_time({__name__=~"oipivot_audit_ctyun_dropped_records(_total)?"}[1h] offset 5m))
+            )
+            and on (cluster, job, instance) (
+              up offset 5m == 1 and min_over_time(up[6m]) == 1 and count_over_time(up[6m]) >= 6
+            )
+          )
+        labels: {severity: critical}
+        annotations: {summary: "审计队列入队失败、投递耗尽或事件被丢弃"}
+  - name: oipivot-storage
+    interval: 1m
+    rules:
+      - alert: OIPivotStorageTargetUnavailable
+        expr: |
+          up{job=~"oipivot-(node|pvc|etcd|audit)"} == 0
+          or (
+            label_replace(up{job=~"oipivot-(node|pvc|etcd|audit)"} == 1, "storage_source", "$1", "job", "oipivot-(.*)")
+            unless on(cluster, job, instance, storage_source) oipivot_storage_free_ratio{storage_unit!="inodes"}
+          )
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "存储指标目标不可用或未提供有效容量数据"}
+      - alert: OIPivotStorageInodesMissing
+        expr: |
+          oipivot_storage_free_ratio{storage_source=~"node|pvc",storage_unit="bytes"}
+          unless ignoring(storage_unit) oipivot_storage_free_ratio{storage_unit="inodes"}
+        for: 15m
+        labels: {severity: warning}
+        annotations: {summary: "文件系统未提供有效 inode 数据"}
+      - alert: OIPivotStorageFilling
+        expr: oipivot_storage_free_ratio <= 0.25
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "存储或审计队列剩余容量不超过 25%"}
+      - alert: OIPivotStorageCritical
+        expr: oipivot_storage_free_ratio <= 0.15
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "存储或审计队列剩余容量不超过 15%"}
+      # 仅对有充分样本的磁盘和 inode 做趋势预测。队列突发积压以实时水位为准。
+      - alert: OIPivotStorageExhaustionWithin7d
+        expr: |
+          predict_linear(oipivot_storage_free_ratio{storage_unit!="requests"}[24h], 604800) <= 0
+          and count_over_time(oipivot_storage_free_ratio[24h]) >= 1152
+          and oipivot_storage_free_ratio > 0
+        for: 30m
+        labels: {severity: warning}
+        annotations: {summary: "按近 24 小时趋势预计 7 天内耗尽"}
+      - alert: OIPivotStorageExhaustionWithin24h
+        expr: |
+          predict_linear(oipivot_storage_free_ratio{storage_unit!="requests"}[6h], 86400) <= 0
+          and count_over_time(oipivot_storage_free_ratio[6h]) >= 288
+          and oipivot_storage_free_ratio > 0
+        for: 15m
+        labels: {severity: critical}
+        annotations: {summary: "按近 6 小时趋势预计 24 小时内耗尽"}

@@ -1,0 +1,21 @@
+# 网点自提显式开启。库存客户端与履约入站、目录和订阅使用不同证书。
+configs:
+  fulfillment-inventory:
+    content: |
+      services:
+        shared-inventory: shared-inventory:10119
+      extra:
+        pickupFulfillment: true
+        inventoryTLS:
+          certFile: /stock-client/cert.pem
+          keyFile: /stock-client/key.pem
+          caFile: /stock-client/inventory-ca.pem
+          serverNames: {shared-inventory: shared-inventory}
+services:
+  shared-fulfillment:
+    depends_on:
+      shared-inventory: {condition: service_started}
+    configs:
+      - {source: fulfillment-inventory, target: /etc/oipivot/fulfillment/zzz.pickup.yaml}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/inventory-fulfillment-tls:/stock-client:ro

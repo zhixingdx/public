@@ -264,6 +264,12 @@ service BaseKnowledgePortalPlus {
   rpc SearchKnowledge(ServiceQuery) returns (EvidenceReply);
   // 仅 shared-ai 的正式智能体检索。随本轮已授权证据返回分路诊断。
   rpc SearchAgentEvidence(ServiceQuery) returns (AgentEvidenceReply);
+  // 仅内网 gRPC，shared-ai 受托按当前员工身份准备单库词法试跑或复核其可见范围。
+  rpc PrepareKnowledgeTrial(KnowledgeTrialScope) returns (KnowledgeTrialPlan);
+  // 仅内网 gRPC，shared-ai 受托按当前员工身份与已确认范围执行一次真实检索。
+  rpc ExecuteKnowledgeTrial(ExecuteKnowledgeTrialRequest) returns (KnowledgeTrialReply);
+  // 仅内网 gRPC，shared-ai 受托按当前员工身份复核本次有序摘录与接收范围。
+  rpc CheckTrialEgress(CheckTrialEgressRequest) returns (CheckTrialEgressReply);
   // 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
   rpc ReadKnowledgeNodes(ServiceQuery) returns (EvidenceReply);
   // 仅内网 gRPC，shared-ai按当前授权提取目录。

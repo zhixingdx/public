@@ -40,6 +40,106 @@ def config(docs, name):
 
 
 class CommerceChartTest(unittest.TestCase):
+    def test_cart_requires_verified_accounts_and_separate_clients(self):
+        services = {name: {"enabled": True, "image": "example:test"} for name in ("cart", "catalog")}
+        denied = render(services=services)
+        self.assertNotEqual(denied.returncode, 0)
+        self.assertIn("base-audit-accounts", denied.stderr)
+        raw = {"services": {"base-audit-accounts": "accounts:10012"}}
+        services["cart"]["config"] = raw
+        self.assertIn("shared-catalog", render(services={"cart": services["cart"]}).stderr)
+        docs = objects(services=services)
+        cfg = config(docs, "cart")
+        self.assertTrue(cfg["workflow"]["hostPort"])
+        self.assertTrue(cfg["workflow"]["namespace"])
+        self.assertEqual(cfg["project"], "oipivot-sandbox")
+        self.assertEqual(cfg["services"]["base-audit-accounts"], "accounts:10012")
+        self.assertEqual(cfg["services"]["base-audit"], "base-audit.core.svc.cluster.example:10012")
+        self.assertEqual(cfg["data"]["redis"], {"isSingle": True, "addr": "redis:6379", "db": 9})
+        self.assertFalse(cfg["extra"]["disabledWrites"])
+        for name, peer in (("catalog", "shared-catalog"), ("account", "base-audit")):
+            self.assertEqual(cfg["extra"][name + "TLS"], {
+                "certFile": f"/run/service-secret/{name}-client.crt",
+                "keyFile": f"/run/service-secret/{name}-client.key",
+                "caFile": f"/run/service-secret/{name}-ca.crt", "serverNames": {peer: peer},
+            })
+        self.assertIn("mtls", config(docs, "catalog")["server"]["grpc"])
+        callers = docs["NetworkPolicy", "shared-catalog-commerce-ingress"]["spec"]["ingress"][-1]["from"]
+        self.assertEqual(callers, [{"podSelector": {"matchLabels": {INSTANCE: "shop", APP: "shared-cart"}}}])
+        self.assertNotIn(("Service", "shared-trade"), docs)
+        self.assertNotIn("shared-trade", cfg["services"])
+        self.assertEqual(cfg["server"]["grpc"], {
+            "addr": "0.0.0.0:10120", "timeout": "10s",
+            "mtls": {"certFile": "/run/service-secret/service.crt", "keyFile": "/run/service-secret/service.key",
+                     "clientCAFile": "/run/service-secret/ca.crt"},
+        })
+        container, = docs["Deployment", "shared-cart"]["spec"]["template"]["spec"]["containers"]
+        self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"}, container["env"])
+        for phase in ("startupProbe", "readinessProbe"):
+            self.assertEqual(container[phase]["tcpSocket"]["port"], "grpc")
+        ports = docs["Service", "shared-cart"]["spec"]["ports"]
+        self.assertEqual({p["targetPort"]: p["port"] for p in ports}, {"grpc": 10120, "manage": 11120, "portal": 12120})
+        ingress, internal = docs["NetworkPolicy", "shared-cart-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual(ingress["from"], [{"namespaceSelector": {"matchLabels": {NS: "edge"}}}])
+        self.assertEqual({p["port"] for p in ingress["ports"]}, {11120, 12120})
+        self.assertEqual(internal, {
+            "ports": [{"protocol": "TCP", "port": 10120}],
+            "from": [{"podSelector": {"matchLabels": {INSTANCE: "shop", APP: "shared-trade"}}}],
+        })
+        for key, field in (("manageAuth", "tenantID"), ("extra", "accountTLS"), ("data", "secret"), ("server", "grpc")):
+            services["cart"]["config"] = {**raw, key: {field: "TEST-DO-NOT-EMIT"}}
+            failed = render(services=services)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("Secret", failed.stderr)
+            self.assertNotIn("TEST-DO-NOT-EMIT", failed.stdout + failed.stderr)
+        raw["services"]["shared-catalog"] = "external:10116"
+        raw["extra"] = {"disabledWrites": True}
+        services["cart"]["config"] = raw
+        external = config(objects(services={"cart": services["cart"]}), "cart")
+        self.assertTrue(external["extra"]["disabledWrites"])
+        self.assertEqual(external["services"]["shared-catalog"], "external:10116")
+
+    def test_cart_with_commerce_opens_ingress_only(self):
+        services = {name: {"enabled": True, "image": "example:test"} for name in (*SERVICES, "cart", "inventory")}
+        services["cart"]["config"] = {"services": {"base-audit-accounts": "accounts:10012"}}
+        docs = objects(services=services, commerce={"enabled": True})
+        policy = docs["NetworkPolicy", "shared-cart-commerce-ingress"]["spec"]
+        self.assertEqual(policy["ingress"][-1]["from"],
+                         [{"podSelector": {"matchLabels": {INSTANCE: "shop", APP: "shared-trade"}}}])
+        trade = config(docs, "trade")
+        self.assertNotIn("shared-cart", trade["services"])
+        self.assertNotIn("cartTLS", trade["extra"])
+
+    def test_cart_routes_require_site_for_members(self):
+        gateway = {"managed": True, "manageHost": "staff.test", "portalHost": "member.test"}
+        services = {"catalog": {"enabled": True, "image": "example:test"}}
+
+        def rules():
+            data = objects(services=services, gateway=gateway)["ConfigMap", "shared-routes"]["data"]
+            return {r["id"]: r["value"] for r in json.loads(data["apply.json"])["rules"] if r["enabled"]}
+
+        self.assertEqual(set(rules()), {"shared-catalog-manage"})
+        services["cart"] = {"enabled": True, "image": "example:test",
+                            "config": {"services": {"base-audit-accounts": "accounts:10012"}}}
+        self.assertEqual(set(rules()), {"shared-catalog-manage", "shared-cart-manage"})
+        services["cart"]["memberSite"] = {"tenantID": "buyer", "realm": "default"}
+        active = rules()
+        for role, port in (("manage", 11120), ("portal", 12120)):
+            rule = active[f"shared-cart-{role}"]
+            self.assertEqual(rule["methods"], ["POST"])
+            self.assertEqual(rule["uris"], [f"/api/shared/cart/{role}/plus/myCart/{op}" for op in ("change", "get")])
+            self.assertEqual(rule["upstream"]["nodes"][0]["port"], port)
+            self.assertEqual(rule["upstream"]["retries"], 0)
+            headers = rule["plugins"]["proxy-rewrite"]["headers"]
+            self.assertIn("X-Md-Global-Staff-Id", headers["remove"])
+            self.assertEqual("X-Md-Global-Identity" in headers["remove"], role == "manage")
+            self.assertEqual(headers.get("set"), None if role == "manage" else {
+                "X-Md-Global-Tenantid": "buyer", "X-Md-Global-Realm": "default"})
+        for host, tenant in (("*.test", "buyer"), ("member.test", "buyer:1")):
+            gateway["portalHost"] = host
+            services["cart"]["memberSite"]["tenantID"] = tenant
+            self.assertIn("services.cart.memberSite", render(services=services, gateway=gateway).stderr)
+
     def test_purchase_and_regular_trade_boundary(self):
         for purchase, commerce in ((True, False), (False, True), (False, False)):
             with self.subTest(purchase=purchase, commerce=commerce):
@@ -127,14 +227,40 @@ class CommerceChartTest(unittest.TestCase):
         self.assertEqual(rule["value"]["hosts"], ["employees.test"])
         self.assertEqual(rule["value"]["upstream"]["nodes"][0]["port"], 11118)
         paths = {"/api/shared/fulfillment/manage/work/" + p for p in ("shops", "list", "detail", "start", "submit")}
+        paths.update("/api/shared/fulfillment/manage/pickup/" + p for p in ("begin", "prepare", "preview", "rebatch", "redeem", "resolve"))
+        paths.update("/api/shared/fulfillment/manage/return/" + p for p in ("arrival", "list", "visit"))
         self.assertEqual(set(rule["value"]["uris"]), paths)
         for name in ("nginx.conf.template", "site.local.conf"):
             nginx = (CHART.parents[1] / "docker/tenant-web" / name).read_text()
             rule, = [line.strip() for line in nginx.splitlines() if line.strip().startswith("location ~ ^/api/shared/fulfillment/")]
-            self.assertEqual(rule, "location ~ ^/api/shared/fulfillment/manage/work/(?:detail|list|shops|start|submit)$ {")
+            self.assertEqual(rule, "location ~ ^/api/shared/fulfillment/manage/(?:work/(?:detail|list|shops|start|submit)|pickup/(?:begin|prepare|preview|rebatch|redeem|resolve)|return/(?:arrival|list|visit))$ {")
             block = nginx.split(rule)[1].split("proxy_pass")[0]
             self.assertIn("limit_except POST", block)
             self.assertIn("shared-fulfillment:11118;", block)
+
+    def test_pickup_optional_inventory_client(self):
+        services = {name: {"enabled": True, "image": "example:test"} for name in ("catalog", "fulfillment", "inventory")}
+        off = config(objects(services=services), "fulfillment")
+        self.assertNotIn("shared-inventory", off["services"])
+        self.assertNotIn("inventoryTLS", off["extra"])
+        settings = services["fulfillment"]["config"] = {"extra": {"pickupFulfillment": True}}
+        docs = objects(services=services)
+        on = config(docs, "fulfillment")
+        self.assertEqual(on["services"]["shared-inventory"], "shared-inventory.sandbox-shared.svc.cluster.example:10119")
+        self.assertEqual(on["extra"]["commerceTLS"], off["extra"]["commerceTLS"])
+        self.assertIs(on["extra"]["pickupFulfillment"], True)
+        self.assertEqual(on["extra"]["inventoryTLS"], {
+            "certFile": "/run/service-secret/inventory-client.crt", "keyFile": "/run/service-secret/inventory-client.key",
+            "caFile": "/run/service-secret/inventory-ca.crt", "serverNames": {"shared-inventory": "shared-inventory"},
+        })
+        del services["inventory"]
+        self.assertIn("shared-inventory", render(services=services).stderr)
+        settings["services"] = {"shared-inventory": "private-stock:10119"}
+        self.assertEqual(config(objects(services=services), "fulfillment")["services"]["shared-inventory"], "private-stock:10119")
+        settings["extra"]["inventoryTLS"] = {"keyFile": "raw.key"}
+        self.assertIn("inventoryTLS", render(services=services).stderr)
+        settings["extra"] = {"pickupFulfillment": "true"}
+        self.assertIn("pickupFulfillment", render(services=services).stderr)
 
     def test_inventory_single_owner_adjustment_is_opt_in(self):
         services = {key: {"enabled": True, "image": "example:test"} for key in ("inventory", "catalog")}
@@ -215,11 +341,21 @@ class CommerceChartTest(unittest.TestCase):
         self.assertNotIn("commerceTLS", config(docs, "payment").get("extra", {}))
         self.assertNotIn("fulfillmentTLS", config(docs, "trade").get("extra", {}))
 
+    def test_finance_reader_secret_does_not_enter_config_map(self):
+        result = render(services={
+            "catalog": {"enabled": True, "image": "example:test"},
+            "fulfillment": {"enabled": True, "image": "example:test",
+                            "config": {"extra": {"financeReader": {"tenants": ["seller"]}}}},
+        })
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("financeReader", result.stderr)
+
     def test_manual_grpc_grants_only_add_one_peer_and_port(self):
         examples = CHART.parent / "examples"
         for target, filename, namespace, release, caller in (
             ("payment", "payment-owner-ingress.yaml", "dev-business", "sales", "business-sales"),
             ("fulfillment", "fulfillment-external-trade-ingress.yaml", "dev-shared", "checkout", "shared-trade"),
+            ("fulfillment", "fulfillment-finance-ingress.yaml", "dev-shared", "books", "shared-finance"),
         ):
             with self.subTest(target=target):
                 docs = objects([target, "catalog"] if target == "fulfillment" else [target], commerce={"enabled": True})

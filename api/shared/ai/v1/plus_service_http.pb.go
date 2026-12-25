@@ -36,6 +36,8 @@ const OperationSharedAiManagePlusDiscoverApplications = "/api.shared.ai.SharedAi
 const OperationSharedAiManagePlusFeedbackMyMessage = "/api.shared.ai.SharedAiManagePlus/FeedbackMyMessage"
 const OperationSharedAiManagePlusGetAgentDebugReport = "/api.shared.ai.SharedAiManagePlus/GetAgentDebugReport"
 const OperationSharedAiManagePlusGetEvidence = "/api.shared.ai.SharedAiManagePlus/GetEvidence"
+const OperationSharedAiManagePlusGetGroundedTrial = "/api.shared.ai.SharedAiManagePlus/GetGroundedTrial"
+const OperationSharedAiManagePlusGetKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/GetKnowledgeTrial"
 const OperationSharedAiManagePlusGetMyAgent = "/api.shared.ai.SharedAiManagePlus/GetMyAgent"
 const OperationSharedAiManagePlusGetMyArtifact = "/api.shared.ai.SharedAiManagePlus/GetMyArtifact"
 const OperationSharedAiManagePlusGetMyConversation = "/api.shared.ai.SharedAiManagePlus/GetMyConversation"
@@ -71,6 +73,8 @@ const OperationSharedAiManagePlusListRuns = "/api.shared.ai.SharedAiManagePlus/L
 const OperationSharedAiManagePlusListSteps = "/api.shared.ai.SharedAiManagePlus/ListSteps"
 const OperationSharedAiManagePlusMyTextToSpeech = "/api.shared.ai.SharedAiManagePlus/MyTextToSpeech"
 const OperationSharedAiManagePlusNominateSample = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+const OperationSharedAiManagePlusPrepareGroundedTrial = "/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial"
+const OperationSharedAiManagePlusPrepareKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/PrepareKnowledgeTrial"
 const OperationSharedAiManagePlusPrepareReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
 const OperationSharedAiManagePlusPrepareTrial = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
 const OperationSharedAiManagePlusPublishAgentPublication = "/api.shared.ai.SharedAiManagePlus/PublishAgentPublication"
@@ -88,6 +92,8 @@ const OperationSharedAiManagePlusSetMyAgentFavorite = "/api.shared.ai.SharedAiMa
 const OperationSharedAiManagePlusSetMyConversationFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
 const OperationSharedAiManagePlusSetSkillVisibility = "/api.shared.ai.SharedAiManagePlus/SetSkillVisibility"
 const OperationSharedAiManagePlusSetVoiceToneVisibility = "/api.shared.ai.SharedAiManagePlus/SetVoiceToneVisibility"
+const OperationSharedAiManagePlusStartGroundedTrial = "/api.shared.ai.SharedAiManagePlus/StartGroundedTrial"
+const OperationSharedAiManagePlusStartKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/StartKnowledgeTrial"
 const OperationSharedAiManagePlusStartReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial"
 const OperationSharedAiManagePlusStartTrial = "/api.shared.ai.SharedAiManagePlus/StartTrial"
 const OperationSharedAiManagePlusStreamSpeechASR = "/api.shared.ai.SharedAiManagePlus/StreamSpeechASR"
@@ -142,6 +148,10 @@ type SharedAiManagePlusHTTPServer interface {
 	GetAgentDebugReport(context.Context, *GetAgentDebugReportRequest) (*GetAgentDebugReportReply, error)
 	// GetEvidence 按当前权限查看步骤的证据摘要
 	GetEvidence(context.Context, *GetEvidenceRequest) (*GetEvidenceReply, error)
+	// GetGroundedTrial 查看本人检索后生成的诊断事实，查单不恢复回答。
+	GetGroundedTrial(context.Context, *GroundedTrialKey) (*GroundedTrialRun, error)
+	// GetKnowledgeTrial 查看本人检索试跑并对照同范围内的结果。
+	GetKnowledgeTrial(context.Context, *KnowledgeTrialKey) (*KnowledgeTrialRun, error)
 	// GetMyAgent [免权限] 获取本人自建智能体详情
 	GetMyAgent(context.Context, *MyAgentIDRequest) (*MyAgentDetail, error)
 	// GetMyArtifact [免权限] 获取本人 AI 生成产物详情与正文
@@ -212,6 +222,10 @@ type SharedAiManagePlusHTTPServer interface {
 	MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
+	PrepareGroundedTrial(context.Context, *GroundedTrialSpec) (*GroundedTrialPlan, error)
+	// PrepareKnowledgeTrial 准备本人一次受限的单库检索或列出已获准目标。
+	PrepareKnowledgeTrial(context.Context, *KnowledgeTrialSpec) (*KnowledgeTrialPlan, error)
 	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
 	PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error)
 	// PrepareTrial 校验隔离试验或分叉并预览合成输入。
@@ -246,6 +260,10 @@ type SharedAiManagePlusHTTPServer interface {
 	SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error)
+	// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
+	StartGroundedTrial(context.Context, *StartGroundedTrialRequest) (*GroundedTrialRun, error)
+	// StartKnowledgeTrial 按本次确认执行一次仅检索试跑。
+	StartKnowledgeTrial(context.Context, *StartKnowledgeTrialRequest) (*KnowledgeTrialRun, error)
 	// StartReadonlyTrial 确认密封计划并执行一次真实推理。
 	StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error)
 	// StartTrial 启动本人零外发试验。
@@ -292,6 +310,12 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/run/readonly/prepare", _SharedAiManagePlus_PrepareReadonlyTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/readonly/start", _SharedAiManagePlus_StartReadonlyTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/readonly/detail", _SharedAiManagePlus_GetReadonlyTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/knowledge/prepare", _SharedAiManagePlus_PrepareKnowledgeTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/knowledge/start", _SharedAiManagePlus_StartKnowledgeTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/knowledge/detail", _SharedAiManagePlus_GetKnowledgeTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/grounded/prepare", _SharedAiManagePlus_PrepareGroundedTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/grounded/start", _SharedAiManagePlus_StartGroundedTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/grounded/detail", _SharedAiManagePlus_GetGroundedTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/cancel", _SharedAiManagePlus_CancelRun0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/compare", _SharedAiManagePlus_CompareRuns0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/nominate", _SharedAiManagePlus_NominateSample0_HTTP_Handler(srv))
@@ -485,6 +509,120 @@ func _SharedAiManagePlus_GetReadonlyTrial0_HTTP_Handler(srv SharedAiManagePlusHT
 			return err
 		}
 		reply := out.(*ReadonlyTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_PrepareKnowledgeTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in KnowledgeTrialSpec
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPrepareKnowledgeTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareKnowledgeTrial(ctx, req.(*KnowledgeTrialSpec))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*KnowledgeTrialPlan)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_StartKnowledgeTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartKnowledgeTrialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusStartKnowledgeTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartKnowledgeTrial(ctx, req.(*StartKnowledgeTrialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*KnowledgeTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_GetKnowledgeTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in KnowledgeTrialKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusGetKnowledgeTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetKnowledgeTrial(ctx, req.(*KnowledgeTrialKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*KnowledgeTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_PrepareGroundedTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GroundedTrialSpec
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPrepareGroundedTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareGroundedTrial(ctx, req.(*GroundedTrialSpec))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroundedTrialPlan)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_StartGroundedTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartGroundedTrialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusStartGroundedTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartGroundedTrial(ctx, req.(*StartGroundedTrialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroundedTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_GetGroundedTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GroundedTrialKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusGetGroundedTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetGroundedTrial(ctx, req.(*GroundedTrialKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroundedTrialRun)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2063,6 +2201,10 @@ type SharedAiManagePlusHTTPClient interface {
 	GetAgentDebugReport(ctx context.Context, req *GetAgentDebugReportRequest, opts ...http.CallOption) (rsp *GetAgentDebugReportReply, err error)
 	// GetEvidence 按当前权限查看步骤的证据摘要
 	GetEvidence(ctx context.Context, req *GetEvidenceRequest, opts ...http.CallOption) (rsp *GetEvidenceReply, err error)
+	// GetGroundedTrial 查看本人检索后生成的诊断事实，查单不恢复回答。
+	GetGroundedTrial(ctx context.Context, req *GroundedTrialKey, opts ...http.CallOption) (rsp *GroundedTrialRun, err error)
+	// GetKnowledgeTrial 查看本人检索试跑并对照同范围内的结果。
+	GetKnowledgeTrial(ctx context.Context, req *KnowledgeTrialKey, opts ...http.CallOption) (rsp *KnowledgeTrialRun, err error)
 	// GetMyAgent [免权限] 获取本人自建智能体详情
 	GetMyAgent(ctx context.Context, req *MyAgentIDRequest, opts ...http.CallOption) (rsp *MyAgentDetail, err error)
 	// GetMyArtifact [免权限] 获取本人 AI 生成产物详情与正文
@@ -2133,6 +2275,10 @@ type SharedAiManagePlusHTTPClient interface {
 	MyTextToSpeech(ctx context.Context, req *MyTextToSpeechRequest, opts ...http.CallOption) (rsp *TextToSpeechReply, err error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *SamplePreview, err error)
+	// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
+	PrepareGroundedTrial(ctx context.Context, req *GroundedTrialSpec, opts ...http.CallOption) (rsp *GroundedTrialPlan, err error)
+	// PrepareKnowledgeTrial 准备本人一次受限的单库检索或列出已获准目标。
+	PrepareKnowledgeTrial(ctx context.Context, req *KnowledgeTrialSpec, opts ...http.CallOption) (rsp *KnowledgeTrialPlan, err error)
 	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
 	PrepareReadonlyTrial(ctx context.Context, req *ReadonlyTrialSpec, opts ...http.CallOption) (rsp *ReadonlyTrialPlan, err error)
 	// PrepareTrial 校验隔离试验或分叉并预览合成输入。
@@ -2167,6 +2313,10 @@ type SharedAiManagePlusHTTPClient interface {
 	SetSkillVisibility(ctx context.Context, req *SetSkillVisibilityRequest, opts ...http.CallOption) (rsp *SkillVisibilityReply, err error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(ctx context.Context, req *SetVoiceToneVisibilityRequest, opts ...http.CallOption) (rsp *VoiceToneVisibilityReply, err error)
+	// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
+	StartGroundedTrial(ctx context.Context, req *StartGroundedTrialRequest, opts ...http.CallOption) (rsp *GroundedTrialRun, err error)
+	// StartKnowledgeTrial 按本次确认执行一次仅检索试跑。
+	StartKnowledgeTrial(ctx context.Context, req *StartKnowledgeTrialRequest, opts ...http.CallOption) (rsp *KnowledgeTrialRun, err error)
 	// StartReadonlyTrial 确认密封计划并执行一次真实推理。
 	StartReadonlyTrial(ctx context.Context, req *StartReadonlyTrialRequest, opts ...http.CallOption) (rsp *ReadonlyTrialRun, err error)
 	// StartTrial 启动本人零外发试验。
@@ -2510,6 +2660,42 @@ func (c *SharedAiManagePlusHTTPClientImpl) GetEvidence(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusGetEvidence),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetGroundedTrial 查看本人检索后生成的诊断事实，查单不恢复回答。
+func (c *SharedAiManagePlusHTTPClientImpl) GetGroundedTrial(ctx context.Context, in *GroundedTrialKey, opts ...http.CallOption) (*GroundedTrialRun, error) {
+	var out GroundedTrialRun
+	pattern := "/api/shared/ai/manage/run/grounded/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusGetGroundedTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetKnowledgeTrial 查看本人检索试跑并对照同范围内的结果。
+func (c *SharedAiManagePlusHTTPClientImpl) GetKnowledgeTrial(ctx context.Context, in *KnowledgeTrialKey, opts ...http.CallOption) (*KnowledgeTrialRun, error) {
+	var out KnowledgeTrialRun
+	pattern := "/api/shared/ai/manage/run/knowledge/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusGetKnowledgeTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3149,6 +3335,42 @@ func (c *SharedAiManagePlusHTTPClientImpl) NominateSample(ctx context.Context, i
 	return &out, nil
 }
 
+// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
+func (c *SharedAiManagePlusHTTPClientImpl) PrepareGroundedTrial(ctx context.Context, in *GroundedTrialSpec, opts ...http.CallOption) (*GroundedTrialPlan, error) {
+	var out GroundedTrialPlan
+	pattern := "/api/shared/ai/manage/run/grounded/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPrepareGroundedTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PrepareKnowledgeTrial 准备本人一次受限的单库检索或列出已获准目标。
+func (c *SharedAiManagePlusHTTPClientImpl) PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialSpec, opts ...http.CallOption) (*KnowledgeTrialPlan, error) {
+	var out KnowledgeTrialPlan
+	pattern := "/api/shared/ai/manage/run/knowledge/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPrepareKnowledgeTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
 func (c *SharedAiManagePlusHTTPClientImpl) PrepareReadonlyTrial(ctx context.Context, in *ReadonlyTrialSpec, opts ...http.CallOption) (*ReadonlyTrialPlan, error) {
 	var out ReadonlyTrialPlan
@@ -3446,6 +3668,42 @@ func (c *SharedAiManagePlusHTTPClientImpl) SetVoiceToneVisibility(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusSetVoiceToneVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
+func (c *SharedAiManagePlusHTTPClientImpl) StartGroundedTrial(ctx context.Context, in *StartGroundedTrialRequest, opts ...http.CallOption) (*GroundedTrialRun, error) {
+	var out GroundedTrialRun
+	pattern := "/api/shared/ai/manage/run/grounded/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusStartGroundedTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartKnowledgeTrial 按本次确认执行一次仅检索试跑。
+func (c *SharedAiManagePlusHTTPClientImpl) StartKnowledgeTrial(ctx context.Context, in *StartKnowledgeTrialRequest, opts ...http.CallOption) (*KnowledgeTrialRun, error) {
+	var out KnowledgeTrialRun
+	pattern := "/api/shared/ai/manage/run/knowledge/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusStartKnowledgeTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

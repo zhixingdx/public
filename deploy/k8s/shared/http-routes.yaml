@@ -87,6 +87,15 @@ fulfillment:
     listener: manage
     upstreamPrefix: manage
     paths:
+      - pickup/begin
+      - pickup/prepare
+      - pickup/preview
+      - pickup/rebatch
+      - pickup/redeem
+      - pickup/resolve
+      - return/arrival
+      - return/list
+      - return/visit
       - work/detail
       - work/list
       - work/shops
@@ -132,6 +141,19 @@ inventory:
       - supply/list
       - supply/options
       - supply/save
+cart:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - plus/myCart/change
+      - plus/myCart/get
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - plus/myCart/change
+      - plus/myCart/get
 catalog:
   manage:
     listener: manage

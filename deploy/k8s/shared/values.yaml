@@ -13,7 +13,8 @@ baseNamespace: ""
 storagePrefixes: [] # 自定义 CDN 或业务读取需要额外匹配的 URL 前缀。
 clusterDomain: cluster.local
 resources:
-  requests: {cpu: 25m, memory: 64Mi}
+  requests: {cpu: 25m, memory: 64Mi, ephemeral-storage: 64Mi}
+  limits: {ephemeral-storage: 1Gi}
 temporal:
   address: temporal-frontend.temporal.svc:7233
 search:
@@ -43,6 +44,14 @@ services:
     image: "" # 启用前指定目录镜像并在本服务 Secret 中配置 gRPC 双向证书。
     memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
     config: {data: {noCreateSchema: true}}
+  cart:
+    enabled: false
+    image: ""
+    memberSite: {tenantID: "", realm: ""}
+    config:
+      services: {base-audit-accounts: ""} # 仅填写已登记本项目账号来源的强验证入口。
+      data: {noCreateSchema: true}
+      extra: {disabledWrites: false}
   trade:
     enabled: false
     image: "" # 启用前指定交易镜像，并在 shared-trade-runtime 中配置访问目录、支付和履约的双向 TLS 证书。
@@ -103,6 +112,11 @@ services:
     config: {}
   resource:
     enabled: false
+    # 目录导出期间 ZIP 会暂存到 /tmp，容器预算另含日志和可写层。
+    tmpSizeLimit: 4Gi
+    resources:
+      requests: {ephemeral-storage: 256Mi}
+      limits: {ephemeral-storage: 5Gi}
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-resource@sha256:259556fbd8dc46004facf6c8dd1b5ba4801d13ee09649dc1fa2f6485bd1e2c76
     # 内网对象服务填写 Base 签发的原件下载和审批证据上传主机，不能包含协议、路径或端口。
     config: {extra: {trustedStorageHosts: [], maintenanceIntervalSeconds: 60}}

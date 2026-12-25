@@ -4,6 +4,9 @@ services:
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/web-tenant-web:${OIPIVOT_TAG:-dev}
     pull_policy: always
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}
     environment:
       TENANT_VALIDITY_MODE: ${TENANT_VALIDITY_MODE:-local}
       TENANT_WEB_REALM: ${VITE_REALM:-default}

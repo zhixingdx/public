@@ -9,6 +9,7 @@ approval: {}
 assessment:
   get: [assignment/accessible/detail]
 calendar: {}
+cart: {}
 catalog: {}
 elearning: {}
 operations:

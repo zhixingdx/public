@@ -181,16 +181,38 @@ class SharedChartTest(unittest.TestCase):
             return {doc["metadata"]["name"]: doc["spec"]["template"]["spec"]["containers"][0]["resources"]
                     for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "Deployment"}
 
-        self.assertEqual(resources()["shared-member"], {"requests": {"cpu": "25m", "memory": "64Mi"}})
+        self.assertEqual(resources()["shared-member"], {
+            "requests": {"cpu": "25m", "memory": "64Mi", "ephemeral-storage": "64Mi"},
+            "limits": {"ephemeral-storage": "1Gi"},
+        })
         actual = resources("--set", "resources.requests.memory=96Mi,resources.limits.cpu=1,resources.limits.memory=256Mi",
-                           "--set", "services.comment.resources.requests.cpu=50m,services.comment.resources.limits.cpu=2")
-        self.assertEqual(actual["shared-comment"], {"requests": {"cpu": "50m", "memory": "96Mi"}})
-        self.assertEqual(actual["shared-member"], {"requests": {"cpu": "25m", "memory": "96Mi"}})
+                           "--set", "services.comment.resources.requests.cpu=50m,services.comment.resources.limits.cpu=2",
+                           "--set", "resources.limits.ephemeral-storage=2Gi,services.comment.resources.limits.ephemeral-storage=3Gi")
+        for name, cpu, limit in (("shared-comment", "50m", "3Gi"), ("shared-member", "25m", "2Gi")):
+            self.assertEqual(actual[name], {
+                "requests": {"cpu": cpu, "memory": "96Mi", "ephemeral-storage": "64Mi"},
+                "limits": {"ephemeral-storage": limit},
+            })
+
+    def test_resource_zip_work_disk(self):
+        for tmp, limit, extra in (("4Gi", "5Gi", []), ("8Gi", "10Gi", [
+                "--set", "services.resource.tmpSizeLimit=8Gi,services.resource.resources.limits.ephemeral-storage=10Gi"])):
+            result = subprocess.check_output([
+                "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+                "--set", "services.resource.enabled=true,redis.address=redis:6379,gateway.managed=false", *extra,
+            ], text=True)
+            pod = next(o["spec"]["template"]["spec"] for o in yaml.safe_load_all(result) if o and o["kind"] == "Deployment")
+            app = pod["containers"][0]
+            self.assertEqual(app["resources"]["requests"]["ephemeral-storage"], "256Mi")
+            self.assertEqual(app["resources"]["limits"], {"ephemeral-storage": limit})
+            self.assertIn({"name": "work-tmp", "emptyDir": {"sizeLimit": tmp}}, pod["volumes"])
+            self.assertIn({"name": "work-tmp", "mountPath": "/tmp"}, app["volumeMounts"])
 
     def test_tenant_validity_injection(self):
         catalog = yaml.safe_load((CHART / "catalog.yaml").read_text())
         defaults = ["helm", "template", "shared", str(CHART), "-n", "dev-shared"]
         args = [*defaults, "--set", "gateway.managed=false,redis.address=redis:6379,baseNamespace=custom-base,clusterDomain=test.local"]
+        args += ["--set", "services.cart.config.services.base-audit-accounts=accounts:10012"]
         for name in catalog:
             args += ["--set", f"services.{name}.enabled=true,services.{name}.image=shared-{name}:test"]
         for overrides, project, target, validity in [

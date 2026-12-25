@@ -18,6 +18,7 @@
         "config": {"type": "object"},
         "shared": {"type": "object"},
         "resources": {"type": "object"},
+        "tmpSizeLimit": {"type": "string", "minLength": 1},
         "existingSecret": {"type": "string", "minLength": 1},
         "secretMounts": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
         "moderationNamespace": {"type": "string", "minLength": 1},

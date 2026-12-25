@@ -8,6 +8,9 @@ services:
   object-bucket:
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-10-15T17-29-55Z@sha256:137cb7f17812c965fb22f59b49cc5d18bf90d7d26b7020d6c6701eff127ea1a2
   temporal-schema:
+    logging: &logging
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools:1.32.2@sha256:d6655e288364110b61204fbae5f103232b2c5c78e647a27bc11603d274145809
     depends_on: {mysql: {condition: service_healthy}}
@@ -25,6 +28,7 @@ services:
       timeout: 3s
       retries: 60
   temporal-namespace:
+    logging: *logging
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools:1.32.2@sha256:d6655e288364110b61204fbae5f103232b2c5c78e647a27bc11603d274145809
     depends_on: {temporal: {condition: service_healthy}}

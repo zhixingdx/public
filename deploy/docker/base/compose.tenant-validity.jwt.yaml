@@ -72,6 +72,10 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/calendar/zzzzz.validity.jwt.yaml:ro
+  shared-cart:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/cart/zzzzz.validity.jwt.yaml:ro
   shared-catalog:
     volumes:
       - *verifier

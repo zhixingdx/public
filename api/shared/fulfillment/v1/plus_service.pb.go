@@ -25,8 +25,9 @@ var File_shared_fulfillment_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_fulfillment_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"(shared/fulfillment/v1/plus_service.proto\x12\x16api.shared.fulfillment\x1a\x1cgoogle/api/annotations.proto\x1a(shared/fulfillment/v1/plus_message.proto2\xcb\x10\n" +
-	"\x1bSharedFulfillmentManagePlus\x12n\n" +
+	"(shared/fulfillment/v1/plus_service.proto\x12\x16api.shared.fulfillment\x1a\x1cgoogle/api/annotations.proto\x1a(shared/fulfillment/v1/plus_message.proto2\xa6\x1e\n" +
+	"\x1bSharedFulfillmentManagePlus\x12s\n" +
+	"\x12ListFinancialFacts\x121.api.shared.fulfillment.ListFinancialFactsRequest\x1a*.api.shared.fulfillment.FinancialFactsPage\x12n\n" +
 	"\x14DispatchSubscription\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12q\n" +
 	"\x17GetSubscriptionDelivery\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12w\n" +
 	"\x1dPrepareSubscriptionRevocation\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12v\n" +
@@ -44,68 +45,117 @@ const file_shared_fulfillment_v1_plus_service_proto_rawDesc = "" +
 	"\x0eListWorkOrders\x12-.api.shared.fulfillment.ListWorkOrdersRequest\x1a%.api.shared.fulfillment.WorkOrderPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/fulfillment/manage/work/list\x12\x96\x01\n" +
 	"\fGetWorkOrder\x12+.api.shared.fulfillment.GetWorkOrderRequest\x1a\".api.shared.fulfillment.WorkDetail\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/fulfillment/manage/work/detail\x12\x8f\x01\n" +
 	"\tStartWork\x12(.api.shared.fulfillment.StartWorkRequest\x1a\".api.shared.fulfillment.WorkResult\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/fulfillment/manage/work/start\x12\x94\x01\n" +
-	"\vSubmitProof\x12*.api.shared.fulfillment.SubmitProofRequest\x1a\".api.shared.fulfillment.WorkResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/fulfillment/manage/work/submitB]\n" +
+	"\vSubmitProof\x12*.api.shared.fulfillment.SubmitProofRequest\x1a\".api.shared.fulfillment.WorkResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/fulfillment/manage/work/submit\x12e\n" +
+	"\x0fIssuePickupPass\x12).api.shared.fulfillment.PickupPassRequest\x1a'.api.shared.fulfillment.PickupPassReply\x12a\n" +
+	"\x10RevokePickupPass\x12).api.shared.fulfillment.PickupPassRequest\x1a\".api.shared.fulfillment.WorkResult\x12\x9b\x01\n" +
+	"\rPreparePickup\x12,.api.shared.fulfillment.PreparePickupRequest\x1a\".api.shared.fulfillment.WorkResult\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/fulfillment/manage/pickup/prepare\x12\x9b\x01\n" +
+	"\rRebatchPickup\x12,.api.shared.fulfillment.RebatchPickupRequest\x1a\".api.shared.fulfillment.WorkResult\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/fulfillment/manage/pickup/rebatch\x12\x9e\x01\n" +
+	"\rPreviewPickup\x12,.api.shared.fulfillment.PreviewPickupRequest\x1a%.api.shared.fulfillment.PickupPreview\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/fulfillment/manage/pickup/preview\x12\x9a\x01\n" +
+	"\rBeginHandover\x12-.api.shared.fulfillment.PickupHandoverRequest\x1a\".api.shared.fulfillment.WorkResult\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/fulfillment/manage/pickup/begin\x12\x9a\x01\n" +
+	"\fRedeemPickup\x12-.api.shared.fulfillment.PickupHandoverRequest\x1a\".api.shared.fulfillment.WorkResult\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/fulfillment/manage/pickup/redeem\x12\x9b\x01\n" +
+	"\rResolvePickup\x12,.api.shared.fulfillment.ResolvePickupRequest\x1a\".api.shared.fulfillment.WorkResult\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/fulfillment/manage/pickup/resolve\x12\xa1\x01\n" +
+	"\x0fListWorkReturns\x12..api.shared.fulfillment.ListWorkReturnsRequest\x1a'.api.shared.fulfillment.WorkReturnsPage\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/fulfillment/manage/return/list\x12\x9b\x01\n" +
+	"\x11RecordReturnVisit\x12*.api.shared.fulfillment.ReturnVisitRequest\x1a\".api.shared.fulfillment.WorkResult\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/fulfillment/manage/return/visit\x12\xa2\x01\n" +
+	"\x14ConfirmReturnArrival\x12,.api.shared.fulfillment.ReturnArrivalRequest\x1a\".api.shared.fulfillment.WorkResult\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/fulfillment/manage/return/arrivalB]\n" +
 	"\x16api.shared.fulfillmentP\x01ZAgithub.com/zhixingdx/public/api/shared/fulfillment/v1;fulfillmentb\x06proto3"
 
 var file_shared_fulfillment_v1_plus_service_proto_goTypes = []any{
-	(*SubscriptionRequest)(nil),   // 0: api.shared.fulfillment.SubscriptionRequest
-	(*PlanRequest)(nil),           // 1: api.shared.fulfillment.PlanRequest
-	(*DispatchRequest)(nil),       // 2: api.shared.fulfillment.DispatchRequest
-	(*GetProgressRequest)(nil),    // 3: api.shared.fulfillment.GetProgressRequest
-	(*HoldRequest)(nil),           // 4: api.shared.fulfillment.HoldRequest
-	(*DeliveryAcceptance)(nil),    // 5: api.shared.fulfillment.DeliveryAcceptance
-	(*ListWorkShopsRequest)(nil),  // 6: api.shared.fulfillment.ListWorkShopsRequest
-	(*ListWorkOrdersRequest)(nil), // 7: api.shared.fulfillment.ListWorkOrdersRequest
-	(*GetWorkOrderRequest)(nil),   // 8: api.shared.fulfillment.GetWorkOrderRequest
-	(*StartWorkRequest)(nil),      // 9: api.shared.fulfillment.StartWorkRequest
-	(*SubmitProofRequest)(nil),    // 10: api.shared.fulfillment.SubmitProofRequest
-	(*SubscriptionReply)(nil),     // 11: api.shared.fulfillment.SubscriptionReply
-	(*PlanReply)(nil),             // 12: api.shared.fulfillment.PlanReply
-	(*WorkResult)(nil),            // 13: api.shared.fulfillment.WorkResult
-	(*GetProgressReply)(nil),      // 14: api.shared.fulfillment.GetProgressReply
-	(*WorkShopPage)(nil),          // 15: api.shared.fulfillment.WorkShopPage
-	(*WorkOrderPage)(nil),         // 16: api.shared.fulfillment.WorkOrderPage
-	(*WorkDetail)(nil),            // 17: api.shared.fulfillment.WorkDetail
+	(*ListFinancialFactsRequest)(nil), // 0: api.shared.fulfillment.ListFinancialFactsRequest
+	(*SubscriptionRequest)(nil),       // 1: api.shared.fulfillment.SubscriptionRequest
+	(*PlanRequest)(nil),               // 2: api.shared.fulfillment.PlanRequest
+	(*DispatchRequest)(nil),           // 3: api.shared.fulfillment.DispatchRequest
+	(*GetProgressRequest)(nil),        // 4: api.shared.fulfillment.GetProgressRequest
+	(*HoldRequest)(nil),               // 5: api.shared.fulfillment.HoldRequest
+	(*DeliveryAcceptance)(nil),        // 6: api.shared.fulfillment.DeliveryAcceptance
+	(*ListWorkShopsRequest)(nil),      // 7: api.shared.fulfillment.ListWorkShopsRequest
+	(*ListWorkOrdersRequest)(nil),     // 8: api.shared.fulfillment.ListWorkOrdersRequest
+	(*GetWorkOrderRequest)(nil),       // 9: api.shared.fulfillment.GetWorkOrderRequest
+	(*StartWorkRequest)(nil),          // 10: api.shared.fulfillment.StartWorkRequest
+	(*SubmitProofRequest)(nil),        // 11: api.shared.fulfillment.SubmitProofRequest
+	(*PickupPassRequest)(nil),         // 12: api.shared.fulfillment.PickupPassRequest
+	(*PreparePickupRequest)(nil),      // 13: api.shared.fulfillment.PreparePickupRequest
+	(*RebatchPickupRequest)(nil),      // 14: api.shared.fulfillment.RebatchPickupRequest
+	(*PreviewPickupRequest)(nil),      // 15: api.shared.fulfillment.PreviewPickupRequest
+	(*PickupHandoverRequest)(nil),     // 16: api.shared.fulfillment.PickupHandoverRequest
+	(*ResolvePickupRequest)(nil),      // 17: api.shared.fulfillment.ResolvePickupRequest
+	(*ListWorkReturnsRequest)(nil),    // 18: api.shared.fulfillment.ListWorkReturnsRequest
+	(*ReturnVisitRequest)(nil),        // 19: api.shared.fulfillment.ReturnVisitRequest
+	(*ReturnArrivalRequest)(nil),      // 20: api.shared.fulfillment.ReturnArrivalRequest
+	(*FinancialFactsPage)(nil),        // 21: api.shared.fulfillment.FinancialFactsPage
+	(*SubscriptionReply)(nil),         // 22: api.shared.fulfillment.SubscriptionReply
+	(*PlanReply)(nil),                 // 23: api.shared.fulfillment.PlanReply
+	(*WorkResult)(nil),                // 24: api.shared.fulfillment.WorkResult
+	(*GetProgressReply)(nil),          // 25: api.shared.fulfillment.GetProgressReply
+	(*WorkShopPage)(nil),              // 26: api.shared.fulfillment.WorkShopPage
+	(*WorkOrderPage)(nil),             // 27: api.shared.fulfillment.WorkOrderPage
+	(*WorkDetail)(nil),                // 28: api.shared.fulfillment.WorkDetail
+	(*PickupPassReply)(nil),           // 29: api.shared.fulfillment.PickupPassReply
+	(*PickupPreview)(nil),             // 30: api.shared.fulfillment.PickupPreview
+	(*WorkReturnsPage)(nil),           // 31: api.shared.fulfillment.WorkReturnsPage
 }
 var file_shared_fulfillment_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.fulfillment.SharedFulfillmentManagePlus.DispatchSubscription:input_type -> api.shared.fulfillment.SubscriptionRequest
-	0,  // 1: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionDelivery:input_type -> api.shared.fulfillment.SubscriptionRequest
-	0,  // 2: api.shared.fulfillment.SharedFulfillmentManagePlus.PrepareSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
-	0,  // 3: api.shared.fulfillment.SharedFulfillmentManagePlus.CommitSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
-	0,  // 4: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
-	0,  // 5: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
-	1,  // 6: api.shared.fulfillment.SharedFulfillmentManagePlus.Plan:input_type -> api.shared.fulfillment.PlanRequest
-	2,  // 7: api.shared.fulfillment.SharedFulfillmentManagePlus.Dispatch:input_type -> api.shared.fulfillment.DispatchRequest
-	3,  // 8: api.shared.fulfillment.SharedFulfillmentManagePlus.GetProgress:input_type -> api.shared.fulfillment.GetProgressRequest
-	4,  // 9: api.shared.fulfillment.SharedFulfillmentManagePlus.Freeze:input_type -> api.shared.fulfillment.HoldRequest
-	4,  // 10: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseFreeze:input_type -> api.shared.fulfillment.HoldRequest
-	4,  // 11: api.shared.fulfillment.SharedFulfillmentManagePlus.Cancel:input_type -> api.shared.fulfillment.HoldRequest
-	5,  // 12: api.shared.fulfillment.SharedFulfillmentManagePlus.AcceptDelivery:input_type -> api.shared.fulfillment.DeliveryAcceptance
-	6,  // 13: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkShops:input_type -> api.shared.fulfillment.ListWorkShopsRequest
-	7,  // 14: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkOrders:input_type -> api.shared.fulfillment.ListWorkOrdersRequest
-	8,  // 15: api.shared.fulfillment.SharedFulfillmentManagePlus.GetWorkOrder:input_type -> api.shared.fulfillment.GetWorkOrderRequest
-	9,  // 16: api.shared.fulfillment.SharedFulfillmentManagePlus.StartWork:input_type -> api.shared.fulfillment.StartWorkRequest
-	10, // 17: api.shared.fulfillment.SharedFulfillmentManagePlus.SubmitProof:input_type -> api.shared.fulfillment.SubmitProofRequest
-	11, // 18: api.shared.fulfillment.SharedFulfillmentManagePlus.DispatchSubscription:output_type -> api.shared.fulfillment.SubscriptionReply
-	11, // 19: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionDelivery:output_type -> api.shared.fulfillment.SubscriptionReply
-	11, // 20: api.shared.fulfillment.SharedFulfillmentManagePlus.PrepareSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
-	11, // 21: api.shared.fulfillment.SharedFulfillmentManagePlus.CommitSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
-	11, // 22: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
-	11, // 23: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
-	12, // 24: api.shared.fulfillment.SharedFulfillmentManagePlus.Plan:output_type -> api.shared.fulfillment.PlanReply
-	13, // 25: api.shared.fulfillment.SharedFulfillmentManagePlus.Dispatch:output_type -> api.shared.fulfillment.WorkResult
-	14, // 26: api.shared.fulfillment.SharedFulfillmentManagePlus.GetProgress:output_type -> api.shared.fulfillment.GetProgressReply
-	13, // 27: api.shared.fulfillment.SharedFulfillmentManagePlus.Freeze:output_type -> api.shared.fulfillment.WorkResult
-	13, // 28: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseFreeze:output_type -> api.shared.fulfillment.WorkResult
-	13, // 29: api.shared.fulfillment.SharedFulfillmentManagePlus.Cancel:output_type -> api.shared.fulfillment.WorkResult
-	13, // 30: api.shared.fulfillment.SharedFulfillmentManagePlus.AcceptDelivery:output_type -> api.shared.fulfillment.WorkResult
-	15, // 31: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkShops:output_type -> api.shared.fulfillment.WorkShopPage
-	16, // 32: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkOrders:output_type -> api.shared.fulfillment.WorkOrderPage
-	17, // 33: api.shared.fulfillment.SharedFulfillmentManagePlus.GetWorkOrder:output_type -> api.shared.fulfillment.WorkDetail
-	13, // 34: api.shared.fulfillment.SharedFulfillmentManagePlus.StartWork:output_type -> api.shared.fulfillment.WorkResult
-	13, // 35: api.shared.fulfillment.SharedFulfillmentManagePlus.SubmitProof:output_type -> api.shared.fulfillment.WorkResult
-	18, // [18:36] is the sub-list for method output_type
-	0,  // [0:18] is the sub-list for method input_type
+	0,  // 0: api.shared.fulfillment.SharedFulfillmentManagePlus.ListFinancialFacts:input_type -> api.shared.fulfillment.ListFinancialFactsRequest
+	1,  // 1: api.shared.fulfillment.SharedFulfillmentManagePlus.DispatchSubscription:input_type -> api.shared.fulfillment.SubscriptionRequest
+	1,  // 2: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionDelivery:input_type -> api.shared.fulfillment.SubscriptionRequest
+	1,  // 3: api.shared.fulfillment.SharedFulfillmentManagePlus.PrepareSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	1,  // 4: api.shared.fulfillment.SharedFulfillmentManagePlus.CommitSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	1,  // 5: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	1,  // 6: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	2,  // 7: api.shared.fulfillment.SharedFulfillmentManagePlus.Plan:input_type -> api.shared.fulfillment.PlanRequest
+	3,  // 8: api.shared.fulfillment.SharedFulfillmentManagePlus.Dispatch:input_type -> api.shared.fulfillment.DispatchRequest
+	4,  // 9: api.shared.fulfillment.SharedFulfillmentManagePlus.GetProgress:input_type -> api.shared.fulfillment.GetProgressRequest
+	5,  // 10: api.shared.fulfillment.SharedFulfillmentManagePlus.Freeze:input_type -> api.shared.fulfillment.HoldRequest
+	5,  // 11: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseFreeze:input_type -> api.shared.fulfillment.HoldRequest
+	5,  // 12: api.shared.fulfillment.SharedFulfillmentManagePlus.Cancel:input_type -> api.shared.fulfillment.HoldRequest
+	6,  // 13: api.shared.fulfillment.SharedFulfillmentManagePlus.AcceptDelivery:input_type -> api.shared.fulfillment.DeliveryAcceptance
+	7,  // 14: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkShops:input_type -> api.shared.fulfillment.ListWorkShopsRequest
+	8,  // 15: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkOrders:input_type -> api.shared.fulfillment.ListWorkOrdersRequest
+	9,  // 16: api.shared.fulfillment.SharedFulfillmentManagePlus.GetWorkOrder:input_type -> api.shared.fulfillment.GetWorkOrderRequest
+	10, // 17: api.shared.fulfillment.SharedFulfillmentManagePlus.StartWork:input_type -> api.shared.fulfillment.StartWorkRequest
+	11, // 18: api.shared.fulfillment.SharedFulfillmentManagePlus.SubmitProof:input_type -> api.shared.fulfillment.SubmitProofRequest
+	12, // 19: api.shared.fulfillment.SharedFulfillmentManagePlus.IssuePickupPass:input_type -> api.shared.fulfillment.PickupPassRequest
+	12, // 20: api.shared.fulfillment.SharedFulfillmentManagePlus.RevokePickupPass:input_type -> api.shared.fulfillment.PickupPassRequest
+	13, // 21: api.shared.fulfillment.SharedFulfillmentManagePlus.PreparePickup:input_type -> api.shared.fulfillment.PreparePickupRequest
+	14, // 22: api.shared.fulfillment.SharedFulfillmentManagePlus.RebatchPickup:input_type -> api.shared.fulfillment.RebatchPickupRequest
+	15, // 23: api.shared.fulfillment.SharedFulfillmentManagePlus.PreviewPickup:input_type -> api.shared.fulfillment.PreviewPickupRequest
+	16, // 24: api.shared.fulfillment.SharedFulfillmentManagePlus.BeginHandover:input_type -> api.shared.fulfillment.PickupHandoverRequest
+	16, // 25: api.shared.fulfillment.SharedFulfillmentManagePlus.RedeemPickup:input_type -> api.shared.fulfillment.PickupHandoverRequest
+	17, // 26: api.shared.fulfillment.SharedFulfillmentManagePlus.ResolvePickup:input_type -> api.shared.fulfillment.ResolvePickupRequest
+	18, // 27: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkReturns:input_type -> api.shared.fulfillment.ListWorkReturnsRequest
+	19, // 28: api.shared.fulfillment.SharedFulfillmentManagePlus.RecordReturnVisit:input_type -> api.shared.fulfillment.ReturnVisitRequest
+	20, // 29: api.shared.fulfillment.SharedFulfillmentManagePlus.ConfirmReturnArrival:input_type -> api.shared.fulfillment.ReturnArrivalRequest
+	21, // 30: api.shared.fulfillment.SharedFulfillmentManagePlus.ListFinancialFacts:output_type -> api.shared.fulfillment.FinancialFactsPage
+	22, // 31: api.shared.fulfillment.SharedFulfillmentManagePlus.DispatchSubscription:output_type -> api.shared.fulfillment.SubscriptionReply
+	22, // 32: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionDelivery:output_type -> api.shared.fulfillment.SubscriptionReply
+	22, // 33: api.shared.fulfillment.SharedFulfillmentManagePlus.PrepareSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	22, // 34: api.shared.fulfillment.SharedFulfillmentManagePlus.CommitSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	22, // 35: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	22, // 36: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	23, // 37: api.shared.fulfillment.SharedFulfillmentManagePlus.Plan:output_type -> api.shared.fulfillment.PlanReply
+	24, // 38: api.shared.fulfillment.SharedFulfillmentManagePlus.Dispatch:output_type -> api.shared.fulfillment.WorkResult
+	25, // 39: api.shared.fulfillment.SharedFulfillmentManagePlus.GetProgress:output_type -> api.shared.fulfillment.GetProgressReply
+	24, // 40: api.shared.fulfillment.SharedFulfillmentManagePlus.Freeze:output_type -> api.shared.fulfillment.WorkResult
+	24, // 41: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseFreeze:output_type -> api.shared.fulfillment.WorkResult
+	24, // 42: api.shared.fulfillment.SharedFulfillmentManagePlus.Cancel:output_type -> api.shared.fulfillment.WorkResult
+	24, // 43: api.shared.fulfillment.SharedFulfillmentManagePlus.AcceptDelivery:output_type -> api.shared.fulfillment.WorkResult
+	26, // 44: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkShops:output_type -> api.shared.fulfillment.WorkShopPage
+	27, // 45: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkOrders:output_type -> api.shared.fulfillment.WorkOrderPage
+	28, // 46: api.shared.fulfillment.SharedFulfillmentManagePlus.GetWorkOrder:output_type -> api.shared.fulfillment.WorkDetail
+	24, // 47: api.shared.fulfillment.SharedFulfillmentManagePlus.StartWork:output_type -> api.shared.fulfillment.WorkResult
+	24, // 48: api.shared.fulfillment.SharedFulfillmentManagePlus.SubmitProof:output_type -> api.shared.fulfillment.WorkResult
+	29, // 49: api.shared.fulfillment.SharedFulfillmentManagePlus.IssuePickupPass:output_type -> api.shared.fulfillment.PickupPassReply
+	24, // 50: api.shared.fulfillment.SharedFulfillmentManagePlus.RevokePickupPass:output_type -> api.shared.fulfillment.WorkResult
+	24, // 51: api.shared.fulfillment.SharedFulfillmentManagePlus.PreparePickup:output_type -> api.shared.fulfillment.WorkResult
+	24, // 52: api.shared.fulfillment.SharedFulfillmentManagePlus.RebatchPickup:output_type -> api.shared.fulfillment.WorkResult
+	30, // 53: api.shared.fulfillment.SharedFulfillmentManagePlus.PreviewPickup:output_type -> api.shared.fulfillment.PickupPreview
+	24, // 54: api.shared.fulfillment.SharedFulfillmentManagePlus.BeginHandover:output_type -> api.shared.fulfillment.WorkResult
+	24, // 55: api.shared.fulfillment.SharedFulfillmentManagePlus.RedeemPickup:output_type -> api.shared.fulfillment.WorkResult
+	24, // 56: api.shared.fulfillment.SharedFulfillmentManagePlus.ResolvePickup:output_type -> api.shared.fulfillment.WorkResult
+	31, // 57: api.shared.fulfillment.SharedFulfillmentManagePlus.ListWorkReturns:output_type -> api.shared.fulfillment.WorkReturnsPage
+	24, // 58: api.shared.fulfillment.SharedFulfillmentManagePlus.RecordReturnVisit:output_type -> api.shared.fulfillment.WorkResult
+	24, // 59: api.shared.fulfillment.SharedFulfillmentManagePlus.ConfirmReturnArrival:output_type -> api.shared.fulfillment.WorkResult
+	30, // [30:60] is the sub-list for method output_type
+	0,  // [0:30] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

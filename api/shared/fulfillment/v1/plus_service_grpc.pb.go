@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedFulfillmentManagePlus_ListFinancialFacts_FullMethodName            = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListFinancialFacts"
 	SharedFulfillmentManagePlus_DispatchSubscription_FullMethodName          = "/api.shared.fulfillment.SharedFulfillmentManagePlus/DispatchSubscription"
 	SharedFulfillmentManagePlus_GetSubscriptionDelivery_FullMethodName       = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetSubscriptionDelivery"
 	SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_FullMethodName = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PrepareSubscriptionRevocation"
@@ -37,12 +38,25 @@ const (
 	SharedFulfillmentManagePlus_GetWorkOrder_FullMethodName                  = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetWorkOrder"
 	SharedFulfillmentManagePlus_StartWork_FullMethodName                     = "/api.shared.fulfillment.SharedFulfillmentManagePlus/StartWork"
 	SharedFulfillmentManagePlus_SubmitProof_FullMethodName                   = "/api.shared.fulfillment.SharedFulfillmentManagePlus/SubmitProof"
+	SharedFulfillmentManagePlus_IssuePickupPass_FullMethodName               = "/api.shared.fulfillment.SharedFulfillmentManagePlus/IssuePickupPass"
+	SharedFulfillmentManagePlus_RevokePickupPass_FullMethodName              = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RevokePickupPass"
+	SharedFulfillmentManagePlus_PreparePickup_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PreparePickup"
+	SharedFulfillmentManagePlus_RebatchPickup_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RebatchPickup"
+	SharedFulfillmentManagePlus_PreviewPickup_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PreviewPickup"
+	SharedFulfillmentManagePlus_BeginHandover_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/BeginHandover"
+	SharedFulfillmentManagePlus_RedeemPickup_FullMethodName                  = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RedeemPickup"
+	SharedFulfillmentManagePlus_ResolvePickup_FullMethodName                 = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ResolvePickup"
+	SharedFulfillmentManagePlus_ListWorkReturns_FullMethodName               = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkReturns"
+	SharedFulfillmentManagePlus_RecordReturnVisit_FullMethodName             = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RecordReturnVisit"
+	SharedFulfillmentManagePlus_ConfirmReturnArrival_FullMethodName          = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ConfirmReturnArrival"
 )
 
 // SharedFulfillmentManagePlusClient is the client API for SharedFulfillmentManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedFulfillmentManagePlusClient interface {
+	// 仅 shared-finance 双向证书专用。按接收租户分区查证履约数量，不对 HTTP 开放。
+	ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error)
 	// 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
 	DispatchSubscription(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
 	// 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
@@ -68,6 +82,19 @@ type SharedFulfillmentManagePlusClient interface {
 	GetWorkOrder(ctx context.Context, in *GetWorkOrderRequest, opts ...grpc.CallOption) (*WorkDetail, error)
 	StartWork(ctx context.Context, in *StartWorkRequest, opts ...grpc.CallOption) (*WorkResult, error)
 	SubmitProof(ctx context.Context, in *SubmitProofRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	// 由交易核验原买方的本次身份和出码权限。
+	IssuePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error)
+	RevokePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	PreparePickup(ctx context.Context, in *PreparePickupRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	RebatchPickup(ctx context.Context, in *RebatchPickupRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	PreviewPickup(ctx context.Context, in *PreviewPickupRequest, opts ...grpc.CallOption) (*PickupPreview, error)
+	BeginHandover(ctx context.Context, in *PickupHandoverRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	RedeemPickup(ctx context.Context, in *PickupHandoverRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	ResolvePickup(ctx context.Context, in *ResolvePickupRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	// 仅原网点或获授权的原仓签收人员可办理。
+	ListWorkReturns(ctx context.Context, in *ListWorkReturnsRequest, opts ...grpc.CallOption) (*WorkReturnsPage, error)
+	RecordReturnVisit(ctx context.Context, in *ReturnVisitRequest, opts ...grpc.CallOption) (*WorkResult, error)
+	ConfirmReturnArrival(ctx context.Context, in *ReturnArrivalRequest, opts ...grpc.CallOption) (*WorkResult, error)
 }
 
 type sharedFulfillmentManagePlusClient struct {
@@ -76,6 +103,16 @@ type sharedFulfillmentManagePlusClient struct {
 
 func NewSharedFulfillmentManagePlusClient(cc grpc.ClientConnInterface) SharedFulfillmentManagePlusClient {
 	return &sharedFulfillmentManagePlusClient{cc}
+}
+
+func (c *sharedFulfillmentManagePlusClient) ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinancialFactsPage)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ListFinancialFacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedFulfillmentManagePlusClient) DispatchSubscription(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
@@ -258,10 +295,122 @@ func (c *sharedFulfillmentManagePlusClient) SubmitProof(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *sharedFulfillmentManagePlusClient) IssuePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PickupPassReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_IssuePickupPass_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) RevokePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_RevokePickupPass_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) PreparePickup(ctx context.Context, in *PreparePickupRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_PreparePickup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) RebatchPickup(ctx context.Context, in *RebatchPickupRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_RebatchPickup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) PreviewPickup(ctx context.Context, in *PreviewPickupRequest, opts ...grpc.CallOption) (*PickupPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PickupPreview)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_PreviewPickup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) BeginHandover(ctx context.Context, in *PickupHandoverRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_BeginHandover_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) RedeemPickup(ctx context.Context, in *PickupHandoverRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_RedeemPickup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ResolvePickup(ctx context.Context, in *ResolvePickupRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ResolvePickup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ListWorkReturns(ctx context.Context, in *ListWorkReturnsRequest, opts ...grpc.CallOption) (*WorkReturnsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkReturnsPage)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ListWorkReturns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) RecordReturnVisit(ctx context.Context, in *ReturnVisitRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_RecordReturnVisit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ConfirmReturnArrival(ctx context.Context, in *ReturnArrivalRequest, opts ...grpc.CallOption) (*WorkResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkResult)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ConfirmReturnArrival_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedFulfillmentManagePlusServer is the server API for SharedFulfillmentManagePlus service.
 // All implementations must embed UnimplementedSharedFulfillmentManagePlusServer
 // for forward compatibility.
 type SharedFulfillmentManagePlusServer interface {
+	// 仅 shared-finance 双向证书专用。按接收租户分区查证履约数量，不对 HTTP 开放。
+	ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error)
 	// 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
 	DispatchSubscription(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
 	// 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
@@ -287,6 +436,19 @@ type SharedFulfillmentManagePlusServer interface {
 	GetWorkOrder(context.Context, *GetWorkOrderRequest) (*WorkDetail, error)
 	StartWork(context.Context, *StartWorkRequest) (*WorkResult, error)
 	SubmitProof(context.Context, *SubmitProofRequest) (*WorkResult, error)
+	// 由交易核验原买方的本次身份和出码权限。
+	IssuePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
+	RevokePickupPass(context.Context, *PickupPassRequest) (*WorkResult, error)
+	PreparePickup(context.Context, *PreparePickupRequest) (*WorkResult, error)
+	RebatchPickup(context.Context, *RebatchPickupRequest) (*WorkResult, error)
+	PreviewPickup(context.Context, *PreviewPickupRequest) (*PickupPreview, error)
+	BeginHandover(context.Context, *PickupHandoverRequest) (*WorkResult, error)
+	RedeemPickup(context.Context, *PickupHandoverRequest) (*WorkResult, error)
+	ResolvePickup(context.Context, *ResolvePickupRequest) (*WorkResult, error)
+	// 仅原网点或获授权的原仓签收人员可办理。
+	ListWorkReturns(context.Context, *ListWorkReturnsRequest) (*WorkReturnsPage, error)
+	RecordReturnVisit(context.Context, *ReturnVisitRequest) (*WorkResult, error)
+	ConfirmReturnArrival(context.Context, *ReturnArrivalRequest) (*WorkResult, error)
 	mustEmbedUnimplementedSharedFulfillmentManagePlusServer()
 }
 
@@ -297,6 +459,9 @@ type SharedFulfillmentManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedFulfillmentManagePlusServer struct{}
 
+func (UnimplementedSharedFulfillmentManagePlusServer) ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListFinancialFacts not implemented")
+}
 func (UnimplementedSharedFulfillmentManagePlusServer) DispatchSubscription(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DispatchSubscription not implemented")
 }
@@ -351,6 +516,39 @@ func (UnimplementedSharedFulfillmentManagePlusServer) StartWork(context.Context,
 func (UnimplementedSharedFulfillmentManagePlusServer) SubmitProof(context.Context, *SubmitProofRequest) (*WorkResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitProof not implemented")
 }
+func (UnimplementedSharedFulfillmentManagePlusServer) IssuePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssuePickupPass not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) RevokePickupPass(context.Context, *PickupPassRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokePickupPass not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) PreparePickup(context.Context, *PreparePickupRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreparePickup not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) RebatchPickup(context.Context, *RebatchPickupRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method RebatchPickup not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) PreviewPickup(context.Context, *PreviewPickupRequest) (*PickupPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewPickup not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) BeginHandover(context.Context, *PickupHandoverRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method BeginHandover not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) RedeemPickup(context.Context, *PickupHandoverRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method RedeemPickup not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ResolvePickup(context.Context, *ResolvePickupRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolvePickup not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ListWorkReturns(context.Context, *ListWorkReturnsRequest) (*WorkReturnsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListWorkReturns not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) RecordReturnVisit(context.Context, *ReturnVisitRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecordReturnVisit not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ConfirmReturnArrival(context.Context, *ReturnArrivalRequest) (*WorkResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmReturnArrival not implemented")
+}
 func (UnimplementedSharedFulfillmentManagePlusServer) mustEmbedUnimplementedSharedFulfillmentManagePlusServer() {
 }
 func (UnimplementedSharedFulfillmentManagePlusServer) testEmbeddedByValue() {}
@@ -371,6 +569,24 @@ func RegisterSharedFulfillmentManagePlusServer(s grpc.ServiceRegistrar, srv Shar
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedFulfillmentManagePlus_ServiceDesc, srv)
+}
+
+func _SharedFulfillmentManagePlus_ListFinancialFacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFinancialFactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ListFinancialFacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ListFinancialFacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ListFinancialFacts(ctx, req.(*ListFinancialFactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedFulfillmentManagePlus_DispatchSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -697,6 +913,204 @@ func _SharedFulfillmentManagePlus_SubmitProof_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFulfillmentManagePlus_IssuePickupPass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PickupPassRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).IssuePickupPass(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_IssuePickupPass_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).IssuePickupPass(ctx, req.(*PickupPassRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_RevokePickupPass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PickupPassRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).RevokePickupPass(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_RevokePickupPass_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).RevokePickupPass(ctx, req.(*PickupPassRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_PreparePickup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreparePickupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).PreparePickup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_PreparePickup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).PreparePickup(ctx, req.(*PreparePickupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_RebatchPickup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RebatchPickupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).RebatchPickup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_RebatchPickup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).RebatchPickup(ctx, req.(*RebatchPickupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_PreviewPickup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewPickupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).PreviewPickup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_PreviewPickup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).PreviewPickup(ctx, req.(*PreviewPickupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_BeginHandover_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PickupHandoverRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).BeginHandover(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_BeginHandover_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).BeginHandover(ctx, req.(*PickupHandoverRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_RedeemPickup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PickupHandoverRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).RedeemPickup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_RedeemPickup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).RedeemPickup(ctx, req.(*PickupHandoverRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ResolvePickup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolvePickupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ResolvePickup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ResolvePickup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ResolvePickup(ctx, req.(*ResolvePickupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ListWorkReturns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorkReturnsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ListWorkReturns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ListWorkReturns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ListWorkReturns(ctx, req.(*ListWorkReturnsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_RecordReturnVisit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnVisitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).RecordReturnVisit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_RecordReturnVisit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).RecordReturnVisit(ctx, req.(*ReturnVisitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ConfirmReturnArrival_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnArrivalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ConfirmReturnArrival(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ConfirmReturnArrival_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ConfirmReturnArrival(ctx, req.(*ReturnArrivalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedFulfillmentManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedFulfillmentManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -704,6 +1118,10 @@ var SharedFulfillmentManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.fulfillment.SharedFulfillmentManagePlus",
 	HandlerType: (*SharedFulfillmentManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListFinancialFacts",
+			Handler:    _SharedFulfillmentManagePlus_ListFinancialFacts_Handler,
+		},
 		{
 			MethodName: "DispatchSubscription",
 			Handler:    _SharedFulfillmentManagePlus_DispatchSubscription_Handler,
@@ -775,6 +1193,50 @@ var SharedFulfillmentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SubmitProof",
 			Handler:    _SharedFulfillmentManagePlus_SubmitProof_Handler,
+		},
+		{
+			MethodName: "IssuePickupPass",
+			Handler:    _SharedFulfillmentManagePlus_IssuePickupPass_Handler,
+		},
+		{
+			MethodName: "RevokePickupPass",
+			Handler:    _SharedFulfillmentManagePlus_RevokePickupPass_Handler,
+		},
+		{
+			MethodName: "PreparePickup",
+			Handler:    _SharedFulfillmentManagePlus_PreparePickup_Handler,
+		},
+		{
+			MethodName: "RebatchPickup",
+			Handler:    _SharedFulfillmentManagePlus_RebatchPickup_Handler,
+		},
+		{
+			MethodName: "PreviewPickup",
+			Handler:    _SharedFulfillmentManagePlus_PreviewPickup_Handler,
+		},
+		{
+			MethodName: "BeginHandover",
+			Handler:    _SharedFulfillmentManagePlus_BeginHandover_Handler,
+		},
+		{
+			MethodName: "RedeemPickup",
+			Handler:    _SharedFulfillmentManagePlus_RedeemPickup_Handler,
+		},
+		{
+			MethodName: "ResolvePickup",
+			Handler:    _SharedFulfillmentManagePlus_ResolvePickup_Handler,
+		},
+		{
+			MethodName: "ListWorkReturns",
+			Handler:    _SharedFulfillmentManagePlus_ListWorkReturns_Handler,
+		},
+		{
+			MethodName: "RecordReturnVisit",
+			Handler:    _SharedFulfillmentManagePlus_RecordReturnVisit_Handler,
+		},
+		{
+			MethodName: "ConfirmReturnArrival",
+			Handler:    _SharedFulfillmentManagePlus_ConfirmReturnArrival_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

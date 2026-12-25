@@ -28,6 +28,8 @@ helm upgrade --install web-platform deploy/k8s/web -n dev-web -f platform.yaml -
 helm upgrade --install web-tenant-web deploy/k8s/web -n dev-web -f tenant.yaml --wait
 ```
 
+运行 Nginx 时，`nginx.resources` 中的 `ephemeral-storage` 默认请求 `64Mi`、上限 `512Mi`，其中 `/tmp` 的磁盘型 `emptyDir` 由 `nginx.tmpSizeLimit` 限至 `128Mi`。按并发和节点余量调整，给容器日志留出空间。升级时合入新默认值。使用 S3 且关闭 `nginx.keepWarm` 时不部署该容器。
+
 S3 使用桶的虚拟主机域名、HTTPS 和匿名可读的公开对象。工具校验回源证书。若网关只信任内部 CA，在环境 values 的 `s3.caCertificate` 中填入回源证书链受信任的 PEM 根证书，或在命令中传 `--set-file s3.caCertificate=trusted-root.pem`。使用环境的信任库取得该公开证书。平台和租户的制品目录分别为 `oipivot/web/platform/<tag>` 和 `oipivot/web/tenant-web/<tag>`，与 Web 发布流水线一致。
 
 从已上线的 Nginx 切到 S3 时，保留原镜像配置，先用 `mode: s3` 和 `nginx.keepWarm: true` 升级。验证首页、深链接、JS 和部署配置后，将 `nginx.keepWarm` 设为 false 再升级，Helm 即回收 Nginx Pod 和 Service。恢复 Nginx 时使用原镜像摘要并以 `--wait` 升级，或回滚到原 Nginx 修订。
@@ -83,7 +85,7 @@ helm upgrade --install web-acme-member deploy/k8s/web -n dev-web -f acme-member.
 
 ### 成员路由边界
 
-- [成员服务清单](member-http.yaml)列出可接入的服务和 GET 操作。11 个服务的路径来自 [Shared Portal 清单](../shared/http-routes.yaml)，成员登录、智能体广场、本人问答进度和文章操作按 [Docker 成员入口](../../docker/member-web/nginx.conf.template)单独列明。端口取自 [Shared 服务目录](../shared/catalog.yaml)。规则按服务和方法分组，仅允许明确的 GET、POST，保留原 Host，关闭网关自动重试。成员站不接入 Base 控制面、员工 Manage 和支付财务 Portal。
+- [成员服务清单](member-http.yaml)列出可接入的服务和 GET 操作。12 个服务的路径来自 [Shared Portal 清单](../shared/http-routes.yaml)，成员登录、智能体广场、本人问答进度和文章操作按 [Docker 成员入口](../../docker/member-web/nginx.conf.template)单独列明。端口取自 [Shared 服务目录](../shared/catalog.yaml)。规则按服务和方法分组，仅允许明确的 GET、POST，保留原 Host，关闭网关自动重试。成员站不接入 Base 控制面、员工 Manage 和支付财务 Portal。
 - 网关清理外部传入的身份与转发头，按站点写入租户和渠道。保留 Authorization、成员当前身份、语言、客户端标识和有效期头，日历本人操作额外保留幂等键。智能体名片和对话额外保留 Accept、A2A-Version 与 A2A-Extensions。上游重新核验成员账号和当前身份。网关不转发 Cookie，响应移除 Set-Cookie。
 - 新增路径时同时核对对应后端绑定、Docker 和 Web 测试。源码使用相对符号链接 `shared-http.yaml`、`shared-services.yaml`，请保留相邻 Shared 目录。用 `helm package deploy/k8s/web` 生成独立部署包，Helm 会将两个文件的实际内容写进包。Shared 路径或端口调整后重新打包并升级相应 Web release。
 

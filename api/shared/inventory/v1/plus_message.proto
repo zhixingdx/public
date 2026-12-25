@@ -776,6 +776,8 @@ message ReceiveReturnRequest {
   int64 excessQty = 9;
   int64 wrongQty = 10;
   string discrepancyID = 11;
+  // 履约从原库实收会话核出的本租户员工号。工作负载不透传员工登录头。
+  string receiverStaffID = 12;
 }
 
 message ReturnView {
@@ -827,6 +829,10 @@ message ReturnReceiptView {
 message ReturnProgress {
   ReturnView summary = 1;
   ReturnReceiptView receipt = 2;
+  // 原 ReceiveReturnRequest 仅清空 commandID 后确定性 PB 序列化的 SHA-256 小写十六进制。
+  string inputDigest = 3;
+  // 最终验收或实际退还对应的质检记录时间，Unix 秒。待处理为 0。
+  int64 concludedAt = 4;
 }
 
 message ReceiveReturnReply { ReturnProgress result = 1; }

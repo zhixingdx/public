@@ -25,7 +25,7 @@ class BaseChartTest(unittest.TestCase):
     def test_commerce_ingress_matches_shared_dependencies(self):
         shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
         expected = {}
-        for service in ("catalog", "trade", "payment", "fulfillment", "inventory"):
+        for service in ("catalog", "cart", "trade", "payment", "fulfillment", "inventory"):
             for dep, port in shared[service]["dependencies"].items():
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)
@@ -113,6 +113,11 @@ class BaseChartTest(unittest.TestCase):
         self.assertNotEqual(render("dev-base", values).returncode, 0)
 
     def test_graph_and_routes(self):
+        work_disks = {
+            "analysis": ("256Mi", "5Gi", "4Gi"), "artifact": ("2Gi", "26Gi", "24Gi"),
+            "device": ("512Mi", "9Gi", "8Gi"), "static": ("512Mi", "9Gi", "8Gi"),
+            "knowledge": ("128Mi", "3Gi", "2Gi"),
+        }
         names = {path.parents[1].name for path in (ROOT / "backend/base").glob("*/configs/config.yaml")}
         self.assertEqual(names, set(CATALOG) - {"platform-iam"})
         graph = TopologicalSorter({k: v["requires"] for k, v in CATALOG.items()})
@@ -138,7 +143,16 @@ class BaseChartTest(unittest.TestCase):
                     name = deploy["metadata"]["name"]
                     key = "platform-iam" if name == "platform-base-iam" else name[5:]
                     pod = deploy["spec"]["template"]["spec"]
-                    self.assertEqual(pod["containers"][0]["resources"], {"requests": {"cpu": "25m", "memory": "64Mi"}})
+                    app = pod["containers"][0]
+                    request, limit, tmp = work_disks.get(key, ("64Mi", "1Gi", None))
+                    self.assertEqual(app["resources"], {
+                        "requests": {"cpu": "25m", "memory": "64Mi", "ephemeral-storage": request},
+                        "limits": {"ephemeral-storage": limit},
+                    })
+                    volumes = {v["name"]: v["emptyDir"] for v in pod["volumes"] if "emptyDir" in v}
+                    mounts = [m["name"] for m in app["volumeMounts"] if m["mountPath"] == "/tmp"]
+                    self.assertEqual(volumes, {"work-tmp": {"sizeLimit": tmp}} if tmp else {})
+                    self.assertEqual(mounts, list(volumes))
                     self.assertEqual(pod["initContainers"][0]["resources"], {"requests": {"cpu": "5m", "memory": "8Mi"}})
                     endpoints = pod["initContainers"][0]["args"][2:]
                     for dep in CATALOG[key]["requires"]:
@@ -161,16 +175,28 @@ class BaseChartTest(unittest.TestCase):
 
     def test_resource_request_overrides(self):
         values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
-        values["resources"] = {"requests": {"memory": "96Mi"}, "limits": {"cpu": "1", "memory": "256Mi"}}
-        values["services"]["audit"]["resources"] = {"requests": {"cpu": "50m"}, "limits": {"memory": "512Mi"}}
+        values["resources"] = {"requests": {"memory": "96Mi"}, "limits": {"cpu": "1", "memory": "256Mi", "ephemeral-storage": "2Gi"}}
+        values["services"]["audit"]["resources"] = {"requests": {"cpu": "50m"}, "limits": {"memory": "512Mi", "ephemeral-storage": "3Gi"}}
+        values["services"]["artifact"].update(tmpSizeLimit="32Gi", resources={"limits": {"ephemeral-storage": "34Gi"}})
         values["platformIAM"]["resources"] = {"requests": {"memory": "128Mi"}, "limits": {"cpu": "2"}}
         result = render("dev-base", values)
         self.assertEqual(result.returncode, 0, result.stderr)
-        resources = {doc["metadata"]["name"]: doc["spec"]["template"]["spec"]["containers"][0]["resources"]
-                     for doc in yaml.safe_load_all(result.stdout) if doc and doc["kind"] == "Deployment"}
-        self.assertEqual(resources["base-audit"], {"requests": {"cpu": "50m", "memory": "96Mi"}})
-        self.assertEqual(resources["platform-base-iam"], {"requests": {"cpu": "25m", "memory": "128Mi"}})
-        self.assertEqual(resources["base-iam"], {"requests": {"cpu": "25m", "memory": "96Mi"}})
+        pods = {doc["metadata"]["name"]: doc["spec"]["template"]["spec"]
+                for doc in yaml.safe_load_all(result.stdout) if doc and doc["kind"] == "Deployment"}
+        for name, cpu, memory, storage in (("base-audit", "50m", "96Mi", "3Gi"),
+                                           ("platform-base-iam", "25m", "128Mi", "2Gi"),
+                                           ("base-iam", "25m", "96Mi", "2Gi")):
+            self.assertEqual(pods[name]["containers"][0]["resources"], {
+                "requests": {"cpu": cpu, "memory": memory, "ephemeral-storage": "64Mi"},
+                "limits": {"ephemeral-storage": storage},
+            })
+        artifact = pods["base-artifact"]
+        self.assertEqual(artifact["containers"][0]["resources"]["limits"], {"ephemeral-storage": "34Gi"})
+        self.assertIn({"name": "work-tmp", "emptyDir": {"sizeLimit": "32Gi"}}, artifact["volumes"])
+        values["services"]["artifact"]["secretMounts"] = {"work-tmp": "example"}
+        conflict = render("dev-base", values)
+        self.assertNotEqual(conflict.returncode, 0)
+        self.assertIn("secretMounts.work-tmp", conflict.stderr)
 
     def test_platform_site_routes_match_consumers(self):
         values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
@@ -730,8 +756,10 @@ class BaseChartTest(unittest.TestCase):
                     "tenantID": "1000",
                 })
                 self.assertFalse(tenant["extra"].get("disable_join_openings", False))
+                self.assertEqual(tenant["workflow"], {"hostPort": "temporal-frontend.temporal.svc:7233", "namespace": "dev-base"})
                 if local_platform:
                     platform = configs["platform-base-iam-config"]
+                    self.assertNotIn("workflow", platform)
                     self.assertEqual(platform["tenantValidity"], {"disabled": True})
                     self.assertNotIn("base-subscription", platform.get("services", {}))
                     self.assertIs(platform["extra"].get("disable_join_openings"), True)

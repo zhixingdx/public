@@ -3,7 +3,8 @@ tag: dev
 clusterDomain: cluster.local
 waitImage: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
 resources:
-  requests: {cpu: 25m, memory: 64Mi}
+  requests: {cpu: 25m, memory: 64Mi, ephemeral-storage: 64Mi}
+  limits: {ephemeral-storage: 1Gi}
 environment: "" # 留空时从 <环境>-base 命名空间推导
 project: "" # 缺省为 oipivot-<环境>，同一部署的 Base 和 Shared 必须一致。
 subscriptionAddress: "" # 环境内统一覆盖 base-subscription 的 gRPC 地址。
@@ -49,24 +50,49 @@ gateway:
 # IAM 使用同一镜像，平台和租户各自配置数据和密钥。平台实例可单独指定独立域名。
 platformIAM: {enabled: false}
 services:
-  analysis: {enabled: false}
-  artifact: {enabled: false}
+  # tmpSizeLimit 仅约束 /tmp。容器预算还要留出日志和可写层空间。
+  analysis:
+    enabled: false
+    tmpSizeLimit: 4Gi
+    resources:
+      requests: {ephemeral-storage: 256Mi}
+      limits: {ephemeral-storage: 5Gi}
+  artifact:
+    enabled: false
+    tmpSizeLimit: 24Gi
+    resources:
+      requests: {ephemeral-storage: 2Gi}
+      limits: {ephemeral-storage: 26Gi}
   audit: {enabled: false}
   crdt: {enabled: false}
   dataset: {enabled: false}
-  device: {enabled: false}
+  device:
+    enabled: false
+    tmpSizeLimit: 8Gi
+    resources:
+      requests: {ephemeral-storage: 512Mi}
+      limits: {ephemeral-storage: 9Gi}
   iam: {enabled: false}
   im: {enabled: false}
   notify: {enabled: false}
   ontology: {enabled: false}
   knowledge:
     enabled: false
+    tmpSizeLimit: 2Gi
+    resources:
+      requests: {ephemeral-storage: 128Mi}
+      limits: {ephemeral-storage: 3Gi}
     sharedClients: [] # 可选 shared-ai、shared-studio。逐个开放到其直接依赖的 gRPC 入站。
   model: {enabled: false} # 同步在订阅服务启用模型专属的 15011 端口。
   rtc: {enabled: false}
   safe: {enabled: false}
   stat: {enabled: false}
-  static: {enabled: false}
+  static:
+    enabled: false
+    tmpSizeLimit: 8Gi
+    resources:
+      requests: {ephemeral-storage: 512Mi}
+      limits: {ephemeral-storage: 9Gi}
   subscription:
     enabled: false
     config:
@@ -89,6 +115,7 @@ services:
           - shared-assessment
           - shared-calendar
           - shared-catalog
+          - shared-cart
           - shared-content
           - shared-elearning
           - shared-facility

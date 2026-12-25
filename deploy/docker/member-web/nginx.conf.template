@@ -82,6 +82,12 @@ server {
         proxy_read_timeout 10m;
         proxy_pass http://$ai;
     }
+    location ~ ^/api/shared/cart/portal/plus/myCart/(?:change|get)$ {
+        limit_except POST { deny all; }
+        set $cart shared-cart:12120;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$cart;
+    }
     location ~ ^/api/shared/catalog/portal/listing/accessible/(?:detail|list)$ {
         limit_except POST { deny all; }
         set $catalog shared-catalog:12116;

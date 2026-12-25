@@ -245,3 +245,27 @@ message PayloadReply {
   repeated string omittedFields = 5;
   int32 payloadSchemaVersion = 6;
 }
+
+// ResolveAccountStateRequest 只在证书绑定的项目与当前资源租户内点查，不按操作人或 Realm 筛选删除事实。
+message ResolveAccountStateRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  string accountType = 2 [(buf.validate.field).string = {in: ["staff", "member"]}];
+  repeated string accountIDs = 3 [(buf.validate.field).repeated = {
+    min_items: 1, max_items: 50, unique: true,
+    items: {string: {pattern: "^[A-Za-z0-9_-]{1,15}$"}}
+  }];
+}
+
+// 仅计已提交的删除，恢复不抵消次数。此结果不能用作账号存在、在职或准入证明。
+message AccountArchiveState {
+  string accountID = 1;
+  int64 confirmedDeletions = 2;
+  bool restorePending = 3;
+}
+
+message ResolveAccountStateReply {
+  string project = 1;
+  string tenantID = 2;
+  string accountType = 3;
+  repeated AccountArchiveState items = 4;
+}

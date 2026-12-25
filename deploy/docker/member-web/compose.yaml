@@ -3,6 +3,9 @@ services:
   member-web: &member-web
     image: nginx:1.30.8
     pull_policy: never
+    logging:
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}
     environment:
       MEMBER_TENANT_ID: ${MEMBER_TENANT_ID:-tw-local-east}
       MEMBER_SITE_LABEL: ${MEMBER_SITE_LABEL:-tw-local-east}

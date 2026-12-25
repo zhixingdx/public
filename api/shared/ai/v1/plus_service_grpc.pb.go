@@ -27,6 +27,12 @@ const (
 	SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
 	SharedAiManagePlus_StartReadonlyTrial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial"
 	SharedAiManagePlus_GetReadonlyTrial_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/GetReadonlyTrial"
+	SharedAiManagePlus_PrepareKnowledgeTrial_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/PrepareKnowledgeTrial"
+	SharedAiManagePlus_StartKnowledgeTrial_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/StartKnowledgeTrial"
+	SharedAiManagePlus_GetKnowledgeTrial_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetKnowledgeTrial"
+	SharedAiManagePlus_PrepareGroundedTrial_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial"
+	SharedAiManagePlus_StartGroundedTrial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/StartGroundedTrial"
+	SharedAiManagePlus_GetGroundedTrial_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/GetGroundedTrial"
 	SharedAiManagePlus_CancelRun_FullMethodName                       = "/api.shared.ai.SharedAiManagePlus/CancelRun"
 	SharedAiManagePlus_CompareRuns_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/CompareRuns"
 	SharedAiManagePlus_NominateSample_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/NominateSample"
@@ -134,6 +140,18 @@ type SharedAiManagePlusClient interface {
 	StartReadonlyTrial(ctx context.Context, in *StartReadonlyTrialRequest, opts ...grpc.CallOption) (*ReadonlyTrialRun, error)
 	// 按本人命令号或运行号查状态，不重放答案。
 	GetReadonlyTrial(ctx context.Context, in *ReadonlyTrialKey, opts ...grpc.CallOption) (*ReadonlyTrialRun, error)
+	// 准备本人一次受限的单库检索或列出已获准目标。
+	PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialSpec, opts ...grpc.CallOption) (*KnowledgeTrialPlan, error)
+	// 按本次确认执行一次仅检索试跑。
+	StartKnowledgeTrial(ctx context.Context, in *StartKnowledgeTrialRequest, opts ...grpc.CallOption) (*KnowledgeTrialRun, error)
+	// 查看本人检索试跑并对照同范围内的结果。
+	GetKnowledgeTrial(ctx context.Context, in *KnowledgeTrialKey, opts ...grpc.CallOption) (*KnowledgeTrialRun, error)
+	// 预览本人检索后生成的范围、接收方和最高费用。
+	PrepareGroundedTrial(ctx context.Context, in *GroundedTrialSpec, opts ...grpc.CallOption) (*GroundedTrialPlan, error)
+	// 根据本人确认的外发范围检索并执行至多一次真实生成。
+	StartGroundedTrial(ctx context.Context, in *StartGroundedTrialRequest, opts ...grpc.CallOption) (*GroundedTrialRun, error)
+	// 查看本人检索后生成的诊断事实，查单不恢复回答。
+	GetGroundedTrial(ctx context.Context, in *GroundedTrialKey, opts ...grpc.CallOption) (*GroundedTrialRun, error)
 	// 按预期修订取消本人隔离试验或已授权的真实试跑。
 	CancelRun(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
 	// 对照本人两次试验。
@@ -382,6 +400,66 @@ func (c *sharedAiManagePlusClient) GetReadonlyTrial(ctx context.Context, in *Rea
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ReadonlyTrialRun)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetReadonlyTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialSpec, opts ...grpc.CallOption) (*KnowledgeTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartKnowledgeTrial(ctx context.Context, in *StartKnowledgeTrialRequest, opts ...grpc.CallOption) (*KnowledgeTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetKnowledgeTrial(ctx context.Context, in *KnowledgeTrialKey, opts ...grpc.CallOption) (*KnowledgeTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareGroundedTrial(ctx context.Context, in *GroundedTrialSpec, opts ...grpc.CallOption) (*GroundedTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroundedTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareGroundedTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartGroundedTrial(ctx context.Context, in *StartGroundedTrialRequest, opts ...grpc.CallOption) (*GroundedTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroundedTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartGroundedTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetGroundedTrial(ctx context.Context, in *GroundedTrialKey, opts ...grpc.CallOption) (*GroundedTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroundedTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetGroundedTrial_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1294,6 +1372,18 @@ type SharedAiManagePlusServer interface {
 	StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error)
 	// 按本人命令号或运行号查状态，不重放答案。
 	GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error)
+	// 准备本人一次受限的单库检索或列出已获准目标。
+	PrepareKnowledgeTrial(context.Context, *KnowledgeTrialSpec) (*KnowledgeTrialPlan, error)
+	// 按本次确认执行一次仅检索试跑。
+	StartKnowledgeTrial(context.Context, *StartKnowledgeTrialRequest) (*KnowledgeTrialRun, error)
+	// 查看本人检索试跑并对照同范围内的结果。
+	GetKnowledgeTrial(context.Context, *KnowledgeTrialKey) (*KnowledgeTrialRun, error)
+	// 预览本人检索后生成的范围、接收方和最高费用。
+	PrepareGroundedTrial(context.Context, *GroundedTrialSpec) (*GroundedTrialPlan, error)
+	// 根据本人确认的外发范围检索并执行至多一次真实生成。
+	StartGroundedTrial(context.Context, *StartGroundedTrialRequest) (*GroundedTrialRun, error)
+	// 查看本人检索后生成的诊断事实，查单不恢复回答。
+	GetGroundedTrial(context.Context, *GroundedTrialKey) (*GroundedTrialRun, error)
 	// 按预期修订取消本人隔离试验或已授权的真实试跑。
 	CancelRun(context.Context, *TrialKey) (*TrialRun, error)
 	// 对照本人两次试验。
@@ -1505,6 +1595,24 @@ func (UnimplementedSharedAiManagePlusServer) StartReadonlyTrial(context.Context,
 }
 func (UnimplementedSharedAiManagePlusServer) GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetReadonlyTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareKnowledgeTrial(context.Context, *KnowledgeTrialSpec) (*KnowledgeTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareKnowledgeTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartKnowledgeTrial(context.Context, *StartKnowledgeTrialRequest) (*KnowledgeTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartKnowledgeTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetKnowledgeTrial(context.Context, *KnowledgeTrialKey) (*KnowledgeTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetKnowledgeTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareGroundedTrial(context.Context, *GroundedTrialSpec) (*GroundedTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareGroundedTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartGroundedTrial(context.Context, *StartGroundedTrialRequest) (*GroundedTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartGroundedTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetGroundedTrial(context.Context, *GroundedTrialKey) (*GroundedTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetGroundedTrial not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) CancelRun(context.Context, *TrialKey) (*TrialRun, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelRun not implemented")
@@ -1898,6 +2006,114 @@ func _SharedAiManagePlus_GetReadonlyTrial_Handler(srv interface{}, ctx context.C
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).GetReadonlyTrial(ctx, req.(*ReadonlyTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgeTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareKnowledgeTrial(ctx, req.(*KnowledgeTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartKnowledgeTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartKnowledgeTrial(ctx, req.(*StartKnowledgeTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgeTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetKnowledgeTrial(ctx, req.(*KnowledgeTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareGroundedTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroundedTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareGroundedTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareGroundedTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareGroundedTrial(ctx, req.(*GroundedTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartGroundedTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartGroundedTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartGroundedTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartGroundedTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartGroundedTrial(ctx, req.(*StartGroundedTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetGroundedTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroundedTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetGroundedTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetGroundedTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetGroundedTrial(ctx, req.(*GroundedTrialKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3534,6 +3750,30 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetReadonlyTrial",
 			Handler:    _SharedAiManagePlus_GetReadonlyTrial_Handler,
+		},
+		{
+			MethodName: "PrepareKnowledgeTrial",
+			Handler:    _SharedAiManagePlus_PrepareKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "StartKnowledgeTrial",
+			Handler:    _SharedAiManagePlus_StartKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "GetKnowledgeTrial",
+			Handler:    _SharedAiManagePlus_GetKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "PrepareGroundedTrial",
+			Handler:    _SharedAiManagePlus_PrepareGroundedTrial_Handler,
+		},
+		{
+			MethodName: "StartGroundedTrial",
+			Handler:    _SharedAiManagePlus_StartGroundedTrial_Handler,
+		},
+		{
+			MethodName: "GetGroundedTrial",
+			Handler:    _SharedAiManagePlus_GetGroundedTrial_Handler,
 		},
 		{
 			MethodName: "CancelRun",

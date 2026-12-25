@@ -7,6 +7,8 @@
 {{- if not (kindIs "bool" $managed) }}{{ fail "commerce.enabled 必须是布尔值" }}{{ end }}
 {{- $localTrade := and (.Values.services.trade | default dict).enabled (.Values.services.fulfillment | default dict).enabled }}
 {{- $commerce := or $managed .Values.subscriptionPurchase.enabled $localTrade }}
+{{- $cart := dig "enabled" false (.Values.services.cart | default dict) }}
+{{- if not (kindIs "bool" $cart) }}{{ fail "services.cart.enabled 必须是布尔值" }}{{ end }}
 {{- $inventory := (.Values.services.inventory | default dict).enabled }}
 {{- $fulfillment := .Values.services.fulfillment | default dict }}
 {{- /* 只在本次发布同时启用两端且项目未显式关闭 AI 时装配正反向通道。 */}}
@@ -23,8 +25,9 @@
 {{- $_ := unset $ports "project" }}
 {{- end }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
-{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $inventory $fulfillment.enabled) (eq $key "catalog")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $cart $inventory $fulfillment.enabled) (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
+{{- $limits := mustMergeOverwrite (deepCopy ($.Values.resources.limits | default dict)) (dig "resources" "limits" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
 {{- if and (not $projectAI) (eq $dep $peerName) }}{{ continue }}{{ end }}
@@ -36,7 +39,7 @@
 {{- if $requireMTLS }}
 {{- $mtls := dict "certFile" "/run/service-secret/service.crt" "keyFile" "/run/service-secret/service.key" "clientCAFile" "/run/service-secret/ca.crt" }}
 {{- $_ := set $cfg.server "grpc" (dict "mtls" $mtls) }}
-{{- if eq $key "inventory" }}
+{{- if has $key (list "cart" "inventory") }}
 {{- $_ := set $cfg.server.grpc "addr" (printf "0.0.0.0:%v" $ports.grpc) }}
 {{- $_ := set $cfg.server.grpc "timeout" "10s" }}
 {{- end }}
@@ -118,7 +121,22 @@
 {{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $base $.Values.clusterDomain) $.Values.subscriptionAddress) }}
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
+{{- if eq $key "cart" }}
+{{- include "shared.cartClients" (dict "services" $.Values.services "config" $merged) }}
+{{- end }}
 {{- if and (eq $key "fulfillment") (hasKey ($item.config.server | default dict) "httpManage") }}{{ fail "履约员工入口由图表统一配置，请勿覆盖 server.httpManage" }}{{ end }}
+{{- if eq $key "fulfillment" }}
+{{- $pickup := dig "extra" "pickupFulfillment" false $merged }}
+{{- if hasKey ($merged.extra | default dict) "financeReader" }}{{ fail "履约 financeReader 含游标签名密钥，只能在运行时 Secret 的 config.yaml 中配置" }}{{ end }}
+{{- if not (kindIs "bool" $pickup) }}{{ fail "履约 pickupFulfillment 必须是布尔值" }}{{ end }}
+{{- if hasKey ($merged.extra | default dict) "inventoryTLS" }}{{ fail "履约 inventoryTLS 由图表统一配置，证书放入运行时 Secret" }}{{ end }}
+{{- if $pickup }}
+{{- $address := index $merged.services "shared-inventory" }}
+{{- if and (not $inventory) (not $address) }}{{ fail "自提履约依赖 shared-inventory，请启用 services.inventory 或设置 services.fulfillment.config.services.shared-inventory" }}{{ end }}
+{{- $_ := set $merged.services "shared-inventory" (default (printf "shared-inventory.%s.svc.%s:%v" $.Release.Namespace $.Values.clusterDomain $catalog.inventory.ports.grpc) $address) }}
+{{- $_ := set $merged.extra "inventoryTLS" (dict "certFile" "/run/service-secret/inventory-client.crt" "keyFile" "/run/service-secret/inventory-client.key" "caFile" "/run/service-secret/inventory-ca.crt" "serverNames" (dict "shared-inventory" "shared-inventory")) }}
+{{- end }}
+{{- end }}
 {{- if $projectPeer }}
 {{- $extra := $merged.extra | default dict }}
 {{- $server := dict "certFile" "/run/service-secret/project-ai.crt" "keyFile" "/run/service-secret/project-ai.key" "clientCAFile" "/run/service-secret/project-ai-ca.crt" }}
@@ -221,6 +239,10 @@ spec:
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
           resources:
             requests: {{ $requests | toJson }}
+            {{- /* 继续忽略历史 values 中的 CPU 和内存限制。 */}}
+            {{- with pick $limits "ephemeral-storage" }}
+            limits: {{ . | toJson }}
+            {{- end }}
           {{- if or $spec.search (eq $key "member") $requireMTLS }}
           env:
             {{- if $requireMTLS }}
@@ -241,10 +263,16 @@ spec:
           startupProbe: {tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}, periodSeconds: 3, failureThreshold: 80}
           readinessProbe: {tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}, periodSeconds: 5}
           volumeMounts:
+            {{- with $item.tmpSizeLimit }}
+            - {name: work-tmp, mountPath: /tmp}
+            {{- end }}
             - {name: config, mountPath: /etc/oipivot/{{ $key }}/zz-10-deploy.yaml, subPath: config.yaml, readOnly: true}
             - {name: credentials, mountPath: /etc/oipivot/{{ $key }}/zz-90-secret.yaml, subPath: config.yaml, readOnly: true}
             - {name: credentials, mountPath: /run/service-secret, readOnly: true}
       volumes:
+        {{- with $item.tmpSizeLimit }}
+        - {name: work-tmp, emptyDir: {sizeLimit: {{ . | quote }}}}
+        {{- end }}
         - {name: config, configMap: {name: {{ $name }}-config}}
         - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
 {{- if or (eq $key "ai") $projectPeer }}
@@ -285,7 +313,7 @@ spec:
       ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
     {{- end }}
 {{- end }}
-{{- if or (has $key (list "fulfillment" "inventory")) (and (or $inventory $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+{{- if or (has $key (list "cart" "fulfillment" "inventory")) (and (or $cart $inventory $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -306,7 +334,7 @@ spec:
     {{- end }}
     {{- if and $spec.ports.grpc (ne $key "trade") }}
     - from:
-        {{- if or $commerce (has $key (list "inventory" "fulfillment")) }}
+        {{- if or $commerce (has $key (list "cart" "inventory" "fulfillment")) }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-trade}
         {{- end }}
@@ -317,6 +345,10 @@ spec:
         {{- if and $commerce (eq $key "catalog") }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-payment}
+        {{- end }}
+        {{- if and $cart (eq $key "catalog") }}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-cart}
         {{- end }}
         {{- if and $inventory (eq $key "catalog") }}
         - podSelector:

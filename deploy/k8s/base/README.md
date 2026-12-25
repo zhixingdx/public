@@ -2,9 +2,22 @@
 
 一个 Helm release 管理一个环境的 20 个基础服务。每个服务有独立的启用开关、Deployment、ClusterIP Service 和运行凭据。平台和租户的 IAM 可以使用同一个镜像运行两个实例。每个命名空间安装一份，例如 `base`、`dev-base` 或 `test-base`。
 
+租户 IAM 从 `shared.temporal` 与 `shared.temporalNamespace` 取得调度配置。安装前先创建对应的 Temporal namespace，默认使用 Release.Namespace。平台 IAM 不消费租户队列，不能挂载 workflow 配置。切换版本前核对[开通计划与回退步骤](../../../backend/base/iam/README.md#部署)。
+
 全部实例的配置见[完整 values 示例](../examples/base-values.yaml)。通过 `helm get values base -n dev-base` 可回读集群当前的环境参数。
 
-服务容器默认请求 `25m` CPU 和 `64Mi` 内存。通过 `resources.requests` 统一调整，或在 `services.<服务>.resources.requests` 和 `platformIAM.resources.requests` 按字段覆盖，未指定的字段沿用全局值。`wait-dependencies` 初始化容器固定请求 `5m` CPU 和 `8Mi` 内存。服务 Deployment 只渲染 `requests`，即使 values 中提供了 `limits` 也会忽略。
+服务容器默认请求 `25m` CPU、`64Mi` 内存和 `64Mi` 临时存储，临时存储上限 `1Gi`。通过 `resources.requests` 和 `resources.limits.ephemeral-storage` 调整，`services.<服务>.resources` 和 `platformIAM.resources` 按字段覆盖。CPU 和内存仍只渲染请求。`wait-dependencies` 初始化容器固定请求 `5m` CPU 和 `8Mi` 内存。
+
+以下服务单独配置临时存储，在 `/tmp` 挂载磁盘型 `emptyDir`。同一 Pod 内容器重启仍保留临时卷，删除 Pod 后卷内文件随之清除。
+
+| 服务 | 临时存储请求 | 临时存储上限 | `tmpSizeLimit` |
+| --- | --- | --- | --- |
+| artifact | 2Gi | 26Gi | 24Gi |
+| device、static | 512Mi | 9Gi | 8Gi |
+| analysis | 256Mi | 5Gi | 4Gi |
+| knowledge | 128Mi | 3Gi | 2Gi |
+
+按并发任务数、输入、处理中间文件和输出共存的峰值调整 `services.<服务>.tmpSizeLimit`，在临时存储上限内另留日志和容器可写层的空间。自定义 `extra.temporaryDirectory` 或 `TMPDIR` 时确认仍在挂载路径内。核对节点可分配空间和 kubelet 的本地临时存储计量，超限时 Pod 可能被驱逐。升级时合入新版默认值，检查已有环境中此前被忽略的 `limits.ephemeral-storage`。
 
 审批访问工作流须用统一 mTLS。见[主端口与混合环境部署示例](../examples/approval/README.md)。混合环境先限制工作流 Pod 的入站端口，再启用审批专用监听。
 
@@ -119,8 +132,8 @@ subscriptionPurchase:
 
 | 目标 | 来自 Shared 的工作负载 |
 | --- | --- |
-| base-audit 10012 | shared-catalog、shared-inventory、shared-trade、shared-payment、shared-fulfillment |
-| base-tenant 10017、base-iam 10006 | shared-catalog、shared-inventory、shared-trade、shared-payment、shared-fulfillment（工作台） |
+| base-audit 10012 | shared-catalog、shared-cart、shared-inventory、shared-trade、shared-payment、shared-fulfillment |
+| base-tenant 10017、base-iam 10006 | shared-catalog、shared-cart、shared-inventory、shared-trade、shared-payment、shared-fulfillment（工作台） |
 | platform-base-iam 10006 | shared-payment |
 
 单独打开 `commerce.enabled` 不启用 13011，不改变 10011 的 `allowedIssuers`。撤下订阅后保留普通交易时，Base 仍需设置该项。只需审计履约的独立部署可仅追加[履约审计规则](../examples/fulfillment-base-values.yaml)。上线前核对所有自定义规则，尤其检查平台 IAM 和业务 IAM，避免额外来源被其他策略放行。迁移顺序见[交易入站策略](../shared/README.md#交易入站策略)。
@@ -131,7 +144,7 @@ subscriptionPurchase:
 - 加载顺序为镜像内的默认 YAML、Chart 的公共与服务专属配置、运行 Secret。公共业务配置写入 `shared.config`，单服务覆盖写入 `services.<服务>.config`。更新 ConfigMap 对应的 values 会触发滚动更新。更新通过 subPath 加载的运行 Secret 后，执行 `kubectl -n dev-base rollout restart deploy/base-<服务>`。
 - `services.<服务>.secretMounts` 接受“目录名 → Secret 名”的映射，挂载在 `/run/<目录名>`。`env` 支持原生 Kubernetes env 列表。user、tenant 和两个 IAM 需要在各自运行 Secret 中提供 `fields.json`，user 和 IAM 还需要 `password.pem`。
 - 部分服务在启动时检查审计事件的归属。按该环境实际的归属填写服务配置的 `extra.auditProducer.unscopedTenant`；Safe 和 Notify 的 `extra.project` 默认取环境标识。首次启动 Temporal Worker 之前，在目标 Temporal 创建 `shared.temporalNamespace` 对应的命名空间，并核对保留期。
-- S3 公共配置填写 `shared.objectStore.endpoint`、`region`、`bucket`、`dir` 和 `publicDir`。共享桶示例分别使用 `tenants` 和 `public` 作为受管根和公开目录。浏览器需要能访问签发的外部地址。内网地址使用 `internalEndpoint`，按桶配置 `internalEndpointPathStyle`。授权临时 PUT、预览和正式读取所需的跨域请求头，限制来源站点。按[运行手册](../../../backend/base/static/STORAGE_USAGE.md)配置列举权限和临时清理。仅品牌图片按精确业务路径开放匿名 GET，禁止整桶、整个公开目录及临时目录匿名访问。可参考 [MinIO 初始化策略](../../docker/paas/compose.yaml)。
+- S3 公共配置填写 `shared.objectStore.endpoint`、`region`、`bucket`、`dir` 和 `publicDir`。共享桶示例分别使用 `tenants` 和 `public` 作为受管根和公开目录。浏览器需要能访问签发的外部地址。内网地址使用 `internalEndpoint`，按桶配置 `internalEndpointPathStyle`。授权临时 PUT、预览和正式读取所需的跨域请求头，限制来源站点。按[运行手册](../../../backend/base/static/STORAGE_USAGE.md)配置列举权限和临时清理。仅品牌图片按精确业务路径开放匿名 GET，禁止整桶、整个公开目录及临时目录匿名访问。可参考 [MinIO 初始化策略](../../docker/paas/compose.yaml)。仅对支持该动作的平台新桶，由桶所有者合入[7 天未完成分片规则](../../docker/storage-policy.md#支持分片生命周期动作的-s3-新桶)并回读确认。存量桶只核对。
 - 开启设备录像导出时，参考 [示例配置](../examples/base-values.yaml) 为 Artifact 追加 `video_compose` 和 `base-device` 的独立策略，保留其他业务使用的种子。为私有桶的 `video-compose/` 前缀设置两天过期。内网 S3 需将设备服务的 `extra.artifactOrigin` 设置为实际签名链接的来源，虚拟主机模式要包含桶名。发布顺序与复验见[录像合成](../../../backend/base/artifact/docs/design.md)。
 - Artifact 从运行 Secret 的 `artifact-s3` 文件读取凭据，Static 从 `extra.storage.platform` 获取独立凭据。业务服务通过 `base-static:10004` 签发和确认，平台 IAM 与业务 IAM 都用 `base-iam` 作为服务身份。跨命名空间的调用方按 `catalog.yaml` 的 `storageClients` 和工作负载标签放行。建议内网启用双向 TLS 校验工作负载身份。以 `shared.storagePrefixes` 补充部署专属存储前缀，避免匹配其他业务域名。
 - Static 核对平台容量还需 `base-subscription:10011`。使用外部订阅服务时设置 `subscriptionAddress`。停用有效期中间件不会免除容量校验。对象存储、处理器、调用授权和 OpenIM 配置见相应服务的 `backend/base/<服务>/configs` 和 README。

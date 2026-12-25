@@ -41,8 +41,12 @@ service SharedCatalogManagePlus {
   rpc CheckShopFinance(ShopFinanceRequest) returns (ShopFinanceReply);
   // 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
   rpc ResolveCollectionSeller(CollectionSellerRequest) returns (CollectionSellerReply);
-  // 内网按动作核验库存或履约的店铺、销方和执行点范围，两类调用方不能互用
+  // 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
   rpc ResolveOperatingScope(OperatingScopeRequest) returns (OperatingScopeReply);
+  // 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
+  rpc InspectPromotionTargets(InspectPromotionTargetsRequest) returns (InspectPromotionTargetsReply);
+  // 仅限 shared-promotion 核实员工授权后启用营销、登记或处理销方切换
+  rpc PromotionShopCommand(PromotionShopCommandRequest) returns (CommandResult);
   // 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
   rpc ResolveStockSupply(StockSupplyRequest) returns (StockSupplyReply);
   // 启用或停用店铺
@@ -125,6 +129,8 @@ service SharedCatalogManagePlus {
   rpc ListVisibleSubscriptionOffers(ListVisibleSubscriptionOffersRequest) returns (SubscriptionOfferPage);
   // 仅限内网 shared-trade 按受信员工身份和唯一上架项核对单位套餐
   rpc ResolveSubscriptionOffer(ResolveSubscriptionOfferRequest) returns (ResolveOffersReply);
+  // 仅限内网 shared-cart 检查本店购买意向，不提供报价或资源承诺
+  rpc InspectSelections(InspectSelectionsRequest) returns (InspectSelectionsReply);
   // 仅限内网 shared-trade 按受信买方身份批量核价
   rpc ResolveOffers(ResolveOffersRequest) returns (ResolveOffersReply);
   // 核准或停用租户销售主体

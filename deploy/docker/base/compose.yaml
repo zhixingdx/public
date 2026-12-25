@@ -54,6 +54,29 @@ configs:
       server:
         grpc:
           mtls: {certFile: /catalog/cert.pem, keyFile: /catalog/key.pem, clientCAFile: /catalog/clients.pem}
+  cart-server:
+    content: |
+      server:
+        grpc:
+          addr: "0.0.0.0:10120"
+          timeout: 10s
+          mtls: {certFile: /cart-server/cert.pem, keyFile: /cart-server/key.pem, clientCAFile: /cart-server/ca.pem}
+  cart-client:
+    content: |
+      services:
+        shared-catalog: shared-catalog:10116
+        base-audit-accounts: "${OIPIVOT_CART_ACCOUNTS_ADDR:-}"
+      extra:
+        catalogTLS:
+          certFile: /catalog-client/cert.pem
+          keyFile: /catalog-client/key.pem
+          caFile: /catalog-client/catalog-ca.pem
+          serverNames: {shared-catalog: shared-catalog}
+        accountTLS:
+          certFile: /account-client/cert.pem
+          keyFile: /account-client/key.pem
+          caFile: /account-client/ca.pem
+          serverNames: {base-audit: base-audit}
   inventory-server:
     content: |
       server:
@@ -101,12 +124,16 @@ configs:
           mtls:
             certFile: /fulfillment/cert.pem
             keyFile: /fulfillment/key.pem
-            clientCAFile: /fulfillment/ca.pem
+            clientCAFile: /fulfillment/clients.pem
 
 x-service: &service
   pull_policy: always
   platform: linux/amd64
   restart: unless-stopped
+  # 仅轮转容器标准输出和错误输出。审计落盘文件使用采集器自己的策略。
+  logging: &logging
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
   # Compose 可能只比较 config 名称。模式或项目切换时强制替换旧挂载。
   labels: &runtime-labels
     com.oipivot.project: ${OIPIVOT_PROJECT:-oipivot-local}
@@ -203,6 +230,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/iam/password.pem:/run/password.pem:ro
   base-iam:
     labels: *runtime-labels
+    logging: *logging
     configs:
       - {source: oipivot-project, target: /etc/oipivot/iam/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/iam/zzzz.validity.yaml}
@@ -212,6 +240,7 @@ services:
     depends_on:
       base-subscription: {condition: service_started}
       identity-mysql: {condition: service_healthy}
+      temporal: {condition: service_healthy}
       identity-redis: {condition: service_started}
       platform-base-iam: {condition: service_started}
       base-safe: {condition: service_started}
@@ -658,6 +687,46 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/config.yaml:/etc/oipivot/member/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/fields.json:/run/fields.json:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/password.pem:/run/password.pem:ro
+  shared-cart:
+    <<: *service
+    # 默认不随 extended、all 或直购启动。只有接通本项目账号归档后才加入扩展组。
+    profiles: ["${OIPIVOT_CART_PROFILE:-cart}"]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-cart:${OIPIVOT_TAG:-dev}
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/cart/zzz.project.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/cart/zzzz.validity.yaml}
+      - {source: cart-client, target: /etc/oipivot/cart/zzz.client.yaml}
+      - {source: cart-server, target: /etc/oipivot/cart/zzz.server.yaml}
+    environment: {OIPIVOT_REQUIRE_GRPC_MTLS: "true"}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-subscription: {condition: service_started}
+      shared-member: {condition: service_started}
+      shared-catalog: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-cart/config.yaml:/etc/oipivot/cart/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/cart-client-tls:/catalog-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/cart-server-tls:/cart-server:ro
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/cart-account-tls/cert.pem
+        target: /account-client/cert.pem
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/cart-account-tls/key.pem
+        target: /account-client/key.pem
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/cart-account-tls/ca.pem
+        target: /account-client/ca.pem
+        read_only: true
+        bind: {create_host_path: false}
   shared-catalog:
     <<: *service
     environment:
@@ -790,6 +859,7 @@ services:
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/web-platform:${OIPIVOT_TAG:-dev}
     pull_policy: always
     restart: unless-stopped
+    logging: *logging
     depends_on: [base-iam]
     ports: ["127.0.0.1:${PLATFORM_PORT:-8002}:443"]
     volumes:

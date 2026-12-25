@@ -8,7 +8,7 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|project-settings|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
+  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
@@ -21,6 +21,7 @@ awk -F"'" '
 
 | 员工入口 | 按岗位选择 |
 | --- | --- |
+| 选购商品 `personal-catalog` | 在 `/workspace/catalog` 浏览需授予 `ListAccessibleListings`、`DetailAccessibleListing`。部署购物车后，按需单独授予 `personal-catalog-read-GetMyCart` 和 `personal-catalog-write-ChangeMyCart`。已有目录、采购、订阅策略不会自动授予这两个操作。员工只能查看和修改本人的本店购物车。 |
 | 存储服务 `base-static-usage` | `read` 查看用量与规则，`write` 修改限额、签发素材和转存，`calibrate` 手动核对，`storage` 单独授予配置自有桶的管理员。同一级别的操作一起授权。 |
 | AI 点数预算 `base-subscription-budgets` | `ListBudgets` 仅查看本单位规则，能调整限额的员工另授 `SetBudget`。与模型配置、账务和服务概览分开授权。 |
 | 服务概览 `base-subscription-overview` | 已登录员工可通过 [`CurrentTerm`](../../../../backend/base/subscription/README.md) 读取本单位期限，免操作权限校验。查看资源包另需 `ListResourcePacks`。 |
@@ -29,6 +30,8 @@ awk -F"'" '
 | 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。隔离试验要求单独授予 `shared-ai-agents-manage-DebugAgent`。上方命令只列出这三项。 |
 | 项目管理 `project-settings` | 使用 `ListProgressAgents` 查询进展起草可选智能体，实际起草仍核验项目业务权限。 |
 | 运行诊断 `shared-ai-runs` | 分别授予 `ListRuns`、`GetRun`、`ListSteps`、`GetEvidence`。菜单与智能体维护权独立。员工只能查当前单位治理范围内的摘要，证据每次读取均需来源授权。 |
+| 仅检索 `shared-ai-runs` | 独立分配 `PrepareKnowledgeTrial`、`StartKnowledgeTrial`、`GetKnowledgeTrial`。另需 `DebugAgent`，预览和查看报告需要 `DetailAgent`，取消需要 `CancelRun`。按[有限员工批次](../../../../backend/shared/ai/docs/knowledge-trials.md)和知识侧登记共同放行。 |
+| 检索后生成 `shared-ai-runs` | 单独授予 `PrepareGroundedTrial`、`StartGroundedTrial`、`GetGroundedTrial`。预览和启动需 `DebugAgent` 与 `DetailAgent`。仅对照本人已核准的资料。操作权限不等于允许外发，另见[送模授权](../../../../docs/ai-knowledge-generation.md)。 |
 | 仅真实模型 `shared-ai-runs` | 仅为选定单位和员工单独授予预览 `PrepareReadonlyTrial`、真实调用 `StartReadonlyTrial` 和查单 `GetReadonlyTrial`。沿用 `DebugAgent` 和 `CancelRun`，菜单、调试、模拟和查询权均不包含真实调用。启动时另校验当前白名单、获准部署及预算。 |
 | 隔离试验 `shared-ai-runs` | 准备、查询、比较分别授予 `PrepareTrial`、`GetTrial`、`CompareRuns`。开始、取消、提名、写回分别授予 `StartTrial`、`CancelRun`、`NominateSample`、`ApplyCandidate`。所有动作同时要求 `DebugAgent`。启动试验需同时授予准备和查询权限，取消、比较、提名、写回均需查询权限。从原运行分叉另需 `GetRun`、`ListSteps`，复用资料须获 `GetEvidence` 并按来源复核。指定智能体另需 `DetailAgent`，写回还需 `EditAgentDraft` 且受试版本未变。只改草稿，不自动发布。 |
 | 智能体广场 `personal-agents` | 个人菜单按员工会话与上架可见范围访问。`GetMyRun` 按已登录本人和来源可见性校验，免单独机构动作。成员另用成员站 Portal。 |

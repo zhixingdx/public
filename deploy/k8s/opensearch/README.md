@@ -56,3 +56,17 @@ PUT /_plugins/_security/api/rolesmapping/feishu_dashboards_reader
 后续追加人员使用 `PATCH /_plugins/_security/api/rolesmapping/feishu_dashboards_reader`，请求体为 `[{"op":"add","path":"/backend_roles/-","value":"<新手机号>"}]`。离职或换号时移除旧映射。需要检索业务数据时，单独为该用户授予包含所需索引前缀的只读角色。
 
 **已有数据卷的首次切换。** OpenSearch 只在创建安全索引时读取引导文件。在已有安全索引上，先备份当前安全配置，核对角色映射，特别是演示配置 `own_index.users=["*"]`。移除该通配授权后再启用外部身份。用配置的内部 Issuer 签发短期、仅供本次操作的客户端证书，Subject 为 `CN=<release>-security-admin`。将 `<release>-oidc-bootstrap` 内的 `config.yml` 中 `dashboards_openid` 合并到当前 `config.dynamic.authc`，使用官方 `securityadmin.sh -f <合并后的配置文件> -t config` 更新该配置类型，并校验内部 Basic 和外部 OIDC。操作后清理临时客户端证书、私钥和配置副本。更改 issuer、client ID 或撤销 OIDC 时，同样先更新安全索引内的认证域，再切换 Dashboards。单独执行 Helm 回滚只恢复工作负载。
+
+## 磁盘水位与写入阻塞巡检
+
+在能访问集群内 REST 端点的环境，从仓库根目录执行[只读巡检](../storage_backends.py)。使用已有的只读监控账号，将单行 `用户名:密码` 存在仅执行者可读的文件中。地址中不要包含凭据。客户端校验主机名和证书链，系统已信任证书时可省略 `--ca-file`。
+
+```bash
+python3 deploy/k8s/storage_backends.py opensearch \
+  --url https://opensearch.search.svc:9200 \
+  --ca-file /secure/path/ca.crt --auth-file /secure/path/search-reader
+```
+
+脚本仅读取 [集群设置](https://docs.opensearch.org/latest/api-reference/cluster-api/cluster-settings/)、[节点文件系统统计](https://docs.opensearch.org/latest/api-reference/nodes-apis/nodes-stats/) 和[集群及索引阻塞](https://docs.opensearch.org/latest/api-reference/cluster-api/cluster-state/)。按临时配置、持久配置、默认值的顺序核对实际[磁盘水位](https://docs.opensearch.org/2.19/install-and-configure/configuring-opensearch/cluster-settings/)。百分比和小数表示已用比例，字节数表示要求的剩余空间。逐节点逐路径检查，汇总最高占用率、触及的最高水位及写入相关阻塞数。
+
+退出码 0 表示本次读取未见异常。1 表示触及任一水位、磁盘水位检查已关闭，或存在写入、元数据写入、建索引阻塞。先核对节点和数据卷余量、索引增长及分片分配。脚本不删除索引或解除阻塞。2 表示端点、证书、权限或指标不完整，请使用已有的监控入口核实，不能据此认定可写。

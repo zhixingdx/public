@@ -11,7 +11,7 @@ CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
 MODEL = ("base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
-PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
+PURCHASE = ("personal-catalog", "personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
 
 
 class StaffMenusTest(unittest.TestCase):
@@ -73,6 +73,8 @@ class StaffMenusTest(unittest.TestCase):
         sql = WEB_MENUS.read_text()
         expected = {
             "PrepareTrial": "read", "StartTrial": "write", "GetTrial": "read", "CancelRun": "write",
+            "PrepareKnowledgeTrial": "read", "StartKnowledgeTrial": "write", "GetKnowledgeTrial": "read",
+            "PrepareGroundedTrial": "read", "StartGroundedTrial": "write", "GetGroundedTrial": "read",
             "PrepareReadonlyTrial": "read", "StartReadonlyTrial": "write", "GetReadonlyTrial": "read",
             "CompareRuns": "read", "NominateSample": "write", "ApplyCandidate": "write",
         }
@@ -82,6 +84,16 @@ class StaffMenusTest(unittest.TestCase):
         self.assertCountEqual(actions, [('shared-ai-runs', level, name) for name, level in expected.items()])
         self.assertIn("'/api.shared.ai.SharedAiManagePlus/DebugAgent'", next(
             line for line in sql.splitlines() if 'policy VARCHAR' in line))
+
+    def test_cart_actions_are_independent_of_purchase_and_catalog_permissions(self):
+        sql = WEB_MENUS.read_text()
+        actions = re.findall(r"\('([^']+)', '([^']*)', '/api\.shared\.cart\.([^']+)'", sql)
+        self.assertCountEqual(actions, [
+            ("personal-catalog", "read", "SharedCartManagePlus/GetMyCart"),
+            ("personal-catalog", "write", "SharedCartManagePlus/ChangeMyCart"),
+        ])
+        self.assertIn("'personal-catalog'", next(line for line in sql.splitlines() if 'policy VARCHAR' in line))
+        self.assertIn("package='api.shared.cart' AND NOT FIND_IN_SET('shared-cart',@services)", sql)
 
     def test_documented_policy_names_match_seed(self):
         readme = (CHART / "examples/README.md").read_text()

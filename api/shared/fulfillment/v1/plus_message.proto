@@ -7,6 +7,8 @@ option java_multiple_files = true;
 option java_package = "api.shared.fulfillment";
 
 import "buf/validate/validate.proto";
+import "base/subscription/v1/plus_message.proto";
+import "shared/inventory/v1/plus_message.proto";
 
 // 来源由交易按成交单生成。工作负载身份另从 mTLS 取得。
 message OrderScope {
@@ -32,6 +34,11 @@ message SubscriptionBinding {
   string kind = 10 [(buf.validate.field).string.const = "tenant_subscription"];
   // 原付款尝试经渠道查实的支付成功时间，Unix 秒。
   int64 paidAt = 11 [(buf.validate.field).int64.gt = 0];
+  // 随原商单固化的销售主体、分配与销售单位，禁止按当前店铺或商品重新解析。
+  string sellerPartyID = 12 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string sellerBindingID = 13 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string allocationID = 14 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,36}$"}];
+  string salesUnit = 15 [(buf.validate.field).string = {min_len: 1, max_len: 16}];
 }
 
 // 方法名固定动作。命令号标识一次写入，查询不传命令号。
@@ -40,7 +47,7 @@ message SubscriptionRequest {
   SubscriptionBinding binding = 2 [(buf.validate.field).required = true];
   string commandID = 3 [(buf.validate.field).string.max_bytes = 15];
   string afterSaleID = 4 [(buf.validate.field).string.max_bytes = 15];
-  // 已交付退订须匹配原时段和约定停止秒。未交付时均留空。
+  // 已登记退订须匹配原时段和约定停止秒。尚未登记时均留空。
   string subscriptionID = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 stopAt = 6 [(buf.validate.field).int64.gte = 0];
   // 提交退订须匹配已核实的冻结回执。
@@ -48,6 +55,11 @@ message SubscriptionRequest {
   // 退订准备时可指定履约与权益预期修订。派单未到可为零。
   int64 expectedRevision = 8 [(buf.validate.field).int64.gte = 0];
   int64 expectedAccountRevision = 9 [(buf.validate.field).int64.gte = 0];
+  // 同一售后按处置轮次区分权益冻结。原冻结下的财务重审不改变此号。
+  int32 decisionRound = 10 [(buf.validate.field).int32.gte = 0];
+  // 仅准备退订时使用。未取得任何登记的预留可以为零。
+  int64 expectedFactRevision = 11 [(buf.validate.field).int64.gte = 0];
+  int64 expectedBoundary = 12 [(buf.validate.field).int64.gte = 0];
 }
 
 // 命令响应仅是本地受理时的快照。查询原来源才能查证最新权益与退订决议。
@@ -58,7 +70,7 @@ message SubscriptionReply {
   string afterSaleID = 4;
   string deliveryID = 5;
   int64 revision = 6;
-  // waiting 等待原派单、queued 待交付、delivered 已兑现、frozen 已冻结、revoked 已撤销。
+  // waiting 等待原派单、queued 待登记、scheduled 已登记待核实生效、delivered 已核实首效、frozen 已冻结、revoked 已撤销。
   string state = 7;
   // 从未受理真实派单的售后占位不会因解冻自动获得履约授权。
   bool authorized = 8;
@@ -71,7 +83,13 @@ message SubscriptionReply {
   string revocationState = 13;
   string freezeReceiptID = 14;
   int64 stopAt = 15;
+  // 原来源处置修订，独立于事实中的权益账户修订。
   int64 accountRevision = 16;
+  int32 decisionRound = 17;
+  // 只有 GetSubscriptionDelivery 现场重查，命令快照与退订决议不携带动态历史。
+  api.base.subscription.TermFact fact = 18;
+  // 本次回执已经核实的首次可用秒，尚未核实为零，退订不清零。
+  int64 activatedAt = 19;
 }
 
 // 原行和件序只由交易给出。分配内序号从 1 开始，人工整行不允许拆交。
@@ -85,6 +103,25 @@ message WorkLine {
   string salesUnit = 6;
   int32 quantity = 7;
   string deliveryMode = 8;
+  // 人工为零。自提件序沿用交易分配，以原销售单位计。
+  int32 first = 9;
+}
+
+// 试算仅引用交易确认的候选网点与库存供货路线，不代表预留成功。
+message PickupPlan {
+  api.shared.inventory.StockDestination destination = 1;
+  api.shared.inventory.StockSupplyRoute route = 2;
+  string locationName = 3;
+}
+
+// 交易以已核准的库存提交结果派单。原始库存引用仅限内网查证。
+message PickupBasis {
+  api.shared.inventory.ReservationSource source = 1;
+  api.shared.inventory.StockSupplyRoute route = 2;
+  string reservationID = 3;
+  int64 commitRevision = 4;
+  repeated api.shared.inventory.StockDemand demands = 5;
+  string locationName = 6;
 }
 
 message WorkRange {
@@ -108,6 +145,46 @@ message WorkBasis {
   int64 acceptedAt = 11;
   string resourceReceiptID = 12;
   repeated WorkLine lines = 13;
+  PickupBasis pickup = 14;
+  // 人工服务售后子授权，不是新的成交。
+  ManualRemedy manualRemedy = 15;
+  PickupReplacement replacement = 16;
+}
+
+// 同一处置可对不同来源批次、不同连续范围分别授权。子分配仍从 1 计，根分配用于追溯原件。
+message ManualRemedy {
+  string kind = 1; // retained 为已完成部分待单独查收，redo 为补做。
+  string decisionID = 2;
+  int32 round = 3;
+  int64 decisionRevision = 4;
+  string decisionRef = 5;
+  string sourceWorkID = 6;
+  string sourceAuthorizationID = 7;
+  string sourceBatchID = 8;
+  int64 sourceBatchRevision = 9;
+  WorkRange sourceRange = 10;
+  // 停做查收引用原停止回执，补做引用最近一次实际查收回执。
+  string sourceRecordID = 11;
+  WorkRange rootRange = 12;
+  RetainedService retained = 13;
+}
+
+// 金额归交易。这里的留款分配引用锁定双方约定的范围、价款及修订。
+message RetainedService {
+  string allocationRef = 1;
+  string proofRef = 2;
+  string summary = 3;
+  int64 performedAt = 4;
+}
+
+// 买方另行查收实际成果及留款。原停做协议与退款回执均不能代替这次确认。
+message RetainedConfirmation {
+  string decisionID = 1;
+  int32 round = 2;
+  int64 decisionRevision = 3;
+  string allocationRef = 4;
+  string confirmationID = 5;
+  int64 expectedWorkRevision = 6;
 }
 
 message PlanRequest {
@@ -117,6 +194,7 @@ message PlanRequest {
   string method = 4;
   repeated WorkLine lines = 5;
   int64 dueAt = 6;
+  PickupPlan pickup = 7;
 }
 
 message PlanReply {
@@ -125,6 +203,7 @@ message PlanReply {
   int64 dueAt = 3;
   int64 validUntil = 4;
   string basisHash = 5;
+  PickupPlan pickup = 6;
 }
 
 message DispatchRequest {
@@ -136,6 +215,8 @@ message DispatchRequest {
   int64 dueAt = 6;
   string extensionID = 7;
   int64 expectedRevision = 8;
+  // 与正向派单互斥。只需原 scope、命令号及退回授权。
+  ReturnAuthorization returnAuthorization = 9;
 }
 
 // 冻结、解冻和最终取消共用处置编号、轮次与件序。先到的终决禁止被迟到冻结覆盖。
@@ -158,6 +239,7 @@ message DeliveryAcceptance {
   string proofRecordID = 6;
   repeated WorkRange ranges = 7;
   string actorID = 8;
+  RetainedConfirmation retainedConfirmation = 9;
 }
 
 // 回执只含此次动作的事实引用。最新履约状态通过 GetProgress 查证。
@@ -174,6 +256,13 @@ message WorkResult {
   WorkOutcome outcome = 9;
   // 仅交易内网回执返回原命令的确定性 PB 编码 SHA-256 小写十六进制，员工操作不返回。
   string requestHash = 10;
+  repeated string batchIDs = 11;
+  int64 generation = 12;
+  int64 passUntil = 13;
+  string handoverID = 14;
+  string returnID = 15;
+  int64 returnRevision = 16;
+  string visitID = 17;
 }
 
 message WorkOutcome {
@@ -196,6 +285,10 @@ message GetProgressRequest {
   int32 pageSize = 5;
   string afterBatchID = 6;
   string afterHoldID = 7;
+  string returnID = 8;
+  string afterVisitID = 9;
+  string afterReturnID = 10;
+  bool listReturns = 11;
 }
 
 // 正向状态与是否冻结分开。执行中停止保留实际服务进度。
@@ -220,6 +313,7 @@ message WorkBatchView {
   string acceptedRecordID = 12;
   bool frozen = 13;
   bool overdue = 14;
+  PickupProgress pickup = 15;
 }
 
 message WorkHoldView {
@@ -250,6 +344,10 @@ message WorkOrderSummary {
   int32 cancelled = 15;
   bool overdue = 16;
   bool frozen = 17;
+  string locationID = 18;
+  string locationName = 19;
+  string replacementDecisionID = 20;
+  string manualKind = 21;
 }
 
 message WorkDetail {
@@ -262,6 +360,9 @@ message WorkDetail {
   string nextHoldID = 7;
   bool canStart = 8;
   bool canSubmit = 9;
+  bool canPreparePickup = 10;
+  bool canRedeemPickup = 11;
+  bool canResolvePickup = 12;
 }
 
 message GetProgressReply {
@@ -270,6 +371,8 @@ message GetProgressReply {
   int64 authorizationRevision = 3;
   WorkDetail detail = 4;
   string extensionID = 5;
+  string retainedConfirmationID = 6;
+  WorkReturnsPage returns = 7;
 }
 
 message ListWorkShopsRequest {
@@ -294,6 +397,8 @@ message ListWorkOrdersRequest {
   bool overdueOnly = 4;
   int32 pageSize = 5;
   string afterWorkID = 6;
+  string method = 7;
+  string locationID = 8;
 }
 
 message WorkOrderPage {
@@ -331,4 +436,315 @@ message SubmitProofRequest {
   string proofRef = 7;
   string summary = 8;
   int64 deliveredAt = 9;
+}
+
+// 备妥一批，每个分配仅取一个连续件序区间。
+message PreparePickupRequest {
+  string commandID = 1;
+  string shopID = 2;
+  string workID = 3;
+  int64 expectedRevision = 4;
+  repeated WorkRange ranges = 5;
+}
+
+message PickupGroup {
+  repeated WorkRange ranges = 1;
+}
+
+// 同一原批拆分为若干不相交的新批，件序并集必须恰好等于原批。
+message RebatchPickupRequest {
+  string commandID = 1;
+  string shopID = 2;
+  string workID = 3;
+  int64 expectedRevision = 4;
+  string batchID = 5;
+  int64 batchRevision = 6;
+  repeated PickupGroup groups = 7;
+}
+
+// 扫码和核销均要求持有本次凭证。凭证不可进入通知、列表、详情或命令回执。
+message PickupPassRequest {
+  OrderScope scope = 1;
+  string authorizationID = 2;
+  string commandID = 3;
+  string batchID = 4;
+  int64 batchRevision = 5;
+  int64 expectedGeneration = 6;
+  string actorID = 7;
+  bool bearerConfirmed = 8;
+}
+
+message PickupPassReply {
+  WorkResult receipt = 1;
+  // 仅全新签发成功时出现。重放只返回原办理结果。
+  string pass = 2;
+}
+
+message PickupProgress {
+  int64 preparedAt = 1;
+  string replacesBatchID = 2;
+  int64 generation = 3;
+  string passState = 4;
+  int64 validUntil = 5;
+  string handoverID = 6;
+  string shipmentState = 7;
+  string shipmentID = 8;
+  string stockActionID = 9;
+  string deliveryRecordID = 10;
+  // 取消已受理，等待库存封闭或实际收回，不允许再次交接。
+  bool stopRequested = 11;
+  string cancellationID = 12;
+  repeated WorkRange cancelled = 13;
+  string noHandoverID = 14;
+  string stopRecordID = 15;
+}
+
+message PreviewPickupRequest {
+  string shopID = 1;
+  string pass = 2;
+}
+
+message PickupItem {
+  string title = 1;
+  string skuID = 2;
+  string salesUnit = 3;
+  int32 quantity = 4;
+}
+
+message PickupPreview {
+  string workID = 1;
+  string locationID = 2;
+  string locationName = 3;
+  string batchID = 4;
+  int64 batchRevision = 5;
+  string state = 6;
+  int64 validUntil = 7;
+  repeated PickupItem items = 8;
+  string handoverID = 9;
+  bool canBegin = 10;
+  bool canRedeem = 11;
+}
+
+message PickupHandoverRequest {
+  string commandID = 1;
+  string shopID = 2;
+  string workID = 3;
+  string batchID = 4;
+  int64 batchRevision = 5;
+  string pass = 6;
+  string handoverID = 7;
+  bool handedOver = 8;
+}
+
+// 操作前必须查实原出库。stillHere 表示已核实整批仍在原点且未交接，uncertain 先停止放货。
+message ResolvePickupRequest {
+  string commandID = 1;
+  string shopID = 2;
+  string workID = 3;
+  string batchID = 4;
+  int64 batchRevision = 5;
+  string handoverID = 6;
+  string decision = 7;
+  string proofRef = 8;
+}
+
+// 变更与补查使用不同游标。仅返回该租户原先获授权的视角。
+message ListFinancialFactsRequest {
+  string tenantID = 1;
+  string project = 2;
+  string realm = 3;
+  string view = 4; // seller、purchase 或 subscription
+  string partition = 5; // main
+  string cursor = 6;
+  int32 limit = 7;
+  int64 highWatermark = 8;
+  string mode = 9; // changes 按提交序列，lookup 按北京日或原事实号补查
+  int32 fromDay = 10; // YYYYMMDD，含首尾日
+  int32 throughDay = 11;
+  repeated string resourceIDs = 12;
+}
+
+// 稳定事实键为来源、类型和 resourceID。按修订取当前值，撤回只带识别字段。
+message FinancialFactView {
+  string source = 1;
+  string tenantID = 2;
+  string project = 3;
+  string realm = 4;
+  string view = 5;
+  string partition = 6;
+  int64 sequence = 7;
+  string kind = 8;
+  string resourceID = 9;
+  int64 revision = 10;
+  bool withdrawn = 11;
+  string originalID = 12;
+  string correctionRef = 13;
+  int64 occurredAt = 14;
+  int64 postedAt = 15;
+  int32 businessDay = 16;
+  string coverage = 17;
+  string tradeOrderID = 18;
+  string orderLineID = 19;
+  string salesUnit = 20;
+  int64 quantity = 21;
+  string direction = 22; // delivery、remedy、return、recovery、revocation
+  int32 originalFirst = 23;
+  int32 originalLast = 24;
+  // 仅卖方可见的原分配、现场批次、履约回执与处置号。
+  string shopID = 25;
+  string sellerPartyID = 26;
+  string sellerBindingID = 27;
+  string allocationID = 28;
+  int32 first = 29;
+  int32 last = 30;
+  string originalAllocationID = 31;
+  string workID = 32;
+  string batchID = 33;
+  string receiptID = 34;
+  string decisionID = 35;
+  string relatedID = 36;
+  string allocationRef = 37;
+}
+
+// 按上界取每个事实最后的有效修订。计量单位、方向和补救事实分别核数。
+message FinancialControlTotal {
+  string kind = 1;
+  string salesUnit = 2;
+  string direction = 3;
+  int64 count = 4;
+  int64 quantity = 5;
+  string coverage = 6;
+}
+message FinancialFactsPage {
+  repeated FinancialFactView facts = 1;
+  string nextCursor = 2;
+  int64 highWatermark = 3;
+  bool hasMore = 4;
+  repeated FinancialControlTotal controlTotals = 5;
+  repeated string coverage = 6;
+  int64 changeCount = 7; // 选定范围内本轮变更总数，含修订与撤回
+}
+
+// 一份授权限原分配的一个连续区间。多来源或可独立认可的销售单位分别授权。
+// returned 关联实际交付。recalled 关联取消回执和原点核实未交接的记录。
+message ReturnAuthorization {
+  string originalAuthorizationID = 1;
+  string authorizationID = 2;
+  string batchID = 3;
+  int64 batchRevision = 4;
+  string decisionID = 5;
+  int32 round = 6;
+  int64 decisionRevision = 7;
+  string reason = 8;
+  WorkRange units = 9;
+  string deliveryRecordID = 10;
+  string stopRecordID = 11;
+  string noHandoverID = 12;
+  bool withdraw = 13;
+}
+
+// 同品补发必须明确原交付、原件序与新分配。仅在新库存分配上出库。
+message PickupReplacement {
+  string sourceWorkID = 1;
+  string sourceBatchID = 2;
+  string deliveryRecordID = 3;
+  string stockActionID = 4;
+  WorkRange units = 5;
+  string decisionID = 6;
+  string basis = 7; // missing、inspected、waived
+  string proofID = 8;
+  string returnAuthorizationID = 9;
+  string rootAllocationID = 10; // 首次补发可省略。后续须追溯到最初的销售分配。
+}
+
+message ReturnVisitRequest {
+  string shopID = 1;
+  string workID = 2;
+  string commandID = 3;
+  string returnID = 4;
+  int64 expectedRevision = 5;
+  string voucherID = 6;
+  string occurrence = 7;
+  int64 matchedQty = 8;
+  int64 excessQty = 9;
+  int64 wrongQty = 10;
+  string discrepancyID = 11;
+  string evidenceRef = 12;
+  string difference = 13;
+}
+
+message ReturnArrivalRequest {
+  string shopID = 1;
+  string workID = 2;
+  string commandID = 3;
+  string returnID = 4;
+  int64 expectedRevision = 5;
+  string visitID = 6;
+  string evidenceRef = 7;
+  // 收到的数量与门店不符时不得代签。转差异核查。
+  int64 matchedQty = 8;
+  int64 excessQty = 9;
+  int64 wrongQty = 10;
+}
+
+message ListWorkReturnsRequest {
+  string shopID = 1;
+  string workID = 2;
+  string afterID = 3;
+  int32 pageSize = 4;
+  int64 expectedRevision = 5;
+  // 指定授权单号只查该份交接记录。
+  string returnID = 6;
+  string afterVisitID = 7;
+}
+
+message ReturnVisit {
+  string visitID = 1;
+  int64 recordedAt = 2;
+  string voucherID = 3;
+  string occurrence = 4;
+  int64 matchedQty = 5;
+  int64 excessQty = 6;
+  int64 wrongQty = 7;
+  string discrepancyID = 8;
+  string state = 9;
+  int64 arrivedAt = 10;
+  string stockReceiptID = 11;
+  string difference = 12;
+}
+
+message WorkReturn {
+  string returnID = 1;
+  string authorizationID = 2;
+  string batchID = 3;
+  WorkRange units = 4;
+  string reason = 5;
+  string state = 6;
+  int64 revision = 7;
+  string unit = 8;
+  int64 expectedQty = 9;
+  int64 visitedQty = 10;
+  int64 receivedQty = 11;
+  int64 inspectedGood = 12;
+  int64 inspectedDamaged = 13;
+  int64 isolatedQty = 14;
+  int64 wrongQty = 15;
+  int64 excessQty = 16;
+  int64 lostQty = 17;
+  int64 concludedAt = 18;
+  bool needsReview = 19;
+  repeated ReturnVisit visits = 20;
+  string nextVisitID = 21;
+  // 以下证据只向原交易服务提供。
+  string stockReturnID = 22;
+  string inspectionID = 23;
+  int64 inspectionRevision = 24;
+  ReturnAuthorization authorization = 25;
+}
+
+message WorkReturnsPage {
+  repeated WorkReturn data = 1;
+  int64 revision = 2;
+  string nextID = 3;
+  bool canReceive = 4;
 }

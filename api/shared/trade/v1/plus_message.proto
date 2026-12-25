@@ -321,6 +321,13 @@ message OrderLineView {
   int64 termEnd = 11;
   int64 revokedAt = 12;
   string subscriptionCaseID = 13;
+  // 订阅首次有权使用的实际时刻。排期登记、回执生成或本地时间越过起点都不能代替。
+  int64 activatedAt = 14;
+  int64 termCheckedAt = 15;
+  string termStatus = 16;
+  bool laterTerm = 17;
+  bool pendingPurchase = 18;
+  int64 interruptedSeconds = 19;
 }
 
 message Activity {
@@ -673,6 +680,12 @@ message SubscriptionRefundPreview {
   int64 termStart = 6;
   int64 termEnd = 7;
   string policyVersion = 8;
+  int64 activatedAt = 9;
+  int64 interruptedSeconds = 10;
+  int64 usedSeconds = 11;
+  // 同一来源、服务段、停止秒、权益依据和金额的稳定试算标识。
+  string basis = 12;
+  string blockedReason = 13;
 }
 
 message SubscriptionRefundRequest {
@@ -684,6 +697,7 @@ message SubscriptionRefundRequest {
   int64 expectedStandardAmount = 6 [(buf.validate.field).int64 = {gte: 0, lte: 999999999}];
   string evidenceRef = 7 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{0,127}$"];
   string customerRef = 8 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{0,127}$"];
+  string expectedBasis = 9 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
 }
 
 message ConfirmSubscriptionAdjustmentRequest {

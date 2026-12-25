@@ -17,16 +17,35 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedFulfillmentManagePlusBeginHandover = "/api.shared.fulfillment.SharedFulfillmentManagePlus/BeginHandover"
+const OperationSharedFulfillmentManagePlusConfirmReturnArrival = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ConfirmReturnArrival"
 const OperationSharedFulfillmentManagePlusGetWorkOrder = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetWorkOrder"
 const OperationSharedFulfillmentManagePlusListWorkOrders = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkOrders"
+const OperationSharedFulfillmentManagePlusListWorkReturns = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkReturns"
 const OperationSharedFulfillmentManagePlusListWorkShops = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkShops"
+const OperationSharedFulfillmentManagePlusPreparePickup = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PreparePickup"
+const OperationSharedFulfillmentManagePlusPreviewPickup = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PreviewPickup"
+const OperationSharedFulfillmentManagePlusRebatchPickup = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RebatchPickup"
+const OperationSharedFulfillmentManagePlusRecordReturnVisit = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RecordReturnVisit"
+const OperationSharedFulfillmentManagePlusRedeemPickup = "/api.shared.fulfillment.SharedFulfillmentManagePlus/RedeemPickup"
+const OperationSharedFulfillmentManagePlusResolvePickup = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ResolvePickup"
 const OperationSharedFulfillmentManagePlusStartWork = "/api.shared.fulfillment.SharedFulfillmentManagePlus/StartWork"
 const OperationSharedFulfillmentManagePlusSubmitProof = "/api.shared.fulfillment.SharedFulfillmentManagePlus/SubmitProof"
 
 type SharedFulfillmentManagePlusHTTPServer interface {
+	BeginHandover(context.Context, *PickupHandoverRequest) (*WorkResult, error)
+	ConfirmReturnArrival(context.Context, *ReturnArrivalRequest) (*WorkResult, error)
 	GetWorkOrder(context.Context, *GetWorkOrderRequest) (*WorkDetail, error)
 	ListWorkOrders(context.Context, *ListWorkOrdersRequest) (*WorkOrderPage, error)
+	// ListWorkReturns 仅原网点或获授权的原仓签收人员可办理。
+	ListWorkReturns(context.Context, *ListWorkReturnsRequest) (*WorkReturnsPage, error)
 	ListWorkShops(context.Context, *ListWorkShopsRequest) (*WorkShopPage, error)
+	PreparePickup(context.Context, *PreparePickupRequest) (*WorkResult, error)
+	PreviewPickup(context.Context, *PreviewPickupRequest) (*PickupPreview, error)
+	RebatchPickup(context.Context, *RebatchPickupRequest) (*WorkResult, error)
+	RecordReturnVisit(context.Context, *ReturnVisitRequest) (*WorkResult, error)
+	RedeemPickup(context.Context, *PickupHandoverRequest) (*WorkResult, error)
+	ResolvePickup(context.Context, *ResolvePickupRequest) (*WorkResult, error)
 	StartWork(context.Context, *StartWorkRequest) (*WorkResult, error)
 	SubmitProof(context.Context, *SubmitProofRequest) (*WorkResult, error)
 }
@@ -38,6 +57,15 @@ func RegisterSharedFulfillmentManagePlusHTTPServer(s *http.Server, srv SharedFul
 	r.Handle("POST", "/api/shared/fulfillment/manage/work/detail", _SharedFulfillmentManagePlus_GetWorkOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/fulfillment/manage/work/start", _SharedFulfillmentManagePlus_StartWork0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/fulfillment/manage/work/submit", _SharedFulfillmentManagePlus_SubmitProof0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/pickup/prepare", _SharedFulfillmentManagePlus_PreparePickup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/pickup/rebatch", _SharedFulfillmentManagePlus_RebatchPickup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/pickup/preview", _SharedFulfillmentManagePlus_PreviewPickup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/pickup/begin", _SharedFulfillmentManagePlus_BeginHandover0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/pickup/redeem", _SharedFulfillmentManagePlus_RedeemPickup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/pickup/resolve", _SharedFulfillmentManagePlus_ResolvePickup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/return/list", _SharedFulfillmentManagePlus_ListWorkReturns0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/return/visit", _SharedFulfillmentManagePlus_RecordReturnVisit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/fulfillment/manage/return/arrival", _SharedFulfillmentManagePlus_ConfirmReturnArrival0_HTTP_Handler(srv))
 }
 
 func _SharedFulfillmentManagePlus_ListWorkShops0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
@@ -135,10 +163,191 @@ func _SharedFulfillmentManagePlus_SubmitProof0_HTTP_Handler(srv SharedFulfillmen
 	}
 }
 
+func _SharedFulfillmentManagePlus_PreparePickup0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreparePickupRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusPreparePickup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreparePickup(ctx, req.(*PreparePickupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_RebatchPickup0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RebatchPickupRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusRebatchPickup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RebatchPickup(ctx, req.(*RebatchPickupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_PreviewPickup0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewPickupRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusPreviewPickup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewPickup(ctx, req.(*PreviewPickupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PickupPreview)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_BeginHandover0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PickupHandoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusBeginHandover)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BeginHandover(ctx, req.(*PickupHandoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_RedeemPickup0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PickupHandoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusRedeemPickup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RedeemPickup(ctx, req.(*PickupHandoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_ResolvePickup0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResolvePickupRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusResolvePickup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResolvePickup(ctx, req.(*ResolvePickupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_ListWorkReturns0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListWorkReturnsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusListWorkReturns)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListWorkReturns(ctx, req.(*ListWorkReturnsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkReturnsPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_RecordReturnVisit0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReturnVisitRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusRecordReturnVisit)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RecordReturnVisit(ctx, req.(*ReturnVisitRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFulfillmentManagePlus_ConfirmReturnArrival0_HTTP_Handler(srv SharedFulfillmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReturnArrivalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFulfillmentManagePlusConfirmReturnArrival)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ConfirmReturnArrival(ctx, req.(*ReturnArrivalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkResult)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedFulfillmentManagePlusHTTPClient interface {
+	BeginHandover(ctx context.Context, req *PickupHandoverRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
+	ConfirmReturnArrival(ctx context.Context, req *ReturnArrivalRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
 	GetWorkOrder(ctx context.Context, req *GetWorkOrderRequest, opts ...http.CallOption) (rsp *WorkDetail, err error)
 	ListWorkOrders(ctx context.Context, req *ListWorkOrdersRequest, opts ...http.CallOption) (rsp *WorkOrderPage, err error)
+	// ListWorkReturns 仅原网点或获授权的原仓签收人员可办理。
+	ListWorkReturns(ctx context.Context, req *ListWorkReturnsRequest, opts ...http.CallOption) (rsp *WorkReturnsPage, err error)
 	ListWorkShops(ctx context.Context, req *ListWorkShopsRequest, opts ...http.CallOption) (rsp *WorkShopPage, err error)
+	PreparePickup(ctx context.Context, req *PreparePickupRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
+	PreviewPickup(ctx context.Context, req *PreviewPickupRequest, opts ...http.CallOption) (rsp *PickupPreview, err error)
+	RebatchPickup(ctx context.Context, req *RebatchPickupRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
+	RecordReturnVisit(ctx context.Context, req *ReturnVisitRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
+	RedeemPickup(ctx context.Context, req *PickupHandoverRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
+	ResolvePickup(ctx context.Context, req *ResolvePickupRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
 	StartWork(ctx context.Context, req *StartWorkRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
 	SubmitProof(ctx context.Context, req *SubmitProofRequest, opts ...http.CallOption) (rsp *WorkResult, err error)
 }
@@ -149,6 +358,40 @@ type SharedFulfillmentManagePlusHTTPClientImpl struct {
 
 func NewSharedFulfillmentManagePlusHTTPClient(client *http.Client) SharedFulfillmentManagePlusHTTPClient {
 	return &SharedFulfillmentManagePlusHTTPClientImpl{client}
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) BeginHandover(ctx context.Context, in *PickupHandoverRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/pickup/begin"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusBeginHandover),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) ConfirmReturnArrival(ctx context.Context, in *ReturnArrivalRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/return/arrival"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusConfirmReturnArrival),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 func (c *SharedFulfillmentManagePlusHTTPClientImpl) GetWorkOrder(ctx context.Context, in *GetWorkOrderRequest, opts ...http.CallOption) (*WorkDetail, error) {
@@ -185,6 +428,24 @@ func (c *SharedFulfillmentManagePlusHTTPClientImpl) ListWorkOrders(ctx context.C
 	return &out, nil
 }
 
+// ListWorkReturns 仅原网点或获授权的原仓签收人员可办理。
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) ListWorkReturns(ctx context.Context, in *ListWorkReturnsRequest, opts ...http.CallOption) (*WorkReturnsPage, error) {
+	var out WorkReturnsPage
+	pattern := "/api/shared/fulfillment/manage/return/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusListWorkReturns),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SharedFulfillmentManagePlusHTTPClientImpl) ListWorkShops(ctx context.Context, in *ListWorkShopsRequest, opts ...http.CallOption) (*WorkShopPage, error) {
 	var out WorkShopPage
 	pattern := "/api/shared/fulfillment/manage/work/shops"
@@ -193,6 +454,108 @@ func (c *SharedFulfillmentManagePlusHTTPClientImpl) ListWorkShops(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedFulfillmentManagePlusListWorkShops),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) PreparePickup(ctx context.Context, in *PreparePickupRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/pickup/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusPreparePickup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) PreviewPickup(ctx context.Context, in *PreviewPickupRequest, opts ...http.CallOption) (*PickupPreview, error) {
+	var out PickupPreview
+	pattern := "/api/shared/fulfillment/manage/pickup/preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusPreviewPickup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) RebatchPickup(ctx context.Context, in *RebatchPickupRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/pickup/rebatch"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusRebatchPickup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) RecordReturnVisit(ctx context.Context, in *ReturnVisitRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/return/visit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusRecordReturnVisit),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) RedeemPickup(ctx context.Context, in *PickupHandoverRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/pickup/redeem"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusRedeemPickup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedFulfillmentManagePlusHTTPClientImpl) ResolvePickup(ctx context.Context, in *ResolvePickupRequest, opts ...http.CallOption) (*WorkResult, error) {
+	var out WorkResult
+	pattern := "/api/shared/fulfillment/manage/pickup/resolve"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFulfillmentManagePlusResolvePickup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

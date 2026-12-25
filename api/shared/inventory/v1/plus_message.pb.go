@@ -6882,8 +6882,10 @@ type ReceiveReturnRequest struct {
 	ExcessQty     int64                  `protobuf:"varint,9,opt,name=excessQty,proto3" json:"excessQty,omitempty"`
 	WrongQty      int64                  `protobuf:"varint,10,opt,name=wrongQty,proto3" json:"wrongQty,omitempty"`
 	DiscrepancyID string                 `protobuf:"bytes,11,opt,name=discrepancyID,proto3" json:"discrepancyID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// 履约从原库实收会话核出的本租户员工号。工作负载不透传员工登录头。
+	ReceiverStaffID string `protobuf:"bytes,12,opt,name=receiverStaffID,proto3" json:"receiverStaffID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ReceiveReturnRequest) Reset() {
@@ -6989,6 +6991,13 @@ func (x *ReceiveReturnRequest) GetWrongQty() int64 {
 func (x *ReceiveReturnRequest) GetDiscrepancyID() string {
 	if x != nil {
 		return x.DiscrepancyID
+	}
+	return ""
+}
+
+func (x *ReceiveReturnRequest) GetReceiverStaffID() string {
+	if x != nil {
+		return x.ReceiverStaffID
 	}
 	return ""
 }
@@ -7358,9 +7367,13 @@ func (x *ReturnReceiptView) GetLostQty() int64 {
 
 // 内网可查收货与验收结论，不返回员工资料和私有证据。
 type ReturnProgress struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Summary       *ReturnView            `protobuf:"bytes,1,opt,name=summary,proto3" json:"summary,omitempty"`
-	Receipt       *ReturnReceiptView     `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Summary *ReturnView            `protobuf:"bytes,1,opt,name=summary,proto3" json:"summary,omitempty"`
+	Receipt *ReturnReceiptView     `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	// 原 ReceiveReturnRequest 仅清空 commandID 后确定性 PB 序列化的 SHA-256 小写十六进制。
+	InputDigest string `protobuf:"bytes,3,opt,name=inputDigest,proto3" json:"inputDigest,omitempty"`
+	// 最终验收或实际退还对应的质检记录时间，Unix 秒。待处理为 0。
+	ConcludedAt   int64 `protobuf:"varint,4,opt,name=concludedAt,proto3" json:"concludedAt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7407,6 +7420,20 @@ func (x *ReturnProgress) GetReceipt() *ReturnReceiptView {
 		return x.Receipt
 	}
 	return nil
+}
+
+func (x *ReturnProgress) GetInputDigest() string {
+	if x != nil {
+		return x.InputDigest
+	}
+	return ""
+}
+
+func (x *ReturnProgress) GetConcludedAt() int64 {
+	if x != nil {
+		return x.ConcludedAt
+	}
+	return 0
 }
 
 type ReceiveReturnReply struct {
@@ -10203,7 +10230,7 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"deliveryID\x12\x16\n" +
 	"\x06stopID\x18\t \x01(\tR\x06stopID\x12\"\n" +
 	"\fnoHandoverID\x18\n" +
-	" \x01(\tR\fnoHandoverID\"\xfa\x02\n" +
+	" \x01(\tR\fnoHandoverID\"\xa4\x03\n" +
 	"\x14ReceiveReturnRequest\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
 	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
@@ -10222,7 +10249,8 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\texcessQty\x18\t \x01(\x03R\texcessQty\x12\x1a\n" +
 	"\bwrongQty\x18\n" +
 	" \x01(\x03R\bwrongQty\x12$\n" +
-	"\rdiscrepancyID\x18\v \x01(\tR\rdiscrepancyID\"\xbb\x06\n" +
+	"\rdiscrepancyID\x18\v \x01(\tR\rdiscrepancyID\x12(\n" +
+	"\x0freceiverStaffID\x18\f \x01(\tR\x0freceiverStaffID\"\xbb\x06\n" +
 	"\n" +
 	"ReturnView\x12\x1a\n" +
 	"\breturnID\x18\x01 \x01(\tR\breturnID\x12(\n" +
@@ -10277,10 +10305,12 @@ const file_shared_inventory_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"recordedAt\x18\v \x01(\x03R\n" +
 	"recordedAt\x12\x18\n" +
-	"\alostQty\x18\f \x01(\x03R\alostQty\"\x8f\x01\n" +
+	"\alostQty\x18\f \x01(\x03R\alostQty\"\xd3\x01\n" +
 	"\x0eReturnProgress\x12:\n" +
 	"\asummary\x18\x01 \x01(\v2 .api.shared.inventory.ReturnViewR\asummary\x12A\n" +
-	"\areceipt\x18\x02 \x01(\v2'.api.shared.inventory.ReturnReceiptViewR\areceipt\"R\n" +
+	"\areceipt\x18\x02 \x01(\v2'.api.shared.inventory.ReturnReceiptViewR\areceipt\x12 \n" +
+	"\vinputDigest\x18\x03 \x01(\tR\vinputDigest\x12 \n" +
+	"\vconcludedAt\x18\x04 \x01(\x03R\vconcludedAt\"R\n" +
 	"\x12ReceiveReturnReply\x12<\n" +
 	"\x06result\x18\x01 \x01(\v2$.api.shared.inventory.ReturnProgressR\x06result\"\xdc\x04\n" +
 	"\x15ReturnInspectionInput\x12F\n" +

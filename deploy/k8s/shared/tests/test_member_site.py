@@ -12,7 +12,7 @@ BASE = yaml.safe_load((K8S / "base/catalog.yaml").read_text())
 SHARED = yaml.safe_load((K8S / "shared/catalog.yaml").read_text())
 CORE = {"frontend", "member"}
 PORTAL = CORE | {
-    "ai", "approval", "assessment", "calendar", "catalog", "content", "elearning",
+    "ai", "approval", "assessment", "calendar", "cart", "catalog", "content", "elearning",
     "operations", "project", "studio", "task", "trade",
 }
 
@@ -108,7 +108,7 @@ class MemberSiteTest(unittest.TestCase):
                             observed[target, port["port"]] = set(expression["values"])
                 clients = set(CORE) if enabled else set()
                 if commerce:
-                    clients.update(("catalog", "trade", "payment", "fulfillment", "inventory"))
+                    clients.update(("catalog", "cart", "trade", "payment", "fulfillment", "inventory"))
                 # 知识服务的直接依赖与成员站和商业入口合并，保留各自的来源名单。
                 clients.update(source.removeprefix("shared-") for source in values["services"]["knowledge"]["sharedClients"])
                 storage_clients = {"shared-" + name for name, spec in SHARED.items()
@@ -142,6 +142,7 @@ class MemberSiteTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"/api/shared/([a-z]+)/portal/", proxy)), PORTAL)
         values = {"gateway": {"managed": False}, "redis": {"address": "redis:6379"},
                   "services": {key: {"enabled": True, "image": "example:test"} for key in PORTAL}}
+        values["services"]["cart"]["config"] = {"services": {"base-audit-accounts": "accounts:10012"}}
         docs = documents("shared", values)
         allowed = yaml.safe_load((K8S / "base/values.yaml").read_text())["services"]["subscription"]["config"]["tenantValidity"]["allowedIssuers"]
         for key in PORTAL:

@@ -88,7 +88,9 @@ func ResolveTaskQueue(c *config.Config, fallbackQueue string) string {
 // WorkerServer 实现 Kratos 原生 transport.Server，由 Kratos App 统一托管 Temporal Worker 的启动、信号监听与优雅排水停机。
 type WorkerServer struct {
 	worker      worker.Worker
-	beforeStart func(context.Context) error
+	client      client.Client
+	taskQueue   string
+	beforeStart []func(context.Context) error
 	afterStop   []func()
 	stopOnce    sync.Once
 }
@@ -99,7 +101,9 @@ type WorkerServerOption func(*WorkerServer)
 // WithWorkerBeforeStart 在 Worker.Start 之前执行带超时的前置钩子（如 EnsureSchedulesContext）。
 func WithWorkerBeforeStart(fn func(context.Context) error) WorkerServerOption {
 	return func(s *WorkerServer) {
-		s.beforeStart = fn
+		if fn != nil {
+			s.beforeStart = append(s.beforeStart, fn)
+		}
 	}
 }
 
@@ -122,7 +126,7 @@ func NewWorkerServer(
 	if register != nil {
 		register(w)
 	}
-	srv := &WorkerServer{worker: w}
+	srv := &WorkerServer{worker: w, client: temporalClient, taskQueue: taskQueue}
 	for _, opt := range opts {
 		if opt != nil {
 			opt(srv)
@@ -136,8 +140,8 @@ func (s *WorkerServer) Start(ctx context.Context) error {
 	if s == nil || s.worker == nil {
 		return nil
 	}
-	if s.beforeStart != nil {
-		if err := s.beforeStart(ctx); err != nil {
+	for _, before := range s.beforeStart {
+		if err := before(ctx); err != nil {
 			return err
 		}
 	}

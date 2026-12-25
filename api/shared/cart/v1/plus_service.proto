@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package api.shared.cart;
+
+option go_package = "github.com/zhixingdx/public/api/shared/cart/v1;cart";
+option java_multiple_files = true;
+option java_package = "api.shared.cart";
+
+import "google/api/annotations.proto";
+import "shared/cart/v1/plus_message.proto";
+
+service SharedCartManagePlus {
+  // 采购员工查询本人在本店的购物车
+  rpc GetMyCart(GetStaffCartRequest) returns (MyCart) {
+    option (google.api.http) = {post: "/api/shared/cart/manage/plus/myCart/get" body: "*"};
+  }
+  // 采购员工修改本人在本店的购物车
+  rpc ChangeMyCart(ChangeStaffCartRequest) returns (CartReceipt) {
+    option (google.api.http) = {post: "/api/shared/cart/manage/plus/myCart/change" body: "*"};
+  }
+  // 以下五个方法仅注册在启用双向认证的交易内网入口。
+  rpc ResolveSelection(CartSelection) returns (ResolvedSelection);
+  rpc HoldSelection(HoldSelectionRequest) returns (SelectionHoldResult);
+  rpc GetSelectionHold(SelectionOrigin) returns (SelectionHoldResult);
+  rpc ConsumeSelection(DecideSelectionRequest) returns (SelectionHoldResult);
+  rpc ReleaseSelection(DecideSelectionRequest) returns (SelectionHoldResult);
+}

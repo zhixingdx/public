@@ -33,3 +33,14 @@ kubectl -n temporal port-forward svc/temporal-frontend 17233:7233
 temporal operator namespace update --address localhost:17233 --namespace default --retention 30d
 temporal operator namespace describe --address localhost:17233 --namespace default
 ```
+
+## 只读核对实际保留期
+
+在已安装 Temporal CLI、能访问目标 gRPC 端点的环境，从仓库根目录运行[只读巡检](../storage_backends.py)。沿用当前 CLI 的认证和 TLS 配置，使用有权查看该 Namespace 的现有身份。已建立上述端口转发时将地址换为 `localhost:17233`。
+
+```bash
+python3 deploy/k8s/storage_backends.py temporal \
+  --address temporal-frontend.temporal.svc:7233 --namespace default --retention-days 30
+```
+
+按实际部署为每个业务 Namespace 分别传入预期天数。脚本仅调用 `temporal operator namespace describe`，核对注册状态和已关闭工作流的实际历史保留期。退出码 0 表示符合预期，1 表示实际值与预期有差异，2 表示无法核实。遇到差异先检查目标环境、Namespace 和既有保留要求。脚本不修改配置，也不替代对 MySQL 历史库和可见性库的容量监控。

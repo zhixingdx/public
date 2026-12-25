@@ -293,6 +293,1391 @@ func (x *MultiCommandReceiptRequest) GetIds() []string {
 	return nil
 }
 
+type FinanceSequenceDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinanceSequenceDetailReply) Reset() {
+	*x = FinanceSequenceDetailReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinanceSequenceDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinanceSequenceDetailReply) ProtoMessage() {}
+
+func (x *FinanceSequenceDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinanceSequenceDetailReply.ProtoReflect.Descriptor instead.
+func (*FinanceSequenceDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *FinanceSequenceDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FinanceSequenceDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *FinanceSequenceDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type FinanceSequenceMultiReply struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	Data          []*FinanceSequenceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinanceSequenceMultiReply) Reset() {
+	*x = FinanceSequenceMultiReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinanceSequenceMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinanceSequenceMultiReply) ProtoMessage() {}
+
+func (x *FinanceSequenceMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinanceSequenceMultiReply.ProtoReflect.Descriptor instead.
+func (*FinanceSequenceMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *FinanceSequenceMultiReply) GetData() []*FinanceSequenceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type FinanceSequenceListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*FinanceSequenceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinanceSequenceListReply) Reset() {
+	*x = FinanceSequenceListReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinanceSequenceListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinanceSequenceListReply) ProtoMessage() {}
+
+func (x *FinanceSequenceListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinanceSequenceListReply.ProtoReflect.Descriptor instead.
+func (*FinanceSequenceListReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *FinanceSequenceListReply) GetData() []*FinanceSequenceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *FinanceSequenceListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *FinanceSequenceListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *FinanceSequenceListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FinanceSequenceListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneFinanceSequenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneFinanceSequenceRequest) Reset() {
+	*x = OneFinanceSequenceRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneFinanceSequenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneFinanceSequenceRequest) ProtoMessage() {}
+
+func (x *OneFinanceSequenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneFinanceSequenceRequest.ProtoReflect.Descriptor instead.
+func (*OneFinanceSequenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *OneFinanceSequenceRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiFinanceSequenceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiFinanceSequenceRequest) Reset() {
+	*x = MultiFinanceSequenceRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiFinanceSequenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiFinanceSequenceRequest) ProtoMessage() {}
+
+func (x *MultiFinanceSequenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiFinanceSequenceRequest.ProtoReflect.Descriptor instead.
+func (*MultiFinanceSequenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *MultiFinanceSequenceRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type FinancialFactDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactDetailReply) Reset() {
+	*x = FinancialFactDetailReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactDetailReply) ProtoMessage() {}
+
+func (x *FinancialFactDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactDetailReply.ProtoReflect.Descriptor instead.
+func (*FinancialFactDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *FinancialFactDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FinancialFactDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *FinancialFactDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type FinancialFactMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*FinancialFactDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactMultiReply) Reset() {
+	*x = FinancialFactMultiReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactMultiReply) ProtoMessage() {}
+
+func (x *FinancialFactMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactMultiReply.ProtoReflect.Descriptor instead.
+func (*FinancialFactMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *FinancialFactMultiReply) GetData() []*FinancialFactDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type FinancialFactListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*FinancialFactDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactListReply) Reset() {
+	*x = FinancialFactListReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactListReply) ProtoMessage() {}
+
+func (x *FinancialFactListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactListReply.ProtoReflect.Descriptor instead.
+func (*FinancialFactListReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *FinancialFactListReply) GetData() []*FinancialFactDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *FinancialFactListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *FinancialFactListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *FinancialFactListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FinancialFactListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneFinancialFactRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneFinancialFactRequest) Reset() {
+	*x = OneFinancialFactRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneFinancialFactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneFinancialFactRequest) ProtoMessage() {}
+
+func (x *OneFinancialFactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneFinancialFactRequest.ProtoReflect.Descriptor instead.
+func (*OneFinancialFactRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *OneFinancialFactRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiFinancialFactRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiFinancialFactRequest) Reset() {
+	*x = MultiFinancialFactRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiFinancialFactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiFinancialFactRequest) ProtoMessage() {}
+
+func (x *MultiFinancialFactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiFinancialFactRequest.ProtoReflect.Descriptor instead.
+func (*MultiFinancialFactRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *MultiFinancialFactRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type PickupShipmentDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PickupShipmentDetailReply) Reset() {
+	*x = PickupShipmentDetailReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PickupShipmentDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PickupShipmentDetailReply) ProtoMessage() {}
+
+func (x *PickupShipmentDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PickupShipmentDetailReply.ProtoReflect.Descriptor instead.
+func (*PickupShipmentDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *PickupShipmentDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PickupShipmentDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *PickupShipmentDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type PickupShipmentMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*PickupShipmentDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PickupShipmentMultiReply) Reset() {
+	*x = PickupShipmentMultiReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PickupShipmentMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PickupShipmentMultiReply) ProtoMessage() {}
+
+func (x *PickupShipmentMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PickupShipmentMultiReply.ProtoReflect.Descriptor instead.
+func (*PickupShipmentMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *PickupShipmentMultiReply) GetData() []*PickupShipmentDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type PickupShipmentListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*PickupShipmentDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PickupShipmentListReply) Reset() {
+	*x = PickupShipmentListReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PickupShipmentListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PickupShipmentListReply) ProtoMessage() {}
+
+func (x *PickupShipmentListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PickupShipmentListReply.ProtoReflect.Descriptor instead.
+func (*PickupShipmentListReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *PickupShipmentListReply) GetData() []*PickupShipmentDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *PickupShipmentListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *PickupShipmentListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *PickupShipmentListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *PickupShipmentListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OnePickupShipmentRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OnePickupShipmentRequest) Reset() {
+	*x = OnePickupShipmentRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OnePickupShipmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OnePickupShipmentRequest) ProtoMessage() {}
+
+func (x *OnePickupShipmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OnePickupShipmentRequest.ProtoReflect.Descriptor instead.
+func (*OnePickupShipmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *OnePickupShipmentRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiPickupShipmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiPickupShipmentRequest) Reset() {
+	*x = MultiPickupShipmentRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiPickupShipmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiPickupShipmentRequest) ProtoMessage() {}
+
+func (x *MultiPickupShipmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiPickupShipmentRequest.ProtoReflect.Descriptor instead.
+func (*MultiPickupShipmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *MultiPickupShipmentRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReturnJobDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnJobDetailReply) Reset() {
+	*x = ReturnJobDetailReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnJobDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnJobDetailReply) ProtoMessage() {}
+
+func (x *ReturnJobDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnJobDetailReply.ProtoReflect.Descriptor instead.
+func (*ReturnJobDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ReturnJobDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReturnJobDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ReturnJobDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type ReturnJobMultiReply struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Data          []*ReturnJobDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnJobMultiReply) Reset() {
+	*x = ReturnJobMultiReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnJobMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnJobMultiReply) ProtoMessage() {}
+
+func (x *ReturnJobMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnJobMultiReply.ProtoReflect.Descriptor instead.
+func (*ReturnJobMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ReturnJobMultiReply) GetData() []*ReturnJobDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReturnJobListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReturnJobDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnJobListReply) Reset() {
+	*x = ReturnJobListReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnJobListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnJobListReply) ProtoMessage() {}
+
+func (x *ReturnJobListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnJobListReply.ProtoReflect.Descriptor instead.
+func (*ReturnJobListReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ReturnJobListReply) GetData() []*ReturnJobDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReturnJobListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReturnJobListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReturnJobListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReturnJobListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReturnJobRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReturnJobRequest) Reset() {
+	*x = OneReturnJobRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReturnJobRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReturnJobRequest) ProtoMessage() {}
+
+func (x *OneReturnJobRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReturnJobRequest.ProtoReflect.Descriptor instead.
+func (*OneReturnJobRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *OneReturnJobRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReturnJobRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReturnJobRequest) Reset() {
+	*x = MultiReturnJobRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReturnJobRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReturnJobRequest) ProtoMessage() {}
+
+func (x *MultiReturnJobRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReturnJobRequest.ProtoReflect.Descriptor instead.
+func (*MultiReturnJobRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *MultiReturnJobRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReturnVisitDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnVisitDetailReply) Reset() {
+	*x = ReturnVisitDetailReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnVisitDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnVisitDetailReply) ProtoMessage() {}
+
+func (x *ReturnVisitDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnVisitDetailReply.ProtoReflect.Descriptor instead.
+func (*ReturnVisitDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ReturnVisitDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReturnVisitDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ReturnVisitDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type ReturnVisitMultiReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*ReturnVisitDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnVisitMultiReply) Reset() {
+	*x = ReturnVisitMultiReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnVisitMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnVisitMultiReply) ProtoMessage() {}
+
+func (x *ReturnVisitMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnVisitMultiReply.ProtoReflect.Descriptor instead.
+func (*ReturnVisitMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ReturnVisitMultiReply) GetData() []*ReturnVisitDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReturnVisitListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReturnVisitDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnVisitListReply) Reset() {
+	*x = ReturnVisitListReply{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnVisitListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnVisitListReply) ProtoMessage() {}
+
+func (x *ReturnVisitListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnVisitListReply.ProtoReflect.Descriptor instead.
+func (*ReturnVisitListReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ReturnVisitListReply) GetData() []*ReturnVisitDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReturnVisitListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReturnVisitListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReturnVisitListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReturnVisitListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReturnVisitRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReturnVisitRequest) Reset() {
+	*x = OneReturnVisitRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReturnVisitRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReturnVisitRequest) ProtoMessage() {}
+
+func (x *OneReturnVisitRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReturnVisitRequest.ProtoReflect.Descriptor instead.
+func (*OneReturnVisitRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *OneReturnVisitRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReturnVisitRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReturnVisitRequest) Reset() {
+	*x = MultiReturnVisitRequest{}
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReturnVisitRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReturnVisitRequest) ProtoMessage() {}
+
+func (x *MultiReturnVisitRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReturnVisitRequest.ProtoReflect.Descriptor instead.
+func (*MultiReturnVisitRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *MultiReturnVisitRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type TaskDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -313,7 +1698,7 @@ type TaskDetailReply struct {
 
 func (x *TaskDetailReply) Reset() {
 	*x = TaskDetailReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -325,7 +1710,7 @@ func (x *TaskDetailReply) String() string {
 func (*TaskDetailReply) ProtoMessage() {}
 
 func (x *TaskDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -338,7 +1723,7 @@ func (x *TaskDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskDetailReply.ProtoReflect.Descriptor instead.
 func (*TaskDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *TaskDetailReply) GetId() string {
@@ -392,7 +1777,7 @@ type TaskMultiReply struct {
 
 func (x *TaskMultiReply) Reset() {
 	*x = TaskMultiReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -404,7 +1789,7 @@ func (x *TaskMultiReply) String() string {
 func (*TaskMultiReply) ProtoMessage() {}
 
 func (x *TaskMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -417,7 +1802,7 @@ func (x *TaskMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskMultiReply.ProtoReflect.Descriptor instead.
 func (*TaskMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *TaskMultiReply) GetData() []*TaskDetailReply {
@@ -445,7 +1830,7 @@ type TaskListReply struct {
 
 func (x *TaskListReply) Reset() {
 	*x = TaskListReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -457,7 +1842,7 @@ func (x *TaskListReply) String() string {
 func (*TaskListReply) ProtoMessage() {}
 
 func (x *TaskListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -470,7 +1855,7 @@ func (x *TaskListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskListReply.ProtoReflect.Descriptor instead.
 func (*TaskListReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *TaskListReply) GetData() []*TaskDetailReply {
@@ -518,7 +1903,7 @@ type OneTaskRequest struct {
 
 func (x *OneTaskRequest) Reset() {
 	*x = OneTaskRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -530,7 +1915,7 @@ func (x *OneTaskRequest) String() string {
 func (*OneTaskRequest) ProtoMessage() {}
 
 func (x *OneTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -543,7 +1928,7 @@ func (x *OneTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTaskRequest.ProtoReflect.Descriptor instead.
 func (*OneTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OneTaskRequest) GetId() string {
@@ -562,7 +1947,7 @@ type MultiTaskRequest struct {
 
 func (x *MultiTaskRequest) Reset() {
 	*x = MultiTaskRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -574,7 +1959,7 @@ func (x *MultiTaskRequest) String() string {
 func (*MultiTaskRequest) ProtoMessage() {}
 
 func (x *MultiTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -587,7 +1972,7 @@ func (x *MultiTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTaskRequest.ProtoReflect.Descriptor instead.
 func (*MultiTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MultiTaskRequest) GetIds() []string {
@@ -611,7 +1996,7 @@ type WorkAllocationDetailReply struct {
 
 func (x *WorkAllocationDetailReply) Reset() {
 	*x = WorkAllocationDetailReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -623,7 +2008,7 @@ func (x *WorkAllocationDetailReply) String() string {
 func (*WorkAllocationDetailReply) ProtoMessage() {}
 
 func (x *WorkAllocationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -636,7 +2021,7 @@ func (x *WorkAllocationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkAllocationDetailReply.ProtoReflect.Descriptor instead.
 func (*WorkAllocationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *WorkAllocationDetailReply) GetId() string {
@@ -669,7 +2054,7 @@ type WorkAllocationMultiReply struct {
 
 func (x *WorkAllocationMultiReply) Reset() {
 	*x = WorkAllocationMultiReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -681,7 +2066,7 @@ func (x *WorkAllocationMultiReply) String() string {
 func (*WorkAllocationMultiReply) ProtoMessage() {}
 
 func (x *WorkAllocationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -694,7 +2079,7 @@ func (x *WorkAllocationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkAllocationMultiReply.ProtoReflect.Descriptor instead.
 func (*WorkAllocationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *WorkAllocationMultiReply) GetData() []*WorkAllocationDetailReply {
@@ -722,7 +2107,7 @@ type WorkAllocationListReply struct {
 
 func (x *WorkAllocationListReply) Reset() {
 	*x = WorkAllocationListReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -734,7 +2119,7 @@ func (x *WorkAllocationListReply) String() string {
 func (*WorkAllocationListReply) ProtoMessage() {}
 
 func (x *WorkAllocationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -747,7 +2132,7 @@ func (x *WorkAllocationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkAllocationListReply.ProtoReflect.Descriptor instead.
 func (*WorkAllocationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *WorkAllocationListReply) GetData() []*WorkAllocationDetailReply {
@@ -795,7 +2180,7 @@ type OneWorkAllocationRequest struct {
 
 func (x *OneWorkAllocationRequest) Reset() {
 	*x = OneWorkAllocationRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -807,7 +2192,7 @@ func (x *OneWorkAllocationRequest) String() string {
 func (*OneWorkAllocationRequest) ProtoMessage() {}
 
 func (x *OneWorkAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -820,7 +2205,7 @@ func (x *OneWorkAllocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkAllocationRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OneWorkAllocationRequest) GetId() string {
@@ -839,7 +2224,7 @@ type MultiWorkAllocationRequest struct {
 
 func (x *MultiWorkAllocationRequest) Reset() {
 	*x = MultiWorkAllocationRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -851,7 +2236,7 @@ func (x *MultiWorkAllocationRequest) String() string {
 func (*MultiWorkAllocationRequest) ProtoMessage() {}
 
 func (x *MultiWorkAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -864,7 +2249,7 @@ func (x *MultiWorkAllocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWorkAllocationRequest.ProtoReflect.Descriptor instead.
 func (*MultiWorkAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiWorkAllocationRequest) GetIds() []string {
@@ -888,7 +2273,7 @@ type WorkBatchDetailReply struct {
 
 func (x *WorkBatchDetailReply) Reset() {
 	*x = WorkBatchDetailReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -900,7 +2285,7 @@ func (x *WorkBatchDetailReply) String() string {
 func (*WorkBatchDetailReply) ProtoMessage() {}
 
 func (x *WorkBatchDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -913,7 +2298,7 @@ func (x *WorkBatchDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkBatchDetailReply.ProtoReflect.Descriptor instead.
 func (*WorkBatchDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *WorkBatchDetailReply) GetId() string {
@@ -946,7 +2331,7 @@ type WorkBatchMultiReply struct {
 
 func (x *WorkBatchMultiReply) Reset() {
 	*x = WorkBatchMultiReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -958,7 +2343,7 @@ func (x *WorkBatchMultiReply) String() string {
 func (*WorkBatchMultiReply) ProtoMessage() {}
 
 func (x *WorkBatchMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -971,7 +2356,7 @@ func (x *WorkBatchMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkBatchMultiReply.ProtoReflect.Descriptor instead.
 func (*WorkBatchMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *WorkBatchMultiReply) GetData() []*WorkBatchDetailReply {
@@ -999,7 +2384,7 @@ type WorkBatchListReply struct {
 
 func (x *WorkBatchListReply) Reset() {
 	*x = WorkBatchListReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1011,7 +2396,7 @@ func (x *WorkBatchListReply) String() string {
 func (*WorkBatchListReply) ProtoMessage() {}
 
 func (x *WorkBatchListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1024,7 +2409,7 @@ func (x *WorkBatchListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkBatchListReply.ProtoReflect.Descriptor instead.
 func (*WorkBatchListReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *WorkBatchListReply) GetData() []*WorkBatchDetailReply {
@@ -1072,7 +2457,7 @@ type OneWorkBatchRequest struct {
 
 func (x *OneWorkBatchRequest) Reset() {
 	*x = OneWorkBatchRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1084,7 +2469,7 @@ func (x *OneWorkBatchRequest) String() string {
 func (*OneWorkBatchRequest) ProtoMessage() {}
 
 func (x *OneWorkBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1097,7 +2482,7 @@ func (x *OneWorkBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkBatchRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OneWorkBatchRequest) GetId() string {
@@ -1116,7 +2501,7 @@ type MultiWorkBatchRequest struct {
 
 func (x *MultiWorkBatchRequest) Reset() {
 	*x = MultiWorkBatchRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1128,7 +2513,7 @@ func (x *MultiWorkBatchRequest) String() string {
 func (*MultiWorkBatchRequest) ProtoMessage() {}
 
 func (x *MultiWorkBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1141,7 +2526,7 @@ func (x *MultiWorkBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWorkBatchRequest.ProtoReflect.Descriptor instead.
 func (*MultiWorkBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MultiWorkBatchRequest) GetIds() []string {
@@ -1165,7 +2550,7 @@ type WorkHoldDetailReply struct {
 
 func (x *WorkHoldDetailReply) Reset() {
 	*x = WorkHoldDetailReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1177,7 +2562,7 @@ func (x *WorkHoldDetailReply) String() string {
 func (*WorkHoldDetailReply) ProtoMessage() {}
 
 func (x *WorkHoldDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1190,7 +2575,7 @@ func (x *WorkHoldDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkHoldDetailReply.ProtoReflect.Descriptor instead.
 func (*WorkHoldDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *WorkHoldDetailReply) GetId() string {
@@ -1223,7 +2608,7 @@ type WorkHoldMultiReply struct {
 
 func (x *WorkHoldMultiReply) Reset() {
 	*x = WorkHoldMultiReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1235,7 +2620,7 @@ func (x *WorkHoldMultiReply) String() string {
 func (*WorkHoldMultiReply) ProtoMessage() {}
 
 func (x *WorkHoldMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1248,7 +2633,7 @@ func (x *WorkHoldMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkHoldMultiReply.ProtoReflect.Descriptor instead.
 func (*WorkHoldMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *WorkHoldMultiReply) GetData() []*WorkHoldDetailReply {
@@ -1276,7 +2661,7 @@ type WorkHoldListReply struct {
 
 func (x *WorkHoldListReply) Reset() {
 	*x = WorkHoldListReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1288,7 +2673,7 @@ func (x *WorkHoldListReply) String() string {
 func (*WorkHoldListReply) ProtoMessage() {}
 
 func (x *WorkHoldListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1301,7 +2686,7 @@ func (x *WorkHoldListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkHoldListReply.ProtoReflect.Descriptor instead.
 func (*WorkHoldListReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *WorkHoldListReply) GetData() []*WorkHoldDetailReply {
@@ -1349,7 +2734,7 @@ type OneWorkHoldRequest struct {
 
 func (x *OneWorkHoldRequest) Reset() {
 	*x = OneWorkHoldRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1361,7 +2746,7 @@ func (x *OneWorkHoldRequest) String() string {
 func (*OneWorkHoldRequest) ProtoMessage() {}
 
 func (x *OneWorkHoldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1374,7 +2759,7 @@ func (x *OneWorkHoldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkHoldRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkHoldRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *OneWorkHoldRequest) GetId() string {
@@ -1393,7 +2778,7 @@ type MultiWorkHoldRequest struct {
 
 func (x *MultiWorkHoldRequest) Reset() {
 	*x = MultiWorkHoldRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1405,7 +2790,7 @@ func (x *MultiWorkHoldRequest) String() string {
 func (*MultiWorkHoldRequest) ProtoMessage() {}
 
 func (x *MultiWorkHoldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1418,7 +2803,7 @@ func (x *MultiWorkHoldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWorkHoldRequest.ProtoReflect.Descriptor instead.
 func (*MultiWorkHoldRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *MultiWorkHoldRequest) GetIds() []string {
@@ -1442,7 +2827,7 @@ type WorkOrderDetailReply struct {
 
 func (x *WorkOrderDetailReply) Reset() {
 	*x = WorkOrderDetailReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1454,7 +2839,7 @@ func (x *WorkOrderDetailReply) String() string {
 func (*WorkOrderDetailReply) ProtoMessage() {}
 
 func (x *WorkOrderDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1467,7 +2852,7 @@ func (x *WorkOrderDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkOrderDetailReply.ProtoReflect.Descriptor instead.
 func (*WorkOrderDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *WorkOrderDetailReply) GetId() string {
@@ -1500,7 +2885,7 @@ type WorkOrderMultiReply struct {
 
 func (x *WorkOrderMultiReply) Reset() {
 	*x = WorkOrderMultiReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1512,7 +2897,7 @@ func (x *WorkOrderMultiReply) String() string {
 func (*WorkOrderMultiReply) ProtoMessage() {}
 
 func (x *WorkOrderMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1525,7 +2910,7 @@ func (x *WorkOrderMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkOrderMultiReply.ProtoReflect.Descriptor instead.
 func (*WorkOrderMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *WorkOrderMultiReply) GetData() []*WorkOrderDetailReply {
@@ -1553,7 +2938,7 @@ type WorkOrderListReply struct {
 
 func (x *WorkOrderListReply) Reset() {
 	*x = WorkOrderListReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1565,7 +2950,7 @@ func (x *WorkOrderListReply) String() string {
 func (*WorkOrderListReply) ProtoMessage() {}
 
 func (x *WorkOrderListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1578,7 +2963,7 @@ func (x *WorkOrderListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkOrderListReply.ProtoReflect.Descriptor instead.
 func (*WorkOrderListReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *WorkOrderListReply) GetData() []*WorkOrderDetailReply {
@@ -1626,7 +3011,7 @@ type OneWorkOrderRequest struct {
 
 func (x *OneWorkOrderRequest) Reset() {
 	*x = OneWorkOrderRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1638,7 +3023,7 @@ func (x *OneWorkOrderRequest) String() string {
 func (*OneWorkOrderRequest) ProtoMessage() {}
 
 func (x *OneWorkOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1651,7 +3036,7 @@ func (x *OneWorkOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkOrderRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *OneWorkOrderRequest) GetId() string {
@@ -1670,7 +3055,7 @@ type MultiWorkOrderRequest struct {
 
 func (x *MultiWorkOrderRequest) Reset() {
 	*x = MultiWorkOrderRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1682,7 +3067,7 @@ func (x *MultiWorkOrderRequest) String() string {
 func (*MultiWorkOrderRequest) ProtoMessage() {}
 
 func (x *MultiWorkOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1695,7 +3080,7 @@ func (x *MultiWorkOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWorkOrderRequest.ProtoReflect.Descriptor instead.
 func (*MultiWorkOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MultiWorkOrderRequest) GetIds() []string {
@@ -1717,7 +3102,7 @@ type WorkRecordDetailReply struct {
 
 func (x *WorkRecordDetailReply) Reset() {
 	*x = WorkRecordDetailReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1729,7 +3114,7 @@ func (x *WorkRecordDetailReply) String() string {
 func (*WorkRecordDetailReply) ProtoMessage() {}
 
 func (x *WorkRecordDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1742,7 +3127,7 @@ func (x *WorkRecordDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkRecordDetailReply.ProtoReflect.Descriptor instead.
 func (*WorkRecordDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *WorkRecordDetailReply) GetId() string {
@@ -1768,7 +3153,7 @@ type WorkRecordMultiReply struct {
 
 func (x *WorkRecordMultiReply) Reset() {
 	*x = WorkRecordMultiReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1780,7 +3165,7 @@ func (x *WorkRecordMultiReply) String() string {
 func (*WorkRecordMultiReply) ProtoMessage() {}
 
 func (x *WorkRecordMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1793,7 +3178,7 @@ func (x *WorkRecordMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkRecordMultiReply.ProtoReflect.Descriptor instead.
 func (*WorkRecordMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *WorkRecordMultiReply) GetData() []*WorkRecordDetailReply {
@@ -1821,7 +3206,7 @@ type WorkRecordListReply struct {
 
 func (x *WorkRecordListReply) Reset() {
 	*x = WorkRecordListReply{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1833,7 +3218,7 @@ func (x *WorkRecordListReply) String() string {
 func (*WorkRecordListReply) ProtoMessage() {}
 
 func (x *WorkRecordListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1846,7 +3231,7 @@ func (x *WorkRecordListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkRecordListReply.ProtoReflect.Descriptor instead.
 func (*WorkRecordListReply) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *WorkRecordListReply) GetData() []*WorkRecordDetailReply {
@@ -1894,7 +3279,7 @@ type OneWorkRecordRequest struct {
 
 func (x *OneWorkRecordRequest) Reset() {
 	*x = OneWorkRecordRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1906,7 +3291,7 @@ func (x *OneWorkRecordRequest) String() string {
 func (*OneWorkRecordRequest) ProtoMessage() {}
 
 func (x *OneWorkRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1919,7 +3304,7 @@ func (x *OneWorkRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkRecordRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkRecordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *OneWorkRecordRequest) GetId() string {
@@ -1938,7 +3323,7 @@ type MultiWorkRecordRequest struct {
 
 func (x *MultiWorkRecordRequest) Reset() {
 	*x = MultiWorkRecordRequest{}
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1950,7 +3335,7 @@ func (x *MultiWorkRecordRequest) String() string {
 func (*MultiWorkRecordRequest) ProtoMessage() {}
 
 func (x *MultiWorkRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_fulfillment_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1963,7 +3348,7 @@ func (x *MultiWorkRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWorkRecordRequest.ProtoReflect.Descriptor instead.
 func (*MultiWorkRecordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MultiWorkRecordRequest) GetIds() []string {
@@ -1996,6 +3381,116 @@ const file_shared_fulfillment_v1_auto_message_proto_rawDesc = "" +
 	"\x18OneCommandReceiptRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"n\n" +
+	"\x1aFinanceSequenceDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"c\n" +
+	"\x19FinanceSequenceMultiReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.fulfillment.FinanceSequenceDetailReplyR\x04data\"\xc8\x01\n" +
+	"\x18FinanceSequenceListReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.fulfillment.FinanceSequenceDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"4\n" +
+	"\x19OneFinanceSequenceRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\x1bMultiFinanceSequenceRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"l\n" +
+	"\x18FinancialFactDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"_\n" +
+	"\x17FinancialFactMultiReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.shared.fulfillment.FinancialFactDetailReplyR\x04data\"\xc4\x01\n" +
+	"\x16FinancialFactListReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.shared.fulfillment.FinancialFactDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OneFinancialFactRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiFinancialFactRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"m\n" +
+	"\x19PickupShipmentDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"a\n" +
+	"\x18PickupShipmentMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.fulfillment.PickupShipmentDetailReplyR\x04data\"\xc6\x01\n" +
+	"\x17PickupShipmentListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.fulfillment.PickupShipmentDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OnePickupShipmentRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiPickupShipmentRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"h\n" +
+	"\x14ReturnJobDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"W\n" +
+	"\x13ReturnJobMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.fulfillment.ReturnJobDetailReplyR\x04data\"\xbc\x01\n" +
+	"\x12ReturnJobListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.fulfillment.ReturnJobDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\".\n" +
+	"\x13OneReturnJobRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
+	"\x15MultiReturnJobRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"j\n" +
+	"\x16ReturnVisitDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"[\n" +
+	"\x15ReturnVisitMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.fulfillment.ReturnVisitDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x14ReturnVisitListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.fulfillment.ReturnVisitDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"0\n" +
+	"\x15OneReturnVisitRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x17MultiReturnVisitRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc4\x01\n" +
 	"\x0fTaskDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -2143,64 +3638,99 @@ func file_shared_fulfillment_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_fulfillment_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_fulfillment_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_shared_fulfillment_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 60)
 var file_shared_fulfillment_v1_auto_message_proto_goTypes = []any{
-	(*CommandReceiptDetailReply)(nil),  // 0: api.shared.fulfillment.CommandReceiptDetailReply
-	(*CommandReceiptMultiReply)(nil),   // 1: api.shared.fulfillment.CommandReceiptMultiReply
-	(*CommandReceiptListReply)(nil),    // 2: api.shared.fulfillment.CommandReceiptListReply
-	(*OneCommandReceiptRequest)(nil),   // 3: api.shared.fulfillment.OneCommandReceiptRequest
-	(*MultiCommandReceiptRequest)(nil), // 4: api.shared.fulfillment.MultiCommandReceiptRequest
-	(*TaskDetailReply)(nil),            // 5: api.shared.fulfillment.TaskDetailReply
-	(*TaskMultiReply)(nil),             // 6: api.shared.fulfillment.TaskMultiReply
-	(*TaskListReply)(nil),              // 7: api.shared.fulfillment.TaskListReply
-	(*OneTaskRequest)(nil),             // 8: api.shared.fulfillment.OneTaskRequest
-	(*MultiTaskRequest)(nil),           // 9: api.shared.fulfillment.MultiTaskRequest
-	(*WorkAllocationDetailReply)(nil),  // 10: api.shared.fulfillment.WorkAllocationDetailReply
-	(*WorkAllocationMultiReply)(nil),   // 11: api.shared.fulfillment.WorkAllocationMultiReply
-	(*WorkAllocationListReply)(nil),    // 12: api.shared.fulfillment.WorkAllocationListReply
-	(*OneWorkAllocationRequest)(nil),   // 13: api.shared.fulfillment.OneWorkAllocationRequest
-	(*MultiWorkAllocationRequest)(nil), // 14: api.shared.fulfillment.MultiWorkAllocationRequest
-	(*WorkBatchDetailReply)(nil),       // 15: api.shared.fulfillment.WorkBatchDetailReply
-	(*WorkBatchMultiReply)(nil),        // 16: api.shared.fulfillment.WorkBatchMultiReply
-	(*WorkBatchListReply)(nil),         // 17: api.shared.fulfillment.WorkBatchListReply
-	(*OneWorkBatchRequest)(nil),        // 18: api.shared.fulfillment.OneWorkBatchRequest
-	(*MultiWorkBatchRequest)(nil),      // 19: api.shared.fulfillment.MultiWorkBatchRequest
-	(*WorkHoldDetailReply)(nil),        // 20: api.shared.fulfillment.WorkHoldDetailReply
-	(*WorkHoldMultiReply)(nil),         // 21: api.shared.fulfillment.WorkHoldMultiReply
-	(*WorkHoldListReply)(nil),          // 22: api.shared.fulfillment.WorkHoldListReply
-	(*OneWorkHoldRequest)(nil),         // 23: api.shared.fulfillment.OneWorkHoldRequest
-	(*MultiWorkHoldRequest)(nil),       // 24: api.shared.fulfillment.MultiWorkHoldRequest
-	(*WorkOrderDetailReply)(nil),       // 25: api.shared.fulfillment.WorkOrderDetailReply
-	(*WorkOrderMultiReply)(nil),        // 26: api.shared.fulfillment.WorkOrderMultiReply
-	(*WorkOrderListReply)(nil),         // 27: api.shared.fulfillment.WorkOrderListReply
-	(*OneWorkOrderRequest)(nil),        // 28: api.shared.fulfillment.OneWorkOrderRequest
-	(*MultiWorkOrderRequest)(nil),      // 29: api.shared.fulfillment.MultiWorkOrderRequest
-	(*WorkRecordDetailReply)(nil),      // 30: api.shared.fulfillment.WorkRecordDetailReply
-	(*WorkRecordMultiReply)(nil),       // 31: api.shared.fulfillment.WorkRecordMultiReply
-	(*WorkRecordListReply)(nil),        // 32: api.shared.fulfillment.WorkRecordListReply
-	(*OneWorkRecordRequest)(nil),       // 33: api.shared.fulfillment.OneWorkRecordRequest
-	(*MultiWorkRecordRequest)(nil),     // 34: api.shared.fulfillment.MultiWorkRecordRequest
+	(*CommandReceiptDetailReply)(nil),   // 0: api.shared.fulfillment.CommandReceiptDetailReply
+	(*CommandReceiptMultiReply)(nil),    // 1: api.shared.fulfillment.CommandReceiptMultiReply
+	(*CommandReceiptListReply)(nil),     // 2: api.shared.fulfillment.CommandReceiptListReply
+	(*OneCommandReceiptRequest)(nil),    // 3: api.shared.fulfillment.OneCommandReceiptRequest
+	(*MultiCommandReceiptRequest)(nil),  // 4: api.shared.fulfillment.MultiCommandReceiptRequest
+	(*FinanceSequenceDetailReply)(nil),  // 5: api.shared.fulfillment.FinanceSequenceDetailReply
+	(*FinanceSequenceMultiReply)(nil),   // 6: api.shared.fulfillment.FinanceSequenceMultiReply
+	(*FinanceSequenceListReply)(nil),    // 7: api.shared.fulfillment.FinanceSequenceListReply
+	(*OneFinanceSequenceRequest)(nil),   // 8: api.shared.fulfillment.OneFinanceSequenceRequest
+	(*MultiFinanceSequenceRequest)(nil), // 9: api.shared.fulfillment.MultiFinanceSequenceRequest
+	(*FinancialFactDetailReply)(nil),    // 10: api.shared.fulfillment.FinancialFactDetailReply
+	(*FinancialFactMultiReply)(nil),     // 11: api.shared.fulfillment.FinancialFactMultiReply
+	(*FinancialFactListReply)(nil),      // 12: api.shared.fulfillment.FinancialFactListReply
+	(*OneFinancialFactRequest)(nil),     // 13: api.shared.fulfillment.OneFinancialFactRequest
+	(*MultiFinancialFactRequest)(nil),   // 14: api.shared.fulfillment.MultiFinancialFactRequest
+	(*PickupShipmentDetailReply)(nil),   // 15: api.shared.fulfillment.PickupShipmentDetailReply
+	(*PickupShipmentMultiReply)(nil),    // 16: api.shared.fulfillment.PickupShipmentMultiReply
+	(*PickupShipmentListReply)(nil),     // 17: api.shared.fulfillment.PickupShipmentListReply
+	(*OnePickupShipmentRequest)(nil),    // 18: api.shared.fulfillment.OnePickupShipmentRequest
+	(*MultiPickupShipmentRequest)(nil),  // 19: api.shared.fulfillment.MultiPickupShipmentRequest
+	(*ReturnJobDetailReply)(nil),        // 20: api.shared.fulfillment.ReturnJobDetailReply
+	(*ReturnJobMultiReply)(nil),         // 21: api.shared.fulfillment.ReturnJobMultiReply
+	(*ReturnJobListReply)(nil),          // 22: api.shared.fulfillment.ReturnJobListReply
+	(*OneReturnJobRequest)(nil),         // 23: api.shared.fulfillment.OneReturnJobRequest
+	(*MultiReturnJobRequest)(nil),       // 24: api.shared.fulfillment.MultiReturnJobRequest
+	(*ReturnVisitDetailReply)(nil),      // 25: api.shared.fulfillment.ReturnVisitDetailReply
+	(*ReturnVisitMultiReply)(nil),       // 26: api.shared.fulfillment.ReturnVisitMultiReply
+	(*ReturnVisitListReply)(nil),        // 27: api.shared.fulfillment.ReturnVisitListReply
+	(*OneReturnVisitRequest)(nil),       // 28: api.shared.fulfillment.OneReturnVisitRequest
+	(*MultiReturnVisitRequest)(nil),     // 29: api.shared.fulfillment.MultiReturnVisitRequest
+	(*TaskDetailReply)(nil),             // 30: api.shared.fulfillment.TaskDetailReply
+	(*TaskMultiReply)(nil),              // 31: api.shared.fulfillment.TaskMultiReply
+	(*TaskListReply)(nil),               // 32: api.shared.fulfillment.TaskListReply
+	(*OneTaskRequest)(nil),              // 33: api.shared.fulfillment.OneTaskRequest
+	(*MultiTaskRequest)(nil),            // 34: api.shared.fulfillment.MultiTaskRequest
+	(*WorkAllocationDetailReply)(nil),   // 35: api.shared.fulfillment.WorkAllocationDetailReply
+	(*WorkAllocationMultiReply)(nil),    // 36: api.shared.fulfillment.WorkAllocationMultiReply
+	(*WorkAllocationListReply)(nil),     // 37: api.shared.fulfillment.WorkAllocationListReply
+	(*OneWorkAllocationRequest)(nil),    // 38: api.shared.fulfillment.OneWorkAllocationRequest
+	(*MultiWorkAllocationRequest)(nil),  // 39: api.shared.fulfillment.MultiWorkAllocationRequest
+	(*WorkBatchDetailReply)(nil),        // 40: api.shared.fulfillment.WorkBatchDetailReply
+	(*WorkBatchMultiReply)(nil),         // 41: api.shared.fulfillment.WorkBatchMultiReply
+	(*WorkBatchListReply)(nil),          // 42: api.shared.fulfillment.WorkBatchListReply
+	(*OneWorkBatchRequest)(nil),         // 43: api.shared.fulfillment.OneWorkBatchRequest
+	(*MultiWorkBatchRequest)(nil),       // 44: api.shared.fulfillment.MultiWorkBatchRequest
+	(*WorkHoldDetailReply)(nil),         // 45: api.shared.fulfillment.WorkHoldDetailReply
+	(*WorkHoldMultiReply)(nil),          // 46: api.shared.fulfillment.WorkHoldMultiReply
+	(*WorkHoldListReply)(nil),           // 47: api.shared.fulfillment.WorkHoldListReply
+	(*OneWorkHoldRequest)(nil),          // 48: api.shared.fulfillment.OneWorkHoldRequest
+	(*MultiWorkHoldRequest)(nil),        // 49: api.shared.fulfillment.MultiWorkHoldRequest
+	(*WorkOrderDetailReply)(nil),        // 50: api.shared.fulfillment.WorkOrderDetailReply
+	(*WorkOrderMultiReply)(nil),         // 51: api.shared.fulfillment.WorkOrderMultiReply
+	(*WorkOrderListReply)(nil),          // 52: api.shared.fulfillment.WorkOrderListReply
+	(*OneWorkOrderRequest)(nil),         // 53: api.shared.fulfillment.OneWorkOrderRequest
+	(*MultiWorkOrderRequest)(nil),       // 54: api.shared.fulfillment.MultiWorkOrderRequest
+	(*WorkRecordDetailReply)(nil),       // 55: api.shared.fulfillment.WorkRecordDetailReply
+	(*WorkRecordMultiReply)(nil),        // 56: api.shared.fulfillment.WorkRecordMultiReply
+	(*WorkRecordListReply)(nil),         // 57: api.shared.fulfillment.WorkRecordListReply
+	(*OneWorkRecordRequest)(nil),        // 58: api.shared.fulfillment.OneWorkRecordRequest
+	(*MultiWorkRecordRequest)(nil),      // 59: api.shared.fulfillment.MultiWorkRecordRequest
 }
 var file_shared_fulfillment_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.fulfillment.CommandReceiptMultiReply.data:type_name -> api.shared.fulfillment.CommandReceiptDetailReply
 	0,  // 1: api.shared.fulfillment.CommandReceiptListReply.data:type_name -> api.shared.fulfillment.CommandReceiptDetailReply
-	5,  // 2: api.shared.fulfillment.TaskMultiReply.data:type_name -> api.shared.fulfillment.TaskDetailReply
-	5,  // 3: api.shared.fulfillment.TaskListReply.data:type_name -> api.shared.fulfillment.TaskDetailReply
-	10, // 4: api.shared.fulfillment.WorkAllocationMultiReply.data:type_name -> api.shared.fulfillment.WorkAllocationDetailReply
-	10, // 5: api.shared.fulfillment.WorkAllocationListReply.data:type_name -> api.shared.fulfillment.WorkAllocationDetailReply
-	15, // 6: api.shared.fulfillment.WorkBatchMultiReply.data:type_name -> api.shared.fulfillment.WorkBatchDetailReply
-	15, // 7: api.shared.fulfillment.WorkBatchListReply.data:type_name -> api.shared.fulfillment.WorkBatchDetailReply
-	20, // 8: api.shared.fulfillment.WorkHoldMultiReply.data:type_name -> api.shared.fulfillment.WorkHoldDetailReply
-	20, // 9: api.shared.fulfillment.WorkHoldListReply.data:type_name -> api.shared.fulfillment.WorkHoldDetailReply
-	25, // 10: api.shared.fulfillment.WorkOrderMultiReply.data:type_name -> api.shared.fulfillment.WorkOrderDetailReply
-	25, // 11: api.shared.fulfillment.WorkOrderListReply.data:type_name -> api.shared.fulfillment.WorkOrderDetailReply
-	30, // 12: api.shared.fulfillment.WorkRecordMultiReply.data:type_name -> api.shared.fulfillment.WorkRecordDetailReply
-	30, // 13: api.shared.fulfillment.WorkRecordListReply.data:type_name -> api.shared.fulfillment.WorkRecordDetailReply
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	5,  // 2: api.shared.fulfillment.FinanceSequenceMultiReply.data:type_name -> api.shared.fulfillment.FinanceSequenceDetailReply
+	5,  // 3: api.shared.fulfillment.FinanceSequenceListReply.data:type_name -> api.shared.fulfillment.FinanceSequenceDetailReply
+	10, // 4: api.shared.fulfillment.FinancialFactMultiReply.data:type_name -> api.shared.fulfillment.FinancialFactDetailReply
+	10, // 5: api.shared.fulfillment.FinancialFactListReply.data:type_name -> api.shared.fulfillment.FinancialFactDetailReply
+	15, // 6: api.shared.fulfillment.PickupShipmentMultiReply.data:type_name -> api.shared.fulfillment.PickupShipmentDetailReply
+	15, // 7: api.shared.fulfillment.PickupShipmentListReply.data:type_name -> api.shared.fulfillment.PickupShipmentDetailReply
+	20, // 8: api.shared.fulfillment.ReturnJobMultiReply.data:type_name -> api.shared.fulfillment.ReturnJobDetailReply
+	20, // 9: api.shared.fulfillment.ReturnJobListReply.data:type_name -> api.shared.fulfillment.ReturnJobDetailReply
+	25, // 10: api.shared.fulfillment.ReturnVisitMultiReply.data:type_name -> api.shared.fulfillment.ReturnVisitDetailReply
+	25, // 11: api.shared.fulfillment.ReturnVisitListReply.data:type_name -> api.shared.fulfillment.ReturnVisitDetailReply
+	30, // 12: api.shared.fulfillment.TaskMultiReply.data:type_name -> api.shared.fulfillment.TaskDetailReply
+	30, // 13: api.shared.fulfillment.TaskListReply.data:type_name -> api.shared.fulfillment.TaskDetailReply
+	35, // 14: api.shared.fulfillment.WorkAllocationMultiReply.data:type_name -> api.shared.fulfillment.WorkAllocationDetailReply
+	35, // 15: api.shared.fulfillment.WorkAllocationListReply.data:type_name -> api.shared.fulfillment.WorkAllocationDetailReply
+	40, // 16: api.shared.fulfillment.WorkBatchMultiReply.data:type_name -> api.shared.fulfillment.WorkBatchDetailReply
+	40, // 17: api.shared.fulfillment.WorkBatchListReply.data:type_name -> api.shared.fulfillment.WorkBatchDetailReply
+	45, // 18: api.shared.fulfillment.WorkHoldMultiReply.data:type_name -> api.shared.fulfillment.WorkHoldDetailReply
+	45, // 19: api.shared.fulfillment.WorkHoldListReply.data:type_name -> api.shared.fulfillment.WorkHoldDetailReply
+	50, // 20: api.shared.fulfillment.WorkOrderMultiReply.data:type_name -> api.shared.fulfillment.WorkOrderDetailReply
+	50, // 21: api.shared.fulfillment.WorkOrderListReply.data:type_name -> api.shared.fulfillment.WorkOrderDetailReply
+	55, // 22: api.shared.fulfillment.WorkRecordMultiReply.data:type_name -> api.shared.fulfillment.WorkRecordDetailReply
+	55, // 23: api.shared.fulfillment.WorkRecordListReply.data:type_name -> api.shared.fulfillment.WorkRecordDetailReply
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_shared_fulfillment_v1_auto_message_proto_init() }
@@ -2214,7 +3744,7 @@ func file_shared_fulfillment_v1_auto_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_fulfillment_v1_auto_message_proto_rawDesc), len(file_shared_fulfillment_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   60,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

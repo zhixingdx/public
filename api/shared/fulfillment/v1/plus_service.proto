@@ -10,6 +10,8 @@ import "google/api/annotations.proto";
 import "shared/fulfillment/v1/plus_message.proto";
 
 service SharedFulfillmentManagePlus {
+  // 仅 shared-finance 双向证书专用。按接收租户分区查证履约数量，不对 HTTP 开放。
+  rpc ListFinancialFacts(ListFinancialFactsRequest) returns (FinancialFactsPage);
   // 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
   rpc DispatchSubscription(SubscriptionRequest) returns (SubscriptionReply);
   // 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
@@ -45,5 +47,38 @@ service SharedFulfillmentManagePlus {
   }
   rpc SubmitProof(SubmitProofRequest) returns (WorkResult) {
     option (google.api.http) = {post: "/api/shared/fulfillment/manage/work/submit" body: "*"};
+  }
+
+  // 由交易核验原买方的本次身份和出码权限。
+  rpc IssuePickupPass(PickupPassRequest) returns (PickupPassReply);
+  rpc RevokePickupPass(PickupPassRequest) returns (WorkResult);
+
+  rpc PreparePickup(PreparePickupRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/pickup/prepare" body: "*"};
+  }
+  rpc RebatchPickup(RebatchPickupRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/pickup/rebatch" body: "*"};
+  }
+  rpc PreviewPickup(PreviewPickupRequest) returns (PickupPreview) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/pickup/preview" body: "*"};
+  }
+  rpc BeginHandover(PickupHandoverRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/pickup/begin" body: "*"};
+  }
+  rpc RedeemPickup(PickupHandoverRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/pickup/redeem" body: "*"};
+  }
+  rpc ResolvePickup(ResolvePickupRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/pickup/resolve" body: "*"};
+  }
+  // 仅原网点或获授权的原仓签收人员可办理。
+  rpc ListWorkReturns(ListWorkReturnsRequest) returns (WorkReturnsPage) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/return/list" body: "*"};
+  }
+  rpc RecordReturnVisit(ReturnVisitRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/return/visit" body: "*"};
+  }
+  rpc ConfirmReturnArrival(ReturnArrivalRequest) returns (WorkResult) {
+    option (google.api.http) = {post: "/api/shared/fulfillment/manage/return/arrival" body: "*"};
   }
 }

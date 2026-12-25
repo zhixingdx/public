@@ -11700,6 +11700,1977 @@ func (x *ReadonlyTrialRun) GetResult() string {
 	return ""
 }
 
+// 空请求列出核准的试跑目标。自定义问题仅允许明确授权的业务库，且不写入运行清单。
+type KnowledgeTrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        string                 `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Sample        string                 `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	Strategy      string                 `protobuf:"bytes,3,opt,name=strategy,proto3" json:"strategy,omitempty"` // single / multi
+	Query         string                 `protobuf:"bytes,4,opt,name=query,proto3" json:"query,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialSpec) Reset() {
+	*x = KnowledgeTrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[143]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialSpec) ProtoMessage() {}
+
+func (x *KnowledgeTrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[143]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialSpec.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{143}
+}
+
+func (x *KnowledgeTrialSpec) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSpec) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSpec) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSpec) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+type KnowledgeTrialTarget struct {
+	state             protoimpl.MessageState  `protogen:"open.v1"`
+	Key               string                  `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label             string                  `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	Agent             string                  `protobuf:"bytes,3,opt,name=agent,proto3" json:"agent,omitempty"`
+	VersionID         string                  `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ReferenceRevision int64                   `protobuf:"varint,5,opt,name=referenceRevision,proto3" json:"referenceRevision,omitempty"`
+	Dataset           string                  `protobuf:"bytes,6,opt,name=dataset,proto3" json:"dataset,omitempty"` // synthetic / business
+	Corpus            string                  `protobuf:"bytes,7,opt,name=corpus,proto3" json:"corpus,omitempty"`   // 配置的语料版本标签。
+	Samples           []*KnowledgeTrialSample `protobuf:"bytes,8,rep,name=samples,proto3" json:"samples,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialTarget) Reset() {
+	*x = KnowledgeTrialTarget{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[144]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialTarget) ProtoMessage() {}
+
+func (x *KnowledgeTrialTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[144]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialTarget.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialTarget) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{144}
+}
+
+func (x *KnowledgeTrialTarget) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetAgent() string {
+	if x != nil {
+		return x.Agent
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetReferenceRevision() int64 {
+	if x != nil {
+		return x.ReferenceRevision
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialTarget) GetDataset() string {
+	if x != nil {
+		return x.Dataset
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetCorpus() string {
+	if x != nil {
+		return x.Corpus
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetSamples() []*KnowledgeTrialSample {
+	if x != nil {
+		return x.Samples
+	}
+	return nil
+}
+
+type KnowledgeTrialSample struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label         string                 `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialSample) Reset() {
+	*x = KnowledgeTrialSample{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[145]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialSample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialSample) ProtoMessage() {}
+
+func (x *KnowledgeTrialSample) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[145]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialSample.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialSample) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{145}
+}
+
+func (x *KnowledgeTrialSample) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSample) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+type KnowledgeTrialPlan struct {
+	state              protoimpl.MessageState  `protogen:"open.v1"`
+	Targets            []*KnowledgeTrialTarget `protobuf:"bytes,1,rep,name=targets,proto3" json:"targets,omitempty"`
+	Plan               string                  `protobuf:"bytes,2,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                  `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                  `protobuf:"bytes,4,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	ExpiresAt          int64                   `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	TenantID           string                  `protobuf:"bytes,6,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	StaffID            string                  `protobuf:"bytes,7,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Target             *KnowledgeTrialTarget   `protobuf:"bytes,8,opt,name=target,proto3" json:"target,omitempty"`
+	Sample             string                  `protobuf:"bytes,9,opt,name=sample,proto3" json:"sample,omitempty"`
+	Strategy           string                  `protobuf:"bytes,10,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	Input              string                  `protobuf:"bytes,11,opt,name=input,proto3" json:"input,omitempty"`
+	Queries            []string                `protobuf:"bytes,12,rep,name=queries,proto3" json:"queries,omitempty"`
+	Ordinal            int32                   `protobuf:"varint,13,opt,name=ordinal,proto3" json:"ordinal,omitempty"`
+	Limit              int32                   `protobuf:"varint,14,opt,name=limit,proto3" json:"limit,omitempty"`
+	CanStart           bool                    `protobuf:"varint,15,opt,name=canStart,proto3" json:"canStart,omitempty"`
+	TopK               uint32                  `protobuf:"varint,16,opt,name=topK,proto3" json:"topK,omitempty"`
+	MaxEvidenceBytes   uint32                  `protobuf:"varint,17,opt,name=maxEvidenceBytes,proto3" json:"maxEvidenceBytes,omitempty"`
+	MaxObjects         uint32                  `protobuf:"varint,18,opt,name=maxObjects,proto3" json:"maxObjects,omitempty"`
+	MaxNodes           uint32                  `protobuf:"varint,19,opt,name=maxNodes,proto3" json:"maxNodes,omitempty"`
+	MaxReadBytes       uint32                  `protobuf:"varint,20,opt,name=maxReadBytes,proto3" json:"maxReadBytes,omitempty"`
+	MaxParallel        uint32                  `protobuf:"varint,21,opt,name=maxParallel,proto3" json:"maxParallel,omitempty"`
+	TimeoutSeconds     uint32                  `protobuf:"varint,22,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	Shortened          bool                    `protobuf:"varint,23,opt,name=shortened,proto3" json:"shortened,omitempty"` // 主查询只保留了原题的一部分。
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialPlan) Reset() {
+	*x = KnowledgeTrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[146]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialPlan) ProtoMessage() {}
+
+func (x *KnowledgeTrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[146]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialPlan.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{146}
+}
+
+func (x *KnowledgeTrialPlan) GetTargets() []*KnowledgeTrialTarget {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialPlan) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetTarget() *KnowledgeTrialTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialPlan) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetQueries() []string {
+	if x != nil {
+		return x.Queries
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialPlan) GetOrdinal() int32 {
+	if x != nil {
+		return x.Ordinal
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetCanStart() bool {
+	if x != nil {
+		return x.CanStart
+	}
+	return false
+}
+
+func (x *KnowledgeTrialPlan) GetTopK() uint32 {
+	if x != nil {
+		return x.TopK
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxEvidenceBytes() uint32 {
+	if x != nil {
+		return x.MaxEvidenceBytes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxObjects() uint32 {
+	if x != nil {
+		return x.MaxObjects
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxNodes() uint32 {
+	if x != nil {
+		return x.MaxNodes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxReadBytes() uint32 {
+	if x != nil {
+		return x.MaxReadBytes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxParallel() uint32 {
+	if x != nil {
+		return x.MaxParallel
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetTimeoutSeconds() uint32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetShortened() bool {
+	if x != nil {
+		return x.Shortened
+	}
+	return false
+}
+
+type StartKnowledgeTrialRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	Query              string                 `protobuf:"bytes,5,opt,name=query,proto3" json:"query,omitempty"` // 仅业务问题需原样重交。
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartKnowledgeTrialRequest) Reset() {
+	*x = StartKnowledgeTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[147]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartKnowledgeTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartKnowledgeTrialRequest) ProtoMessage() {}
+
+func (x *StartKnowledgeTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[147]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartKnowledgeTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartKnowledgeTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{147}
+}
+
+func (x *StartKnowledgeTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartKnowledgeTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartKnowledgeTrialRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartKnowledgeTrialRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+func (x *StartKnowledgeTrialRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+type KnowledgeTrialKey struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RunID              string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	CompareRunID       string                 `protobuf:"bytes,4,opt,name=compareRunID,proto3" json:"compareRunID,omitempty"` // 同一本人已完成运行。
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialKey) Reset() {
+	*x = KnowledgeTrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[148]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialKey) ProtoMessage() {}
+
+func (x *KnowledgeTrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[148]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialKey.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{148}
+}
+
+func (x *KnowledgeTrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialKey) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialKey) GetCompareRunID() string {
+	if x != nil {
+		return x.CompareRunID
+	}
+	return ""
+}
+
+type KnowledgeTrialRank struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	QueryIndex    uint32                 `protobuf:"varint,1,opt,name=queryIndex,proto3" json:"queryIndex,omitempty"`
+	Rank          uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialRank) Reset() {
+	*x = KnowledgeTrialRank{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialRank) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialRank) ProtoMessage() {}
+
+func (x *KnowledgeTrialRank) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialRank.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialRank) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{149}
+}
+
+func (x *KnowledgeTrialRank) GetQueryIndex() uint32 {
+	if x != nil {
+		return x.QueryIndex
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialRank) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+type KnowledgeTrialHit struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Alias            string                 `protobuf:"bytes,1,opt,name=alias,proto3" json:"alias,omitempty"` // 只在本次运行中有效。
+	Rank             uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`
+	Lanes            []*KnowledgeTrialRank  `protobuf:"bytes,3,rep,name=lanes,proto3" json:"lanes,omitempty"`
+	ExcerptTruncated bool                   `protobuf:"varint,4,opt,name=excerptTruncated,proto3" json:"excerptTruncated,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialHit) Reset() {
+	*x = KnowledgeTrialHit{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialHit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialHit) ProtoMessage() {}
+
+func (x *KnowledgeTrialHit) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialHit.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialHit) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *KnowledgeTrialHit) GetAlias() string {
+	if x != nil {
+		return x.Alias
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialHit) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialHit) GetLanes() []*KnowledgeTrialRank {
+	if x != nil {
+		return x.Lanes
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialHit) GetExcerptTruncated() bool {
+	if x != nil {
+		return x.ExcerptTruncated
+	}
+	return false
+}
+
+type KnowledgeTrialIntent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	Rank          uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`       // 0 表示目标未进入本次返回集合。
+	Covered       bool                   `protobuf:"varint,3,opt,name=covered,proto3" json:"covered,omitempty"` // 已标注事实在返回摘录中。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialIntent) Reset() {
+	*x = KnowledgeTrialIntent{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[151]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialIntent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialIntent) ProtoMessage() {}
+
+func (x *KnowledgeTrialIntent) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[151]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialIntent.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialIntent) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{151}
+}
+
+func (x *KnowledgeTrialIntent) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialIntent) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialIntent) GetCovered() bool {
+	if x != nil {
+		return x.Covered
+	}
+	return false
+}
+
+type KnowledgeTrialCut struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	QueryIndex    uint32                 `protobuf:"varint,2,opt,name=queryIndex,proto3" json:"queryIndex,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialCut) Reset() {
+	*x = KnowledgeTrialCut{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[152]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialCut) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialCut) ProtoMessage() {}
+
+func (x *KnowledgeTrialCut) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[152]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialCut.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialCut) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{152}
+}
+
+func (x *KnowledgeTrialCut) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialCut) GetQueryIndex() uint32 {
+	if x != nil {
+		return x.QueryIndex
+	}
+	return 0
+}
+
+type KnowledgeTrialResult struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	RunID         string                  `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	Strategy      string                  `protobuf:"bytes,2,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	Dataset       string                  `protobuf:"bytes,3,opt,name=dataset,proto3" json:"dataset,omitempty"`
+	Sample        string                  `protobuf:"bytes,4,opt,name=sample,proto3" json:"sample,omitempty"` // 合成题标签，业务问题不回显。
+	TopK          uint32                  `protobuf:"varint,5,opt,name=topK,proto3" json:"topK,omitempty"`
+	QueryCount    uint32                  `protobuf:"varint,6,opt,name=queryCount,proto3" json:"queryCount,omitempty"`
+	Shortened     bool                    `protobuf:"varint,7,opt,name=shortened,proto3" json:"shortened,omitempty"`
+	Hits          []*KnowledgeTrialHit    `protobuf:"bytes,8,rep,name=hits,proto3" json:"hits,omitempty"`
+	Cuts          []*KnowledgeTrialCut    `protobuf:"bytes,9,rep,name=cuts,proto3" json:"cuts,omitempty"`
+	Assessment    string                  `protobuf:"bytes,10,opt,name=assessment,proto3" json:"assessment,omitempty"` // labelled / absent / unjudged
+	Intents       []*KnowledgeTrialIntent `protobuf:"bytes,11,rep,name=intents,proto3" json:"intents,omitempty"`
+	Signatures    uint32                  `protobuf:"varint,12,opt,name=signatures,proto3" json:"signatures,omitempty"`
+	Downloads     uint32                  `protobuf:"varint,13,opt,name=downloads,proto3" json:"downloads,omitempty"`
+	ReadBytes     uint32                  `protobuf:"varint,14,opt,name=readBytes,proto3" json:"readBytes,omitempty"`
+	Nodes         uint32                  `protobuf:"varint,15,opt,name=nodes,proto3" json:"nodes,omitempty"`
+	ElapsedMillis int64                   `protobuf:"varint,16,opt,name=elapsedMillis,proto3" json:"elapsedMillis,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialResult) Reset() {
+	*x = KnowledgeTrialResult{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[153]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialResult) ProtoMessage() {}
+
+func (x *KnowledgeTrialResult) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[153]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialResult.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialResult) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{153}
+}
+
+func (x *KnowledgeTrialResult) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetDataset() string {
+	if x != nil {
+		return x.Dataset
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetTopK() uint32 {
+	if x != nil {
+		return x.TopK
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetQueryCount() uint32 {
+	if x != nil {
+		return x.QueryCount
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetShortened() bool {
+	if x != nil {
+		return x.Shortened
+	}
+	return false
+}
+
+func (x *KnowledgeTrialResult) GetHits() []*KnowledgeTrialHit {
+	if x != nil {
+		return x.Hits
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialResult) GetCuts() []*KnowledgeTrialCut {
+	if x != nil {
+		return x.Cuts
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialResult) GetAssessment() string {
+	if x != nil {
+		return x.Assessment
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetIntents() []*KnowledgeTrialIntent {
+	if x != nil {
+		return x.Intents
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialResult) GetSignatures() uint32 {
+	if x != nil {
+		return x.Signatures
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetDownloads() uint32 {
+	if x != nil {
+		return x.Downloads
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetReadBytes() uint32 {
+	if x != nil {
+		return x.ReadBytes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetNodes() uint32 {
+	if x != nil {
+		return x.Nodes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetElapsedMillis() int64 {
+	if x != nil {
+		return x.ElapsedMillis
+	}
+	return 0
+}
+
+type KnowledgeTrialRun struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	CanCancel     bool                   `protobuf:"varint,4,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Reason        string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	Dispatch      string                 `protobuf:"bytes,6,opt,name=dispatch,proto3" json:"dispatch,omitempty"`
+	Result        string                 `protobuf:"bytes,7,opt,name=result,proto3" json:"result,omitempty"`
+	Report        *KnowledgeTrialResult  `protobuf:"bytes,8,opt,name=report,proto3" json:"report,omitempty"`              // 当前核权通过的完整结果。
+	Compared      *KnowledgeTrialResult  `protobuf:"bytes,9,opt,name=compared,proto3" json:"compared,omitempty"`          // 仅当双方可比。
+	Incompatible  string                 `protobuf:"bytes,10,opt,name=incompatible,proto3" json:"incompatible,omitempty"` // scope / question / limits / strategy / incomplete
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialRun) Reset() {
+	*x = KnowledgeTrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[154]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialRun) ProtoMessage() {}
+
+func (x *KnowledgeTrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[154]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialRun.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{154}
+}
+
+func (x *KnowledgeTrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *KnowledgeTrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetDispatch() string {
+	if x != nil {
+		return x.Dispatch
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetReport() *KnowledgeTrialResult {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialRun) GetCompared() *KnowledgeTrialResult {
+	if x != nil {
+		return x.Compared
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialRun) GetIncompatible() string {
+	if x != nil {
+		return x.Incompatible
+	}
+	return ""
+}
+
+// 仅登记过的合成题。target 唯一对应批准的挂载和调试部署，空请求发现当前允许的组合。
+type GroundedTrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        string                 `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Sample        string                 `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	Strategy      string                 `protobuf:"bytes,3,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialSpec) Reset() {
+	*x = GroundedTrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[155]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialSpec) ProtoMessage() {}
+
+func (x *GroundedTrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[155]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialSpec.ProtoReflect.Descriptor instead.
+func (*GroundedTrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{155}
+}
+
+func (x *GroundedTrialSpec) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *GroundedTrialSpec) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *GroundedTrialSpec) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+type GroundedTrialPlan struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Search              *KnowledgeTrialPlan    `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"` // 确认凭据覆盖整轮，不能用于仅检索。
+	Source              string                 `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,3,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Provider            string                 `protobuf:"bytes,4,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region              string                 `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
+	Recipient           string                 `protobuf:"bytes,6,opt,name=recipient,proto3" json:"recipient,omitempty"`
+	ChargeMode          string                 `protobuf:"bytes,7,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxMicros           int64                  `protobuf:"varint,8,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	MaxOutputTokens     int32                  `protobuf:"varint,9,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
+	MaxInputBytes       int32                  `protobuf:"varint,10,opt,name=maxInputBytes,proto3" json:"maxInputBytes,omitempty"`
+	TimeoutSeconds      int32                  `protobuf:"varint,11,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	Instruction         string                 `protobuf:"bytes,12,opt,name=instruction,proto3" json:"instruction,omitempty"`
+	Template            string                 `protobuf:"bytes,13,opt,name=template,proto3" json:"template,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GroundedTrialPlan) Reset() {
+	*x = GroundedTrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[156]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialPlan) ProtoMessage() {}
+
+func (x *GroundedTrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[156]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialPlan.ProtoReflect.Descriptor instead.
+func (*GroundedTrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{156}
+}
+
+func (x *GroundedTrialPlan) GetSearch() *KnowledgeTrialPlan {
+	if x != nil {
+		return x.Search
+	}
+	return nil
+}
+
+func (x *GroundedTrialPlan) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetRecipient() string {
+	if x != nil {
+		return x.Recipient
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetMaxOutputTokens() int32 {
+	if x != nil {
+		return x.MaxOutputTokens
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetMaxInputBytes() int32 {
+	if x != nil {
+		return x.MaxInputBytes
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetInstruction() string {
+	if x != nil {
+		return x.Instruction
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetTemplate() string {
+	if x != nil {
+		return x.Template
+	}
+	return ""
+}
+
+type StartGroundedTrialRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartGroundedTrialRequest) Reset() {
+	*x = StartGroundedTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[157]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartGroundedTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartGroundedTrialRequest) ProtoMessage() {}
+
+func (x *StartGroundedTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[157]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartGroundedTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartGroundedTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{157}
+}
+
+func (x *StartGroundedTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartGroundedTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartGroundedTrialRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartGroundedTrialRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+type GroundedTrialKey struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RunID              string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	CompareRunID       string                 `protobuf:"bytes,4,opt,name=compareRunID,proto3" json:"compareRunID,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *GroundedTrialKey) Reset() {
+	*x = GroundedTrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[158]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialKey) ProtoMessage() {}
+
+func (x *GroundedTrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[158]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialKey.ProtoReflect.Descriptor instead.
+func (*GroundedTrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{158}
+}
+
+func (x *GroundedTrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *GroundedTrialKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *GroundedTrialKey) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *GroundedTrialKey) GetCompareRunID() string {
+	if x != nil {
+		return x.CompareRunID
+	}
+	return ""
+}
+
+type GroundedTrialClaim struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Refs          []string               `protobuf:"bytes,2,rep,name=refs,proto3" json:"refs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialClaim) Reset() {
+	*x = GroundedTrialClaim{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[159]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialClaim) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialClaim) ProtoMessage() {}
+
+func (x *GroundedTrialClaim) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[159]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialClaim.ProtoReflect.Descriptor instead.
+func (*GroundedTrialClaim) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{159}
+}
+
+func (x *GroundedTrialClaim) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *GroundedTrialClaim) GetRefs() []string {
+	if x != nil {
+		return x.Refs
+	}
+	return nil
+}
+
+type GroundedTrialPart struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rank          uint32                 `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`  // 检索顺位。
+	Alias         string                 `protobuf:"bytes,2,opt,name=alias,proto3" json:"alias,omitempty"` // 仅本轮选中项获得 S1 至 S5。
+	Dropped       string                 `protobuf:"bytes,3,opt,name=dropped,proto3" json:"dropped,omitempty"`
+	Authorized    bool                   `protobuf:"varint,4,opt,name=authorized,proto3" json:"authorized,omitempty"`
+	Packed        bool                   `protobuf:"varint,5,opt,name=packed,proto3" json:"packed,omitempty"`
+	Accepted      bool                   `protobuf:"varint,6,opt,name=accepted,proto3" json:"accepted,omitempty"`    // 模型服务受理，不表示厂商收件。
+	Claims        []uint32               `protobuf:"varint,7,rep,packed,name=claims,proto3" json:"claims,omitempty"` // 声称引用本材料的陈述序号，起始为 1。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialPart) Reset() {
+	*x = GroundedTrialPart{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[160]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialPart) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialPart) ProtoMessage() {}
+
+func (x *GroundedTrialPart) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[160]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialPart.ProtoReflect.Descriptor instead.
+func (*GroundedTrialPart) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{160}
+}
+
+func (x *GroundedTrialPart) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *GroundedTrialPart) GetAlias() string {
+	if x != nil {
+		return x.Alias
+	}
+	return ""
+}
+
+func (x *GroundedTrialPart) GetDropped() string {
+	if x != nil {
+		return x.Dropped
+	}
+	return ""
+}
+
+func (x *GroundedTrialPart) GetAuthorized() bool {
+	if x != nil {
+		return x.Authorized
+	}
+	return false
+}
+
+func (x *GroundedTrialPart) GetPacked() bool {
+	if x != nil {
+		return x.Packed
+	}
+	return false
+}
+
+func (x *GroundedTrialPart) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+func (x *GroundedTrialPart) GetClaims() []uint32 {
+	if x != nil {
+		return x.Claims
+	}
+	return nil
+}
+
+type GroundedTrialReport struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Search              *KnowledgeTrialResult  `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"`
+	Parts               []*GroundedTrialPart   `protobuf:"bytes,2,rep,name=parts,proto3" json:"parts,omitempty"`
+	PackedCoverage      []bool                 `protobuf:"varint,3,rep,packed,name=packedCoverage,proto3" json:"packedCoverage,omitempty"` // 与已标注意图一一对应，仅实际组包后提供。
+	DeploymentVersionID string                 `protobuf:"bytes,4,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Egress              string                 `protobuf:"bytes,5,opt,name=egress,proto3" json:"egress,omitempty"`
+	Validation          string                 `protobuf:"bytes,6,opt,name=validation,proto3" json:"validation,omitempty"` // complete / partial / abstained / format / citation，空为未评。
+	ClaimCount          uint32                 `protobuf:"varint,7,opt,name=claimCount,proto3" json:"claimCount,omitempty"`
+	MissingCount        uint32                 `protobuf:"varint,8,opt,name=missingCount,proto3" json:"missingCount,omitempty"`
+	Citations           uint32                 `protobuf:"varint,9,opt,name=citations,proto3" json:"citations,omitempty"`
+	Located             uint32                 `protobuf:"varint,10,opt,name=located,proto3" json:"located,omitempty"`
+	Invalid             uint32                 `protobuf:"varint,11,opt,name=invalid,proto3" json:"invalid,omitempty"`
+	ElapsedMillis       int64                  `protobuf:"varint,12,opt,name=elapsedMillis,proto3" json:"elapsedMillis,omitempty"`
+	InputTokens         *int64                 `protobuf:"varint,13,opt,name=inputTokens,proto3,oneof" json:"inputTokens,omitempty"`
+	OutputTokens        *int64                 `protobuf:"varint,14,opt,name=outputTokens,proto3,oneof" json:"outputTokens,omitempty"`
+	FirstTokenMillis    *int64                 `protobuf:"varint,15,opt,name=firstTokenMillis,proto3,oneof" json:"firstTokenMillis,omitempty"`
+	Source              string                 `protobuf:"bytes,16,opt,name=source,proto3" json:"source,omitempty"`
+	ChargeMode          string                 `protobuf:"bytes,17,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	ChargedMicros       *int64                 `protobuf:"varint,18,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	Settlement          string                 `protobuf:"bytes,19,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	Provider            string                 `protobuf:"bytes,20,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region              string                 `protobuf:"bytes,21,opt,name=region,proto3" json:"region,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GroundedTrialReport) Reset() {
+	*x = GroundedTrialReport{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[161]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialReport) ProtoMessage() {}
+
+func (x *GroundedTrialReport) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[161]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialReport.ProtoReflect.Descriptor instead.
+func (*GroundedTrialReport) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{161}
+}
+
+func (x *GroundedTrialReport) GetSearch() *KnowledgeTrialResult {
+	if x != nil {
+		return x.Search
+	}
+	return nil
+}
+
+func (x *GroundedTrialReport) GetParts() []*GroundedTrialPart {
+	if x != nil {
+		return x.Parts
+	}
+	return nil
+}
+
+func (x *GroundedTrialReport) GetPackedCoverage() []bool {
+	if x != nil {
+		return x.PackedCoverage
+	}
+	return nil
+}
+
+func (x *GroundedTrialReport) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetEgress() string {
+	if x != nil {
+		return x.Egress
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetValidation() string {
+	if x != nil {
+		return x.Validation
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetClaimCount() uint32 {
+	if x != nil {
+		return x.ClaimCount
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetMissingCount() uint32 {
+	if x != nil {
+		return x.MissingCount
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetCitations() uint32 {
+	if x != nil {
+		return x.Citations
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetLocated() uint32 {
+	if x != nil {
+		return x.Located
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetInvalid() uint32 {
+	if x != nil {
+		return x.Invalid
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetElapsedMillis() int64 {
+	if x != nil {
+		return x.ElapsedMillis
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetInputTokens() int64 {
+	if x != nil && x.InputTokens != nil {
+		return *x.InputTokens
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetOutputTokens() int64 {
+	if x != nil && x.OutputTokens != nil {
+		return *x.OutputTokens
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetFirstTokenMillis() int64 {
+	if x != nil && x.FirstTokenMillis != nil {
+		return *x.FirstTokenMillis
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type GroundedTrialRun struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RunID          string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev        int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State          string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Result         string                 `protobuf:"bytes,4,opt,name=result,proto3" json:"result,omitempty"`
+	Reason         string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	CanCancel      bool                   `protobuf:"varint,6,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Delivery       string                 `protobuf:"bytes,7,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	SearchDispatch string                 `protobuf:"bytes,8,opt,name=searchDispatch,proto3" json:"searchDispatch,omitempty"`
+	ModelDispatch  string                 `protobuf:"bytes,9,opt,name=modelDispatch,proto3" json:"modelDispatch,omitempty"`
+	Settlement     string                 `protobuf:"bytes,10,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	Report         *GroundedTrialReport   `protobuf:"bytes,11,opt,name=report,proto3" json:"report,omitempty"`
+	// 仅首次启动成功且交付复权通过时返回，查单和重放均为空。
+	Claims        []*GroundedTrialClaim `protobuf:"bytes,12,rep,name=claims,proto3" json:"claims,omitempty"`
+	Missing       []string              `protobuf:"bytes,13,rep,name=missing,proto3" json:"missing,omitempty"`
+	Compared      *GroundedTrialReport  `protobuf:"bytes,14,opt,name=compared,proto3" json:"compared,omitempty"`
+	Comparison    string                `protobuf:"bytes,15,opt,name=comparison,proto3" json:"comparison,omitempty"` // retrieval / same_input / end_to_end / scope / question / limits
+	MaxMicros     int64                 `protobuf:"varint,16,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	Source        string                `protobuf:"bytes,17,opt,name=source,proto3" json:"source,omitempty"`
+	ChargeMode    string                `protobuf:"bytes,18,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	ChargedMicros *int64                `protobuf:"varint,19,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialRun) Reset() {
+	*x = GroundedTrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[162]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialRun) ProtoMessage() {}
+
+func (x *GroundedTrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[162]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialRun.ProtoReflect.Descriptor instead.
+func (*GroundedTrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{162}
+}
+
+func (x *GroundedTrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *GroundedTrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *GroundedTrialRun) GetDelivery() string {
+	if x != nil {
+		return x.Delivery
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetSearchDispatch() string {
+	if x != nil {
+		return x.SearchDispatch
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetModelDispatch() string {
+	if x != nil {
+		return x.ModelDispatch
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetReport() *GroundedTrialReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetClaims() []*GroundedTrialClaim {
+	if x != nil {
+		return x.Claims
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetMissing() []string {
+	if x != nil {
+		return x.Missing
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetCompared() *GroundedTrialReport {
+	if x != nil {
+		return x.Compared
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetComparison() string {
+	if x != nil {
+		return x.Comparison
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *GroundedTrialRun) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
 type StartTrialRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Plan          string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
@@ -11710,7 +13681,7 @@ type StartTrialRequest struct {
 
 func (x *StartTrialRequest) Reset() {
 	*x = StartTrialRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[143]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11722,7 +13693,7 @@ func (x *StartTrialRequest) String() string {
 func (*StartTrialRequest) ProtoMessage() {}
 
 func (x *StartTrialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[143]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11735,7 +13706,7 @@ func (x *StartTrialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartTrialRequest.ProtoReflect.Descriptor instead.
 func (*StartTrialRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{143}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *StartTrialRequest) GetPlan() string {
@@ -11762,7 +13733,7 @@ type TrialKey struct {
 
 func (x *TrialKey) Reset() {
 	*x = TrialKey{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[144]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11774,7 +13745,7 @@ func (x *TrialKey) String() string {
 func (*TrialKey) ProtoMessage() {}
 
 func (x *TrialKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[144]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11787,7 +13758,7 @@ func (x *TrialKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialKey.ProtoReflect.Descriptor instead.
 func (*TrialKey) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{144}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *TrialKey) GetRunID() string {
@@ -11818,7 +13789,7 @@ type TrialStep struct {
 
 func (x *TrialStep) Reset() {
 	*x = TrialStep{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[145]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11830,7 +13801,7 @@ func (x *TrialStep) String() string {
 func (*TrialStep) ProtoMessage() {}
 
 func (x *TrialStep) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[145]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11843,7 +13814,7 @@ func (x *TrialStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialStep.ProtoReflect.Descriptor instead.
 func (*TrialStep) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{145}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *TrialStep) GetKind() string {
@@ -11917,7 +13888,7 @@ type TrialRun struct {
 
 func (x *TrialRun) Reset() {
 	*x = TrialRun{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[146]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11929,7 +13900,7 @@ func (x *TrialRun) String() string {
 func (*TrialRun) ProtoMessage() {}
 
 func (x *TrialRun) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[146]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11942,7 +13913,7 @@ func (x *TrialRun) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialRun.ProtoReflect.Descriptor instead.
 func (*TrialRun) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{146}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *TrialRun) GetRunID() string {
@@ -12102,7 +14073,7 @@ type ComparisonRequest struct {
 
 func (x *ComparisonRequest) Reset() {
 	*x = ComparisonRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[147]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12114,7 +14085,7 @@ func (x *ComparisonRequest) String() string {
 func (*ComparisonRequest) ProtoMessage() {}
 
 func (x *ComparisonRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[147]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12127,7 +14098,7 @@ func (x *ComparisonRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComparisonRequest.ProtoReflect.Descriptor instead.
 func (*ComparisonRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{147}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *ComparisonRequest) GetLeftID() string {
@@ -12157,7 +14128,7 @@ type TrialComparison struct {
 
 func (x *TrialComparison) Reset() {
 	*x = TrialComparison{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[148]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12169,7 +14140,7 @@ func (x *TrialComparison) String() string {
 func (*TrialComparison) ProtoMessage() {}
 
 func (x *TrialComparison) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[148]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12182,7 +14153,7 @@ func (x *TrialComparison) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialComparison.ProtoReflect.Descriptor instead.
 func (*TrialComparison) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{148}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *TrialComparison) GetLeft() *TrialRun {
@@ -12236,7 +14207,7 @@ type SamplePreview struct {
 
 func (x *SamplePreview) Reset() {
 	*x = SamplePreview{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[149]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12248,7 +14219,7 @@ func (x *SamplePreview) String() string {
 func (*SamplePreview) ProtoMessage() {}
 
 func (x *SamplePreview) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[149]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12261,7 +14232,7 @@ func (x *SamplePreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SamplePreview.ProtoReflect.Descriptor instead.
 func (*SamplePreview) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{149}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *SamplePreview) GetSample() string {
@@ -12330,7 +14301,7 @@ type AppliedCandidate struct {
 
 func (x *AppliedCandidate) Reset() {
 	*x = AppliedCandidate{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[150]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12342,7 +14313,7 @@ func (x *AppliedCandidate) String() string {
 func (*AppliedCandidate) ProtoMessage() {}
 
 func (x *AppliedCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[150]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12355,7 +14326,7 @@ func (x *AppliedCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppliedCandidate.ProtoReflect.Descriptor instead.
 func (*AppliedCandidate) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{150}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *AppliedCandidate) GetAgentID() string {
@@ -12386,7 +14357,7 @@ type GetMyRunRequest struct {
 
 func (x *GetMyRunRequest) Reset() {
 	*x = GetMyRunRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[151]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12398,7 +14369,7 @@ func (x *GetMyRunRequest) String() string {
 func (*GetMyRunRequest) ProtoMessage() {}
 
 func (x *GetMyRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[151]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12411,7 +14382,7 @@ func (x *GetMyRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyRunRequest.ProtoReflect.Descriptor instead.
 func (*GetMyRunRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{151}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *GetMyRunRequest) GetPublicationID() string {
@@ -12454,7 +14425,7 @@ type MyRunProgress struct {
 
 func (x *MyRunProgress) Reset() {
 	*x = MyRunProgress{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[152]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12466,7 +14437,7 @@ func (x *MyRunProgress) String() string {
 func (*MyRunProgress) ProtoMessage() {}
 
 func (x *MyRunProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[152]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12479,7 +14450,7 @@ func (x *MyRunProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyRunProgress.ProtoReflect.Descriptor instead.
 func (*MyRunProgress) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{152}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *MyRunProgress) GetState() string {
@@ -12566,7 +14537,7 @@ type ListRunsRequest struct {
 
 func (x *ListRunsRequest) Reset() {
 	*x = ListRunsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[153]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12578,7 +14549,7 @@ func (x *ListRunsRequest) String() string {
 func (*ListRunsRequest) ProtoMessage() {}
 
 func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[153]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12591,7 +14562,7 @@ func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunsRequest.ProtoReflect.Descriptor instead.
 func (*ListRunsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{153}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *ListRunsRequest) GetAfter() string {
@@ -12658,17 +14629,19 @@ func (x *ListRunsRequest) GetUntilAt() int64 {
 }
 
 type ListRunsReply struct {
-	state                   protoimpl.MessageState `protogen:"open.v1"`
-	Data                    []*RunSummary          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Next                    string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
-	CanPrepareReadonlyTrial bool                   `protobuf:"varint,3,opt,name=canPrepareReadonlyTrial,proto3" json:"canPrepareReadonlyTrial,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Data                     []*RunSummary          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next                     string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	CanPrepareReadonlyTrial  bool                   `protobuf:"varint,3,opt,name=canPrepareReadonlyTrial,proto3" json:"canPrepareReadonlyTrial,omitempty"`
+	CanPrepareKnowledgeTrial bool                   `protobuf:"varint,4,opt,name=canPrepareKnowledgeTrial,proto3" json:"canPrepareKnowledgeTrial,omitempty"`
+	CanPrepareGroundedTrial  bool                   `protobuf:"varint,5,opt,name=canPrepareGroundedTrial,proto3" json:"canPrepareGroundedTrial,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *ListRunsReply) Reset() {
 	*x = ListRunsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[154]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12680,7 +14653,7 @@ func (x *ListRunsReply) String() string {
 func (*ListRunsReply) ProtoMessage() {}
 
 func (x *ListRunsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[154]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12693,7 +14666,7 @@ func (x *ListRunsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunsReply.ProtoReflect.Descriptor instead.
 func (*ListRunsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{154}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ListRunsReply) GetData() []*RunSummary {
@@ -12717,6 +14690,20 @@ func (x *ListRunsReply) GetCanPrepareReadonlyTrial() bool {
 	return false
 }
 
+func (x *ListRunsReply) GetCanPrepareKnowledgeTrial() bool {
+	if x != nil {
+		return x.CanPrepareKnowledgeTrial
+	}
+	return false
+}
+
+func (x *ListRunsReply) GetCanPrepareGroundedTrial() bool {
+	if x != nil {
+		return x.CanPrepareGroundedTrial
+	}
+	return false
+}
+
 type GetRunRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
@@ -12726,7 +14713,7 @@ type GetRunRequest struct {
 
 func (x *GetRunRequest) Reset() {
 	*x = GetRunRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[155]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12738,7 +14725,7 @@ func (x *GetRunRequest) String() string {
 func (*GetRunRequest) ProtoMessage() {}
 
 func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[155]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12751,7 +14738,7 @@ func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunRequest.ProtoReflect.Descriptor instead.
 func (*GetRunRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{155}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *GetRunRequest) GetRunID() string {
@@ -12790,13 +14777,15 @@ type RunSummary struct {
 	Simulation      bool                   `protobuf:"varint,21,opt,name=simulation,proto3" json:"simulation,omitempty"`
 	CanReadTrial    bool                   `protobuf:"varint,22,opt,name=canReadTrial,proto3" json:"canReadTrial,omitempty"` // 仅单次详情重新核验材料与来源后给出。
 	ReadonlyTrial   bool                   `protobuf:"varint,23,opt,name=readonlyTrial,proto3" json:"readonlyTrial,omitempty"`
+	KnowledgeTrial  bool                   `protobuf:"varint,24,opt,name=knowledgeTrial,proto3" json:"knowledgeTrial,omitempty"`
+	GroundedTrial   bool                   `protobuf:"varint,25,opt,name=groundedTrial,proto3" json:"groundedTrial,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *RunSummary) Reset() {
 	*x = RunSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[156]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12808,7 +14797,7 @@ func (x *RunSummary) String() string {
 func (*RunSummary) ProtoMessage() {}
 
 func (x *RunSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[156]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12821,7 +14810,7 @@ func (x *RunSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunSummary.ProtoReflect.Descriptor instead.
 func (*RunSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{156}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *RunSummary) GetRunID() string {
@@ -12985,6 +14974,20 @@ func (x *RunSummary) GetReadonlyTrial() bool {
 	return false
 }
 
+func (x *RunSummary) GetKnowledgeTrial() bool {
+	if x != nil {
+		return x.KnowledgeTrial
+	}
+	return false
+}
+
+func (x *RunSummary) GetGroundedTrial() bool {
+	if x != nil {
+		return x.GroundedTrial
+	}
+	return false
+}
+
 type ListStepsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
@@ -12996,7 +14999,7 @@ type ListStepsRequest struct {
 
 func (x *ListStepsRequest) Reset() {
 	*x = ListStepsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[157]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13008,7 +15011,7 @@ func (x *ListStepsRequest) String() string {
 func (*ListStepsRequest) ProtoMessage() {}
 
 func (x *ListStepsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[157]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13021,7 +15024,7 @@ func (x *ListStepsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStepsRequest.ProtoReflect.Descriptor instead.
 func (*ListStepsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{157}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *ListStepsRequest) GetRunID() string {
@@ -13057,7 +15060,7 @@ type ListStepsReply struct {
 
 func (x *ListStepsReply) Reset() {
 	*x = ListStepsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[158]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13069,7 +15072,7 @@ func (x *ListStepsReply) String() string {
 func (*ListStepsReply) ProtoMessage() {}
 
 func (x *ListStepsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[158]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13082,7 +15085,7 @@ func (x *ListStepsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStepsReply.ProtoReflect.Descriptor instead.
 func (*ListStepsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{158}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *ListStepsReply) GetData() []*RunStep {
@@ -13138,7 +15141,7 @@ type RunStep struct {
 
 func (x *RunStep) Reset() {
 	*x = RunStep{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[159]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13150,7 +15153,7 @@ func (x *RunStep) String() string {
 func (*RunStep) ProtoMessage() {}
 
 func (x *RunStep) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[159]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13163,7 +15166,7 @@ func (x *RunStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunStep.ProtoReflect.Descriptor instead.
 func (*RunStep) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{159}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *RunStep) GetStepID() string {
@@ -13283,7 +15286,7 @@ type GetEvidenceRequest struct {
 
 func (x *GetEvidenceRequest) Reset() {
 	*x = GetEvidenceRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[160]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13295,7 +15298,7 @@ func (x *GetEvidenceRequest) String() string {
 func (*GetEvidenceRequest) ProtoMessage() {}
 
 func (x *GetEvidenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[160]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13308,7 +15311,7 @@ func (x *GetEvidenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEvidenceRequest.ProtoReflect.Descriptor instead.
 func (*GetEvidenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{160}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *GetEvidenceRequest) GetRunID() string {
@@ -13352,7 +15355,7 @@ type GetEvidenceReply struct {
 
 func (x *GetEvidenceReply) Reset() {
 	*x = GetEvidenceReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[161]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13364,7 +15367,7 @@ func (x *GetEvidenceReply) String() string {
 func (*GetEvidenceReply) ProtoMessage() {}
 
 func (x *GetEvidenceReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[161]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13377,7 +15380,7 @@ func (x *GetEvidenceReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEvidenceReply.ProtoReflect.Descriptor instead.
 func (*GetEvidenceReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{161}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *GetEvidenceReply) GetData() []*RunEvidenceItem {
@@ -13431,7 +15434,7 @@ type RunEvidenceItem struct {
 
 func (x *RunEvidenceItem) Reset() {
 	*x = RunEvidenceItem{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[162]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13443,7 +15446,7 @@ func (x *RunEvidenceItem) String() string {
 func (*RunEvidenceItem) ProtoMessage() {}
 
 func (x *RunEvidenceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[162]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13456,7 +15459,7 @@ func (x *RunEvidenceItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunEvidenceItem.ProtoReflect.Descriptor instead.
 func (*RunEvidenceItem) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{162}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *RunEvidenceItem) GetKind() string {
@@ -14684,6 +16687,225 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"settlement\x12\x1a\n" +
 	"\bdispatch\x18\x0e \x01(\tR\bdispatch\x12\x16\n" +
 	"\x06result\x18\x0f \x01(\tR\x06resultB\x10\n" +
+	"\x0e_chargedMicros\"\x9c\x01\n" +
+	"\x12KnowledgeTrialSpec\x12\x1f\n" +
+	"\x06target\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06target\x12\x1f\n" +
+	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\x12#\n" +
+	"\bstrategy\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\fR\bstrategy\x12\x1f\n" +
+	"\x05query\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04R\x05query\"\x91\x02\n" +
+	"\x14KnowledgeTrialTarget\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +
+	"\x05agent\x18\x03 \x01(\tR\x05agent\x12\x1c\n" +
+	"\tversionID\x18\x04 \x01(\tR\tversionID\x12,\n" +
+	"\x11referenceRevision\x18\x05 \x01(\x03R\x11referenceRevision\x12\x18\n" +
+	"\adataset\x18\x06 \x01(\tR\adataset\x12\x16\n" +
+	"\x06corpus\x18\a \x01(\tR\x06corpus\x12=\n" +
+	"\asamples\x18\b \x03(\v2#.api.shared.ai.KnowledgeTrialSampleR\asamples\">\n" +
+	"\x14KnowledgeTrialSample\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\"\xfe\x05\n" +
+	"\x12KnowledgeTrialPlan\x12=\n" +
+	"\atargets\x18\x01 \x03(\v2#.api.shared.ai.KnowledgeTrialTargetR\atargets\x12\x12\n" +
+	"\x04plan\x18\x02 \x01(\tR\x04plan\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12.\n" +
+	"\x12confirmationDigest\x18\x04 \x01(\tR\x12confirmationDigest\x12\x1c\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x12\x1a\n" +
+	"\btenantID\x18\x06 \x01(\tR\btenantID\x12\x18\n" +
+	"\astaffID\x18\a \x01(\tR\astaffID\x12;\n" +
+	"\x06target\x18\b \x01(\v2#.api.shared.ai.KnowledgeTrialTargetR\x06target\x12\x16\n" +
+	"\x06sample\x18\t \x01(\tR\x06sample\x12\x1a\n" +
+	"\bstrategy\x18\n" +
+	" \x01(\tR\bstrategy\x12\x14\n" +
+	"\x05input\x18\v \x01(\tR\x05input\x12\x18\n" +
+	"\aqueries\x18\f \x03(\tR\aqueries\x12\x18\n" +
+	"\aordinal\x18\r \x01(\x05R\aordinal\x12\x14\n" +
+	"\x05limit\x18\x0e \x01(\x05R\x05limit\x12\x1a\n" +
+	"\bcanStart\x18\x0f \x01(\bR\bcanStart\x12\x12\n" +
+	"\x04topK\x18\x10 \x01(\rR\x04topK\x12*\n" +
+	"\x10maxEvidenceBytes\x18\x11 \x01(\rR\x10maxEvidenceBytes\x12\x1e\n" +
+	"\n" +
+	"maxObjects\x18\x12 \x01(\rR\n" +
+	"maxObjects\x12\x1a\n" +
+	"\bmaxNodes\x18\x13 \x01(\rR\bmaxNodes\x12\"\n" +
+	"\fmaxReadBytes\x18\x14 \x01(\rR\fmaxReadBytes\x12 \n" +
+	"\vmaxParallel\x18\x15 \x01(\rR\vmaxParallel\x12&\n" +
+	"\x0etimeoutSeconds\x18\x16 \x01(\rR\x0etimeoutSeconds\x12\x1c\n" +
+	"\tshortened\x18\x17 \x01(\bR\tshortened\"\xeb\x01\n" +
+	"\x1aStartKnowledgeTrialRequest\x12\x1e\n" +
+	"\x04plan\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80@R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\x12\x1f\n" +
+	"\x05query\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04R\x05query\"\xbf\x01\n" +
+	"\x11KnowledgeTrialKey\x12\x1d\n" +
+	"\x05runID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12%\n" +
+	"\tcommandID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x127\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12confirmationDigest\x12+\n" +
+	"\fcompareRunID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fcompareRunID\"H\n" +
+	"\x12KnowledgeTrialRank\x12\x1e\n" +
+	"\n" +
+	"queryIndex\x18\x01 \x01(\rR\n" +
+	"queryIndex\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\"\xa2\x01\n" +
+	"\x11KnowledgeTrialHit\x12\x14\n" +
+	"\x05alias\x18\x01 \x01(\tR\x05alias\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\x127\n" +
+	"\x05lanes\x18\x03 \x03(\v2!.api.shared.ai.KnowledgeTrialRankR\x05lanes\x12*\n" +
+	"\x10excerptTruncated\x18\x04 \x01(\bR\x10excerptTruncated\"Z\n" +
+	"\x14KnowledgeTrialIntent\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\x12\x18\n" +
+	"\acovered\x18\x03 \x01(\bR\acovered\"K\n" +
+	"\x11KnowledgeTrialCut\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"queryIndex\x18\x02 \x01(\rR\n" +
+	"queryIndex\"\xaf\x04\n" +
+	"\x14KnowledgeTrialResult\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x1a\n" +
+	"\bstrategy\x18\x02 \x01(\tR\bstrategy\x12\x18\n" +
+	"\adataset\x18\x03 \x01(\tR\adataset\x12\x16\n" +
+	"\x06sample\x18\x04 \x01(\tR\x06sample\x12\x12\n" +
+	"\x04topK\x18\x05 \x01(\rR\x04topK\x12\x1e\n" +
+	"\n" +
+	"queryCount\x18\x06 \x01(\rR\n" +
+	"queryCount\x12\x1c\n" +
+	"\tshortened\x18\a \x01(\bR\tshortened\x124\n" +
+	"\x04hits\x18\b \x03(\v2 .api.shared.ai.KnowledgeTrialHitR\x04hits\x124\n" +
+	"\x04cuts\x18\t \x03(\v2 .api.shared.ai.KnowledgeTrialCutR\x04cuts\x12\x1e\n" +
+	"\n" +
+	"assessment\x18\n" +
+	" \x01(\tR\n" +
+	"assessment\x12=\n" +
+	"\aintents\x18\v \x03(\v2#.api.shared.ai.KnowledgeTrialIntentR\aintents\x12\x1e\n" +
+	"\n" +
+	"signatures\x18\f \x01(\rR\n" +
+	"signatures\x12\x1c\n" +
+	"\tdownloads\x18\r \x01(\rR\tdownloads\x12\x1c\n" +
+	"\treadBytes\x18\x0e \x01(\rR\treadBytes\x12\x14\n" +
+	"\x05nodes\x18\x0f \x01(\rR\x05nodes\x12$\n" +
+	"\relapsedMillis\x18\x10 \x01(\x03R\relapsedMillis\"\xe5\x02\n" +
+	"\x11KnowledgeTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1c\n" +
+	"\tcanCancel\x18\x04 \x01(\bR\tcanCancel\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1a\n" +
+	"\bdispatch\x18\x06 \x01(\tR\bdispatch\x12\x16\n" +
+	"\x06result\x18\a \x01(\tR\x06result\x12;\n" +
+	"\x06report\x18\b \x01(\v2#.api.shared.ai.KnowledgeTrialResultR\x06report\x12?\n" +
+	"\bcompared\x18\t \x01(\v2#.api.shared.ai.KnowledgeTrialResultR\bcompared\x12\"\n" +
+	"\fincompatible\x18\n" +
+	" \x01(\tR\fincompatible\"z\n" +
+	"\x11GroundedTrialSpec\x12\x1f\n" +
+	"\x06target\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06target\x12\x1f\n" +
+	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\x12#\n" +
+	"\bstrategy\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\fR\bstrategy\"\xde\x03\n" +
+	"\x11GroundedTrialPlan\x129\n" +
+	"\x06search\x18\x01 \x01(\v2!.api.shared.ai.KnowledgeTrialPlanR\x06search\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source\x120\n" +
+	"\x13deploymentVersionID\x18\x03 \x01(\tR\x13deploymentVersionID\x12\x1a\n" +
+	"\bprovider\x18\x04 \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\x12\x1c\n" +
+	"\trecipient\x18\x06 \x01(\tR\trecipient\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\a \x01(\tR\n" +
+	"chargeMode\x12\x1c\n" +
+	"\tmaxMicros\x18\b \x01(\x03R\tmaxMicros\x12(\n" +
+	"\x0fmaxOutputTokens\x18\t \x01(\x05R\x0fmaxOutputTokens\x12$\n" +
+	"\rmaxInputBytes\x18\n" +
+	" \x01(\x05R\rmaxInputBytes\x12&\n" +
+	"\x0etimeoutSeconds\x18\v \x01(\x05R\x0etimeoutSeconds\x12 \n" +
+	"\vinstruction\x18\f \x01(\tR\vinstruction\x12\x1a\n" +
+	"\btemplate\x18\r \x01(\tR\btemplate\"\xc9\x01\n" +
+	"\x19StartGroundedTrialRequest\x12\x1e\n" +
+	"\x04plan\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80@R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\"\xbe\x01\n" +
+	"\x10GroundedTrialKey\x12\x1d\n" +
+	"\x05runID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12%\n" +
+	"\tcommandID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x127\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12confirmationDigest\x12+\n" +
+	"\fcompareRunID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fcompareRunID\"<\n" +
+	"\x12GroundedTrialClaim\x12\x12\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x12\x12\n" +
+	"\x04refs\x18\x02 \x03(\tR\x04refs\"\xc3\x01\n" +
+	"\x11GroundedTrialPart\x12\x12\n" +
+	"\x04rank\x18\x01 \x01(\rR\x04rank\x12\x14\n" +
+	"\x05alias\x18\x02 \x01(\tR\x05alias\x12\x18\n" +
+	"\adropped\x18\x03 \x01(\tR\adropped\x12\x1e\n" +
+	"\n" +
+	"authorized\x18\x04 \x01(\bR\n" +
+	"authorized\x12\x16\n" +
+	"\x06packed\x18\x05 \x01(\bR\x06packed\x12\x1a\n" +
+	"\baccepted\x18\x06 \x01(\bR\baccepted\x12\x16\n" +
+	"\x06claims\x18\a \x03(\rR\x06claims\"\xd8\x06\n" +
+	"\x13GroundedTrialReport\x12;\n" +
+	"\x06search\x18\x01 \x01(\v2#.api.shared.ai.KnowledgeTrialResultR\x06search\x126\n" +
+	"\x05parts\x18\x02 \x03(\v2 .api.shared.ai.GroundedTrialPartR\x05parts\x12&\n" +
+	"\x0epackedCoverage\x18\x03 \x03(\bR\x0epackedCoverage\x120\n" +
+	"\x13deploymentVersionID\x18\x04 \x01(\tR\x13deploymentVersionID\x12\x16\n" +
+	"\x06egress\x18\x05 \x01(\tR\x06egress\x12\x1e\n" +
+	"\n" +
+	"validation\x18\x06 \x01(\tR\n" +
+	"validation\x12\x1e\n" +
+	"\n" +
+	"claimCount\x18\a \x01(\rR\n" +
+	"claimCount\x12\"\n" +
+	"\fmissingCount\x18\b \x01(\rR\fmissingCount\x12\x1c\n" +
+	"\tcitations\x18\t \x01(\rR\tcitations\x12\x18\n" +
+	"\alocated\x18\n" +
+	" \x01(\rR\alocated\x12\x18\n" +
+	"\ainvalid\x18\v \x01(\rR\ainvalid\x12$\n" +
+	"\relapsedMillis\x18\f \x01(\x03R\relapsedMillis\x12%\n" +
+	"\vinputTokens\x18\r \x01(\x03H\x00R\vinputTokens\x88\x01\x01\x12'\n" +
+	"\foutputTokens\x18\x0e \x01(\x03H\x01R\foutputTokens\x88\x01\x01\x12/\n" +
+	"\x10firstTokenMillis\x18\x0f \x01(\x03H\x02R\x10firstTokenMillis\x88\x01\x01\x12\x16\n" +
+	"\x06source\x18\x10 \x01(\tR\x06source\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\x11 \x01(\tR\n" +
+	"chargeMode\x12)\n" +
+	"\rchargedMicros\x18\x12 \x01(\x03H\x03R\rchargedMicros\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\x13 \x01(\tR\n" +
+	"settlement\x12\x1a\n" +
+	"\bprovider\x18\x14 \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\x15 \x01(\tR\x06regionB\x0e\n" +
+	"\f_inputTokensB\x0f\n" +
+	"\r_outputTokensB\x13\n" +
+	"\x11_firstTokenMillisB\x10\n" +
+	"\x0e_chargedMicros\"\xb4\x05\n" +
+	"\x10GroundedTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
+	"\x06result\x18\x04 \x01(\tR\x06result\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1c\n" +
+	"\tcanCancel\x18\x06 \x01(\bR\tcanCancel\x12\x1a\n" +
+	"\bdelivery\x18\a \x01(\tR\bdelivery\x12&\n" +
+	"\x0esearchDispatch\x18\b \x01(\tR\x0esearchDispatch\x12$\n" +
+	"\rmodelDispatch\x18\t \x01(\tR\rmodelDispatch\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\n" +
+	" \x01(\tR\n" +
+	"settlement\x12:\n" +
+	"\x06report\x18\v \x01(\v2\".api.shared.ai.GroundedTrialReportR\x06report\x129\n" +
+	"\x06claims\x18\f \x03(\v2!.api.shared.ai.GroundedTrialClaimR\x06claims\x12\x18\n" +
+	"\amissing\x18\r \x03(\tR\amissing\x12>\n" +
+	"\bcompared\x18\x0e \x01(\v2\".api.shared.ai.GroundedTrialReportR\bcompared\x12\x1e\n" +
+	"\n" +
+	"comparison\x18\x0f \x01(\tR\n" +
+	"comparison\x12\x1c\n" +
+	"\tmaxMicros\x18\x10 \x01(\x03R\tmaxMicros\x12\x16\n" +
+	"\x06source\x18\x11 \x01(\tR\x06source\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\x12 \x01(\tR\n" +
+	"chargeMode\x12)\n" +
+	"\rchargedMicros\x18\x13 \x01(\x03H\x00R\rchargedMicros\x88\x01\x01B\x10\n" +
 	"\x0e_chargedMicros\"\\\n" +
 	"\x11StartTrialRequest\x12\x1e\n" +
 	"\x04plan\x18\x01 \x01(\tB\n" +
@@ -14774,13 +16996,15 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x06reason\x18\x06 \x01(\tB\a\xbaH\x04r\x02(0R\x06reason\x12\x1d\n" +
 	"\x05runID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12\x1f\n" +
 	"\x06fromAt\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06fromAt\x12!\n" +
-	"\auntilAt\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\auntilAt\"\x8c\x01\n" +
+	"\auntilAt\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\auntilAt\"\x82\x02\n" +
 	"\rListRunsReply\x12-\n" +
 	"\x04data\x18\x01 \x03(\v2\x19.api.shared.ai.RunSummaryR\x04data\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\x128\n" +
-	"\x17canPrepareReadonlyTrial\x18\x03 \x01(\bR\x17canPrepareReadonlyTrial\"0\n" +
+	"\x17canPrepareReadonlyTrial\x18\x03 \x01(\bR\x17canPrepareReadonlyTrial\x12:\n" +
+	"\x18canPrepareKnowledgeTrial\x18\x04 \x01(\bR\x18canPrepareKnowledgeTrial\x128\n" +
+	"\x17canPrepareGroundedTrial\x18\x05 \x01(\bR\x17canPrepareGroundedTrial\"0\n" +
 	"\rGetRunRequest\x12\x1f\n" +
-	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\"\xa4\x05\n" +
+	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\"\xf2\x05\n" +
 	"\n" +
 	"RunSummary\x12\x14\n" +
 	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x12\n" +
@@ -14810,7 +17034,9 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"simulation\x18\x15 \x01(\bR\n" +
 	"simulation\x12\"\n" +
 	"\fcanReadTrial\x18\x16 \x01(\bR\fcanReadTrial\x12$\n" +
-	"\rreadonlyTrial\x18\x17 \x01(\bR\rreadonlyTrial\"t\n" +
+	"\rreadonlyTrial\x18\x17 \x01(\bR\rreadonlyTrial\x12&\n" +
+	"\x0eknowledgeTrial\x18\x18 \x01(\bR\x0eknowledgeTrial\x12$\n" +
+	"\rgroundedTrial\x18\x19 \x01(\bR\rgroundedTrial\"t\n" +
 	"\x10ListStepsRequest\x12\x1f\n" +
 	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\x12\x1e\n" +
 	"\x05after\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x05after\x12\x1f\n" +
@@ -14875,7 +17101,7 @@ func file_shared_ai_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_ai_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_ai_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 166)
+var file_shared_ai_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 186)
 var file_shared_ai_v1_plus_message_proto_goTypes = []any{
 	(*ConfigCatalogRequest)(nil),                   // 0: api.shared.ai.ConfigCatalogRequest
 	(*ConfigOption)(nil),                           // 1: api.shared.ai.ConfigOption
@@ -15020,29 +17246,49 @@ var file_shared_ai_v1_plus_message_proto_goTypes = []any{
 	(*StartReadonlyTrialRequest)(nil),              // 140: api.shared.ai.StartReadonlyTrialRequest
 	(*ReadonlyTrialKey)(nil),                       // 141: api.shared.ai.ReadonlyTrialKey
 	(*ReadonlyTrialRun)(nil),                       // 142: api.shared.ai.ReadonlyTrialRun
-	(*StartTrialRequest)(nil),                      // 143: api.shared.ai.StartTrialRequest
-	(*TrialKey)(nil),                               // 144: api.shared.ai.TrialKey
-	(*TrialStep)(nil),                              // 145: api.shared.ai.TrialStep
-	(*TrialRun)(nil),                               // 146: api.shared.ai.TrialRun
-	(*ComparisonRequest)(nil),                      // 147: api.shared.ai.ComparisonRequest
-	(*TrialComparison)(nil),                        // 148: api.shared.ai.TrialComparison
-	(*SamplePreview)(nil),                          // 149: api.shared.ai.SamplePreview
-	(*AppliedCandidate)(nil),                       // 150: api.shared.ai.AppliedCandidate
-	(*GetMyRunRequest)(nil),                        // 151: api.shared.ai.GetMyRunRequest
-	(*MyRunProgress)(nil),                          // 152: api.shared.ai.MyRunProgress
-	(*ListRunsRequest)(nil),                        // 153: api.shared.ai.ListRunsRequest
-	(*ListRunsReply)(nil),                          // 154: api.shared.ai.ListRunsReply
-	(*GetRunRequest)(nil),                          // 155: api.shared.ai.GetRunRequest
-	(*RunSummary)(nil),                             // 156: api.shared.ai.RunSummary
-	(*ListStepsRequest)(nil),                       // 157: api.shared.ai.ListStepsRequest
-	(*ListStepsReply)(nil),                         // 158: api.shared.ai.ListStepsReply
-	(*RunStep)(nil),                                // 159: api.shared.ai.RunStep
-	(*GetEvidenceRequest)(nil),                     // 160: api.shared.ai.GetEvidenceRequest
-	(*GetEvidenceReply)(nil),                       // 161: api.shared.ai.GetEvidenceReply
-	(*RunEvidenceItem)(nil),                        // 162: api.shared.ai.RunEvidenceItem
-	nil,                                            // 163: api.shared.ai.MyOntologyReference.ParamsEntry
-	nil,                                            // 164: api.shared.ai.TranslateTextRequest.TextsEntry
-	nil,                                            // 165: api.shared.ai.TranslateTextReply.TranslationsEntry
+	(*KnowledgeTrialSpec)(nil),                     // 143: api.shared.ai.KnowledgeTrialSpec
+	(*KnowledgeTrialTarget)(nil),                   // 144: api.shared.ai.KnowledgeTrialTarget
+	(*KnowledgeTrialSample)(nil),                   // 145: api.shared.ai.KnowledgeTrialSample
+	(*KnowledgeTrialPlan)(nil),                     // 146: api.shared.ai.KnowledgeTrialPlan
+	(*StartKnowledgeTrialRequest)(nil),             // 147: api.shared.ai.StartKnowledgeTrialRequest
+	(*KnowledgeTrialKey)(nil),                      // 148: api.shared.ai.KnowledgeTrialKey
+	(*KnowledgeTrialRank)(nil),                     // 149: api.shared.ai.KnowledgeTrialRank
+	(*KnowledgeTrialHit)(nil),                      // 150: api.shared.ai.KnowledgeTrialHit
+	(*KnowledgeTrialIntent)(nil),                   // 151: api.shared.ai.KnowledgeTrialIntent
+	(*KnowledgeTrialCut)(nil),                      // 152: api.shared.ai.KnowledgeTrialCut
+	(*KnowledgeTrialResult)(nil),                   // 153: api.shared.ai.KnowledgeTrialResult
+	(*KnowledgeTrialRun)(nil),                      // 154: api.shared.ai.KnowledgeTrialRun
+	(*GroundedTrialSpec)(nil),                      // 155: api.shared.ai.GroundedTrialSpec
+	(*GroundedTrialPlan)(nil),                      // 156: api.shared.ai.GroundedTrialPlan
+	(*StartGroundedTrialRequest)(nil),              // 157: api.shared.ai.StartGroundedTrialRequest
+	(*GroundedTrialKey)(nil),                       // 158: api.shared.ai.GroundedTrialKey
+	(*GroundedTrialClaim)(nil),                     // 159: api.shared.ai.GroundedTrialClaim
+	(*GroundedTrialPart)(nil),                      // 160: api.shared.ai.GroundedTrialPart
+	(*GroundedTrialReport)(nil),                    // 161: api.shared.ai.GroundedTrialReport
+	(*GroundedTrialRun)(nil),                       // 162: api.shared.ai.GroundedTrialRun
+	(*StartTrialRequest)(nil),                      // 163: api.shared.ai.StartTrialRequest
+	(*TrialKey)(nil),                               // 164: api.shared.ai.TrialKey
+	(*TrialStep)(nil),                              // 165: api.shared.ai.TrialStep
+	(*TrialRun)(nil),                               // 166: api.shared.ai.TrialRun
+	(*ComparisonRequest)(nil),                      // 167: api.shared.ai.ComparisonRequest
+	(*TrialComparison)(nil),                        // 168: api.shared.ai.TrialComparison
+	(*SamplePreview)(nil),                          // 169: api.shared.ai.SamplePreview
+	(*AppliedCandidate)(nil),                       // 170: api.shared.ai.AppliedCandidate
+	(*GetMyRunRequest)(nil),                        // 171: api.shared.ai.GetMyRunRequest
+	(*MyRunProgress)(nil),                          // 172: api.shared.ai.MyRunProgress
+	(*ListRunsRequest)(nil),                        // 173: api.shared.ai.ListRunsRequest
+	(*ListRunsReply)(nil),                          // 174: api.shared.ai.ListRunsReply
+	(*GetRunRequest)(nil),                          // 175: api.shared.ai.GetRunRequest
+	(*RunSummary)(nil),                             // 176: api.shared.ai.RunSummary
+	(*ListStepsRequest)(nil),                       // 177: api.shared.ai.ListStepsRequest
+	(*ListStepsReply)(nil),                         // 178: api.shared.ai.ListStepsReply
+	(*RunStep)(nil),                                // 179: api.shared.ai.RunStep
+	(*GetEvidenceRequest)(nil),                     // 180: api.shared.ai.GetEvidenceRequest
+	(*GetEvidenceReply)(nil),                       // 181: api.shared.ai.GetEvidenceReply
+	(*RunEvidenceItem)(nil),                        // 182: api.shared.ai.RunEvidenceItem
+	nil,                                            // 183: api.shared.ai.MyOntologyReference.ParamsEntry
+	nil,                                            // 184: api.shared.ai.TranslateTextRequest.TextsEntry
+	nil,                                            // 185: api.shared.ai.TranslateTextReply.TranslationsEntry
 }
 var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.ai.ConfigCatalogReply.data:type_name -> api.shared.ai.ConfigOption
@@ -15050,14 +17296,14 @@ var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	12,  // 2: api.shared.ai.ResourcePage.data:type_name -> api.shared.ai.ResourceSummary
 	14,  // 3: api.shared.ai.ConfigSharePage.data:type_name -> api.shared.ai.ConfigShareSummary
 	18,  // 4: api.shared.ai.MyConversationList.data:type_name -> api.shared.ai.MyConversationInfo
-	163, // 5: api.shared.ai.MyOntologyReference.params:type_name -> api.shared.ai.MyOntologyReference.ParamsEntry
+	183, // 5: api.shared.ai.MyOntologyReference.params:type_name -> api.shared.ai.MyOntologyReference.ParamsEntry
 	21,  // 6: api.shared.ai.MyMessageInfo.attachments:type_name -> api.shared.ai.MyMessageAttachment
 	22,  // 7: api.shared.ai.MyMessageInfo.knowledgeReferences:type_name -> api.shared.ai.MyKnowledgeReference
 	23,  // 8: api.shared.ai.MyMessageInfo.artifacts:type_name -> api.shared.ai.MyArtifactSummary
 	25,  // 9: api.shared.ai.MyMessageInfo.ontologyReferences:type_name -> api.shared.ai.MyOntologyReference
 	26,  // 10: api.shared.ai.MyMessageList.data:type_name -> api.shared.ai.MyMessageInfo
-	164, // 11: api.shared.ai.TranslateTextRequest.texts:type_name -> api.shared.ai.TranslateTextRequest.TextsEntry
-	165, // 12: api.shared.ai.TranslateTextReply.translations:type_name -> api.shared.ai.TranslateTextReply.TranslationsEntry
+	184, // 11: api.shared.ai.TranslateTextRequest.texts:type_name -> api.shared.ai.TranslateTextRequest.TextsEntry
+	185, // 12: api.shared.ai.TranslateTextReply.translations:type_name -> api.shared.ai.TranslateTextReply.TranslationsEntry
 	38,  // 13: api.shared.ai.UsageSummaryReply.byScene:type_name -> api.shared.ai.UsageBreakdownItem
 	38,  // 14: api.shared.ai.UsageSummaryReply.bySource:type_name -> api.shared.ai.UsageBreakdownItem
 	38,  // 15: api.shared.ai.UsageSummaryReply.byAgent:type_name -> api.shared.ai.UsageBreakdownItem
@@ -15091,17 +17337,32 @@ var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	124, // 43: api.shared.ai.BoundAnswer.agent:type_name -> api.shared.ai.BoundAgentState
 	130, // 44: api.shared.ai.ListAgentGrantsReply.data:type_name -> api.shared.ai.AgentGrantItem
 	134, // 45: api.shared.ai.ListBoundAgentsReply.data:type_name -> api.shared.ai.BoundAgentOption
-	145, // 46: api.shared.ai.TrialRun.steps:type_name -> api.shared.ai.TrialStep
-	146, // 47: api.shared.ai.TrialComparison.left:type_name -> api.shared.ai.TrialRun
-	146, // 48: api.shared.ai.TrialComparison.right:type_name -> api.shared.ai.TrialRun
-	156, // 49: api.shared.ai.ListRunsReply.data:type_name -> api.shared.ai.RunSummary
-	159, // 50: api.shared.ai.ListStepsReply.data:type_name -> api.shared.ai.RunStep
-	162, // 51: api.shared.ai.GetEvidenceReply.data:type_name -> api.shared.ai.RunEvidenceItem
-	52,  // [52:52] is the sub-list for method output_type
-	52,  // [52:52] is the sub-list for method input_type
-	52,  // [52:52] is the sub-list for extension type_name
-	52,  // [52:52] is the sub-list for extension extendee
-	0,   // [0:52] is the sub-list for field type_name
+	145, // 46: api.shared.ai.KnowledgeTrialTarget.samples:type_name -> api.shared.ai.KnowledgeTrialSample
+	144, // 47: api.shared.ai.KnowledgeTrialPlan.targets:type_name -> api.shared.ai.KnowledgeTrialTarget
+	144, // 48: api.shared.ai.KnowledgeTrialPlan.target:type_name -> api.shared.ai.KnowledgeTrialTarget
+	149, // 49: api.shared.ai.KnowledgeTrialHit.lanes:type_name -> api.shared.ai.KnowledgeTrialRank
+	150, // 50: api.shared.ai.KnowledgeTrialResult.hits:type_name -> api.shared.ai.KnowledgeTrialHit
+	152, // 51: api.shared.ai.KnowledgeTrialResult.cuts:type_name -> api.shared.ai.KnowledgeTrialCut
+	151, // 52: api.shared.ai.KnowledgeTrialResult.intents:type_name -> api.shared.ai.KnowledgeTrialIntent
+	153, // 53: api.shared.ai.KnowledgeTrialRun.report:type_name -> api.shared.ai.KnowledgeTrialResult
+	153, // 54: api.shared.ai.KnowledgeTrialRun.compared:type_name -> api.shared.ai.KnowledgeTrialResult
+	146, // 55: api.shared.ai.GroundedTrialPlan.search:type_name -> api.shared.ai.KnowledgeTrialPlan
+	153, // 56: api.shared.ai.GroundedTrialReport.search:type_name -> api.shared.ai.KnowledgeTrialResult
+	160, // 57: api.shared.ai.GroundedTrialReport.parts:type_name -> api.shared.ai.GroundedTrialPart
+	161, // 58: api.shared.ai.GroundedTrialRun.report:type_name -> api.shared.ai.GroundedTrialReport
+	159, // 59: api.shared.ai.GroundedTrialRun.claims:type_name -> api.shared.ai.GroundedTrialClaim
+	161, // 60: api.shared.ai.GroundedTrialRun.compared:type_name -> api.shared.ai.GroundedTrialReport
+	165, // 61: api.shared.ai.TrialRun.steps:type_name -> api.shared.ai.TrialStep
+	166, // 62: api.shared.ai.TrialComparison.left:type_name -> api.shared.ai.TrialRun
+	166, // 63: api.shared.ai.TrialComparison.right:type_name -> api.shared.ai.TrialRun
+	176, // 64: api.shared.ai.ListRunsReply.data:type_name -> api.shared.ai.RunSummary
+	179, // 65: api.shared.ai.ListStepsReply.data:type_name -> api.shared.ai.RunStep
+	182, // 66: api.shared.ai.GetEvidenceReply.data:type_name -> api.shared.ai.RunEvidenceItem
+	67,  // [67:67] is the sub-list for method output_type
+	67,  // [67:67] is the sub-list for method input_type
+	67,  // [67:67] is the sub-list for extension type_name
+	67,  // [67:67] is the sub-list for extension extendee
+	0,   // [0:67] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_plus_message_proto_init() }
@@ -15117,13 +17378,15 @@ func file_shared_ai_v1_plus_message_proto_init() {
 	file_shared_ai_v1_plus_message_proto_msgTypes[80].OneofWrappers = []any{}
 	file_shared_ai_v1_plus_message_proto_msgTypes[91].OneofWrappers = []any{}
 	file_shared_ai_v1_plus_message_proto_msgTypes[142].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[161].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[162].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_ai_v1_plus_message_proto_rawDesc), len(file_shared_ai_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   166,
+			NumMessages:   186,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

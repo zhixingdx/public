@@ -97,6 +97,8 @@ message CommandResult {
   string sellerBindingID = 15;
   int64 saleRevision = 16;
   repeated SKUView skus = 17;
+  string handoverID = 18;
+  int64 promotionRevision = 19;
 }
 
 // 核准时建立主体，停用和重新核准保留主体编号及修订。
@@ -270,7 +272,7 @@ message ShopGroupPage {
 }
 
 message LocationGrant {
-  string operation = 1 [(buf.validate.field).string = {in: ["location", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve"]}];
+  string operation = 1 [(buf.validate.field).string = {in: ["location", "promotion", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve"]}];
   repeated string locationIDs = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
 }
 
@@ -799,6 +801,48 @@ message DetailAccessibleListingRequest {
   string skuID = 4 [(buf.validate.field).string = {max_bytes: 15}];
 }
 
+// 单车批查只认当前认证的买方。资源租户为买方租户，与唯一的元数据逐项核对。
+message InspectSelectionsRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+  string buyerStaffID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string sellerTenantID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string shopID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  repeated SelectionItem items = 5 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  string buyerMemberID = 6 [(buf.validate.field).string = {max_bytes: 15}];
+  string identityCode = 7 [(buf.validate.field).string = {max_bytes: 63}];
+  string buyerTenantID = 8 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+
+message SelectionItem {
+  string selectionLineID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string listingID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string skuID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int32 quantity = 4 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
+  string deliveryMethod = 5 [(buf.validate.field).string = {in: ["manual_service", "pickup"]}];
+  // 新加购传买方刚查看的发布版。已有选择须另传当时的销售单位、交付粒度及两个摘要。
+  string productVersionID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string salesUnit = 7 [(buf.validate.field).string = {max_len: 16}];
+  string deliveryMode = 8 [(buf.validate.field).string = {in: ["", "whole", "per_unit"]}];
+  string measureRef = 9 [(buf.validate.field).string = {max_bytes: 64}];
+  string referenceScope = 10 [(buf.validate.field).string = {max_bytes: 64}];
+}
+
+message InspectSelectionsReply {
+  int64 checkedAt = 1; // 主库 Unix 秒。每项的销售截止见 current.saleUntil，0 表示未定。
+  repeated InspectedSelection items = 2; // 与请求等长同序，按 selectionLineID 关联。
+}
+
+message InspectedSelection {
+  string selectionLineID = 1;
+  string state = 2; // current、versionChanged、reselect、unavailable。不可用时仅返回前两项。
+  Offer current = 3; // 仅当前可见摘要和条款，无历史价格、网点承诺和原始图片引用。
+  string deliveryMethod = 4;
+  string selectionRevision = 5; // 换版必须与买方刚查看的行修订比对，不能当作正式报价。
+  string measureRef = 6; // 计量意义发生变化必须重新选购。
+  string referenceScope = 7; // 仅购物车服务内部保存，不传给浏览器。
+  bool referenceVisible = 8; // 仅为真时可使用同币种、同销售单位的原参考价。
+}
+
 message ResolveOffersRequest {
   string realm = 1 [(buf.validate.field).string = {max_bytes: 31}];
   string buyerStaffID = 2 [(buf.validate.field).string = {max_bytes: 15}];
@@ -934,10 +978,10 @@ message SetShopGrantRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string staffID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 27, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 28, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
   bool revoke = 6;
-  repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 8}];
+  repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 9}];
   repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 17}];
 }
 
@@ -1013,7 +1057,7 @@ message OperatingScopeRequest {
   string tenantID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string realm = 2 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
   string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  string operation = 4 [(buf.validate.field).string = {in: ["stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve", "serviceStart", "serviceSubmit"]}];
+  string operation = 4 [(buf.validate.field).string = {in: ["promotion", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve", "serviceStart", "serviceSubmit"]}];
   repeated OperatingCandidate candidates = 5 [(buf.validate.field).repeated = {max_items: 100}];
   int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string cursor = 7 [(buf.validate.field).string = {max_bytes: 512}];
@@ -1081,6 +1125,8 @@ message OperatingScopeReply {
   repeated OperatingStockListing listings = 7;
   // 履约按店翻页，限定至多一个候选。仅返回本动作对应的授权，不下发库存与商品明细。
   repeated FulfillmentScope fulfillmentScopes = 8;
+  // 营销仅按店翻页，区分整店授权和指定网点。
+  repeated PromotionScope promotionScopes = 9;
 }
 
 // 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。
@@ -1159,4 +1205,101 @@ message StockSupplyReply {
   // 店或点日常打烊只阻止新确认。原订单保持原店点和原绑定，不凭此字段绕过停用。
   bool temporaryClosed = 13;
   repeated StockSupplyItem lines = 14;
+}
+
+// 营销核价登记及销方切换。员工操作只接受获准的营销工作负载，不直接开放管理路由。
+message PromotionShopCommandRequest {
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string staffID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string shopID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string commandID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string action = 5 [(buf.validate.field).string = {in: ["enable", "prepare", "cancel", "accept", "cleared"]}];
+  int64 expectedRevision = 6;
+  int64 expectedPromotionRevision = 7;
+  string originalBindingID = 8 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  int64 originalBindingRevision = 9;
+  string targetPartyID = 10 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  int64 targetPartyRevision = 11;
+  int64 notBefore = 12;
+  int64 validUntil = 13;
+  string handoverID = 14 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  // 签收或结清决定和本轮承诺清单摘要。仅最终确认时提供。
+  string proofID = 15 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  string commitmentDigest = 16 [(buf.validate.field).string = {max_bytes: 64}];
+  int64 commitmentRevision = 17;
+}
+
+message PromotionHandoverView {
+  string handoverID = 1;
+  string state = 2;
+  string originalBindingID = 3;
+  int64 originalBindingRevision = 4;
+  string originalPartyID = 5;
+  string targetPartyID = 6;
+  int64 targetPartyRevision = 7;
+  int64 notBefore = 8;
+  int64 validUntil = 9;
+  string activatedBindingID = 10;
+  int64 decisionRevision = 11;
+  int64 commitmentRevision = 12;
+}
+
+message PromotionScope {
+  string shopID = 1;
+  string shopName = 2;
+  int64 revision = 3;
+  bool enabled = 4;
+  int64 promotionRevision = 5;
+  bool active = 6;
+  bool temporaryClosed = 7;
+  ShopSellerView seller = 8;
+  bool allLocations = 9;
+  repeated string locationIDs = 10;
+  int64 grantRevision = 11;
+  string pendingID = 12;
+  // 原绑定到期后只能用于处理承诺和发起换绑，不可销售。
+  ShopSellerView lastSeller = 13;
+}
+
+// 一次一个资源租户，按店批量获取启用、销方及待切换事实。选品仅允许获权员工办理。
+message InspectPromotionTargetsRequest {
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string staffID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  repeated string shopIDs = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
+  // 一家店查特定切换号时核对原结果，用于超时确认。
+  string handoverID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  // 员工检查当前店内可用的整款和 SKU，限单店同一种履约方式，可指定网点。
+  string deliveryMethod = 5;
+  string locationID = 6 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
+  repeated string productIDs = 7 [(buf.validate.field).repeated = {max_items: 100, unique: true, items: {string: {pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
+  repeated string skuIDs = 8 [(buf.validate.field).repeated = {max_items: 100, unique: true, items: {string: {pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
+  // 选品界面按店读取候选。locations 只列获准的自提点，listings 只列指定方式的在售规格。
+  string choices = 9 [(buf.validate.field).string = {in: ["", "locations", "listings"]}];
+  int32 pageSize = 10 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 11 [(buf.validate.field).string = {max_bytes: 512}];
+}
+
+message InspectPromotionTargetsReply {
+  string tenantID = 1;
+  string realm = 2;
+  int64 checkedAt = 3;
+  repeated PromotionScope shops = 4;
+  PromotionHandoverView handover = 5;
+  repeated string productIDs = 6;
+  repeated string skuIDs = 7;
+  repeated PromotionListing listings = 8;
+  repeated PromotionLocation locations = 9;
+  string nextCursor = 10;
+}
+
+message PromotionListing {
+  string productID = 1;
+  string title = 2;
+  string skuID = 3;
+  string skuCode = 4;
+}
+
+message PromotionLocation {
+  string locationID = 1;
+  string name = 2;
 }

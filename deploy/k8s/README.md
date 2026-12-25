@@ -18,12 +18,12 @@ AI 和工作室使用双向 TLS 连接 `base-knowledge:10013`，知识服务回�
 
 ## 订阅购买部署检查
 
-1. 先核对各服务目标版本的数据库结构。Shared 交易相关服务保留 `data.noCreateSchema: true`，建表与变更使用独立受控账号。首次切换独立履约时按[交易部署说明](shared/README.md#交易入站策略)隔离新旧写入。[商品目录](shared/README.md#商品目录部署)按空库初始化十六张表，成组切换目录、交易和前端消费者，核对版本订阅快照、销方绑定、整款选版、支付的交易用途和退款审批字段。Helm 不执行数据库变更。
+1. 先核对各服务目标版本的数据库结构。Shared 交易相关服务保留 `data.noCreateSchema: true`，建表与变更使用独立受控账号。首次切换独立履约时按[交易部署说明](shared/README.md#交易入站策略)隔离新旧写入。[商品目录](shared/README.md#商品目录部署)按空库初始化十七张表，成组切换目录、交易和前端消费者，核对版本订阅快照、销方绑定、整款选版、支付的交易用途和退款审批字段。Helm 不执行数据库变更。
 2. 在 [Base](base/README.md#官方店订阅商业入口) 和 [Shared](shared/README.md#官方店订阅购买) 同时配置 `subscriptionPurchase.enabled`。核对官方店与渠道、支付回调域名、业务库、工作流和镜像摘要。各服务的 `existingSecret` 引用保存在环境 values 中。凭据、商户密钥和双向 TLS 证书分别由对应服务的 Secret 提供，换证后重启工作负载。
 3. 按[入站策略交接步骤](shared/README.md#交易入站策略)核对新旧 NetworkPolicy 的实际允许范围。检查 IAM、租户、审计、静态存储、期限校验和商业端口。已有 IAM 按[操作清单](base/examples/README.md)增量授权。套餐、价格、测试账号及订单属于环境数据，不随部署重建。
 4. 安装[独立员工站](web/README.md#独立员工站)，分别以买方、卖方及财务身份验证。检查 Base 和 Shared 的 `tenantValidity.observeOnly`。观察模式只记录结果，正式启用到期拦截需关闭观察模式并复验到期与续费入口。升级预演只能检查配置，真实支付、履约与退款需要另行联验。
 
-在仓库根目录安装好 Helm、Python 3 和 PyYAML 后运行三套 Chart 回归。
+在仓库根目录安装好 Helm、Python 3 和 PyYAML 后运行三套 Chart 回归。Web 测试覆盖 APISIX，需先按锁文件准备网关 Chart 依赖。
 
 ```sh
 for chart in base shared web; do
@@ -98,6 +98,59 @@ kubectl --kubeconfig "$K" -n gateway port-forward service/apisix-admin 9180:9180
 ```
 
 默认镜像由 main 分支的流水线根据 [镜像锁文件](gateway/images.lock) 同步至天翼云，按 linux/amd64 digest 拉取。每次升级镜像需同步更新锁文件和 [Helm values](gateway/values.yaml)。隔离网络可通过 values 指定可达的 `store.image`、`apisix.image.repository` 和 `apisix.image.tag`。使用私有仓时，可在同一命名空间创建只读拉取 Secret，将名称加入 `apisix.global.imagePullSecrets` 字符串列表。设置 `GATEWAY_NAMESPACE` 可更改命名空间。
+
+### 网关日志轮转
+
+[网关配置](gateway/values.yaml)将 HTTP 访问日志写到 `/dev/stdout`，错误日志写到 `/dev/stderr`。四层访问日志默认关闭，开启后也写到 `/dev/stdout`。标准流由节点的 [kubelet 轮转](https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation)。APISIX 的 [log-rotate](https://apisix.apache.org/docs/apisix/plugins/log-rotate/) 只处理日志文件，使用标准流时保持禁用。
+
+升级会继承旧的环境配置，先检查 `apisix.apisix.nginx.logs` 是否覆盖了输出路径。部署后检查实际生效的路径和各网关节点的轮转配置。以下命令使用默认命名空间，需要 `jq` 和读取节点配置的权限。托管集群若限制读取，请在节点池核对。
+
+```bash
+kubectl --kubeconfig "$K" -n gateway get configmap apisix -o jsonpath='{.data.config\.yaml}' |
+  grep -E '^[[:space:]]*(enable_access_log|access_log|error_log):'
+kubectl --kubeconfig "$K" -n gateway get pods -l app.kubernetes.io/name=apisix \
+  -o jsonpath='{range .items[*]}{.spec.nodeName}{"\n"}{end}' | sort -u |
+  while read -r node; do
+    [ -n "$node" ] || continue
+    kubectl --kubeconfig "$K" get --raw "/api/v1/nodes/$node/proxy/configz" |
+      jq --arg node "$node" '.kubeletconfig | {node: $node, containerLogMaxSize, containerLogMaxFiles, containerLogMonitorInterval}'
+  done
+```
+
+kubelet 默认每个容器每份 `10Mi`、最多 5 份。轮转按周期检查，突发流量可能短时超出阈值。按节点上的容器总量预留空间并监控磁盘余量，调整轮转参数需在节点池或 kubelet 配置中完成。
+
+## 长期容量治理
+
+### 节点、工作盘和告警
+
+[Base](base/README.md)、[Shared](shared/README.md) 与 [Web](web/README.md) 为服务设置临时存储请求和上限，文件处理服务另用有上限的磁盘型 `emptyDir`。APISIX 默认请求 256 MiB、上限 4 GiB。升级前渲染含环境覆盖的清单，检查最终 `resources`、临时目录的挂载、节点余量和实际任务峰值。超限可能驱逐整个 Pod，按并发和最大输入预留中间产物、日志和可写层容量。持久卷及外部数据库独立规划。
+
+节点池可参考以下 [kubelet 配置](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/)，核对宿主机文件系统布局、磁盘压力驱逐阈值和节点系统日志轮转。这里的 80% 与 70% 是镜像回收的示例高低水位。Chart 不修改节点配置。
+
+```yaml
+containerLogMaxSize: 10Mi
+containerLogMaxFiles: 5
+imageGCHighThresholdPercent: 80
+imageGCLowThresholdPercent: 70
+```
+
+在现有监控中部署[容量告警规则和通知](observability/README.md#容量监控和通知)，核对节点、PVC、etcd、审计四类数据源和 Alertmanager 的实收通知。独立规则在占用达 75% 和 85% 时分级告警，并预测 7 天和 24 小时内耗尽的风险。验证时检查实际采集目标、缺失指标和故障通知，不能只看 Prometheus 是否运行。默认安装不连接外部告警渠道。
+
+仓库根目录可用下列命令补查[节点和已挂载 PVC 用量](https://kubernetes.io/docs/reference/instrumentation/node-metrics/)，将命名空间替换为实际持有 PVC 的空间。使用已有受信运维身份。`nodes/proxy` [权限范围很广](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/)，不要为巡检给业务账号授予该权限。受限集群在托管监控或存储侧核对。
+
+```sh
+python3 deploy/capacity.py --kubeconfig "$K" --namespace gateway --namespace observability \
+  --namespace audit-collector --namespace openim --history /var/lib/oipivot/cluster-disk.json
+```
+
+巡检独立于 Prometheus，按 70%、80%、85%、90% 依次提醒、告警、严重、紧急。退出码 1 表示告警，2 表示查询失败或覆盖不全，包括空命名空间、未挂载或驱动没有上报容量的 PVC。定期运行及趋势样本说明见[巡检说明](../docker/README.md#容量巡检)。节点 `DiskPressure` 或容量紧急时，先暂停大文件导入与批处理、扩容或迁移，再核对副本、工作队列与重试进度。修改 Chart 中的 PVC 请求不能保证已有卷已扩容，需核实 StorageClass 和文件系统实际大小。
+
+### 持久化组件
+
+- 网关 etcd 每成员默认 10 GiB，已有 1 小时自动压缩。单独检查后端配额、实际文件与有效数据大小、告警和各 PVC 剩余空间。使用上文证书参数将 `endpoint health --cluster` 分别替换为 `endpoint status --cluster -w table`、`alarm list`。若有大量碎片，先核验快照和多数派健康，在维护窗口按[etcd 维护说明](https://etcd.io/docs/v3.7/op-guide/maintenance/)逐成员处理，每步确认恢复后再继续。巡检不会自动压缩、整理或解除告警。
+- [审计 Collector](audit-collector/README.md) 默认使用 20 GiB 卷，队列文件上限 8 GiB，最多 10000 个请求，重试最多 24 小时。监控队列、入队失败、最终投递失败和目标端查回结果。文件未启用自动压缩，积压下降后仍要看 PVC。更换投递目标前确认旧队列排空，保留旧目录供核对。
+- 用[OpenSearch 巡检](opensearch/README.md)核对实际磁盘水位、节点余量和写入阻塞，用[Temporal 巡检](temporal/README.md#只读核对实际保留期)逐个核实业务 Namespace。外接 MySQL 监控数据、binlog、复制延迟和恢复窗口，包括 Temporal 历史库及可见性库。备份与快照使用独立容量预算并定期验证恢复。Redis 单独预留快照及 AOF 重写峰值。
+- [OpenIM](openim/README.md) 分别核对 MongoDB、etcd、Redis 和 Kafka。内置存储模板每卷申请 10 GiB，Kafka 的 512 MiB 按分区计算，需计入分区数量和滚动段。对象存储由桶所有者核对容量、临时前缀、版本及未完成分片，仅对支持的新桶合入[7 天分片规则](../docker/storage-policy.md#支持分片生命周期动作的-s3-新桶)。存量桶仅检查。上述巡检不删除业务记录、历史版本、审计或备份。
 
 ## 用 Go Job 发布网关和应用路由
 

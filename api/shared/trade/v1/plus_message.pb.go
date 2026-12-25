@@ -2710,6 +2710,13 @@ type OrderLineView struct {
 	TermEnd            int64                  `protobuf:"varint,11,opt,name=termEnd,proto3" json:"termEnd,omitempty"`
 	RevokedAt          int64                  `protobuf:"varint,12,opt,name=revokedAt,proto3" json:"revokedAt,omitempty"`
 	SubscriptionCaseID string                 `protobuf:"bytes,13,opt,name=subscriptionCaseID,proto3" json:"subscriptionCaseID,omitempty"`
+	// 订阅首次有权使用的实际时刻。排期登记、回执生成或本地时间越过起点都不能代替。
+	ActivatedAt        int64  `protobuf:"varint,14,opt,name=activatedAt,proto3" json:"activatedAt,omitempty"`
+	TermCheckedAt      int64  `protobuf:"varint,15,opt,name=termCheckedAt,proto3" json:"termCheckedAt,omitempty"`
+	TermStatus         string `protobuf:"bytes,16,opt,name=termStatus,proto3" json:"termStatus,omitempty"`
+	LaterTerm          bool   `protobuf:"varint,17,opt,name=laterTerm,proto3" json:"laterTerm,omitempty"`
+	PendingPurchase    bool   `protobuf:"varint,18,opt,name=pendingPurchase,proto3" json:"pendingPurchase,omitempty"`
+	InterruptedSeconds int64  `protobuf:"varint,19,opt,name=interruptedSeconds,proto3" json:"interruptedSeconds,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -2833,6 +2840,48 @@ func (x *OrderLineView) GetSubscriptionCaseID() string {
 		return x.SubscriptionCaseID
 	}
 	return ""
+}
+
+func (x *OrderLineView) GetActivatedAt() int64 {
+	if x != nil {
+		return x.ActivatedAt
+	}
+	return 0
+}
+
+func (x *OrderLineView) GetTermCheckedAt() int64 {
+	if x != nil {
+		return x.TermCheckedAt
+	}
+	return 0
+}
+
+func (x *OrderLineView) GetTermStatus() string {
+	if x != nil {
+		return x.TermStatus
+	}
+	return ""
+}
+
+func (x *OrderLineView) GetLaterTerm() bool {
+	if x != nil {
+		return x.LaterTerm
+	}
+	return false
+}
+
+func (x *OrderLineView) GetPendingPurchase() bool {
+	if x != nil {
+		return x.PendingPurchase
+	}
+	return false
+}
+
+func (x *OrderLineView) GetInterruptedSeconds() int64 {
+	if x != nil {
+		return x.InterruptedSeconds
+	}
+	return 0
 }
 
 type Activity struct {
@@ -5763,17 +5812,23 @@ func (x *SubscriptionRefundTerms) GetStopAt() int64 {
 }
 
 type SubscriptionRefundPreview struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	StandardAmount int64                  `protobuf:"varint,1,opt,name=standardAmount,proto3" json:"standardAmount,omitempty"`
-	Refundable     int64                  `protobuf:"varint,2,opt,name=refundable,proto3" json:"refundable,omitempty"`
-	StopAt         int64                  `protobuf:"varint,3,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
-	ValidUntil     int64                  `protobuf:"varint,4,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
-	RefundUntil    int64                  `protobuf:"varint,5,opt,name=refundUntil,proto3" json:"refundUntil,omitempty"`
-	TermStart      int64                  `protobuf:"varint,6,opt,name=termStart,proto3" json:"termStart,omitempty"`
-	TermEnd        int64                  `protobuf:"varint,7,opt,name=termEnd,proto3" json:"termEnd,omitempty"`
-	PolicyVersion  string                 `protobuf:"bytes,8,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	StandardAmount     int64                  `protobuf:"varint,1,opt,name=standardAmount,proto3" json:"standardAmount,omitempty"`
+	Refundable         int64                  `protobuf:"varint,2,opt,name=refundable,proto3" json:"refundable,omitempty"`
+	StopAt             int64                  `protobuf:"varint,3,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	ValidUntil         int64                  `protobuf:"varint,4,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	RefundUntil        int64                  `protobuf:"varint,5,opt,name=refundUntil,proto3" json:"refundUntil,omitempty"`
+	TermStart          int64                  `protobuf:"varint,6,opt,name=termStart,proto3" json:"termStart,omitempty"`
+	TermEnd            int64                  `protobuf:"varint,7,opt,name=termEnd,proto3" json:"termEnd,omitempty"`
+	PolicyVersion      string                 `protobuf:"bytes,8,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
+	ActivatedAt        int64                  `protobuf:"varint,9,opt,name=activatedAt,proto3" json:"activatedAt,omitempty"`
+	InterruptedSeconds int64                  `protobuf:"varint,10,opt,name=interruptedSeconds,proto3" json:"interruptedSeconds,omitempty"`
+	UsedSeconds        int64                  `protobuf:"varint,11,opt,name=usedSeconds,proto3" json:"usedSeconds,omitempty"`
+	// 同一来源、服务段、停止秒、权益依据和金额的稳定试算标识。
+	Basis         string `protobuf:"bytes,12,opt,name=basis,proto3" json:"basis,omitempty"`
+	BlockedReason string `protobuf:"bytes,13,opt,name=blockedReason,proto3" json:"blockedReason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SubscriptionRefundPreview) Reset() {
@@ -5862,6 +5917,41 @@ func (x *SubscriptionRefundPreview) GetPolicyVersion() string {
 	return ""
 }
 
+func (x *SubscriptionRefundPreview) GetActivatedAt() int64 {
+	if x != nil {
+		return x.ActivatedAt
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetInterruptedSeconds() int64 {
+	if x != nil {
+		return x.InterruptedSeconds
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetUsedSeconds() int64 {
+	if x != nil {
+		return x.UsedSeconds
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetBasis() string {
+	if x != nil {
+		return x.Basis
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundPreview) GetBlockedReason() string {
+	if x != nil {
+		return x.BlockedReason
+	}
+	return ""
+}
+
 type SubscriptionRefundRequest struct {
 	state                  protoimpl.MessageState   `protogen:"open.v1"`
 	CommandID              string                   `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
@@ -5872,6 +5962,7 @@ type SubscriptionRefundRequest struct {
 	ExpectedStandardAmount int64                    `protobuf:"varint,6,opt,name=expectedStandardAmount,proto3" json:"expectedStandardAmount,omitempty"`
 	EvidenceRef            string                   `protobuf:"bytes,7,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
 	CustomerRef            string                   `protobuf:"bytes,8,opt,name=customerRef,proto3" json:"customerRef,omitempty"`
+	ExpectedBasis          string                   `protobuf:"bytes,9,opt,name=expectedBasis,proto3" json:"expectedBasis,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -5958,6 +6049,13 @@ func (x *SubscriptionRefundRequest) GetEvidenceRef() string {
 func (x *SubscriptionRefundRequest) GetCustomerRef() string {
 	if x != nil {
 		return x.CustomerRef
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundRequest) GetExpectedBasis() string {
+	if x != nil {
+		return x.ExpectedBasis
 	}
 	return ""
 }
@@ -6471,7 +6569,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.trade.OrderSummaryR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xdf\x03\n" +
+	"nextCursor\"\xbf\x05\n" +
 	"\rOrderLineView\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x16\n" +
 	"\x06lineNo\x18\x02 \x01(\x05R\x06lineNo\x12:\n" +
@@ -6488,7 +6586,15 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\x03R\ttermStart\x12\x18\n" +
 	"\atermEnd\x18\v \x01(\x03R\atermEnd\x12\x1c\n" +
 	"\trevokedAt\x18\f \x01(\x03R\trevokedAt\x12.\n" +
-	"\x12subscriptionCaseID\x18\r \x01(\tR\x12subscriptionCaseID\".\n" +
+	"\x12subscriptionCaseID\x18\r \x01(\tR\x12subscriptionCaseID\x12 \n" +
+	"\vactivatedAt\x18\x0e \x01(\x03R\vactivatedAt\x12$\n" +
+	"\rtermCheckedAt\x18\x0f \x01(\x03R\rtermCheckedAt\x12\x1e\n" +
+	"\n" +
+	"termStatus\x18\x10 \x01(\tR\n" +
+	"termStatus\x12\x1c\n" +
+	"\tlaterTerm\x18\x11 \x01(\bR\tlaterTerm\x12(\n" +
+	"\x0fpendingPurchase\x18\x12 \x01(\bR\x0fpendingPurchase\x12.\n" +
+	"\x12interruptedSeconds\x18\x13 \x01(\x03R\x12interruptedSeconds\".\n" +
 	"\bActivity\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
 	"\x02at\x18\x02 \x01(\x03R\x02at\"\xc3\x05\n" +
@@ -6788,7 +6894,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x10expectedRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12;\n" +
 	"\vdisposition\x18\x03 \x01(\tB\x19\xbaH\x16r\x14R\x06revokeR\n" +
 	"compensateR\vdisposition\x12&\n" +
-	"\x06stopAt\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x06stopAt\"\x9b\x02\n" +
+	"\x06stopAt\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x06stopAt\"\xcb\x03\n" +
 	"\x19SubscriptionRefundPreview\x12&\n" +
 	"\x0estandardAmount\x18\x01 \x01(\x03R\x0estandardAmount\x12\x1e\n" +
 	"\n" +
@@ -6801,7 +6907,13 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\vrefundUntil\x18\x05 \x01(\x03R\vrefundUntil\x12\x1c\n" +
 	"\ttermStart\x18\x06 \x01(\x03R\ttermStart\x12\x18\n" +
 	"\atermEnd\x18\a \x01(\x03R\atermEnd\x12$\n" +
-	"\rpolicyVersion\x18\b \x01(\tR\rpolicyVersion\"\xf6\x03\n" +
+	"\rpolicyVersion\x18\b \x01(\tR\rpolicyVersion\x12 \n" +
+	"\vactivatedAt\x18\t \x01(\x03R\vactivatedAt\x12.\n" +
+	"\x12interruptedSeconds\x18\n" +
+	" \x01(\x03R\x12interruptedSeconds\x12 \n" +
+	"\vusedSeconds\x18\v \x01(\x03R\vusedSeconds\x12\x14\n" +
+	"\x05basis\x18\f \x01(\tR\x05basis\x12$\n" +
+	"\rblockedReason\x18\r \x01(\tR\rblockedReason\"\xb3\x04\n" +
 	"\x19SubscriptionRefundRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12G\n" +
 	"\x05terms\x18\x02 \x01(\v2).api.shared.trade.SubscriptionRefundTermsB\x06\xbaH\x03\xc8\x01\x01R\x05terms\x12J\n" +
@@ -6815,7 +6927,8 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x16expectedStandardAmount\x18\x06 \x01(\x03B\r\xbaH\n" +
 	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\x16expectedStandardAmount\x12?\n" +
 	"\vevidenceRef\x18\a \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-zA-Z0-9_-]{0,127}$R\vevidenceRef\x12?\n" +
-	"\vcustomerRef\x18\b \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-zA-Z0-9_-]{0,127}$R\vcustomerRef\"\xd1\x02\n" +
+	"\vcustomerRef\x18\b \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-zA-Z0-9_-]{0,127}$R\vcustomerRef\x12;\n" +
+	"\rexpectedBasis\x18\t \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\rexpectedBasis\"\xd1\x02\n" +
 	"$ConfirmSubscriptionAdjustmentRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x125\n" +
 	"\vafterSaleID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\x123\n" +

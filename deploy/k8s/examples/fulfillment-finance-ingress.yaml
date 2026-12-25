@@ -1,0 +1,17 @@
+# 按实际命名空间和两个实例替换。独立财务读取仅另开 10118，不能替代证书、方法和接收租户授权。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-fulfillment-from-finance
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/instance: shop, app.kubernetes.io/name: shared-fulfillment}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: dev-shared}
+          podSelector:
+            matchLabels: {app.kubernetes.io/instance: books, app.kubernetes.io/name: shared-finance}
+      ports: [{protocol: TCP, port: 10118}]
