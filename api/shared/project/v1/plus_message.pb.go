@@ -296,11 +296,12 @@ type ProjectCommand struct {
 	OccurredAt             int64                  `protobuf:"varint,40,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
 	RequiresHandover       bool                   `protobuf:"varint,41,opt,name=requiresHandover,proto3" json:"requiresHandover,omitempty"`
 	Health                 string                 `protobuf:"bytes,42,opt,name=health,proto3" json:"health,omitempty"`
-	AiRunID                string                 `protobuf:"bytes,43,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
-	Identity               string                 `protobuf:"bytes,44,opt,name=identity,proto3" json:"identity,omitempty"`
-	PartnerID              string                 `protobuf:"bytes,45,opt,name=partnerID,proto3" json:"partnerID,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// 采纳时只认项目来源记录，不接受平台运行号。
+	ProjectRunID  string `protobuf:"bytes,43,opt,name=projectRunID,proto3" json:"projectRunID,omitempty"`
+	Identity      string `protobuf:"bytes,44,opt,name=identity,proto3" json:"identity,omitempty"`
+	PartnerID     string `protobuf:"bytes,45,opt,name=partnerID,proto3" json:"partnerID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ProjectCommand) Reset() {
@@ -655,9 +656,9 @@ func (x *ProjectCommand) GetHealth() string {
 	return ""
 }
 
-func (x *ProjectCommand) GetAiRunID() string {
+func (x *ProjectCommand) GetProjectRunID() string {
 	if x != nil {
-		return x.AiRunID
+		return x.ProjectRunID
 	}
 	return ""
 }
@@ -1390,53 +1391,54 @@ func (x *ProjectItem) GetAllowedActions() []string {
 }
 
 type ProjectView struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID          string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	Title             string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Goal              string                 `protobuf:"bytes,4,opt,name=goal,proto3" json:"goal,omitempty"`
-	Text              string                 `protobuf:"bytes,5,opt,name=text,proto3" json:"text,omitempty"`
-	Criteria          string                 `protobuf:"bytes,6,opt,name=criteria,proto3" json:"criteria,omitempty"`
-	Scope             string                 `protobuf:"bytes,7,opt,name=scope,proto3" json:"scope,omitempty"`
-	Mode              string                 `protobuf:"bytes,8,opt,name=mode,proto3" json:"mode,omitempty"`
-	Status            string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
-	OwnerID           string                 `protobuf:"bytes,10,opt,name=ownerID,proto3" json:"ownerID,omitempty"`
-	MyID              string                 `protobuf:"bytes,11,opt,name=myID,proto3" json:"myID,omitempty"`
-	MyRole            string                 `protobuf:"bytes,12,opt,name=myRole,proto3" json:"myRole,omitempty"`
-	Timezone          string                 `protobuf:"bytes,13,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	StartsAt          int64                  `protobuf:"varint,14,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
-	DueAt             int64                  `protobuf:"varint,15,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
-	Cycle             int64                  `protobuf:"varint,16,opt,name=cycle,proto3" json:"cycle,omitempty"`
-	Revision          int64                  `protobuf:"varint,17,opt,name=revision,proto3" json:"revision,omitempty"`
-	Archived          bool                   `protobuf:"varint,18,opt,name=archived,proto3" json:"archived,omitempty"`
-	Participants      []*ParticipantView     `protobuf:"bytes,19,rep,name=participants,proto3" json:"participants,omitempty"`
-	Invitations       []*ProjectItem         `protobuf:"bytes,20,rep,name=invitations,proto3" json:"invitations,omitempty"`
-	Phases            []*ProjectItem         `protobuf:"bytes,21,rep,name=phases,proto3" json:"phases,omitempty"`
-	WorkItems         []*ProjectItem         `protobuf:"bytes,22,rep,name=workItems,proto3" json:"workItems,omitempty"`
-	Dependencies      []*ProjectItem         `protobuf:"bytes,23,rep,name=dependencies,proto3" json:"dependencies,omitempty"`
-	Deliverables      []*ProjectItem         `protobuf:"bytes,24,rep,name=deliverables,proto3" json:"deliverables,omitempty"`
-	Rounds            []*ProjectItem         `protobuf:"bytes,25,rep,name=rounds,proto3" json:"rounds,omitempty"`
-	Milestones        []*ProjectItem         `protobuf:"bytes,26,rep,name=milestones,proto3" json:"milestones,omitempty"`
-	Concerns          []*ProjectItem         `protobuf:"bytes,27,rep,name=concerns,proto3" json:"concerns,omitempty"`
-	Records           []*ProjectItem         `protobuf:"bytes,28,rep,name=records,proto3" json:"records,omitempty"`
-	Attachments       []*ProjectItem         `protobuf:"bytes,29,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	Partners          []*ProjectItem         `protobuf:"bytes,30,rep,name=partners,proto3" json:"partners,omitempty"`
-	Grants            []*ProjectItem         `protobuf:"bytes,31,rep,name=grants,proto3" json:"grants,omitempty"`
-	Releases          []*ProjectItem         `protobuf:"bytes,32,rep,name=releases,proto3" json:"releases,omitempty"`
-	Activities        []*ProjectItem         `protobuf:"bytes,33,rep,name=activities,proto3" json:"activities,omitempty"`
-	Gaps              []string               `protobuf:"bytes,34,rep,name=gaps,proto3" json:"gaps,omitempty"`
-	FocusID           string                 `protobuf:"bytes,35,opt,name=focusID,proto3" json:"focusID,omitempty"`
-	Action            string                 `protobuf:"bytes,36,opt,name=action,proto3" json:"action,omitempty"`
-	Partial           bool                   `protobuf:"varint,37,opt,name=partial,proto3" json:"partial,omitempty"`
-	AiEnabled         bool                   `protobuf:"varint,38,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
-	DiscussionEnabled bool                   `protobuf:"varint,39,opt,name=discussionEnabled,proto3" json:"discussionEnabled,omitempty"`
-	Health            string                 `protobuf:"bytes,40,opt,name=health,proto3" json:"health,omitempty"`
-	Result            string                 `protobuf:"bytes,41,opt,name=result,proto3" json:"result,omitempty"`
-	Handovers         []*ProjectItem         `protobuf:"bytes,42,rep,name=handovers,proto3" json:"handovers,omitempty"`
-	Deliveries        []*ProjectItem         `protobuf:"bytes,43,rep,name=deliveries,proto3" json:"deliveries,omitempty"`
-	AllowedActions    []string               `protobuf:"bytes,44,rep,name=allowedActions,proto3" json:"allowedActions,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                          protoimpl.MessageState `protogen:"open.v1"`
+	Id                             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID                       string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Title                          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Goal                           string                 `protobuf:"bytes,4,opt,name=goal,proto3" json:"goal,omitempty"`
+	Text                           string                 `protobuf:"bytes,5,opt,name=text,proto3" json:"text,omitempty"`
+	Criteria                       string                 `protobuf:"bytes,6,opt,name=criteria,proto3" json:"criteria,omitempty"`
+	Scope                          string                 `protobuf:"bytes,7,opt,name=scope,proto3" json:"scope,omitempty"`
+	Mode                           string                 `protobuf:"bytes,8,opt,name=mode,proto3" json:"mode,omitempty"`
+	Status                         string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
+	OwnerID                        string                 `protobuf:"bytes,10,opt,name=ownerID,proto3" json:"ownerID,omitempty"`
+	MyID                           string                 `protobuf:"bytes,11,opt,name=myID,proto3" json:"myID,omitempty"`
+	MyRole                         string                 `protobuf:"bytes,12,opt,name=myRole,proto3" json:"myRole,omitempty"`
+	Timezone                       string                 `protobuf:"bytes,13,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	StartsAt                       int64                  `protobuf:"varint,14,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
+	DueAt                          int64                  `protobuf:"varint,15,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	Cycle                          int64                  `protobuf:"varint,16,opt,name=cycle,proto3" json:"cycle,omitempty"`
+	Revision                       int64                  `protobuf:"varint,17,opt,name=revision,proto3" json:"revision,omitempty"`
+	Archived                       bool                   `protobuf:"varint,18,opt,name=archived,proto3" json:"archived,omitempty"`
+	Participants                   []*ParticipantView     `protobuf:"bytes,19,rep,name=participants,proto3" json:"participants,omitempty"`
+	Invitations                    []*ProjectItem         `protobuf:"bytes,20,rep,name=invitations,proto3" json:"invitations,omitempty"`
+	Phases                         []*ProjectItem         `protobuf:"bytes,21,rep,name=phases,proto3" json:"phases,omitempty"`
+	WorkItems                      []*ProjectItem         `protobuf:"bytes,22,rep,name=workItems,proto3" json:"workItems,omitempty"`
+	Dependencies                   []*ProjectItem         `protobuf:"bytes,23,rep,name=dependencies,proto3" json:"dependencies,omitempty"`
+	Deliverables                   []*ProjectItem         `protobuf:"bytes,24,rep,name=deliverables,proto3" json:"deliverables,omitempty"`
+	Rounds                         []*ProjectItem         `protobuf:"bytes,25,rep,name=rounds,proto3" json:"rounds,omitempty"`
+	Milestones                     []*ProjectItem         `protobuf:"bytes,26,rep,name=milestones,proto3" json:"milestones,omitempty"`
+	Concerns                       []*ProjectItem         `protobuf:"bytes,27,rep,name=concerns,proto3" json:"concerns,omitempty"`
+	Records                        []*ProjectItem         `protobuf:"bytes,28,rep,name=records,proto3" json:"records,omitempty"`
+	Attachments                    []*ProjectItem         `protobuf:"bytes,29,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	Partners                       []*ProjectItem         `protobuf:"bytes,30,rep,name=partners,proto3" json:"partners,omitempty"`
+	Grants                         []*ProjectItem         `protobuf:"bytes,31,rep,name=grants,proto3" json:"grants,omitempty"`
+	Releases                       []*ProjectItem         `protobuf:"bytes,32,rep,name=releases,proto3" json:"releases,omitempty"`
+	Activities                     []*ProjectItem         `protobuf:"bytes,33,rep,name=activities,proto3" json:"activities,omitempty"`
+	Gaps                           []string               `protobuf:"bytes,34,rep,name=gaps,proto3" json:"gaps,omitempty"`
+	FocusID                        string                 `protobuf:"bytes,35,opt,name=focusID,proto3" json:"focusID,omitempty"`
+	Action                         string                 `protobuf:"bytes,36,opt,name=action,proto3" json:"action,omitempty"`
+	Partial                        bool                   `protobuf:"varint,37,opt,name=partial,proto3" json:"partial,omitempty"`
+	AiEnabled                      bool                   `protobuf:"varint,38,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
+	DiscussionEnabled              bool                   `protobuf:"varint,39,opt,name=discussionEnabled,proto3" json:"discussionEnabled,omitempty"`
+	Health                         string                 `protobuf:"bytes,40,opt,name=health,proto3" json:"health,omitempty"`
+	Result                         string                 `protobuf:"bytes,41,opt,name=result,proto3" json:"result,omitempty"`
+	Handovers                      []*ProjectItem         `protobuf:"bytes,42,rep,name=handovers,proto3" json:"handovers,omitempty"`
+	Deliveries                     []*ProjectItem         `protobuf:"bytes,43,rep,name=deliveries,proto3" json:"deliveries,omitempty"`
+	AllowedActions                 []string               `protobuf:"bytes,44,rep,name=allowedActions,proto3" json:"allowedActions,omitempty"`
+	DraftProgressUnavailableReason string                 `protobuf:"bytes,45,opt,name=draftProgressUnavailableReason,proto3" json:"draftProgressUnavailableReason,omitempty"`
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
 }
 
 func (x *ProjectView) Reset() {
@@ -1777,6 +1779,13 @@ func (x *ProjectView) GetAllowedActions() []string {
 	return nil
 }
 
+func (x *ProjectView) GetDraftProgressUnavailableReason() string {
+	if x != nil {
+		return x.DraftProgressUnavailableReason
+	}
+	return ""
+}
+
 type ProjectList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*ProjectView         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -2111,7 +2120,8 @@ type Suggestion struct {
 	Data          []*ProjectItem         `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
 	SelectedIDs   []string               `protobuf:"bytes,3,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
 	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	RunID         string                 `protobuf:"bytes,5,opt,name=runID,proto3" json:"runID,omitempty"`
+	ProjectRunID  string                 `protobuf:"bytes,5,opt,name=projectRunID,proto3" json:"projectRunID,omitempty"`
+	AiRunID       string                 `protobuf:"bytes,10,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2202,11 +2212,211 @@ func (x *Suggestion) GetRevision() int64 {
 	return 0
 }
 
-func (x *Suggestion) GetRunID() string {
+func (x *Suggestion) GetProjectRunID() string {
 	if x != nil {
-		return x.RunID
+		return x.ProjectRunID
 	}
 	return ""
+}
+
+func (x *Suggestion) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+// 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。
+type GetAgentRunOutcomeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Action        string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	CommandID     string                 `protobuf:"bytes,4,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	BusinessID    string                 `protobuf:"bytes,5,opt,name=businessID,proto3" json:"businessID,omitempty"`
+	ActorType     string                 `protobuf:"bytes,6,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	ActorID       string                 `protobuf:"bytes,7,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	IdentityCode  string                 `protobuf:"bytes,8,opt,name=identityCode,proto3" json:"identityCode,omitempty"`
+	AiRunID       string                 `protobuf:"bytes,9,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAgentRunOutcomeRequest) Reset() {
+	*x = GetAgentRunOutcomeRequest{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAgentRunOutcomeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAgentRunOutcomeRequest) ProtoMessage() {}
+
+func (x *GetAgentRunOutcomeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAgentRunOutcomeRequest.ProtoReflect.Descriptor instead.
+func (*GetAgentRunOutcomeRequest) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetAgentRunOutcomeRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetBusinessID() string {
+	if x != nil {
+		return x.BusinessID
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetIdentityCode() string {
+	if x != nil {
+		return x.IdentityCode
+	}
+	return ""
+}
+
+func (x *GetAgentRunOutcomeRequest) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+type AgentRunOutcome struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectRunID  string                 `protobuf:"bytes,1,opt,name=projectRunID,proto3" json:"projectRunID,omitempty"`
+	AiRunID       string                 `protobuf:"bytes,2,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	Revision      int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	ObservedAt    int64                  `protobuf:"varint,6,opt,name=observedAt,proto3" json:"observedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentRunOutcome) Reset() {
+	*x = AgentRunOutcome{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentRunOutcome) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentRunOutcome) ProtoMessage() {}
+
+func (x *AgentRunOutcome) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentRunOutcome.ProtoReflect.Descriptor instead.
+func (*AgentRunOutcome) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *AgentRunOutcome) GetProjectRunID() string {
+	if x != nil {
+		return x.ProjectRunID
+	}
+	return ""
+}
+
+func (x *AgentRunOutcome) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+func (x *AgentRunOutcome) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AgentRunOutcome) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *AgentRunOutcome) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AgentRunOutcome) GetObservedAt() int64 {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return 0
 }
 
 var File_shared_project_v1_plus_message_proto protoreflect.FileDescriptor
@@ -2237,7 +2447,7 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\vselectedIDs\x18\v \x03(\tB)\xbaH&\x92\x01#\x10d\x18\x01\"\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\vselectedIDs\x12$\n" +
 	"\bfileName\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bfileName\x12*\n" +
 	"\tsizeBytes\x18\r \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x802(\x00R\tsizeBytes\x12)\n" +
-	"\vcontentType\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x7fR\vcontentType\"\xfa\x11\n" +
+	"\vcontentType\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x7fR\vcontentType\"\x84\x12\n" +
 	"\x0eProjectCommand\x121\n" +
 	"\x0fprogressGrantID\x18. \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fprogressGrantID\x12=\n" +
 	"\x15progressGrantRevision\x18/ \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15progressGrantRevision\x12?\n" +
@@ -2293,8 +2503,8 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"occurredAt\x18( \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"occurredAt\x12*\n" +
 	"\x10requiresHandover\x18) \x01(\bR\x10requiresHandover\x12\x1f\n" +
-	"\x06health\x18* \x01(\tB\a\xbaH\x04r\x02(?R\x06health\x12;\n" +
-	"\aaiRunID\x18+ \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\aaiRunID\x12#\n" +
+	"\x06health\x18* \x01(\tB\a\xbaH\x04r\x02(?R\x06health\x12E\n" +
+	"\fprojectRunID\x18+ \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\fprojectRunID\x12#\n" +
 	"\bidentity\x18, \x01(\tB\a\xbaH\x04r\x02(?R\bidentity\x12?\n" +
 	"\tpartnerID\x18- \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tpartnerID\"\xae\x01\n" +
 	"\fActionResult\x12\x1c\n" +
@@ -2379,7 +2589,7 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\fprojectTitle\x18% \x01(\tR\fprojectTitle\x12,\n" +
 	"\x11discussionEnabled\x18& \x01(\bR\x11discussionEnabled\x12\x1a\n" +
 	"\bsourceID\x18' \x01(\tR\bsourceID\x12&\n" +
-	"\x0eallowedActions\x18( \x03(\tR\x0eallowedActions\"\xf2\r\n" +
+	"\x0eallowedActions\x18( \x03(\tR\x0eallowedActions\"\xba\x0e\n" +
 	"\vProjectView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x14\n" +
@@ -2431,7 +2641,8 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"deliveries\x18+ \x03(\v2\x1f.api.shared.project.ProjectItemR\n" +
 	"deliveries\x12&\n" +
-	"\x0eallowedActions\x18, \x03(\tR\x0eallowedActions\"\x8f\x01\n" +
+	"\x0eallowedActions\x18, \x03(\tR\x0eallowedActions\x12F\n" +
+	"\x1edraftProgressUnavailableReason\x18- \x01(\tR\x1edraftProgressUnavailableReason\"\x8f\x01\n" +
 	"\vProjectList\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.project.ProjectViewR\x04data\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x125\n" +
@@ -2458,7 +2669,7 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\x0eallowedSources\x18\x05 \x03(\tR\x0eallowedSources\"d\n" +
 	"\x17ListProgressAgentsReply\x125\n" +
 	"\x04data\x18\x01 \x03(\v2!.api.shared.project.ProgressAgentR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\x91\x02\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xb9\x02\n" +
 	"\n" +
 	"Suggestion\x12\x16\n" +
 	"\x06source\x18\x06 \x01(\tR\x06source\x12\x1a\n" +
@@ -2468,8 +2679,32 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\x04text\x18\x01 \x01(\tR\x04text\x123\n" +
 	"\x04data\x18\x02 \x03(\v2\x1f.api.shared.project.ProjectItemR\x04data\x12 \n" +
 	"\vselectedIDs\x18\x03 \x03(\tR\vselectedIDs\x12\x1a\n" +
-	"\brevision\x18\x04 \x01(\x03R\brevision\x12\x14\n" +
-	"\x05runID\x18\x05 \x01(\tR\x05runIDBQ\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12\"\n" +
+	"\fprojectRunID\x18\x05 \x01(\tR\fprojectRunID\x12\x18\n" +
+	"\aaiRunID\x18\n" +
+	" \x01(\tR\aaiRunID\"\xc4\x03\n" +
+	"\x19GetAgentRunOutcomeRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x1f\n" +
+	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x12E\n" +
+	"\x06action\x18\x03 \x01(\tB-\xbaH*r(R\vpreviewPlanR\rdraftProgressR\n" +
+	"askProjectR\x06action\x12B\n" +
+	"\tcommandID\x18\x04 \x01(\tB$\xbaH!r\x1f2\x1d^project-[A-Za-z0-9_-]{1,15}$R\tcommandID\x12)\n" +
+	"\n" +
+	"businessID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"businessID\x122\n" +
+	"\tactorType\x18\x06 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\tactorType\x12#\n" +
+	"\aactorID\x18\a \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aactorID\x12+\n" +
+	"\fidentityCode\x18\b \x01(\tB\a\xbaH\x04r\x02(?R\fidentityCode\x12#\n" +
+	"\aaiRunID\x18\t \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aaiRunID\"\xbb\x01\n" +
+	"\x0fAgentRunOutcome\x12\"\n" +
+	"\fprojectRunID\x18\x01 \x01(\tR\fprojectRunID\x12\x18\n" +
+	"\aaiRunID\x18\x02 \x01(\tR\aaiRunID\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x1e\n" +
+	"\n" +
+	"observedAt\x18\x06 \x01(\x03R\n" +
+	"observedAtBQ\n" +
 	"\x12api.shared.projectP\x01Z9github.com/zhixingdx/public/api/shared/project/v1;projectb\x06proto3"
 
 var (
@@ -2484,23 +2719,25 @@ func file_shared_project_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_project_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_shared_project_v1_plus_message_proto_goTypes = []any{
-	(*Account)(nil),                 // 0: api.shared.project.Account
-	(*ProjectQuery)(nil),            // 1: api.shared.project.ProjectQuery
-	(*ProjectCommand)(nil),          // 2: api.shared.project.ProjectCommand
-	(*ActionResult)(nil),            // 3: api.shared.project.ActionResult
-	(*SettingView)(nil),             // 4: api.shared.project.SettingView
-	(*ParticipantView)(nil),         // 5: api.shared.project.ParticipantView
-	(*ProjectItem)(nil),             // 6: api.shared.project.ProjectItem
-	(*ProjectView)(nil),             // 7: api.shared.project.ProjectView
-	(*ProjectList)(nil),             // 8: api.shared.project.ProjectList
-	(*FileTicket)(nil),              // 9: api.shared.project.FileTicket
-	(*CommentList)(nil),             // 10: api.shared.project.CommentList
-	(*ProgressAgent)(nil),           // 11: api.shared.project.ProgressAgent
-	(*ListProgressAgentsReply)(nil), // 12: api.shared.project.ListProgressAgentsReply
-	(*Suggestion)(nil),              // 13: api.shared.project.Suggestion
-	nil,                             // 14: api.shared.project.FileTicket.HeadersEntry
+	(*Account)(nil),                   // 0: api.shared.project.Account
+	(*ProjectQuery)(nil),              // 1: api.shared.project.ProjectQuery
+	(*ProjectCommand)(nil),            // 2: api.shared.project.ProjectCommand
+	(*ActionResult)(nil),              // 3: api.shared.project.ActionResult
+	(*SettingView)(nil),               // 4: api.shared.project.SettingView
+	(*ParticipantView)(nil),           // 5: api.shared.project.ParticipantView
+	(*ProjectItem)(nil),               // 6: api.shared.project.ProjectItem
+	(*ProjectView)(nil),               // 7: api.shared.project.ProjectView
+	(*ProjectList)(nil),               // 8: api.shared.project.ProjectList
+	(*FileTicket)(nil),                // 9: api.shared.project.FileTicket
+	(*CommentList)(nil),               // 10: api.shared.project.CommentList
+	(*ProgressAgent)(nil),             // 11: api.shared.project.ProgressAgent
+	(*ListProgressAgentsReply)(nil),   // 12: api.shared.project.ListProgressAgentsReply
+	(*Suggestion)(nil),                // 13: api.shared.project.Suggestion
+	(*GetAgentRunOutcomeRequest)(nil), // 14: api.shared.project.GetAgentRunOutcomeRequest
+	(*AgentRunOutcome)(nil),           // 15: api.shared.project.AgentRunOutcome
+	nil,                               // 16: api.shared.project.FileTicket.HeadersEntry
 }
 var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.project.ProjectCommand.account:type_name -> api.shared.project.Account
@@ -2526,7 +2763,7 @@ var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
 	6,  // 20: api.shared.project.ProjectView.deliveries:type_name -> api.shared.project.ProjectItem
 	7,  // 21: api.shared.project.ProjectList.data:type_name -> api.shared.project.ProjectView
 	6,  // 22: api.shared.project.ProjectList.items:type_name -> api.shared.project.ProjectItem
-	14, // 23: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
+	16, // 23: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
 	6,  // 24: api.shared.project.CommentList.data:type_name -> api.shared.project.ProjectItem
 	11, // 25: api.shared.project.ListProgressAgentsReply.data:type_name -> api.shared.project.ProgressAgent
 	6,  // 26: api.shared.project.Suggestion.data:type_name -> api.shared.project.ProjectItem
@@ -2548,7 +2785,7 @@ func file_shared_project_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_project_v1_plus_message_proto_rawDesc), len(file_shared_project_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

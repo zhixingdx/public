@@ -145,6 +145,11 @@ payment:
       - finance/refunds/review
       - finance/stats
       - finance/subscriptions
+      - merchant/bill/confirm
+      - merchant/bill/get
+      - merchant/bill/list
+      - merchant/bill/precheck
+      - merchant/bill/upload
       - merchant/grant/detail
       - merchant/grant/set
       - orders/detail

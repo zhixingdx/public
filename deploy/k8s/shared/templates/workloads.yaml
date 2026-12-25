@@ -7,16 +7,25 @@
 {{- if not (kindIs "bool" $managed) }}{{ fail "commerce.enabled 必须是布尔值" }}{{ end }}
 {{- $localTrade := and (.Values.services.trade | default dict).enabled (.Values.services.fulfillment | default dict).enabled }}
 {{- $commerce := or $managed .Values.subscriptionPurchase.enabled $localTrade }}
+{{- /* 只在本次发布同时启用两端且项目未显式关闭 AI 时装配正反向通道。 */}}
+{{- $projectAI := and (.Values.services.project | default dict).enabled (.Values.services.ai | default dict).enabled (ne (dig "config" "services" "shared-ai" "auto" .Values.services.project) "") }}
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
 {{- range $key, $item := .Values.services }}
 {{- $spec := required (printf "未知 shared 服务 %s" $key) (index $catalog $key) }}
 {{- if $item.enabled }}
 {{- $name := printf "shared-%s" $key }}
+{{- $peerName := get (dict "project" "shared-ai" "ai" "shared-project") $key }}
+{{- $projectPeer := and $projectAI $peerName }}
+{{- $ports := deepCopy $spec.ports }}
+{{- if and (not $projectAI) (eq $key "ai") }}
+{{- $_ := unset $ports "project" }}
+{{- end }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
 {{- $requireMTLS := or $spec.requireGrpcMTLS (and $commerce (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
+{{- if and (not $projectAI) (eq $dep $peerName) }}{{ continue }}{{ end }}
 {{- if and (eq $key "payment") (eq $dep "shared-catalog") (not $commerce) }}{{ continue }}{{ end }}
 {{- $namespace := ternary $.Release.Namespace $base (hasPrefix "shared-" $dep) }}
 {{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $namespace $.Values.clusterDomain $port) }}
@@ -94,6 +103,19 @@
 {{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $base $.Values.clusterDomain) $.Values.subscriptionAddress) }}
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
+{{- if $projectPeer }}
+{{- $extra := $merged.extra | default dict }}
+{{- $server := dict "certFile" "/run/service-secret/project-ai.crt" "keyFile" "/run/service-secret/project-ai.key" "clientCAFile" "/run/service-secret/project-ai-ca.crt" }}
+{{- $client := dict "certFile" $server.certFile "keyFile" $server.keyFile "caFile" $server.clientCAFile "serverName" $peerName }}
+{{- if eq $key "project" }}
+{{- $_ := set $merged.server "grpc" (mustMergeOverwrite ($merged.server.grpc | default dict) (dict "mtls" $server)) }}
+{{- $_ := set $extra "aiTLS" $client }}
+{{- else }}
+{{- $_ := set $extra "projectServer" (dict "addr" (printf "0.0.0.0:%v" $ports.project) "mtls" $server) }}
+{{- $_ := set $extra "projectTLS" $client }}
+{{- end }}
+{{- $_ := set $merged "extra" $extra }}
+{{- end }}
 {{- if has $key (list "ai" "studio") }}
 {{- $extra := $merged.extra | default dict }}
 {{- $tls := dict "certFile" "/run/service-secret/knowledge.crt" "keyFile" "/run/service-secret/knowledge.key" "caFile" "/run/service-secret/knowledge-ca.crt" "serverName" "base-knowledge" }}
@@ -160,7 +182,7 @@ metadata: {name: {{ $name }}}
 spec:
   selector: {{ $labels | toJson }}
   ports:
-    {{- range $role, $port := $spec.ports }}
+    {{- range $role, $port := $ports }}
     - {name: {{ $role }}, port: {{ $port }}, targetPort: {{ $role }}}
     {{- end }}
 ---
@@ -197,7 +219,7 @@ spec:
             {{- end }}
           {{- end }}
           ports:
-            {{- range $role, $port := $spec.ports }}
+            {{- range $role, $port := $ports }}
             - {name: {{ $role }}, containerPort: {{ $port }}}
             {{- end }}
           startupProbe: {tcpSocket: {port: grpc}, periodSeconds: 3, failureThreshold: 80}
@@ -209,14 +231,14 @@ spec:
       volumes:
         - {name: config, configMap: {name: {{ $name }}-config}}
         - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
-{{- if eq $key "ai" }}
+{{- if or (eq $key "ai") $projectPeer }}
 {{- /* 只限制入站。探针由节点发起，OTLP 由服务推送。网关与内部调用方不共享端口。 */}}
 {{- $gatewayPods := dig "podLabels" (dict "app.kubernetes.io/name" "apisix" "app.kubernetes.io/instance" "gateway") $.Values.gateway }}
 {{- if or (not (kindIs "map" $gatewayPods)) (empty $gatewayPods) }}{{ fail "gateway.podLabels 必须是非空的网关 Pod 标签映射" }}{{ end }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
-metadata: {name: shared-ai-ingress}
+metadata: {name: {{ $name }}-ingress}
 spec:
   podSelector: {matchLabels: {{ $labels | toJson }}}
   policyTypes: [Ingress]
@@ -229,6 +251,7 @@ spec:
       ports:
         - {protocol: TCP, port: {{ $spec.ports.manage }}}
         - {protocol: TCP, port: {{ $spec.ports.portal }}}
+    {{- if eq $key "ai" }}
     - from:
         - namespaceSelector:
             matchLabels: {kubernetes.io/metadata.name: {{ $.Release.Namespace | quote }}}
@@ -236,6 +259,15 @@ spec:
             matchExpressions:
               - {key: app.kubernetes.io/name, operator: In, values: {{ $spec.grpcClients | toJson }}}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+    {{- end }}
+    {{- if $projectPeer }}
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $.Release.Name | quote }}
+              app.kubernetes.io/name: {{ $peerName }}
+      ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
+    {{- end }}
 {{- end }}
 {{- if or (eq $key "fulfillment") (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---

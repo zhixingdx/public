@@ -71,6 +71,42 @@ def create_minimal_core_material(root):
 
 
 class WorkflowTLSMaterialTest(unittest.TestCase):
+    def test_project_ai_mutual_identity_and_run_field_key(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            create_minimal_core_material(root)
+            services = ("shared-ai", "shared-project")
+            INIT_LOCAL.initialize_extended(root, services)
+            INIT_LOCAL.prepare_model_tls(root)
+            check_material(root, True, services)
+            fields = root / "extended/shared-ai/fields.json"
+            original = fields.read_bytes()
+            keys = json.loads(original)
+            self.assertNotEqual(keys["encryption"][keys["active"]], keys["index"])
+            with self.assertRaises(FileExistsError):
+                INIT_LOCAL.create_field_keys(fields)
+            tls = root / "project-ai-tls"
+            ca = tls / "shared-ai/ca.pem"
+            self.assertNotEqual(ca.read_bytes(), (root / "model-client-tls/ca.pem").read_bytes())
+            compose = Path(__file__).with_name("compose.yaml").read_text()
+            self.assertIn("/extended/shared-ai/fields.json:/run/secrets/ai-run-fields.json:ro", compose)
+            for peer in services:
+                folder = tls / peer
+                self.assertEqual((folder / "ca.pem").read_bytes(), ca.read_bytes())
+                san = subprocess.check_output(["openssl", "x509", "-in", folder / "cert.pem", "-noout",
+                                               "-ext", "subjectAltName"], text=True)
+                self.assertIn(f"DNS:{peer}", san)
+                self.assertIn(f"URI:spiffe://oipivot.local/service/{peer}", san)
+                for purpose in ("sslserver", "sslclient"):
+                    subprocess.check_output(["openssl", "verify", "-purpose", purpose, "-CAfile", ca, folder / "cert.pem"])
+                self.assertIn(f"/project-ai-tls/{peer}:/project-ai-tls:ro", compose)
+            self.assertNotEqual((tls / "shared-ai/key.pem").read_bytes(), (tls / "shared-project/key.pem").read_bytes())
+            INIT_LOCAL.initialize_extended(root, services)
+            self.assertEqual(fields.read_bytes(), original)
+            fields.unlink()
+            with self.assertRaisesRegex(SystemExit, "extended/shared-ai/fields.json"):
+                check_material(root, True, services)
+
     def test_local_workload_keys_are_isolated_and_reused(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -353,6 +389,7 @@ class LocalServiceConfigTest(unittest.TestCase):
                 path(service).parent.mkdir(parents=True)
                 path(service).write_text(json.dumps({"extra": {}, "data": {"secret": "fixture"}}))
             path("im").write_text(json.dumps({"extra": {"notifyCallers": ["previous"]}}))
+            path("shared-ai").write_text(json.dumps({"extra": {"boundCallers": ["previous", "shared-project"]}}))
             path("shared-project").write_text(json.dumps({"extra": {"processOwner": "school"}, "services": {"shared-approval": "custom:10106"}}))
             INIT_LOCAL.enable_project_dependencies(root)
             first = {s: path(s).read_bytes() for s in names}
@@ -365,7 +402,7 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertEqual(json.loads(first["shared-member"])["data"], {"secret": "fixture"})
             self.assertNotIn("allowedMemberIDCallers", json.loads(first["shared-member"])["extra"])
             self.assertNotIn("memberDispatchTenants", json.loads(first["shared-task"])["extra"])
-            self.assertIn("shared-project", json.loads(first["shared-ai"])["extra"]["boundCallers"])
+            self.assertEqual(json.loads(first["shared-ai"])["extra"]["boundCallers"], ["previous"])
             path("shared-ai").write_text("extra: {}")
             with self.assertRaises(SystemExit):
                 INIT_LOCAL.enable_project_dependencies(root)
@@ -390,7 +427,18 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertNotIn("processOwner", config("shared-project")["extra"])
             self.assertEqual(config("shared-project")["extra"]["fileInternalOrigin"], "http://object-store:9000")
             self.assertEqual(config("shared-project")["services"]["shared-task"], "shared-task:10107")
-            self.assertEqual(config("shared-ai")["extra"]["boundCallers"], ["shared-studio", "shared-operations", "shared-project"])
+            ai = config("shared-ai")
+            project = config("shared-project")
+            self.assertEqual(ai["extra"]["boundCallers"], ["shared-studio", "shared-operations"])
+            self.assertEqual(ai["extra"]["runFieldKeyFile"], "/run/secrets/ai-run-fields.json")
+            self.assertEqual(ai["extra"]["projectServer"]["addr"], "0.0.0.0:15105")
+            self.assertEqual(ai["services"]["shared-project"], "shared-project:10115")
+            self.assertEqual(project["services"]["shared-ai"], "shared-ai:15105")
+            for server, client, peer in [(ai["extra"]["projectServer"], project["extra"]["aiTLS"], "shared-ai"),
+                                         (project["server"]["grpc"], ai["extra"]["projectTLS"], "shared-project")]:
+                self.assertEqual(client["serverName"], peer)
+                self.assertEqual(server["mtls"]["clientCAFile"], "/project-ai-tls/ca.pem")
+                self.assertEqual(client["caFile"], "/project-ai-tls/ca.pem")
             self.assertEqual(config("shared-approval")["extra"]["officialTenantID"], "10000")
             self.assertNotIn("processOwner", config("shared-elearning")["extra"])
             self.assertNotIn("processOwner", config("shared-assessment")["extra"])

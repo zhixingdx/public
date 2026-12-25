@@ -25,7 +25,7 @@ var File_shared_project_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_project_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/project/v1/plus_portal_service.proto\x12\x12api.shared.project\x1a\x1cgoogle/api/annotations.proto\x1a$shared/project/v1/plus_message.proto2\xbeJ\n" +
+	"+shared/project/v1/plus_portal_service.proto\x12\x12api.shared.project\x1a\x1cgoogle/api/annotations.proto\x1a$shared/project/v1/plus_message.proto2\xadI\n" +
 	"\x17SharedProjectPortalPlus\x12\x91\x01\n" +
 	"\x0eListMyProjects\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.ProjectList\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/project/portal/project/listMyProjects\x12\x93\x01\n" +
 	"\x0fListInvitations\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.ProjectList\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/project/portal/project/listInvitations\x12\x9f\x01\n" +
@@ -90,8 +90,7 @@ const file_shared_project_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x12DownloadAttachment\x12 .api.shared.project.ProjectQuery\x1a\x1e.api.shared.project.FileTicket\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/project/portal/project/downloadAttachment\x12\x8c\x01\n" +
 	"\fUploadTicket\x12 .api.shared.project.ProjectQuery\x1a\x1e.api.shared.project.FileTicket\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/project/portal/project/uploadTicket\x12\x8d\x01\n" +
 	"\fListComments\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.CommentList\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/project/portal/project/listComments\x12\x8a\x01\n" +
-	"\vPreviewPlan\x12 .api.shared.project.ProjectQuery\x1a\x1e.api.shared.project.Suggestion\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/project/portal/project/previewPlan\x12\x8e\x01\n" +
-	"\rDraftProgress\x12 .api.shared.project.ProjectQuery\x1a\x1e.api.shared.project.Suggestion\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/project/portal/project/draftProgress\x12\x88\x01\n" +
+	"\vPreviewPlan\x12 .api.shared.project.ProjectQuery\x1a\x1e.api.shared.project.Suggestion\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/project/portal/project/previewPlan\x12\x88\x01\n" +
 	"\n" +
 	"AskProject\x12 .api.shared.project.ProjectQuery\x1a\x1e.api.shared.project.Suggestion\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/project/portal/project/askProjectBQ\n" +
 	"\x12api.shared.projectP\x01Z9github.com/zhixingdx/public/api/shared/project/v1;projectb\x06proto3"
@@ -169,73 +168,71 @@ var file_shared_project_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 58: api.shared.project.SharedProjectPortalPlus.UploadTicket:input_type -> api.shared.project.ProjectQuery
 	0,  // 59: api.shared.project.SharedProjectPortalPlus.ListComments:input_type -> api.shared.project.ProjectQuery
 	0,  // 60: api.shared.project.SharedProjectPortalPlus.PreviewPlan:input_type -> api.shared.project.ProjectQuery
-	0,  // 61: api.shared.project.SharedProjectPortalPlus.DraftProgress:input_type -> api.shared.project.ProjectQuery
-	0,  // 62: api.shared.project.SharedProjectPortalPlus.AskProject:input_type -> api.shared.project.ProjectQuery
-	2,  // 63: api.shared.project.SharedProjectPortalPlus.ListMyProjects:output_type -> api.shared.project.ProjectList
-	2,  // 64: api.shared.project.SharedProjectPortalPlus.ListInvitations:output_type -> api.shared.project.ProjectList
-	2,  // 65: api.shared.project.SharedProjectPortalPlus.ListPublishedReleases:output_type -> api.shared.project.ProjectList
-	3,  // 66: api.shared.project.SharedProjectPortalPlus.DetailMyProject:output_type -> api.shared.project.ProjectView
-	3,  // 67: api.shared.project.SharedProjectPortalPlus.ResolveProjectDuty:output_type -> api.shared.project.ProjectView
-	3,  // 68: api.shared.project.SharedProjectPortalPlus.CheckClosure:output_type -> api.shared.project.ProjectView
-	4,  // 69: api.shared.project.SharedProjectPortalPlus.Capabilities:output_type -> api.shared.project.SettingView
-	5,  // 70: api.shared.project.SharedProjectPortalPlus.CreateProject:output_type -> api.shared.project.ActionResult
-	5,  // 71: api.shared.project.SharedProjectPortalPlus.OfferRelease:output_type -> api.shared.project.ActionResult
-	5,  // 72: api.shared.project.SharedProjectPortalPlus.CancelOffer:output_type -> api.shared.project.ActionResult
-	5,  // 73: api.shared.project.SharedProjectPortalPlus.UpdateProject:output_type -> api.shared.project.ActionResult
-	5,  // 74: api.shared.project.SharedProjectPortalPlus.StartProject:output_type -> api.shared.project.ActionResult
-	5,  // 75: api.shared.project.SharedProjectPortalPlus.PauseProject:output_type -> api.shared.project.ActionResult
-	5,  // 76: api.shared.project.SharedProjectPortalPlus.ResumeProject:output_type -> api.shared.project.ActionResult
-	5,  // 77: api.shared.project.SharedProjectPortalPlus.CloseProject:output_type -> api.shared.project.ActionResult
-	5,  // 78: api.shared.project.SharedProjectPortalPlus.TerminateProject:output_type -> api.shared.project.ActionResult
-	5,  // 79: api.shared.project.SharedProjectPortalPlus.ReopenProject:output_type -> api.shared.project.ActionResult
-	5,  // 80: api.shared.project.SharedProjectPortalPlus.ArchiveProject:output_type -> api.shared.project.ActionResult
-	5,  // 81: api.shared.project.SharedProjectPortalPlus.InviteParticipant:output_type -> api.shared.project.ActionResult
-	5,  // 82: api.shared.project.SharedProjectPortalPlus.ApplyToJoin:output_type -> api.shared.project.ActionResult
-	5,  // 83: api.shared.project.SharedProjectPortalPlus.AcceptInvitation:output_type -> api.shared.project.ActionResult
-	5,  // 84: api.shared.project.SharedProjectPortalPlus.DeclineInvitation:output_type -> api.shared.project.ActionResult
-	5,  // 85: api.shared.project.SharedProjectPortalPlus.CancelInvitation:output_type -> api.shared.project.ActionResult
-	5,  // 86: api.shared.project.SharedProjectPortalPlus.ChangeRole:output_type -> api.shared.project.ActionResult
-	5,  // 87: api.shared.project.SharedProjectPortalPlus.RevokeParticipant:output_type -> api.shared.project.ActionResult
-	5,  // 88: api.shared.project.SharedProjectPortalPlus.TransferOwner:output_type -> api.shared.project.ActionResult
-	5,  // 89: api.shared.project.SharedProjectPortalPlus.CreateWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 90: api.shared.project.SharedProjectPortalPlus.AssignWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 91: api.shared.project.SharedProjectPortalPlus.StartWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 92: api.shared.project.SharedProjectPortalPlus.BlockWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 93: api.shared.project.SharedProjectPortalPlus.CompleteWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 94: api.shared.project.SharedProjectPortalPlus.CancelWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 95: api.shared.project.SharedProjectPortalPlus.ReopenWorkItem:output_type -> api.shared.project.ActionResult
-	5,  // 96: api.shared.project.SharedProjectPortalPlus.BindDependency:output_type -> api.shared.project.ActionResult
-	5,  // 97: api.shared.project.SharedProjectPortalPlus.UnbindDependency:output_type -> api.shared.project.ActionResult
-	5,  // 98: api.shared.project.SharedProjectPortalPlus.CreatePhase:output_type -> api.shared.project.ActionResult
-	5,  // 99: api.shared.project.SharedProjectPortalPlus.StartPhase:output_type -> api.shared.project.ActionResult
-	5,  // 100: api.shared.project.SharedProjectPortalPlus.FinishPhase:output_type -> api.shared.project.ActionResult
-	5,  // 101: api.shared.project.SharedProjectPortalPlus.PlanMilestone:output_type -> api.shared.project.ActionResult
-	5,  // 102: api.shared.project.SharedProjectPortalPlus.RecordMilestone:output_type -> api.shared.project.ActionResult
-	5,  // 103: api.shared.project.SharedProjectPortalPlus.CancelMilestone:output_type -> api.shared.project.ActionResult
-	5,  // 104: api.shared.project.SharedProjectPortalPlus.CreateDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 105: api.shared.project.SharedProjectPortalPlus.UpdateDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 106: api.shared.project.SharedProjectPortalPlus.LinkTaskToDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 107: api.shared.project.SharedProjectPortalPlus.SubmitDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 108: api.shared.project.SharedProjectPortalPlus.WithdrawSubmission:output_type -> api.shared.project.ActionResult
-	5,  // 109: api.shared.project.SharedProjectPortalPlus.DecideDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 110: api.shared.project.SharedProjectPortalPlus.ConfirmSelfManagedDelivery:output_type -> api.shared.project.ActionResult
-	5,  // 111: api.shared.project.SharedProjectPortalPlus.ReopenDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 112: api.shared.project.SharedProjectPortalPlus.CancelDeliverable:output_type -> api.shared.project.ActionResult
-	5,  // 113: api.shared.project.SharedProjectPortalPlus.RecordHandover:output_type -> api.shared.project.ActionResult
-	5,  // 114: api.shared.project.SharedProjectPortalPlus.ReportConcern:output_type -> api.shared.project.ActionResult
-	5,  // 115: api.shared.project.SharedProjectPortalPlus.UpdateConcern:output_type -> api.shared.project.ActionResult
-	5,  // 116: api.shared.project.SharedProjectPortalPlus.RecordProgress:output_type -> api.shared.project.ActionResult
-	5,  // 117: api.shared.project.SharedProjectPortalPlus.AttachFile:output_type -> api.shared.project.ActionResult
-	5,  // 118: api.shared.project.SharedProjectPortalPlus.EnableDiscussion:output_type -> api.shared.project.ActionResult
-	5,  // 119: api.shared.project.SharedProjectPortalPlus.PostComment:output_type -> api.shared.project.ActionResult
-	6,  // 120: api.shared.project.SharedProjectPortalPlus.DownloadAttachment:output_type -> api.shared.project.FileTicket
-	6,  // 121: api.shared.project.SharedProjectPortalPlus.UploadTicket:output_type -> api.shared.project.FileTicket
-	7,  // 122: api.shared.project.SharedProjectPortalPlus.ListComments:output_type -> api.shared.project.CommentList
-	8,  // 123: api.shared.project.SharedProjectPortalPlus.PreviewPlan:output_type -> api.shared.project.Suggestion
-	8,  // 124: api.shared.project.SharedProjectPortalPlus.DraftProgress:output_type -> api.shared.project.Suggestion
-	8,  // 125: api.shared.project.SharedProjectPortalPlus.AskProject:output_type -> api.shared.project.Suggestion
-	63, // [63:126] is the sub-list for method output_type
-	0,  // [0:63] is the sub-list for method input_type
+	0,  // 61: api.shared.project.SharedProjectPortalPlus.AskProject:input_type -> api.shared.project.ProjectQuery
+	2,  // 62: api.shared.project.SharedProjectPortalPlus.ListMyProjects:output_type -> api.shared.project.ProjectList
+	2,  // 63: api.shared.project.SharedProjectPortalPlus.ListInvitations:output_type -> api.shared.project.ProjectList
+	2,  // 64: api.shared.project.SharedProjectPortalPlus.ListPublishedReleases:output_type -> api.shared.project.ProjectList
+	3,  // 65: api.shared.project.SharedProjectPortalPlus.DetailMyProject:output_type -> api.shared.project.ProjectView
+	3,  // 66: api.shared.project.SharedProjectPortalPlus.ResolveProjectDuty:output_type -> api.shared.project.ProjectView
+	3,  // 67: api.shared.project.SharedProjectPortalPlus.CheckClosure:output_type -> api.shared.project.ProjectView
+	4,  // 68: api.shared.project.SharedProjectPortalPlus.Capabilities:output_type -> api.shared.project.SettingView
+	5,  // 69: api.shared.project.SharedProjectPortalPlus.CreateProject:output_type -> api.shared.project.ActionResult
+	5,  // 70: api.shared.project.SharedProjectPortalPlus.OfferRelease:output_type -> api.shared.project.ActionResult
+	5,  // 71: api.shared.project.SharedProjectPortalPlus.CancelOffer:output_type -> api.shared.project.ActionResult
+	5,  // 72: api.shared.project.SharedProjectPortalPlus.UpdateProject:output_type -> api.shared.project.ActionResult
+	5,  // 73: api.shared.project.SharedProjectPortalPlus.StartProject:output_type -> api.shared.project.ActionResult
+	5,  // 74: api.shared.project.SharedProjectPortalPlus.PauseProject:output_type -> api.shared.project.ActionResult
+	5,  // 75: api.shared.project.SharedProjectPortalPlus.ResumeProject:output_type -> api.shared.project.ActionResult
+	5,  // 76: api.shared.project.SharedProjectPortalPlus.CloseProject:output_type -> api.shared.project.ActionResult
+	5,  // 77: api.shared.project.SharedProjectPortalPlus.TerminateProject:output_type -> api.shared.project.ActionResult
+	5,  // 78: api.shared.project.SharedProjectPortalPlus.ReopenProject:output_type -> api.shared.project.ActionResult
+	5,  // 79: api.shared.project.SharedProjectPortalPlus.ArchiveProject:output_type -> api.shared.project.ActionResult
+	5,  // 80: api.shared.project.SharedProjectPortalPlus.InviteParticipant:output_type -> api.shared.project.ActionResult
+	5,  // 81: api.shared.project.SharedProjectPortalPlus.ApplyToJoin:output_type -> api.shared.project.ActionResult
+	5,  // 82: api.shared.project.SharedProjectPortalPlus.AcceptInvitation:output_type -> api.shared.project.ActionResult
+	5,  // 83: api.shared.project.SharedProjectPortalPlus.DeclineInvitation:output_type -> api.shared.project.ActionResult
+	5,  // 84: api.shared.project.SharedProjectPortalPlus.CancelInvitation:output_type -> api.shared.project.ActionResult
+	5,  // 85: api.shared.project.SharedProjectPortalPlus.ChangeRole:output_type -> api.shared.project.ActionResult
+	5,  // 86: api.shared.project.SharedProjectPortalPlus.RevokeParticipant:output_type -> api.shared.project.ActionResult
+	5,  // 87: api.shared.project.SharedProjectPortalPlus.TransferOwner:output_type -> api.shared.project.ActionResult
+	5,  // 88: api.shared.project.SharedProjectPortalPlus.CreateWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 89: api.shared.project.SharedProjectPortalPlus.AssignWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 90: api.shared.project.SharedProjectPortalPlus.StartWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 91: api.shared.project.SharedProjectPortalPlus.BlockWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 92: api.shared.project.SharedProjectPortalPlus.CompleteWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 93: api.shared.project.SharedProjectPortalPlus.CancelWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 94: api.shared.project.SharedProjectPortalPlus.ReopenWorkItem:output_type -> api.shared.project.ActionResult
+	5,  // 95: api.shared.project.SharedProjectPortalPlus.BindDependency:output_type -> api.shared.project.ActionResult
+	5,  // 96: api.shared.project.SharedProjectPortalPlus.UnbindDependency:output_type -> api.shared.project.ActionResult
+	5,  // 97: api.shared.project.SharedProjectPortalPlus.CreatePhase:output_type -> api.shared.project.ActionResult
+	5,  // 98: api.shared.project.SharedProjectPortalPlus.StartPhase:output_type -> api.shared.project.ActionResult
+	5,  // 99: api.shared.project.SharedProjectPortalPlus.FinishPhase:output_type -> api.shared.project.ActionResult
+	5,  // 100: api.shared.project.SharedProjectPortalPlus.PlanMilestone:output_type -> api.shared.project.ActionResult
+	5,  // 101: api.shared.project.SharedProjectPortalPlus.RecordMilestone:output_type -> api.shared.project.ActionResult
+	5,  // 102: api.shared.project.SharedProjectPortalPlus.CancelMilestone:output_type -> api.shared.project.ActionResult
+	5,  // 103: api.shared.project.SharedProjectPortalPlus.CreateDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 104: api.shared.project.SharedProjectPortalPlus.UpdateDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 105: api.shared.project.SharedProjectPortalPlus.LinkTaskToDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 106: api.shared.project.SharedProjectPortalPlus.SubmitDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 107: api.shared.project.SharedProjectPortalPlus.WithdrawSubmission:output_type -> api.shared.project.ActionResult
+	5,  // 108: api.shared.project.SharedProjectPortalPlus.DecideDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 109: api.shared.project.SharedProjectPortalPlus.ConfirmSelfManagedDelivery:output_type -> api.shared.project.ActionResult
+	5,  // 110: api.shared.project.SharedProjectPortalPlus.ReopenDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 111: api.shared.project.SharedProjectPortalPlus.CancelDeliverable:output_type -> api.shared.project.ActionResult
+	5,  // 112: api.shared.project.SharedProjectPortalPlus.RecordHandover:output_type -> api.shared.project.ActionResult
+	5,  // 113: api.shared.project.SharedProjectPortalPlus.ReportConcern:output_type -> api.shared.project.ActionResult
+	5,  // 114: api.shared.project.SharedProjectPortalPlus.UpdateConcern:output_type -> api.shared.project.ActionResult
+	5,  // 115: api.shared.project.SharedProjectPortalPlus.RecordProgress:output_type -> api.shared.project.ActionResult
+	5,  // 116: api.shared.project.SharedProjectPortalPlus.AttachFile:output_type -> api.shared.project.ActionResult
+	5,  // 117: api.shared.project.SharedProjectPortalPlus.EnableDiscussion:output_type -> api.shared.project.ActionResult
+	5,  // 118: api.shared.project.SharedProjectPortalPlus.PostComment:output_type -> api.shared.project.ActionResult
+	6,  // 119: api.shared.project.SharedProjectPortalPlus.DownloadAttachment:output_type -> api.shared.project.FileTicket
+	6,  // 120: api.shared.project.SharedProjectPortalPlus.UploadTicket:output_type -> api.shared.project.FileTicket
+	7,  // 121: api.shared.project.SharedProjectPortalPlus.ListComments:output_type -> api.shared.project.CommentList
+	8,  // 122: api.shared.project.SharedProjectPortalPlus.PreviewPlan:output_type -> api.shared.project.Suggestion
+	8,  // 123: api.shared.project.SharedProjectPortalPlus.AskProject:output_type -> api.shared.project.Suggestion
+	62, // [62:124] is the sub-list for method output_type
+	0,  // [0:62] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

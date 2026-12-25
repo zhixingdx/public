@@ -118,4 +118,8 @@ services:
   ai:
     enabled: false
     image: "" # 使用已拆分员工 Manage 与成员 Portal 的 AI 镜像
-    config: {}
+    # 运行字段密钥单独保存在本服务的运行时 Secret。计费调用须显式设置每轮微点上限。
+    config:
+      extra:
+        runFieldKeyFile: /run/service-secret/run-fields.json
+        runBudget: {maxMicros: 0}

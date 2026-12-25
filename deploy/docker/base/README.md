@@ -36,6 +36,8 @@ deploy/docker/base/start.sh all
 
 本机同时启动 `base-model` 和 `shared-ai`。按[模型服务配置顺序](../../../backend/base/model/README.md#配置与开放顺序)登记受信端点与凭据范围，发布并启用连接、模型、部署与点价，核对消费单位的可用范围和点数。Compose 为 `shared-ai` 到 `base-model:10021`、模型服务到 `base-subscription:15011` 分别挂载双向 TLS 材料。单位管理员可在模型配置页按用途预览并发布路由。发布 Agent 版本时选择允许来源，可按用途路由或指定部署版本。
 
+首次部署为 AI 运行记录生成独立的 `.local/extended/shared-ai/fields.json`，只读挂载到 `extra.runFieldKeyFile` 指向的 `/run/secrets/ai-run-fields.json`。密钥与运行库一起备份，丢失时停止启动，禁止用新密钥覆盖。验收使用空库和独立目录。计费调用需在 `.local/extended/shared-ai/config.yaml` 的 `extra.runBudget.maxMicros` 中显式设置整轮微点上限。缺省为 0，仅允许平台试用、自配和零价调用。
+
 工作室问答只允许显式批准的平台部署。先在 `.local/extended/shared-ai/config.yaml` 的 `extra.boundCallers` 和 `.local/extended/knowledge/config.yaml` 的 `extra.runtimeCallers` 中核对 `shared-studio` 授权。在 `shared-ai` 的 `extra.studioDeploymentVersions` 列出获批的**部署版本 ID**。将 Agent 的 `deploymentVersionID` 指向其中一个版本，`allowedSources` 仅选择 `PLATFORM`，发布并启用后再绑定到工作室。用已获权资料验证 [shared-studio / askStudio](../../../backend/shared/ai/internal/biz/bound.go)。更换部署版本时同步核对名单和 Agent 版本。
 
 扩展部署在 `.local/knowledge-tls` 为知识、工作流、AI 和工作室分别生成证书，容器仅挂载自己的目录。AI 和工作室经双向 TLS 访问 `base-knowledge:10013`。知识服务按需调用 `shared-studio:10208` 取件，通过 `base-workflow:14010` 解析和启动 `platform/knowledge-index`。工作流原有普通及审批监听保持独立。
@@ -107,7 +109,7 @@ extra:
 
 ## 项目协作
 
-新环境在本地初始化时生成 `.local/extended/shared-project/config.yaml` 和独立数据库账号。员工通过租户网关访问 11115，成员通过本站网关访问 12115。10115 只供内网探测。启动项目前先升级任务服务，确保识别项目来源。以下命令在仓库根执行。
+新环境在本地初始化时生成 `.local/extended/shared-project/config.yaml` 和独立数据库账号。员工通过租户网关访问 11115，成员通过本站网关访问 12115。10115 供内网探测和 AI 对项目原单的核验。启动项目前先升级任务服务，确保识别项目来源。以下命令在仓库根执行。
 
 ```sh
 # 已有脚本生成的本地环境可显式补齐项目所需调用方和审批配置
@@ -115,7 +117,9 @@ OIPIVOT_ENABLE_PROJECT=1 python3 deploy/docker/base/init-local.py
 deploy/docker/tenant-web/start.sh shared-project shared-task base-im shared-approval shared-comment base-model shared-ai
 ```
 
-启用补齐时移除项目服务过期的 `extra.processOwner`，保留其余配置和密钥。自定义 YAML 需手工合并。升级统一审批时使用独立新库，旧版审批与新版来源服务分开运行。若已启动的容器挂载旧文件，须重建该容器以读取新配置。检查 `shared-member.extra.allowedMemberValidationCallers`、`base-im.extra.notifyCallers`、`shared-ai.extra.boundCallers` 含 `shared-project`。授权只用于成员有效性核验、同单位员工通知和受控智能体调用。启用项目助手需核对单位开关、模型供给及使用权限。起草进展还须显式选择资料允许来源。使用官方 Agent 时，选择该消费单位获授权的发布版本并核对授权修订号。未启用的可选依赖从项目配置的 `services` 中移除，保留 IAM、租户、成员和审计。成员清单按任务服务 `memberTenants` 开放。
+启用补齐时移除项目服务过期的 `extra.processOwner`，配置项目双向认证并移除普通 AI 端口对项目的授权。自定义 YAML 需手工合并。升级统一审批时使用独立新库，旧版审批与新版来源服务分开运行。若已启动的容器挂载旧文件，须重建该容器以读取新配置。检查 `shared-member.extra.allowedMemberValidationCallers`、`base-im.extra.notifyCallers` 含 `shared-project`，授权只用于成员有效性核验和同单位员工通知。
+
+项目通过 `extra.aiTLS` 连接 `shared-ai:15105` 的 `extra.projectServer`，AI 通过 `extra.projectTLS` 连接 `shared-project:10115` 的 `server.grpc`。两端从 `.local/project-ai-tls/<服务名>` 分别只读挂载自己的证书、私钥和公开信任根。不要将 `shared-project` 加入普通 10105 的 `extra.boundCallers`。启用项目助手需核对单位开关、模型供给及使用权限。起草进展还须显式选择资料允许来源。使用官方 Agent 时，选择该消费单位获授权的发布版本并核对授权修订号。未启用的可选依赖从项目配置的 `services` 中移除，保留 IAM、租户、成员和审计。成员清单按任务服务 `memberTenants` 开放。
 
 成员站按[域名网关部署说明](../../../frontend/project/member-web/README.md)挂载。启动后用 [seed-menus.sh](../tenant-web/seed-menus.sh) 核对菜单与操作登记。管理员按职责分配项目管理、工作台及具体操作权限。成员自建由单位另行开启。成果发布使用 `shared-project:releasePublish`，由办理租户引用和发布相应流程版本与表单，启用本地绑定，给独立审核员工分配 `r:project-release-approver`，核对[审批角色和流程](../../../backend/shared/approval/README.md)。
 

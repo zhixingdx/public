@@ -106,6 +106,80 @@ message MultiChannelRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message ChannelBillImportDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ChannelBillImportMultiReply {
+  repeated ChannelBillImportDetailReply data = 1;
+}
+
+message ChannelBillImportListReply {
+  // 数据
+  repeated ChannelBillImportDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneChannelBillImportRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiChannelBillImportRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ChannelBillLineDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ChannelBillLineMultiReply {
+  repeated ChannelBillLineDetailReply data = 1;
+}
+
+message ChannelBillLineListReply {
+  // 数据
+  repeated ChannelBillLineDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneChannelBillLineRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiChannelBillLineRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message DifferenceDetailReply {
   // ID
   string id = 1;

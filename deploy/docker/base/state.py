@@ -3,6 +3,7 @@ import base64
 import json
 import os
 import re
+import secrets
 import stat
 from pathlib import Path
 import subprocess
@@ -193,6 +194,19 @@ def strip_legacy_project(path):
     replacement.replace(path)
 
 
+FIELD_KEY_SERVICES = ("wechat", "shared-member", "shared-assessment", "shared-ai")
+
+
+def create_field_keys(path):
+    """仅在私有临时目录或新服务目录中初始化，禁止覆盖已有字段密钥。"""
+    def key():
+        return base64.b64encode(secrets.token_bytes(32)).decode()
+
+    with path.open("x") as out:
+        json.dump({"active": "v1", "encryption": {"v1": key()}, "index": key()}, out)
+    path.chmod(0o444)
+
+
 def check_material(root, has_volumes, extended_services=EXTENDED_SERVICES):
     # 已有卷可能只剩一部分。找不到原配置时须先恢复，避免给旧密文配上新密钥。
     groups = {
@@ -211,7 +225,7 @@ def check_material(root, has_volumes, extended_services=EXTENDED_SERVICES):
         files = ["config.yaml"]
         if name != "crdt":
             files.append("setup.sql")
-        if name in ("wechat", "shared-member", "shared-assessment"):
+        if name in FIELD_KEY_SERVICES:
             files.append("fields.json")
         if name == "shared-member":
             files.append("password.pem")

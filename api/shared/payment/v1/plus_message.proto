@@ -647,7 +647,9 @@ message TradeDifferencesPage {
   string realm = 5;
   string shopID = 6;
   string merchantRef = 7;
-  TradeStatementSummary statement = 8;
+  TradeStatementSummary statement = 8; // 最近一次完整结果。未取得时缺席，不用零代替
+  string attemptStatus = 9;
+  int64 attemptedAt = 10;
 }
 
 message ReviewTradeDifferenceRequest {
@@ -1017,4 +1019,177 @@ message ExternalPayoutDetail {
   ExternalPayoutReview review = 1;
   string payeeRef = 2;
   repeated PayoutAllocationView allocations = 3;
+}
+
+// 财务按接收方的独立分区读取。续页携带上页游标与固定上界。
+// changes 末页游标只用于下一轮增量，清空上界再请求。补查游标不能推进增量。
+message ListFinancialFactsRequest {
+  string tenantID = 1;
+  string project = 2;
+  string realm = 3;
+  string view = 4; // seller、purchase 或 subscription
+  string partition = 5; // main
+  string cursor = 6;
+  int32 limit = 7;
+  int64 highWatermark = 8;
+  string mode = 9; // changes 按提交序列，lookup 按北京日或原事实号补查
+  int32 fromDay = 10; // YYYYMMDD，含首尾日
+  int32 throughDay = 11;
+  repeated string resourceIDs = 12;
+}
+
+// 稳定事实键为来源、类型和 resourceID。按修订取当前值，撤回只带识别字段。
+message FinancialFactView {
+  string source = 1;
+  string tenantID = 2;
+  string project = 3;
+  string realm = 4;
+  string view = 5;
+  string partition = 6;
+  int64 sequence = 7;
+  string kind = 8;
+  string resourceID = 9;
+  int64 revision = 10;
+  bool withdrawn = 11;
+  string originalID = 12;
+  string correctionRef = 13;
+  int64 occurredAt = 14;
+  int64 postedAt = 15;
+  int64 acceptedAt = 16;
+  int32 businessDay = 17;
+  string currency = 18;
+  optional int64 amount = 19;
+  optional int64 cashAmount = 20;
+  string reason = 21;
+  string coverage = 22;
+  string tradeOrderID = 23;
+  string shopID = 24;
+  string sellerPartyID = 25;
+  string sellerBindingID = 26;
+  string merchantRef = 27;
+  string provider = 28;
+  string paymentID = 29;
+  string attemptID = 30;
+  string refundID = 31;
+  string reference = 32;
+  string batchRef = 33;
+  string relatedRef = 34;
+  string allocationID = 35;
+  string originalAllocationID = 36;
+  string channelState = 37; // 卖方对账用，受理、处理中均不证明实退
+  optional int64 allowanceAmount = 38; // 渠道明列的抵扣或冲回绝对分，不推算承担方
+}
+
+// 同一上界仅统计每个事实的当前有效修订。金额按原符号分别汇总，未知现金独立计数。
+message FinancialControlTotal {
+  string kind = 1;
+  string currency = 2;
+  string direction = 3; // positive、negative、zero 或 unknown
+  int64 count = 4;
+  optional int64 amount = 5;
+  int64 cashKnownCount = 6;
+  optional int64 cashAmount = 7;
+  string coverage = 8;
+}
+message FinancialFactsPage {
+  repeated FinancialFactView facts = 1;
+  string nextCursor = 2;
+  int64 highWatermark = 3;
+  bool hasMore = 4;
+  repeated FinancialControlTotal controlTotals = 5;
+  repeated string coverage = 6;
+  int64 changeCount = 7; // 选定范围内本轮变更总数，含修订与撤回
+}
+message ResolveMerchantFinanceScopeRequest {
+  string tenantID = 1;
+  string project = 2;
+  string realm = 3;
+  string staffID = 4;
+  string merchantRef = 5;
+  string operation = 6; // financeRead 或 financeExport
+}
+message MerchantFinanceScope {
+  bool allowed = 1;
+  int64 revision = 2;
+  string merchantRef = 3;
+  string realm = 4;
+  string operation = 5;
+}
+
+// 仅租户商户核账员工。账期为北京时间 YYYYMMDD，文件限单日人民币 CSV。
+message ChannelBillUploadRequest {
+  string merchantRef = 1;
+  int32 businessDay = 2;
+  string name = 3;
+  int64 sizeBytes = 4;
+  string sha256 = 5;
+}
+message PrecheckChannelBillRequest {
+  ChannelBillUploadRequest file = 1;
+  string temporaryURL = 2;
+}
+message ConfirmChannelBillRequest {
+  string merchantRef = 1;
+  string batchID = 2;
+  string previewDigest = 3;
+  // 仅更正同一原件来源、账期的前批，替换前需明确核实。
+  string correctsBatchID = 4;
+}
+message ListChannelBillsRequest {
+  string merchantRef = 1;
+  int32 businessDay = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+}
+message GetChannelBillRequest {
+  string merchantRef = 1;
+  string batchID = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+}
+message ChannelBillsPage {
+  repeated ChannelBillView items = 1;
+  int64 total = 2;
+  bool canImport = 3;
+}
+message ChannelBillView {
+  string batchID = 1;
+  string merchantRef = 2;
+  int32 businessDay = 3;
+  string provider = 4;
+  string format = 5;
+  string digest = 6;
+  string status = 7;
+  string coverage = 8;
+  string reason = 9;
+  int32 rowCount = 10;
+  int32 lineCount = 11;
+  int32 duplicateCount = 12;
+  int32 conflictCount = 13;
+  int64 creditAmount = 14;
+  int64 debitAmount = 15;
+  int64 createdAt = 16;
+  int64 confirmedAt = 17;
+  string previewDigest = 18;
+  string correctsBatchID = 19;
+  string parserVersion = 20;
+  string source = 21;
+  int32 creditCount = 22;
+  int32 debitCount = 23;
+}
+message ChannelBillLineView {
+  int32 row = 1;
+  string kind = 2;
+  string reference = 3;
+  string relatedRef = 4;
+  string batchRef = 5;
+  int64 amount = 6;
+  int64 occurredAt = 7;
+  int64 acceptedAt = 8;
+  string result = 9;
+  string reason = 10;
+}
+message ChannelBillDetail {
+  ChannelBillView bill = 1;
+  repeated ChannelBillLineView items = 2;
 }

@@ -408,6 +408,8 @@ services:
       base-iam: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/model-client-tls:/model-tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/project-ai-tls/shared-ai:/project-ai-tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-ai/fields.json:/run/secrets/ai-run-fields.json:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/knowledge-tls/shared-ai:/knowledge-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/shared-ai.storage.yaml:/etc/oipivot/ai/zz.storage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-ai/config.yaml:/etc/oipivot/ai/zz.local.yaml:ro
@@ -687,6 +689,7 @@ services:
       shared-task: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-project/config.yaml:/etc/oipivot/project/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/project-ai-tls/shared-project:/project-ai-tls:ro
   shared-resource:
     <<: *service
     configs:

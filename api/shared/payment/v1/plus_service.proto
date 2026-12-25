@@ -73,4 +73,8 @@ service SharedPaymentManagePlus {
   rpc CloseExternalPayoutReview(CloseExternalPayoutReviewRequest) returns (ExternalPayoutReview);
   // 按卖方租户、固定上界和提交次序读取核验变更
   rpc ListExternalPayoutChanges(ListExternalPayoutChangesRequest) returns (ExternalPayoutChangesPage);
+  // [内网 gRPC] 仅经双向证书授权的财务服务按接收分区拉取资金事实。
+  rpc ListFinancialFacts(ListFinancialFactsRequest) returns (FinancialFactsPage);
+  // [内网 gRPC] 核实本租户当前员工对原商户的财务查看或导出权限。
+  rpc ResolveMerchantFinanceScope(ResolveMerchantFinanceScopeRequest) returns (MerchantFinanceScope);
 }

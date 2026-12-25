@@ -44,7 +44,6 @@ const OperationSharedProjectPortalPlusDecideDeliverable = "/api.shared.project.S
 const OperationSharedProjectPortalPlusDeclineInvitation = "/api.shared.project.SharedProjectPortalPlus/DeclineInvitation"
 const OperationSharedProjectPortalPlusDetailMyProject = "/api.shared.project.SharedProjectPortalPlus/DetailMyProject"
 const OperationSharedProjectPortalPlusDownloadAttachment = "/api.shared.project.SharedProjectPortalPlus/DownloadAttachment"
-const OperationSharedProjectPortalPlusDraftProgress = "/api.shared.project.SharedProjectPortalPlus/DraftProgress"
 const OperationSharedProjectPortalPlusEnableDiscussion = "/api.shared.project.SharedProjectPortalPlus/EnableDiscussion"
 const OperationSharedProjectPortalPlusFinishPhase = "/api.shared.project.SharedProjectPortalPlus/FinishPhase"
 const OperationSharedProjectPortalPlusInviteParticipant = "/api.shared.project.SharedProjectPortalPlus/InviteParticipant"
@@ -136,8 +135,6 @@ type SharedProjectPortalPlusHTTPServer interface {
 	DetailMyProject(context.Context, *ProjectQuery) (*ProjectView, error)
 	// DownloadAttachment [免权限] 获取短时下载地址
 	DownloadAttachment(context.Context, *ProjectQuery) (*FileTicket, error)
-	// DraftProgress [免权限] 根据事实起草进展
-	DraftProgress(context.Context, *ProjectQuery) (*Suggestion, error)
 	// EnableDiscussion [免权限] 开放项目或任务讨论
 	EnableDiscussion(context.Context, *ProjectCommand) (*ActionResult, error)
 	// FinishPhase [免权限] 结束或取消阶段
@@ -273,7 +270,6 @@ func RegisterSharedProjectPortalPlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/portal/project/uploadTicket", _SharedProjectPortalPlus_UploadTicket0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/portal/project/listComments", _SharedProjectPortalPlus_ListComments0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/portal/project/previewPlan", _SharedProjectPortalPlus_PreviewPlan0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/project/portal/project/draftProgress", _SharedProjectPortalPlus_DraftProgress0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/portal/project/askProject", _SharedProjectPortalPlus_AskProject0_HTTP_Handler(srv))
 }
 
@@ -1436,25 +1432,6 @@ func _SharedProjectPortalPlus_PreviewPlan0_HTTP_Handler(srv SharedProjectPortalP
 	}
 }
 
-func _SharedProjectPortalPlus_DraftProgress0_HTTP_Handler(srv SharedProjectPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ProjectQuery
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedProjectPortalPlusDraftProgress)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DraftProgress(ctx, req.(*ProjectQuery))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*Suggestion)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedProjectPortalPlus_AskProject0_HTTP_Handler(srv SharedProjectPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ProjectQuery
@@ -1529,8 +1506,6 @@ type SharedProjectPortalPlusHTTPClient interface {
 	DetailMyProject(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *ProjectView, err error)
 	// DownloadAttachment [免权限] 获取短时下载地址
 	DownloadAttachment(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *FileTicket, err error)
-	// DraftProgress [免权限] 根据事实起草进展
-	DraftProgress(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *Suggestion, err error)
 	// EnableDiscussion [免权限] 开放项目或任务讨论
 	EnableDiscussion(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// FinishPhase [免权限] 结束或取消阶段
@@ -2088,24 +2063,6 @@ func (c *SharedProjectPortalPlusHTTPClientImpl) DownloadAttachment(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedProjectPortalPlusDownloadAttachment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DraftProgress [免权限] 根据事实起草进展
-func (c *SharedProjectPortalPlusHTTPClientImpl) DraftProgress(ctx context.Context, in *ProjectQuery, opts ...http.CallOption) (*Suggestion, error) {
-	var out Suggestion
-	pattern := "/api/shared/project/portal/project/draftProgress"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedProjectPortalPlusDraftProgress),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

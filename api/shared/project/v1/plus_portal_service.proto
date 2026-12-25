@@ -437,13 +437,6 @@ service SharedProjectPortalPlus {
       body: "*"
     };
   }
-  // [免权限] 根据事实起草进展
-  rpc DraftProgress(ProjectQuery) returns (Suggestion) {
-    option (google.api.http) = {
-      post: "/api/shared/project/portal/project/draftProgress"
-      body: "*"
-    };
-  }
   // [免权限] 按可见项目事实回答问题
   rpc AskProject(ProjectQuery) returns (Suggestion) {
     option (google.api.http) = {

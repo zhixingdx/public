@@ -199,4 +199,24 @@ service SharedPaymentPortalPlus {
   rpc ReviewPayoutEvidence(ReviewPayoutEvidenceRequest) returns (ExternalPayoutDetail) {
     option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/review" body: "*"};
   }
+// 商户账单原件限时私有上传
+  rpc PrepareChannelBillUpload(ChannelBillUploadRequest) returns (PayoutUpload) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/bill/upload" body: "*"};
+  }
+  // 归档私有原件并整批预检
+  rpc PrecheckChannelBill(PrecheckChannelBillRequest) returns (ChannelBillView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/bill/precheck" body: "*"};
+  }
+  // 核对预检摘要，追加渠道账单证据
+  rpc ConfirmChannelBill(ConfirmChannelBillRequest) returns (ChannelBillView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/bill/confirm" body: "*"};
+  }
+  // 查看本商户账单历史
+  rpc ListChannelBills(ListChannelBillsRequest) returns (ChannelBillsPage) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/bill/list" body: "*"};
+  }
+  // 分页查看本商户账单预检与更正依据
+  rpc GetChannelBill(GetChannelBillRequest) returns (ChannelBillDetail) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/bill/get" body: "*"};
+  }
 }

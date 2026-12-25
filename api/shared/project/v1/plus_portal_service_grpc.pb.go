@@ -80,7 +80,6 @@ const (
 	SharedProjectPortalPlus_UploadTicket_FullMethodName               = "/api.shared.project.SharedProjectPortalPlus/UploadTicket"
 	SharedProjectPortalPlus_ListComments_FullMethodName               = "/api.shared.project.SharedProjectPortalPlus/ListComments"
 	SharedProjectPortalPlus_PreviewPlan_FullMethodName                = "/api.shared.project.SharedProjectPortalPlus/PreviewPlan"
-	SharedProjectPortalPlus_DraftProgress_FullMethodName              = "/api.shared.project.SharedProjectPortalPlus/DraftProgress"
 	SharedProjectPortalPlus_AskProject_FullMethodName                 = "/api.shared.project.SharedProjectPortalPlus/AskProject"
 )
 
@@ -210,8 +209,6 @@ type SharedProjectPortalPlusClient interface {
 	ListComments(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*CommentList, error)
 	// [免权限] 根据目标提出计划建议
 	PreviewPlan(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
-	// [免权限] 根据事实起草进展
-	DraftProgress(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
 	// [免权限] 按可见项目事实回答问题
 	AskProject(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
 }
@@ -834,16 +831,6 @@ func (c *sharedProjectPortalPlusClient) PreviewPlan(ctx context.Context, in *Pro
 	return out, nil
 }
 
-func (c *sharedProjectPortalPlusClient) DraftProgress(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Suggestion)
-	err := c.cc.Invoke(ctx, SharedProjectPortalPlus_DraftProgress_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedProjectPortalPlusClient) AskProject(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Suggestion)
@@ -980,8 +967,6 @@ type SharedProjectPortalPlusServer interface {
 	ListComments(context.Context, *ProjectQuery) (*CommentList, error)
 	// [免权限] 根据目标提出计划建议
 	PreviewPlan(context.Context, *ProjectQuery) (*Suggestion, error)
-	// [免权限] 根据事实起草进展
-	DraftProgress(context.Context, *ProjectQuery) (*Suggestion, error)
 	// [免权限] 按可见项目事实回答问题
 	AskProject(context.Context, *ProjectQuery) (*Suggestion, error)
 	mustEmbedUnimplementedSharedProjectPortalPlusServer()
@@ -1176,9 +1161,6 @@ func (UnimplementedSharedProjectPortalPlusServer) ListComments(context.Context, 
 }
 func (UnimplementedSharedProjectPortalPlusServer) PreviewPlan(context.Context, *ProjectQuery) (*Suggestion, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewPlan not implemented")
-}
-func (UnimplementedSharedProjectPortalPlusServer) DraftProgress(context.Context, *ProjectQuery) (*Suggestion, error) {
-	return nil, status.Error(codes.Unimplemented, "method DraftProgress not implemented")
 }
 func (UnimplementedSharedProjectPortalPlusServer) AskProject(context.Context, *ProjectQuery) (*Suggestion, error) {
 	return nil, status.Error(codes.Unimplemented, "method AskProject not implemented")
@@ -2303,24 +2285,6 @@ func _SharedProjectPortalPlus_PreviewPlan_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedProjectPortalPlus_DraftProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ProjectQuery)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedProjectPortalPlusServer).DraftProgress(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedProjectPortalPlus_DraftProgress_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedProjectPortalPlusServer).DraftProgress(ctx, req.(*ProjectQuery))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedProjectPortalPlus_AskProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ProjectQuery)
 	if err := dec(in); err != nil {
@@ -2589,10 +2553,6 @@ var SharedProjectPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PreviewPlan",
 			Handler:    _SharedProjectPortalPlus_PreviewPlan_Handler,
-		},
-		{
-			MethodName: "DraftProgress",
-			Handler:    _SharedProjectPortalPlus_DraftProgress_Handler,
 		},
 		{
 			MethodName: "AskProject",

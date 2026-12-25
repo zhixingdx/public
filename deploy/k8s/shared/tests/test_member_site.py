@@ -155,7 +155,8 @@ class MemberSiteTest(unittest.TestCase):
                 self.assertIn("shared-member", cfg["services"])
             for dep, port in SHARED[key]["dependencies"].items():
                 scope, service = dep.split("-", 1)
-                self.assertEqual((BASE if scope == "base" else SHARED)[service]["ports"]["grpc"], port)
+                listener = "project" if (key, dep) == ("project", "shared-ai") else "grpc"
+                self.assertEqual((BASE if scope == "base" else SHARED)[service]["ports"][listener], port)
                 self.assertEqual(cfg["services"][dep], f"{dep}.test-{scope}.svc.cluster.local:{port}")
             self.assertNotIn("secret", cfg.get("data", {}))
             self.assertNotIn("authCodeToken", cfg.get("extra", {}))

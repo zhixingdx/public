@@ -2548,6 +2548,86 @@ message ListProviderVersionRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message RunDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 账号所属租户
+  optional string actorTenantID = 254;
+  // 账号类型
+  optional string actorType = 255;
+  // 账号 ID
+  optional string actorID = 256;
+
+  // 边
+}
+
+message RunMultiReply {
+  repeated RunDetailReply data = 1;
+}
+
+message RunListReply {
+  // 数据
+  repeated RunDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneRunRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiRunRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message RunRefDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message RunRefMultiReply {
+  repeated RunRefDetailReply data = 1;
+}
+
+message RunRefListReply {
+  // 数据
+  repeated RunRefDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneRunRefRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiRunRefRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message ShareDetailReply {
   // ID
   string id = 1;
@@ -3106,6 +3186,43 @@ message ListSkillVersionRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message SnapshotDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message SnapshotMultiReply {
+  repeated SnapshotDetailReply data = 1;
+}
+
+message SnapshotListReply {
+  // 数据
+  repeated SnapshotDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneSnapshotRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiSnapshotRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 // 恢复语音供应商配置归档请求
 message RestoreSpeechConfigRequest {
   // 审计归档记录 ID
@@ -3357,6 +3474,43 @@ message ListSpeechConfigRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message StepDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message StepMultiReply {
+  repeated StepDetailReply data = 1;
+}
+
+message StepListReply {
+  // 数据
+  repeated StepDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneStepRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiStepRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message UsageRecordDetailReply {

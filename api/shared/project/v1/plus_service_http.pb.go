@@ -333,7 +333,7 @@ func RegisterSharedProjectManagePlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/manage/project/uploadTicket", _SharedProjectManagePlus_UploadTicket1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/listComments", _SharedProjectManagePlus_ListComments1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/previewPlan", _SharedProjectManagePlus_PreviewPlan1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/project/manage/project/draftProgress", _SharedProjectManagePlus_DraftProgress1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/project/manage/project/draftProgress", _SharedProjectManagePlus_DraftProgress0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/askProject", _SharedProjectManagePlus_AskProject1_HTTP_Handler(srv))
 }
 
@@ -1781,7 +1781,7 @@ func _SharedProjectManagePlus_PreviewPlan1_HTTP_Handler(srv SharedProjectManageP
 	}
 }
 
-func _SharedProjectManagePlus_DraftProgress1_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedProjectManagePlus_DraftProgress0_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ProjectQuery
 		if err := ctx.Bind(&in); err != nil {

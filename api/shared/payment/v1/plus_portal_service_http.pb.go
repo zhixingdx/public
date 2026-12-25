@@ -18,13 +18,16 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedPaymentPortalPlusCancelMySubscription = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
+const OperationSharedPaymentPortalPlusConfirmChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill"
 const OperationSharedPaymentPortalPlusFinanceOrders = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
 const OperationSharedPaymentPortalPlusFinanceRefunds = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
 const OperationSharedPaymentPortalPlusFinanceSubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
+const OperationSharedPaymentPortalPlusGetChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/GetChannelBill"
 const OperationSharedPaymentPortalPlusGetExternalPayoutDetail = "/api.shared.payment.SharedPaymentPortalPlus/GetExternalPayoutDetail"
 const OperationSharedPaymentPortalPlusGetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
 const OperationSharedPaymentPortalPlusGetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/GetRefundLimit"
 const OperationSharedPaymentPortalPlusGetShopRefundOwner = "/api.shared.payment.SharedPaymentPortalPlus/GetShopRefundOwner"
+const OperationSharedPaymentPortalPlusListChannelBills = "/api.shared.payment.SharedPaymentPortalPlus/ListChannelBills"
 const OperationSharedPaymentPortalPlusListExternalPayoutReviews = "/api.shared.payment.SharedPaymentPortalPlus/ListExternalPayoutReviews"
 const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
 const OperationSharedPaymentPortalPlusListMyPartners = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
@@ -34,6 +37,8 @@ const OperationSharedPaymentPortalPlusListTradeDifferences = "/api.shared.paymen
 const OperationSharedPaymentPortalPlusListTradePayments = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
 const OperationSharedPaymentPortalPlusListTradeRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
 const OperationSharedPaymentPortalPlusOrderStats = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
+const OperationSharedPaymentPortalPlusPrecheckChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/PrecheckChannelBill"
+const OperationSharedPaymentPortalPlusPrepareChannelBillUpload = "/api.shared.payment.SharedPaymentPortalPlus/PrepareChannelBillUpload"
 const OperationSharedPaymentPortalPlusPreparePayoutEvidence = "/api.shared.payment.SharedPaymentPortalPlus/PreparePayoutEvidence"
 const OperationSharedPaymentPortalPlusPreviewPayoutEvidence = "/api.shared.payment.SharedPaymentPortalPlus/PreviewPayoutEvidence"
 const OperationSharedPaymentPortalPlusReadMyOrder = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
@@ -58,12 +63,16 @@ const OperationSharedPaymentPortalPlusUploadPartnerImage = "/api.shared.payment.
 type SharedPaymentPortalPlusHTTPServer interface {
 	// CancelMySubscription 取消本人计费订阅
 	CancelMySubscription(context.Context, *Key) (*SubscriptionView, error)
+	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
+	ConfirmChannelBill(context.Context, *ConfirmChannelBillRequest) (*ChannelBillView, error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(context.Context, *Page) (*OrderPage, error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(context.Context, *Page) (*RefundPage, error)
 	// FinanceSubscriptions 财务查询本租户计费订阅
 	FinanceSubscriptions(context.Context, *Page) (*SubscriptionPage, error)
+	// GetChannelBill 分页查看本商户账单预检与更正依据
+	GetChannelBill(context.Context, *GetChannelBillRequest) (*ChannelBillDetail, error)
 	// GetExternalPayoutDetail 查看核验单和出款分配
 	GetExternalPayoutDetail(context.Context, *ExternalPayoutRef) (*ExternalPayoutDetail, error)
 	// GetMerchantGrant 查看本单位商户总账授权
@@ -72,6 +81,8 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	GetRefundLimit(context.Context, *RefundLimitKey) (*RefundLimitView, error)
 	// GetShopRefundOwner 按销售主体和绑定期查询退款店主
 	GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error)
+	// ListChannelBills 查看本商户账单历史
+	ListChannelBills(context.Context, *ListChannelBillsRequest) (*ChannelBillsPage, error)
 	// ListExternalPayoutReviews 查看原销方授权范围内的商户另付核验单
 	ListExternalPayoutReviews(context.Context, *ListExternalPayoutReviewsRequest) (*ExternalPayoutReviewsPage, error)
 	// ListMyOrders 查询本人订单列表
@@ -90,6 +101,10 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	ListTradeRefunds(context.Context, *ListTradeRefundsRequest) (*TradeRefundsPage, error)
 	// OrderStats 财务按币种统计收支与有效订阅
 	OrderStats(context.Context, *StatsWindow) (*StatsReply, error)
+	// PrecheckChannelBill 归档私有原件并整批预检
+	PrecheckChannelBill(context.Context, *PrecheckChannelBillRequest) (*ChannelBillView, error)
+	// PrepareChannelBillUpload 商户账单原件限时私有上传
+	PrepareChannelBillUpload(context.Context, *ChannelBillUploadRequest) (*PayoutUpload, error)
 	// PreparePayoutEvidence 签发私有回单上传凭证
 	PreparePayoutEvidence(context.Context, *PayoutFileRequest) (*PayoutUpload, error)
 	// PreviewPayoutEvidence 查看授权范围内的私有回单
@@ -171,6 +186,11 @@ func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/preview", _SharedPaymentPortalPlus_PreviewPayoutEvidence0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/submit", _SharedPaymentPortalPlus_SubmitPayoutEvidence0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/review", _SharedPaymentPortalPlus_ReviewPayoutEvidence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/upload", _SharedPaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/precheck", _SharedPaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/confirm", _SharedPaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/list", _SharedPaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/get", _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv))
 }
 
 func _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -876,15 +896,114 @@ func _SharedPaymentPortalPlus_ReviewPayoutEvidence0_HTTP_Handler(srv SharedPayme
 	}
 }
 
+func _SharedPaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ChannelBillUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusPrepareChannelBillUpload)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareChannelBillUpload(ctx, req.(*ChannelBillUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PayoutUpload)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PrecheckChannelBillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusPrecheckChannelBill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrecheckChannelBill(ctx, req.(*PrecheckChannelBillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ChannelBillView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ConfirmChannelBillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusConfirmChannelBill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ConfirmChannelBill(ctx, req.(*ConfirmChannelBillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ChannelBillView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListChannelBillsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListChannelBills)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListChannelBills(ctx, req.(*ListChannelBillsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ChannelBillsPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetChannelBillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetChannelBill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetChannelBill(ctx, req.(*GetChannelBillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ChannelBillDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedPaymentPortalPlusHTTPClient interface {
 	// CancelMySubscription 取消本人计费订阅
 	CancelMySubscription(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *SubscriptionView, err error)
+	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
+	ConfirmChannelBill(ctx context.Context, req *ConfirmChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
 	// FinanceSubscriptions 财务查询本租户计费订阅
 	FinanceSubscriptions(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *SubscriptionPage, err error)
+	// GetChannelBill 分页查看本商户账单预检与更正依据
+	GetChannelBill(ctx context.Context, req *GetChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillDetail, err error)
 	// GetExternalPayoutDetail 查看核验单和出款分配
 	GetExternalPayoutDetail(ctx context.Context, req *ExternalPayoutRef, opts ...http.CallOption) (rsp *ExternalPayoutDetail, err error)
 	// GetMerchantGrant 查看本单位商户总账授权
@@ -893,6 +1012,8 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	GetRefundLimit(ctx context.Context, req *RefundLimitKey, opts ...http.CallOption) (rsp *RefundLimitView, err error)
 	// GetShopRefundOwner 按销售主体和绑定期查询退款店主
 	GetShopRefundOwner(ctx context.Context, req *ShopRefundOwnerKey, opts ...http.CallOption) (rsp *ShopRefundOwnerView, err error)
+	// ListChannelBills 查看本商户账单历史
+	ListChannelBills(ctx context.Context, req *ListChannelBillsRequest, opts ...http.CallOption) (rsp *ChannelBillsPage, err error)
 	// ListExternalPayoutReviews 查看原销方授权范围内的商户另付核验单
 	ListExternalPayoutReviews(ctx context.Context, req *ListExternalPayoutReviewsRequest, opts ...http.CallOption) (rsp *ExternalPayoutReviewsPage, err error)
 	// ListMyOrders 查询本人订单列表
@@ -911,6 +1032,10 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	ListTradeRefunds(ctx context.Context, req *ListTradeRefundsRequest, opts ...http.CallOption) (rsp *TradeRefundsPage, err error)
 	// OrderStats 财务按币种统计收支与有效订阅
 	OrderStats(ctx context.Context, req *StatsWindow, opts ...http.CallOption) (rsp *StatsReply, err error)
+	// PrecheckChannelBill 归档私有原件并整批预检
+	PrecheckChannelBill(ctx context.Context, req *PrecheckChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
+	// PrepareChannelBillUpload 商户账单原件限时私有上传
+	PrepareChannelBillUpload(ctx context.Context, req *ChannelBillUploadRequest, opts ...http.CallOption) (rsp *PayoutUpload, err error)
 	// PreparePayoutEvidence 签发私有回单上传凭证
 	PreparePayoutEvidence(ctx context.Context, req *PayoutFileRequest, opts ...http.CallOption) (rsp *PayoutUpload, err error)
 	// PreviewPayoutEvidence 查看授权范围内的私有回单
@@ -979,6 +1104,24 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) CancelMySubscription(ctx context
 	return &out, nil
 }
 
+// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmChannelBill(ctx context.Context, in *ConfirmChannelBillRequest, opts ...http.CallOption) (*ChannelBillView, error) {
+	var out ChannelBillView
+	pattern := "/api/shared/payment/portal/merchant/bill/confirm"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusConfirmChannelBill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // FinanceOrders 财务查询本租户收款订单
 func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceOrders(ctx context.Context, in *Page, opts ...http.CallOption) (*OrderPage, error) {
 	var out OrderPage
@@ -1024,6 +1167,24 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceSubscriptions(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusFinanceSubscriptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetChannelBill 分页查看本商户账单预检与更正依据
+func (c *SharedPaymentPortalPlusHTTPClientImpl) GetChannelBill(ctx context.Context, in *GetChannelBillRequest, opts ...http.CallOption) (*ChannelBillDetail, error) {
+	var out ChannelBillDetail
+	pattern := "/api/shared/payment/portal/merchant/bill/get"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusGetChannelBill),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1096,6 +1257,24 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetShopRefundOwner(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusGetShopRefundOwner),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListChannelBills 查看本商户账单历史
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ListChannelBills(ctx context.Context, in *ListChannelBillsRequest, opts ...http.CallOption) (*ChannelBillsPage, error) {
+	var out ChannelBillsPage
+	pattern := "/api/shared/payment/portal/merchant/bill/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusListChannelBills),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1258,6 +1437,42 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusOrderStats),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PrecheckChannelBill 归档私有原件并整批预检
+func (c *SharedPaymentPortalPlusHTTPClientImpl) PrecheckChannelBill(ctx context.Context, in *PrecheckChannelBillRequest, opts ...http.CallOption) (*ChannelBillView, error) {
+	var out ChannelBillView
+	pattern := "/api/shared/payment/portal/merchant/bill/precheck"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusPrecheckChannelBill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PrepareChannelBillUpload 商户账单原件限时私有上传
+func (c *SharedPaymentPortalPlusHTTPClientImpl) PrepareChannelBillUpload(ctx context.Context, in *ChannelBillUploadRequest, opts ...http.CallOption) (*PayoutUpload, error) {
+	var out PayoutUpload
+	pattern := "/api/shared/payment/portal/merchant/bill/upload"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusPrepareChannelBillUpload),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

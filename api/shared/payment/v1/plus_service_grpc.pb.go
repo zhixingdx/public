@@ -19,31 +19,33 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedPaymentManagePlus_ConfirmPartnerExit_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit"
-	SharedPaymentManagePlus_ListPartnerMerchants_FullMethodName      = "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants"
-	SharedPaymentManagePlus_ApprovePartnerMerchant_FullMethodName    = "/api.shared.payment.SharedPaymentManagePlus/ApprovePartnerMerchant"
-	SharedPaymentManagePlus_GetShopCollection_FullMethodName         = "/api.shared.payment.SharedPaymentManagePlus/GetShopCollection"
-	SharedPaymentManagePlus_ListShopPaymentMethods_FullMethodName    = "/api.shared.payment.SharedPaymentManagePlus/ListShopPaymentMethods"
-	SharedPaymentManagePlus_SetShopCollection_FullMethodName         = "/api.shared.payment.SharedPaymentManagePlus/SetShopCollection"
-	SharedPaymentManagePlus_CreateTradePayment_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/CreateTradePayment"
-	SharedPaymentManagePlus_GetTradePayment_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/GetTradePayment"
-	SharedPaymentManagePlus_CloseTradePayment_FullMethodName         = "/api.shared.payment.SharedPaymentManagePlus/CloseTradePayment"
-	SharedPaymentManagePlus_CreatePaymentOrder_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/CreatePaymentOrder"
-	SharedPaymentManagePlus_GetOrderStatus_FullMethodName            = "/api.shared.payment.SharedPaymentManagePlus/GetOrderStatus"
-	SharedPaymentManagePlus_CancelOrder_FullMethodName               = "/api.shared.payment.SharedPaymentManagePlus/CancelOrder"
-	SharedPaymentManagePlus_RequestRefund_FullMethodName             = "/api.shared.payment.SharedPaymentManagePlus/RequestRefund"
-	SharedPaymentManagePlus_OpenSubscription_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/OpenSubscription"
-	SharedPaymentManagePlus_CheckSubscription_FullMethodName         = "/api.shared.payment.SharedPaymentManagePlus/CheckSubscription"
-	SharedPaymentManagePlus_CancelSubscription_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/CancelSubscription"
-	SharedPaymentManagePlus_ToggleAutoRenew_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/ToggleAutoRenew"
-	SharedPaymentManagePlus_InspectOrder_FullMethodName              = "/api.shared.payment.SharedPaymentManagePlus/InspectOrder"
-	SharedPaymentManagePlus_RequestTradeRefund_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/RequestTradeRefund"
-	SharedPaymentManagePlus_GetTradeRefund_FullMethodName            = "/api.shared.payment.SharedPaymentManagePlus/GetTradeRefund"
-	SharedPaymentManagePlus_ListTradeFunds_FullMethodName            = "/api.shared.payment.SharedPaymentManagePlus/ListTradeFunds"
-	SharedPaymentManagePlus_OpenExternalPayoutReview_FullMethodName  = "/api.shared.payment.SharedPaymentManagePlus/OpenExternalPayoutReview"
-	SharedPaymentManagePlus_GetExternalPayoutReview_FullMethodName   = "/api.shared.payment.SharedPaymentManagePlus/GetExternalPayoutReview"
-	SharedPaymentManagePlus_CloseExternalPayoutReview_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/CloseExternalPayoutReview"
-	SharedPaymentManagePlus_ListExternalPayoutChanges_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/ListExternalPayoutChanges"
+	SharedPaymentManagePlus_ConfirmPartnerExit_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit"
+	SharedPaymentManagePlus_ListPartnerMerchants_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants"
+	SharedPaymentManagePlus_ApprovePartnerMerchant_FullMethodName      = "/api.shared.payment.SharedPaymentManagePlus/ApprovePartnerMerchant"
+	SharedPaymentManagePlus_GetShopCollection_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/GetShopCollection"
+	SharedPaymentManagePlus_ListShopPaymentMethods_FullMethodName      = "/api.shared.payment.SharedPaymentManagePlus/ListShopPaymentMethods"
+	SharedPaymentManagePlus_SetShopCollection_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/SetShopCollection"
+	SharedPaymentManagePlus_CreateTradePayment_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/CreateTradePayment"
+	SharedPaymentManagePlus_GetTradePayment_FullMethodName             = "/api.shared.payment.SharedPaymentManagePlus/GetTradePayment"
+	SharedPaymentManagePlus_CloseTradePayment_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/CloseTradePayment"
+	SharedPaymentManagePlus_CreatePaymentOrder_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/CreatePaymentOrder"
+	SharedPaymentManagePlus_GetOrderStatus_FullMethodName              = "/api.shared.payment.SharedPaymentManagePlus/GetOrderStatus"
+	SharedPaymentManagePlus_CancelOrder_FullMethodName                 = "/api.shared.payment.SharedPaymentManagePlus/CancelOrder"
+	SharedPaymentManagePlus_RequestRefund_FullMethodName               = "/api.shared.payment.SharedPaymentManagePlus/RequestRefund"
+	SharedPaymentManagePlus_OpenSubscription_FullMethodName            = "/api.shared.payment.SharedPaymentManagePlus/OpenSubscription"
+	SharedPaymentManagePlus_CheckSubscription_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/CheckSubscription"
+	SharedPaymentManagePlus_CancelSubscription_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/CancelSubscription"
+	SharedPaymentManagePlus_ToggleAutoRenew_FullMethodName             = "/api.shared.payment.SharedPaymentManagePlus/ToggleAutoRenew"
+	SharedPaymentManagePlus_InspectOrder_FullMethodName                = "/api.shared.payment.SharedPaymentManagePlus/InspectOrder"
+	SharedPaymentManagePlus_RequestTradeRefund_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/RequestTradeRefund"
+	SharedPaymentManagePlus_GetTradeRefund_FullMethodName              = "/api.shared.payment.SharedPaymentManagePlus/GetTradeRefund"
+	SharedPaymentManagePlus_ListTradeFunds_FullMethodName              = "/api.shared.payment.SharedPaymentManagePlus/ListTradeFunds"
+	SharedPaymentManagePlus_OpenExternalPayoutReview_FullMethodName    = "/api.shared.payment.SharedPaymentManagePlus/OpenExternalPayoutReview"
+	SharedPaymentManagePlus_GetExternalPayoutReview_FullMethodName     = "/api.shared.payment.SharedPaymentManagePlus/GetExternalPayoutReview"
+	SharedPaymentManagePlus_CloseExternalPayoutReview_FullMethodName   = "/api.shared.payment.SharedPaymentManagePlus/CloseExternalPayoutReview"
+	SharedPaymentManagePlus_ListExternalPayoutChanges_FullMethodName   = "/api.shared.payment.SharedPaymentManagePlus/ListExternalPayoutChanges"
+	SharedPaymentManagePlus_ListFinancialFacts_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/ListFinancialFacts"
+	SharedPaymentManagePlus_ResolveMerchantFinanceScope_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/ResolveMerchantFinanceScope"
 )
 
 // SharedPaymentManagePlusClient is the client API for SharedPaymentManagePlus service.
@@ -100,6 +102,10 @@ type SharedPaymentManagePlusClient interface {
 	CloseExternalPayoutReview(ctx context.Context, in *CloseExternalPayoutReviewRequest, opts ...grpc.CallOption) (*ExternalPayoutReview, error)
 	// 按卖方租户、固定上界和提交次序读取核验变更
 	ListExternalPayoutChanges(ctx context.Context, in *ListExternalPayoutChangesRequest, opts ...grpc.CallOption) (*ExternalPayoutChangesPage, error)
+	// [内网 gRPC] 仅经双向证书授权的财务服务按接收分区拉取资金事实。
+	ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error)
+	// [内网 gRPC] 核实本租户当前员工对原商户的财务查看或导出权限。
+	ResolveMerchantFinanceScope(ctx context.Context, in *ResolveMerchantFinanceScopeRequest, opts ...grpc.CallOption) (*MerchantFinanceScope, error)
 }
 
 type sharedPaymentManagePlusClient struct {
@@ -360,6 +366,26 @@ func (c *sharedPaymentManagePlusClient) ListExternalPayoutChanges(ctx context.Co
 	return out, nil
 }
 
+func (c *sharedPaymentManagePlusClient) ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinancialFactsPage)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ListFinancialFacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentManagePlusClient) ResolveMerchantFinanceScope(ctx context.Context, in *ResolveMerchantFinanceScopeRequest, opts ...grpc.CallOption) (*MerchantFinanceScope, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MerchantFinanceScope)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ResolveMerchantFinanceScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedPaymentManagePlusServer is the server API for SharedPaymentManagePlus service.
 // All implementations must embed UnimplementedSharedPaymentManagePlusServer
 // for forward compatibility.
@@ -414,6 +440,10 @@ type SharedPaymentManagePlusServer interface {
 	CloseExternalPayoutReview(context.Context, *CloseExternalPayoutReviewRequest) (*ExternalPayoutReview, error)
 	// 按卖方租户、固定上界和提交次序读取核验变更
 	ListExternalPayoutChanges(context.Context, *ListExternalPayoutChangesRequest) (*ExternalPayoutChangesPage, error)
+	// [内网 gRPC] 仅经双向证书授权的财务服务按接收分区拉取资金事实。
+	ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error)
+	// [内网 gRPC] 核实本租户当前员工对原商户的财务查看或导出权限。
+	ResolveMerchantFinanceScope(context.Context, *ResolveMerchantFinanceScopeRequest) (*MerchantFinanceScope, error)
 	mustEmbedUnimplementedSharedPaymentManagePlusServer()
 }
 
@@ -498,6 +528,12 @@ func (UnimplementedSharedPaymentManagePlusServer) CloseExternalPayoutReview(cont
 }
 func (UnimplementedSharedPaymentManagePlusServer) ListExternalPayoutChanges(context.Context, *ListExternalPayoutChangesRequest) (*ExternalPayoutChangesPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListExternalPayoutChanges not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListFinancialFacts not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) ResolveMerchantFinanceScope(context.Context, *ResolveMerchantFinanceScopeRequest) (*MerchantFinanceScope, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveMerchantFinanceScope not implemented")
 }
 func (UnimplementedSharedPaymentManagePlusServer) mustEmbedUnimplementedSharedPaymentManagePlusServer() {
 }
@@ -971,6 +1007,42 @@ func _SharedPaymentManagePlus_ListExternalPayoutChanges_Handler(srv interface{},
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedPaymentManagePlus_ListFinancialFacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFinancialFactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).ListFinancialFacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_ListFinancialFacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).ListFinancialFacts(ctx, req.(*ListFinancialFactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentManagePlus_ResolveMerchantFinanceScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveMerchantFinanceScopeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).ResolveMerchantFinanceScope(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_ResolveMerchantFinanceScope_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).ResolveMerchantFinanceScope(ctx, req.(*ResolveMerchantFinanceScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedPaymentManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedPaymentManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1077,6 +1149,14 @@ var SharedPaymentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListExternalPayoutChanges",
 			Handler:    _SharedPaymentManagePlus_ListExternalPayoutChanges_Handler,
+		},
+		{
+			MethodName: "ListFinancialFacts",
+			Handler:    _SharedPaymentManagePlus_ListFinancialFacts_Handler,
+		},
+		{
+			MethodName: "ResolveMerchantFinanceScope",
+			Handler:    _SharedPaymentManagePlus_ResolveMerchantFinanceScope_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

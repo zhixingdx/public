@@ -57,7 +57,7 @@ class SharedChartTest(unittest.TestCase):
                 pod = docs["Deployment", "shared-ai"]["spec"]["template"]
                 self.assertEqual(policy["podSelector"], {"matchLabels": pod["metadata"]["labels"]})
                 self.assertEqual(policy["policyTypes"], ["Ingress"])
-                http, grpc = policy["ingress"]
+                http, grpc, project = policy["ingress"]
                 self.assertEqual(http["from"], [{
                     "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": namespace}},
                     "podSelector": {"matchLabels": labels},
@@ -69,7 +69,7 @@ class SharedChartTest(unittest.TestCase):
                 expr, = source["podSelector"]["matchExpressions"]
                 self.assertEqual((expr["key"], expr["operator"]), ("app.kubernetes.io/name", "In"))
                 expected = set()
-                for service in callers:
+                for service in callers - {"project"}:
                     name = "shared-" + service
                     labels = docs["Deployment", name]["spec"]["template"]["metadata"]["labels"]
                     expected.add(labels[expr["key"]])
@@ -81,11 +81,51 @@ class SharedChartTest(unittest.TestCase):
                     self.assertEqual(app[probe]["tcpSocket"], {"port": "grpc"})
                 cfg = yaml.safe_load(docs["ConfigMap", "shared-ai-config"]["data"]["config.yaml"])
                 self.assertEqual(cfg["metrics"]["endpoint"], "lgtm-otlp.observability.svc:4317")
+                self.assertEqual(cfg["extra"]["runFieldKeyFile"], "/run/service-secret/run-fields.json")
+                self.assertEqual(cfg["extra"]["runBudget"]["maxMicros"], 0)
+                self.assertEqual(cfg["extra"]["projectServer"]["addr"], "0.0.0.0:15105")
+                self.assertNotIn("mtls", cfg["server"].get("grpc", {}))
+                reverse = docs["NetworkPolicy", "shared-project-ingress"]["spec"]["ingress"]
+                self.assertEqual(reverse[0]["from"], http["from"])
+                for src, dst, port, rule, field in (
+                    ("shared-project", "shared-ai", 15105, project, "aiTLS"),
+                    ("shared-ai", "shared-project", 10115, reverse[1], "projectTLS"),
+                ):
+                    source = docs["Deployment", src]["spec"]["template"]["metadata"]["labels"]
+                    self.assertEqual(rule["from"], [{"podSelector": {"matchLabels": source}}])
+                    self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": port}])
+                    self.assertIn(port, [p["port"] for p in docs["Service", dst]["spec"]["ports"]])
+                    client = yaml.safe_load(docs["ConfigMap", src + "-config"]["data"]["config.yaml"])
+                    self.assertEqual(client["services"][dst], f"{dst}.test-shared.svc.cluster.local:{port}")
+                    self.assertEqual(client["extra"][field]["serverName"], dst)
+                    self.assertEqual(client["extra"][field]["caFile"], "/run/service-secret/project-ai-ca.crt")
+                    server = yaml.safe_load(docs["ConfigMap", dst + "-config"]["data"]["config.yaml"])
+                    listener = server["extra"]["projectServer"] if dst == "shared-ai" else server["server"]["grpc"]
+                    self.assertEqual(listener["mtls"]["clientCAFile"], "/run/service-secret/project-ai-ca.crt")
         for invalid in ({"namespace": ""}, {"podLabels": {}}):
             values["gateway"] = {"managed": False, **invalid}
             result = subprocess.run(args, input=json.dumps(values), text=True, capture_output=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("gateway.", result.stderr)
+
+    def test_project_ai_opt_out_preserves_only_regular_ai_clients(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.ai.enabled=true,services.ai.image=example:test,redis.address=redis:6379",
+            "--set", "services.project.enabled=true,services.project.image=example:test",
+            "--set-string", "services.project.config.services.shared-ai=",
+        ], text=True)
+        docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(rendered) if o}
+        project = yaml.safe_load(docs["ConfigMap", "shared-project-config"]["data"]["config.yaml"])
+        ai = yaml.safe_load(docs["ConfigMap", "shared-ai-config"]["data"]["config.yaml"])
+        self.assertNotIn("shared-project", ai["services"])
+        self.assertFalse(project["services"].get("shared-ai"))
+        self.assertNotIn("aiTLS", project.get("extra", {}))
+        self.assertNotIn("projectTLS", ai["extra"])
+        self.assertNotIn("projectServer", ai["extra"])
+        self.assertNotIn(("NetworkPolicy", "shared-project-ingress"), docs)
+        self.assertCountEqual([p["port"] for p in docs["Service", "shared-ai"]["spec"]["ports"]],
+                              [10105, 11105, 12105])
 
     def test_ai_cover_upload_uses_only_employee_gateway(self):
         rendered = subprocess.check_output([
@@ -516,6 +556,8 @@ class SharedChartTest(unittest.TestCase):
         self.assertEqual(settings["services"]["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
         self.assertEqual(settings["services"]["shared-task"], "shared-task.dev-shared.svc.cluster.local:10107")
         self.assertNotIn("processOwner", settings.get("extra", {}))
+        self.assertNotIn("shared-ai", settings["services"])
+        self.assertNotIn("aiTLS", settings.get("extra", {}))
         rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-project-manage", "shared-project-portal"})
@@ -540,10 +582,13 @@ class SharedChartTest(unittest.TestCase):
                     self.assertIsNone(re.fullmatch(pattern, prefix + action))
         manage = (api / "plus_service.proto").read_text()
         protected = {rpc for note, rpc in re.findall(r"// (.+)\n\s+rpc (\w+)\(", manage) if "[免权限]" not in note}
+        # 原单核验只接受 AI 服务的双向认证身份。不可声明 HTTP 路由或授予员工菜单权限。
+        internal = set(re.findall(r"^  rpc (\w+)\(\w+\) returns \(\w+\);$", manage, re.MULTILINE))
+        self.assertEqual(internal, {"GetAgentRunOutcome"})
         self.assertIn("CreateJointProject", protected)
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = set(re.findall(r"'/api.shared.project.SharedProjectManagePlus/(\w+)'", policies))
-        self.assertSetEqual(assigned, protected | {"ListMyProjects"})
+        self.assertSetEqual(assigned, (protected - internal) | {"ListMyProjects"})
 
     def test_assessment_restricts_both_gateways_to_public_http(self):
         rendered = subprocess.check_output([

@@ -1,4 +1,4 @@
-"""为本机 Compose 和隔离验收签发工作流和电商服务专用的测试证书。"""
+"""为本机 Compose 和隔离验收按用途签发独立的测试证书。"""
 from pathlib import Path
 import secrets
 import shutil
@@ -41,6 +41,16 @@ def prepare_knowledge_tls(root):
         usage = {"shared-ai": "clientAuth", "base-workflow": "serverAuth"}.get(service, "clientAuth,serverAuth")
         identities[service] = (service, san, usage)
     prepare_identities(directory, identities, "Knowledge")
+
+
+def prepare_project_ai_tls(root):
+    """项目问答与原单核验使用同一对服务身份，和模型、知识库分别签发。"""
+    directory = root / "project-ai-tls"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    prepare_identities(directory, {
+        service: (service, f"DNS:{service},URI:spiffe://oipivot.local/service/{service}", "clientAuth,serverAuth")
+        for service in ("shared-ai", "shared-project")
+    }, "Project AI")
 
 
 def prepare_trade_tls(root):

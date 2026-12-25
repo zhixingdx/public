@@ -27,6 +27,7 @@ const (
 	SharedAiManagePlus_GetBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetBoundExecution"
 	SharedAiManagePlus_CheckBoundAgent_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/CheckBoundAgent"
 	SharedAiManagePlus_RunBoundAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RunBoundAgent"
+	SharedAiManagePlus_LookupRunByCommand_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/LookupRunByCommand"
 	SharedAiManagePlus_IssueAccessToken_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/IssueAccessToken"
 	SharedAiManagePlus_RenameMyConversation_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/RenameMyConversation"
 	SharedAiManagePlus_SetMyConversationFavorite_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
@@ -124,6 +125,8 @@ type SharedAiManagePlusClient interface {
 	CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error)
 	// 仅内网，使用本轮业务授权的文档片段完成问答
 	RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error)
+	// 仅项目双向认证专口按原命令核对受托执行。无 HTTP 映射，不重新调用模型。
+	LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
 	// [免权限] 修改本人会话名称
@@ -334,6 +337,16 @@ func (c *sharedAiManagePlusClient) RunBoundAgent(ctx context.Context, in *BoundT
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BoundAnswer)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunBoundAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoundRunEvidence)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_LookupRunByCommand_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1092,6 +1105,8 @@ type SharedAiManagePlusServer interface {
 	CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error)
 	// 仅内网，使用本轮业务授权的文档片段完成问答
 	RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error)
+	// 仅项目双向认证专口按原命令核对受托执行。无 HTTP 映射，不重新调用模型。
+	LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error)
 	// [免权限] 修改本人会话名称
@@ -1265,6 +1280,9 @@ func (UnimplementedSharedAiManagePlusServer) CheckBoundAgent(context.Context, *B
 }
 func (UnimplementedSharedAiManagePlusServer) RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error) {
 	return nil, status.Error(codes.Unimplemented, "method RunBoundAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error) {
+	return nil, status.Error(codes.Unimplemented, "method LookupRunByCommand not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method IssueAccessToken not implemented")
@@ -1610,6 +1628,24 @@ func _SharedAiManagePlus_RunBoundAgent_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).RunBoundAgent(ctx, req.(*BoundTurn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_LookupRunByCommand_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LookupRunByCommandRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).LookupRunByCommand(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_LookupRunByCommand_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).LookupRunByCommand(ctx, req.(*LookupRunByCommandRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2958,6 +2994,10 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RunBoundAgent",
 			Handler:    _SharedAiManagePlus_RunBoundAgent_Handler,
+		},
+		{
+			MethodName: "LookupRunByCommand",
+			Handler:    _SharedAiManagePlus_LookupRunByCommand_Handler,
 		},
 		{
 			MethodName: "IssueAccessToken",

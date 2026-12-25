@@ -127,7 +127,10 @@ class PaymentTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/payment/v1/plus_portal_service.proto").read_text()
         methods = re.findall(r'rpc (\w+)\([^\n]+\{\s*option [^\n]+post:\s*"(/api/shared/payment/portal/(?:partner|merchant)/[^"]+)"', proto)
-        self.assertEqual(len(methods), 9)
+        self.assertEqual(len(methods), 14)
+        bills = {path for _, path in methods if "/merchant/bill/" in path}
+        self.assertEqual(len(bills), 5)
+        self.assertNotIn("merchant/bill/", (root / "deploy/k8s/web/staff-http.yaml").read_text())
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         for method, path in methods:
             self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
@@ -135,8 +138,14 @@ class PaymentTest(unittest.TestCase):
                 source = (root / "deploy/docker/tenant-web" / name).read_text()
                 patterns = [line.split()[2] for line in source.splitlines()
                             if "location ~ ^/api/shared/payment/portal/" in line]
-                self.assertTrue("location = " + path + " {" in source or
-                                any(re.fullmatch(pattern, path) for pattern in patterns), path)
+                matches = "location = " + path + " {" in source or any(re.fullmatch(pattern, path) for pattern in patterns)
+                self.assertEqual(matches, name == "nginx.conf.template" or path not in bills, path)
+                if name == "nginx.conf.template" and path in bills:
+                    bill = "/api/shared/payment/portal/merchant/bill/"
+                    regex = next(pattern for pattern in patterns if pattern.startswith("^" + bill))
+                    self.assertIn("limit_except POST { deny all; }", source.split(regex)[1].split("set $")[0])
+                    self.assertIn("location " + bill + " { return 404; }", source)
+                    self.assertIsNone(re.fullmatch(regex, bill + "download"))
                 self.assertFalse(any(re.fullmatch(pattern, "/api/shared/payment/portal/merchant/grant/list")
                                      for pattern in patterns))
 

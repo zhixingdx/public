@@ -5,7 +5,8 @@ import json
 import os
 import re
 from pathlib import Path
-from workflow_tls import prepare_model_tls, prepare_knowledge_tls, prepare_workflow_tls, prepare_trade_tls, prepare_fulfillment_tls, prepare_subscription_tls
+from workflow_tls import (prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
+                          prepare_trade_tls, prepare_fulfillment_tls, prepare_subscription_tls)
 import secrets
 import shutil
 import subprocess
@@ -14,7 +15,7 @@ import sys
 
 from state import (local_watch_policy, CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
                    REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY, TRANSFER_PROCESSOR, VIDEO_PROCESSOR,
-                   DEVICE_VIDEO_POLICY, check_material,
+                   DEVICE_VIDEO_POLICY, check_material, create_field_keys, FIELD_KEY_SERVICES,
                    configure_login, existing_volumes, layout, prepare_audit_events, strip_legacy_project,
                    read_local_config, replace_config, upgrade_artifact_seeds, upgrade_local_service_config)
 
@@ -25,8 +26,29 @@ BUSINESS_OFFICIAL_TENANT_ID = "10000"
 PROJECT_DEPENDENCIES = {
     "shared-task": "shared-task:10107", "base-im": "base-im:10018",
     "shared-comment": "shared-comment:10112", "base-static": "base-static:10004",
-    "shared-ai": "shared-ai:10105", "shared-approval": "shared-approval:10106",
+    "shared-ai": "shared-ai:15105", "shared-approval": "shared-approval:10106",
 }
+
+
+def configure_project_ai(name, config):
+    # 每个容器只挂载自己的一张双用途叶证书和公开信任根。
+    leaf = {"certFile": "/project-ai-tls/cert.pem", "keyFile": "/project-ai-tls/key.pem"}
+    server_tls = {**leaf, "clientCAFile": "/project-ai-tls/ca.pem"}
+    client_tls = {**leaf, "caFile": "/project-ai-tls/ca.pem"}
+    extra = config["extra"]
+    services = config.setdefault("services", {})
+    if name == "shared-project":
+        config.setdefault("server", {}).setdefault("grpc", {}).setdefault("mtls", server_tls)
+        extra.setdefault("aiTLS", {**client_tls, "serverName": "shared-ai"})
+        if services.get("shared-ai") == "shared-ai:10105":
+            services["shared-ai"] = PROJECT_DEPENDENCIES["shared-ai"]
+    else:
+        services.setdefault("shared-project", "shared-project:10115")
+        extra.setdefault("projectServer", {"addr": "0.0.0.0:15105", "mtls": server_tls})
+        extra.setdefault("projectTLS", {**client_tls, "serverName": "shared-project"})
+        extra.setdefault("runFieldKeyFile", "/run/secrets/ai-run-fields.json")
+        callers = extra.get("boundCallers", ["shared-studio", "shared-operations"])
+        extra["boundCallers"] = [caller for caller in callers if caller != "shared-project"]
 
 
 def write(path, content, mode=0o444):
@@ -301,7 +323,6 @@ def prepare_extended(folder, name):
             extra["memberDispatchTenants"] = ["tw-local-east", "tw-local-west"]
         if name == "shared-ai":
             extra["tokenIssuers"] = ["shared-facility"]
-            extra["boundCallers"] = ["shared-studio", "shared-operations", "shared-project"]
             storage_origin = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["publicBaseURL"] = tenant_web_origin()
             extra["officialTenantID"] = "1000"
@@ -335,7 +356,9 @@ def prepare_extended(folder, name):
                                     "caFile": "/trade/ca.pem",
                                     "serverNames": {"shared-payment": "shared-payment", "shared-catalog": "shared-catalog"}}
         if name == "shared-project":
-            config["services"] = PROJECT_DEPENDENCIES
+            config["services"] = PROJECT_DEPENDENCIES.copy()
+        if name in ("shared-project", "shared-ai"):
+            configure_project_ai(name, config)
         if name == "shared-task":
             config["services"] = {"base-im": "base-im:10018"}
         if name == "shared-operations":
@@ -350,9 +373,8 @@ def prepare_extended(folder, name):
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]
         write(folder / "setup.sql", "\n".join(sql) + "\n", 0o600)
-        if name in ("wechat", "shared-member", "shared-assessment"):
-            write(folder / "fields.json", json.dumps({"active": "v1", "encryption": {
-                "v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}))
+        if name in FIELD_KEY_SERVICES:
+            create_field_keys(folder / "fields.json")
         if name == "shared-member":
             run("openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256",
                 "-out", folder / "password.pem")
@@ -362,6 +384,8 @@ def prepare_extended(folder, name):
 
 def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
+    if {"shared-project", "shared-ai"}.intersection(extended_services):
+        prepare_project_ai_tls(target)
     if {"shared-trade", "shared-catalog", "shared-payment"}.intersection(extended_services):
         prepare_trade_tls(target)
         prepare_subscription_tls(target)
@@ -409,10 +433,11 @@ def enable_project_dependencies(target):
                                 fileInternalOrigin="http://object-store:9000")
     for name, addr in PROJECT_DEPENDENCIES.items():
         project.setdefault("services", {}).setdefault(name, addr)
+    for service in ("shared-project", "shared-ai"):
+        configure_project_ai(service, configs[service])
     for service, key, initial in (
         ("im", "notifyCallers", ["shared-approval", "shared-task"]),
         ("shared-member", "allowedMemberValidationCallers", ["shared-task", "shared-operations"]),
-        ("shared-ai", "boundCallers", ["shared-studio", "shared-operations"]),
     ):
         allowed = configs[service]["extra"].setdefault(key, initial)
         if "shared-project" not in allowed:

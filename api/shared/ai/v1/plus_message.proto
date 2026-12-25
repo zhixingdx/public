@@ -1813,6 +1813,30 @@ message BoundAnswer {
   string callID = 4;
   string source = 5;
   string metering = 6;
+  // 平台运行号与项目原单、模型调用号分别定位。
+  string aiRunID = 7;
+}
+
+// 仅原受托服务按命令查证。业务对象和本人范围只参与核验，不能改变去重范围。
+message LookupRunByCommandRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string action = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string commandID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string businessID = 5 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string actorType = 6 [(buf.validate.field).string = {in:["staff","member"]}];
+  string actorID = 7 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string identityCode = 8 [(buf.validate.field).string.max_bytes = 63];
+}
+
+// 仅返回执行关联与状态。不会返回原始正文、模型输入、额度或其他来源的记录。
+message BoundRunEvidence {
+  string aiRunID = 1;
+  string state = 2;
+  string callID = 3;
+  string source = 4;
+  string metering = 5;
+  int64 revision = 6;
 }
 
 message AgentGrantItem {

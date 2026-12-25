@@ -15,6 +15,7 @@ spec:
       ports:
         - {protocol: TCP, port: 10107}
 ---
+# 单独启用项目时应用下列 HTTP 策略。联用 AI 时由 Chart 按网关标签和双向服务身份收紧入站，不叠加本段。
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

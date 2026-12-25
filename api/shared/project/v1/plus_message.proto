@@ -82,7 +82,8 @@ message ProjectCommand {
   int64 occurredAt = 40 [(buf.validate.field).int64.gte = 0];
   bool requiresHandover = 41;
   string health = 42 [(buf.validate.field).string.max_bytes = 63];
-  string aiRunID = 43 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  // 采纳时只认项目来源记录，不接受平台运行号。
+  string projectRunID = 43 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string identity = 44 [(buf.validate.field).string.max_bytes = 63];
   string partnerID = 45 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
 }
@@ -216,6 +217,7 @@ message ProjectView {
   repeated ProjectItem handovers = 42;
   repeated ProjectItem deliveries = 43;
   repeated string allowedActions = 44;
+  string draftProgressUnavailableReason = 45;
 }
 
 message ProjectList {
@@ -256,5 +258,28 @@ message Suggestion {
   repeated ProjectItem data = 2;
   repeated string selectedIDs = 3;
   int64 revision = 4;
-  string runID = 5;
+  string projectRunID = 5;
+  string aiRunID = 10;
+}
+
+// 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。
+message GetAgentRunOutcomeRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string action = 3 [(buf.validate.field).string = {in:["previewPlan","draftProgress","askProject"]}];
+  string commandID = 4 [(buf.validate.field).string = {pattern:"^project-[A-Za-z0-9_-]{1,15}$"}];
+  string businessID = 5 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string actorType = 6 [(buf.validate.field).string = {in:["staff","member"]}];
+  string actorID = 7 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string identityCode = 8 [(buf.validate.field).string.max_bytes = 63];
+  string aiRunID = 9 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+
+message AgentRunOutcome {
+  string projectRunID = 1;
+  string aiRunID = 2;
+  string status = 3;
+  string reason = 4;
+  int64 revision = 5;
+  int64 observedAt = 6;
 }

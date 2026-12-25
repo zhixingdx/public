@@ -16,10 +16,8 @@ services:
     config:
       extra:
         allowedMemberValidationCallers: [shared-task, shared-operations, shared-project]
-  ai:
-    config:
-      extra:
-        boundCallers: [shared-studio, shared-operations, shared-project]
+  # 联用 AI 时，两端运行 Secret 需分别提供 project-ai.crt、project-ai.key、project-ai-ca.crt。
+  # 由 Chart 配置 15105 和 10115 专口，普通 boundCallers 不授权 shared-project。
   task:
     config:
       extra:

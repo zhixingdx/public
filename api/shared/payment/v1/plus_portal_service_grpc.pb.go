@@ -56,6 +56,11 @@ const (
 	SharedPaymentPortalPlus_PreviewPayoutEvidence_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/PreviewPayoutEvidence"
 	SharedPaymentPortalPlus_SubmitPayoutEvidence_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPayoutEvidence"
 	SharedPaymentPortalPlus_ReviewPayoutEvidence_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/ReviewPayoutEvidence"
+	SharedPaymentPortalPlus_PrepareChannelBillUpload_FullMethodName   = "/api.shared.payment.SharedPaymentPortalPlus/PrepareChannelBillUpload"
+	SharedPaymentPortalPlus_PrecheckChannelBill_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/PrecheckChannelBill"
+	SharedPaymentPortalPlus_ConfirmChannelBill_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill"
+	SharedPaymentPortalPlus_ListChannelBills_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/ListChannelBills"
+	SharedPaymentPortalPlus_GetChannelBill_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/GetChannelBill"
 )
 
 // SharedPaymentPortalPlusClient is the client API for SharedPaymentPortalPlus service.
@@ -136,6 +141,16 @@ type SharedPaymentPortalPlusClient interface {
 	SubmitPayoutEvidence(ctx context.Context, in *SubmitPayoutEvidenceRequest, opts ...grpc.CallOption) (*ExternalPayoutDetail, error)
 	// 按原分配独立核实商户出款或退汇
 	ReviewPayoutEvidence(ctx context.Context, in *ReviewPayoutEvidenceRequest, opts ...grpc.CallOption) (*ExternalPayoutDetail, error)
+	// 商户账单原件限时私有上传
+	PrepareChannelBillUpload(ctx context.Context, in *ChannelBillUploadRequest, opts ...grpc.CallOption) (*PayoutUpload, error)
+	// 归档私有原件并整批预检
+	PrecheckChannelBill(ctx context.Context, in *PrecheckChannelBillRequest, opts ...grpc.CallOption) (*ChannelBillView, error)
+	// 核对预检摘要，追加渠道账单证据
+	ConfirmChannelBill(ctx context.Context, in *ConfirmChannelBillRequest, opts ...grpc.CallOption) (*ChannelBillView, error)
+	// 查看本商户账单历史
+	ListChannelBills(ctx context.Context, in *ListChannelBillsRequest, opts ...grpc.CallOption) (*ChannelBillsPage, error)
+	// 分页查看本商户账单预检与更正依据
+	GetChannelBill(ctx context.Context, in *GetChannelBillRequest, opts ...grpc.CallOption) (*ChannelBillDetail, error)
 }
 
 type sharedPaymentPortalPlusClient struct {
@@ -516,6 +531,56 @@ func (c *sharedPaymentPortalPlusClient) ReviewPayoutEvidence(ctx context.Context
 	return out, nil
 }
 
+func (c *sharedPaymentPortalPlusClient) PrepareChannelBillUpload(ctx context.Context, in *ChannelBillUploadRequest, opts ...grpc.CallOption) (*PayoutUpload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PayoutUpload)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_PrepareChannelBillUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) PrecheckChannelBill(ctx context.Context, in *PrecheckChannelBillRequest, opts ...grpc.CallOption) (*ChannelBillView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChannelBillView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_PrecheckChannelBill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ConfirmChannelBill(ctx context.Context, in *ConfirmChannelBillRequest, opts ...grpc.CallOption) (*ChannelBillView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChannelBillView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ConfirmChannelBill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ListChannelBills(ctx context.Context, in *ListChannelBillsRequest, opts ...grpc.CallOption) (*ChannelBillsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChannelBillsPage)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListChannelBills_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) GetChannelBill(ctx context.Context, in *GetChannelBillRequest, opts ...grpc.CallOption) (*ChannelBillDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChannelBillDetail)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_GetChannelBill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedPaymentPortalPlusServer is the server API for SharedPaymentPortalPlus service.
 // All implementations must embed UnimplementedSharedPaymentPortalPlusServer
 // for forward compatibility.
@@ -594,6 +659,16 @@ type SharedPaymentPortalPlusServer interface {
 	SubmitPayoutEvidence(context.Context, *SubmitPayoutEvidenceRequest) (*ExternalPayoutDetail, error)
 	// 按原分配独立核实商户出款或退汇
 	ReviewPayoutEvidence(context.Context, *ReviewPayoutEvidenceRequest) (*ExternalPayoutDetail, error)
+	// 商户账单原件限时私有上传
+	PrepareChannelBillUpload(context.Context, *ChannelBillUploadRequest) (*PayoutUpload, error)
+	// 归档私有原件并整批预检
+	PrecheckChannelBill(context.Context, *PrecheckChannelBillRequest) (*ChannelBillView, error)
+	// 核对预检摘要，追加渠道账单证据
+	ConfirmChannelBill(context.Context, *ConfirmChannelBillRequest) (*ChannelBillView, error)
+	// 查看本商户账单历史
+	ListChannelBills(context.Context, *ListChannelBillsRequest) (*ChannelBillsPage, error)
+	// 分页查看本商户账单预检与更正依据
+	GetChannelBill(context.Context, *GetChannelBillRequest) (*ChannelBillDetail, error)
 	mustEmbedUnimplementedSharedPaymentPortalPlusServer()
 }
 
@@ -714,6 +789,21 @@ func (UnimplementedSharedPaymentPortalPlusServer) SubmitPayoutEvidence(context.C
 }
 func (UnimplementedSharedPaymentPortalPlusServer) ReviewPayoutEvidence(context.Context, *ReviewPayoutEvidenceRequest) (*ExternalPayoutDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReviewPayoutEvidence not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) PrepareChannelBillUpload(context.Context, *ChannelBillUploadRequest) (*PayoutUpload, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareChannelBillUpload not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) PrecheckChannelBill(context.Context, *PrecheckChannelBillRequest) (*ChannelBillView, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrecheckChannelBill not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ConfirmChannelBill(context.Context, *ConfirmChannelBillRequest) (*ChannelBillView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmChannelBill not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ListChannelBills(context.Context, *ListChannelBillsRequest) (*ChannelBillsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListChannelBills not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) GetChannelBill(context.Context, *GetChannelBillRequest) (*ChannelBillDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetChannelBill not implemented")
 }
 func (UnimplementedSharedPaymentPortalPlusServer) mustEmbedUnimplementedSharedPaymentPortalPlusServer() {
 }
@@ -1403,6 +1493,96 @@ func _SharedPaymentPortalPlus_ReviewPayoutEvidence_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedPaymentPortalPlus_PrepareChannelBillUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChannelBillUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).PrepareChannelBillUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_PrepareChannelBillUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).PrepareChannelBillUpload(ctx, req.(*ChannelBillUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_PrecheckChannelBill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrecheckChannelBillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).PrecheckChannelBill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_PrecheckChannelBill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).PrecheckChannelBill(ctx, req.(*PrecheckChannelBillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ConfirmChannelBill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmChannelBillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ConfirmChannelBill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ConfirmChannelBill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ConfirmChannelBill(ctx, req.(*ConfirmChannelBillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ListChannelBills_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListChannelBillsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ListChannelBills(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ListChannelBills_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ListChannelBills(ctx, req.(*ListChannelBillsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_GetChannelBill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetChannelBillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).GetChannelBill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_GetChannelBill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).GetChannelBill(ctx, req.(*GetChannelBillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedPaymentPortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedPaymentPortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1557,6 +1737,26 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReviewPayoutEvidence",
 			Handler:    _SharedPaymentPortalPlus_ReviewPayoutEvidence_Handler,
+		},
+		{
+			MethodName: "PrepareChannelBillUpload",
+			Handler:    _SharedPaymentPortalPlus_PrepareChannelBillUpload_Handler,
+		},
+		{
+			MethodName: "PrecheckChannelBill",
+			Handler:    _SharedPaymentPortalPlus_PrecheckChannelBill_Handler,
+		},
+		{
+			MethodName: "ConfirmChannelBill",
+			Handler:    _SharedPaymentPortalPlus_ConfirmChannelBill_Handler,
+		},
+		{
+			MethodName: "ListChannelBills",
+			Handler:    _SharedPaymentPortalPlus_ListChannelBills_Handler,
+		},
+		{
+			MethodName: "GetChannelBill",
+			Handler:    _SharedPaymentPortalPlus_GetChannelBill_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

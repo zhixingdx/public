@@ -36,6 +36,8 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 
 默认关闭。在 [Base 模型服务](../base/README.md#模型供给与点数) 就绪后启用 `model.enabled`。只有 `shared-ai` 获得 `base-model.<Base 命名空间>.svc.<集群域名>:10021` 地址和双向 TLS 配置。在其运行 Secret 提供专属客户端 `model.crt`、`model.key` 和 `model-ca.crt`。服务端校验名为 `base-model`。项目和渠道须与供给方对应。员工使用 Manage，成员使用 Portal，个人对话由本次核验的租户账号持有。
 
+在 `shared-ai-runtime` 提供独立的 `run-fields.json`，以 `extra.runFieldKeyFile` 只读加载。按 [privatefield](../../../backend/pkg/privatefield/protector.go) 格式设置 `active`、`encryption` 和 `index`。加密密钥和索引密钥分别用 32 个独立随机字节做 Base64 编码。各 AI 副本使用同一份材料，随运行库受控备份，不写入 values、ConfigMap 或日志。计费调用需要在 `services.ai.config.extra.runBudget.maxMicros` 显式设置整轮微点上限。缺省为 0，仅允许平台试用、自配和零价调用。
+
 ## HTTP 入口与镜像匹配
 
 [服务清单](catalog.yaml)定义端口和依赖，[路由模板](templates/routes.yaml)根据启用状态、域名和 routes 开关生成规则。设置了 `employeeListener` 的服务在[路径清单](http-routes.yaml)中按端列出开放接口。其他服务按角色前缀转发。IAM 授权使用上游实际注册的 RPC 名称。升级前对照目标镜像、监听端口、路径和会话校验，确认管理和成员域名分离。
@@ -56,7 +58,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | frontend | 员工编辑、发布和读取配置走 Manage。成员按域名、站点租户和当前身份读取发布内容，核对 `extra.domains` |
 | assessment | 设置 `services.assessment.image` 和 `enabled`。`shared-assessment-runtime` 需含 `config.yaml`、`fields.json`。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。员工与成员分别暴露 91 和 16 条业务路径，10209 只在内网开放。核对[审批、元数据与 AI 许可](../../../backend/shared/assessment/README.md) |
 | elearning | 员工与成员各走本端清单，运行时 Secret 提供各副本一致的 `extra.ticketKey`。另核对审批流程、媒体和行业回调 |
-| project | 员工 Manage 11115，成员 Portal 12115，内网探测 10115。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；使用独立 `shared-project-runtime` 和项目库，按下方示例核对入口和授权 |
+| project | 员工 Manage 11115，成员 Portal 12115，10115 用于内网探测和 AI 原单核验。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；使用独立 `shared-project-runtime` 和项目库，按下方示例核对入口和授权 |
 | studio | 员工与成员各走本端清单，核对审批流程所有者、私有文件、AI 和知识库依赖 |
 
 AI 需使用支持双监听器的镜像和同环境的 shared-member。启用[模型客户端](#模型客户端)后，由 [base-model](../../../backend/base/model/README.md#配置与开放顺序) 管理生成模型的连接、凭据、部署、费率和用途路由。先核对消费单位的可用范围与点数，再在 Agent 版本中设置 `allowedSources`。留空 `deploymentVersionID` 时按用途路由，指定版本时仍须满足消费单位的授权和来源限制。
@@ -72,7 +74,8 @@ AI 需使用支持双监听器的镜像和同环境的 shared-member。启用[�
 | TCP 端口 | 允许的来源 |
 | --- | --- |
 | 11105、12105 | `gateway.namespace` 中符合 `gateway.podLabels` 的网关 Pod。默认命名空间为 `gateway`，标签为 `app.kubernetes.io/name=apisix` 和 `app.kubernetes.io/instance=gateway`。使用外部网关时即使 `gateway.managed: false` 也要填实际值。 |
-| 10105 | 本次 Shared 命名空间内，`app.kubernetes.io/name` 为 `shared-facility`、`shared-studio`、`shared-operations`、`shared-project` 或 `shared-assessment` 的 Pod。跨命名空间调用需独立配置限定来源的策略。 |
+| 10105 | 本次 Shared 命名空间内，`app.kubernetes.io/name` 为 `shared-facility`、`shared-studio`、`shared-operations` 或 `shared-assessment` 的 Pod。跨命名空间调用需独立配置限定来源的策略。 |
+| 15105 | 仅在联用项目和 AI 时开放。同一命名空间、同一次发布的 `shared-project` 通过双向认证调用，普通 10105 不接受项目身份。 |
 
 网络准入后，分别按实际授权核对 `extra.tokenIssuers`、`extra.boundCallers` 和 `extra.executionCallers`。默认受信内网模式依赖调用方申明身份，应限制创建工作负载、修改标签及策略的权限。各调用方需要独立验证身份时，在 AI 及其所有客户端同时配置双向 TLS，核对证书 URI 与服务名。AI 到知识服务的 `extra.knowledgeTLS` 只用于该下游，不能用于验证 AI 的入站调用方。另需核对[知识服务入站](../base/README.md#知识服务入站)。
 
@@ -217,7 +220,9 @@ subscriptionPurchase:
 
 ## 项目协作部署
 
-在下方任务示例之后叠加 [Base 项目授权](../examples/project-base-values.yaml)、[Shared 项目配置](../examples/project-shared-values.yaml) 和 [项目入站策略](../examples/project-ingress.yaml)。示例按 `dev-base` 与 `dev-shared` 分离。合并列表时保留其他已授权工作负载。项目入口只放行网关，任务 10107 另允许项目 Pod。已有默认拒绝策略的集群还须按[服务清单](catalog.yaml)放行项目到成员、审批、评论和 AI 的内部端口。
+在下方任务示例之后叠加 [Base 项目授权](../examples/project-base-values.yaml)、[Shared 项目配置](../examples/project-shared-values.yaml) 和 [项目入站策略](../examples/project-ingress.yaml)。示例按 `dev-base` 与 `dev-shared` 分离。合并列表时保留其他已授权工作负载。任务 10107 另允许项目 Pod。单独启用项目时应用示例中的项目 HTTP 策略。联用 AI 时，项目入站改由 Chart 管理，勿叠加该段，11115、12115 仅放行网关，10115 仅放行同一命名空间、同一次发布的 AI Pod。已有默认拒绝策略的集群还须按[服务清单](catalog.yaml)放行项目到成员、审批、评论和 AI 的内部端口。
+
+同一次发布启用项目和 AI 后，由 Chart 注册项目到 AI 的 15105 和 AI 回查项目的 10115。两端各自的运行 Secret 提供 `project-ai.crt`、`project-ai.key` 和 `project-ai-ca.crt`，独立于模型与知识库。每个服务只持有自己的私钥，证书同时允许客户端和服务端用途，DNS SAN 为本服务名，URI SAN 形如 `spiffe://oipivot.local/service/shared-project` 或 `spiffe://oipivot.local/service/shared-ai`。不要将项目加入 `shared-ai.extra.boundCallers`。单独启用任一端，或设置 `services.project.config.services.shared-ai` 为空字符串时，Chart 不装配这对通道。
 
 先升级支持项目来源的任务镜像。成员仅允许名单核验，IM 只允许同单位员工通知。办理租户在审批中心引用、发布并启用 `shared-project:releasePublish` 对应的流程与表单版本，安排独立员工审核。AI 需要服务绑定、租户开关和智能体授权。未启用的可选依赖在 `services.project.config.services` 下将对应地址设为空字符串。员工和成员分别核对管理动作与本人权限。终止联动前先回读、核销或撤销在途职责并保留原业务库。
 

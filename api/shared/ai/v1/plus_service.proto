@@ -33,6 +33,8 @@ service SharedAiManagePlus {
   rpc CheckBoundAgent(BoundAgentKey) returns (BoundAgentState);
   // 仅内网，使用本轮业务授权的文档片段完成问答
   rpc RunBoundAgent(BoundTurn) returns (BoundAnswer);
+  // 仅项目双向认证专口按原命令核对受托执行。无 HTTP 映射，不重新调用模型。
+  rpc LookupRunByCommand(LookupRunByCommandRequest) returns (BoundRunEvidence);
   // 内网受信服务按租户与主体签发受限 AI 运行令牌
   rpc IssueAccessToken(IssueAccessTokenRequest) returns (AccessTokenReply);
   // [免权限] 修改本人会话名称

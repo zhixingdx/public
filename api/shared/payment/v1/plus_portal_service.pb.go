@@ -25,7 +25,7 @@ var File_shared_payment_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_payment_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/payment/v1/plus_portal_service.proto\x12\x12api.shared.payment\x1a\x1cgoogle/api/annotations.proto\x1a$shared/payment/v1/plus_message.proto2\x8a-\n" +
+	"+shared/payment/v1/plus_portal_service.proto\x12\x12api.shared.payment\x1a\x1cgoogle/api/annotations.proto\x1a$shared/payment/v1/plus_message.proto2\xc63\n" +
 	"\x17SharedPaymentPortalPlus\x12\x94\x01\n" +
 	"\x0eGetRefundLimit\x12\".api.shared.payment.RefundLimitKey\x1a#.api.shared.payment.RefundLimitView\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/payment/portal/refund/limit/detail\x12\x93\x01\n" +
 	"\x0eSetRefundLimit\x12$.api.shared.payment.RefundLimitInput\x1a#.api.shared.payment.RefundLimitView\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/payment/portal/refund/limit/set\x12\xa0\x01\n" +
@@ -64,7 +64,12 @@ const file_shared_payment_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x15PreparePayoutEvidence\x12%.api.shared.payment.PayoutFileRequest\x1a .api.shared.payment.PayoutUpload\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/payment/portal/trade/payouts/prepare\x12\xa1\x01\n" +
 	"\x15PreviewPayoutEvidence\x12(.api.shared.payment.PayoutPreviewRequest\x1a!.api.shared.payment.PayoutPreview\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/payment/portal/trade/payouts/preview\x12\xad\x01\n" +
 	"\x14SubmitPayoutEvidence\x12/.api.shared.payment.SubmitPayoutEvidenceRequest\x1a(.api.shared.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/payment/portal/trade/payouts/submit\x12\xad\x01\n" +
-	"\x14ReviewPayoutEvidence\x12/.api.shared.payment.ReviewPayoutEvidenceRequest\x1a(.api.shared.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/payment/portal/trade/payouts/reviewBQ\n" +
+	"\x14ReviewPayoutEvidence\x12/.api.shared.payment.ReviewPayoutEvidenceRequest\x1a(.api.shared.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/payment/portal/trade/payouts/review\x12\xa6\x01\n" +
+	"\x18PrepareChannelBillUpload\x12,.api.shared.payment.ChannelBillUploadRequest\x1a .api.shared.payment.PayoutUpload\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/payment/portal/merchant/bill/upload\x12\xa8\x01\n" +
+	"\x13PrecheckChannelBill\x12..api.shared.payment.PrecheckChannelBillRequest\x1a#.api.shared.payment.ChannelBillView\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/payment/portal/merchant/bill/precheck\x12\xa5\x01\n" +
+	"\x12ConfirmChannelBill\x12-.api.shared.payment.ConfirmChannelBillRequest\x1a#.api.shared.payment.ChannelBillView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/payment/portal/merchant/bill/confirm\x12\x9f\x01\n" +
+	"\x10ListChannelBills\x12+.api.shared.payment.ListChannelBillsRequest\x1a$.api.shared.payment.ChannelBillsPage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/payment/portal/merchant/bill/list\x12\x9b\x01\n" +
+	"\x0eGetChannelBill\x12).api.shared.payment.GetChannelBillRequest\x1a%.api.shared.payment.ChannelBillDetail\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/payment/portal/merchant/bill/getBQ\n" +
 	"\x12api.shared.paymentP\x01Z9github.com/zhixingdx/public/api/shared/payment/v1;paymentb\x06proto3"
 
 var file_shared_payment_v1_plus_portal_service_proto_goTypes = []any{
@@ -96,28 +101,36 @@ var file_shared_payment_v1_plus_portal_service_proto_goTypes = []any{
 	(*PayoutPreviewRequest)(nil),             // 25: api.shared.payment.PayoutPreviewRequest
 	(*SubmitPayoutEvidenceRequest)(nil),      // 26: api.shared.payment.SubmitPayoutEvidenceRequest
 	(*ReviewPayoutEvidenceRequest)(nil),      // 27: api.shared.payment.ReviewPayoutEvidenceRequest
-	(*RefundLimitView)(nil),                  // 28: api.shared.payment.RefundLimitView
-	(*ShopRefundOwnerView)(nil),              // 29: api.shared.payment.ShopRefundOwnerView
-	(*PartnerProgress)(nil),                  // 30: api.shared.payment.PartnerProgress
-	(*PartnerMerchants)(nil),                 // 31: api.shared.payment.PartnerMerchants
-	(*PartnerImageRef)(nil),                  // 32: api.shared.payment.PartnerImageRef
-	(*PartnerMerchant)(nil),                  // 33: api.shared.payment.PartnerMerchant
-	(*OrderPage)(nil),                        // 34: api.shared.payment.OrderPage
-	(*OrderView)(nil),                        // 35: api.shared.payment.OrderView
-	(*RefundView)(nil),                       // 36: api.shared.payment.RefundView
-	(*RefundPage)(nil),                       // 37: api.shared.payment.RefundPage
-	(*SubscriptionPage)(nil),                 // 38: api.shared.payment.SubscriptionPage
-	(*SubscriptionView)(nil),                 // 39: api.shared.payment.SubscriptionView
-	(*StatsReply)(nil),                       // 40: api.shared.payment.StatsReply
-	(*TradePaymentsPage)(nil),                // 41: api.shared.payment.TradePaymentsPage
-	(*TradeRefundsPage)(nil),                 // 42: api.shared.payment.TradeRefundsPage
-	(*TradeRefundDetail)(nil),                // 43: api.shared.payment.TradeRefundDetail
-	(*TradeDifferencesPage)(nil),             // 44: api.shared.payment.TradeDifferencesPage
-	(*TradeDifferenceView)(nil),              // 45: api.shared.payment.TradeDifferenceView
-	(*ExternalPayoutReviewsPage)(nil),        // 46: api.shared.payment.ExternalPayoutReviewsPage
-	(*ExternalPayoutDetail)(nil),             // 47: api.shared.payment.ExternalPayoutDetail
-	(*PayoutUpload)(nil),                     // 48: api.shared.payment.PayoutUpload
-	(*PayoutPreview)(nil),                    // 49: api.shared.payment.PayoutPreview
+	(*ChannelBillUploadRequest)(nil),         // 28: api.shared.payment.ChannelBillUploadRequest
+	(*PrecheckChannelBillRequest)(nil),       // 29: api.shared.payment.PrecheckChannelBillRequest
+	(*ConfirmChannelBillRequest)(nil),        // 30: api.shared.payment.ConfirmChannelBillRequest
+	(*ListChannelBillsRequest)(nil),          // 31: api.shared.payment.ListChannelBillsRequest
+	(*GetChannelBillRequest)(nil),            // 32: api.shared.payment.GetChannelBillRequest
+	(*RefundLimitView)(nil),                  // 33: api.shared.payment.RefundLimitView
+	(*ShopRefundOwnerView)(nil),              // 34: api.shared.payment.ShopRefundOwnerView
+	(*PartnerProgress)(nil),                  // 35: api.shared.payment.PartnerProgress
+	(*PartnerMerchants)(nil),                 // 36: api.shared.payment.PartnerMerchants
+	(*PartnerImageRef)(nil),                  // 37: api.shared.payment.PartnerImageRef
+	(*PartnerMerchant)(nil),                  // 38: api.shared.payment.PartnerMerchant
+	(*OrderPage)(nil),                        // 39: api.shared.payment.OrderPage
+	(*OrderView)(nil),                        // 40: api.shared.payment.OrderView
+	(*RefundView)(nil),                       // 41: api.shared.payment.RefundView
+	(*RefundPage)(nil),                       // 42: api.shared.payment.RefundPage
+	(*SubscriptionPage)(nil),                 // 43: api.shared.payment.SubscriptionPage
+	(*SubscriptionView)(nil),                 // 44: api.shared.payment.SubscriptionView
+	(*StatsReply)(nil),                       // 45: api.shared.payment.StatsReply
+	(*TradePaymentsPage)(nil),                // 46: api.shared.payment.TradePaymentsPage
+	(*TradeRefundsPage)(nil),                 // 47: api.shared.payment.TradeRefundsPage
+	(*TradeRefundDetail)(nil),                // 48: api.shared.payment.TradeRefundDetail
+	(*TradeDifferencesPage)(nil),             // 49: api.shared.payment.TradeDifferencesPage
+	(*TradeDifferenceView)(nil),              // 50: api.shared.payment.TradeDifferenceView
+	(*ExternalPayoutReviewsPage)(nil),        // 51: api.shared.payment.ExternalPayoutReviewsPage
+	(*ExternalPayoutDetail)(nil),             // 52: api.shared.payment.ExternalPayoutDetail
+	(*PayoutUpload)(nil),                     // 53: api.shared.payment.PayoutUpload
+	(*PayoutPreview)(nil),                    // 54: api.shared.payment.PayoutPreview
+	(*ChannelBillView)(nil),                  // 55: api.shared.payment.ChannelBillView
+	(*ChannelBillsPage)(nil),                 // 56: api.shared.payment.ChannelBillsPage
+	(*ChannelBillDetail)(nil),                // 57: api.shared.payment.ChannelBillDetail
 }
 var file_shared_payment_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.payment.SharedPaymentPortalPlus.GetRefundLimit:input_type -> api.shared.payment.RefundLimitKey
@@ -157,45 +170,55 @@ var file_shared_payment_v1_plus_portal_service_proto_depIdxs = []int32{
 	25, // 34: api.shared.payment.SharedPaymentPortalPlus.PreviewPayoutEvidence:input_type -> api.shared.payment.PayoutPreviewRequest
 	26, // 35: api.shared.payment.SharedPaymentPortalPlus.SubmitPayoutEvidence:input_type -> api.shared.payment.SubmitPayoutEvidenceRequest
 	27, // 36: api.shared.payment.SharedPaymentPortalPlus.ReviewPayoutEvidence:input_type -> api.shared.payment.ReviewPayoutEvidenceRequest
-	28, // 37: api.shared.payment.SharedPaymentPortalPlus.GetRefundLimit:output_type -> api.shared.payment.RefundLimitView
-	28, // 38: api.shared.payment.SharedPaymentPortalPlus.SetRefundLimit:output_type -> api.shared.payment.RefundLimitView
-	29, // 39: api.shared.payment.SharedPaymentPortalPlus.GetShopRefundOwner:output_type -> api.shared.payment.ShopRefundOwnerView
-	29, // 40: api.shared.payment.SharedPaymentPortalPlus.SetShopRefundOwner:output_type -> api.shared.payment.ShopRefundOwnerView
-	30, // 41: api.shared.payment.SharedPaymentPortalPlus.StartAlipayAuthorization:output_type -> api.shared.payment.PartnerProgress
-	30, // 42: api.shared.payment.SharedPaymentPortalPlus.RefreshAlipayAuthorization:output_type -> api.shared.payment.PartnerProgress
-	7,  // 43: api.shared.payment.SharedPaymentPortalPlus.GetMerchantGrant:output_type -> api.shared.payment.MerchantGrantInput
-	7,  // 44: api.shared.payment.SharedPaymentPortalPlus.SetMerchantGrant:output_type -> api.shared.payment.MerchantGrantInput
-	31, // 45: api.shared.payment.SharedPaymentPortalPlus.ListMyPartners:output_type -> api.shared.payment.PartnerMerchants
-	32, // 46: api.shared.payment.SharedPaymentPortalPlus.UploadPartnerImage:output_type -> api.shared.payment.PartnerImageRef
-	30, // 47: api.shared.payment.SharedPaymentPortalPlus.SubmitPartnerApplication:output_type -> api.shared.payment.PartnerProgress
-	30, // 48: api.shared.payment.SharedPaymentPortalPlus.RefreshPartnerApplication:output_type -> api.shared.payment.PartnerProgress
-	33, // 49: api.shared.payment.SharedPaymentPortalPlus.RequestPartnerExit:output_type -> api.shared.payment.PartnerMerchant
-	34, // 50: api.shared.payment.SharedPaymentPortalPlus.ListMyOrders:output_type -> api.shared.payment.OrderPage
-	35, // 51: api.shared.payment.SharedPaymentPortalPlus.ReadMyOrder:output_type -> api.shared.payment.OrderView
-	36, // 52: api.shared.payment.SharedPaymentPortalPlus.RequestMyRefund:output_type -> api.shared.payment.RefundView
-	37, // 53: api.shared.payment.SharedPaymentPortalPlus.ListMyRefunds:output_type -> api.shared.payment.RefundPage
-	38, // 54: api.shared.payment.SharedPaymentPortalPlus.ListMySubscriptions:output_type -> api.shared.payment.SubscriptionPage
-	39, // 55: api.shared.payment.SharedPaymentPortalPlus.CancelMySubscription:output_type -> api.shared.payment.SubscriptionView
-	39, // 56: api.shared.payment.SharedPaymentPortalPlus.SetMyAutoRenew:output_type -> api.shared.payment.SubscriptionView
-	34, // 57: api.shared.payment.SharedPaymentPortalPlus.FinanceOrders:output_type -> api.shared.payment.OrderPage
-	37, // 58: api.shared.payment.SharedPaymentPortalPlus.FinanceRefunds:output_type -> api.shared.payment.RefundPage
-	38, // 59: api.shared.payment.SharedPaymentPortalPlus.FinanceSubscriptions:output_type -> api.shared.payment.SubscriptionPage
-	36, // 60: api.shared.payment.SharedPaymentPortalPlus.ReviewRefund:output_type -> api.shared.payment.RefundView
-	36, // 61: api.shared.payment.SharedPaymentPortalPlus.ReconcileRefund:output_type -> api.shared.payment.RefundView
-	40, // 62: api.shared.payment.SharedPaymentPortalPlus.OrderStats:output_type -> api.shared.payment.StatsReply
-	41, // 63: api.shared.payment.SharedPaymentPortalPlus.ListTradePayments:output_type -> api.shared.payment.TradePaymentsPage
-	42, // 64: api.shared.payment.SharedPaymentPortalPlus.ListTradeRefunds:output_type -> api.shared.payment.TradeRefundsPage
-	43, // 65: api.shared.payment.SharedPaymentPortalPlus.ReviewTradeRefund:output_type -> api.shared.payment.TradeRefundDetail
-	44, // 66: api.shared.payment.SharedPaymentPortalPlus.ListTradeDifferences:output_type -> api.shared.payment.TradeDifferencesPage
-	45, // 67: api.shared.payment.SharedPaymentPortalPlus.ReviewTradeDifference:output_type -> api.shared.payment.TradeDifferenceView
-	46, // 68: api.shared.payment.SharedPaymentPortalPlus.ListExternalPayoutReviews:output_type -> api.shared.payment.ExternalPayoutReviewsPage
-	47, // 69: api.shared.payment.SharedPaymentPortalPlus.GetExternalPayoutDetail:output_type -> api.shared.payment.ExternalPayoutDetail
-	48, // 70: api.shared.payment.SharedPaymentPortalPlus.PreparePayoutEvidence:output_type -> api.shared.payment.PayoutUpload
-	49, // 71: api.shared.payment.SharedPaymentPortalPlus.PreviewPayoutEvidence:output_type -> api.shared.payment.PayoutPreview
-	47, // 72: api.shared.payment.SharedPaymentPortalPlus.SubmitPayoutEvidence:output_type -> api.shared.payment.ExternalPayoutDetail
-	47, // 73: api.shared.payment.SharedPaymentPortalPlus.ReviewPayoutEvidence:output_type -> api.shared.payment.ExternalPayoutDetail
-	37, // [37:74] is the sub-list for method output_type
-	0,  // [0:37] is the sub-list for method input_type
+	28, // 37: api.shared.payment.SharedPaymentPortalPlus.PrepareChannelBillUpload:input_type -> api.shared.payment.ChannelBillUploadRequest
+	29, // 38: api.shared.payment.SharedPaymentPortalPlus.PrecheckChannelBill:input_type -> api.shared.payment.PrecheckChannelBillRequest
+	30, // 39: api.shared.payment.SharedPaymentPortalPlus.ConfirmChannelBill:input_type -> api.shared.payment.ConfirmChannelBillRequest
+	31, // 40: api.shared.payment.SharedPaymentPortalPlus.ListChannelBills:input_type -> api.shared.payment.ListChannelBillsRequest
+	32, // 41: api.shared.payment.SharedPaymentPortalPlus.GetChannelBill:input_type -> api.shared.payment.GetChannelBillRequest
+	33, // 42: api.shared.payment.SharedPaymentPortalPlus.GetRefundLimit:output_type -> api.shared.payment.RefundLimitView
+	33, // 43: api.shared.payment.SharedPaymentPortalPlus.SetRefundLimit:output_type -> api.shared.payment.RefundLimitView
+	34, // 44: api.shared.payment.SharedPaymentPortalPlus.GetShopRefundOwner:output_type -> api.shared.payment.ShopRefundOwnerView
+	34, // 45: api.shared.payment.SharedPaymentPortalPlus.SetShopRefundOwner:output_type -> api.shared.payment.ShopRefundOwnerView
+	35, // 46: api.shared.payment.SharedPaymentPortalPlus.StartAlipayAuthorization:output_type -> api.shared.payment.PartnerProgress
+	35, // 47: api.shared.payment.SharedPaymentPortalPlus.RefreshAlipayAuthorization:output_type -> api.shared.payment.PartnerProgress
+	7,  // 48: api.shared.payment.SharedPaymentPortalPlus.GetMerchantGrant:output_type -> api.shared.payment.MerchantGrantInput
+	7,  // 49: api.shared.payment.SharedPaymentPortalPlus.SetMerchantGrant:output_type -> api.shared.payment.MerchantGrantInput
+	36, // 50: api.shared.payment.SharedPaymentPortalPlus.ListMyPartners:output_type -> api.shared.payment.PartnerMerchants
+	37, // 51: api.shared.payment.SharedPaymentPortalPlus.UploadPartnerImage:output_type -> api.shared.payment.PartnerImageRef
+	35, // 52: api.shared.payment.SharedPaymentPortalPlus.SubmitPartnerApplication:output_type -> api.shared.payment.PartnerProgress
+	35, // 53: api.shared.payment.SharedPaymentPortalPlus.RefreshPartnerApplication:output_type -> api.shared.payment.PartnerProgress
+	38, // 54: api.shared.payment.SharedPaymentPortalPlus.RequestPartnerExit:output_type -> api.shared.payment.PartnerMerchant
+	39, // 55: api.shared.payment.SharedPaymentPortalPlus.ListMyOrders:output_type -> api.shared.payment.OrderPage
+	40, // 56: api.shared.payment.SharedPaymentPortalPlus.ReadMyOrder:output_type -> api.shared.payment.OrderView
+	41, // 57: api.shared.payment.SharedPaymentPortalPlus.RequestMyRefund:output_type -> api.shared.payment.RefundView
+	42, // 58: api.shared.payment.SharedPaymentPortalPlus.ListMyRefunds:output_type -> api.shared.payment.RefundPage
+	43, // 59: api.shared.payment.SharedPaymentPortalPlus.ListMySubscriptions:output_type -> api.shared.payment.SubscriptionPage
+	44, // 60: api.shared.payment.SharedPaymentPortalPlus.CancelMySubscription:output_type -> api.shared.payment.SubscriptionView
+	44, // 61: api.shared.payment.SharedPaymentPortalPlus.SetMyAutoRenew:output_type -> api.shared.payment.SubscriptionView
+	39, // 62: api.shared.payment.SharedPaymentPortalPlus.FinanceOrders:output_type -> api.shared.payment.OrderPage
+	42, // 63: api.shared.payment.SharedPaymentPortalPlus.FinanceRefunds:output_type -> api.shared.payment.RefundPage
+	43, // 64: api.shared.payment.SharedPaymentPortalPlus.FinanceSubscriptions:output_type -> api.shared.payment.SubscriptionPage
+	41, // 65: api.shared.payment.SharedPaymentPortalPlus.ReviewRefund:output_type -> api.shared.payment.RefundView
+	41, // 66: api.shared.payment.SharedPaymentPortalPlus.ReconcileRefund:output_type -> api.shared.payment.RefundView
+	45, // 67: api.shared.payment.SharedPaymentPortalPlus.OrderStats:output_type -> api.shared.payment.StatsReply
+	46, // 68: api.shared.payment.SharedPaymentPortalPlus.ListTradePayments:output_type -> api.shared.payment.TradePaymentsPage
+	47, // 69: api.shared.payment.SharedPaymentPortalPlus.ListTradeRefunds:output_type -> api.shared.payment.TradeRefundsPage
+	48, // 70: api.shared.payment.SharedPaymentPortalPlus.ReviewTradeRefund:output_type -> api.shared.payment.TradeRefundDetail
+	49, // 71: api.shared.payment.SharedPaymentPortalPlus.ListTradeDifferences:output_type -> api.shared.payment.TradeDifferencesPage
+	50, // 72: api.shared.payment.SharedPaymentPortalPlus.ReviewTradeDifference:output_type -> api.shared.payment.TradeDifferenceView
+	51, // 73: api.shared.payment.SharedPaymentPortalPlus.ListExternalPayoutReviews:output_type -> api.shared.payment.ExternalPayoutReviewsPage
+	52, // 74: api.shared.payment.SharedPaymentPortalPlus.GetExternalPayoutDetail:output_type -> api.shared.payment.ExternalPayoutDetail
+	53, // 75: api.shared.payment.SharedPaymentPortalPlus.PreparePayoutEvidence:output_type -> api.shared.payment.PayoutUpload
+	54, // 76: api.shared.payment.SharedPaymentPortalPlus.PreviewPayoutEvidence:output_type -> api.shared.payment.PayoutPreview
+	52, // 77: api.shared.payment.SharedPaymentPortalPlus.SubmitPayoutEvidence:output_type -> api.shared.payment.ExternalPayoutDetail
+	52, // 78: api.shared.payment.SharedPaymentPortalPlus.ReviewPayoutEvidence:output_type -> api.shared.payment.ExternalPayoutDetail
+	53, // 79: api.shared.payment.SharedPaymentPortalPlus.PrepareChannelBillUpload:output_type -> api.shared.payment.PayoutUpload
+	55, // 80: api.shared.payment.SharedPaymentPortalPlus.PrecheckChannelBill:output_type -> api.shared.payment.ChannelBillView
+	55, // 81: api.shared.payment.SharedPaymentPortalPlus.ConfirmChannelBill:output_type -> api.shared.payment.ChannelBillView
+	56, // 82: api.shared.payment.SharedPaymentPortalPlus.ListChannelBills:output_type -> api.shared.payment.ChannelBillsPage
+	57, // 83: api.shared.payment.SharedPaymentPortalPlus.GetChannelBill:output_type -> api.shared.payment.ChannelBillDetail
+	42, // [42:84] is the sub-list for method output_type
+	0,  // [0:42] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
