@@ -900,6 +900,8 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('personal-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/RequestAfterSale', '提交采购售后申请'),
   ('personal-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale', '撤回本人售后申请'),
   ('personal-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale', '查看采购售后进度'),
+  ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/CancelPurchaseOrder', '按单位授权取消采购单'),
+  ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/ConfirmPayeeChange', '确认采购收款商户变化并付款'),
   ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/ClosePaymentAttempt', '核实并关闭本单位订单付款'),
   ('personal-purchases', 'read', '/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders', '查看单位采购列表'),
   ('personal-purchases', 'read', '/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder', '查看单位采购详情'),

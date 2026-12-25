@@ -271,3 +271,27 @@ func BenchmarkLocalValidity(b *testing.B) {
 		}
 	}
 }
+
+func TestLocalContinuityOnlyAfterExpiry(t *testing.T) {
+	const operation = pb.OperationBaseSubscriptionPortalPlusCurrentTerm
+	for _, state := range []string{"EXPIRED", "TERMINATED", "DENIED", "NOT_STARTED", "REQUIRED", "UNKNOWN"} {
+		t.Run(state, func(t *testing.T) {
+			for _, entry := range []string{operation, operation + "Extra", ""} {
+				g := localGate(func(_ context.Context, realm string) (*pb.IssueTenantValidityReply, error) {
+					return &pb.IssueTenantValidityReply{Project: "demo", TenantID: "unit", Realm: realm, State: state, CheckedAt: time.Now().Unix()}, nil
+				})
+				g.afterExpiry = []string{entry}
+				srv := handler(g, "local")
+				w := request(srv, "unit", "", nil)
+				if state == "EXPIRED" && entry == operation {
+					require.Equal(t, http.StatusOK, w.Code)
+				} else {
+					require.GreaterOrEqual(t, w.Code, 400)
+				}
+				require.Empty(t, w.Header().Get("Checked"))
+				require.Empty(t, w.Header().Get(Header))
+				require.GreaterOrEqual(t, request(srv, "", "", nil).Code, 400)
+			}
+		})
+	}
+}

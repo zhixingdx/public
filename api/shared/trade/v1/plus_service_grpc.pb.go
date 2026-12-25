@@ -31,6 +31,8 @@ const (
 	SharedTradeManagePlus_GetPayment_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
 	SharedTradeManagePlus_ResumePayment_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
 	SharedTradeManagePlus_ClosePaymentAttempt_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/ClosePaymentAttempt"
+	SharedTradeManagePlus_ConfirmPayeeChange_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ConfirmPayeeChange"
+	SharedTradeManagePlus_CancelPurchaseOrder_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/CancelPurchaseOrder"
 	SharedTradeManagePlus_CancelOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
 	SharedTradeManagePlus_AcceptServiceBatch_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/AcceptServiceBatch"
 	SharedTradeManagePlus_GetDeliveryBatches_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetDeliveryBatches"
@@ -108,7 +110,11 @@ type SharedTradeManagePlusClient interface {
 	ResumePayment(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
 	// 关闭原付款尝试以便重新选择，保留待付订单
 	ClosePaymentAttempt(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*OrderView, error)
-	// 申请取消未付订单
+	// 获权采购员工在同一销方下确认新收款商户并发起本笔付款
+	ConfirmPayeeChange(ctx context.Context, in *StartPaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
+	// 采购员工凭独立动作授权取消本单位原单
+	CancelPurchaseOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 本人取消未付或接单前订单
 	CancelOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 核对实际举证并查收本批全部份额
 	AcceptServiceBatch(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*OrderView, error)
@@ -320,6 +326,26 @@ func (c *sharedTradeManagePlusClient) ClosePaymentAttempt(ctx context.Context, i
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OrderView)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ClosePaymentAttempt_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ConfirmPayeeChange(ctx context.Context, in *StartPaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentAction)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ConfirmPayeeChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) CancelPurchaseOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_CancelPurchaseOrder_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -842,7 +868,11 @@ type SharedTradeManagePlusServer interface {
 	ResumePayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error)
 	// 关闭原付款尝试以便重新选择，保留待付订单
 	ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
-	// 申请取消未付订单
+	// 获权采购员工在同一销方下确认新收款商户并发起本笔付款
+	ConfirmPayeeChange(context.Context, *StartPaymentRequest) (*PaymentAction, error)
+	// 采购员工凭独立动作授权取消本单位原单
+	CancelPurchaseOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
+	// 本人取消未付或接单前订单
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// 核对实际举证并查收本批全部份额
 	AcceptServiceBatch(context.Context, *DeliveryRequest) (*OrderView, error)
@@ -982,6 +1012,12 @@ func (UnimplementedSharedTradeManagePlusServer) ResumePayment(context.Context, *
 }
 func (UnimplementedSharedTradeManagePlusServer) ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClosePaymentAttempt not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ConfirmPayeeChange(context.Context, *StartPaymentRequest) (*PaymentAction, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmPayeeChange not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) CancelPurchaseOrder(context.Context, *CancelOrderRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelPurchaseOrder not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelOrder not implemented")
@@ -1345,6 +1381,42 @@ func _SharedTradeManagePlus_ClosePaymentAttempt_Handler(srv interface{}, ctx con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).ClosePaymentAttempt(ctx, req.(*ResumePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ConfirmPayeeChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ConfirmPayeeChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ConfirmPayeeChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ConfirmPayeeChange(ctx, req.(*StartPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_CancelPurchaseOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelOrderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).CancelPurchaseOrder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_CancelPurchaseOrder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).CancelPurchaseOrder(ctx, req.(*CancelOrderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2281,6 +2353,14 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ClosePaymentAttempt",
 			Handler:    _SharedTradeManagePlus_ClosePaymentAttempt_Handler,
+		},
+		{
+			MethodName: "ConfirmPayeeChange",
+			Handler:    _SharedTradeManagePlus_ConfirmPayeeChange_Handler,
+		},
+		{
+			MethodName: "CancelPurchaseOrder",
+			Handler:    _SharedTradeManagePlus_CancelPurchaseOrder_Handler,
 		},
 		{
 			MethodName: "CancelOrder",

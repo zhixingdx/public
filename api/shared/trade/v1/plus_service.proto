@@ -55,7 +55,15 @@ service SharedTradeManagePlus {
   rpc ClosePaymentAttempt(ResumePaymentRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/close" body: "*"};
   }
-  // 申请取消未付订单
+  // 获权采购员工在同一销方下确认新收款商户并发起本笔付款
+  rpc ConfirmPayeeChange(StartPaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/confirmPayee" body: "*"};
+  }
+  // 采购员工凭独立动作授权取消本单位原单
+  rpc CancelPurchaseOrder(CancelOrderRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/purchase/cancel" body: "*"};
+  }
+  // 本人取消未付或接单前订单
   rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/cancel" body: "*"};
   }

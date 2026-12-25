@@ -21,6 +21,11 @@ import (
 // Attach 只挂载到服务显式指定的一个 HTTP 监听器，调用方传入编译期 PB 操作常量。
 // 关闭时不加载密钥、不建立连接，也不改变原有中间件链。
 func Attach(c *config.Config, srv *kh.Server, listener *config.ServerItem, common *lang.CommonLang, exemptOperations ...string) error {
+	return AttachWithContinuity(c, srv, listener, common, nil, exemptOperations...)
+}
+
+// AttachWithContinuity 对指定操作仍查期限，仅放行自然到期。完全豁免和到期收尾分开登记。
+func AttachWithContinuity(c *config.Config, srv *kh.Server, listener *config.ServerItem, common *lang.CommonLang, afterExpiry []string, exemptOperations ...string) error {
 	if c.GetTenantValidity().GetDisabled() {
 		return nil
 	}
@@ -28,6 +33,7 @@ func Attach(c *config.Config, srv *kh.Server, listener *config.ServerItem, commo
 	if err != nil {
 		return err
 	}
+	g.afterExpiry = append([]string(nil), afterExpiry...)
 	srv.Use("/*", g.middleware(c.GetTenantValidity().GetMode(), exemptOperations...))
 	srv.RegisterOnShutdown(closeConn)
 	return nil

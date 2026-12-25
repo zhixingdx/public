@@ -25,16 +25,17 @@ const Header = "X-Tenant-Validity"
 
 type issuer func(context.Context, string) (*pb.IssueTenantValidityReply, error)
 type gate struct {
-	common     *lang.CommonLang
-	project    string
-	ttlSeconds int64
-	observe    bool
-	samples    *rate.Limiter // 只控制观察模式的异步抽样，不影响正式请求。
-	keys       *tenanttoken.Verifier
-	issue      issuer
-	calls      *issueGroup
-	device     bool
-	metrics    *gateMetrics
+	afterExpiry []string
+	common      *lang.CommonLang
+	project     string
+	ttlSeconds  int64
+	observe     bool
+	samples     *rate.Limiter // 只控制观察模式的异步抽样，不影响正式请求。
+	keys        *tenanttoken.Verifier
+	issue       issuer
+	calls       *issueGroup
+	device      bool
+	metrics     *gateMetrics
 }
 type scope struct{ realm, id string }
 type result struct {
@@ -175,10 +176,14 @@ func (g *gate) middleware(mode string, exemptOperations ...string) middleware.Mi
 				return next(ctx, req)
 			}
 			if reason != "" {
-				g.metrics.count("rejected")
 				if name != "" && reason != "SUBSCRIPTION_UNAVAILABLE" {
 					writeToken(ctx, tr, name, "", -1)
 				}
+				// 原单收尾不签发有效期凭证，未开始、停用、终止、来源不可用等均不得借此放行。
+				if reason == "SUBSCRIPTION_EXPIRED" && op != "" && slices.Contains(g.afterExpiry, op) {
+					return next(ctx, req)
+				}
+				g.metrics.count("rejected")
 				return nil, g.failure(ctx, reason)
 			}
 			// 验签、回源或调度等待可能跨过截止秒，进入业务前再核实一次。
