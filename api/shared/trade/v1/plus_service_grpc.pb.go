@@ -21,6 +21,9 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedTradeManagePlus_ResolveReturnScope_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ResolveReturnScope"
+	SharedTradeManagePlus_HoldReturn_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/HoldReturn"
+	SharedTradeManagePlus_ReleaseReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ReleaseReturn"
+	SharedTradeManagePlus_GetReturnProgress_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetReturnProgress"
 	SharedTradeManagePlus_PreviewReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/PreviewReturn"
 	SharedTradeManagePlus_CreateQuote_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
 	SharedTradeManagePlus_GetQuote_FullMethodName                        = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
@@ -92,6 +95,9 @@ const (
 type SharedTradeManagePlusClient interface {
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
 	ResolveReturnScope(ctx context.Context, in *ReturnScopeRequest, opts ...grpc.CallOption) (*ReturnScope, error)
+	HoldReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error)
+	ReleaseReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error)
+	GetReturnProgress(ctx context.Context, in *ReturnLookup, opts ...grpc.CallOption) (*ReturnProgress, error)
 	PreviewReturn(ctx context.Context, in *PreviewReturnRequest, opts ...grpc.CallOption) (*ReturnPreview, error)
 	// 报价并核对所选规格
 	CreateQuote(ctx context.Context, in *CreateQuoteRequest, opts ...grpc.CallOption) (*QuoteView, error)
@@ -231,6 +237,36 @@ func (c *sharedTradeManagePlusClient) ResolveReturnScope(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ReturnScope)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ResolveReturnScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) HoldReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnProgress)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_HoldReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReleaseReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnProgress)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReleaseReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetReturnProgress(ctx context.Context, in *ReturnLookup, opts ...grpc.CallOption) (*ReturnProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnProgress)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetReturnProgress_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -873,6 +909,9 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 type SharedTradeManagePlusServer interface {
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
 	ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error)
+	HoldReturn(context.Context, *ReturnCommand) (*ReturnProgress, error)
+	ReleaseReturn(context.Context, *ReturnCommand) (*ReturnProgress, error)
+	GetReturnProgress(context.Context, *ReturnLookup) (*ReturnProgress, error)
 	PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error)
 	// 报价并核对所选规格
 	CreateQuote(context.Context, *CreateQuoteRequest) (*QuoteView, error)
@@ -1010,6 +1049,15 @@ type UnimplementedSharedTradeManagePlusServer struct{}
 
 func (UnimplementedSharedTradeManagePlusServer) ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveReturnScope not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) HoldReturn(context.Context, *ReturnCommand) (*ReturnProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method HoldReturn not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReleaseReturn(context.Context, *ReturnCommand) (*ReturnProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseReturn not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetReturnProgress(context.Context, *ReturnLookup) (*ReturnProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReturnProgress not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewReturn not implemented")
@@ -1235,6 +1283,60 @@ func _SharedTradeManagePlus_ResolveReturnScope_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).ResolveReturnScope(ctx, req.(*ReturnScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_HoldReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).HoldReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_HoldReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).HoldReturn(ctx, req.(*ReturnCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReleaseReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReleaseReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReleaseReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReleaseReturn(ctx, req.(*ReturnCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetReturnProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnLookup)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetReturnProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetReturnProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetReturnProgress(ctx, req.(*ReturnLookup))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2383,6 +2485,18 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveReturnScope",
 			Handler:    _SharedTradeManagePlus_ResolveReturnScope_Handler,
+		},
+		{
+			MethodName: "HoldReturn",
+			Handler:    _SharedTradeManagePlus_HoldReturn_Handler,
+		},
+		{
+			MethodName: "ReleaseReturn",
+			Handler:    _SharedTradeManagePlus_ReleaseReturn_Handler,
+		},
+		{
+			MethodName: "GetReturnProgress",
+			Handler:    _SharedTradeManagePlus_GetReturnProgress_Handler,
 		},
 		{
 			MethodName: "PreviewReturn",

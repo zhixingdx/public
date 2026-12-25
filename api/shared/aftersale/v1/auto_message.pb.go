@@ -856,6 +856,283 @@ func (x *MultiClaimItemRequest) GetIds() []string {
 	return nil
 }
 
+type ResolutionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolutionDetailReply) Reset() {
+	*x = ResolutionDetailReply{}
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolutionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolutionDetailReply) ProtoMessage() {}
+
+func (x *ResolutionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolutionDetailReply.ProtoReflect.Descriptor instead.
+func (*ResolutionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_auto_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ResolutionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResolutionDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ResolutionDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type ResolutionMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*ResolutionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolutionMultiReply) Reset() {
+	*x = ResolutionMultiReply{}
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolutionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolutionMultiReply) ProtoMessage() {}
+
+func (x *ResolutionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolutionMultiReply.ProtoReflect.Descriptor instead.
+func (*ResolutionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_auto_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ResolutionMultiReply) GetData() []*ResolutionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ResolutionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ResolutionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolutionListReply) Reset() {
+	*x = ResolutionListReply{}
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolutionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolutionListReply) ProtoMessage() {}
+
+func (x *ResolutionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolutionListReply.ProtoReflect.Descriptor instead.
+func (*ResolutionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_auto_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ResolutionListReply) GetData() []*ResolutionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResolutionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResolutionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResolutionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResolutionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneResolutionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneResolutionRequest) Reset() {
+	*x = OneResolutionRequest{}
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneResolutionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneResolutionRequest) ProtoMessage() {}
+
+func (x *OneResolutionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneResolutionRequest.ProtoReflect.Descriptor instead.
+func (*OneResolutionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_auto_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *OneResolutionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiResolutionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiResolutionRequest) Reset() {
+	*x = MultiResolutionRequest{}
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiResolutionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiResolutionRequest) ProtoMessage() {}
+
+func (x *MultiResolutionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiResolutionRequest.ProtoReflect.Descriptor instead.
+func (*MultiResolutionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *MultiResolutionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 var File_shared_aftersale_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_aftersale_v1_auto_message_proto_rawDesc = "" +
@@ -926,6 +1203,28 @@ const file_shared_aftersale_v1_auto_message_proto_rawDesc = "" +
 	"\x13OneClaimItemRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
 	"\x15MultiClaimItemRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"i\n" +
+	"\x15ResolutionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"W\n" +
+	"\x14ResolutionMultiReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.shared.aftersale.ResolutionDetailReplyR\x04data\"\xbc\x01\n" +
+	"\x13ResolutionListReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.shared.aftersale.ResolutionDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"/\n" +
+	"\x14OneResolutionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiResolutionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03idsBW\n" +
 	"\x14api.shared.aftersaleP\x01Z=github.com/zhixingdx/public/api/shared/aftersale/v1;aftersaleb\x06proto3"
 
@@ -941,23 +1240,28 @@ func file_shared_aftersale_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_aftersale_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_aftersale_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_shared_aftersale_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_shared_aftersale_v1_auto_message_proto_goTypes = []any{
-	(*CaseEntryDetailReply)(nil),  // 0: api.shared.aftersale.CaseEntryDetailReply
-	(*CaseEntryMultiReply)(nil),   // 1: api.shared.aftersale.CaseEntryMultiReply
-	(*CaseEntryListReply)(nil),    // 2: api.shared.aftersale.CaseEntryListReply
-	(*OneCaseEntryRequest)(nil),   // 3: api.shared.aftersale.OneCaseEntryRequest
-	(*MultiCaseEntryRequest)(nil), // 4: api.shared.aftersale.MultiCaseEntryRequest
-	(*ClaimDetailReply)(nil),      // 5: api.shared.aftersale.ClaimDetailReply
-	(*ClaimMultiReply)(nil),       // 6: api.shared.aftersale.ClaimMultiReply
-	(*ClaimListReply)(nil),        // 7: api.shared.aftersale.ClaimListReply
-	(*OneClaimRequest)(nil),       // 8: api.shared.aftersale.OneClaimRequest
-	(*MultiClaimRequest)(nil),     // 9: api.shared.aftersale.MultiClaimRequest
-	(*ClaimItemDetailReply)(nil),  // 10: api.shared.aftersale.ClaimItemDetailReply
-	(*ClaimItemMultiReply)(nil),   // 11: api.shared.aftersale.ClaimItemMultiReply
-	(*ClaimItemListReply)(nil),    // 12: api.shared.aftersale.ClaimItemListReply
-	(*OneClaimItemRequest)(nil),   // 13: api.shared.aftersale.OneClaimItemRequest
-	(*MultiClaimItemRequest)(nil), // 14: api.shared.aftersale.MultiClaimItemRequest
+	(*CaseEntryDetailReply)(nil),   // 0: api.shared.aftersale.CaseEntryDetailReply
+	(*CaseEntryMultiReply)(nil),    // 1: api.shared.aftersale.CaseEntryMultiReply
+	(*CaseEntryListReply)(nil),     // 2: api.shared.aftersale.CaseEntryListReply
+	(*OneCaseEntryRequest)(nil),    // 3: api.shared.aftersale.OneCaseEntryRequest
+	(*MultiCaseEntryRequest)(nil),  // 4: api.shared.aftersale.MultiCaseEntryRequest
+	(*ClaimDetailReply)(nil),       // 5: api.shared.aftersale.ClaimDetailReply
+	(*ClaimMultiReply)(nil),        // 6: api.shared.aftersale.ClaimMultiReply
+	(*ClaimListReply)(nil),         // 7: api.shared.aftersale.ClaimListReply
+	(*OneClaimRequest)(nil),        // 8: api.shared.aftersale.OneClaimRequest
+	(*MultiClaimRequest)(nil),      // 9: api.shared.aftersale.MultiClaimRequest
+	(*ClaimItemDetailReply)(nil),   // 10: api.shared.aftersale.ClaimItemDetailReply
+	(*ClaimItemMultiReply)(nil),    // 11: api.shared.aftersale.ClaimItemMultiReply
+	(*ClaimItemListReply)(nil),     // 12: api.shared.aftersale.ClaimItemListReply
+	(*OneClaimItemRequest)(nil),    // 13: api.shared.aftersale.OneClaimItemRequest
+	(*MultiClaimItemRequest)(nil),  // 14: api.shared.aftersale.MultiClaimItemRequest
+	(*ResolutionDetailReply)(nil),  // 15: api.shared.aftersale.ResolutionDetailReply
+	(*ResolutionMultiReply)(nil),   // 16: api.shared.aftersale.ResolutionMultiReply
+	(*ResolutionListReply)(nil),    // 17: api.shared.aftersale.ResolutionListReply
+	(*OneResolutionRequest)(nil),   // 18: api.shared.aftersale.OneResolutionRequest
+	(*MultiResolutionRequest)(nil), // 19: api.shared.aftersale.MultiResolutionRequest
 }
 var file_shared_aftersale_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.aftersale.CaseEntryMultiReply.data:type_name -> api.shared.aftersale.CaseEntryDetailReply
@@ -966,11 +1270,13 @@ var file_shared_aftersale_v1_auto_message_proto_depIdxs = []int32{
 	5,  // 3: api.shared.aftersale.ClaimListReply.data:type_name -> api.shared.aftersale.ClaimDetailReply
 	10, // 4: api.shared.aftersale.ClaimItemMultiReply.data:type_name -> api.shared.aftersale.ClaimItemDetailReply
 	10, // 5: api.shared.aftersale.ClaimItemListReply.data:type_name -> api.shared.aftersale.ClaimItemDetailReply
-	6,  // [6:6] is the sub-list for method output_type
-	6,  // [6:6] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	15, // 6: api.shared.aftersale.ResolutionMultiReply.data:type_name -> api.shared.aftersale.ResolutionDetailReply
+	15, // 7: api.shared.aftersale.ResolutionListReply.data:type_name -> api.shared.aftersale.ResolutionDetailReply
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_shared_aftersale_v1_auto_message_proto_init() }
@@ -984,7 +1290,7 @@ func file_shared_aftersale_v1_auto_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_aftersale_v1_auto_message_proto_rawDesc), len(file_shared_aftersale_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

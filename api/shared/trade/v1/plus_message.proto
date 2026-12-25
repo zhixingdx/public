@@ -952,3 +952,47 @@ message ReturnPreview {
   int64 checkedAt = 8;
   int64 buyerEpoch = 9;
 }
+
+// 同一次售后办理可覆盖多个互斥区间。金额均为分。分组号由售后生成，绑定唯一原申请。
+message ReturnPart {
+  string resolutionID = 1;
+  int64 planRevision = 2;
+  ServiceRange units = 3;
+  string batchID = 4;
+  string kind = 5;
+  int64 amount = 6;
+  string fingerprint = 7;
+  string previousID = 8;
+}
+message ReturnCommand {
+  ReturnOrigin origin = 1;
+  string claimID = 2;
+  string commandID = 3;
+  int64 orderRevision = 4;
+  repeated ReturnPart parts = 5;
+  string reason = 6;
+}
+message ReturnLookup {
+  ReturnOrigin origin = 1;
+  string claimID = 2;
+  repeated string resolutionIDs = 3;
+}
+message ReturnPositionView {
+  string resolutionID = 1;
+  string positionID = 2;
+  int64 revision = 3;
+  string fingerprint = 4;
+  string status = 5;
+  string progress = 6;
+  int64 heldAmount = 7;
+  int32 heldQty = 8;
+  string freezeID = 9;
+  string releaseID = 10;
+  int64 workRevision = 11;
+}
+message ReturnProgress {
+  string sellerTenantID = 1;
+  string orderID = 2;
+  string claimID = 3;
+  repeated ReturnPositionView positions = 4;
+}

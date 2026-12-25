@@ -19,6 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAftersaleManagePlus_ProposeSalesCase_FullMethodName          = "/api.shared.aftersale.SharedAftersaleManagePlus/ProposeSalesCase"
+	SharedAftersaleManagePlus_ApproveExceptionSalesCase_FullMethodName = "/api.shared.aftersale.SharedAftersaleManagePlus/ApproveExceptionSalesCase"
+	SharedAftersaleManagePlus_AgreePurchaseCase_FullMethodName         = "/api.shared.aftersale.SharedAftersaleManagePlus/AgreePurchaseCase"
+	SharedAftersaleManagePlus_DisagreePurchaseCase_FullMethodName      = "/api.shared.aftersale.SharedAftersaleManagePlus/DisagreePurchaseCase"
+	SharedAftersaleManagePlus_AppealPurchaseCase_FullMethodName        = "/api.shared.aftersale.SharedAftersaleManagePlus/AppealPurchaseCase"
+	SharedAftersaleManagePlus_WithdrawPartPurchaseCase_FullMethodName  = "/api.shared.aftersale.SharedAftersaleManagePlus/WithdrawPartPurchaseCase"
 	SharedAftersaleManagePlus_PreviewPurchaseCase_FullMethodName       = "/api.shared.aftersale.SharedAftersaleManagePlus/PreviewPurchaseCase"
 	SharedAftersaleManagePlus_OpenPurchaseCase_FullMethodName          = "/api.shared.aftersale.SharedAftersaleManagePlus/OpenPurchaseCase"
 	SharedAftersaleManagePlus_ListPurchaseCases_FullMethodName         = "/api.shared.aftersale.SharedAftersaleManagePlus/ListPurchaseCases"
@@ -40,6 +46,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAftersaleManagePlusClient interface {
+	ProposeSalesCase(ctx context.Context, in *ProposeRequest, opts ...grpc.CallOption) (*ClaimDetail, error)
+	ApproveExceptionSalesCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error)
+	AgreePurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error)
+	DisagreePurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error)
+	AppealPurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error)
+	WithdrawPartPurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error)
 	PreviewPurchaseCase(ctx context.Context, in *PreviewRequest, opts ...grpc.CallOption) (*Intake, error)
 	OpenPurchaseCase(ctx context.Context, in *Application, opts ...grpc.CallOption) (*ClaimDetail, error)
 	ListPurchaseCases(ctx context.Context, in *CaseFilter, opts ...grpc.CallOption) (*ClaimPage, error)
@@ -63,6 +75,66 @@ type sharedAftersaleManagePlusClient struct {
 
 func NewSharedAftersaleManagePlusClient(cc grpc.ClientConnInterface) SharedAftersaleManagePlusClient {
 	return &sharedAftersaleManagePlusClient{cc}
+}
+
+func (c *sharedAftersaleManagePlusClient) ProposeSalesCase(ctx context.Context, in *ProposeRequest, opts ...grpc.CallOption) (*ClaimDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimDetail)
+	err := c.cc.Invoke(ctx, SharedAftersaleManagePlus_ProposeSalesCase_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAftersaleManagePlusClient) ApproveExceptionSalesCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimDetail)
+	err := c.cc.Invoke(ctx, SharedAftersaleManagePlus_ApproveExceptionSalesCase_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAftersaleManagePlusClient) AgreePurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimDetail)
+	err := c.cc.Invoke(ctx, SharedAftersaleManagePlus_AgreePurchaseCase_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAftersaleManagePlusClient) DisagreePurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimDetail)
+	err := c.cc.Invoke(ctx, SharedAftersaleManagePlus_DisagreePurchaseCase_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAftersaleManagePlusClient) AppealPurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimDetail)
+	err := c.cc.Invoke(ctx, SharedAftersaleManagePlus_AppealPurchaseCase_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAftersaleManagePlusClient) WithdrawPartPurchaseCase(ctx context.Context, in *ResolutionRequest, opts ...grpc.CallOption) (*ClaimDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimDetail)
+	err := c.cc.Invoke(ctx, SharedAftersaleManagePlus_WithdrawPartPurchaseCase_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAftersaleManagePlusClient) PreviewPurchaseCase(ctx context.Context, in *PreviewRequest, opts ...grpc.CallOption) (*Intake, error) {
@@ -219,6 +291,12 @@ func (c *sharedAftersaleManagePlusClient) RequestEvidenceSalesCase(ctx context.C
 // All implementations must embed UnimplementedSharedAftersaleManagePlusServer
 // for forward compatibility.
 type SharedAftersaleManagePlusServer interface {
+	ProposeSalesCase(context.Context, *ProposeRequest) (*ClaimDetail, error)
+	ApproveExceptionSalesCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
+	AgreePurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
+	DisagreePurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
+	AppealPurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
+	WithdrawPartPurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
 	PreviewPurchaseCase(context.Context, *PreviewRequest) (*Intake, error)
 	OpenPurchaseCase(context.Context, *Application) (*ClaimDetail, error)
 	ListPurchaseCases(context.Context, *CaseFilter) (*ClaimPage, error)
@@ -244,6 +322,24 @@ type SharedAftersaleManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAftersaleManagePlusServer struct{}
 
+func (UnimplementedSharedAftersaleManagePlusServer) ProposeSalesCase(context.Context, *ProposeRequest) (*ClaimDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProposeSalesCase not implemented")
+}
+func (UnimplementedSharedAftersaleManagePlusServer) ApproveExceptionSalesCase(context.Context, *ResolutionRequest) (*ClaimDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApproveExceptionSalesCase not implemented")
+}
+func (UnimplementedSharedAftersaleManagePlusServer) AgreePurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgreePurchaseCase not implemented")
+}
+func (UnimplementedSharedAftersaleManagePlusServer) DisagreePurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisagreePurchaseCase not implemented")
+}
+func (UnimplementedSharedAftersaleManagePlusServer) AppealPurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method AppealPurchaseCase not implemented")
+}
+func (UnimplementedSharedAftersaleManagePlusServer) WithdrawPartPurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawPartPurchaseCase not implemented")
+}
 func (UnimplementedSharedAftersaleManagePlusServer) PreviewPurchaseCase(context.Context, *PreviewRequest) (*Intake, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewPurchaseCase not implemented")
 }
@@ -309,6 +405,114 @@ func RegisterSharedAftersaleManagePlusServer(s grpc.ServiceRegistrar, srv Shared
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAftersaleManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAftersaleManagePlus_ProposeSalesCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProposeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAftersaleManagePlusServer).ProposeSalesCase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAftersaleManagePlus_ProposeSalesCase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAftersaleManagePlusServer).ProposeSalesCase(ctx, req.(*ProposeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAftersaleManagePlus_ApproveExceptionSalesCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAftersaleManagePlusServer).ApproveExceptionSalesCase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAftersaleManagePlus_ApproveExceptionSalesCase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAftersaleManagePlusServer).ApproveExceptionSalesCase(ctx, req.(*ResolutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAftersaleManagePlus_AgreePurchaseCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAftersaleManagePlusServer).AgreePurchaseCase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAftersaleManagePlus_AgreePurchaseCase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAftersaleManagePlusServer).AgreePurchaseCase(ctx, req.(*ResolutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAftersaleManagePlus_DisagreePurchaseCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAftersaleManagePlusServer).DisagreePurchaseCase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAftersaleManagePlus_DisagreePurchaseCase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAftersaleManagePlusServer).DisagreePurchaseCase(ctx, req.(*ResolutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAftersaleManagePlus_AppealPurchaseCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAftersaleManagePlusServer).AppealPurchaseCase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAftersaleManagePlus_AppealPurchaseCase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAftersaleManagePlusServer).AppealPurchaseCase(ctx, req.(*ResolutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAftersaleManagePlus_WithdrawPartPurchaseCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAftersaleManagePlusServer).WithdrawPartPurchaseCase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAftersaleManagePlus_WithdrawPartPurchaseCase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAftersaleManagePlusServer).WithdrawPartPurchaseCase(ctx, req.(*ResolutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAftersaleManagePlus_PreviewPurchaseCase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -588,6 +792,30 @@ var SharedAftersaleManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.aftersale.SharedAftersaleManagePlus",
 	HandlerType: (*SharedAftersaleManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ProposeSalesCase",
+			Handler:    _SharedAftersaleManagePlus_ProposeSalesCase_Handler,
+		},
+		{
+			MethodName: "ApproveExceptionSalesCase",
+			Handler:    _SharedAftersaleManagePlus_ApproveExceptionSalesCase_Handler,
+		},
+		{
+			MethodName: "AgreePurchaseCase",
+			Handler:    _SharedAftersaleManagePlus_AgreePurchaseCase_Handler,
+		},
+		{
+			MethodName: "DisagreePurchaseCase",
+			Handler:    _SharedAftersaleManagePlus_DisagreePurchaseCase_Handler,
+		},
+		{
+			MethodName: "AppealPurchaseCase",
+			Handler:    _SharedAftersaleManagePlus_AppealPurchaseCase_Handler,
+		},
+		{
+			MethodName: "WithdrawPartPurchaseCase",
+			Handler:    _SharedAftersaleManagePlus_WithdrawPartPurchaseCase_Handler,
+		},
 		{
 			MethodName: "PreviewPurchaseCase",
 			Handler:    _SharedAftersaleManagePlus_PreviewPurchaseCase_Handler,

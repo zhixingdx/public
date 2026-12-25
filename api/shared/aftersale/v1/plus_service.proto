@@ -10,6 +10,24 @@ import "google/api/annotations.proto";
 import "shared/aftersale/v1/plus_message.proto";
 
 service SharedAftersaleManagePlus {
+  rpc ProposeSalesCase(ProposeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/propose" body: "*"};
+  }
+  rpc ApproveExceptionSalesCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/approveException" body: "*"};
+  }
+  rpc AgreePurchaseCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/agree" body: "*"};
+  }
+  rpc DisagreePurchaseCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/disagree" body: "*"};
+  }
+  rpc AppealPurchaseCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/appeal" body: "*"};
+  }
+  rpc WithdrawPartPurchaseCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/withdrawPart" body: "*"};
+  }
   rpc PreviewPurchaseCase(PreviewRequest) returns (Intake) {
     option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/preview" body: "*"};
   }

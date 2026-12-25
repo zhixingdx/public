@@ -8156,6 +8156,443 @@ func (x *ReturnPreview) GetBuyerEpoch() int64 {
 	return 0
 }
 
+// 同一次售后办理可覆盖多个互斥区间。金额均为分。分组号由售后生成，绑定唯一原申请。
+type ReturnPart struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResolutionID  string                 `protobuf:"bytes,1,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,2,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Units         *ServiceRange          `protobuf:"bytes,3,opt,name=units,proto3" json:"units,omitempty"`
+	BatchID       string                 `protobuf:"bytes,4,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	Kind          string                 `protobuf:"bytes,5,opt,name=kind,proto3" json:"kind,omitempty"`
+	Amount        int64                  `protobuf:"varint,6,opt,name=amount,proto3" json:"amount,omitempty"`
+	Fingerprint   string                 `protobuf:"bytes,7,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	PreviousID    string                 `protobuf:"bytes,8,opt,name=previousID,proto3" json:"previousID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnPart) Reset() {
+	*x = ReturnPart{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[91]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnPart) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnPart) ProtoMessage() {}
+
+func (x *ReturnPart) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[91]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnPart.ProtoReflect.Descriptor instead.
+func (*ReturnPart) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{91}
+}
+
+func (x *ReturnPart) GetResolutionID() string {
+	if x != nil {
+		return x.ResolutionID
+	}
+	return ""
+}
+
+func (x *ReturnPart) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ReturnPart) GetUnits() *ServiceRange {
+	if x != nil {
+		return x.Units
+	}
+	return nil
+}
+
+func (x *ReturnPart) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *ReturnPart) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ReturnPart) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *ReturnPart) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+func (x *ReturnPart) GetPreviousID() string {
+	if x != nil {
+		return x.PreviousID
+	}
+	return ""
+}
+
+type ReturnCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        *ReturnOrigin          `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	ClaimID       string                 `protobuf:"bytes,2,opt,name=claimID,proto3" json:"claimID,omitempty"`
+	CommandID     string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	OrderRevision int64                  `protobuf:"varint,4,opt,name=orderRevision,proto3" json:"orderRevision,omitempty"`
+	Parts         []*ReturnPart          `protobuf:"bytes,5,rep,name=parts,proto3" json:"parts,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnCommand) Reset() {
+	*x = ReturnCommand{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[92]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnCommand) ProtoMessage() {}
+
+func (x *ReturnCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[92]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnCommand.ProtoReflect.Descriptor instead.
+func (*ReturnCommand) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{92}
+}
+
+func (x *ReturnCommand) GetOrigin() *ReturnOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *ReturnCommand) GetClaimID() string {
+	if x != nil {
+		return x.ClaimID
+	}
+	return ""
+}
+
+func (x *ReturnCommand) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReturnCommand) GetOrderRevision() int64 {
+	if x != nil {
+		return x.OrderRevision
+	}
+	return 0
+}
+
+func (x *ReturnCommand) GetParts() []*ReturnPart {
+	if x != nil {
+		return x.Parts
+	}
+	return nil
+}
+
+func (x *ReturnCommand) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type ReturnLookup struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        *ReturnOrigin          `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	ClaimID       string                 `protobuf:"bytes,2,opt,name=claimID,proto3" json:"claimID,omitempty"`
+	ResolutionIDs []string               `protobuf:"bytes,3,rep,name=resolutionIDs,proto3" json:"resolutionIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnLookup) Reset() {
+	*x = ReturnLookup{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[93]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnLookup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnLookup) ProtoMessage() {}
+
+func (x *ReturnLookup) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[93]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnLookup.ProtoReflect.Descriptor instead.
+func (*ReturnLookup) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{93}
+}
+
+func (x *ReturnLookup) GetOrigin() *ReturnOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *ReturnLookup) GetClaimID() string {
+	if x != nil {
+		return x.ClaimID
+	}
+	return ""
+}
+
+func (x *ReturnLookup) GetResolutionIDs() []string {
+	if x != nil {
+		return x.ResolutionIDs
+	}
+	return nil
+}
+
+type ReturnPositionView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResolutionID  string                 `protobuf:"bytes,1,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
+	PositionID    string                 `protobuf:"bytes,2,opt,name=positionID,proto3" json:"positionID,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	Fingerprint   string                 `protobuf:"bytes,4,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	Progress      string                 `protobuf:"bytes,6,opt,name=progress,proto3" json:"progress,omitempty"`
+	HeldAmount    int64                  `protobuf:"varint,7,opt,name=heldAmount,proto3" json:"heldAmount,omitempty"`
+	HeldQty       int32                  `protobuf:"varint,8,opt,name=heldQty,proto3" json:"heldQty,omitempty"`
+	FreezeID      string                 `protobuf:"bytes,9,opt,name=freezeID,proto3" json:"freezeID,omitempty"`
+	ReleaseID     string                 `protobuf:"bytes,10,opt,name=releaseID,proto3" json:"releaseID,omitempty"`
+	WorkRevision  int64                  `protobuf:"varint,11,opt,name=workRevision,proto3" json:"workRevision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnPositionView) Reset() {
+	*x = ReturnPositionView{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[94]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnPositionView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnPositionView) ProtoMessage() {}
+
+func (x *ReturnPositionView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[94]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnPositionView.ProtoReflect.Descriptor instead.
+func (*ReturnPositionView) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{94}
+}
+
+func (x *ReturnPositionView) GetResolutionID() string {
+	if x != nil {
+		return x.ResolutionID
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetPositionID() string {
+	if x != nil {
+		return x.PositionID
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ReturnPositionView) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetProgress() string {
+	if x != nil {
+		return x.Progress
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetHeldAmount() int64 {
+	if x != nil {
+		return x.HeldAmount
+	}
+	return 0
+}
+
+func (x *ReturnPositionView) GetHeldQty() int32 {
+	if x != nil {
+		return x.HeldQty
+	}
+	return 0
+}
+
+func (x *ReturnPositionView) GetFreezeID() string {
+	if x != nil {
+		return x.FreezeID
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetReleaseID() string {
+	if x != nil {
+		return x.ReleaseID
+	}
+	return ""
+}
+
+func (x *ReturnPositionView) GetWorkRevision() int64 {
+	if x != nil {
+		return x.WorkRevision
+	}
+	return 0
+}
+
+type ReturnProgress struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SellerTenantID string                 `protobuf:"bytes,1,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	OrderID        string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ClaimID        string                 `protobuf:"bytes,3,opt,name=claimID,proto3" json:"claimID,omitempty"`
+	Positions      []*ReturnPositionView  `protobuf:"bytes,4,rep,name=positions,proto3" json:"positions,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReturnProgress) Reset() {
+	*x = ReturnProgress{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[95]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnProgress) ProtoMessage() {}
+
+func (x *ReturnProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[95]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnProgress.ProtoReflect.Descriptor instead.
+func (*ReturnProgress) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{95}
+}
+
+func (x *ReturnProgress) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *ReturnProgress) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *ReturnProgress) GetClaimID() string {
+	if x != nil {
+		return x.ClaimID
+	}
+	return ""
+}
+
+func (x *ReturnProgress) GetPositions() []*ReturnPositionView {
+	if x != nil {
+		return x.Positions
+	}
+	return nil
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -8980,7 +9417,52 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\tcheckedAt\x18\b \x01(\x03R\tcheckedAt\x12\x1e\n" +
 	"\n" +
 	"buyerEpoch\x18\t \x01(\x03R\n" +
-	"buyerEpochBK\n" +
+	"buyerEpoch\"\x92\x02\n" +
+	"\n" +
+	"ReturnPart\x12\"\n" +
+	"\fresolutionID\x18\x01 \x01(\tR\fresolutionID\x12\"\n" +
+	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x124\n" +
+	"\x05units\x18\x03 \x01(\v2\x1e.api.shared.trade.ServiceRangeR\x05units\x12\x18\n" +
+	"\abatchID\x18\x04 \x01(\tR\abatchID\x12\x12\n" +
+	"\x04kind\x18\x05 \x01(\tR\x04kind\x12\x16\n" +
+	"\x06amount\x18\x06 \x01(\x03R\x06amount\x12 \n" +
+	"\vfingerprint\x18\a \x01(\tR\vfingerprint\x12\x1e\n" +
+	"\n" +
+	"previousID\x18\b \x01(\tR\n" +
+	"previousID\"\xf1\x01\n" +
+	"\rReturnCommand\x126\n" +
+	"\x06origin\x18\x01 \x01(\v2\x1e.api.shared.trade.ReturnOriginR\x06origin\x12\x18\n" +
+	"\aclaimID\x18\x02 \x01(\tR\aclaimID\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12$\n" +
+	"\rorderRevision\x18\x04 \x01(\x03R\rorderRevision\x122\n" +
+	"\x05parts\x18\x05 \x03(\v2\x1c.api.shared.trade.ReturnPartR\x05parts\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\"\x86\x01\n" +
+	"\fReturnLookup\x126\n" +
+	"\x06origin\x18\x01 \x01(\v2\x1e.api.shared.trade.ReturnOriginR\x06origin\x12\x18\n" +
+	"\aclaimID\x18\x02 \x01(\tR\aclaimID\x12$\n" +
+	"\rresolutionIDs\x18\x03 \x03(\tR\rresolutionIDs\"\xe2\x02\n" +
+	"\x12ReturnPositionView\x12\"\n" +
+	"\fresolutionID\x18\x01 \x01(\tR\fresolutionID\x12\x1e\n" +
+	"\n" +
+	"positionID\x18\x02 \x01(\tR\n" +
+	"positionID\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12 \n" +
+	"\vfingerprint\x18\x04 \x01(\tR\vfingerprint\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\x12\x1a\n" +
+	"\bprogress\x18\x06 \x01(\tR\bprogress\x12\x1e\n" +
+	"\n" +
+	"heldAmount\x18\a \x01(\x03R\n" +
+	"heldAmount\x12\x18\n" +
+	"\aheldQty\x18\b \x01(\x05R\aheldQty\x12\x1a\n" +
+	"\bfreezeID\x18\t \x01(\tR\bfreezeID\x12\x1c\n" +
+	"\treleaseID\x18\n" +
+	" \x01(\tR\treleaseID\x12\"\n" +
+	"\fworkRevision\x18\v \x01(\x03R\fworkRevision\"\xb0\x01\n" +
+	"\x0eReturnProgress\x12&\n" +
+	"\x0esellerTenantID\x18\x01 \x01(\tR\x0esellerTenantID\x12\x18\n" +
+	"\aorderID\x18\x02 \x01(\tR\aorderID\x12\x18\n" +
+	"\aclaimID\x18\x03 \x01(\tR\aclaimID\x12B\n" +
+	"\tpositions\x18\x04 \x03(\v2$.api.shared.trade.ReturnPositionViewR\tpositionsBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -8995,7 +9477,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 92)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 97)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -9088,7 +9570,12 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*PreviewReturnRequest)(nil),                 // 88: api.shared.trade.PreviewReturnRequest
 	(*ReturnShare)(nil),                          // 89: api.shared.trade.ReturnShare
 	(*ReturnPreview)(nil),                        // 90: api.shared.trade.ReturnPreview
-	nil,                                          // 91: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*ReturnPart)(nil),                           // 91: api.shared.trade.ReturnPart
+	(*ReturnCommand)(nil),                        // 92: api.shared.trade.ReturnCommand
+	(*ReturnLookup)(nil),                         // 93: api.shared.trade.ReturnLookup
+	(*ReturnPositionView)(nil),                   // 94: api.shared.trade.ReturnPositionView
+	(*ReturnProgress)(nil),                       // 95: api.shared.trade.ReturnProgress
+	nil,                                          // 96: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -9142,7 +9629,7 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	66, // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	67, // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	69, // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	91, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	96, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	34, // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	73, // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	78, // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
@@ -9154,11 +9641,16 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	45, // 60: api.shared.trade.ReturnPreview.lines:type_name -> api.shared.trade.OrderLineView
 	26, // 61: api.shared.trade.ReturnPreview.work:type_name -> api.shared.trade.ServiceWork
 	89, // 62: api.shared.trade.ReturnPreview.shares:type_name -> api.shared.trade.ReturnShare
-	63, // [63:63] is the sub-list for method output_type
-	63, // [63:63] is the sub-list for method input_type
-	63, // [63:63] is the sub-list for extension type_name
-	63, // [63:63] is the sub-list for extension extendee
-	0,  // [0:63] is the sub-list for field type_name
+	20, // 63: api.shared.trade.ReturnPart.units:type_name -> api.shared.trade.ServiceRange
+	87, // 64: api.shared.trade.ReturnCommand.origin:type_name -> api.shared.trade.ReturnOrigin
+	91, // 65: api.shared.trade.ReturnCommand.parts:type_name -> api.shared.trade.ReturnPart
+	87, // 66: api.shared.trade.ReturnLookup.origin:type_name -> api.shared.trade.ReturnOrigin
+	94, // 67: api.shared.trade.ReturnProgress.positions:type_name -> api.shared.trade.ReturnPositionView
+	68, // [68:68] is the sub-list for method output_type
+	68, // [68:68] is the sub-list for method input_type
+	68, // [68:68] is the sub-list for extension type_name
+	68, // [68:68] is the sub-list for extension extendee
+	0,  // [0:68] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -9173,7 +9665,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   92,
+			NumMessages:   97,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

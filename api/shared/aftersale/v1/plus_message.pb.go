@@ -1116,6 +1116,7 @@ type Entry struct {
 	Note          string                 `protobuf:"bytes,3,opt,name=note,proto3" json:"note,omitempty"`
 	RecordedAt    int64                  `protobuf:"varint,4,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
 	Revision      int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	ResolutionID  string                 `protobuf:"bytes,6,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1185,6 +1186,13 @@ func (x *Entry) GetRevision() int64 {
 	return 0
 }
 
+func (x *Entry) GetResolutionID() string {
+	if x != nil {
+		return x.ResolutionID
+	}
+	return ""
+}
+
 type ClaimDetail struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Summary        *ClaimSummary          `protobuf:"bytes,1,opt,name=summary,proto3" json:"summary,omitempty"`
@@ -1192,6 +1200,7 @@ type ClaimDetail struct {
 	Entries        []*Entry               `protobuf:"bytes,3,rep,name=entries,proto3" json:"entries,omitempty"`
 	Actions        []string               `protobuf:"bytes,4,rep,name=actions,proto3" json:"actions,omitempty"`
 	BeforeRevision int64                  `protobuf:"varint,5,opt,name=beforeRevision,proto3" json:"beforeRevision,omitempty"`
+	Resolutions    []*ResolutionView      `protobuf:"bytes,6,rep,name=resolutions,proto3" json:"resolutions,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1259,6 +1268,13 @@ func (x *ClaimDetail) GetBeforeRevision() int64 {
 		return x.BeforeRevision
 	}
 	return 0
+}
+
+func (x *ClaimDetail) GetResolutions() []*ResolutionView {
+	if x != nil {
+		return x.Resolutions
+	}
+	return nil
 }
 
 type CaseFilter struct {
@@ -1389,6 +1405,398 @@ func (x *ClaimPage) GetNextCursor() string {
 	return ""
 }
 
+type ProposalPart struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ItemNo        int32                  `protobuf:"varint,1,opt,name=itemNo,proto3" json:"itemNo,omitempty"`
+	First         int32                  `protobuf:"varint,2,opt,name=first,proto3" json:"first,omitempty"`
+	Last          int32                  `protobuf:"varint,3,opt,name=last,proto3" json:"last,omitempty"`
+	Kind          string                 `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
+	Amount        int64                  `protobuf:"varint,5,opt,name=amount,proto3" json:"amount,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	PreviousID    string                 `protobuf:"bytes,7,opt,name=previousID,proto3" json:"previousID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProposalPart) Reset() {
+	*x = ProposalPart{}
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProposalPart) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProposalPart) ProtoMessage() {}
+
+func (x *ProposalPart) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProposalPart.ProtoReflect.Descriptor instead.
+func (*ProposalPart) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_plus_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ProposalPart) GetItemNo() int32 {
+	if x != nil {
+		return x.ItemNo
+	}
+	return 0
+}
+
+func (x *ProposalPart) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *ProposalPart) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *ProposalPart) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ProposalPart) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *ProposalPart) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ProposalPart) GetPreviousID() string {
+	if x != nil {
+		return x.PreviousID
+	}
+	return ""
+}
+
+type ProposeRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Key              *CaseKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Parts            []*ProposalPart        `protobuf:"bytes,4,rep,name=parts,proto3" json:"parts,omitempty"`
+	Note             string                 `protobuf:"bytes,5,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ProposeRequest) Reset() {
+	*x = ProposeRequest{}
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProposeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProposeRequest) ProtoMessage() {}
+
+func (x *ProposeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProposeRequest.ProtoReflect.Descriptor instead.
+func (*ProposeRequest) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_plus_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ProposeRequest) GetKey() *CaseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ProposeRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ProposeRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ProposeRequest) GetParts() []*ProposalPart {
+	if x != nil {
+		return x.Parts
+	}
+	return nil
+}
+
+func (x *ProposeRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type ResolutionRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Key              *CaseKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ResolutionID     string                 `protobuf:"bytes,4,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
+	PlanRevision     int64                  `protobuf:"varint,5,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Note             string                 `protobuf:"bytes,6,opt,name=note,proto3" json:"note,omitempty"`
+	EvidenceRef      string                 `protobuf:"bytes,7,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ResolutionRequest) Reset() {
+	*x = ResolutionRequest{}
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolutionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolutionRequest) ProtoMessage() {}
+
+func (x *ResolutionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolutionRequest.ProtoReflect.Descriptor instead.
+func (*ResolutionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_plus_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ResolutionRequest) GetKey() *CaseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ResolutionRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ResolutionRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ResolutionRequest) GetResolutionID() string {
+	if x != nil {
+		return x.ResolutionID
+	}
+	return ""
+}
+
+func (x *ResolutionRequest) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ResolutionRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+func (x *ResolutionRequest) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+type ResolutionView struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	ResolutionID      string                 `protobuf:"bytes,1,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
+	PlanRevision      int64                  `protobuf:"varint,2,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Part              *ProposalPart          `protobuf:"bytes,3,opt,name=part,proto3" json:"part,omitempty"`
+	Status            string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	RequiresConsent   bool                   `protobuf:"varint,5,opt,name=requiresConsent,proto3" json:"requiresConsent,omitempty"`
+	RequiresException bool                   `protobuf:"varint,6,opt,name=requiresException,proto3" json:"requiresException,omitempty"`
+	Consented         bool                   `protobuf:"varint,7,opt,name=consented,proto3" json:"consented,omitempty"`
+	ExceptionApproved bool                   `protobuf:"varint,8,opt,name=exceptionApproved,proto3" json:"exceptionApproved,omitempty"`
+	PositionState     string                 `protobuf:"bytes,9,opt,name=positionState,proto3" json:"positionState,omitempty"`
+	Progress          string                 `protobuf:"bytes,10,opt,name=progress,proto3" json:"progress,omitempty"`
+	Actions           []string               `protobuf:"bytes,11,rep,name=actions,proto3" json:"actions,omitempty"`
+	RejectionReason   string                 `protobuf:"bytes,12,opt,name=rejectionReason,proto3" json:"rejectionReason,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ResolutionView) Reset() {
+	*x = ResolutionView{}
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolutionView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolutionView) ProtoMessage() {}
+
+func (x *ResolutionView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_aftersale_v1_plus_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolutionView.ProtoReflect.Descriptor instead.
+func (*ResolutionView) Descriptor() ([]byte, []int) {
+	return file_shared_aftersale_v1_plus_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ResolutionView) GetResolutionID() string {
+	if x != nil {
+		return x.ResolutionID
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetPart() *ProposalPart {
+	if x != nil {
+		return x.Part
+	}
+	return nil
+}
+
+func (x *ResolutionView) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetRequiresConsent() bool {
+	if x != nil {
+		return x.RequiresConsent
+	}
+	return false
+}
+
+func (x *ResolutionView) GetRequiresException() bool {
+	if x != nil {
+		return x.RequiresException
+	}
+	return false
+}
+
+func (x *ResolutionView) GetConsented() bool {
+	if x != nil {
+		return x.Consented
+	}
+	return false
+}
+
+func (x *ResolutionView) GetExceptionApproved() bool {
+	if x != nil {
+		return x.ExceptionApproved
+	}
+	return false
+}
+
+func (x *ResolutionView) GetPositionState() string {
+	if x != nil {
+		return x.PositionState
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetProgress() string {
+	if x != nil {
+		return x.Progress
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetActions() []string {
+	if x != nil {
+		return x.Actions
+	}
+	return nil
+}
+
+func (x *ResolutionView) GetRejectionReason() string {
+	if x != nil {
+		return x.RejectionReason
+	}
+	return ""
+}
+
 var File_shared_aftersale_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
@@ -1502,7 +1910,7 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\x0eoriginalAmount\x18\x05 \x01(\x03R\x0eoriginalAmount\x12\"\n" +
 	"\freviewReason\x18\x06 \x01(\tR\freviewReason\x12*\n" +
 	"\x10productVersionID\x18\a \x01(\tR\x10productVersionID\x12$\n" +
-	"\rdeliveryState\x18\b \x01(\tR\rdeliveryState\"\x93\x01\n" +
+	"\rdeliveryState\x18\b \x01(\tR\rdeliveryState\"\xb7\x01\n" +
 	"\x05Entry\x12\x1c\n" +
 	"\toperation\x18\x01 \x01(\tR\toperation\x12\x1c\n" +
 	"\tactorSide\x18\x02 \x01(\tR\tactorSide\x12\x12\n" +
@@ -1510,13 +1918,15 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"recordedAt\x18\x04 \x01(\x03R\n" +
 	"recordedAt\x12\x1a\n" +
-	"\brevision\x18\x05 \x01(\x03R\brevision\"\xfb\x01\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\"\n" +
+	"\fresolutionID\x18\x06 \x01(\tR\fresolutionID\"\xc3\x02\n" +
 	"\vClaimDetail\x12<\n" +
 	"\asummary\x18\x01 \x01(\v2\".api.shared.aftersale.ClaimSummaryR\asummary\x125\n" +
 	"\x05items\x18\x02 \x03(\v2\x1f.api.shared.aftersale.ClaimLineR\x05items\x125\n" +
 	"\aentries\x18\x03 \x03(\v2\x1b.api.shared.aftersale.EntryR\aentries\x12\x18\n" +
 	"\aactions\x18\x04 \x03(\tR\aactions\x12&\n" +
-	"\x0ebeforeRevision\x18\x05 \x01(\x03R\x0ebeforeRevision\"\xcd\x01\n" +
+	"\x0ebeforeRevision\x18\x05 \x01(\x03R\x0ebeforeRevision\x12F\n" +
+	"\vresolutions\x18\x06 \x03(\v2$.api.shared.aftersale.ResolutionViewR\vresolutions\"\xcd\x01\n" +
 	"\n" +
 	"CaseFilter\x121\n" +
 	"\x06shopID\x18\x01 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[a-zA-Z0-9_-]*$R\x06shopID\x12\x1f\n" +
@@ -1528,7 +1938,47 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\x04rows\x18\x01 \x03(\v2\".api.shared.aftersale.ClaimSummaryR\x04rows\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursorBW\n" +
+	"nextCursor\"\xfc\x02\n" +
+	"\fProposalPart\x12\x1f\n" +
+	"\x06itemNo\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06itemNo\x12\x1d\n" +
+	"\x05first\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x05first\x12\x1b\n" +
+	"\x04last\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x04last\x12\x8e\x01\n" +
+	"\x04kind\x18\x04 \x01(\tBz\xbaHwruR\x06refundR\rreturn_refundR\areplaceR\x04redoR\fcompensationR\adeclineR\vinvestigateR\fwaive_refundR\rwaive_replaceR\x04stopR\x06revokeR\x04kind\x12\x1f\n" +
+	"\x06amount\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06amount\x12\"\n" +
+	"\x06reason\x18\x06 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xf4\x03R\x06reason\x129\n" +
+	"\n" +
+	"previousID\x18\a \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[a-zA-Z0-9_-]*$R\n" +
+	"previousID\"\x9d\x02\n" +
+	"\x0eProposeRequest\x127\n" +
+	"\x03key\x18\x01 \x01(\v2\x1d.api.shared.aftersale.CaseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x129\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16 \x01(@2\x10^[a-zA-Z0-9_-]+$R\tcommandID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12D\n" +
+	"\x05parts\x18\x04 \x03(\v2\".api.shared.aftersale.ProposalPartB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05parts\x12\x1c\n" +
+	"\x04note\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x04note\"\x85\x03\n" +
+	"\x11ResolutionRequest\x127\n" +
+	"\x03key\x18\x01 \x01(\v2\x1d.api.shared.aftersale.CaseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x129\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16 \x01(@2\x10^[a-zA-Z0-9_-]+$R\tcommandID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12?\n" +
+	"\fresolutionID\x18\x04 \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[a-zA-Z0-9_-]+$R\fresolutionID\x12+\n" +
+	"\fplanRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fplanRevision\x12\x1c\n" +
+	"\x04note\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x04note\x12;\n" +
+	"\vevidenceRef\x18\a \x01(\tB\x19\xbaH\x16r\x14(\x7f2\x10^[a-zA-Z0-9_-]*$R\vevidenceRef\"\xd2\x03\n" +
+	"\x0eResolutionView\x12\"\n" +
+	"\fresolutionID\x18\x01 \x01(\tR\fresolutionID\x12\"\n" +
+	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x126\n" +
+	"\x04part\x18\x03 \x01(\v2\".api.shared.aftersale.ProposalPartR\x04part\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12(\n" +
+	"\x0frequiresConsent\x18\x05 \x01(\bR\x0frequiresConsent\x12,\n" +
+	"\x11requiresException\x18\x06 \x01(\bR\x11requiresException\x12\x1c\n" +
+	"\tconsented\x18\a \x01(\bR\tconsented\x12,\n" +
+	"\x11exceptionApproved\x18\b \x01(\bR\x11exceptionApproved\x12$\n" +
+	"\rpositionState\x18\t \x01(\tR\rpositionState\x12\x1a\n" +
+	"\bprogress\x18\n" +
+	" \x01(\tR\bprogress\x12\x18\n" +
+	"\aactions\x18\v \x03(\tR\aactions\x12(\n" +
+	"\x0frejectionReason\x18\f \x01(\tR\x0frejectionReasonBW\n" +
 	"\x14api.shared.aftersaleP\x01Z=github.com/zhixingdx/public/api/shared/aftersale/v1;aftersaleb\x06proto3"
 
 var (
@@ -1543,25 +1993,29 @@ func file_shared_aftersale_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_aftersale_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_aftersale_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_shared_aftersale_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_shared_aftersale_v1_plus_message_proto_goTypes = []any{
-	(*OriginalOrder)(nil),  // 0: api.shared.aftersale.OriginalOrder
-	(*CaseKey)(nil),        // 1: api.shared.aftersale.CaseKey
-	(*PreviewRequest)(nil), // 2: api.shared.aftersale.PreviewRequest
-	(*Interval)(nil),       // 3: api.shared.aftersale.Interval
-	(*IntakeRange)(nil),    // 4: api.shared.aftersale.IntakeRange
-	(*UnitAmount)(nil),     // 5: api.shared.aftersale.UnitAmount
-	(*IntakeLine)(nil),     // 6: api.shared.aftersale.IntakeLine
-	(*Intake)(nil),         // 7: api.shared.aftersale.Intake
-	(*Demand)(nil),         // 8: api.shared.aftersale.Demand
-	(*Application)(nil),    // 9: api.shared.aftersale.Application
-	(*ChangeRequest)(nil),  // 10: api.shared.aftersale.ChangeRequest
-	(*ClaimSummary)(nil),   // 11: api.shared.aftersale.ClaimSummary
-	(*ClaimLine)(nil),      // 12: api.shared.aftersale.ClaimLine
-	(*Entry)(nil),          // 13: api.shared.aftersale.Entry
-	(*ClaimDetail)(nil),    // 14: api.shared.aftersale.ClaimDetail
-	(*CaseFilter)(nil),     // 15: api.shared.aftersale.CaseFilter
-	(*ClaimPage)(nil),      // 16: api.shared.aftersale.ClaimPage
+	(*OriginalOrder)(nil),     // 0: api.shared.aftersale.OriginalOrder
+	(*CaseKey)(nil),           // 1: api.shared.aftersale.CaseKey
+	(*PreviewRequest)(nil),    // 2: api.shared.aftersale.PreviewRequest
+	(*Interval)(nil),          // 3: api.shared.aftersale.Interval
+	(*IntakeRange)(nil),       // 4: api.shared.aftersale.IntakeRange
+	(*UnitAmount)(nil),        // 5: api.shared.aftersale.UnitAmount
+	(*IntakeLine)(nil),        // 6: api.shared.aftersale.IntakeLine
+	(*Intake)(nil),            // 7: api.shared.aftersale.Intake
+	(*Demand)(nil),            // 8: api.shared.aftersale.Demand
+	(*Application)(nil),       // 9: api.shared.aftersale.Application
+	(*ChangeRequest)(nil),     // 10: api.shared.aftersale.ChangeRequest
+	(*ClaimSummary)(nil),      // 11: api.shared.aftersale.ClaimSummary
+	(*ClaimLine)(nil),         // 12: api.shared.aftersale.ClaimLine
+	(*Entry)(nil),             // 13: api.shared.aftersale.Entry
+	(*ClaimDetail)(nil),       // 14: api.shared.aftersale.ClaimDetail
+	(*CaseFilter)(nil),        // 15: api.shared.aftersale.CaseFilter
+	(*ClaimPage)(nil),         // 16: api.shared.aftersale.ClaimPage
+	(*ProposalPart)(nil),      // 17: api.shared.aftersale.ProposalPart
+	(*ProposeRequest)(nil),    // 18: api.shared.aftersale.ProposeRequest
+	(*ResolutionRequest)(nil), // 19: api.shared.aftersale.ResolutionRequest
+	(*ResolutionView)(nil),    // 20: api.shared.aftersale.ResolutionView
 }
 var file_shared_aftersale_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.aftersale.CaseKey.source:type_name -> api.shared.aftersale.OriginalOrder
@@ -1580,12 +2034,17 @@ var file_shared_aftersale_v1_plus_message_proto_depIdxs = []int32{
 	11, // 13: api.shared.aftersale.ClaimDetail.summary:type_name -> api.shared.aftersale.ClaimSummary
 	12, // 14: api.shared.aftersale.ClaimDetail.items:type_name -> api.shared.aftersale.ClaimLine
 	13, // 15: api.shared.aftersale.ClaimDetail.entries:type_name -> api.shared.aftersale.Entry
-	11, // 16: api.shared.aftersale.ClaimPage.rows:type_name -> api.shared.aftersale.ClaimSummary
-	17, // [17:17] is the sub-list for method output_type
-	17, // [17:17] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	20, // 16: api.shared.aftersale.ClaimDetail.resolutions:type_name -> api.shared.aftersale.ResolutionView
+	11, // 17: api.shared.aftersale.ClaimPage.rows:type_name -> api.shared.aftersale.ClaimSummary
+	1,  // 18: api.shared.aftersale.ProposeRequest.key:type_name -> api.shared.aftersale.CaseKey
+	17, // 19: api.shared.aftersale.ProposeRequest.parts:type_name -> api.shared.aftersale.ProposalPart
+	1,  // 20: api.shared.aftersale.ResolutionRequest.key:type_name -> api.shared.aftersale.CaseKey
+	17, // 21: api.shared.aftersale.ResolutionView.part:type_name -> api.shared.aftersale.ProposalPart
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_shared_aftersale_v1_plus_message_proto_init() }
@@ -1599,7 +2058,7 @@ func file_shared_aftersale_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_aftersale_v1_plus_message_proto_rawDesc), len(file_shared_aftersale_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   17,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

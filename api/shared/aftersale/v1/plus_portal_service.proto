@@ -10,6 +10,18 @@ import "google/api/annotations.proto";
 import "shared/aftersale/v1/plus_message.proto";
 
 service SharedAftersalePortalPlus {
+  rpc AgreeCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/agree" body: "*"};
+  }
+  rpc DisagreeCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/disagree" body: "*"};
+  }
+  rpc AppealCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/appeal" body: "*"};
+  }
+  rpc WithdrawPartCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/withdrawPart" body: "*"};
+  }
   rpc PreviewCase(PreviewRequest) returns (Intake) {
     option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/preview" body: "*"};
   }

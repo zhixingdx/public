@@ -120,6 +120,7 @@ message Entry {
  string note = 3;
  int64 recordedAt = 4;
  int64 revision = 5;
+ string resolutionID = 6;
 }
 message ClaimDetail {
  ClaimSummary summary = 1;
@@ -127,6 +128,7 @@ message ClaimDetail {
  repeated Entry entries = 3;
  repeated string actions = 4;
  int64 beforeRevision = 5;
+ repeated ResolutionView resolutions = 6;
 }
 message CaseFilter {
  string shopID = 1 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
@@ -138,4 +140,44 @@ message CaseFilter {
 message ClaimPage {
  repeated ClaimSummary rows = 1;
  string nextCursor = 2;
+}
+
+message ProposalPart {
+  int32 itemNo = 1 [(buf.validate.field).int32.gt=0];
+  int32 first = 2 [(buf.validate.field).int32.gt=0];
+  int32 last = 3 [(buf.validate.field).int32.gt=0];
+  string kind = 4 [(buf.validate.field).string = {in:["refund","return_refund","replace","redo","compensation","decline","investigate","waive_refund","waive_replace","stop","revoke"]}];
+  int64 amount = 5 [(buf.validate.field).int64.gte=0];
+  string reason = 6 [(buf.validate.field).string = {min_len:1,max_len:500}];
+  string previousID = 7 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
+}
+message ProposeRequest {
+  CaseKey key = 1 [(buf.validate.field).required=true];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:64,pattern:"^[a-zA-Z0-9_-]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt=0];
+  repeated ProposalPart parts = 4 [(buf.validate.field).repeated={min_items:1,max_items:50}];
+  string note = 5 [(buf.validate.field).string.max_len=500];
+}
+message ResolutionRequest {
+  CaseKey key = 1 [(buf.validate.field).required=true];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:64,pattern:"^[a-zA-Z0-9_-]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt=0];
+  string resolutionID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15,pattern:"^[a-zA-Z0-9_-]+$"}];
+  int64 planRevision = 5 [(buf.validate.field).int64.gt=0];
+  string note = 6 [(buf.validate.field).string.max_len=500];
+  string evidenceRef = 7 [(buf.validate.field).string = {max_bytes:127,pattern:"^[a-zA-Z0-9_-]*$"}];
+}
+message ResolutionView {
+  string resolutionID = 1;
+  int64 planRevision = 2;
+  ProposalPart part = 3;
+  string status = 4;
+  bool requiresConsent = 5;
+  bool requiresException = 6;
+  bool consented = 7;
+  bool exceptionApproved = 8;
+  string positionState = 9;
+  string progress = 10;
+  repeated string actions = 11;
+ string rejectionReason = 12;
 }

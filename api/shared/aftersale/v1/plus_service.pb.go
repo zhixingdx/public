@@ -25,8 +25,14 @@ var File_shared_aftersale_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_aftersale_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"&shared/aftersale/v1/plus_service.proto\x12\x14api.shared.aftersale\x1a\x1cgoogle/api/annotations.proto\x1a&shared/aftersale/v1/plus_message.proto2\xb6\x12\n" +
-	"\x19SharedAftersaleManagePlus\x12\x98\x01\n" +
+	"&shared/aftersale/v1/plus_service.proto\x12\x14api.shared.aftersale\x1a\x1cgoogle/api/annotations.proto\x1a&shared/aftersale/v1/plus_message.proto2\x91\x1a\n" +
+	"\x19SharedAftersaleManagePlus\x12\x97\x01\n" +
+	"\x10ProposeSalesCase\x12$.api.shared.aftersale.ProposeRequest\x1a!.api.shared.aftersale.ClaimDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/aftersale/manage/plus/sales/propose\x12\xac\x01\n" +
+	"\x19ApproveExceptionSalesCase\x12'.api.shared.aftersale.ResolutionRequest\x1a!.api.shared.aftersale.ClaimDetail\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/aftersale/manage/plus/sales/approveException\x12\x9c\x01\n" +
+	"\x11AgreePurchaseCase\x12'.api.shared.aftersale.ResolutionRequest\x1a!.api.shared.aftersale.ClaimDetail\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/aftersale/manage/plus/purchase/agree\x12\xa2\x01\n" +
+	"\x14DisagreePurchaseCase\x12'.api.shared.aftersale.ResolutionRequest\x1a!.api.shared.aftersale.ClaimDetail\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/aftersale/manage/plus/purchase/disagree\x12\x9e\x01\n" +
+	"\x12AppealPurchaseCase\x12'.api.shared.aftersale.ResolutionRequest\x1a!.api.shared.aftersale.ClaimDetail\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/aftersale/manage/plus/purchase/appeal\x12\xaa\x01\n" +
+	"\x18WithdrawPartPurchaseCase\x12'.api.shared.aftersale.ResolutionRequest\x1a!.api.shared.aftersale.ClaimDetail\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/aftersale/manage/plus/purchase/withdrawPart\x12\x98\x01\n" +
 	"\x13PreviewPurchaseCase\x12$.api.shared.aftersale.PreviewRequest\x1a\x1c.api.shared.aftersale.Intake\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/aftersale/manage/plus/purchase/preview\x12\x94\x01\n" +
 	"\x10OpenPurchaseCase\x12!.api.shared.aftersale.Application\x1a!.api.shared.aftersale.ClaimDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/aftersale/manage/plus/purchase/open\x12\x92\x01\n" +
 	"\x11ListPurchaseCases\x12 .api.shared.aftersale.CaseFilter\x1a\x1f.api.shared.aftersale.ClaimPage\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/aftersale/manage/plus/purchase/list\x12\x8e\x01\n" +
@@ -45,48 +51,62 @@ const file_shared_aftersale_v1_plus_service_proto_rawDesc = "" +
 	"\x14api.shared.aftersaleP\x01Z=github.com/zhixingdx/public/api/shared/aftersale/v1;aftersaleb\x06proto3"
 
 var file_shared_aftersale_v1_plus_service_proto_goTypes = []any{
-	(*PreviewRequest)(nil), // 0: api.shared.aftersale.PreviewRequest
-	(*Application)(nil),    // 1: api.shared.aftersale.Application
-	(*CaseFilter)(nil),     // 2: api.shared.aftersale.CaseFilter
-	(*CaseKey)(nil),        // 3: api.shared.aftersale.CaseKey
-	(*ChangeRequest)(nil),  // 4: api.shared.aftersale.ChangeRequest
-	(*Intake)(nil),         // 5: api.shared.aftersale.Intake
-	(*ClaimDetail)(nil),    // 6: api.shared.aftersale.ClaimDetail
-	(*ClaimPage)(nil),      // 7: api.shared.aftersale.ClaimPage
+	(*ProposeRequest)(nil),    // 0: api.shared.aftersale.ProposeRequest
+	(*ResolutionRequest)(nil), // 1: api.shared.aftersale.ResolutionRequest
+	(*PreviewRequest)(nil),    // 2: api.shared.aftersale.PreviewRequest
+	(*Application)(nil),       // 3: api.shared.aftersale.Application
+	(*CaseFilter)(nil),        // 4: api.shared.aftersale.CaseFilter
+	(*CaseKey)(nil),           // 5: api.shared.aftersale.CaseKey
+	(*ChangeRequest)(nil),     // 6: api.shared.aftersale.ChangeRequest
+	(*ClaimDetail)(nil),       // 7: api.shared.aftersale.ClaimDetail
+	(*Intake)(nil),            // 8: api.shared.aftersale.Intake
+	(*ClaimPage)(nil),         // 9: api.shared.aftersale.ClaimPage
 }
 var file_shared_aftersale_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.aftersale.SharedAftersaleManagePlus.PreviewPurchaseCase:input_type -> api.shared.aftersale.PreviewRequest
-	1,  // 1: api.shared.aftersale.SharedAftersaleManagePlus.OpenPurchaseCase:input_type -> api.shared.aftersale.Application
-	2,  // 2: api.shared.aftersale.SharedAftersaleManagePlus.ListPurchaseCases:input_type -> api.shared.aftersale.CaseFilter
-	3,  // 3: api.shared.aftersale.SharedAftersaleManagePlus.GetPurchaseCase:input_type -> api.shared.aftersale.CaseKey
-	4,  // 4: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidencePurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
-	4,  // 5: api.shared.aftersale.SharedAftersaleManagePlus.ConfirmIntakePurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
-	4,  // 6: api.shared.aftersale.SharedAftersaleManagePlus.RejectIntakePurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
-	4,  // 7: api.shared.aftersale.SharedAftersaleManagePlus.WithdrawPurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
-	0,  // 8: api.shared.aftersale.SharedAftersaleManagePlus.PreviewSalesCase:input_type -> api.shared.aftersale.PreviewRequest
-	1,  // 9: api.shared.aftersale.SharedAftersaleManagePlus.RecordSalesCase:input_type -> api.shared.aftersale.Application
-	2,  // 10: api.shared.aftersale.SharedAftersaleManagePlus.ListSalesCases:input_type -> api.shared.aftersale.CaseFilter
-	3,  // 11: api.shared.aftersale.SharedAftersaleManagePlus.GetSalesCase:input_type -> api.shared.aftersale.CaseKey
-	4,  // 12: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidenceSalesCase:input_type -> api.shared.aftersale.ChangeRequest
-	4,  // 13: api.shared.aftersale.SharedAftersaleManagePlus.AddNoteSalesCase:input_type -> api.shared.aftersale.ChangeRequest
-	4,  // 14: api.shared.aftersale.SharedAftersaleManagePlus.RequestEvidenceSalesCase:input_type -> api.shared.aftersale.ChangeRequest
-	5,  // 15: api.shared.aftersale.SharedAftersaleManagePlus.PreviewPurchaseCase:output_type -> api.shared.aftersale.Intake
-	6,  // 16: api.shared.aftersale.SharedAftersaleManagePlus.OpenPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
-	7,  // 17: api.shared.aftersale.SharedAftersaleManagePlus.ListPurchaseCases:output_type -> api.shared.aftersale.ClaimPage
-	6,  // 18: api.shared.aftersale.SharedAftersaleManagePlus.GetPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 19: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidencePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 20: api.shared.aftersale.SharedAftersaleManagePlus.ConfirmIntakePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 21: api.shared.aftersale.SharedAftersaleManagePlus.RejectIntakePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 22: api.shared.aftersale.SharedAftersaleManagePlus.WithdrawPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
-	5,  // 23: api.shared.aftersale.SharedAftersaleManagePlus.PreviewSalesCase:output_type -> api.shared.aftersale.Intake
-	6,  // 24: api.shared.aftersale.SharedAftersaleManagePlus.RecordSalesCase:output_type -> api.shared.aftersale.ClaimDetail
-	7,  // 25: api.shared.aftersale.SharedAftersaleManagePlus.ListSalesCases:output_type -> api.shared.aftersale.ClaimPage
-	6,  // 26: api.shared.aftersale.SharedAftersaleManagePlus.GetSalesCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 27: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidenceSalesCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 28: api.shared.aftersale.SharedAftersaleManagePlus.AddNoteSalesCase:output_type -> api.shared.aftersale.ClaimDetail
-	6,  // 29: api.shared.aftersale.SharedAftersaleManagePlus.RequestEvidenceSalesCase:output_type -> api.shared.aftersale.ClaimDetail
-	15, // [15:30] is the sub-list for method output_type
-	0,  // [0:15] is the sub-list for method input_type
+	0,  // 0: api.shared.aftersale.SharedAftersaleManagePlus.ProposeSalesCase:input_type -> api.shared.aftersale.ProposeRequest
+	1,  // 1: api.shared.aftersale.SharedAftersaleManagePlus.ApproveExceptionSalesCase:input_type -> api.shared.aftersale.ResolutionRequest
+	1,  // 2: api.shared.aftersale.SharedAftersaleManagePlus.AgreePurchaseCase:input_type -> api.shared.aftersale.ResolutionRequest
+	1,  // 3: api.shared.aftersale.SharedAftersaleManagePlus.DisagreePurchaseCase:input_type -> api.shared.aftersale.ResolutionRequest
+	1,  // 4: api.shared.aftersale.SharedAftersaleManagePlus.AppealPurchaseCase:input_type -> api.shared.aftersale.ResolutionRequest
+	1,  // 5: api.shared.aftersale.SharedAftersaleManagePlus.WithdrawPartPurchaseCase:input_type -> api.shared.aftersale.ResolutionRequest
+	2,  // 6: api.shared.aftersale.SharedAftersaleManagePlus.PreviewPurchaseCase:input_type -> api.shared.aftersale.PreviewRequest
+	3,  // 7: api.shared.aftersale.SharedAftersaleManagePlus.OpenPurchaseCase:input_type -> api.shared.aftersale.Application
+	4,  // 8: api.shared.aftersale.SharedAftersaleManagePlus.ListPurchaseCases:input_type -> api.shared.aftersale.CaseFilter
+	5,  // 9: api.shared.aftersale.SharedAftersaleManagePlus.GetPurchaseCase:input_type -> api.shared.aftersale.CaseKey
+	6,  // 10: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidencePurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
+	6,  // 11: api.shared.aftersale.SharedAftersaleManagePlus.ConfirmIntakePurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
+	6,  // 12: api.shared.aftersale.SharedAftersaleManagePlus.RejectIntakePurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
+	6,  // 13: api.shared.aftersale.SharedAftersaleManagePlus.WithdrawPurchaseCase:input_type -> api.shared.aftersale.ChangeRequest
+	2,  // 14: api.shared.aftersale.SharedAftersaleManagePlus.PreviewSalesCase:input_type -> api.shared.aftersale.PreviewRequest
+	3,  // 15: api.shared.aftersale.SharedAftersaleManagePlus.RecordSalesCase:input_type -> api.shared.aftersale.Application
+	4,  // 16: api.shared.aftersale.SharedAftersaleManagePlus.ListSalesCases:input_type -> api.shared.aftersale.CaseFilter
+	5,  // 17: api.shared.aftersale.SharedAftersaleManagePlus.GetSalesCase:input_type -> api.shared.aftersale.CaseKey
+	6,  // 18: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidenceSalesCase:input_type -> api.shared.aftersale.ChangeRequest
+	6,  // 19: api.shared.aftersale.SharedAftersaleManagePlus.AddNoteSalesCase:input_type -> api.shared.aftersale.ChangeRequest
+	6,  // 20: api.shared.aftersale.SharedAftersaleManagePlus.RequestEvidenceSalesCase:input_type -> api.shared.aftersale.ChangeRequest
+	7,  // 21: api.shared.aftersale.SharedAftersaleManagePlus.ProposeSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 22: api.shared.aftersale.SharedAftersaleManagePlus.ApproveExceptionSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 23: api.shared.aftersale.SharedAftersaleManagePlus.AgreePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 24: api.shared.aftersale.SharedAftersaleManagePlus.DisagreePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 25: api.shared.aftersale.SharedAftersaleManagePlus.AppealPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 26: api.shared.aftersale.SharedAftersaleManagePlus.WithdrawPartPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	8,  // 27: api.shared.aftersale.SharedAftersaleManagePlus.PreviewPurchaseCase:output_type -> api.shared.aftersale.Intake
+	7,  // 28: api.shared.aftersale.SharedAftersaleManagePlus.OpenPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	9,  // 29: api.shared.aftersale.SharedAftersaleManagePlus.ListPurchaseCases:output_type -> api.shared.aftersale.ClaimPage
+	7,  // 30: api.shared.aftersale.SharedAftersaleManagePlus.GetPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 31: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidencePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 32: api.shared.aftersale.SharedAftersaleManagePlus.ConfirmIntakePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 33: api.shared.aftersale.SharedAftersaleManagePlus.RejectIntakePurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 34: api.shared.aftersale.SharedAftersaleManagePlus.WithdrawPurchaseCase:output_type -> api.shared.aftersale.ClaimDetail
+	8,  // 35: api.shared.aftersale.SharedAftersaleManagePlus.PreviewSalesCase:output_type -> api.shared.aftersale.Intake
+	7,  // 36: api.shared.aftersale.SharedAftersaleManagePlus.RecordSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	9,  // 37: api.shared.aftersale.SharedAftersaleManagePlus.ListSalesCases:output_type -> api.shared.aftersale.ClaimPage
+	7,  // 38: api.shared.aftersale.SharedAftersaleManagePlus.GetSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 39: api.shared.aftersale.SharedAftersaleManagePlus.AddEvidenceSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 40: api.shared.aftersale.SharedAftersaleManagePlus.AddNoteSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	7,  // 41: api.shared.aftersale.SharedAftersaleManagePlus.RequestEvidenceSalesCase:output_type -> api.shared.aftersale.ClaimDetail
+	21, // [21:42] is the sub-list for method output_type
+	0,  // [0:21] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

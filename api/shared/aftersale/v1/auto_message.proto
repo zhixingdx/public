@@ -120,3 +120,40 @@ message OneClaimItemRequest {
 message MultiClaimItemRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
+
+message ResolutionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ResolutionMultiReply {
+  repeated ResolutionDetailReply data = 1;
+}
+
+message ResolutionListReply {
+  // 数据
+  repeated ResolutionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneResolutionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiResolutionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
