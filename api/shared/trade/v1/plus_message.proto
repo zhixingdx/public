@@ -9,10 +9,12 @@ option java_package = "api.shared.trade";
 import "buf/validate/validate.proto";
 
 // 写请求按本次操作生成稳定命令号，主体与资金均取服务侧核验结果。
+// 同一报价内的选择行标识只用于回显与查证，不能改变优惠尾分的分配顺序。
 message QuoteItem {
   string listingID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string skuID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int32 quantity = 3 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
+  string selectionLineID = 4 [(buf.validate.field).string = {pattern: "^[a-zA-Z0-9_-]{1,15}$"}];
 }
 
 message CreateQuoteRequest {
@@ -36,6 +38,8 @@ message ConfirmQuoteRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string quoteID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  // 必须回传刚向买方展示的普通报价摘要。
+  string confirmationDigest = 4 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
 }
 
 message OrderKey {
@@ -203,6 +207,32 @@ message Spec {
   string value = 2;
 }
 
+// 计价行归并后仍按原选择号和展示顺序追到每一件，件序从 1 开始，含首尾。
+message SelectionSource {
+  string selectionLineID = 1;
+  int32 displayNo = 2;
+  int32 first = 3;
+  int32 last = 4;
+}
+
+// 自动优惠和券依次分摊。相邻且金额相同的原件共用一个区间。
+message UnitShare {
+  int32 first = 1;
+  int32 last = 2;
+  int64 autoReduction = 3;
+  int64 couponReduction = 4;
+  int64 payable = 5;
+}
+
+message LinePricing {
+  string algorithm = 1;
+  repeated SelectionSource sources = 2;
+  int64 grossAmount = 3;
+  int64 autoReduction = 4;
+  int64 couponReduction = 5;
+  repeated UnitShare units = 6;
+}
+
 message ItemSnapshot {
   string listingID = 1;
   string productID = 2;
@@ -224,6 +254,8 @@ message ItemSnapshot {
   string deliveryMode = 18;
   string acceptanceTerms = 19;
   string confirmationNotice = 20;
+  // lineAmount 为折后应付，原额、折让及原件序见 pricing。
+  LinePricing pricing = 21;
 }
 
 message QuoteLineView {
@@ -270,6 +302,7 @@ message QuoteView {
   SellerSnapshot seller = 13;
   repeated PaymentOption paymentCandidates = 14;
   ServicePolicy servicePolicy = 15;
+  string confirmationDigest = 16;
 }
 
 message OrderSummary {
