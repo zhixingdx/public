@@ -64,7 +64,9 @@ type AttemptDetailReply struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -232,6 +234,13 @@ func (x *AttemptDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *AttemptDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AttemptMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*AttemptDetailReply  `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -361,6 +370,7 @@ type OneAttemptRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -402,9 +412,17 @@ func (x *OneAttemptRequest) GetId() string {
 	return ""
 }
 
+func (x *OneAttemptRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiAttemptRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -446,6 +464,13 @@ func (x *MultiAttemptRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiAttemptRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type CallDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -481,7 +506,9 @@ type CallDetailReply struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -635,6 +662,13 @@ func (x *CallDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *CallDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type CallMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*CallDetailReply     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -764,6 +798,7 @@ type OneCallRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -805,9 +840,17 @@ func (x *OneCallRequest) GetId() string {
 	return ""
 }
 
+func (x *OneCallRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiCallRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -849,6 +892,13 @@ func (x *MultiCallRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiCallRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type ConnectionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -875,6 +925,8 @@ type ConnectionDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -1003,6 +1055,13 @@ func (x *ConnectionDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *ConnectionDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 func (x *ConnectionDetailReply) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -1108,6 +1167,8 @@ type ConnectionRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -1234,6 +1295,13 @@ func (x *ConnectionRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ConnectionRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ConnectionRowsItem) GetSwitch() bool {
@@ -1400,6 +1468,7 @@ type OneConnectionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1441,9 +1510,17 @@ func (x *OneConnectionRequest) GetId() string {
 	return ""
 }
 
+func (x *OneConnectionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiConnectionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1483,6 +1560,13 @@ func (x *MultiConnectionRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiConnectionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type ConnectionDraftInput struct {
@@ -1608,6 +1692,8 @@ type AddConnectionRequest struct {
 	Credential *string `protobuf:"bytes,11,opt,name=credential,proto3,oneof" json:"credential,omitempty"`
 	// 凭据代次
 	Generation *int64 `protobuf:"varint,12,opt,name=generation,proto3,oneof" json:"generation,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 首个草稿完整 payload
@@ -1721,6 +1807,13 @@ func (x *AddConnectionRequest) GetGeneration() int64 {
 		return *x.Generation
 	}
 	return 0
+}
+
+func (x *AddConnectionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *AddConnectionRequest) GetSwitch() bool {
@@ -2027,6 +2120,8 @@ type ConnectionVersionDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -2110,6 +2205,13 @@ func (x *ConnectionVersionDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ConnectionVersionDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ConnectionVersionDetailReply) GetTitle() string {
@@ -2222,6 +2324,8 @@ type ConnectionVersionRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -2298,6 +2402,13 @@ func (x *ConnectionVersionRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ConnectionVersionRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ConnectionVersionRowsItem) GetTitle() string {
@@ -2485,6 +2596,7 @@ type OneConnectionVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2526,9 +2638,17 @@ func (x *OneConnectionVersionRequest) GetId() string {
 	return ""
 }
 
+func (x *OneConnectionVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiConnectionVersionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2570,6 +2690,13 @@ func (x *MultiConnectionVersionRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiConnectionVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type DeploymentDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2590,6 +2717,8 @@ type DeploymentDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -2697,6 +2826,13 @@ func (x *DeploymentDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *DeploymentDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 func (x *DeploymentDetailReply) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -2796,6 +2932,8 @@ type DeploymentRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -2901,6 +3039,13 @@ func (x *DeploymentRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *DeploymentRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *DeploymentRowsItem) GetSwitch() bool {
@@ -3067,6 +3212,7 @@ type OneDeploymentRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3108,9 +3254,17 @@ func (x *OneDeploymentRequest) GetId() string {
 	return ""
 }
 
+func (x *OneDeploymentRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiDeploymentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3150,6 +3304,13 @@ func (x *MultiDeploymentRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiDeploymentRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type DeploymentDraftInput struct {
@@ -3297,6 +3458,8 @@ type AddDeploymentRequest struct {
 	ConnectionID string `protobuf:"bytes,4,opt,name=connectionID,proto3" json:"connectionID,omitempty"`
 	// [必填] 模型ID
 	ModelID string `protobuf:"bytes,5,opt,name=modelID,proto3" json:"modelID,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 首个草稿完整 payload
@@ -3359,6 +3522,13 @@ func (x *AddDeploymentRequest) GetConnectionID() string {
 func (x *AddDeploymentRequest) GetModelID() string {
 	if x != nil {
 		return x.ModelID
+	}
+	return ""
+}
+
+func (x *AddDeploymentRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -3673,6 +3843,8 @@ type DeploymentVersionDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -3777,6 +3949,13 @@ func (x *DeploymentVersionDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *DeploymentVersionDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *DeploymentVersionDetailReply) GetTitle() string {
@@ -3895,6 +4074,8 @@ type DeploymentVersionRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -3992,6 +4173,13 @@ func (x *DeploymentVersionRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *DeploymentVersionRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *DeploymentVersionRowsItem) GetTitle() string {
@@ -4179,6 +4367,7 @@ type OneDeploymentVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4220,9 +4409,17 @@ func (x *OneDeploymentVersionRequest) GetId() string {
 	return ""
 }
 
+func (x *OneDeploymentVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiDeploymentVersionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4264,6 +4461,13 @@ func (x *MultiDeploymentVersionRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiDeploymentVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type ModelDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -4284,6 +4488,8 @@ type ModelDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -4391,6 +4597,13 @@ func (x *ModelDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *ModelDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 func (x *ModelDetailReply) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -4490,6 +4703,8 @@ type ModelRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -4595,6 +4810,13 @@ func (x *ModelRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ModelRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ModelRowsItem) GetSwitch() bool {
@@ -4761,6 +4983,7 @@ type OneModelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4802,9 +5025,17 @@ func (x *OneModelRequest) GetId() string {
 	return ""
 }
 
+func (x *OneModelRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiModelRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4844,6 +5075,13 @@ func (x *MultiModelRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiModelRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type ModelDraftInput struct {
@@ -4937,6 +5175,8 @@ type AddModelRequest struct {
 	Publisher string `protobuf:"bytes,4,opt,name=publisher,proto3" json:"publisher,omitempty"`
 	// [必填] 模型系列
 	Family string `protobuf:"bytes,5,opt,name=family,proto3" json:"family,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 首个草稿完整 payload
@@ -4999,6 +5239,13 @@ func (x *AddModelRequest) GetPublisher() string {
 func (x *AddModelRequest) GetFamily() string {
 	if x != nil {
 		return x.Family
+	}
+	return ""
+}
+
+func (x *AddModelRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -5307,6 +5554,8 @@ type ModelVersionDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -5390,6 +5639,13 @@ func (x *ModelVersionDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ModelVersionDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ModelVersionDetailReply) GetTitle() string {
@@ -5502,6 +5758,8 @@ type ModelVersionRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -5578,6 +5836,13 @@ func (x *ModelVersionRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ModelVersionRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ModelVersionRowsItem) GetTitle() string {
@@ -5765,6 +6030,7 @@ type OneModelVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5806,9 +6072,17 @@ func (x *OneModelVersionRequest) GetId() string {
 	return ""
 }
 
+func (x *OneModelVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiModelVersionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5848,6 +6122,13 @@ func (x *MultiModelVersionRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiModelVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type RateDetailReply struct {
@@ -7405,6 +7686,8 @@ type RouteDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -7489,6 +7772,13 @@ func (x *RouteDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *RouteDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *RouteDetailReply) GetSwitch() bool {
@@ -7584,6 +7874,8 @@ type RouteRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 创建人
@@ -7668,6 +7960,13 @@ func (x *RouteRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *RouteRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *RouteRowsItem) GetSwitch() bool {
@@ -7834,6 +8133,7 @@ type OneRouteRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7875,9 +8175,17 @@ func (x *OneRouteRequest) GetId() string {
 	return ""
 }
 
+func (x *OneRouteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiRouteRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7917,6 +8225,13 @@ func (x *MultiRouteRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiRouteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type RouteDraftInput struct {
@@ -7977,6 +8292,8 @@ type AddRouteRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 平台或租户域
 	Scope string `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 首个草稿完整 payload
@@ -8018,6 +8335,13 @@ func (*AddRouteRequest) Descriptor() ([]byte, []int) {
 func (x *AddRouteRequest) GetScope() string {
 	if x != nil {
 		return x.Scope
+	}
+	return ""
+}
+
+func (x *AddRouteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -8326,6 +8650,8 @@ type RouteVersionDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -8409,6 +8735,13 @@ func (x *RouteVersionDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *RouteVersionDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *RouteVersionDetailReply) GetTitle() string {
@@ -8521,6 +8854,8 @@ type RouteVersionRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 创建人
@@ -8597,6 +8932,13 @@ func (x *RouteVersionRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *RouteVersionRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *RouteVersionRowsItem) GetTitle() string {
@@ -8784,6 +9126,7 @@ type OneRouteVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8825,9 +9168,17 @@ func (x *OneRouteVersionRequest) GetId() string {
 	return ""
 }
 
+func (x *OneRouteVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiRouteVersionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8869,6 +9220,13 @@ func (x *MultiRouteVersionRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiRouteVersionRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type UsageDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -8898,7 +9256,9 @@ type UsageDetailReply struct {
 	// 微点数
 	PointsMicros *int64 `protobuf:"varint,13,opt,name=pointsMicros,proto3,oneof" json:"pointsMicros,omitempty"`
 	// 创建时间
-	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -9031,6 +9391,13 @@ func (x *UsageDetailReply) GetCreateTime() int64 {
 	return 0
 }
 
+func (x *UsageDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type UsageMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*UsageDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -9160,6 +9527,7 @@ type OneUsageRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -9201,9 +9569,17 @@ func (x *OneUsageRequest) GetId() string {
 	return ""
 }
 
+func (x *OneUsageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiUsageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -9245,11 +9621,18 @@ func (x *MultiUsageRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiUsageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 var File_base_model_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	" base/model/v1/auto_message.proto\x12\x0eapi.base.model\x1a\x1bbuf/validate/validate.proto\"\xcc\x06\n" +
+	" base/model/v1/auto_message.proto\x12\x0eapi.base.model\x1a\x1bbuf/validate/validate.proto\"\xe9\x06\n" +
 	"\x12AttemptDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06callID\x18\x02 \x01(\tR\x06callID\x12\x10\n" +
@@ -9281,7 +9664,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\f\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\f\n" +
 	"\n" +
 	"_requestIDB\x10\n" +
 	"\x0e_responseModelB\x13\n" +
@@ -9307,11 +9691,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\",\n" +
+	"totalPages\"R\n" +
 	"\x11OneAttemptRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"W\n" +
 	"\x13MultiAttemptRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc4\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xe1\x04\n" +
 	"\x0fCallDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06caller\x18\x02 \x01(\tR\x06caller\x12\x18\n" +
@@ -9335,7 +9721,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\b\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\b\n" +
 	"\x06_bizIDB\b\n" +
 	"\x06_stateB\x11\n" +
 	"\x0f_priceVersionIDB\x10\n" +
@@ -9350,11 +9737,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\")\n" +
+	"totalPages\"O\n" +
 	"\x0eOneCallRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"T\n" +
 	"\x10MultiCallRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb8\x06\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd5\x06\n" +
 	"\x15ConnectionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -9373,7 +9762,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x03R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x04R\x0eupdaterByStaff\x88\x01\x01\x12U\n" +
@@ -9387,7 +9777,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"Q\n" +
 	"\x14ConnectionMultiReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.model.ConnectionDetailReplyR\x04data\"\xaf\x06\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.model.ConnectionDetailReplyR\x04data\"\xcc\x06\n" +
 	"\x12ConnectionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -9406,7 +9796,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x03R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x04R\x0eupdaterByStaff\x88\x01\x01\x12R\n" +
@@ -9428,11 +9819,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"/\n" +
+	"totalPages\"U\n" +
 	"\x14OneConnectionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiConnectionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc2\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xc2\x02\n" +
 	"\x14ConnectionDraftInput\x12&\n" +
 	"\n" +
 	"apiVersion\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
@@ -9451,7 +9844,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_optionsB\f\n" +
 	"\n" +
-	"_resources\"\xb0\x04\n" +
+	"_resources\"\xf2\x04\n" +
 	"\x14AddConnectionRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\"\n" +
@@ -9468,7 +9861,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"credential\x88\x01\x01\x12#\n" +
 	"\n" +
 	"generation\x18\f \x01(\x03H\x02R\n" +
-	"generation\x88\x01\x01\x12\x17\n" +
+	"generation\x88\x01\x01\x12@\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12B\n" +
 	"\x05draft\x18\x14 \x01(\v2$.api.base.model.ConnectionDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x10\n" +
 	"\x0e_credentialRefB\r\n" +
@@ -9491,7 +9885,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x84\x01\n" +
 	" ActivateConnectionVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xab\x04\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xc8\x04\n" +
 	"\x1cConnectionVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\fconnectionID\x18\x02 \x01(\tR\fconnectionID\x12\x1e\n" +
@@ -9503,7 +9897,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -9517,7 +9912,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_publishedTimeB\x13\n" +
 	"\x11_publishedByStaff\"_\n" +
 	"\x1bConnectionVersionMultiReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.base.model.ConnectionVersionDetailReplyR\x04data\"\x88\x04\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.model.ConnectionVersionDetailReplyR\x04data\"\xa5\x04\n" +
 	"\x19ConnectionVersionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\fconnectionID\x18\x02 \x01(\tR\fconnectionID\x12\x1f\n" +
@@ -9526,7 +9921,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -9548,11 +9944,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"6\n" +
+	"totalPages\"\\\n" +
 	"\x1bOneConnectionVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"a\n" +
 	"\x1dMultiConnectionVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd4\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xf1\x05\n" +
 	"\x15DeploymentDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -9566,7 +9964,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12U\n" +
@@ -9579,7 +9978,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"Q\n" +
 	"\x14DeploymentMultiReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.model.DeploymentDetailReplyR\x04data\"\xcb\x05\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.model.DeploymentDetailReplyR\x04data\"\xe8\x05\n" +
 	"\x12DeploymentRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -9593,7 +9992,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12R\n" +
@@ -9614,11 +10014,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"/\n" +
+	"totalPages\"U\n" +
 	"\x14OneDeploymentRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiDeploymentRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x80\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x80\x04\n" +
 	"\x14DeploymentDraftInput\x12'\n" +
 	"\fcapabilities\x18\t \x01(\tH\x00R\fcapabilities\x88\x01\x01\x128\n" +
 	"\x13connectionVersionID\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x13connectionVersionID\x12\x1b\n" +
@@ -9640,12 +10042,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\b_optionsB\n" +
 	"\n" +
 	"\b_regionsB\v\n" +
-	"\t_remoteID\"\xfb\x01\n" +
+	"\t_remoteID\"\xbd\x02\n" +
 	"\x14AddDeploymentRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12*\n" +
 	"\fconnectionID\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fconnectionID\x12 \n" +
-	"\amodelID\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\amodelID\x12\x17\n" +
+	"\amodelID\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\amodelID\x12@\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12B\n" +
 	"\x05draft\x18\x14 \x01(\v2$.api.base.model.DeploymentDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xbc\x01\n" +
 	"\x19AddDeploymentDraftRequest\x12\x17\n" +
@@ -9665,7 +10068,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x84\x01\n" +
 	" ActivateDeploymentVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xab\x05\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xc8\x05\n" +
 	"\x1cDeploymentVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\fdeploymentID\x18\x02 \x01(\tR\fdeploymentID\x120\n" +
@@ -9681,7 +10084,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -9695,7 +10099,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_publishedTimeB\x13\n" +
 	"\x11_publishedByStaff\"_\n" +
 	"\x1bDeploymentVersionMultiReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.base.model.DeploymentVersionDetailReplyR\x04data\"\x88\x05\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.model.DeploymentVersionDetailReplyR\x04data\"\xa5\x05\n" +
 	"\x19DeploymentVersionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\fdeploymentID\x18\x02 \x01(\tR\fdeploymentID\x120\n" +
@@ -9708,7 +10112,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -9730,11 +10135,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"6\n" +
+	"totalPages\"\\\n" +
 	"\x1bOneDeploymentVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"a\n" +
 	"\x1dMultiDeploymentVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbd\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xda\x05\n" +
 	"\x10ModelDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -9748,7 +10155,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12P\n" +
@@ -9761,7 +10169,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"G\n" +
 	"\x0fModelMultiReply\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.base.model.ModelDetailReplyR\x04data\"\xb4\x05\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.model.ModelDetailReplyR\x04data\"\xd1\x05\n" +
 	"\rModelRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -9775,7 +10183,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12M\n" +
@@ -9796,11 +10205,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
+	"totalPages\"P\n" +
 	"\x0fOneModelRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiModelRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9d\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x9d\x02\n" +
 	"\x0fModelDraftInput\x12!\n" +
 	"\tartifacts\x18\x06 \x01(\tH\x00R\tartifacts\x88\x01\x01\x12'\n" +
 	"\fcapabilities\x18\x04 \x01(\tH\x01R\fcapabilities\x88\x01\x01\x12%\n" +
@@ -9811,12 +10222,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"_artifactsB\x0f\n" +
 	"\r_capabilitiesB\x0e\n" +
 	"\f_constraintsB\x13\n" +
-	"\x11_upstreamRevision\"\xe9\x01\n" +
+	"\x11_upstreamRevision\"\xab\x02\n" +
 	"\x0fAddModelRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12$\n" +
 	"\tpublisher\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\tpublisher\x12\x1e\n" +
-	"\x06family\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06family\x12\x17\n" +
+	"\x06family\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06family\x12@\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12=\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1f.api.base.model.ModelDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb2\x01\n" +
 	"\x14AddModelDraftRequest\x12\x17\n" +
@@ -9836,7 +10248,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x7f\n" +
 	"\x1bActivateModelVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xc2\x04\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xdf\x04\n" +
 	"\x17ModelVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\amodelID\x18\x02 \x01(\tR\amodelID\x12/\n" +
@@ -9846,7 +10258,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x02R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -9861,7 +10274,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_publishedTimeB\x13\n" +
 	"\x11_publishedByStaff\"U\n" +
 	"\x16ModelVersionMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.model.ModelVersionDetailReplyR\x04data\"\xf9\x03\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.model.ModelVersionDetailReplyR\x04data\"\x96\x04\n" +
 	"\x14ModelVersionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\amodelID\x18\x02 \x01(\tR\amodelID\x12\x1f\n" +
@@ -9870,7 +10283,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -9892,11 +10306,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
+	"totalPages\"W\n" +
 	"\x16OneModelVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiModelVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb2\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb2\x05\n" +
 	"\x0fRateDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\fdeploymentID\x18\x02 \x01(\tR\fdeploymentID\x12\x1e\n" +
@@ -10054,7 +10470,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x15OneRateVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiRateVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf3\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x90\x05\n" +
 	"\x10RouteDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12+\n" +
@@ -10065,7 +10481,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12P\n" +
@@ -10078,7 +10495,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"G\n" +
 	"\x0fRouteMultiReply\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.base.model.RouteDetailReplyR\x04data\"\xea\x04\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.model.RouteDetailReplyR\x04data\"\x87\x05\n" +
 	"\rRouteRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12+\n" +
@@ -10089,7 +10506,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x17\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12M\n" +
@@ -10110,17 +10528,20 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
+	"totalPages\"P\n" +
 	"\x0fOneRouteRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiRouteRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"Z\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x0fRouteDraftInput\x12\x19\n" +
 	"\x05rules\x18\x03 \x01(\tH\x00R\x05rules\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05titleB\b\n" +
-	"\x06_rules\"\x87\x01\n" +
+	"\x06_rules\"\xc9\x01\n" +
 	"\x0fAddRouteRequest\x12\x1c\n" +
-	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x17\n" +
+	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12@\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12=\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1f.api.base.model.RouteDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb2\x01\n" +
 	"\x14AddRouteDraftRequest\x12\x17\n" +
@@ -10140,7 +10561,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x7f\n" +
 	"\x1bActivateRouteVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xa1\x04\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xbe\x04\n" +
 	"\x17RouteVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\arouteID\x18\x02 \x01(\tR\arouteID\x12\x19\n" +
@@ -10150,7 +10571,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x02R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -10165,7 +10587,7 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_publishedTimeB\x13\n" +
 	"\x11_publishedByStaff\"U\n" +
 	"\x16RouteVersionMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.model.RouteVersionDetailReplyR\x04data\"\xf9\x03\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.model.RouteVersionDetailReplyR\x04data\"\x96\x04\n" +
 	"\x14RouteVersionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\arouteID\x18\x02 \x01(\tR\arouteID\x12\x1f\n" +
@@ -10174,7 +10596,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x15\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
@@ -10196,11 +10619,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
+	"totalPages\"W\n" +
 	"\x16OneRouteVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiRouteVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb7\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd4\x04\n" +
 	"\x10UsageDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tattemptID\x18\x02 \x01(\tR\tattemptID\x12\x1e\n" +
@@ -10222,7 +10647,8 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\fpointsMicros\x18\r \x01(\x03H\x05R\fpointsMicros\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTimeB\x11\n" +
+	"createTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\x11\n" +
 	"\x0f_correctionOfIDB\x12\n" +
 	"\x10_pricingQuantityB\x0e\n" +
 	"\f_pricingUnitB\r\n" +
@@ -10238,11 +10664,13 @@ const file_base_model_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
+	"totalPages\"P\n" +
 	"\x0fOneUsageRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiUsageRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03idsBG\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantIDBG\n" +
 	"\x0eapi.base.modelP\x01Z3github.com/zhixingdx/public/api/base/model/v1;modelb\x06proto3"
 
 var (

@@ -49,6 +49,8 @@ message AttemptDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
 
   // 边
 }
@@ -73,10 +75,12 @@ message AttemptListReply {
 message OneAttemptRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAttemptRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message CallDetailReply {
@@ -114,6 +118,8 @@ message CallDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
 
   // 边
 }
@@ -138,10 +144,12 @@ message CallListReply {
 message OneCallRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiCallRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message ConnectionDetailReply {
@@ -169,6 +177,8 @@ message ConnectionDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -213,6 +223,8 @@ message ConnectionRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -248,10 +260,12 @@ message ConnectionListReply {
 message OneConnectionRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiConnectionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message ConnectionDraftInput {
@@ -297,6 +311,15 @@ message AddConnectionRequest {
   optional string credential = 11;
   // 凭据代次
   optional int64 generation = 12;
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
+  ];
   // 开关
   bool switch = 213;
 
@@ -344,6 +367,8 @@ message ConnectionVersionDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -377,6 +402,8 @@ message ConnectionVersionRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -417,10 +444,12 @@ message ConnectionVersionListReply {
 message OneConnectionVersionRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiConnectionVersionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message DeploymentDetailReply {
@@ -442,6 +471,8 @@ message DeploymentDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -480,6 +511,8 @@ message DeploymentRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -515,10 +548,12 @@ message DeploymentListReply {
 message OneDeploymentRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiDeploymentRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message DeploymentDraftInput {
@@ -558,6 +593,15 @@ message AddDeploymentRequest {
   string connectionID = 4 [(buf.validate.field).required = true];
   // [必填] 模型ID
   string modelID = 5 [(buf.validate.field).required = true];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
+  ];
   // 开关
   bool switch = 213;
 
@@ -611,6 +655,8 @@ message DeploymentVersionDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -650,6 +696,8 @@ message DeploymentVersionRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -690,10 +738,12 @@ message DeploymentVersionListReply {
 message OneDeploymentVersionRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiDeploymentVersionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message ModelDetailReply {
@@ -715,6 +765,8 @@ message ModelDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -753,6 +805,8 @@ message ModelRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -788,10 +842,12 @@ message ModelListReply {
 message OneModelRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiModelRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message ModelDraftInput {
@@ -819,6 +875,15 @@ message AddModelRequest {
   string publisher = 4 [(buf.validate.field).required = true];
   // [必填] 模型系列
   string family = 5 [(buf.validate.field).required = true];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
+  ];
   // 开关
   bool switch = 213;
 
@@ -866,6 +931,8 @@ message ModelVersionDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -899,6 +966,8 @@ message ModelVersionRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -939,10 +1008,12 @@ message ModelVersionListReply {
 message OneModelVersionRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiModelVersionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message RateDetailReply {
@@ -1197,6 +1268,8 @@ message RouteDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -1229,6 +1302,8 @@ message RouteRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 创建人
@@ -1264,10 +1339,12 @@ message RouteListReply {
 message OneRouteRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiRouteRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message RouteDraftInput {
@@ -1283,6 +1360,15 @@ message RouteDraftInput {
 message AddRouteRequest {
   // [必填] 平台或租户域
   string scope = 2 [(buf.validate.field).required = true];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
+  ];
   // 开关
   bool switch = 213;
 
@@ -1330,6 +1416,8 @@ message RouteVersionDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -1363,6 +1451,8 @@ message RouteVersionRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 标题
   string title = 219;
   // 创建人
@@ -1403,10 +1493,12 @@ message RouteVersionListReply {
 message OneRouteVersionRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiRouteVersionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message UsageDetailReply {
@@ -1438,6 +1530,8 @@ message UsageDetailReply {
   optional int64 pointsMicros = 13;
   // 创建时间
   int64 createTime = 201;
+  // 租户 ID
+  string tenantID = 205;
 
   // 边
 }
@@ -1462,8 +1556,10 @@ message UsageListReply {
 message OneUsageRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiUsageRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
