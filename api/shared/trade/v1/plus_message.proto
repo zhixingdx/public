@@ -75,6 +75,8 @@ message ConfirmQuoteRequest {
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
   // 必须回传刚向买方展示的普通报价摘要。
   string confirmationDigest = 4 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  // 仅列出买方逐行单独确认过的非空提示，须按原报价行号递增。
+  repeated int32 confirmedNoticeLines = 5 [(buf.validate.field).repeated = {max_items: 50, unique: true, items: {int32: {gte: 1, lte: 50}}}];
 }
 
 message OrderKey {
@@ -321,6 +323,10 @@ message ItemSnapshot {
   string confirmationNotice = 20;
   // lineAmount 为折后应付，原额、折让及原件序见 pricing。
   LinePricing pricing = 21;
+  int32 afterSaleDays = 22;
+  string afterSaleTerms = 23;
+  string invoiceUnit = 24;
+  string taxCategory = 25;
 }
 
 message QuoteLineView {
@@ -479,6 +485,8 @@ message OrderLineView {
   bool laterTerm = 17;
   bool pendingPurchase = 18;
   int64 interruptedSeconds = 19;
+  // 整行服务按最后一批实际查收计算。尚未交完不开始倒计时。
+  int64 selfServiceUntil = 20;
 }
 
 message Activity {
@@ -814,6 +822,8 @@ message ConfirmSubscriptionRequest {
   string quoteID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
   string acceptedPolicyVersion = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+  // 独立于订阅政策的本商品确认提示。
+  bool confirmedNotice = 5;
 }
 
 // 客户端选择处置和停止秒，实际标准额与余额只由交易服务计算。

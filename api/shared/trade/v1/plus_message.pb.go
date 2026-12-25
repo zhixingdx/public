@@ -486,8 +486,10 @@ type ConfirmQuoteRequest struct {
 	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
 	// 必须回传刚向买方展示的普通报价摘要。
 	ConfirmationDigest string `protobuf:"bytes,4,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 仅列出买方逐行单独确认过的非空提示，须按原报价行号递增。
+	ConfirmedNoticeLines []int32 `protobuf:"varint,5,rep,packed,name=confirmedNoticeLines,proto3" json:"confirmedNoticeLines,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ConfirmQuoteRequest) Reset() {
@@ -546,6 +548,13 @@ func (x *ConfirmQuoteRequest) GetConfirmationDigest() string {
 		return x.ConfirmationDigest
 	}
 	return ""
+}
+
+func (x *ConfirmQuoteRequest) GetConfirmedNoticeLines() []int32 {
+	if x != nil {
+		return x.ConfirmedNoticeLines
+	}
+	return nil
 }
 
 type OrderKey struct {
@@ -2548,9 +2557,13 @@ type ItemSnapshot struct {
 	AcceptanceTerms    string                 `protobuf:"bytes,19,opt,name=acceptanceTerms,proto3" json:"acceptanceTerms,omitempty"`
 	ConfirmationNotice string                 `protobuf:"bytes,20,opt,name=confirmationNotice,proto3" json:"confirmationNotice,omitempty"`
 	// lineAmount 为折后应付，原额、折让及原件序见 pricing。
-	Pricing       *LinePricing `protobuf:"bytes,21,opt,name=pricing,proto3" json:"pricing,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Pricing        *LinePricing `protobuf:"bytes,21,opt,name=pricing,proto3" json:"pricing,omitempty"`
+	AfterSaleDays  int32        `protobuf:"varint,22,opt,name=afterSaleDays,proto3" json:"afterSaleDays,omitempty"`
+	AfterSaleTerms string       `protobuf:"bytes,23,opt,name=afterSaleTerms,proto3" json:"afterSaleTerms,omitempty"`
+	InvoiceUnit    string       `protobuf:"bytes,24,opt,name=invoiceUnit,proto3" json:"invoiceUnit,omitempty"`
+	TaxCategory    string       `protobuf:"bytes,25,opt,name=taxCategory,proto3" json:"taxCategory,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ItemSnapshot) Reset() {
@@ -2728,6 +2741,34 @@ func (x *ItemSnapshot) GetPricing() *LinePricing {
 		return x.Pricing
 	}
 	return nil
+}
+
+func (x *ItemSnapshot) GetAfterSaleDays() int32 {
+	if x != nil {
+		return x.AfterSaleDays
+	}
+	return 0
+}
+
+func (x *ItemSnapshot) GetAfterSaleTerms() string {
+	if x != nil {
+		return x.AfterSaleTerms
+	}
+	return ""
+}
+
+func (x *ItemSnapshot) GetInvoiceUnit() string {
+	if x != nil {
+		return x.InvoiceUnit
+	}
+	return ""
+}
+
+func (x *ItemSnapshot) GetTaxCategory() string {
+	if x != nil {
+		return x.TaxCategory
+	}
+	return ""
 }
 
 type QuoteLineView struct {
@@ -3931,8 +3972,10 @@ type OrderLineView struct {
 	LaterTerm          bool   `protobuf:"varint,17,opt,name=laterTerm,proto3" json:"laterTerm,omitempty"`
 	PendingPurchase    bool   `protobuf:"varint,18,opt,name=pendingPurchase,proto3" json:"pendingPurchase,omitempty"`
 	InterruptedSeconds int64  `protobuf:"varint,19,opt,name=interruptedSeconds,proto3" json:"interruptedSeconds,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 整行服务按最后一批实际查收计算。尚未交完不开始倒计时。
+	SelfServiceUntil int64 `protobuf:"varint,20,opt,name=selfServiceUntil,proto3" json:"selfServiceUntil,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *OrderLineView) Reset() {
@@ -4094,6 +4137,13 @@ func (x *OrderLineView) GetPendingPurchase() bool {
 func (x *OrderLineView) GetInterruptedSeconds() int64 {
 	if x != nil {
 		return x.InterruptedSeconds
+	}
+	return 0
+}
+
+func (x *OrderLineView) GetSelfServiceUntil() int64 {
+	if x != nil {
+		return x.SelfServiceUntil
 	}
 	return 0
 }
@@ -6910,8 +6960,10 @@ type ConfirmSubscriptionRequest struct {
 	QuoteID               string                 `protobuf:"bytes,2,opt,name=quoteID,proto3" json:"quoteID,omitempty"`
 	ExpectedRevision      int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
 	AcceptedPolicyVersion string                 `protobuf:"bytes,4,opt,name=acceptedPolicyVersion,proto3" json:"acceptedPolicyVersion,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// 独立于订阅政策的本商品确认提示。
+	ConfirmedNotice bool `protobuf:"varint,5,opt,name=confirmedNotice,proto3" json:"confirmedNotice,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ConfirmSubscriptionRequest) Reset() {
@@ -6970,6 +7022,13 @@ func (x *ConfirmSubscriptionRequest) GetAcceptedPolicyVersion() string {
 		return x.AcceptedPolicyVersion
 	}
 	return ""
+}
+
+func (x *ConfirmSubscriptionRequest) GetConfirmedNotice() bool {
+	if x != nil {
+		return x.ConfirmedNotice
+	}
+	return false
 }
 
 // 客户端选择处置和停止秒，实际标准额与余额只由交易服务计算。
@@ -7587,12 +7646,13 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x10pickupLocationID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x10pickupLocationID:r\xbaHo\x1am\n" +
 	"\x1fCreateMemberQuoteRequest_source\x12 choose direct items or cart rows\x1a(has(this.cart) != (size(this.items) > 0)\"@\n" +
 	"\x0fGetQuoteRequest\x12-\n" +
-	"\aquoteID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aquoteID\"\xf3\x01\n" +
+	"\aquoteID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aquoteID\"\xbb\x02\n" +
 	"\x13ConfirmQuoteRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12-\n" +
 	"\aquoteID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aquoteID\x123\n" +
 	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12E\n" +
-	"\x12confirmationDigest\x18\x04 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x12confirmationDigest\"9\n" +
+	"\x12confirmationDigest\x18\x04 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x12confirmationDigest\x12F\n" +
+	"\x14confirmedNoticeLines\x18\x05 \x03(\x05B\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06\x1a\x04\x182(\x01R\x14confirmedNoticeLines\"9\n" +
 	"\bOrderKey\x12-\n" +
 	"\aorderID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\"\x94\x03\n" +
 	"\x11ListOrdersRequest\x12*\n" +
@@ -7772,7 +7832,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\vgrossAmount\x18\x03 \x01(\x03R\vgrossAmount\x12$\n" +
 	"\rautoReduction\x18\x04 \x01(\x03R\rautoReduction\x12(\n" +
 	"\x0fcouponReduction\x18\x05 \x01(\x03R\x0fcouponReduction\x121\n" +
-	"\x05units\x18\x06 \x03(\v2\x1b.api.shared.trade.UnitShareR\x05units\"\x8d\x06\n" +
+	"\x05units\x18\x06 \x03(\v2\x1b.api.shared.trade.UnitShareR\x05units\"\x9f\a\n" +
 	"\fItemSnapshot\x12\x1c\n" +
 	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
@@ -7799,7 +7859,11 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\fdeliveryMode\x18\x12 \x01(\tR\fdeliveryMode\x12(\n" +
 	"\x0facceptanceTerms\x18\x13 \x01(\tR\x0facceptanceTerms\x12.\n" +
 	"\x12confirmationNotice\x18\x14 \x01(\tR\x12confirmationNotice\x127\n" +
-	"\apricing\x18\x15 \x01(\v2\x1d.api.shared.trade.LinePricingR\apricing\"\xc5\x01\n" +
+	"\apricing\x18\x15 \x01(\v2\x1d.api.shared.trade.LinePricingR\apricing\x12$\n" +
+	"\rafterSaleDays\x18\x16 \x01(\x05R\rafterSaleDays\x12&\n" +
+	"\x0eafterSaleTerms\x18\x17 \x01(\tR\x0eafterSaleTerms\x12 \n" +
+	"\vinvoiceUnit\x18\x18 \x01(\tR\vinvoiceUnit\x12 \n" +
+	"\vtaxCategory\x18\x19 \x01(\tR\vtaxCategory\"\xc5\x01\n" +
 	"\rQuoteLineView\x12\x16\n" +
 	"\x06lineNo\x18\x01 \x01(\x05R\x06lineNo\x12:\n" +
 	"\bsnapshot\x18\x02 \x01(\v2\x1e.api.shared.trade.ItemSnapshotR\bsnapshot\x12 \n" +
@@ -7928,7 +7992,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.trade.OrderSummaryR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xbf\x05\n" +
+	"nextCursor\"\xeb\x05\n" +
 	"\rOrderLineView\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x16\n" +
 	"\x06lineNo\x18\x02 \x01(\x05R\x06lineNo\x12:\n" +
@@ -7953,7 +8017,8 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"termStatus\x12\x1c\n" +
 	"\tlaterTerm\x18\x11 \x01(\bR\tlaterTerm\x12(\n" +
 	"\x0fpendingPurchase\x18\x12 \x01(\bR\x0fpendingPurchase\x12.\n" +
-	"\x12interruptedSeconds\x18\x13 \x01(\x03R\x12interruptedSeconds\".\n" +
+	"\x12interruptedSeconds\x18\x13 \x01(\x03R\x12interruptedSeconds\x12*\n" +
+	"\x10selfServiceUntil\x18\x14 \x01(\x03R\x10selfServiceUntil\".\n" +
 	"\bActivity\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
 	"\x02at\x18\x02 \x01(\x03R\x02at\"\x84\x06\n" +
@@ -8244,12 +8309,13 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\fendExclusive\x18\x03 \x01(\x03R\fendExclusive\x12$\n" +
 	"\rpolicyVersion\x18\x04 \x01(\tR\rpolicyVersion\x12$\n" +
 	"\rbuyerTenantID\x18\x05 \x01(\tR\rbuyerTenantID\x12 \n" +
-	"\vrefundUntil\x18\x06 \x01(\x03R\vrefundUntil\"\xf4\x01\n" +
+	"\vrefundUntil\x18\x06 \x01(\x03R\vrefundUntil\"\x9e\x02\n" +
 	"\x1aConfirmSubscriptionRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12-\n" +
 	"\aquoteID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aquoteID\x123\n" +
 	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12?\n" +
-	"\x15acceptedPolicyVersion\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x15acceptedPolicyVersion\"\xe2\x01\n" +
+	"\x15acceptedPolicyVersion\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x15acceptedPolicyVersion\x12(\n" +
+	"\x0fconfirmedNotice\x18\x05 \x01(\bR\x0fconfirmedNotice\"\xe2\x01\n" +
 	"\x17SubscriptionRefundTerms\x12-\n" +
 	"\aorderID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x123\n" +
 	"\x10expectedRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12;\n" +
