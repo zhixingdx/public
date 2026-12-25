@@ -77,6 +77,29 @@ configs:
           keyFile: /account-client/key.pem
           caFile: /account-client/ca.pem
           serverNames: {base-audit: base-audit}
+  promotion-server:
+    content: |
+      server:
+        grpc:
+          addr: "0.0.0.0:10121"
+          timeout: 15s
+          mtls: {certFile: /promotion-server/cert.pem, keyFile: /promotion-server/key.pem, clientCAFile: /promotion-server/ca.pem}
+  promotion-client:
+    content: |
+      services:
+        shared-catalog: shared-catalog:10116
+        base-audit-accounts: "${OIPIVOT_PROMOTION_ACCOUNTS_ADDR:-}"
+      extra:
+        commerceTLS:
+          certFile: /catalog-client/cert.pem
+          keyFile: /catalog-client/key.pem
+          caFile: /catalog-client/catalog-ca.pem
+          serverNames: {shared-catalog: shared-catalog}
+        accountTLS:
+          certFile: /account-client/cert.pem
+          keyFile: /account-client/key.pem
+          caFile: /account-client/ca.pem
+          serverNames: {base-audit: base-audit}
   inventory-server:
     content: |
       server:
@@ -724,6 +747,46 @@ services:
         bind: {create_host_path: false}
       - type: bind
         source: ${OIPIVOT_LOCAL_DIR:-./.local}/cart-account-tls/ca.pem
+        target: /account-client/ca.pem
+        read_only: true
+        bind: {create_host_path: false}
+  shared-promotion:
+    <<: *service
+    # 默认不随 extended、all 或直购启动。只有接通本项目账号归档后才加入扩展组。
+    profiles: ["${OIPIVOT_PROMOTION_PROFILE:-promotion}"]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-promotion:${OIPIVOT_TAG:-dev}
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/promotion/zzz.project.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/promotion/zzzz.validity.yaml}
+      - {source: promotion-client, target: /etc/oipivot/promotion/zzz.client.yaml}
+      - {source: promotion-server, target: /etc/oipivot/promotion/zzz.server.yaml}
+    environment: {OIPIVOT_REQUIRE_GRPC_MTLS: "true"}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-subscription: {condition: service_started}
+      shared-member: {condition: service_started}
+      shared-catalog: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-promotion/config.yaml:/etc/oipivot/promotion/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/promotion-client-tls:/catalog-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/promotion-server-tls:/promotion-server:ro
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/promotion-account-tls/cert.pem
+        target: /account-client/cert.pem
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/promotion-account-tls/key.pem
+        target: /account-client/key.pem
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/promotion-account-tls/ca.pem
         target: /account-client/ca.pem
         read_only: true
         bind: {create_host_path: false}

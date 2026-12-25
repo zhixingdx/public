@@ -52,6 +52,14 @@ services:
       services: {base-audit-accounts: ""} # 仅填写已登记本项目账号来源的强验证入口。
       data: {noCreateSchema: true}
       extra: {disabledWrites: false}
+  promotion:
+    enabled: false
+    image: ""
+    memberSite: {tenantID: "", realm: ""}
+    config:
+      services: {base-audit-accounts: ""} # 仅填写已登记本项目账号来源的强验证入口。
+      data: {noCreateSchema: true}
+      extra: {disabledWrites: false, enableSales: false}
   trade:
     enabled: false
     image: "" # 启用前指定交易镜像，并在 shared-trade-runtime 中配置访问目录、支付和履约的双向 TLS 证书。

@@ -18,6 +18,7 @@ tenantValidity:
     - shared-assessment
     - shared-calendar
     - shared-cart
+    - shared-promotion
     - shared-catalog
     - shared-content
     - shared-elearning

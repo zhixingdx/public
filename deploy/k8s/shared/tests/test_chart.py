@@ -213,6 +213,7 @@ class SharedChartTest(unittest.TestCase):
         defaults = ["helm", "template", "shared", str(CHART), "-n", "dev-shared"]
         args = [*defaults, "--set", "gateway.managed=false,redis.address=redis:6379,baseNamespace=custom-base,clusterDomain=test.local"]
         args += ["--set", "services.cart.config.services.base-audit-accounts=accounts:10012"]
+        args += ["--set", "services.promotion.config.services.base-audit-accounts=accounts:10012"]
         for name in catalog:
             args += ["--set", f"services.{name}.enabled=true,services.{name}.image=shared-{name}:test"]
         for overrides, project, target, validity in [

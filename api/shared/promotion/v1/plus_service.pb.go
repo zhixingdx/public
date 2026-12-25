@@ -25,7 +25,7 @@ var File_shared_promotion_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_promotion_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"&shared/promotion/v1/plus_service.proto\x12\x14api.shared.promotion\x1a\x1cgoogle/api/annotations.proto\x1a&shared/promotion/v1/plus_message.proto2\xb6\x13\n" +
+	"&shared/promotion/v1/plus_service.proto\x12\x14api.shared.promotion\x1a\x1cgoogle/api/annotations.proto\x1a&shared/promotion/v1/plus_message.proto2\xbd!\n" +
 	"\x19SharedPromotionManagePlus\x12\xa6\x01\n" +
 	"\x12ListPromotionShops\x12/.api.shared.promotion.ListPromotionShopsRequest\x1a'.api.shared.promotion.PromotionShopPage\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/promotion/manage/plus/shop/list\x12\xad\x01\n" +
 	"\x13EnableShopPromotion\x120.api.shared.promotion.EnableShopPromotionRequest\x1a*.api.shared.promotion.PromotionShopReceipt\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/promotion/manage/plus/shop/enable\x12\xac\x01\n" +
@@ -41,27 +41,58 @@ const file_shared_promotion_v1_plus_service_proto_rawDesc = "" +
 	"\x0eResumeCampaign\x12,.api.shared.promotion.ControlCampaignRequest\x1a%.api.shared.promotion.CampaignReceipt\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/promotion/manage/plus/campaign/resume\x12\x9d\x01\n" +
 	"\vEndCampaign\x12,.api.shared.promotion.ControlCampaignRequest\x1a%.api.shared.promotion.CampaignReceipt\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/promotion/manage/plus/campaign/end\x12\x99\x01\n" +
 	"\x11GetCampaignBudget\x12%.api.shared.promotion.CampaignRequest\x1a$.api.shared.promotion.CampaignBudget\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/promotion/manage/plus/budget/get\x12\x9c\x01\n" +
-	"\fAdjustBudget\x12).api.shared.promotion.AdjustBudgetRequest\x1a%.api.shared.promotion.CampaignReceipt\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/promotion/manage/plus/budget/adjustBW\n" +
+	"\fAdjustBudget\x12).api.shared.promotion.AdjustBudgetRequest\x1a%.api.shared.promotion.CampaignReceipt\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/promotion/manage/plus/budget/adjust\x12\xa8\x01\n" +
+	"\x13ListCampaignCoupons\x120.api.shared.promotion.ListCampaignCouponsRequest\x1a%.api.shared.promotion.CampaignCoupons\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/promotion/manage/plus/coupon/list\x12\x9d\x01\n" +
+	"\rRecoverCoupon\x12*.api.shared.promotion.RecoverCouponRequest\x1a#.api.shared.promotion.CouponReceipt\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/promotion/manage/plus/coupon/recover\x12S\n" +
+	"\bEvaluate\x12%.api.shared.promotion.EvaluateRequest\x1a .api.shared.promotion.Evaluation\x12[\n" +
+	"\aReserve\x12$.api.shared.promotion.ReserveRequest\x1a*.api.shared.promotion.PromotionReservation\x12c\n" +
+	"\x0eGetReservation\x12%.api.shared.promotion.PromotionOrigin\x1a*.api.shared.promotion.PromotionReservation\x12Y\n" +
+	"\x06Commit\x12#.api.shared.promotion.CommitRequest\x1a*.api.shared.promotion.PromotionReservation\x12[\n" +
+	"\aRelease\x12$.api.shared.promotion.ReleaseRequest\x1a*.api.shared.promotion.PromotionReservation\x12[\n" +
+	"\aRestore\x12$.api.shared.promotion.RestoreRequest\x1a*.api.shared.promotion.PromotionReservation\x12\xbc\x01\n" +
+	"\x18PreparePromotionHandover\x125.api.shared.promotion.PreparePromotionHandoverRequest\x1a*.api.shared.promotion.PromotionShopReceipt\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/promotion/manage/plus/handover/prepare\x12\xb0\x01\n" +
+	"\x18InspectPromotionHandover\x12,.api.shared.promotion.InspectHandoverRequest\x1a'.api.shared.promotion.PromotionHandover\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/promotion/manage/plus/handover/inspect\x12\xb2\x01\n" +
+	"\x18ConfirmPromotionHandover\x12+.api.shared.promotion.DecideHandoverRequest\x1a*.api.shared.promotion.PromotionShopReceipt\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/promotion/manage/plus/handover/confirm\x12\xb0\x01\n" +
+	"\x17CancelPromotionHandover\x12+.api.shared.promotion.DecideHandoverRequest\x1a*.api.shared.promotion.PromotionShopReceipt\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/promotion/manage/plus/handover/cancel\x12\xb3\x01\n" +
+	"\x15ListCampaignMovements\x122.api.shared.promotion.ListCampaignMovementsRequest\x1a'.api.shared.promotion.CampaignMovements\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/promotion/manage/plus/budget/movementsBW\n" +
 	"\x14api.shared.promotionP\x01Z=github.com/zhixingdx/public/api/shared/promotion/v1;promotionb\x06proto3"
 
 var file_shared_promotion_v1_plus_service_proto_goTypes = []any{
-	(*ListPromotionShopsRequest)(nil),   // 0: api.shared.promotion.ListPromotionShopsRequest
-	(*EnableShopPromotionRequest)(nil),  // 1: api.shared.promotion.EnableShopPromotionRequest
-	(*ListPromotionChoicesRequest)(nil), // 2: api.shared.promotion.ListPromotionChoicesRequest
-	(*CampaignPageRequest)(nil),         // 3: api.shared.promotion.CampaignPageRequest
-	(*CampaignRequest)(nil),             // 4: api.shared.promotion.CampaignRequest
-	(*SaveCampaignRequest)(nil),         // 5: api.shared.promotion.SaveCampaignRequest
-	(*PublishCampaignRequest)(nil),      // 6: api.shared.promotion.PublishCampaignRequest
-	(*ControlCampaignRequest)(nil),      // 7: api.shared.promotion.ControlCampaignRequest
-	(*AdjustBudgetRequest)(nil),         // 8: api.shared.promotion.AdjustBudgetRequest
-	(*PromotionShopPage)(nil),           // 9: api.shared.promotion.PromotionShopPage
-	(*PromotionShopReceipt)(nil),        // 10: api.shared.promotion.PromotionShopReceipt
-	(*PromotionChoices)(nil),            // 11: api.shared.promotion.PromotionChoices
-	(*CampaignPage)(nil),                // 12: api.shared.promotion.CampaignPage
-	(*CampaignDetails)(nil),             // 13: api.shared.promotion.CampaignDetails
-	(*CampaignReceipt)(nil),             // 14: api.shared.promotion.CampaignReceipt
-	(*CampaignPreview)(nil),             // 15: api.shared.promotion.CampaignPreview
-	(*CampaignBudget)(nil),              // 16: api.shared.promotion.CampaignBudget
+	(*ListPromotionShopsRequest)(nil),       // 0: api.shared.promotion.ListPromotionShopsRequest
+	(*EnableShopPromotionRequest)(nil),      // 1: api.shared.promotion.EnableShopPromotionRequest
+	(*ListPromotionChoicesRequest)(nil),     // 2: api.shared.promotion.ListPromotionChoicesRequest
+	(*CampaignPageRequest)(nil),             // 3: api.shared.promotion.CampaignPageRequest
+	(*CampaignRequest)(nil),                 // 4: api.shared.promotion.CampaignRequest
+	(*SaveCampaignRequest)(nil),             // 5: api.shared.promotion.SaveCampaignRequest
+	(*PublishCampaignRequest)(nil),          // 6: api.shared.promotion.PublishCampaignRequest
+	(*ControlCampaignRequest)(nil),          // 7: api.shared.promotion.ControlCampaignRequest
+	(*AdjustBudgetRequest)(nil),             // 8: api.shared.promotion.AdjustBudgetRequest
+	(*ListCampaignCouponsRequest)(nil),      // 9: api.shared.promotion.ListCampaignCouponsRequest
+	(*RecoverCouponRequest)(nil),            // 10: api.shared.promotion.RecoverCouponRequest
+	(*EvaluateRequest)(nil),                 // 11: api.shared.promotion.EvaluateRequest
+	(*ReserveRequest)(nil),                  // 12: api.shared.promotion.ReserveRequest
+	(*PromotionOrigin)(nil),                 // 13: api.shared.promotion.PromotionOrigin
+	(*CommitRequest)(nil),                   // 14: api.shared.promotion.CommitRequest
+	(*ReleaseRequest)(nil),                  // 15: api.shared.promotion.ReleaseRequest
+	(*RestoreRequest)(nil),                  // 16: api.shared.promotion.RestoreRequest
+	(*PreparePromotionHandoverRequest)(nil), // 17: api.shared.promotion.PreparePromotionHandoverRequest
+	(*InspectHandoverRequest)(nil),          // 18: api.shared.promotion.InspectHandoverRequest
+	(*DecideHandoverRequest)(nil),           // 19: api.shared.promotion.DecideHandoverRequest
+	(*ListCampaignMovementsRequest)(nil),    // 20: api.shared.promotion.ListCampaignMovementsRequest
+	(*PromotionShopPage)(nil),               // 21: api.shared.promotion.PromotionShopPage
+	(*PromotionShopReceipt)(nil),            // 22: api.shared.promotion.PromotionShopReceipt
+	(*PromotionChoices)(nil),                // 23: api.shared.promotion.PromotionChoices
+	(*CampaignPage)(nil),                    // 24: api.shared.promotion.CampaignPage
+	(*CampaignDetails)(nil),                 // 25: api.shared.promotion.CampaignDetails
+	(*CampaignReceipt)(nil),                 // 26: api.shared.promotion.CampaignReceipt
+	(*CampaignPreview)(nil),                 // 27: api.shared.promotion.CampaignPreview
+	(*CampaignBudget)(nil),                  // 28: api.shared.promotion.CampaignBudget
+	(*CampaignCoupons)(nil),                 // 29: api.shared.promotion.CampaignCoupons
+	(*CouponReceipt)(nil),                   // 30: api.shared.promotion.CouponReceipt
+	(*Evaluation)(nil),                      // 31: api.shared.promotion.Evaluation
+	(*PromotionReservation)(nil),            // 32: api.shared.promotion.PromotionReservation
+	(*PromotionHandover)(nil),               // 33: api.shared.promotion.PromotionHandover
+	(*CampaignMovements)(nil),               // 34: api.shared.promotion.CampaignMovements
 }
 var file_shared_promotion_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.promotion.SharedPromotionManagePlus.ListPromotionShops:input_type -> api.shared.promotion.ListPromotionShopsRequest
@@ -79,23 +110,49 @@ var file_shared_promotion_v1_plus_service_proto_depIdxs = []int32{
 	7,  // 12: api.shared.promotion.SharedPromotionManagePlus.EndCampaign:input_type -> api.shared.promotion.ControlCampaignRequest
 	4,  // 13: api.shared.promotion.SharedPromotionManagePlus.GetCampaignBudget:input_type -> api.shared.promotion.CampaignRequest
 	8,  // 14: api.shared.promotion.SharedPromotionManagePlus.AdjustBudget:input_type -> api.shared.promotion.AdjustBudgetRequest
-	9,  // 15: api.shared.promotion.SharedPromotionManagePlus.ListPromotionShops:output_type -> api.shared.promotion.PromotionShopPage
-	10, // 16: api.shared.promotion.SharedPromotionManagePlus.EnableShopPromotion:output_type -> api.shared.promotion.PromotionShopReceipt
-	11, // 17: api.shared.promotion.SharedPromotionManagePlus.ListPromotionChoices:output_type -> api.shared.promotion.PromotionChoices
-	12, // 18: api.shared.promotion.SharedPromotionManagePlus.ListCampaigns:output_type -> api.shared.promotion.CampaignPage
-	13, // 19: api.shared.promotion.SharedPromotionManagePlus.GetCampaign:output_type -> api.shared.promotion.CampaignDetails
-	13, // 20: api.shared.promotion.SharedPromotionManagePlus.GetSharedCampaign:output_type -> api.shared.promotion.CampaignDetails
-	14, // 21: api.shared.promotion.SharedPromotionManagePlus.SaveCampaign:output_type -> api.shared.promotion.CampaignReceipt
-	14, // 22: api.shared.promotion.SharedPromotionManagePlus.SaveSharedCampaign:output_type -> api.shared.promotion.CampaignReceipt
-	15, // 23: api.shared.promotion.SharedPromotionManagePlus.PreviewCampaign:output_type -> api.shared.promotion.CampaignPreview
-	14, // 24: api.shared.promotion.SharedPromotionManagePlus.PublishCampaign:output_type -> api.shared.promotion.CampaignReceipt
-	14, // 25: api.shared.promotion.SharedPromotionManagePlus.PauseCampaign:output_type -> api.shared.promotion.CampaignReceipt
-	14, // 26: api.shared.promotion.SharedPromotionManagePlus.ResumeCampaign:output_type -> api.shared.promotion.CampaignReceipt
-	14, // 27: api.shared.promotion.SharedPromotionManagePlus.EndCampaign:output_type -> api.shared.promotion.CampaignReceipt
-	16, // 28: api.shared.promotion.SharedPromotionManagePlus.GetCampaignBudget:output_type -> api.shared.promotion.CampaignBudget
-	14, // 29: api.shared.promotion.SharedPromotionManagePlus.AdjustBudget:output_type -> api.shared.promotion.CampaignReceipt
-	15, // [15:30] is the sub-list for method output_type
-	0,  // [0:15] is the sub-list for method input_type
+	9,  // 15: api.shared.promotion.SharedPromotionManagePlus.ListCampaignCoupons:input_type -> api.shared.promotion.ListCampaignCouponsRequest
+	10, // 16: api.shared.promotion.SharedPromotionManagePlus.RecoverCoupon:input_type -> api.shared.promotion.RecoverCouponRequest
+	11, // 17: api.shared.promotion.SharedPromotionManagePlus.Evaluate:input_type -> api.shared.promotion.EvaluateRequest
+	12, // 18: api.shared.promotion.SharedPromotionManagePlus.Reserve:input_type -> api.shared.promotion.ReserveRequest
+	13, // 19: api.shared.promotion.SharedPromotionManagePlus.GetReservation:input_type -> api.shared.promotion.PromotionOrigin
+	14, // 20: api.shared.promotion.SharedPromotionManagePlus.Commit:input_type -> api.shared.promotion.CommitRequest
+	15, // 21: api.shared.promotion.SharedPromotionManagePlus.Release:input_type -> api.shared.promotion.ReleaseRequest
+	16, // 22: api.shared.promotion.SharedPromotionManagePlus.Restore:input_type -> api.shared.promotion.RestoreRequest
+	17, // 23: api.shared.promotion.SharedPromotionManagePlus.PreparePromotionHandover:input_type -> api.shared.promotion.PreparePromotionHandoverRequest
+	18, // 24: api.shared.promotion.SharedPromotionManagePlus.InspectPromotionHandover:input_type -> api.shared.promotion.InspectHandoverRequest
+	19, // 25: api.shared.promotion.SharedPromotionManagePlus.ConfirmPromotionHandover:input_type -> api.shared.promotion.DecideHandoverRequest
+	19, // 26: api.shared.promotion.SharedPromotionManagePlus.CancelPromotionHandover:input_type -> api.shared.promotion.DecideHandoverRequest
+	20, // 27: api.shared.promotion.SharedPromotionManagePlus.ListCampaignMovements:input_type -> api.shared.promotion.ListCampaignMovementsRequest
+	21, // 28: api.shared.promotion.SharedPromotionManagePlus.ListPromotionShops:output_type -> api.shared.promotion.PromotionShopPage
+	22, // 29: api.shared.promotion.SharedPromotionManagePlus.EnableShopPromotion:output_type -> api.shared.promotion.PromotionShopReceipt
+	23, // 30: api.shared.promotion.SharedPromotionManagePlus.ListPromotionChoices:output_type -> api.shared.promotion.PromotionChoices
+	24, // 31: api.shared.promotion.SharedPromotionManagePlus.ListCampaigns:output_type -> api.shared.promotion.CampaignPage
+	25, // 32: api.shared.promotion.SharedPromotionManagePlus.GetCampaign:output_type -> api.shared.promotion.CampaignDetails
+	25, // 33: api.shared.promotion.SharedPromotionManagePlus.GetSharedCampaign:output_type -> api.shared.promotion.CampaignDetails
+	26, // 34: api.shared.promotion.SharedPromotionManagePlus.SaveCampaign:output_type -> api.shared.promotion.CampaignReceipt
+	26, // 35: api.shared.promotion.SharedPromotionManagePlus.SaveSharedCampaign:output_type -> api.shared.promotion.CampaignReceipt
+	27, // 36: api.shared.promotion.SharedPromotionManagePlus.PreviewCampaign:output_type -> api.shared.promotion.CampaignPreview
+	26, // 37: api.shared.promotion.SharedPromotionManagePlus.PublishCampaign:output_type -> api.shared.promotion.CampaignReceipt
+	26, // 38: api.shared.promotion.SharedPromotionManagePlus.PauseCampaign:output_type -> api.shared.promotion.CampaignReceipt
+	26, // 39: api.shared.promotion.SharedPromotionManagePlus.ResumeCampaign:output_type -> api.shared.promotion.CampaignReceipt
+	26, // 40: api.shared.promotion.SharedPromotionManagePlus.EndCampaign:output_type -> api.shared.promotion.CampaignReceipt
+	28, // 41: api.shared.promotion.SharedPromotionManagePlus.GetCampaignBudget:output_type -> api.shared.promotion.CampaignBudget
+	26, // 42: api.shared.promotion.SharedPromotionManagePlus.AdjustBudget:output_type -> api.shared.promotion.CampaignReceipt
+	29, // 43: api.shared.promotion.SharedPromotionManagePlus.ListCampaignCoupons:output_type -> api.shared.promotion.CampaignCoupons
+	30, // 44: api.shared.promotion.SharedPromotionManagePlus.RecoverCoupon:output_type -> api.shared.promotion.CouponReceipt
+	31, // 45: api.shared.promotion.SharedPromotionManagePlus.Evaluate:output_type -> api.shared.promotion.Evaluation
+	32, // 46: api.shared.promotion.SharedPromotionManagePlus.Reserve:output_type -> api.shared.promotion.PromotionReservation
+	32, // 47: api.shared.promotion.SharedPromotionManagePlus.GetReservation:output_type -> api.shared.promotion.PromotionReservation
+	32, // 48: api.shared.promotion.SharedPromotionManagePlus.Commit:output_type -> api.shared.promotion.PromotionReservation
+	32, // 49: api.shared.promotion.SharedPromotionManagePlus.Release:output_type -> api.shared.promotion.PromotionReservation
+	32, // 50: api.shared.promotion.SharedPromotionManagePlus.Restore:output_type -> api.shared.promotion.PromotionReservation
+	22, // 51: api.shared.promotion.SharedPromotionManagePlus.PreparePromotionHandover:output_type -> api.shared.promotion.PromotionShopReceipt
+	33, // 52: api.shared.promotion.SharedPromotionManagePlus.InspectPromotionHandover:output_type -> api.shared.promotion.PromotionHandover
+	22, // 53: api.shared.promotion.SharedPromotionManagePlus.ConfirmPromotionHandover:output_type -> api.shared.promotion.PromotionShopReceipt
+	22, // 54: api.shared.promotion.SharedPromotionManagePlus.CancelPromotionHandover:output_type -> api.shared.promotion.PromotionShopReceipt
+	34, // 55: api.shared.promotion.SharedPromotionManagePlus.ListCampaignMovements:output_type -> api.shared.promotion.CampaignMovements
+	28, // [28:56] is the sub-list for method output_type
+	0,  // [0:28] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

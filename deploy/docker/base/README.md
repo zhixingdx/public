@@ -87,6 +87,15 @@ extra:
 2. 由租户核准销售主体，具有本店绑定权限的员工将店铺绑定到该主体，再启用店铺。主档人员建立并启用分类、保存草稿和发布。店员按整款预览并确认选版，再逐个规格配置受众、价格和上下架。实物还需建立可用自提网点、关联本店并在选版时选择网点。当前实物仅可展示与目录核价。
 3. 另一单位员工从 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应 Web 容器。两端仅代理各自的 HTTP 路径。本地目录的 10116 强制双向证书，客户端须使用各自的工作负载身份。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
 
+## 营销优惠
+
+服务与开卖分别控制。`OIPIVOT_PROMOTION_PROFILE` 留空时不随扩展组启动。当前交易尚未接入营销，禁止在真实门店启用和发券。
+
+1. 按[账号删除和恢复确认](../../../backend/base/audit/README.md#账号删除和恢复确认)登记本项目成员归档来源。为 `shared-promotion` 单独签发只允许读账号状态的凭据。在 `python3 init-local.py --print-dir` 所示目录下将客户端证书、私钥、服务端根分别放到 `promotion-account-tls/{cert.pem,key.pem,ca.pem}`。不要与购物车共用身份。
+2. 在 `.env.local` 设置 `OIPIVOT_PROMOTION_ACCOUNTS_ADDR` 指向对应强验证入口，并设置 `OIPIVOT_PROMOTION_PROFILE=extended`。重新初始化扩展服务。检查目录信任新增的 `commerce-tls/promotion-client-tls`。独立的 `promotion-server-tls` 用于内网 10121，`promotion-trade-tls` 供交易调用方验收，禁止暴露到浏览器。
+3. 核对本机 Temporal 的 `default` 命名空间、[到期任务与预算流水](../../../backend/shared/promotion/README.md)、门店营销权和管理台各自的动作授权。只有隔离测试可在 `extended/shared-promotion/config.yaml` 的 `extra` 配置 `enableSales: true`。员工 Manage 11121 与成员 Portal 12121 分开，本站领券入口由成员宿主 `extensions.promotionEnabled` 控制。
+4. 暂停新发券前置 `extra.disabledWrites: true`，保留券包、原单收尾、账号查证和到期任务。关闭菜单或关停服务不能撤销门店已有承诺。
+
 ## 购物车
 
 目录直购和订阅采购都可独立运行。`OIPIVOT_CART_PROFILE` 留空时，`all`、`--extended` 和单独启动交易均不拉起购物车。启用前须完成以下核对。

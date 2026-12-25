@@ -1466,6 +1466,1105 @@ func (x *MultiCommandReceiptRequest) GetIds() []string {
 	return nil
 }
 
+type CouponDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponDetailReply) Reset() {
+	*x = CouponDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponDetailReply) ProtoMessage() {}
+
+func (x *CouponDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponDetailReply.ProtoReflect.Descriptor instead.
+func (*CouponDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *CouponDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CouponDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *CouponDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type CouponMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CouponDetailReply   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponMultiReply) Reset() {
+	*x = CouponMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponMultiReply) ProtoMessage() {}
+
+func (x *CouponMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponMultiReply.ProtoReflect.Descriptor instead.
+func (*CouponMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *CouponMultiReply) GetData() []*CouponDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type CouponListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*CouponDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponListReply) Reset() {
+	*x = CouponListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponListReply) ProtoMessage() {}
+
+func (x *CouponListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponListReply.ProtoReflect.Descriptor instead.
+func (*CouponListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CouponListReply) GetData() []*CouponDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CouponListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *CouponListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *CouponListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *CouponListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneCouponRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneCouponRequest) Reset() {
+	*x = OneCouponRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneCouponRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneCouponRequest) ProtoMessage() {}
+
+func (x *OneCouponRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneCouponRequest.ProtoReflect.Descriptor instead.
+func (*OneCouponRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *OneCouponRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiCouponRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiCouponRequest) Reset() {
+	*x = MultiCouponRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiCouponRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiCouponRequest) ProtoMessage() {}
+
+func (x *MultiCouponRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiCouponRequest.ProtoReflect.Descriptor instead.
+func (*MultiCouponRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *MultiCouponRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type CouponRecoveryDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponRecoveryDetailReply) Reset() {
+	*x = CouponRecoveryDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponRecoveryDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponRecoveryDetailReply) ProtoMessage() {}
+
+func (x *CouponRecoveryDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponRecoveryDetailReply.ProtoReflect.Descriptor instead.
+func (*CouponRecoveryDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *CouponRecoveryDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CouponRecoveryDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+type CouponRecoveryMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*CouponRecoveryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponRecoveryMultiReply) Reset() {
+	*x = CouponRecoveryMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponRecoveryMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponRecoveryMultiReply) ProtoMessage() {}
+
+func (x *CouponRecoveryMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponRecoveryMultiReply.ProtoReflect.Descriptor instead.
+func (*CouponRecoveryMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *CouponRecoveryMultiReply) GetData() []*CouponRecoveryDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type CouponRecoveryListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*CouponRecoveryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponRecoveryListReply) Reset() {
+	*x = CouponRecoveryListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponRecoveryListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponRecoveryListReply) ProtoMessage() {}
+
+func (x *CouponRecoveryListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponRecoveryListReply.ProtoReflect.Descriptor instead.
+func (*CouponRecoveryListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *CouponRecoveryListReply) GetData() []*CouponRecoveryDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CouponRecoveryListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *CouponRecoveryListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *CouponRecoveryListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *CouponRecoveryListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneCouponRecoveryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneCouponRecoveryRequest) Reset() {
+	*x = OneCouponRecoveryRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneCouponRecoveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneCouponRecoveryRequest) ProtoMessage() {}
+
+func (x *OneCouponRecoveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneCouponRecoveryRequest.ProtoReflect.Descriptor instead.
+func (*OneCouponRecoveryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *OneCouponRecoveryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiCouponRecoveryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiCouponRecoveryRequest) Reset() {
+	*x = MultiCouponRecoveryRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiCouponRecoveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiCouponRecoveryRequest) ProtoMessage() {}
+
+func (x *MultiCouponRecoveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiCouponRecoveryRequest.ProtoReflect.Descriptor instead.
+func (*MultiCouponRecoveryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *MultiCouponRecoveryRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type HandoverProofDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *HandoverProofDetailReply) Reset() {
+	*x = HandoverProofDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HandoverProofDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HandoverProofDetailReply) ProtoMessage() {}
+
+func (x *HandoverProofDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HandoverProofDetailReply.ProtoReflect.Descriptor instead.
+func (*HandoverProofDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *HandoverProofDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *HandoverProofDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *HandoverProofDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+type HandoverProofMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*HandoverProofDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HandoverProofMultiReply) Reset() {
+	*x = HandoverProofMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HandoverProofMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HandoverProofMultiReply) ProtoMessage() {}
+
+func (x *HandoverProofMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HandoverProofMultiReply.ProtoReflect.Descriptor instead.
+func (*HandoverProofMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *HandoverProofMultiReply) GetData() []*HandoverProofDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type HandoverProofListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*HandoverProofDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HandoverProofListReply) Reset() {
+	*x = HandoverProofListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HandoverProofListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HandoverProofListReply) ProtoMessage() {}
+
+func (x *HandoverProofListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HandoverProofListReply.ProtoReflect.Descriptor instead.
+func (*HandoverProofListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *HandoverProofListReply) GetData() []*HandoverProofDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *HandoverProofListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *HandoverProofListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *HandoverProofListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *HandoverProofListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneHandoverProofRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneHandoverProofRequest) Reset() {
+	*x = OneHandoverProofRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneHandoverProofRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneHandoverProofRequest) ProtoMessage() {}
+
+func (x *OneHandoverProofRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneHandoverProofRequest.ProtoReflect.Descriptor instead.
+func (*OneHandoverProofRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *OneHandoverProofRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiHandoverProofRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiHandoverProofRequest) Reset() {
+	*x = MultiHandoverProofRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiHandoverProofRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiHandoverProofRequest) ProtoMessage() {}
+
+func (x *MultiHandoverProofRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiHandoverProofRequest.ProtoReflect.Descriptor instead.
+func (*MultiHandoverProofRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *MultiHandoverProofRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type MemberGuardDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberGuardDetailReply) Reset() {
+	*x = MemberGuardDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberGuardDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberGuardDetailReply) ProtoMessage() {}
+
+func (x *MemberGuardDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberGuardDetailReply.ProtoReflect.Descriptor instead.
+func (*MemberGuardDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *MemberGuardDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *MemberGuardDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *MemberGuardDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type MemberGuardMultiReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*MemberGuardDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberGuardMultiReply) Reset() {
+	*x = MemberGuardMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberGuardMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberGuardMultiReply) ProtoMessage() {}
+
+func (x *MemberGuardMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberGuardMultiReply.ProtoReflect.Descriptor instead.
+func (*MemberGuardMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *MemberGuardMultiReply) GetData() []*MemberGuardDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type MemberGuardListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*MemberGuardDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberGuardListReply) Reset() {
+	*x = MemberGuardListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberGuardListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberGuardListReply) ProtoMessage() {}
+
+func (x *MemberGuardListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberGuardListReply.ProtoReflect.Descriptor instead.
+func (*MemberGuardListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *MemberGuardListReply) GetData() []*MemberGuardDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *MemberGuardListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *MemberGuardListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *MemberGuardListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *MemberGuardListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneMemberGuardRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneMemberGuardRequest) Reset() {
+	*x = OneMemberGuardRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneMemberGuardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneMemberGuardRequest) ProtoMessage() {}
+
+func (x *OneMemberGuardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneMemberGuardRequest.ProtoReflect.Descriptor instead.
+func (*OneMemberGuardRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *OneMemberGuardRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiMemberGuardRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiMemberGuardRequest) Reset() {
+	*x = MultiMemberGuardRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiMemberGuardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiMemberGuardRequest) ProtoMessage() {}
+
+func (x *MultiMemberGuardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiMemberGuardRequest.ProtoReflect.Descriptor instead.
+func (*MultiMemberGuardRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *MultiMemberGuardRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type MovementDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -1478,7 +2577,7 @@ type MovementDetailReply struct {
 
 func (x *MovementDetailReply) Reset() {
 	*x = MovementDetailReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1490,7 +2589,7 @@ func (x *MovementDetailReply) String() string {
 func (*MovementDetailReply) ProtoMessage() {}
 
 func (x *MovementDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1503,7 +2602,7 @@ func (x *MovementDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MovementDetailReply.ProtoReflect.Descriptor instead.
 func (*MovementDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MovementDetailReply) GetId() string {
@@ -1529,7 +2628,7 @@ type MovementMultiReply struct {
 
 func (x *MovementMultiReply) Reset() {
 	*x = MovementMultiReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +2640,7 @@ func (x *MovementMultiReply) String() string {
 func (*MovementMultiReply) ProtoMessage() {}
 
 func (x *MovementMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +2653,7 @@ func (x *MovementMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MovementMultiReply.ProtoReflect.Descriptor instead.
 func (*MovementMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *MovementMultiReply) GetData() []*MovementDetailReply {
@@ -1582,7 +2681,7 @@ type MovementListReply struct {
 
 func (x *MovementListReply) Reset() {
 	*x = MovementListReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1594,7 +2693,7 @@ func (x *MovementListReply) String() string {
 func (*MovementListReply) ProtoMessage() {}
 
 func (x *MovementListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1607,7 +2706,7 @@ func (x *MovementListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MovementListReply.ProtoReflect.Descriptor instead.
 func (*MovementListReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MovementListReply) GetData() []*MovementDetailReply {
@@ -1655,7 +2754,7 @@ type OneMovementRequest struct {
 
 func (x *OneMovementRequest) Reset() {
 	*x = OneMovementRequest{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1667,7 +2766,7 @@ func (x *OneMovementRequest) String() string {
 func (*OneMovementRequest) ProtoMessage() {}
 
 func (x *OneMovementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1680,7 +2779,7 @@ func (x *OneMovementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMovementRequest.ProtoReflect.Descriptor instead.
 func (*OneMovementRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *OneMovementRequest) GetId() string {
@@ -1699,7 +2798,7 @@ type MultiMovementRequest struct {
 
 func (x *MultiMovementRequest) Reset() {
 	*x = MultiMovementRequest{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1711,7 +2810,7 @@ func (x *MultiMovementRequest) String() string {
 func (*MultiMovementRequest) ProtoMessage() {}
 
 func (x *MultiMovementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1724,7 +2823,7 @@ func (x *MultiMovementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMovementRequest.ProtoReflect.Descriptor instead.
 func (*MultiMovementRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MultiMovementRequest) GetIds() []string {
@@ -1746,7 +2845,7 @@ type ParticipationDetailReply struct {
 
 func (x *ParticipationDetailReply) Reset() {
 	*x = ParticipationDetailReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1758,7 +2857,7 @@ func (x *ParticipationDetailReply) String() string {
 func (*ParticipationDetailReply) ProtoMessage() {}
 
 func (x *ParticipationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1771,7 +2870,7 @@ func (x *ParticipationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParticipationDetailReply.ProtoReflect.Descriptor instead.
 func (*ParticipationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ParticipationDetailReply) GetId() string {
@@ -1797,7 +2896,7 @@ type ParticipationMultiReply struct {
 
 func (x *ParticipationMultiReply) Reset() {
 	*x = ParticipationMultiReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1809,7 +2908,7 @@ func (x *ParticipationMultiReply) String() string {
 func (*ParticipationMultiReply) ProtoMessage() {}
 
 func (x *ParticipationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1822,7 +2921,7 @@ func (x *ParticipationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParticipationMultiReply.ProtoReflect.Descriptor instead.
 func (*ParticipationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ParticipationMultiReply) GetData() []*ParticipationDetailReply {
@@ -1850,7 +2949,7 @@ type ParticipationListReply struct {
 
 func (x *ParticipationListReply) Reset() {
 	*x = ParticipationListReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1862,7 +2961,7 @@ func (x *ParticipationListReply) String() string {
 func (*ParticipationListReply) ProtoMessage() {}
 
 func (x *ParticipationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1875,7 +2974,7 @@ func (x *ParticipationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParticipationListReply.ProtoReflect.Descriptor instead.
 func (*ParticipationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ParticipationListReply) GetData() []*ParticipationDetailReply {
@@ -1923,7 +3022,7 @@ type OneParticipationRequest struct {
 
 func (x *OneParticipationRequest) Reset() {
 	*x = OneParticipationRequest{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1935,7 +3034,7 @@ func (x *OneParticipationRequest) String() string {
 func (*OneParticipationRequest) ProtoMessage() {}
 
 func (x *OneParticipationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1948,7 +3047,7 @@ func (x *OneParticipationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneParticipationRequest.ProtoReflect.Descriptor instead.
 func (*OneParticipationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *OneParticipationRequest) GetId() string {
@@ -1967,7 +3066,7 @@ type MultiParticipationRequest struct {
 
 func (x *MultiParticipationRequest) Reset() {
 	*x = MultiParticipationRequest{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1979,7 +3078,7 @@ func (x *MultiParticipationRequest) String() string {
 func (*MultiParticipationRequest) ProtoMessage() {}
 
 func (x *MultiParticipationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1992,10 +3091,823 @@ func (x *MultiParticipationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiParticipationRequest.ProtoReflect.Descriptor instead.
 func (*MultiParticipationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *MultiParticipationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReservationDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationDetailReply) Reset() {
+	*x = ReservationDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationDetailReply) ProtoMessage() {}
+
+func (x *ReservationDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationDetailReply.ProtoReflect.Descriptor instead.
+func (*ReservationDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *ReservationDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReservationDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ReservationDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type ReservationMultiReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*ReservationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationMultiReply) Reset() {
+	*x = ReservationMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationMultiReply) ProtoMessage() {}
+
+func (x *ReservationMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationMultiReply.ProtoReflect.Descriptor instead.
+func (*ReservationMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *ReservationMultiReply) GetData() []*ReservationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReservationListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReservationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationListReply) Reset() {
+	*x = ReservationListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationListReply) ProtoMessage() {}
+
+func (x *ReservationListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationListReply.ProtoReflect.Descriptor instead.
+func (*ReservationListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *ReservationListReply) GetData() []*ReservationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReservationListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReservationListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReservationListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReservationListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReservationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReservationRequest) Reset() {
+	*x = OneReservationRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReservationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReservationRequest) ProtoMessage() {}
+
+func (x *OneReservationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReservationRequest.ProtoReflect.Descriptor instead.
+func (*OneReservationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *OneReservationRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReservationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReservationRequest) Reset() {
+	*x = MultiReservationRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReservationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReservationRequest) ProtoMessage() {}
+
+func (x *MultiReservationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReservationRequest.ProtoReflect.Descriptor instead.
+func (*MultiReservationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *MultiReservationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReservationEventDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationEventDetailReply) Reset() {
+	*x = ReservationEventDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationEventDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationEventDetailReply) ProtoMessage() {}
+
+func (x *ReservationEventDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationEventDetailReply.ProtoReflect.Descriptor instead.
+func (*ReservationEventDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *ReservationEventDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReservationEventDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+type ReservationEventMultiReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*ReservationEventDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationEventMultiReply) Reset() {
+	*x = ReservationEventMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationEventMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationEventMultiReply) ProtoMessage() {}
+
+func (x *ReservationEventMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationEventMultiReply.ProtoReflect.Descriptor instead.
+func (*ReservationEventMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *ReservationEventMultiReply) GetData() []*ReservationEventDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReservationEventListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReservationEventDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationEventListReply) Reset() {
+	*x = ReservationEventListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationEventListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationEventListReply) ProtoMessage() {}
+
+func (x *ReservationEventListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationEventListReply.ProtoReflect.Descriptor instead.
+func (*ReservationEventListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *ReservationEventListReply) GetData() []*ReservationEventDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReservationEventListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReservationEventListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReservationEventListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReservationEventListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReservationEventRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReservationEventRequest) Reset() {
+	*x = OneReservationEventRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReservationEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReservationEventRequest) ProtoMessage() {}
+
+func (x *OneReservationEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReservationEventRequest.ProtoReflect.Descriptor instead.
+func (*OneReservationEventRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *OneReservationEventRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReservationEventRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReservationEventRequest) Reset() {
+	*x = MultiReservationEventRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReservationEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReservationEventRequest) ProtoMessage() {}
+
+func (x *MultiReservationEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReservationEventRequest.ProtoReflect.Descriptor instead.
+func (*MultiReservationEventRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *MultiReservationEventRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReservedItemDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservedItemDetailReply) Reset() {
+	*x = ReservedItemDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservedItemDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservedItemDetailReply) ProtoMessage() {}
+
+func (x *ReservedItemDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservedItemDetailReply.ProtoReflect.Descriptor instead.
+func (*ReservedItemDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *ReservedItemDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReservedItemDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+type ReservedItemMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*ReservedItemDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservedItemMultiReply) Reset() {
+	*x = ReservedItemMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservedItemMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservedItemMultiReply) ProtoMessage() {}
+
+func (x *ReservedItemMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservedItemMultiReply.ProtoReflect.Descriptor instead.
+func (*ReservedItemMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *ReservedItemMultiReply) GetData() []*ReservedItemDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReservedItemListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReservedItemDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservedItemListReply) Reset() {
+	*x = ReservedItemListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservedItemListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservedItemListReply) ProtoMessage() {}
+
+func (x *ReservedItemListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservedItemListReply.ProtoReflect.Descriptor instead.
+func (*ReservedItemListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *ReservedItemListReply) GetData() []*ReservedItemDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReservedItemListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReservedItemListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReservedItemListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReservedItemListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReservedItemRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReservedItemRequest) Reset() {
+	*x = OneReservedItemRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReservedItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReservedItemRequest) ProtoMessage() {}
+
+func (x *OneReservedItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReservedItemRequest.ProtoReflect.Descriptor instead.
+func (*OneReservedItemRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *OneReservedItemRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReservedItemRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReservedItemRequest) Reset() {
+	*x = MultiReservedItemRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReservedItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReservedItemRequest) ProtoMessage() {}
+
+func (x *MultiReservedItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReservedItemRequest.ProtoReflect.Descriptor instead.
+func (*MultiReservedItemRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *MultiReservedItemRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -2034,7 +3946,7 @@ type RuleVersionDetailReply struct {
 
 func (x *RuleVersionDetailReply) Reset() {
 	*x = RuleVersionDetailReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2046,7 +3958,7 @@ func (x *RuleVersionDetailReply) String() string {
 func (*RuleVersionDetailReply) ProtoMessage() {}
 
 func (x *RuleVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2059,7 +3971,7 @@ func (x *RuleVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*RuleVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *RuleVersionDetailReply) GetId() string {
@@ -2155,7 +4067,7 @@ type RuleVersionMultiReply struct {
 
 func (x *RuleVersionMultiReply) Reset() {
 	*x = RuleVersionMultiReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2167,7 +4079,7 @@ func (x *RuleVersionMultiReply) String() string {
 func (*RuleVersionMultiReply) ProtoMessage() {}
 
 func (x *RuleVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2180,7 +4092,7 @@ func (x *RuleVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*RuleVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *RuleVersionMultiReply) GetData() []*RuleVersionDetailReply {
@@ -2220,7 +4132,7 @@ type RuleVersionRowsItem struct {
 
 func (x *RuleVersionRowsItem) Reset() {
 	*x = RuleVersionRowsItem{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2232,7 +4144,7 @@ func (x *RuleVersionRowsItem) String() string {
 func (*RuleVersionRowsItem) ProtoMessage() {}
 
 func (x *RuleVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2245,7 +4157,7 @@ func (x *RuleVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*RuleVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *RuleVersionRowsItem) GetId() string {
@@ -2334,7 +4246,7 @@ type RuleVersionRowsReply struct {
 
 func (x *RuleVersionRowsReply) Reset() {
 	*x = RuleVersionRowsReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2346,7 +4258,7 @@ func (x *RuleVersionRowsReply) String() string {
 func (*RuleVersionRowsReply) ProtoMessage() {}
 
 func (x *RuleVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2359,7 +4271,7 @@ func (x *RuleVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*RuleVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *RuleVersionRowsReply) GetData() []*RuleVersionRowsItem {
@@ -2387,7 +4299,7 @@ type RuleVersionListReply struct {
 
 func (x *RuleVersionListReply) Reset() {
 	*x = RuleVersionListReply{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2399,7 +4311,7 @@ func (x *RuleVersionListReply) String() string {
 func (*RuleVersionListReply) ProtoMessage() {}
 
 func (x *RuleVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2412,7 +4324,7 @@ func (x *RuleVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleVersionListReply.ProtoReflect.Descriptor instead.
 func (*RuleVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *RuleVersionListReply) GetData() []*RuleVersionRowsItem {
@@ -2460,7 +4372,7 @@ type OneRuleVersionRequest struct {
 
 func (x *OneRuleVersionRequest) Reset() {
 	*x = OneRuleVersionRequest{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2472,7 +4384,7 @@ func (x *OneRuleVersionRequest) String() string {
 func (*OneRuleVersionRequest) ProtoMessage() {}
 
 func (x *OneRuleVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2485,7 +4397,7 @@ func (x *OneRuleVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRuleVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneRuleVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *OneRuleVersionRequest) GetId() string {
@@ -2504,7 +4416,7 @@ type MultiRuleVersionRequest struct {
 
 func (x *MultiRuleVersionRequest) Reset() {
 	*x = MultiRuleVersionRequest{}
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2516,7 +4428,7 @@ func (x *MultiRuleVersionRequest) String() string {
 func (*MultiRuleVersionRequest) ProtoMessage() {}
 
 func (x *MultiRuleVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2529,10 +4441,564 @@ func (x *MultiRuleVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRuleVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiRuleVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *MultiRuleVersionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ShopGateDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopGateDetailReply) Reset() {
+	*x = ShopGateDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopGateDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopGateDetailReply) ProtoMessage() {}
+
+func (x *ShopGateDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopGateDetailReply.ProtoReflect.Descriptor instead.
+func (*ShopGateDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *ShopGateDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ShopGateDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ShopGateDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type ShopGateMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ShopGateDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopGateMultiReply) Reset() {
+	*x = ShopGateMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopGateMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopGateMultiReply) ProtoMessage() {}
+
+func (x *ShopGateMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopGateMultiReply.ProtoReflect.Descriptor instead.
+func (*ShopGateMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *ShopGateMultiReply) GetData() []*ShopGateDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ShopGateListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ShopGateDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopGateListReply) Reset() {
+	*x = ShopGateListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopGateListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopGateListReply) ProtoMessage() {}
+
+func (x *ShopGateListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopGateListReply.ProtoReflect.Descriptor instead.
+func (*ShopGateListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *ShopGateListReply) GetData() []*ShopGateDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ShopGateListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ShopGateListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ShopGateListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ShopGateListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneShopGateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneShopGateRequest) Reset() {
+	*x = OneShopGateRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneShopGateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneShopGateRequest) ProtoMessage() {}
+
+func (x *OneShopGateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneShopGateRequest.ProtoReflect.Descriptor instead.
+func (*OneShopGateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *OneShopGateRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiShopGateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiShopGateRequest) Reset() {
+	*x = MultiShopGateRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiShopGateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiShopGateRequest) ProtoMessage() {}
+
+func (x *MultiShopGateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiShopGateRequest.ProtoReflect.Descriptor instead.
+func (*MultiShopGateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *MultiShopGateRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type UsageCounterDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UsageCounterDetailReply) Reset() {
+	*x = UsageCounterDetailReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UsageCounterDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UsageCounterDetailReply) ProtoMessage() {}
+
+func (x *UsageCounterDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UsageCounterDetailReply.ProtoReflect.Descriptor instead.
+func (*UsageCounterDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *UsageCounterDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UsageCounterDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *UsageCounterDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type UsageCounterMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*UsageCounterDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UsageCounterMultiReply) Reset() {
+	*x = UsageCounterMultiReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UsageCounterMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UsageCounterMultiReply) ProtoMessage() {}
+
+func (x *UsageCounterMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UsageCounterMultiReply.ProtoReflect.Descriptor instead.
+func (*UsageCounterMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *UsageCounterMultiReply) GetData() []*UsageCounterDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type UsageCounterListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*UsageCounterDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UsageCounterListReply) Reset() {
+	*x = UsageCounterListReply{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UsageCounterListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UsageCounterListReply) ProtoMessage() {}
+
+func (x *UsageCounterListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UsageCounterListReply.ProtoReflect.Descriptor instead.
+func (*UsageCounterListReply) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *UsageCounterListReply) GetData() []*UsageCounterDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *UsageCounterListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *UsageCounterListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *UsageCounterListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *UsageCounterListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneUsageCounterRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneUsageCounterRequest) Reset() {
+	*x = OneUsageCounterRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneUsageCounterRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneUsageCounterRequest) ProtoMessage() {}
+
+func (x *OneUsageCounterRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneUsageCounterRequest.ProtoReflect.Descriptor instead.
+func (*OneUsageCounterRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *OneUsageCounterRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiUsageCounterRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiUsageCounterRequest) Reset() {
+	*x = MultiUsageCounterRequest{}
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiUsageCounterRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiUsageCounterRequest) ProtoMessage() {}
+
+func (x *MultiUsageCounterRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_auto_message_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiUsageCounterRequest.ProtoReflect.Descriptor instead.
+func (*MultiUsageCounterRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_auto_message_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *MultiUsageCounterRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -2678,6 +5144,90 @@ const file_shared_promotion_v1_auto_message_proto_rawDesc = "" +
 	"\x18OneCommandReceiptRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"e\n" +
+	"\x11CouponDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"O\n" +
+	"\x10CouponMultiReply\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.shared.promotion.CouponDetailReplyR\x04data\"\xb4\x01\n" +
+	"\x0fCouponListReply\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.shared.promotion.CouponDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"+\n" +
+	"\x10OneCouponRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
+	"\x12MultiCouponRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"L\n" +
+	"\x19CouponRecoveryDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\"_\n" +
+	"\x18CouponRecoveryMultiReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.promotion.CouponRecoveryDetailReplyR\x04data\"\xc4\x01\n" +
+	"\x17CouponRecoveryListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.promotion.CouponRecoveryDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OneCouponRecoveryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiCouponRecoveryRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8c\x01\n" +
+	"\x18HandoverProofDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaff\"]\n" +
+	"\x17HandoverProofMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.promotion.HandoverProofDetailReplyR\x04data\"\xc2\x01\n" +
+	"\x16HandoverProofListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.promotion.HandoverProofDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OneHandoverProofRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiHandoverProofRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"j\n" +
+	"\x16MemberGuardDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"Y\n" +
+	"\x15MemberGuardMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.promotion.MemberGuardDetailReplyR\x04data\"\xbe\x01\n" +
+	"\x14MemberGuardListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.promotion.MemberGuardDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"0\n" +
+	"\x15OneMemberGuardRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x17MultiMemberGuardRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"F\n" +
 	"\x13MovementDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -2716,6 +5266,66 @@ const file_shared_promotion_v1_auto_message_proto_rawDesc = "" +
 	"\x17OneParticipationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiParticipationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"j\n" +
+	"\x16ReservationDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"Y\n" +
+	"\x15ReservationMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.promotion.ReservationDetailReplyR\x04data\"\xbe\x01\n" +
+	"\x14ReservationListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.promotion.ReservationDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"0\n" +
+	"\x15OneReservationRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x17MultiReservationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"N\n" +
+	"\x1bReservationEventDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\"c\n" +
+	"\x1aReservationEventMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.promotion.ReservationEventDetailReplyR\x04data\"\xc8\x01\n" +
+	"\x19ReservationEventListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.promotion.ReservationEventDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"5\n" +
+	"\x1aOneReservationEventRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
+	"\x1cMultiReservationEventRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"J\n" +
+	"\x17ReservedItemDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\"[\n" +
+	"\x16ReservedItemMultiReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.promotion.ReservedItemDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x15ReservedItemListReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.promotion.ReservedItemDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneReservedItemRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiReservedItemRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x80\x04\n" +
 	"\x16RuleVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
@@ -2777,6 +5387,50 @@ const file_shared_promotion_v1_auto_message_proto_rawDesc = "" +
 	"\x15OneRuleVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiRuleVersionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"g\n" +
+	"\x13ShopGateDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"S\n" +
+	"\x12ShopGateMultiReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.promotion.ShopGateDetailReplyR\x04data\"\xb8\x01\n" +
+	"\x11ShopGateListReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.promotion.ShopGateDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"-\n" +
+	"\x12OneShopGateRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
+	"\x14MultiShopGateRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"k\n" +
+	"\x17UsageCounterDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"[\n" +
+	"\x16UsageCounterMultiReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.promotion.UsageCounterDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x15UsageCounterListReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.promotion.UsageCounterDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneUsageCounterRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiUsageCounterRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03idsBW\n" +
 	"\x14api.shared.promotionP\x01Z=github.com/zhixingdx/public/api/shared/promotion/v1;promotionb\x06proto3"
 
@@ -2792,74 +5446,137 @@ func file_shared_promotion_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_promotion_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_promotion_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_shared_promotion_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
 var file_shared_promotion_v1_auto_message_proto_goTypes = []any{
-	(*BudgetDetailReply)(nil),           // 0: api.shared.promotion.BudgetDetailReply
-	(*BudgetMultiReply)(nil),            // 1: api.shared.promotion.BudgetMultiReply
-	(*BudgetListReply)(nil),             // 2: api.shared.promotion.BudgetListReply
-	(*OneBudgetRequest)(nil),            // 3: api.shared.promotion.OneBudgetRequest
-	(*MultiBudgetRequest)(nil),          // 4: api.shared.promotion.MultiBudgetRequest
-	(*CampaignDetailReply)(nil),         // 5: api.shared.promotion.CampaignDetailReply
-	(*CampaignMultiReply)(nil),          // 6: api.shared.promotion.CampaignMultiReply
-	(*CampaignRowsItem)(nil),            // 7: api.shared.promotion.CampaignRowsItem
-	(*CampaignRowsReply)(nil),           // 8: api.shared.promotion.CampaignRowsReply
-	(*CampaignListReply)(nil),           // 9: api.shared.promotion.CampaignListReply
-	(*OneCampaignRequest)(nil),          // 10: api.shared.promotion.OneCampaignRequest
-	(*MultiCampaignRequest)(nil),        // 11: api.shared.promotion.MultiCampaignRequest
-	(*CampaignDraftInput)(nil),          // 12: api.shared.promotion.CampaignDraftInput
-	(*AddCampaignDraftRequest)(nil),     // 13: api.shared.promotion.AddCampaignDraftRequest
-	(*EditCampaignDraftRequest)(nil),    // 14: api.shared.promotion.EditCampaignDraftRequest
-	(*PublishCampaignDraftRequest)(nil), // 15: api.shared.promotion.PublishCampaignDraftRequest
-	(*DelCampaignDraftRequest)(nil),     // 16: api.shared.promotion.DelCampaignDraftRequest
-	(*CommandReceiptDetailReply)(nil),   // 17: api.shared.promotion.CommandReceiptDetailReply
-	(*CommandReceiptMultiReply)(nil),    // 18: api.shared.promotion.CommandReceiptMultiReply
-	(*CommandReceiptListReply)(nil),     // 19: api.shared.promotion.CommandReceiptListReply
-	(*OneCommandReceiptRequest)(nil),    // 20: api.shared.promotion.OneCommandReceiptRequest
-	(*MultiCommandReceiptRequest)(nil),  // 21: api.shared.promotion.MultiCommandReceiptRequest
-	(*MovementDetailReply)(nil),         // 22: api.shared.promotion.MovementDetailReply
-	(*MovementMultiReply)(nil),          // 23: api.shared.promotion.MovementMultiReply
-	(*MovementListReply)(nil),           // 24: api.shared.promotion.MovementListReply
-	(*OneMovementRequest)(nil),          // 25: api.shared.promotion.OneMovementRequest
-	(*MultiMovementRequest)(nil),        // 26: api.shared.promotion.MultiMovementRequest
-	(*ParticipationDetailReply)(nil),    // 27: api.shared.promotion.ParticipationDetailReply
-	(*ParticipationMultiReply)(nil),     // 28: api.shared.promotion.ParticipationMultiReply
-	(*ParticipationListReply)(nil),      // 29: api.shared.promotion.ParticipationListReply
-	(*OneParticipationRequest)(nil),     // 30: api.shared.promotion.OneParticipationRequest
-	(*MultiParticipationRequest)(nil),   // 31: api.shared.promotion.MultiParticipationRequest
-	(*RuleVersionDetailReply)(nil),      // 32: api.shared.promotion.RuleVersionDetailReply
-	(*RuleVersionMultiReply)(nil),       // 33: api.shared.promotion.RuleVersionMultiReply
-	(*RuleVersionRowsItem)(nil),         // 34: api.shared.promotion.RuleVersionRowsItem
-	(*RuleVersionRowsReply)(nil),        // 35: api.shared.promotion.RuleVersionRowsReply
-	(*RuleVersionListReply)(nil),        // 36: api.shared.promotion.RuleVersionListReply
-	(*OneRuleVersionRequest)(nil),       // 37: api.shared.promotion.OneRuleVersionRequest
-	(*MultiRuleVersionRequest)(nil),     // 38: api.shared.promotion.MultiRuleVersionRequest
+	(*BudgetDetailReply)(nil),            // 0: api.shared.promotion.BudgetDetailReply
+	(*BudgetMultiReply)(nil),             // 1: api.shared.promotion.BudgetMultiReply
+	(*BudgetListReply)(nil),              // 2: api.shared.promotion.BudgetListReply
+	(*OneBudgetRequest)(nil),             // 3: api.shared.promotion.OneBudgetRequest
+	(*MultiBudgetRequest)(nil),           // 4: api.shared.promotion.MultiBudgetRequest
+	(*CampaignDetailReply)(nil),          // 5: api.shared.promotion.CampaignDetailReply
+	(*CampaignMultiReply)(nil),           // 6: api.shared.promotion.CampaignMultiReply
+	(*CampaignRowsItem)(nil),             // 7: api.shared.promotion.CampaignRowsItem
+	(*CampaignRowsReply)(nil),            // 8: api.shared.promotion.CampaignRowsReply
+	(*CampaignListReply)(nil),            // 9: api.shared.promotion.CampaignListReply
+	(*OneCampaignRequest)(nil),           // 10: api.shared.promotion.OneCampaignRequest
+	(*MultiCampaignRequest)(nil),         // 11: api.shared.promotion.MultiCampaignRequest
+	(*CampaignDraftInput)(nil),           // 12: api.shared.promotion.CampaignDraftInput
+	(*AddCampaignDraftRequest)(nil),      // 13: api.shared.promotion.AddCampaignDraftRequest
+	(*EditCampaignDraftRequest)(nil),     // 14: api.shared.promotion.EditCampaignDraftRequest
+	(*PublishCampaignDraftRequest)(nil),  // 15: api.shared.promotion.PublishCampaignDraftRequest
+	(*DelCampaignDraftRequest)(nil),      // 16: api.shared.promotion.DelCampaignDraftRequest
+	(*CommandReceiptDetailReply)(nil),    // 17: api.shared.promotion.CommandReceiptDetailReply
+	(*CommandReceiptMultiReply)(nil),     // 18: api.shared.promotion.CommandReceiptMultiReply
+	(*CommandReceiptListReply)(nil),      // 19: api.shared.promotion.CommandReceiptListReply
+	(*OneCommandReceiptRequest)(nil),     // 20: api.shared.promotion.OneCommandReceiptRequest
+	(*MultiCommandReceiptRequest)(nil),   // 21: api.shared.promotion.MultiCommandReceiptRequest
+	(*CouponDetailReply)(nil),            // 22: api.shared.promotion.CouponDetailReply
+	(*CouponMultiReply)(nil),             // 23: api.shared.promotion.CouponMultiReply
+	(*CouponListReply)(nil),              // 24: api.shared.promotion.CouponListReply
+	(*OneCouponRequest)(nil),             // 25: api.shared.promotion.OneCouponRequest
+	(*MultiCouponRequest)(nil),           // 26: api.shared.promotion.MultiCouponRequest
+	(*CouponRecoveryDetailReply)(nil),    // 27: api.shared.promotion.CouponRecoveryDetailReply
+	(*CouponRecoveryMultiReply)(nil),     // 28: api.shared.promotion.CouponRecoveryMultiReply
+	(*CouponRecoveryListReply)(nil),      // 29: api.shared.promotion.CouponRecoveryListReply
+	(*OneCouponRecoveryRequest)(nil),     // 30: api.shared.promotion.OneCouponRecoveryRequest
+	(*MultiCouponRecoveryRequest)(nil),   // 31: api.shared.promotion.MultiCouponRecoveryRequest
+	(*HandoverProofDetailReply)(nil),     // 32: api.shared.promotion.HandoverProofDetailReply
+	(*HandoverProofMultiReply)(nil),      // 33: api.shared.promotion.HandoverProofMultiReply
+	(*HandoverProofListReply)(nil),       // 34: api.shared.promotion.HandoverProofListReply
+	(*OneHandoverProofRequest)(nil),      // 35: api.shared.promotion.OneHandoverProofRequest
+	(*MultiHandoverProofRequest)(nil),    // 36: api.shared.promotion.MultiHandoverProofRequest
+	(*MemberGuardDetailReply)(nil),       // 37: api.shared.promotion.MemberGuardDetailReply
+	(*MemberGuardMultiReply)(nil),        // 38: api.shared.promotion.MemberGuardMultiReply
+	(*MemberGuardListReply)(nil),         // 39: api.shared.promotion.MemberGuardListReply
+	(*OneMemberGuardRequest)(nil),        // 40: api.shared.promotion.OneMemberGuardRequest
+	(*MultiMemberGuardRequest)(nil),      // 41: api.shared.promotion.MultiMemberGuardRequest
+	(*MovementDetailReply)(nil),          // 42: api.shared.promotion.MovementDetailReply
+	(*MovementMultiReply)(nil),           // 43: api.shared.promotion.MovementMultiReply
+	(*MovementListReply)(nil),            // 44: api.shared.promotion.MovementListReply
+	(*OneMovementRequest)(nil),           // 45: api.shared.promotion.OneMovementRequest
+	(*MultiMovementRequest)(nil),         // 46: api.shared.promotion.MultiMovementRequest
+	(*ParticipationDetailReply)(nil),     // 47: api.shared.promotion.ParticipationDetailReply
+	(*ParticipationMultiReply)(nil),      // 48: api.shared.promotion.ParticipationMultiReply
+	(*ParticipationListReply)(nil),       // 49: api.shared.promotion.ParticipationListReply
+	(*OneParticipationRequest)(nil),      // 50: api.shared.promotion.OneParticipationRequest
+	(*MultiParticipationRequest)(nil),    // 51: api.shared.promotion.MultiParticipationRequest
+	(*ReservationDetailReply)(nil),       // 52: api.shared.promotion.ReservationDetailReply
+	(*ReservationMultiReply)(nil),        // 53: api.shared.promotion.ReservationMultiReply
+	(*ReservationListReply)(nil),         // 54: api.shared.promotion.ReservationListReply
+	(*OneReservationRequest)(nil),        // 55: api.shared.promotion.OneReservationRequest
+	(*MultiReservationRequest)(nil),      // 56: api.shared.promotion.MultiReservationRequest
+	(*ReservationEventDetailReply)(nil),  // 57: api.shared.promotion.ReservationEventDetailReply
+	(*ReservationEventMultiReply)(nil),   // 58: api.shared.promotion.ReservationEventMultiReply
+	(*ReservationEventListReply)(nil),    // 59: api.shared.promotion.ReservationEventListReply
+	(*OneReservationEventRequest)(nil),   // 60: api.shared.promotion.OneReservationEventRequest
+	(*MultiReservationEventRequest)(nil), // 61: api.shared.promotion.MultiReservationEventRequest
+	(*ReservedItemDetailReply)(nil),      // 62: api.shared.promotion.ReservedItemDetailReply
+	(*ReservedItemMultiReply)(nil),       // 63: api.shared.promotion.ReservedItemMultiReply
+	(*ReservedItemListReply)(nil),        // 64: api.shared.promotion.ReservedItemListReply
+	(*OneReservedItemRequest)(nil),       // 65: api.shared.promotion.OneReservedItemRequest
+	(*MultiReservedItemRequest)(nil),     // 66: api.shared.promotion.MultiReservedItemRequest
+	(*RuleVersionDetailReply)(nil),       // 67: api.shared.promotion.RuleVersionDetailReply
+	(*RuleVersionMultiReply)(nil),        // 68: api.shared.promotion.RuleVersionMultiReply
+	(*RuleVersionRowsItem)(nil),          // 69: api.shared.promotion.RuleVersionRowsItem
+	(*RuleVersionRowsReply)(nil),         // 70: api.shared.promotion.RuleVersionRowsReply
+	(*RuleVersionListReply)(nil),         // 71: api.shared.promotion.RuleVersionListReply
+	(*OneRuleVersionRequest)(nil),        // 72: api.shared.promotion.OneRuleVersionRequest
+	(*MultiRuleVersionRequest)(nil),      // 73: api.shared.promotion.MultiRuleVersionRequest
+	(*ShopGateDetailReply)(nil),          // 74: api.shared.promotion.ShopGateDetailReply
+	(*ShopGateMultiReply)(nil),           // 75: api.shared.promotion.ShopGateMultiReply
+	(*ShopGateListReply)(nil),            // 76: api.shared.promotion.ShopGateListReply
+	(*OneShopGateRequest)(nil),           // 77: api.shared.promotion.OneShopGateRequest
+	(*MultiShopGateRequest)(nil),         // 78: api.shared.promotion.MultiShopGateRequest
+	(*UsageCounterDetailReply)(nil),      // 79: api.shared.promotion.UsageCounterDetailReply
+	(*UsageCounterMultiReply)(nil),       // 80: api.shared.promotion.UsageCounterMultiReply
+	(*UsageCounterListReply)(nil),        // 81: api.shared.promotion.UsageCounterListReply
+	(*OneUsageCounterRequest)(nil),       // 82: api.shared.promotion.OneUsageCounterRequest
+	(*MultiUsageCounterRequest)(nil),     // 83: api.shared.promotion.MultiUsageCounterRequest
 }
 var file_shared_promotion_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.promotion.BudgetMultiReply.data:type_name -> api.shared.promotion.BudgetDetailReply
 	0,  // 1: api.shared.promotion.BudgetListReply.data:type_name -> api.shared.promotion.BudgetDetailReply
-	32, // 2: api.shared.promotion.CampaignDetailReply.draftVersion:type_name -> api.shared.promotion.RuleVersionDetailReply
-	32, // 3: api.shared.promotion.CampaignDetailReply.publishedVersion:type_name -> api.shared.promotion.RuleVersionDetailReply
+	67, // 2: api.shared.promotion.CampaignDetailReply.draftVersion:type_name -> api.shared.promotion.RuleVersionDetailReply
+	67, // 3: api.shared.promotion.CampaignDetailReply.publishedVersion:type_name -> api.shared.promotion.RuleVersionDetailReply
 	5,  // 4: api.shared.promotion.CampaignMultiReply.data:type_name -> api.shared.promotion.CampaignDetailReply
-	34, // 5: api.shared.promotion.CampaignRowsItem.draftVersion:type_name -> api.shared.promotion.RuleVersionRowsItem
-	34, // 6: api.shared.promotion.CampaignRowsItem.publishedVersion:type_name -> api.shared.promotion.RuleVersionRowsItem
+	69, // 5: api.shared.promotion.CampaignRowsItem.draftVersion:type_name -> api.shared.promotion.RuleVersionRowsItem
+	69, // 6: api.shared.promotion.CampaignRowsItem.publishedVersion:type_name -> api.shared.promotion.RuleVersionRowsItem
 	7,  // 7: api.shared.promotion.CampaignRowsReply.data:type_name -> api.shared.promotion.CampaignRowsItem
 	7,  // 8: api.shared.promotion.CampaignListReply.data:type_name -> api.shared.promotion.CampaignRowsItem
 	12, // 9: api.shared.promotion.AddCampaignDraftRequest.draft:type_name -> api.shared.promotion.CampaignDraftInput
 	12, // 10: api.shared.promotion.EditCampaignDraftRequest.draft:type_name -> api.shared.promotion.CampaignDraftInput
 	17, // 11: api.shared.promotion.CommandReceiptMultiReply.data:type_name -> api.shared.promotion.CommandReceiptDetailReply
 	17, // 12: api.shared.promotion.CommandReceiptListReply.data:type_name -> api.shared.promotion.CommandReceiptDetailReply
-	22, // 13: api.shared.promotion.MovementMultiReply.data:type_name -> api.shared.promotion.MovementDetailReply
-	22, // 14: api.shared.promotion.MovementListReply.data:type_name -> api.shared.promotion.MovementDetailReply
-	27, // 15: api.shared.promotion.ParticipationMultiReply.data:type_name -> api.shared.promotion.ParticipationDetailReply
-	27, // 16: api.shared.promotion.ParticipationListReply.data:type_name -> api.shared.promotion.ParticipationDetailReply
-	32, // 17: api.shared.promotion.RuleVersionMultiReply.data:type_name -> api.shared.promotion.RuleVersionDetailReply
-	34, // 18: api.shared.promotion.RuleVersionRowsReply.data:type_name -> api.shared.promotion.RuleVersionRowsItem
-	34, // 19: api.shared.promotion.RuleVersionListReply.data:type_name -> api.shared.promotion.RuleVersionRowsItem
-	20, // [20:20] is the sub-list for method output_type
-	20, // [20:20] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	22, // 13: api.shared.promotion.CouponMultiReply.data:type_name -> api.shared.promotion.CouponDetailReply
+	22, // 14: api.shared.promotion.CouponListReply.data:type_name -> api.shared.promotion.CouponDetailReply
+	27, // 15: api.shared.promotion.CouponRecoveryMultiReply.data:type_name -> api.shared.promotion.CouponRecoveryDetailReply
+	27, // 16: api.shared.promotion.CouponRecoveryListReply.data:type_name -> api.shared.promotion.CouponRecoveryDetailReply
+	32, // 17: api.shared.promotion.HandoverProofMultiReply.data:type_name -> api.shared.promotion.HandoverProofDetailReply
+	32, // 18: api.shared.promotion.HandoverProofListReply.data:type_name -> api.shared.promotion.HandoverProofDetailReply
+	37, // 19: api.shared.promotion.MemberGuardMultiReply.data:type_name -> api.shared.promotion.MemberGuardDetailReply
+	37, // 20: api.shared.promotion.MemberGuardListReply.data:type_name -> api.shared.promotion.MemberGuardDetailReply
+	42, // 21: api.shared.promotion.MovementMultiReply.data:type_name -> api.shared.promotion.MovementDetailReply
+	42, // 22: api.shared.promotion.MovementListReply.data:type_name -> api.shared.promotion.MovementDetailReply
+	47, // 23: api.shared.promotion.ParticipationMultiReply.data:type_name -> api.shared.promotion.ParticipationDetailReply
+	47, // 24: api.shared.promotion.ParticipationListReply.data:type_name -> api.shared.promotion.ParticipationDetailReply
+	52, // 25: api.shared.promotion.ReservationMultiReply.data:type_name -> api.shared.promotion.ReservationDetailReply
+	52, // 26: api.shared.promotion.ReservationListReply.data:type_name -> api.shared.promotion.ReservationDetailReply
+	57, // 27: api.shared.promotion.ReservationEventMultiReply.data:type_name -> api.shared.promotion.ReservationEventDetailReply
+	57, // 28: api.shared.promotion.ReservationEventListReply.data:type_name -> api.shared.promotion.ReservationEventDetailReply
+	62, // 29: api.shared.promotion.ReservedItemMultiReply.data:type_name -> api.shared.promotion.ReservedItemDetailReply
+	62, // 30: api.shared.promotion.ReservedItemListReply.data:type_name -> api.shared.promotion.ReservedItemDetailReply
+	67, // 31: api.shared.promotion.RuleVersionMultiReply.data:type_name -> api.shared.promotion.RuleVersionDetailReply
+	69, // 32: api.shared.promotion.RuleVersionRowsReply.data:type_name -> api.shared.promotion.RuleVersionRowsItem
+	69, // 33: api.shared.promotion.RuleVersionListReply.data:type_name -> api.shared.promotion.RuleVersionRowsItem
+	74, // 34: api.shared.promotion.ShopGateMultiReply.data:type_name -> api.shared.promotion.ShopGateDetailReply
+	74, // 35: api.shared.promotion.ShopGateListReply.data:type_name -> api.shared.promotion.ShopGateDetailReply
+	79, // 36: api.shared.promotion.UsageCounterMultiReply.data:type_name -> api.shared.promotion.UsageCounterDetailReply
+	79, // 37: api.shared.promotion.UsageCounterListReply.data:type_name -> api.shared.promotion.UsageCounterDetailReply
+	38, // [38:38] is the sub-list for method output_type
+	38, // [38:38] is the sub-list for method input_type
+	38, // [38:38] is the sub-list for extension type_name
+	38, // [38:38] is the sub-list for extension extendee
+	0,  // [0:38] is the sub-list for field type_name
 }
 
 func init() { file_shared_promotion_v1_auto_message_proto_init() }
@@ -2871,14 +5588,15 @@ func file_shared_promotion_v1_auto_message_proto_init() {
 	file_shared_promotion_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
 	file_shared_promotion_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
 	file_shared_promotion_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
-	file_shared_promotion_v1_auto_message_proto_msgTypes[34].OneofWrappers = []any{}
+	file_shared_promotion_v1_auto_message_proto_msgTypes[67].OneofWrappers = []any{}
+	file_shared_promotion_v1_auto_message_proto_msgTypes[69].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_promotion_v1_auto_message_proto_rawDesc), len(file_shared_promotion_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   39,
+			NumMessages:   84,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

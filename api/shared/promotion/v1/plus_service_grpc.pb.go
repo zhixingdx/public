@@ -19,21 +19,34 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedPromotionManagePlus_ListPromotionShops_FullMethodName   = "/api.shared.promotion.SharedPromotionManagePlus/ListPromotionShops"
-	SharedPromotionManagePlus_EnableShopPromotion_FullMethodName  = "/api.shared.promotion.SharedPromotionManagePlus/EnableShopPromotion"
-	SharedPromotionManagePlus_ListPromotionChoices_FullMethodName = "/api.shared.promotion.SharedPromotionManagePlus/ListPromotionChoices"
-	SharedPromotionManagePlus_ListCampaigns_FullMethodName        = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaigns"
-	SharedPromotionManagePlus_GetCampaign_FullMethodName          = "/api.shared.promotion.SharedPromotionManagePlus/GetCampaign"
-	SharedPromotionManagePlus_GetSharedCampaign_FullMethodName    = "/api.shared.promotion.SharedPromotionManagePlus/GetSharedCampaign"
-	SharedPromotionManagePlus_SaveCampaign_FullMethodName         = "/api.shared.promotion.SharedPromotionManagePlus/SaveCampaign"
-	SharedPromotionManagePlus_SaveSharedCampaign_FullMethodName   = "/api.shared.promotion.SharedPromotionManagePlus/SaveSharedCampaign"
-	SharedPromotionManagePlus_PreviewCampaign_FullMethodName      = "/api.shared.promotion.SharedPromotionManagePlus/PreviewCampaign"
-	SharedPromotionManagePlus_PublishCampaign_FullMethodName      = "/api.shared.promotion.SharedPromotionManagePlus/PublishCampaign"
-	SharedPromotionManagePlus_PauseCampaign_FullMethodName        = "/api.shared.promotion.SharedPromotionManagePlus/PauseCampaign"
-	SharedPromotionManagePlus_ResumeCampaign_FullMethodName       = "/api.shared.promotion.SharedPromotionManagePlus/ResumeCampaign"
-	SharedPromotionManagePlus_EndCampaign_FullMethodName          = "/api.shared.promotion.SharedPromotionManagePlus/EndCampaign"
-	SharedPromotionManagePlus_GetCampaignBudget_FullMethodName    = "/api.shared.promotion.SharedPromotionManagePlus/GetCampaignBudget"
-	SharedPromotionManagePlus_AdjustBudget_FullMethodName         = "/api.shared.promotion.SharedPromotionManagePlus/AdjustBudget"
+	SharedPromotionManagePlus_ListPromotionShops_FullMethodName       = "/api.shared.promotion.SharedPromotionManagePlus/ListPromotionShops"
+	SharedPromotionManagePlus_EnableShopPromotion_FullMethodName      = "/api.shared.promotion.SharedPromotionManagePlus/EnableShopPromotion"
+	SharedPromotionManagePlus_ListPromotionChoices_FullMethodName     = "/api.shared.promotion.SharedPromotionManagePlus/ListPromotionChoices"
+	SharedPromotionManagePlus_ListCampaigns_FullMethodName            = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaigns"
+	SharedPromotionManagePlus_GetCampaign_FullMethodName              = "/api.shared.promotion.SharedPromotionManagePlus/GetCampaign"
+	SharedPromotionManagePlus_GetSharedCampaign_FullMethodName        = "/api.shared.promotion.SharedPromotionManagePlus/GetSharedCampaign"
+	SharedPromotionManagePlus_SaveCampaign_FullMethodName             = "/api.shared.promotion.SharedPromotionManagePlus/SaveCampaign"
+	SharedPromotionManagePlus_SaveSharedCampaign_FullMethodName       = "/api.shared.promotion.SharedPromotionManagePlus/SaveSharedCampaign"
+	SharedPromotionManagePlus_PreviewCampaign_FullMethodName          = "/api.shared.promotion.SharedPromotionManagePlus/PreviewCampaign"
+	SharedPromotionManagePlus_PublishCampaign_FullMethodName          = "/api.shared.promotion.SharedPromotionManagePlus/PublishCampaign"
+	SharedPromotionManagePlus_PauseCampaign_FullMethodName            = "/api.shared.promotion.SharedPromotionManagePlus/PauseCampaign"
+	SharedPromotionManagePlus_ResumeCampaign_FullMethodName           = "/api.shared.promotion.SharedPromotionManagePlus/ResumeCampaign"
+	SharedPromotionManagePlus_EndCampaign_FullMethodName              = "/api.shared.promotion.SharedPromotionManagePlus/EndCampaign"
+	SharedPromotionManagePlus_GetCampaignBudget_FullMethodName        = "/api.shared.promotion.SharedPromotionManagePlus/GetCampaignBudget"
+	SharedPromotionManagePlus_AdjustBudget_FullMethodName             = "/api.shared.promotion.SharedPromotionManagePlus/AdjustBudget"
+	SharedPromotionManagePlus_ListCampaignCoupons_FullMethodName      = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaignCoupons"
+	SharedPromotionManagePlus_RecoverCoupon_FullMethodName            = "/api.shared.promotion.SharedPromotionManagePlus/RecoverCoupon"
+	SharedPromotionManagePlus_Evaluate_FullMethodName                 = "/api.shared.promotion.SharedPromotionManagePlus/Evaluate"
+	SharedPromotionManagePlus_Reserve_FullMethodName                  = "/api.shared.promotion.SharedPromotionManagePlus/Reserve"
+	SharedPromotionManagePlus_GetReservation_FullMethodName           = "/api.shared.promotion.SharedPromotionManagePlus/GetReservation"
+	SharedPromotionManagePlus_Commit_FullMethodName                   = "/api.shared.promotion.SharedPromotionManagePlus/Commit"
+	SharedPromotionManagePlus_Release_FullMethodName                  = "/api.shared.promotion.SharedPromotionManagePlus/Release"
+	SharedPromotionManagePlus_Restore_FullMethodName                  = "/api.shared.promotion.SharedPromotionManagePlus/Restore"
+	SharedPromotionManagePlus_PreparePromotionHandover_FullMethodName = "/api.shared.promotion.SharedPromotionManagePlus/PreparePromotionHandover"
+	SharedPromotionManagePlus_InspectPromotionHandover_FullMethodName = "/api.shared.promotion.SharedPromotionManagePlus/InspectPromotionHandover"
+	SharedPromotionManagePlus_ConfirmPromotionHandover_FullMethodName = "/api.shared.promotion.SharedPromotionManagePlus/ConfirmPromotionHandover"
+	SharedPromotionManagePlus_CancelPromotionHandover_FullMethodName  = "/api.shared.promotion.SharedPromotionManagePlus/CancelPromotionHandover"
+	SharedPromotionManagePlus_ListCampaignMovements_FullMethodName    = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaignMovements"
 )
 
 // SharedPromotionManagePlusClient is the client API for SharedPromotionManagePlus service.
@@ -70,6 +83,28 @@ type SharedPromotionManagePlusClient interface {
 	GetCampaignBudget(ctx context.Context, in *CampaignRequest, opts ...grpc.CallOption) (*CampaignBudget, error)
 	// 调整活动全期预算
 	AdjustBudget(ctx context.Context, in *AdjustBudgetRequest, opts ...grpc.CallOption) (*CampaignReceipt, error)
+	// 核实活动发行及原券保障
+	ListCampaignCoupons(ctx context.Context, in *ListCampaignCouponsRequest, opts ...grpc.CallOption) (*CampaignCoupons, error)
+	// 核实本人后找回原有效券
+	RecoverCoupon(ctx context.Context, in *RecoverCouponRequest, opts ...grpc.CallOption) (*CouponReceipt, error)
+	// 交易中心从已核实的合并计价行试算，不产生预算占用。
+	Evaluate(ctx context.Context, in *EvaluateRequest, opts ...grpc.CallOption) (*Evaluation, error)
+	// 以下五个交易方法只在专用 mTLS 监听器注册，按原商单及组合预留号终决。
+	Reserve(ctx context.Context, in *ReserveRequest, opts ...grpc.CallOption) (*PromotionReservation, error)
+	GetReservation(ctx context.Context, in *PromotionOrigin, opts ...grpc.CallOption) (*PromotionReservation, error)
+	Commit(ctx context.Context, in *CommitRequest, opts ...grpc.CallOption) (*PromotionReservation, error)
+	Release(ctx context.Context, in *ReleaseRequest, opts ...grpc.CallOption) (*PromotionReservation, error)
+	Restore(ctx context.Context, in *RestoreRequest, opts ...grpc.CallOption) (*PromotionReservation, error)
+	// 发起门店销方切换
+	PreparePromotionHandover(ctx context.Context, in *PreparePromotionHandoverRequest, opts ...grpc.CallOption) (*PromotionShopReceipt, error)
+	// 核实门店切换和有效承诺
+	InspectPromotionHandover(ctx context.Context, in *InspectHandoverRequest, opts ...grpc.CallOption) (*PromotionHandover, error)
+	// 确认承接原券或核清已无承诺
+	ConfirmPromotionHandover(ctx context.Context, in *DecideHandoverRequest, opts ...grpc.CallOption) (*PromotionShopReceipt, error)
+	// 撤销本轮门店切换
+	CancelPromotionHandover(ctx context.Context, in *DecideHandoverRequest, opts ...grpc.CallOption) (*PromotionShopReceipt, error)
+	// 核实活动预算和次数变动
+	ListCampaignMovements(ctx context.Context, in *ListCampaignMovementsRequest, opts ...grpc.CallOption) (*CampaignMovements, error)
 }
 
 type sharedPromotionManagePlusClient struct {
@@ -230,6 +265,136 @@ func (c *sharedPromotionManagePlusClient) AdjustBudget(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *sharedPromotionManagePlusClient) ListCampaignCoupons(ctx context.Context, in *ListCampaignCouponsRequest, opts ...grpc.CallOption) (*CampaignCoupons, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CampaignCoupons)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_ListCampaignCoupons_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) RecoverCoupon(ctx context.Context, in *RecoverCouponRequest, opts ...grpc.CallOption) (*CouponReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CouponReceipt)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_RecoverCoupon_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) Evaluate(ctx context.Context, in *EvaluateRequest, opts ...grpc.CallOption) (*Evaluation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Evaluation)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_Evaluate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) Reserve(ctx context.Context, in *ReserveRequest, opts ...grpc.CallOption) (*PromotionReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionReservation)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_Reserve_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) GetReservation(ctx context.Context, in *PromotionOrigin, opts ...grpc.CallOption) (*PromotionReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionReservation)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_GetReservation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) Commit(ctx context.Context, in *CommitRequest, opts ...grpc.CallOption) (*PromotionReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionReservation)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_Commit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) Release(ctx context.Context, in *ReleaseRequest, opts ...grpc.CallOption) (*PromotionReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionReservation)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_Release_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) Restore(ctx context.Context, in *RestoreRequest, opts ...grpc.CallOption) (*PromotionReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionReservation)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_Restore_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) PreparePromotionHandover(ctx context.Context, in *PreparePromotionHandoverRequest, opts ...grpc.CallOption) (*PromotionShopReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionShopReceipt)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_PreparePromotionHandover_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) InspectPromotionHandover(ctx context.Context, in *InspectHandoverRequest, opts ...grpc.CallOption) (*PromotionHandover, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionHandover)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_InspectPromotionHandover_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) ConfirmPromotionHandover(ctx context.Context, in *DecideHandoverRequest, opts ...grpc.CallOption) (*PromotionShopReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionShopReceipt)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_ConfirmPromotionHandover_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) CancelPromotionHandover(ctx context.Context, in *DecideHandoverRequest, opts ...grpc.CallOption) (*PromotionShopReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PromotionShopReceipt)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_CancelPromotionHandover_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPromotionManagePlusClient) ListCampaignMovements(ctx context.Context, in *ListCampaignMovementsRequest, opts ...grpc.CallOption) (*CampaignMovements, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CampaignMovements)
+	err := c.cc.Invoke(ctx, SharedPromotionManagePlus_ListCampaignMovements_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedPromotionManagePlusServer is the server API for SharedPromotionManagePlus service.
 // All implementations must embed UnimplementedSharedPromotionManagePlusServer
 // for forward compatibility.
@@ -264,6 +429,28 @@ type SharedPromotionManagePlusServer interface {
 	GetCampaignBudget(context.Context, *CampaignRequest) (*CampaignBudget, error)
 	// 调整活动全期预算
 	AdjustBudget(context.Context, *AdjustBudgetRequest) (*CampaignReceipt, error)
+	// 核实活动发行及原券保障
+	ListCampaignCoupons(context.Context, *ListCampaignCouponsRequest) (*CampaignCoupons, error)
+	// 核实本人后找回原有效券
+	RecoverCoupon(context.Context, *RecoverCouponRequest) (*CouponReceipt, error)
+	// 交易中心从已核实的合并计价行试算，不产生预算占用。
+	Evaluate(context.Context, *EvaluateRequest) (*Evaluation, error)
+	// 以下五个交易方法只在专用 mTLS 监听器注册，按原商单及组合预留号终决。
+	Reserve(context.Context, *ReserveRequest) (*PromotionReservation, error)
+	GetReservation(context.Context, *PromotionOrigin) (*PromotionReservation, error)
+	Commit(context.Context, *CommitRequest) (*PromotionReservation, error)
+	Release(context.Context, *ReleaseRequest) (*PromotionReservation, error)
+	Restore(context.Context, *RestoreRequest) (*PromotionReservation, error)
+	// 发起门店销方切换
+	PreparePromotionHandover(context.Context, *PreparePromotionHandoverRequest) (*PromotionShopReceipt, error)
+	// 核实门店切换和有效承诺
+	InspectPromotionHandover(context.Context, *InspectHandoverRequest) (*PromotionHandover, error)
+	// 确认承接原券或核清已无承诺
+	ConfirmPromotionHandover(context.Context, *DecideHandoverRequest) (*PromotionShopReceipt, error)
+	// 撤销本轮门店切换
+	CancelPromotionHandover(context.Context, *DecideHandoverRequest) (*PromotionShopReceipt, error)
+	// 核实活动预算和次数变动
+	ListCampaignMovements(context.Context, *ListCampaignMovementsRequest) (*CampaignMovements, error)
 	mustEmbedUnimplementedSharedPromotionManagePlusServer()
 }
 
@@ -318,6 +505,45 @@ func (UnimplementedSharedPromotionManagePlusServer) GetCampaignBudget(context.Co
 }
 func (UnimplementedSharedPromotionManagePlusServer) AdjustBudget(context.Context, *AdjustBudgetRequest) (*CampaignReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method AdjustBudget not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) ListCampaignCoupons(context.Context, *ListCampaignCouponsRequest) (*CampaignCoupons, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCampaignCoupons not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) RecoverCoupon(context.Context, *RecoverCouponRequest) (*CouponReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecoverCoupon not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) Evaluate(context.Context, *EvaluateRequest) (*Evaluation, error) {
+	return nil, status.Error(codes.Unimplemented, "method Evaluate not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) Reserve(context.Context, *ReserveRequest) (*PromotionReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method Reserve not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) GetReservation(context.Context, *PromotionOrigin) (*PromotionReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReservation not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) Commit(context.Context, *CommitRequest) (*PromotionReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method Commit not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) Release(context.Context, *ReleaseRequest) (*PromotionReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method Release not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) Restore(context.Context, *RestoreRequest) (*PromotionReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method Restore not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) PreparePromotionHandover(context.Context, *PreparePromotionHandoverRequest) (*PromotionShopReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreparePromotionHandover not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) InspectPromotionHandover(context.Context, *InspectHandoverRequest) (*PromotionHandover, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectPromotionHandover not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) ConfirmPromotionHandover(context.Context, *DecideHandoverRequest) (*PromotionShopReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmPromotionHandover not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) CancelPromotionHandover(context.Context, *DecideHandoverRequest) (*PromotionShopReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelPromotionHandover not implemented")
+}
+func (UnimplementedSharedPromotionManagePlusServer) ListCampaignMovements(context.Context, *ListCampaignMovementsRequest) (*CampaignMovements, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCampaignMovements not implemented")
 }
 func (UnimplementedSharedPromotionManagePlusServer) mustEmbedUnimplementedSharedPromotionManagePlusServer() {
 }
@@ -611,6 +837,240 @@ func _SharedPromotionManagePlus_AdjustBudget_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedPromotionManagePlus_ListCampaignCoupons_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCampaignCouponsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).ListCampaignCoupons(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_ListCampaignCoupons_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).ListCampaignCoupons(ctx, req.(*ListCampaignCouponsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_RecoverCoupon_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecoverCouponRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).RecoverCoupon(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_RecoverCoupon_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).RecoverCoupon(ctx, req.(*RecoverCouponRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_Evaluate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvaluateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).Evaluate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_Evaluate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).Evaluate(ctx, req.(*EvaluateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_Reserve_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).Reserve(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_Reserve_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).Reserve(ctx, req.(*ReserveRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_GetReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PromotionOrigin)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).GetReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_GetReservation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).GetReservation(ctx, req.(*PromotionOrigin))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_Commit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).Commit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_Commit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).Commit(ctx, req.(*CommitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_Release_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReleaseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).Release(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_Release_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).Release(ctx, req.(*ReleaseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_Restore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).Restore(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_Restore_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).Restore(ctx, req.(*RestoreRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_PreparePromotionHandover_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreparePromotionHandoverRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).PreparePromotionHandover(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_PreparePromotionHandover_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).PreparePromotionHandover(ctx, req.(*PreparePromotionHandoverRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_InspectPromotionHandover_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectHandoverRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).InspectPromotionHandover(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_InspectPromotionHandover_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).InspectPromotionHandover(ctx, req.(*InspectHandoverRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_ConfirmPromotionHandover_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DecideHandoverRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).ConfirmPromotionHandover(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_ConfirmPromotionHandover_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).ConfirmPromotionHandover(ctx, req.(*DecideHandoverRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_CancelPromotionHandover_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DecideHandoverRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).CancelPromotionHandover(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_CancelPromotionHandover_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).CancelPromotionHandover(ctx, req.(*DecideHandoverRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPromotionManagePlus_ListCampaignMovements_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCampaignMovementsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPromotionManagePlusServer).ListCampaignMovements(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPromotionManagePlus_ListCampaignMovements_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPromotionManagePlusServer).ListCampaignMovements(ctx, req.(*ListCampaignMovementsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedPromotionManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedPromotionManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -677,6 +1137,58 @@ var SharedPromotionManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AdjustBudget",
 			Handler:    _SharedPromotionManagePlus_AdjustBudget_Handler,
+		},
+		{
+			MethodName: "ListCampaignCoupons",
+			Handler:    _SharedPromotionManagePlus_ListCampaignCoupons_Handler,
+		},
+		{
+			MethodName: "RecoverCoupon",
+			Handler:    _SharedPromotionManagePlus_RecoverCoupon_Handler,
+		},
+		{
+			MethodName: "Evaluate",
+			Handler:    _SharedPromotionManagePlus_Evaluate_Handler,
+		},
+		{
+			MethodName: "Reserve",
+			Handler:    _SharedPromotionManagePlus_Reserve_Handler,
+		},
+		{
+			MethodName: "GetReservation",
+			Handler:    _SharedPromotionManagePlus_GetReservation_Handler,
+		},
+		{
+			MethodName: "Commit",
+			Handler:    _SharedPromotionManagePlus_Commit_Handler,
+		},
+		{
+			MethodName: "Release",
+			Handler:    _SharedPromotionManagePlus_Release_Handler,
+		},
+		{
+			MethodName: "Restore",
+			Handler:    _SharedPromotionManagePlus_Restore_Handler,
+		},
+		{
+			MethodName: "PreparePromotionHandover",
+			Handler:    _SharedPromotionManagePlus_PreparePromotionHandover_Handler,
+		},
+		{
+			MethodName: "InspectPromotionHandover",
+			Handler:    _SharedPromotionManagePlus_InspectPromotionHandover_Handler,
+		},
+		{
+			MethodName: "ConfirmPromotionHandover",
+			Handler:    _SharedPromotionManagePlus_ConfirmPromotionHandover_Handler,
+		},
+		{
+			MethodName: "CancelPromotionHandover",
+			Handler:    _SharedPromotionManagePlus_CancelPromotionHandover_Handler,
+		},
+		{
+			MethodName: "ListCampaignMovements",
+			Handler:    _SharedPromotionManagePlus_ListCampaignMovements_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

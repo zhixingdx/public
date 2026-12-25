@@ -34,6 +34,7 @@ services:
               - {name: shared-inventory-items, level: menu, service: shared-inventory, title: 库存品查询, parent_id: app-console, root_id: app-console, sort: 301, switch: true}
               - {name: shared-fulfillment, level: menu, service: shared-fulfillment, title: 履约工单, parent_id: app-console, root_id: app-console, path: /admin/fulfillment, sort: 311, switch: true}
               - {name: shared-inventory, level: menu, service: shared-inventory, title: 库存管理, parent_id: app-console, root_id: app-console, path: /admin/inventory, sort: 309, switch: true}
+              - {name: shared-promotion, level: menu, service: shared-promotion, title: 营销优惠, parent_id: app-console, root_id: app-console, path: /admin/promotion, sort: 306, switch: true}
               - {name: shared-catalog-scope, level: menu, service: shared-catalog, title: 本人店铺和原单范围, parent_id: app-console, root_id: app-console, sort: 302, switch: true}
               - {name: shared-catalog, level: menu, service: shared-catalog, title: 商品目录, parent_id: app-console, root_id: app-console, path: /admin/catalog, sort: 303, switch: true}
               - {name: shared-trade, level: menu, service: shared-trade, title: 销售订单, parent_id: app-console, root_id: app-console, path: /admin/trade, sort: 304, switch: true}

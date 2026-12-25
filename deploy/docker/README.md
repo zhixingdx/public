@@ -107,6 +107,8 @@ docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps -
 
 ### 可选购物车
 
+[营销优惠](base/README.md#营销优惠)默认关闭。启用测试服务须提供专属的账号核验证书、目录访问身份和交易入口双向认证。真实交易接入前不开放真实门店营销。
+
 购物车默认关闭，直购和订阅采购无需启用。先按[购物车部署](base/README.md#购物车)接通本项目受控写入的同源账号归档主库，核实真实租户及 IAM、成员服务的来源绑定，准备购物车专用双向证书。普通内网审计写入不能用作账号核验依据。在 `base/.env.local` 填写 `OIPIVOT_CART_ACCOUNTS_ADDR` 并设置 `OIPIVOT_CART_PROFILE=extended`，更新目录与订阅服务后再运行 `./base/start.sh shared-cart`。精简模式不提供购物车。
 
 ### 交易与履约

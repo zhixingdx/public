@@ -31,6 +31,7 @@ const (
 	SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/ResolveCollectionSeller"
 	SharedCatalogManagePlus_ResolveOperatingScope_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOperatingScope"
 	SharedCatalogManagePlus_InspectPromotionTargets_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/InspectPromotionTargets"
+	SharedCatalogManagePlus_CheckCouponVisibility_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/CheckCouponVisibility"
 	SharedCatalogManagePlus_PromotionShopCommand_FullMethodName          = "/api.shared.catalog.SharedCatalogManagePlus/PromotionShopCommand"
 	SharedCatalogManagePlus_ResolveStockSupply_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/ResolveStockSupply"
 	SharedCatalogManagePlus_SetShopEnabled_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
@@ -101,6 +102,8 @@ type SharedCatalogManagePlusClient interface {
 	ResolveOperatingScope(ctx context.Context, in *OperatingScopeRequest, opts ...grpc.CallOption) (*OperatingScopeReply, error)
 	// 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
 	InspectPromotionTargets(ctx context.Context, in *InspectPromotionTargetsRequest, opts ...grpc.CallOption) (*InspectPromotionTargetsReply, error)
+	// 仅供营销服务核实已认证本站成员是否有适用商品。
+	CheckCouponVisibility(ctx context.Context, in *CouponVisibilityRequest, opts ...grpc.CallOption) (*CouponVisibilityReply, error)
 	// 仅限 shared-promotion 核实员工授权后启用营销、登记或处理销方切换
 	PromotionShopCommand(ctx context.Context, in *PromotionShopCommandRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
@@ -299,6 +302,16 @@ func (c *sharedCatalogManagePlusClient) InspectPromotionTargets(ctx context.Cont
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(InspectPromotionTargetsReply)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_InspectPromotionTargets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) CheckCouponVisibility(ctx context.Context, in *CouponVisibilityRequest, opts ...grpc.CallOption) (*CouponVisibilityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CouponVisibilityReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_CheckCouponVisibility_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -751,6 +764,8 @@ type SharedCatalogManagePlusServer interface {
 	ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error)
 	// 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
 	InspectPromotionTargets(context.Context, *InspectPromotionTargetsRequest) (*InspectPromotionTargetsReply, error)
+	// 仅供营销服务核实已认证本站成员是否有适用商品。
+	CheckCouponVisibility(context.Context, *CouponVisibilityRequest) (*CouponVisibilityReply, error)
 	// 仅限 shared-promotion 核实员工授权后启用营销、登记或处理销方切换
 	PromotionShopCommand(context.Context, *PromotionShopCommandRequest) (*CommandResult, error)
 	// 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份
@@ -877,6 +892,9 @@ func (UnimplementedSharedCatalogManagePlusServer) ResolveOperatingScope(context.
 }
 func (UnimplementedSharedCatalogManagePlusServer) InspectPromotionTargets(context.Context, *InspectPromotionTargetsRequest) (*InspectPromotionTargetsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method InspectPromotionTargets not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) CheckCouponVisibility(context.Context, *CouponVisibilityRequest) (*CouponVisibilityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckCouponVisibility not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) PromotionShopCommand(context.Context, *PromotionShopCommandRequest) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method PromotionShopCommand not implemented")
@@ -1220,6 +1238,24 @@ func _SharedCatalogManagePlus_InspectPromotionTargets_Handler(srv interface{}, c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).InspectPromotionTargets(ctx, req.(*InspectPromotionTargetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_CheckCouponVisibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CouponVisibilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).CheckCouponVisibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_CheckCouponVisibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).CheckCouponVisibility(ctx, req.(*CouponVisibilityRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2030,6 +2066,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "InspectPromotionTargets",
 			Handler:    _SharedCatalogManagePlus_InspectPromotionTargets_Handler,
+		},
+		{
+			MethodName: "CheckCouponVisibility",
+			Handler:    _SharedCatalogManagePlus_CheckCouponVisibility_Handler,
 		},
 		{
 			MethodName: "PromotionShopCommand",

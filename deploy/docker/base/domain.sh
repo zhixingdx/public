@@ -1,30 +1,36 @@
-# 启动脚本共用 Compose 解析出的模式，保证命令行环境和 .env.local 的优先级一致。
-configure_tenant_validity() {
-  local base_dir=$1 mode settings purchase pickup cart accounts
-  settings=$("${compose[@]}" config --no-env-resolution --environment)
-  mode=$(sed -n 's/^TENANT_VALIDITY_MODE=//p' <<< "$settings")
-  purchase=$(sed -n 's/^OIPIVOT_SUBSCRIPTION_PURCHASE=//p' <<< "$settings")
-  pickup=$(sed -n 's/^OIPIVOT_PICKUP_FULFILLMENT=//p' <<< "$settings")
-  cart=$(sed -n 's/^OIPIVOT_CART_PROFILE=//p' <<< "$settings")
-  accounts=$(sed -n 's/^OIPIVOT_CART_ACCOUNTS_ADDR=//p' <<< "$settings")
-  export TENANT_VALIDITY_MODE=${mode:-local}
-  case "$cart" in
+verify_account_reader() {
+  local name=$1 profile=$2 accounts=$3
+  case "$profile" in
     "") ;;
     extended)
       if [[ $TENANT_VALIDITY_MODE == disabled ]]; then
-        echo '精简部署不含租期核验，不能启用购物车' >&2
+        echo '精简部署不含租期核验，不能启用业务' >&2
         return 2
       fi
       if [[ ! $accounts =~ ^([A-Za-z0-9._-]+|\[[0-9a-fA-F:]+\]):([0-9]{1,5})$ ]] ||
          (( 10#${BASH_REMATCH[2]} == 0 || 10#${BASH_REMATCH[2]} > 65535 )); then
-        echo '启用购物车须配置 OIPIVOT_CART_ACCOUNTS_ADDR，填写本项目账号归档 mTLS 入口的主机和端口' >&2
+        echo "启用业务须配置 OIPIVOT_${name}_ACCOUNTS_ADDR，填写本项目账号归档 mTLS 入口的主机和端口" >&2
         return 2
       fi
       ;;
-    *) echo 'OIPIVOT_CART_PROFILE 仅支持留空或 extended' >&2; return 2 ;;
+    *) echo "OIPIVOT_${name}_PROFILE 仅支持留空或 extended" >&2; return 2 ;;
   esac
-  export OIPIVOT_CART_PROFILE=$cart
-  export OIPIVOT_CART_ACCOUNTS_ADDR=$accounts
+}
+
+# 启动脚本共用 Compose 解析出的模式，保证命令行环境和 .env.local 的优先级一致。
+configure_tenant_validity() {
+  local base_dir=$1 mode settings purchase pickup name profile accounts
+  settings=$("${compose[@]}" config --no-env-resolution --environment)
+  mode=$(sed -n 's/^TENANT_VALIDITY_MODE=//p' <<< "$settings")
+  purchase=$(sed -n 's/^OIPIVOT_SUBSCRIPTION_PURCHASE=//p' <<< "$settings")
+  pickup=$(sed -n 's/^OIPIVOT_PICKUP_FULFILLMENT=//p' <<< "$settings")
+  export TENANT_VALIDITY_MODE=${mode:-local}
+  for name in CART PROMOTION; do
+    profile=$(sed -n "s/^OIPIVOT_${name}_PROFILE=//p" <<< "$settings")
+    accounts=$(sed -n "s/^OIPIVOT_${name}_ACCOUNTS_ADDR=//p" <<< "$settings")
+    verify_account_reader "$name" "$profile" "$accounts" || return 2
+    export "OIPIVOT_${name}_PROFILE=$profile" "OIPIVOT_${name}_ACCOUNTS_ADDR=$accounts"
+  done
   export OIPIVOT_SUBSCRIPTION_PURCHASE=${purchase:-false}
   case "$OIPIVOT_SUBSCRIPTION_PURCHASE" in
     true)

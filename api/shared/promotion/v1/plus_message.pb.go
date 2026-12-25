@@ -84,23 +84,25 @@ func (x *ListPromotionShopsRequest) GetPageSize() int32 {
 }
 
 type PromotionShop struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	ShopID            string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	Name              string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	AllLocations      bool                   `protobuf:"varint,3,opt,name=allLocations,proto3" json:"allLocations,omitempty"`
-	Enabled           bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Active            bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
-	SellerPartyID     string                 `protobuf:"bytes,6,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
-	SellerName        string                 `protobuf:"bytes,7,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
-	SellerBindingID   string                 `protobuf:"bytes,8,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
-	BindingRevision   int64                  `protobuf:"varint,9,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
-	PartyRevision     int64                  `protobuf:"varint,10,opt,name=partyRevision,proto3" json:"partyRevision,omitempty"`
-	Revision          int64                  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
-	PromotionRevision int64                  `protobuf:"varint,12,opt,name=promotionRevision,proto3" json:"promotionRevision,omitempty"`
-	PendingID         string                 `protobuf:"bytes,13,opt,name=pendingID,proto3" json:"pendingID,omitempty"`
-	ValidUntil        int64                  `protobuf:"varint,14,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	ShopID              string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Name                string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	AllLocations        bool                   `protobuf:"varint,3,opt,name=allLocations,proto3" json:"allLocations,omitempty"`
+	Enabled             bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Active              bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
+	SellerPartyID       string                 `protobuf:"bytes,6,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerName          string                 `protobuf:"bytes,7,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	SellerBindingID     string                 `protobuf:"bytes,8,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	BindingRevision     int64                  `protobuf:"varint,9,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
+	PartyRevision       int64                  `protobuf:"varint,10,opt,name=partyRevision,proto3" json:"partyRevision,omitempty"`
+	Revision            int64                  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
+	PromotionRevision   int64                  `protobuf:"varint,12,opt,name=promotionRevision,proto3" json:"promotionRevision,omitempty"`
+	PendingID           string                 `protobuf:"bytes,13,opt,name=pendingID,proto3" json:"pendingID,omitempty"`
+	ValidUntil          int64                  `protobuf:"varint,14,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	LastBindingID       string                 `protobuf:"bytes,15,opt,name=lastBindingID,proto3" json:"lastBindingID,omitempty"`
+	LastBindingRevision int64                  `protobuf:"varint,16,opt,name=lastBindingRevision,proto3" json:"lastBindingRevision,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *PromotionShop) Reset() {
@@ -227,6 +229,20 @@ func (x *PromotionShop) GetPendingID() string {
 func (x *PromotionShop) GetValidUntil() int64 {
 	if x != nil {
 		return x.ValidUntil
+	}
+	return 0
+}
+
+func (x *PromotionShop) GetLastBindingID() string {
+	if x != nil {
+		return x.LastBindingID
+	}
+	return ""
+}
+
+func (x *PromotionShop) GetLastBindingRevision() int64 {
+	if x != nil {
+		return x.LastBindingRevision
 	}
 	return 0
 }
@@ -2068,6 +2084,3785 @@ func (x *PromotionShopReceipt) GetPendingID() string {
 	return ""
 }
 
+// 只返回面向顾客的条款，不下发其他受众、限额余额和未获准展示的商品主档。
+type CouponTerms struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	CampaignID             string                 `protobuf:"bytes,1,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	VersionID              string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Title                  string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Description            string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	DeliveryMethod         string                 `protobuf:"bytes,5,opt,name=deliveryMethod,proto3" json:"deliveryMethod,omitempty"`
+	Threshold              int64                  `protobuf:"varint,6,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	Amount                 int64                  `protobuf:"varint,7,opt,name=amount,proto3" json:"amount,omitempty"`
+	PayRate                int32                  `protobuf:"varint,8,opt,name=payRate,proto3" json:"payRate,omitempty"`
+	Cap                    int64                  `protobuf:"varint,9,opt,name=cap,proto3" json:"cap,omitempty"`
+	Combinable             bool                   `protobuf:"varint,10,opt,name=combinable,proto3" json:"combinable,omitempty"`
+	StartsAt               int64                  `protobuf:"varint,11,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
+	EndsAt                 int64                  `protobuf:"varint,12,opt,name=endsAt,proto3" json:"endsAt,omitempty"`
+	ClaimEndsAt            int64                  `protobuf:"varint,13,opt,name=claimEndsAt,proto3" json:"claimEndsAt,omitempty"`
+	TimeZone               string                 `protobuf:"bytes,14,opt,name=timeZone,proto3" json:"timeZone,omitempty"`
+	PerMemberLimit         int64                  `protobuf:"varint,15,opt,name=perMemberLimit,proto3" json:"perMemberLimit,omitempty"`
+	Shops                  []*CouponShop          `protobuf:"bytes,16,rep,name=shops,proto3" json:"shops,omitempty"`
+	LimitedIdentity        bool                   `protobuf:"varint,17,opt,name=limitedIdentity,proto3" json:"limitedIdentity,omitempty"`
+	CurrentIdentityAllowed bool                   `protobuf:"varint,18,opt,name=currentIdentityAllowed,proto3" json:"currentIdentityAllowed,omitempty"`
+	TermsHash              string                 `protobuf:"bytes,19,opt,name=termsHash,proto3" json:"termsHash,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *CouponTerms) Reset() {
+	*x = CouponTerms{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponTerms) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponTerms) ProtoMessage() {}
+
+func (x *CouponTerms) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponTerms.ProtoReflect.Descriptor instead.
+func (*CouponTerms) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CouponTerms) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *CouponTerms) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *CouponTerms) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *CouponTerms) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *CouponTerms) GetDeliveryMethod() string {
+	if x != nil {
+		return x.DeliveryMethod
+	}
+	return ""
+}
+
+func (x *CouponTerms) GetThreshold() int64 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetPayRate() int32 {
+	if x != nil {
+		return x.PayRate
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetCap() int64 {
+	if x != nil {
+		return x.Cap
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetCombinable() bool {
+	if x != nil {
+		return x.Combinable
+	}
+	return false
+}
+
+func (x *CouponTerms) GetStartsAt() int64 {
+	if x != nil {
+		return x.StartsAt
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetEndsAt() int64 {
+	if x != nil {
+		return x.EndsAt
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetClaimEndsAt() int64 {
+	if x != nil {
+		return x.ClaimEndsAt
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetTimeZone() string {
+	if x != nil {
+		return x.TimeZone
+	}
+	return ""
+}
+
+func (x *CouponTerms) GetPerMemberLimit() int64 {
+	if x != nil {
+		return x.PerMemberLimit
+	}
+	return 0
+}
+
+func (x *CouponTerms) GetShops() []*CouponShop {
+	if x != nil {
+		return x.Shops
+	}
+	return nil
+}
+
+func (x *CouponTerms) GetLimitedIdentity() bool {
+	if x != nil {
+		return x.LimitedIdentity
+	}
+	return false
+}
+
+func (x *CouponTerms) GetCurrentIdentityAllowed() bool {
+	if x != nil {
+		return x.CurrentIdentityAllowed
+	}
+	return false
+}
+
+func (x *CouponTerms) GetTermsHash() string {
+	if x != nil {
+		return x.TermsHash
+	}
+	return ""
+}
+
+type CouponShop struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	AllProducts   bool                   `protobuf:"varint,3,opt,name=allProducts,proto3" json:"allProducts,omitempty"`
+	Products      int32                  `protobuf:"varint,4,opt,name=products,proto3" json:"products,omitempty"`
+	Skus          int32                  `protobuf:"varint,5,opt,name=skus,proto3" json:"skus,omitempty"`
+	Locations     int32                  `protobuf:"varint,6,opt,name=locations,proto3" json:"locations,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponShop) Reset() {
+	*x = CouponShop{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponShop) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponShop) ProtoMessage() {}
+
+func (x *CouponShop) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponShop.ProtoReflect.Descriptor instead.
+func (*CouponShop) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *CouponShop) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *CouponShop) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CouponShop) GetAllProducts() bool {
+	if x != nil {
+		return x.AllProducts
+	}
+	return false
+}
+
+func (x *CouponShop) GetProducts() int32 {
+	if x != nil {
+		return x.Products
+	}
+	return 0
+}
+
+func (x *CouponShop) GetSkus() int32 {
+	if x != nil {
+		return x.Skus
+	}
+	return 0
+}
+
+func (x *CouponShop) GetLocations() int32 {
+	if x != nil {
+		return x.Locations
+	}
+	return 0
+}
+
+type ClaimableCouponsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Cursor        string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimableCouponsRequest) Reset() {
+	*x = ClaimableCouponsRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimableCouponsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimableCouponsRequest) ProtoMessage() {}
+
+func (x *ClaimableCouponsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimableCouponsRequest.ProtoReflect.Descriptor instead.
+func (*ClaimableCouponsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ClaimableCouponsRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ClaimableCouponsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ClaimableCouponsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+type ClaimableOffer struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Terms    *CouponTerms           `protobuf:"bytes,1,opt,name=terms,proto3" json:"terms,omitempty"`
+	Revision int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 可领取、已达个人限次或名额暂缺。
+	Availability  string `protobuf:"bytes,3,opt,name=availability,proto3" json:"availability,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimableOffer) Reset() {
+	*x = ClaimableOffer{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimableOffer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimableOffer) ProtoMessage() {}
+
+func (x *ClaimableOffer) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimableOffer.ProtoReflect.Descriptor instead.
+func (*ClaimableOffer) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ClaimableOffer) GetTerms() *CouponTerms {
+	if x != nil {
+		return x.Terms
+	}
+	return nil
+}
+
+func (x *ClaimableOffer) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ClaimableOffer) GetAvailability() string {
+	if x != nil {
+		return x.Availability
+	}
+	return ""
+}
+
+type ClaimableCoupons struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ClaimableOffer      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimableCoupons) Reset() {
+	*x = ClaimableCoupons{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimableCoupons) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimableCoupons) ProtoMessage() {}
+
+func (x *ClaimableCoupons) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimableCoupons.ProtoReflect.Descriptor instead.
+func (*ClaimableCoupons) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ClaimableCoupons) GetData() []*ClaimableOffer {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ClaimableCoupons) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type ClaimCouponRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ShopID           string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	CampaignID       string                 `protobuf:"bytes,3,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	VersionID        string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	TermsHash        string                 `protobuf:"bytes,5,opt,name=termsHash,proto3" json:"termsHash,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,6,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ClaimCouponRequest) Reset() {
+	*x = ClaimCouponRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimCouponRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimCouponRequest) ProtoMessage() {}
+
+func (x *ClaimCouponRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimCouponRequest.ProtoReflect.Descriptor instead.
+func (*ClaimCouponRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ClaimCouponRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ClaimCouponRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ClaimCouponRequest) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *ClaimCouponRequest) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *ClaimCouponRequest) GetTermsHash() string {
+	if x != nil {
+		return x.TermsHash
+	}
+	return ""
+}
+
+func (x *ClaimCouponRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+type CouponReceipt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CouponID      string                 `protobuf:"bytes,1,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	CampaignID    string                 `protobuf:"bytes,2,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	VersionID     string                 `protobuf:"bytes,3,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ClaimedAt     int64                  `protobuf:"varint,4,opt,name=claimedAt,proto3" json:"claimedAt,omitempty"`
+	EndsAt        int64                  `protobuf:"varint,5,opt,name=endsAt,proto3" json:"endsAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponReceipt) Reset() {
+	*x = CouponReceipt{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponReceipt) ProtoMessage() {}
+
+func (x *CouponReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponReceipt.ProtoReflect.Descriptor instead.
+func (*CouponReceipt) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *CouponReceipt) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *CouponReceipt) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *CouponReceipt) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *CouponReceipt) GetClaimedAt() int64 {
+	if x != nil {
+		return x.ClaimedAt
+	}
+	return 0
+}
+
+func (x *CouponReceipt) GetEndsAt() int64 {
+	if x != nil {
+		return x.EndsAt
+	}
+	return 0
+}
+
+type MyCouponsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Cursor        string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MyCouponsRequest) Reset() {
+	*x = MyCouponsRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyCouponsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyCouponsRequest) ProtoMessage() {}
+
+func (x *MyCouponsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyCouponsRequest.ProtoReflect.Descriptor instead.
+func (*MyCouponsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *MyCouponsRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *MyCouponsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *MyCouponsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+type MyCoupon struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CouponID   string                 `protobuf:"bytes,1,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	ShopID     string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Terms      *CouponTerms           `protobuf:"bytes,3,opt,name=terms,proto3" json:"terms,omitempty"`
+	ClaimedAt  int64                  `protobuf:"varint,4,opt,name=claimedAt,proto3" json:"claimedAt,omitempty"`
+	Generation int64                  `protobuf:"varint,5,opt,name=generation,proto3" json:"generation,omitempty"`
+	// upcoming、ready、held、redeemed 或 expired。
+	State         string `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MyCoupon) Reset() {
+	*x = MyCoupon{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyCoupon) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyCoupon) ProtoMessage() {}
+
+func (x *MyCoupon) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyCoupon.ProtoReflect.Descriptor instead.
+func (*MyCoupon) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *MyCoupon) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *MyCoupon) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *MyCoupon) GetTerms() *CouponTerms {
+	if x != nil {
+		return x.Terms
+	}
+	return nil
+}
+
+func (x *MyCoupon) GetClaimedAt() int64 {
+	if x != nil {
+		return x.ClaimedAt
+	}
+	return 0
+}
+
+func (x *MyCoupon) GetGeneration() int64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
+func (x *MyCoupon) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+type MyCoupons struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*MyCoupon            `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MyCoupons) Reset() {
+	*x = MyCoupons{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyCoupons) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyCoupons) ProtoMessage() {}
+
+func (x *MyCoupons) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyCoupons.ProtoReflect.Descriptor instead.
+func (*MyCoupons) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *MyCoupons) GetData() []*MyCoupon {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *MyCoupons) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+// 员工查证仅取该活动原券和保障情况，不返回成员资料或凭据。
+type ListCampaignCouponsRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CampaignID string                 `protobuf:"bytes,1,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	CouponID   string                 `protobuf:"bytes,2,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	PageSize   int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Cursor     string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	// 仅可在查一张原券并有找回权限时提供，用于核对当前恢复的同号账号。
+	OriginalMemberID string `protobuf:"bytes,5,opt,name=originalMemberID,proto3" json:"originalMemberID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListCampaignCouponsRequest) Reset() {
+	*x = ListCampaignCouponsRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCampaignCouponsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCampaignCouponsRequest) ProtoMessage() {}
+
+func (x *ListCampaignCouponsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCampaignCouponsRequest.ProtoReflect.Descriptor instead.
+func (*ListCampaignCouponsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ListCampaignCouponsRequest) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *ListCampaignCouponsRequest) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *ListCampaignCouponsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListCampaignCouponsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListCampaignCouponsRequest) GetOriginalMemberID() string {
+	if x != nil {
+		return x.OriginalMemberID
+	}
+	return ""
+}
+
+type CampaignCoupon struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CouponID   string                 `protobuf:"bytes,1,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	VersionID  string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ShopID     string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ClaimedAt  int64                  `protobuf:"varint,4,opt,name=claimedAt,proto3" json:"claimedAt,omitempty"`
+	EndsAt     int64                  `protobuf:"varint,5,opt,name=endsAt,proto3" json:"endsAt,omitempty"`
+	State      string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	Guarantee  int64                  `protobuf:"varint,7,opt,name=guarantee,proto3" json:"guarantee,omitempty"`
+	Retained   int64                  `protobuf:"varint,8,opt,name=retained,proto3" json:"retained,omitempty"`
+	Generation int64                  `protobuf:"varint,9,opt,name=generation,proto3" json:"generation,omitempty"`
+	// 绑定核验员工、原券及当次恢复的账号，不披露历史注销次数。
+	RecoveryRef   string `protobuf:"bytes,10,opt,name=recoveryRef,proto3" json:"recoveryRef,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CampaignCoupon) Reset() {
+	*x = CampaignCoupon{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CampaignCoupon) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CampaignCoupon) ProtoMessage() {}
+
+func (x *CampaignCoupon) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CampaignCoupon.ProtoReflect.Descriptor instead.
+func (*CampaignCoupon) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *CampaignCoupon) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *CampaignCoupon) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *CampaignCoupon) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *CampaignCoupon) GetClaimedAt() int64 {
+	if x != nil {
+		return x.ClaimedAt
+	}
+	return 0
+}
+
+func (x *CampaignCoupon) GetEndsAt() int64 {
+	if x != nil {
+		return x.EndsAt
+	}
+	return 0
+}
+
+func (x *CampaignCoupon) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *CampaignCoupon) GetGuarantee() int64 {
+	if x != nil {
+		return x.Guarantee
+	}
+	return 0
+}
+
+func (x *CampaignCoupon) GetRetained() int64 {
+	if x != nil {
+		return x.Retained
+	}
+	return 0
+}
+
+func (x *CampaignCoupon) GetGeneration() int64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
+func (x *CampaignCoupon) GetRecoveryRef() string {
+	if x != nil {
+		return x.RecoveryRef
+	}
+	return ""
+}
+
+type CampaignCoupons struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CampaignCoupon      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CampaignCoupons) Reset() {
+	*x = CampaignCoupons{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CampaignCoupons) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CampaignCoupons) ProtoMessage() {}
+
+func (x *CampaignCoupons) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CampaignCoupons.ProtoReflect.Descriptor instead.
+func (*CampaignCoupons) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *CampaignCoupons) GetData() []*CampaignCoupon {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CampaignCoupons) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type RecoverCouponRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CommandID  string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	CampaignID string                 `protobuf:"bytes,2,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	CouponID   string                 `protobuf:"bytes,3,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	// 仅可核实同一成员账号，禁止指定新受让账号。
+	OriginalMemberID   string `protobuf:"bytes,4,opt,name=originalMemberID,proto3" json:"originalMemberID,omitempty"`
+	EvidenceRef        string `protobuf:"bytes,5,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	ExpectedGeneration int64  `protobuf:"varint,6,opt,name=expectedGeneration,proto3" json:"expectedGeneration,omitempty"`
+	VerifiedSameOwner  bool   `protobuf:"varint,7,opt,name=verifiedSameOwner,proto3" json:"verifiedSameOwner,omitempty"`
+	RecoveryRef        string `protobuf:"bytes,8,opt,name=recoveryRef,proto3" json:"recoveryRef,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RecoverCouponRequest) Reset() {
+	*x = RecoverCouponRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecoverCouponRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecoverCouponRequest) ProtoMessage() {}
+
+func (x *RecoverCouponRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecoverCouponRequest.ProtoReflect.Descriptor instead.
+func (*RecoverCouponRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *RecoverCouponRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *RecoverCouponRequest) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *RecoverCouponRequest) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *RecoverCouponRequest) GetOriginalMemberID() string {
+	if x != nil {
+		return x.OriginalMemberID
+	}
+	return ""
+}
+
+func (x *RecoverCouponRequest) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *RecoverCouponRequest) GetExpectedGeneration() int64 {
+	if x != nil {
+		return x.ExpectedGeneration
+	}
+	return 0
+}
+
+func (x *RecoverCouponRequest) GetVerifiedSameOwner() bool {
+	if x != nil {
+		return x.VerifiedSameOwner
+	}
+	return false
+}
+
+func (x *RecoverCouponRequest) GetRecoveryRef() string {
+	if x != nil {
+		return x.RecoveryRef
+	}
+	return ""
+}
+
+// 以下消息只在交易中心持有专属 mTLS 工作负载身份时使用。金额为人民币分，截止均不含该秒。
+type EvaluateRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Project           string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Realm             string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	SellerTenantID    string                 `protobuf:"bytes,3,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID            string                 `protobuf:"bytes,4,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SellerPartyID     string                 `protobuf:"bytes,5,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	PartyRevision     int64                  `protobuf:"varint,6,opt,name=partyRevision,proto3" json:"partyRevision,omitempty"`
+	SellerBindingID   string                 `protobuf:"bytes,7,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	BindingRevision   int64                  `protobuf:"varint,8,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
+	PromotionRevision int64                  `protobuf:"varint,9,opt,name=promotionRevision,proto3" json:"promotionRevision,omitempty"`
+	// 本站成员为 member。跨单位采购为 staff，按 buyerTenantID 汇总限次，buyerID 记录原经办。
+	BuyerType      string         `protobuf:"bytes,10,opt,name=buyerType,proto3" json:"buyerType,omitempty"`
+	BuyerTenantID  string         `protobuf:"bytes,11,opt,name=buyerTenantID,proto3" json:"buyerTenantID,omitempty"`
+	BuyerID        string         `protobuf:"bytes,12,opt,name=buyerID,proto3" json:"buyerID,omitempty"`
+	IdentityCode   string         `protobuf:"bytes,13,opt,name=identityCode,proto3" json:"identityCode,omitempty"`
+	DeliveryMethod string         `protobuf:"bytes,14,opt,name=deliveryMethod,proto3" json:"deliveryMethod,omitempty"`
+	LocationID     string         `protobuf:"bytes,15,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	Currency       string         `protobuf:"bytes,16,opt,name=currency,proto3" json:"currency,omitempty"`
+	Lines          []*PricingLine `protobuf:"bytes,17,rep,name=lines,proto3" json:"lines,omitempty"`
+	// 费用只计应付，不计门槛或参与分摊。
+	FeeAmount  int64 `protobuf:"varint,18,opt,name=feeAmount,proto3" json:"feeAmount,omitempty"`
+	QuoteUntil int64 `protobuf:"varint,19,opt,name=quoteUntil,proto3" json:"quoteUntil,omitempty"`
+	// recommend 推荐最优组合，none 不用券，select 仅限指定原券与使用代次。
+	CouponMode       string `protobuf:"bytes,20,opt,name=couponMode,proto3" json:"couponMode,omitempty"`
+	CouponID         string `protobuf:"bytes,21,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	CouponGeneration int64  `protobuf:"varint,22,opt,name=couponGeneration,proto3" json:"couponGeneration,omitempty"`
+	Algorithm        string `protobuf:"bytes,23,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *EvaluateRequest) Reset() {
+	*x = EvaluateRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluateRequest) ProtoMessage() {}
+
+func (x *EvaluateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluateRequest.ProtoReflect.Descriptor instead.
+func (*EvaluateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *EvaluateRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetPartyRevision() int64 {
+	if x != nil {
+		return x.PartyRevision
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetBindingRevision() int64 {
+	if x != nil {
+		return x.BindingRevision
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetPromotionRevision() int64 {
+	if x != nil {
+		return x.PromotionRevision
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetBuyerType() string {
+	if x != nil {
+		return x.BuyerType
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetBuyerTenantID() string {
+	if x != nil {
+		return x.BuyerTenantID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetBuyerID() string {
+	if x != nil {
+		return x.BuyerID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetIdentityCode() string {
+	if x != nil {
+		return x.IdentityCode
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetDeliveryMethod() string {
+	if x != nil {
+		return x.DeliveryMethod
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetLines() []*PricingLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *EvaluateRequest) GetFeeAmount() int64 {
+	if x != nil {
+		return x.FeeAmount
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetQuoteUntil() int64 {
+	if x != nil {
+		return x.QuoteUntil
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetCouponMode() string {
+	if x != nil {
+		return x.CouponMode
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetCouponGeneration() int64 {
+	if x != nil {
+		return x.CouponGeneration
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+// 交易先按相同条件归并。同店、同网点、同交付方式下每条上架记录只出现一次，按 listingID 升序。
+type PricingLine struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	LineNo           int32                  `protobuf:"varint,1,opt,name=lineNo,proto3" json:"lineNo,omitempty"`
+	ListingID        string                 `protobuf:"bytes,2,opt,name=listingID,proto3" json:"listingID,omitempty"`
+	ProductID        string                 `protobuf:"bytes,3,opt,name=productID,proto3" json:"productID,omitempty"`
+	ProductVersionID string                 `protobuf:"bytes,4,opt,name=productVersionID,proto3" json:"productVersionID,omitempty"`
+	SkuID            string                 `protobuf:"bytes,5,opt,name=skuID,proto3" json:"skuID,omitempty"`
+	OfferRevision    string                 `protobuf:"bytes,6,opt,name=offerRevision,proto3" json:"offerRevision,omitempty"`
+	UnitAmount       int64                  `protobuf:"varint,7,opt,name=unitAmount,proto3" json:"unitAmount,omitempty"`
+	Quantity         int32                  `protobuf:"varint,8,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *PricingLine) Reset() {
+	*x = PricingLine{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PricingLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PricingLine) ProtoMessage() {}
+
+func (x *PricingLine) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PricingLine.ProtoReflect.Descriptor instead.
+func (*PricingLine) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *PricingLine) GetLineNo() int32 {
+	if x != nil {
+		return x.LineNo
+	}
+	return 0
+}
+
+func (x *PricingLine) GetListingID() string {
+	if x != nil {
+		return x.ListingID
+	}
+	return ""
+}
+
+func (x *PricingLine) GetProductID() string {
+	if x != nil {
+		return x.ProductID
+	}
+	return ""
+}
+
+func (x *PricingLine) GetProductVersionID() string {
+	if x != nil {
+		return x.ProductVersionID
+	}
+	return ""
+}
+
+func (x *PricingLine) GetSkuID() string {
+	if x != nil {
+		return x.SkuID
+	}
+	return ""
+}
+
+func (x *PricingLine) GetOfferRevision() string {
+	if x != nil {
+		return x.OfferRevision
+	}
+	return ""
+}
+
+func (x *PricingLine) GetUnitAmount() int64 {
+	if x != nil {
+		return x.UnitAmount
+	}
+	return 0
+}
+
+func (x *PricingLine) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+type EvaluatedLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LineNo        int32                  `protobuf:"varint,1,opt,name=lineNo,proto3" json:"lineNo,omitempty"`
+	Basis         int64                  `protobuf:"varint,2,opt,name=basis,proto3" json:"basis,omitempty"`
+	Reduction     int64                  `protobuf:"varint,3,opt,name=reduction,proto3" json:"reduction,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluatedLine) Reset() {
+	*x = EvaluatedLine{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluatedLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluatedLine) ProtoMessage() {}
+
+func (x *EvaluatedLine) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluatedLine.ProtoReflect.Descriptor instead.
+func (*EvaluatedLine) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *EvaluatedLine) GetLineNo() int32 {
+	if x != nil {
+		return x.LineNo
+	}
+	return 0
+}
+
+func (x *EvaluatedLine) GetBasis() int64 {
+	if x != nil {
+		return x.Basis
+	}
+	return 0
+}
+
+func (x *EvaluatedLine) GetReduction() int64 {
+	if x != nil {
+		return x.Reduction
+	}
+	return 0
+}
+
+// 交易须按算法版独立复算分摊。折让仅由本次成交销方承担。
+type EvaluatedAllowance struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Trigger          string                 `protobuf:"bytes,1,opt,name=trigger,proto3" json:"trigger,omitempty"`
+	CampaignID       string                 `protobuf:"bytes,2,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	VersionID        string                 `protobuf:"bytes,3,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	TermsHash        string                 `protobuf:"bytes,4,opt,name=termsHash,proto3" json:"termsHash,omitempty"`
+	Title            string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
+	CouponID         string                 `protobuf:"bytes,6,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	CouponGeneration int64                  `protobuf:"varint,7,opt,name=couponGeneration,proto3" json:"couponGeneration,omitempty"`
+	Threshold        int64                  `protobuf:"varint,8,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	FixedAmount      int64                  `protobuf:"varint,9,opt,name=fixedAmount,proto3" json:"fixedAmount,omitempty"`
+	PayRate          int32                  `protobuf:"varint,10,opt,name=payRate,proto3" json:"payRate,omitempty"`
+	Cap              int64                  `protobuf:"varint,11,opt,name=cap,proto3" json:"cap,omitempty"`
+	Basis            int64                  `protobuf:"varint,12,opt,name=basis,proto3" json:"basis,omitempty"`
+	Reduction        int64                  `protobuf:"varint,13,opt,name=reduction,proto3" json:"reduction,omitempty"`
+	Lines            []*EvaluatedLine       `protobuf:"bytes,14,rep,name=lines,proto3" json:"lines,omitempty"`
+	EndsAt           int64                  `protobuf:"varint,15,opt,name=endsAt,proto3" json:"endsAt,omitempty"`
+	SellerPartyID    string                 `protobuf:"bytes,16,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	Combinable       bool                   `protobuf:"varint,17,opt,name=combinable,proto3" json:"combinable,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *EvaluatedAllowance) Reset() {
+	*x = EvaluatedAllowance{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluatedAllowance) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluatedAllowance) ProtoMessage() {}
+
+func (x *EvaluatedAllowance) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluatedAllowance.ProtoReflect.Descriptor instead.
+func (*EvaluatedAllowance) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *EvaluatedAllowance) GetTrigger() string {
+	if x != nil {
+		return x.Trigger
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetTermsHash() string {
+	if x != nil {
+		return x.TermsHash
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetCouponGeneration() int64 {
+	if x != nil {
+		return x.CouponGeneration
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetThreshold() int64 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetFixedAmount() int64 {
+	if x != nil {
+		return x.FixedAmount
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetPayRate() int32 {
+	if x != nil {
+		return x.PayRate
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetCap() int64 {
+	if x != nil {
+		return x.Cap
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetBasis() int64 {
+	if x != nil {
+		return x.Basis
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetReduction() int64 {
+	if x != nil {
+		return x.Reduction
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetLines() []*EvaluatedLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *EvaluatedAllowance) GetEndsAt() int64 {
+	if x != nil {
+		return x.EndsAt
+	}
+	return 0
+}
+
+func (x *EvaluatedAllowance) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *EvaluatedAllowance) GetCombinable() bool {
+	if x != nil {
+		return x.Combinable
+	}
+	return false
+}
+
+type CouponOption struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CouponID   string                 `protobuf:"bytes,1,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	Generation int64                  `protobuf:"varint,2,opt,name=generation,proto3" json:"generation,omitempty"`
+	Title      string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	EndsAt     int64                  `protobuf:"varint,4,opt,name=endsAt,proto3" json:"endsAt,omitempty"`
+	// 不可用时说明条件，不回显其他账号或其他店的券。
+	UnavailableReason   string `protobuf:"bytes,5,opt,name=unavailableReason,proto3" json:"unavailableReason,omitempty"`
+	AutomaticCampaignID string `protobuf:"bytes,6,opt,name=automaticCampaignID,proto3" json:"automaticCampaignID,omitempty"`
+	TotalReduction      int64  `protobuf:"varint,7,opt,name=totalReduction,proto3" json:"totalReduction,omitempty"`
+	PayableAmount       int64  `protobuf:"varint,8,opt,name=payableAmount,proto3" json:"payableAmount,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *CouponOption) Reset() {
+	*x = CouponOption{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponOption) ProtoMessage() {}
+
+func (x *CouponOption) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponOption.ProtoReflect.Descriptor instead.
+func (*CouponOption) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *CouponOption) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *CouponOption) GetGeneration() int64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
+func (x *CouponOption) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *CouponOption) GetEndsAt() int64 {
+	if x != nil {
+		return x.EndsAt
+	}
+	return 0
+}
+
+func (x *CouponOption) GetUnavailableReason() string {
+	if x != nil {
+		return x.UnavailableReason
+	}
+	return ""
+}
+
+func (x *CouponOption) GetAutomaticCampaignID() string {
+	if x != nil {
+		return x.AutomaticCampaignID
+	}
+	return ""
+}
+
+func (x *CouponOption) GetTotalReduction() int64 {
+	if x != nil {
+		return x.TotalReduction
+	}
+	return 0
+}
+
+func (x *CouponOption) GetPayableAmount() int64 {
+	if x != nil {
+		return x.PayableAmount
+	}
+	return 0
+}
+
+type PromotionDecision struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Algorithm      string                 `protobuf:"bytes,1,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	GoodsAmount    int64                  `protobuf:"varint,2,opt,name=goodsAmount,proto3" json:"goodsAmount,omitempty"`
+	FeeAmount      int64                  `protobuf:"varint,3,opt,name=feeAmount,proto3" json:"feeAmount,omitempty"`
+	TotalReduction int64                  `protobuf:"varint,4,opt,name=totalReduction,proto3" json:"totalReduction,omitempty"`
+	PayableAmount  int64                  `protobuf:"varint,5,opt,name=payableAmount,proto3" json:"payableAmount,omitempty"`
+	Allowances     []*EvaluatedAllowance  `protobuf:"bytes,6,rep,name=allowances,proto3" json:"allowances,omitempty"`
+	ValidUntil     int64                  `protobuf:"varint,7,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PromotionDecision) Reset() {
+	*x = PromotionDecision{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionDecision) ProtoMessage() {}
+
+func (x *PromotionDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionDecision.ProtoReflect.Descriptor instead.
+func (*PromotionDecision) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *PromotionDecision) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *PromotionDecision) GetGoodsAmount() int64 {
+	if x != nil {
+		return x.GoodsAmount
+	}
+	return 0
+}
+
+func (x *PromotionDecision) GetFeeAmount() int64 {
+	if x != nil {
+		return x.FeeAmount
+	}
+	return 0
+}
+
+func (x *PromotionDecision) GetTotalReduction() int64 {
+	if x != nil {
+		return x.TotalReduction
+	}
+	return 0
+}
+
+func (x *PromotionDecision) GetPayableAmount() int64 {
+	if x != nil {
+		return x.PayableAmount
+	}
+	return 0
+}
+
+func (x *PromotionDecision) GetAllowances() []*EvaluatedAllowance {
+	if x != nil {
+		return x.Allowances
+	}
+	return nil
+}
+
+func (x *PromotionDecision) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+type Evaluation struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 指定券不可用时不产生决策或摘要，须重选。
+	Decision             *PromotionDecision `protobuf:"bytes,1,opt,name=decision,proto3" json:"decision,omitempty"`
+	DecisionHash         string             `protobuf:"bytes,2,opt,name=decisionHash,proto3" json:"decisionHash,omitempty"`
+	EvaluatedAt          int64              `protobuf:"varint,3,opt,name=evaluatedAt,proto3" json:"evaluatedAt,omitempty"`
+	WithoutCouponPayable int64              `protobuf:"varint,4,opt,name=withoutCouponPayable,proto3" json:"withoutCouponPayable,omitempty"`
+	Options              []*CouponOption    `protobuf:"bytes,5,rep,name=options,proto3" json:"options,omitempty"`
+	UnavailableReason    string             `protobuf:"bytes,6,opt,name=unavailableReason,proto3" json:"unavailableReason,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *Evaluation) Reset() {
+	*x = Evaluation{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Evaluation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Evaluation) ProtoMessage() {}
+
+func (x *Evaluation) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Evaluation.ProtoReflect.Descriptor instead.
+func (*Evaluation) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *Evaluation) GetDecision() *PromotionDecision {
+	if x != nil {
+		return x.Decision
+	}
+	return nil
+}
+
+func (x *Evaluation) GetDecisionHash() string {
+	if x != nil {
+		return x.DecisionHash
+	}
+	return ""
+}
+
+func (x *Evaluation) GetEvaluatedAt() int64 {
+	if x != nil {
+		return x.EvaluatedAt
+	}
+	return 0
+}
+
+func (x *Evaluation) GetWithoutCouponPayable() int64 {
+	if x != nil {
+		return x.WithoutCouponPayable
+	}
+	return 0
+}
+
+func (x *Evaluation) GetOptions() []*CouponOption {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+func (x *Evaluation) GetUnavailableReason() string {
+	if x != nil {
+		return x.UnavailableReason
+	}
+	return ""
+}
+
+// 交易和营销共用原预留号。decisionHash 绑定首次确认的买方、销方、计价行和应付结果。
+type PromotionOrigin struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Project        string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Realm          string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	SellerTenantID string                 `protobuf:"bytes,3,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,4,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	OrderID        string                 `protobuf:"bytes,5,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ReserveID      string                 `protobuf:"bytes,6,opt,name=reserveID,proto3" json:"reserveID,omitempty"`
+	DecisionHash   string                 `protobuf:"bytes,7,opt,name=decisionHash,proto3" json:"decisionHash,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PromotionOrigin) Reset() {
+	*x = PromotionOrigin{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionOrigin) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionOrigin) ProtoMessage() {}
+
+func (x *PromotionOrigin) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionOrigin.ProtoReflect.Descriptor instead.
+func (*PromotionOrigin) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *PromotionOrigin) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *PromotionOrigin) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *PromotionOrigin) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *PromotionOrigin) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *PromotionOrigin) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *PromotionOrigin) GetReserveID() string {
+	if x != nil {
+		return x.ReserveID
+	}
+	return ""
+}
+
+func (x *PromotionOrigin) GetDecisionHash() string {
+	if x != nil {
+		return x.DecisionHash
+	}
+	return ""
+}
+
+type ReserveRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Origin          *PromotionOrigin       `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	CommandID       string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Pricing         *EvaluateRequest       `protobuf:"bytes,3,opt,name=pricing,proto3" json:"pricing,omitempty"`
+	ExpectedPayable int64                  `protobuf:"varint,4,opt,name=expectedPayable,proto3" json:"expectedPayable,omitempty"`
+	// 最迟允许的付款截止，包含就绪等待余量。免付时为零。越过该点仍须保留占用直到交易查明原单。
+	CoverUntil    int64 `protobuf:"varint,5,opt,name=coverUntil,proto3" json:"coverUntil,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveRequest) Reset() {
+	*x = ReserveRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveRequest) ProtoMessage() {}
+
+func (x *ReserveRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveRequest.ProtoReflect.Descriptor instead.
+func (*ReserveRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *ReserveRequest) GetOrigin() *PromotionOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *ReserveRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReserveRequest) GetPricing() *EvaluateRequest {
+	if x != nil {
+		return x.Pricing
+	}
+	return nil
+}
+
+func (x *ReserveRequest) GetExpectedPayable() int64 {
+	if x != nil {
+		return x.ExpectedPayable
+	}
+	return 0
+}
+
+func (x *ReserveRequest) GetCoverUntil() int64 {
+	if x != nil {
+		return x.CoverUntil
+	}
+	return 0
+}
+
+// 交易已采纳的唯一实收或免付依据。支付成功必须早于实际截止，免付不带付款时钟。
+type PromotionAcceptance struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	FactID        string                 `protobuf:"bytes,2,opt,name=factID,proto3" json:"factID,omitempty"`
+	Amount        int64                  `protobuf:"varint,3,opt,name=amount,proto3" json:"amount,omitempty"`
+	OccurredAt    int64                  `protobuf:"varint,4,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
+	PayableFrom   int64                  `protobuf:"varint,5,opt,name=payableFrom,proto3" json:"payableFrom,omitempty"`
+	PayUntil      int64                  `protobuf:"varint,6,opt,name=payUntil,proto3" json:"payUntil,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PromotionAcceptance) Reset() {
+	*x = PromotionAcceptance{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionAcceptance) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionAcceptance) ProtoMessage() {}
+
+func (x *PromotionAcceptance) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionAcceptance.ProtoReflect.Descriptor instead.
+func (*PromotionAcceptance) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *PromotionAcceptance) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *PromotionAcceptance) GetFactID() string {
+	if x != nil {
+		return x.FactID
+	}
+	return ""
+}
+
+func (x *PromotionAcceptance) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *PromotionAcceptance) GetOccurredAt() int64 {
+	if x != nil {
+		return x.OccurredAt
+	}
+	return 0
+}
+
+func (x *PromotionAcceptance) GetPayableFrom() int64 {
+	if x != nil {
+		return x.PayableFrom
+	}
+	return 0
+}
+
+func (x *PromotionAcceptance) GetPayUntil() int64 {
+	if x != nil {
+		return x.PayUntil
+	}
+	return 0
+}
+
+type CommitRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Origin           *PromotionOrigin       `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ReservationID    string                 `protobuf:"bytes,3,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Acceptance       *PromotionAcceptance   `protobuf:"bytes,5,opt,name=acceptance,proto3" json:"acceptance,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CommitRequest) Reset() {
+	*x = CommitRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitRequest) ProtoMessage() {}
+
+func (x *CommitRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitRequest.ProtoReflect.Descriptor instead.
+func (*CommitRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *CommitRequest) GetOrigin() *PromotionOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *CommitRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetReservationID() string {
+	if x != nil {
+		return x.ReservationID
+	}
+	return ""
+}
+
+func (x *CommitRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *CommitRequest) GetAcceptance() *PromotionAcceptance {
+	if x != nil {
+		return x.Acceptance
+	}
+	return nil
+}
+
+// 交易已正式决定全部份额销退，按原收款核实全部原款退清或免付无应退。
+// 补偿、少退、仅部分商品退回及额外费用不得构造此证明。
+type PromotionReversal struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	ReversalID        string                 `protobuf:"bytes,1,opt,name=reversalID,proto3" json:"reversalID,omitempty"`
+	ReversalRevision  int64                  `protobuf:"varint,2,opt,name=reversalRevision,proto3" json:"reversalRevision,omitempty"`
+	AllSalesReversed  bool                   `protobuf:"varint,3,opt,name=allSalesReversed,proto3" json:"allSalesReversed,omitempty"`
+	VerifiedPrincipal int64                  `protobuf:"varint,4,opt,name=verifiedPrincipal,proto3" json:"verifiedPrincipal,omitempty"`
+	NoOutstanding     bool                   `protobuf:"varint,5,opt,name=noOutstanding,proto3" json:"noOutstanding,omitempty"`
+	EvidenceID        string                 `protobuf:"bytes,6,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
+	VerifiedAt        int64                  `protobuf:"varint,7,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *PromotionReversal) Reset() {
+	*x = PromotionReversal{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionReversal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionReversal) ProtoMessage() {}
+
+func (x *PromotionReversal) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionReversal.ProtoReflect.Descriptor instead.
+func (*PromotionReversal) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *PromotionReversal) GetReversalID() string {
+	if x != nil {
+		return x.ReversalID
+	}
+	return ""
+}
+
+func (x *PromotionReversal) GetReversalRevision() int64 {
+	if x != nil {
+		return x.ReversalRevision
+	}
+	return 0
+}
+
+func (x *PromotionReversal) GetAllSalesReversed() bool {
+	if x != nil {
+		return x.AllSalesReversed
+	}
+	return false
+}
+
+func (x *PromotionReversal) GetVerifiedPrincipal() int64 {
+	if x != nil {
+		return x.VerifiedPrincipal
+	}
+	return 0
+}
+
+func (x *PromotionReversal) GetNoOutstanding() bool {
+	if x != nil {
+		return x.NoOutstanding
+	}
+	return false
+}
+
+func (x *PromotionReversal) GetEvidenceID() string {
+	if x != nil {
+		return x.EvidenceID
+	}
+	return ""
+}
+
+func (x *PromotionReversal) GetVerifiedAt() int64 {
+	if x != nil {
+		return x.VerifiedAt
+	}
+	return 0
+}
+
+type ReleaseRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Origin    *PromotionOrigin       `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	CommandID string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	// unopened、closed_unpaid、sealed 或 reversed。须有交易本地不可逆决定，禁止用超时或查无单解锁。
+	Reason           string               `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	DecisionID       string               `protobuf:"bytes,4,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	DecisionRevision int64                `protobuf:"varint,5,opt,name=decisionRevision,proto3" json:"decisionRevision,omitempty"`
+	Terminal         bool                 `protobuf:"varint,6,opt,name=terminal,proto3" json:"terminal,omitempty"`
+	Acceptance       *PromotionAcceptance `protobuf:"bytes,7,opt,name=acceptance,proto3" json:"acceptance,omitempty"`
+	Reversal         *PromotionReversal   `protobuf:"bytes,8,opt,name=reversal,proto3" json:"reversal,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReleaseRequest) Reset() {
+	*x = ReleaseRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleaseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleaseRequest) ProtoMessage() {}
+
+func (x *ReleaseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleaseRequest.ProtoReflect.Descriptor instead.
+func (*ReleaseRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ReleaseRequest) GetOrigin() *PromotionOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *ReleaseRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *ReleaseRequest) GetDecisionRevision() int64 {
+	if x != nil {
+		return x.DecisionRevision
+	}
+	return 0
+}
+
+func (x *ReleaseRequest) GetTerminal() bool {
+	if x != nil {
+		return x.Terminal
+	}
+	return false
+}
+
+func (x *ReleaseRequest) GetAcceptance() *PromotionAcceptance {
+	if x != nil {
+		return x.Acceptance
+	}
+	return nil
+}
+
+func (x *ReleaseRequest) GetReversal() *PromotionReversal {
+	if x != nil {
+		return x.Reversal
+	}
+	return nil
+}
+
+type RestoreRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Origin           *PromotionOrigin       `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ReservationID    string                 `protobuf:"bytes,3,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	CommitID         string                 `protobuf:"bytes,5,opt,name=commitID,proto3" json:"commitID,omitempty"`
+	Acceptance       *PromotionAcceptance   `protobuf:"bytes,6,opt,name=acceptance,proto3" json:"acceptance,omitempty"`
+	Reversal         *PromotionReversal     `protobuf:"bytes,7,opt,name=reversal,proto3" json:"reversal,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RestoreRequest) Reset() {
+	*x = RestoreRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreRequest) ProtoMessage() {}
+
+func (x *RestoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreRequest.ProtoReflect.Descriptor instead.
+func (*RestoreRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *RestoreRequest) GetOrigin() *PromotionOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *RestoreRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *RestoreRequest) GetReservationID() string {
+	if x != nil {
+		return x.ReservationID
+	}
+	return ""
+}
+
+func (x *RestoreRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *RestoreRequest) GetCommitID() string {
+	if x != nil {
+		return x.CommitID
+	}
+	return ""
+}
+
+func (x *RestoreRequest) GetAcceptance() *PromotionAcceptance {
+	if x != nil {
+		return x.Acceptance
+	}
+	return nil
+}
+
+func (x *RestoreRequest) GetReversal() *PromotionReversal {
+	if x != nil {
+		return x.Reversal
+	}
+	return nil
+}
+
+type PromotionReservation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        *PromotionOrigin       `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	ReservationID string                 `protobuf:"bytes,2,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
+	// held、rejected、released、committed 或 restored。未查到返回 NOT_FOUND，不代表未发送。
+	State             string               `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Revision          int64                `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	Payable           int64                `protobuf:"varint,5,opt,name=payable,proto3" json:"payable,omitempty"`
+	CoverUntil        int64                `protobuf:"varint,6,opt,name=coverUntil,proto3" json:"coverUntil,omitempty"`
+	ReservedAt        int64                `protobuf:"varint,7,opt,name=reservedAt,proto3" json:"reservedAt,omitempty"`
+	NeedsVerification bool                 `protobuf:"varint,8,opt,name=needsVerification,proto3" json:"needsVerification,omitempty"`
+	CommitID          string               `protobuf:"bytes,9,opt,name=commitID,proto3" json:"commitID,omitempty"`
+	ReversalID        string               `protobuf:"bytes,10,opt,name=reversalID,proto3" json:"reversalID,omitempty"`
+	ReleaseID         string               `protobuf:"bytes,11,opt,name=releaseID,proto3" json:"releaseID,omitempty"`
+	Rejection         string               `protobuf:"bytes,12,opt,name=rejection,proto3" json:"rejection,omitempty"`
+	Items             []*ReservedAllowance `protobuf:"bytes,13,rep,name=items,proto3" json:"items,omitempty"`
+	Actions           []*PromotionAction   `protobuf:"bytes,14,rep,name=actions,proto3" json:"actions,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *PromotionReservation) Reset() {
+	*x = PromotionReservation{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionReservation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionReservation) ProtoMessage() {}
+
+func (x *PromotionReservation) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionReservation.ProtoReflect.Descriptor instead.
+func (*PromotionReservation) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *PromotionReservation) GetOrigin() *PromotionOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *PromotionReservation) GetReservationID() string {
+	if x != nil {
+		return x.ReservationID
+	}
+	return ""
+}
+
+func (x *PromotionReservation) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PromotionReservation) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *PromotionReservation) GetPayable() int64 {
+	if x != nil {
+		return x.Payable
+	}
+	return 0
+}
+
+func (x *PromotionReservation) GetCoverUntil() int64 {
+	if x != nil {
+		return x.CoverUntil
+	}
+	return 0
+}
+
+func (x *PromotionReservation) GetReservedAt() int64 {
+	if x != nil {
+		return x.ReservedAt
+	}
+	return 0
+}
+
+func (x *PromotionReservation) GetNeedsVerification() bool {
+	if x != nil {
+		return x.NeedsVerification
+	}
+	return false
+}
+
+func (x *PromotionReservation) GetCommitID() string {
+	if x != nil {
+		return x.CommitID
+	}
+	return ""
+}
+
+func (x *PromotionReservation) GetReversalID() string {
+	if x != nil {
+		return x.ReversalID
+	}
+	return ""
+}
+
+func (x *PromotionReservation) GetReleaseID() string {
+	if x != nil {
+		return x.ReleaseID
+	}
+	return ""
+}
+
+func (x *PromotionReservation) GetRejection() string {
+	if x != nil {
+		return x.Rejection
+	}
+	return ""
+}
+
+func (x *PromotionReservation) GetItems() []*ReservedAllowance {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *PromotionReservation) GetActions() []*PromotionAction {
+	if x != nil {
+		return x.Actions
+	}
+	return nil
+}
+
+type ReservedAllowance struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CampaignID       string                 `protobuf:"bytes,1,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	VersionID        string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Trigger          string                 `protobuf:"bytes,3,opt,name=trigger,proto3" json:"trigger,omitempty"`
+	CouponID         string                 `protobuf:"bytes,4,opt,name=couponID,proto3" json:"couponID,omitempty"`
+	CouponGeneration int64                  `protobuf:"varint,5,opt,name=couponGeneration,proto3" json:"couponGeneration,omitempty"`
+	Reduction        int64                  `protobuf:"varint,6,opt,name=reduction,proto3" json:"reduction,omitempty"`
+	Held             int64                  `protobuf:"varint,7,opt,name=held,proto3" json:"held,omitempty"`
+	BudgetRevision   int64                  `protobuf:"varint,8,opt,name=budgetRevision,proto3" json:"budgetRevision,omitempty"`
+	Algorithm        string                 `protobuf:"bytes,9,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	Allowance        *EvaluatedAllowance    `protobuf:"bytes,10,opt,name=allowance,proto3" json:"allowance,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReservedAllowance) Reset() {
+	*x = ReservedAllowance{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservedAllowance) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservedAllowance) ProtoMessage() {}
+
+func (x *ReservedAllowance) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservedAllowance.ProtoReflect.Descriptor instead.
+func (*ReservedAllowance) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *ReservedAllowance) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *ReservedAllowance) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *ReservedAllowance) GetTrigger() string {
+	if x != nil {
+		return x.Trigger
+	}
+	return ""
+}
+
+func (x *ReservedAllowance) GetCouponID() string {
+	if x != nil {
+		return x.CouponID
+	}
+	return ""
+}
+
+func (x *ReservedAllowance) GetCouponGeneration() int64 {
+	if x != nil {
+		return x.CouponGeneration
+	}
+	return 0
+}
+
+func (x *ReservedAllowance) GetReduction() int64 {
+	if x != nil {
+		return x.Reduction
+	}
+	return 0
+}
+
+func (x *ReservedAllowance) GetHeld() int64 {
+	if x != nil {
+		return x.Held
+	}
+	return 0
+}
+
+func (x *ReservedAllowance) GetBudgetRevision() int64 {
+	if x != nil {
+		return x.BudgetRevision
+	}
+	return 0
+}
+
+func (x *ReservedAllowance) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *ReservedAllowance) GetAllowance() *EvaluatedAllowance {
+	if x != nil {
+		return x.Allowance
+	}
+	return nil
+}
+
+type PromotionAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     string                 `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	ActionID      string                 `protobuf:"bytes,2,opt,name=actionID,proto3" json:"actionID,omitempty"`
+	At            int64                  `protobuf:"varint,3,opt,name=at,proto3" json:"at,omitempty"`
+	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	Revision      int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	EvidenceID    string                 `protobuf:"bytes,6,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PromotionAction) Reset() {
+	*x = PromotionAction{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionAction) ProtoMessage() {}
+
+func (x *PromotionAction) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionAction.ProtoReflect.Descriptor instead.
+func (*PromotionAction) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *PromotionAction) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *PromotionAction) GetActionID() string {
+	if x != nil {
+		return x.ActionID
+	}
+	return ""
+}
+
+func (x *PromotionAction) GetAt() int64 {
+	if x != nil {
+		return x.At
+	}
+	return 0
+}
+
+func (x *PromotionAction) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PromotionAction) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *PromotionAction) GetEvidenceID() string {
+	if x != nil {
+		return x.EvidenceID
+	}
+	return ""
+}
+
+type PreparePromotionHandoverRequest struct {
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	ShopID                    string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	CommandID                 string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedRevision          int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ExpectedPromotionRevision int64                  `protobuf:"varint,4,opt,name=expectedPromotionRevision,proto3" json:"expectedPromotionRevision,omitempty"`
+	OriginalBindingID         string                 `protobuf:"bytes,5,opt,name=originalBindingID,proto3" json:"originalBindingID,omitempty"`
+	OriginalBindingRevision   int64                  `protobuf:"varint,6,opt,name=originalBindingRevision,proto3" json:"originalBindingRevision,omitempty"`
+	TargetPartyID             string                 `protobuf:"bytes,7,opt,name=targetPartyID,proto3" json:"targetPartyID,omitempty"`
+	TargetPartyRevision       int64                  `protobuf:"varint,8,opt,name=targetPartyRevision,proto3" json:"targetPartyRevision,omitempty"`
+	NotBefore                 int64                  `protobuf:"varint,9,opt,name=notBefore,proto3" json:"notBefore,omitempty"`
+	ValidUntil                int64                  `protobuf:"varint,10,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *PreparePromotionHandoverRequest) Reset() {
+	*x = PreparePromotionHandoverRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreparePromotionHandoverRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreparePromotionHandoverRequest) ProtoMessage() {}
+
+func (x *PreparePromotionHandoverRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreparePromotionHandoverRequest.ProtoReflect.Descriptor instead.
+func (*PreparePromotionHandoverRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *PreparePromotionHandoverRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *PreparePromotionHandoverRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *PreparePromotionHandoverRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *PreparePromotionHandoverRequest) GetExpectedPromotionRevision() int64 {
+	if x != nil {
+		return x.ExpectedPromotionRevision
+	}
+	return 0
+}
+
+func (x *PreparePromotionHandoverRequest) GetOriginalBindingID() string {
+	if x != nil {
+		return x.OriginalBindingID
+	}
+	return ""
+}
+
+func (x *PreparePromotionHandoverRequest) GetOriginalBindingRevision() int64 {
+	if x != nil {
+		return x.OriginalBindingRevision
+	}
+	return 0
+}
+
+func (x *PreparePromotionHandoverRequest) GetTargetPartyID() string {
+	if x != nil {
+		return x.TargetPartyID
+	}
+	return ""
+}
+
+func (x *PreparePromotionHandoverRequest) GetTargetPartyRevision() int64 {
+	if x != nil {
+		return x.TargetPartyRevision
+	}
+	return 0
+}
+
+func (x *PreparePromotionHandoverRequest) GetNotBefore() int64 {
+	if x != nil {
+		return x.NotBefore
+	}
+	return 0
+}
+
+func (x *PreparePromotionHandoverRequest) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+type InspectHandoverRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	HandoverID    string                 `protobuf:"bytes,2,opt,name=handoverID,proto3" json:"handoverID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InspectHandoverRequest) Reset() {
+	*x = InspectHandoverRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InspectHandoverRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InspectHandoverRequest) ProtoMessage() {}
+
+func (x *InspectHandoverRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InspectHandoverRequest.ProtoReflect.Descriptor instead.
+func (*InspectHandoverRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *InspectHandoverRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *InspectHandoverRequest) GetHandoverID() string {
+	if x != nil {
+		return x.HandoverID
+	}
+	return ""
+}
+
+type CommitmentGroup struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CampaignID       string                 `protobuf:"bytes,1,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	VersionID        string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	TermsHash        string                 `protobuf:"bytes,3,opt,name=termsHash,proto3" json:"termsHash,omitempty"`
+	EndsAt           int64                  `protobuf:"varint,4,opt,name=endsAt,proto3" json:"endsAt,omitempty"`
+	Count            int64                  `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
+	GuaranteedAmount int64                  `protobuf:"varint,6,opt,name=guaranteedAmount,proto3" json:"guaranteedAmount,omitempty"`
+	Title            string                 `protobuf:"bytes,7,opt,name=title,proto3" json:"title,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CommitmentGroup) Reset() {
+	*x = CommitmentGroup{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitmentGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitmentGroup) ProtoMessage() {}
+
+func (x *CommitmentGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitmentGroup.ProtoReflect.Descriptor instead.
+func (*CommitmentGroup) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *CommitmentGroup) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *CommitmentGroup) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *CommitmentGroup) GetTermsHash() string {
+	if x != nil {
+		return x.TermsHash
+	}
+	return ""
+}
+
+func (x *CommitmentGroup) GetEndsAt() int64 {
+	if x != nil {
+		return x.EndsAt
+	}
+	return 0
+}
+
+func (x *CommitmentGroup) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *CommitmentGroup) GetGuaranteedAmount() int64 {
+	if x != nil {
+		return x.GuaranteedAmount
+	}
+	return 0
+}
+
+func (x *CommitmentGroup) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+type PromotionHandover struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	ShopID                  string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	HandoverID              string                 `protobuf:"bytes,2,opt,name=handoverID,proto3" json:"handoverID,omitempty"`
+	State                   string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Revision                int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	PromotionRevision       int64                  `protobuf:"varint,5,opt,name=promotionRevision,proto3" json:"promotionRevision,omitempty"`
+	OriginalBindingID       string                 `protobuf:"bytes,6,opt,name=originalBindingID,proto3" json:"originalBindingID,omitempty"`
+	OriginalBindingRevision int64                  `protobuf:"varint,7,opt,name=originalBindingRevision,proto3" json:"originalBindingRevision,omitempty"`
+	OriginalPartyID         string                 `protobuf:"bytes,8,opt,name=originalPartyID,proto3" json:"originalPartyID,omitempty"`
+	TargetPartyID           string                 `protobuf:"bytes,9,opt,name=targetPartyID,proto3" json:"targetPartyID,omitempty"`
+	TargetPartyRevision     int64                  `protobuf:"varint,10,opt,name=targetPartyRevision,proto3" json:"targetPartyRevision,omitempty"`
+	NotBefore               int64                  `protobuf:"varint,11,opt,name=notBefore,proto3" json:"notBefore,omitempty"`
+	ValidUntil              int64                  `protobuf:"varint,12,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	ActivatedBindingID      string                 `protobuf:"bytes,13,opt,name=activatedBindingID,proto3" json:"activatedBindingID,omitempty"`
+	CommitmentRevision      int64                  `protobuf:"varint,14,opt,name=commitmentRevision,proto3" json:"commitmentRevision,omitempty"`
+	CommitmentDigest        string                 `protobuf:"bytes,15,opt,name=commitmentDigest,proto3" json:"commitmentDigest,omitempty"`
+	Commitments             []*CommitmentGroup     `protobuf:"bytes,16,rep,name=commitments,proto3" json:"commitments,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *PromotionHandover) Reset() {
+	*x = PromotionHandover{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionHandover) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionHandover) ProtoMessage() {}
+
+func (x *PromotionHandover) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionHandover.ProtoReflect.Descriptor instead.
+func (*PromotionHandover) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *PromotionHandover) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetHandoverID() string {
+	if x != nil {
+		return x.HandoverID
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetPromotionRevision() int64 {
+	if x != nil {
+		return x.PromotionRevision
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetOriginalBindingID() string {
+	if x != nil {
+		return x.OriginalBindingID
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetOriginalBindingRevision() int64 {
+	if x != nil {
+		return x.OriginalBindingRevision
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetOriginalPartyID() string {
+	if x != nil {
+		return x.OriginalPartyID
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetTargetPartyID() string {
+	if x != nil {
+		return x.TargetPartyID
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetTargetPartyRevision() int64 {
+	if x != nil {
+		return x.TargetPartyRevision
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetNotBefore() int64 {
+	if x != nil {
+		return x.NotBefore
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetActivatedBindingID() string {
+	if x != nil {
+		return x.ActivatedBindingID
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetCommitmentRevision() int64 {
+	if x != nil {
+		return x.CommitmentRevision
+	}
+	return 0
+}
+
+func (x *PromotionHandover) GetCommitmentDigest() string {
+	if x != nil {
+		return x.CommitmentDigest
+	}
+	return ""
+}
+
+func (x *PromotionHandover) GetCommitments() []*CommitmentGroup {
+	if x != nil {
+		return x.Commitments
+	}
+	return nil
+}
+
+type DecideHandoverRequest struct {
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	ShopID                    string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	CommandID                 string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	HandoverID                string                 `protobuf:"bytes,3,opt,name=handoverID,proto3" json:"handoverID,omitempty"`
+	ExpectedRevision          int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ExpectedPromotionRevision int64                  `protobuf:"varint,5,opt,name=expectedPromotionRevision,proto3" json:"expectedPromotionRevision,omitempty"`
+	OriginalBindingID         string                 `protobuf:"bytes,6,opt,name=originalBindingID,proto3" json:"originalBindingID,omitempty"`
+	OriginalBindingRevision   int64                  `protobuf:"varint,7,opt,name=originalBindingRevision,proto3" json:"originalBindingRevision,omitempty"`
+	TargetPartyID             string                 `protobuf:"bytes,8,opt,name=targetPartyID,proto3" json:"targetPartyID,omitempty"`
+	TargetPartyRevision       int64                  `protobuf:"varint,9,opt,name=targetPartyRevision,proto3" json:"targetPartyRevision,omitempty"`
+	// 撤销不带以下字段。确认须明示 accept 或 cleared，清单变化须重新核实。
+	Action             string `protobuf:"bytes,10,opt,name=action,proto3" json:"action,omitempty"`
+	CommitmentRevision int64  `protobuf:"varint,11,opt,name=commitmentRevision,proto3" json:"commitmentRevision,omitempty"`
+	CommitmentDigest   string `protobuf:"bytes,12,opt,name=commitmentDigest,proto3" json:"commitmentDigest,omitempty"`
+	Evidence           string `protobuf:"bytes,13,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *DecideHandoverRequest) Reset() {
+	*x = DecideHandoverRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DecideHandoverRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DecideHandoverRequest) ProtoMessage() {}
+
+func (x *DecideHandoverRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DecideHandoverRequest.ProtoReflect.Descriptor instead.
+func (*DecideHandoverRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *DecideHandoverRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetHandoverID() string {
+	if x != nil {
+		return x.HandoverID
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *DecideHandoverRequest) GetExpectedPromotionRevision() int64 {
+	if x != nil {
+		return x.ExpectedPromotionRevision
+	}
+	return 0
+}
+
+func (x *DecideHandoverRequest) GetOriginalBindingID() string {
+	if x != nil {
+		return x.OriginalBindingID
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetOriginalBindingRevision() int64 {
+	if x != nil {
+		return x.OriginalBindingRevision
+	}
+	return 0
+}
+
+func (x *DecideHandoverRequest) GetTargetPartyID() string {
+	if x != nil {
+		return x.TargetPartyID
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetTargetPartyRevision() int64 {
+	if x != nil {
+		return x.TargetPartyRevision
+	}
+	return 0
+}
+
+func (x *DecideHandoverRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetCommitmentRevision() int64 {
+	if x != nil {
+		return x.CommitmentRevision
+	}
+	return 0
+}
+
+func (x *DecideHandoverRequest) GetCommitmentDigest() string {
+	if x != nil {
+		return x.CommitmentDigest
+	}
+	return ""
+}
+
+func (x *DecideHandoverRequest) GetEvidence() string {
+	if x != nil {
+		return x.Evidence
+	}
+	return ""
+}
+
+type ListCampaignMovementsRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CampaignID     string                 `protobuf:"bytes,1,opt,name=campaignID,proto3" json:"campaignID,omitempty"`
+	BeforeRevision int64                  `protobuf:"varint,2,opt,name=beforeRevision,proto3" json:"beforeRevision,omitempty"`
+	PageSize       int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListCampaignMovementsRequest) Reset() {
+	*x = ListCampaignMovementsRequest{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCampaignMovementsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCampaignMovementsRequest) ProtoMessage() {}
+
+func (x *ListCampaignMovementsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCampaignMovementsRequest.ProtoReflect.Descriptor instead.
+func (*ListCampaignMovementsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *ListCampaignMovementsRequest) GetCampaignID() string {
+	if x != nil {
+		return x.CampaignID
+	}
+	return ""
+}
+
+func (x *ListCampaignMovementsRequest) GetBeforeRevision() int64 {
+	if x != nil {
+		return x.BeforeRevision
+	}
+	return 0
+}
+
+func (x *ListCampaignMovementsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type CampaignMovement struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Action         string                 `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
+	VersionID      string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	BudgetRevision int64                  `protobuf:"varint,4,opt,name=budgetRevision,proto3" json:"budgetRevision,omitempty"`
+	LimitAmount    int64                  `protobuf:"varint,5,opt,name=limitAmount,proto3" json:"limitAmount,omitempty"`
+	Guaranteed     int64                  `protobuf:"varint,6,opt,name=guaranteed,proto3" json:"guaranteed,omitempty"`
+	Held           int64                  `protobuf:"varint,7,opt,name=held,proto3" json:"held,omitempty"`
+	Redeemed       int64                  `protobuf:"varint,8,opt,name=redeemed,proto3" json:"redeemed,omitempty"`
+	Retained       int64                  `protobuf:"varint,9,opt,name=retained,proto3" json:"retained,omitempty"`
+	Issued         int64                  `protobuf:"varint,10,opt,name=issued,proto3" json:"issued,omitempty"`
+	ReservedUses   int64                  `protobuf:"varint,11,opt,name=reservedUses,proto3" json:"reservedUses,omitempty"`
+	NetUses        int64                  `protobuf:"varint,12,opt,name=netUses,proto3" json:"netUses,omitempty"`
+	OccurredAt     int64                  `protobuf:"varint,13,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
+	Reference      string                 `protobuf:"bytes,14,opt,name=reference,proto3" json:"reference,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CampaignMovement) Reset() {
+	*x = CampaignMovement{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CampaignMovement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CampaignMovement) ProtoMessage() {}
+
+func (x *CampaignMovement) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CampaignMovement.ProtoReflect.Descriptor instead.
+func (*CampaignMovement) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *CampaignMovement) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *CampaignMovement) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *CampaignMovement) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *CampaignMovement) GetBudgetRevision() int64 {
+	if x != nil {
+		return x.BudgetRevision
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetLimitAmount() int64 {
+	if x != nil {
+		return x.LimitAmount
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetGuaranteed() int64 {
+	if x != nil {
+		return x.Guaranteed
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetHeld() int64 {
+	if x != nil {
+		return x.Held
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetRedeemed() int64 {
+	if x != nil {
+		return x.Redeemed
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetRetained() int64 {
+	if x != nil {
+		return x.Retained
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetIssued() int64 {
+	if x != nil {
+		return x.Issued
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetReservedUses() int64 {
+	if x != nil {
+		return x.ReservedUses
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetNetUses() int64 {
+	if x != nil {
+		return x.NetUses
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetOccurredAt() int64 {
+	if x != nil {
+		return x.OccurredAt
+	}
+	return 0
+}
+
+func (x *CampaignMovement) GetReference() string {
+	if x != nil {
+		return x.Reference
+	}
+	return ""
+}
+
+type CampaignMovements struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Data               []*CampaignMovement    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextBeforeRevision int64                  `protobuf:"varint,2,opt,name=nextBeforeRevision,proto3" json:"nextBeforeRevision,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *CampaignMovements) Reset() {
+	*x = CampaignMovements{}
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CampaignMovements) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CampaignMovements) ProtoMessage() {}
+
+func (x *CampaignMovements) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_promotion_v1_plus_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CampaignMovements.ProtoReflect.Descriptor instead.
+func (*CampaignMovements) Descriptor() ([]byte, []int) {
+	return file_shared_promotion_v1_plus_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *CampaignMovements) GetData() []*CampaignMovement {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CampaignMovements) GetNextBeforeRevision() int64 {
+	if x != nil {
+		return x.NextBeforeRevision
+	}
+	return 0
+}
+
 var File_shared_promotion_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_promotion_v1_plus_message_proto_rawDesc = "" +
@@ -2076,7 +5871,7 @@ const file_shared_promotion_v1_plus_message_proto_rawDesc = "" +
 	"\x19ListPromotionShopsRequest\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x16\n" +
 	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\"\xd9\x03\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\"\xb1\x04\n" +
 	"\rPromotionShop\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\"\n" +
@@ -2096,7 +5891,9 @@ const file_shared_promotion_v1_plus_message_proto_rawDesc = "" +
 	"\tpendingID\x18\r \x01(\tR\tpendingID\x12\x1e\n" +
 	"\n" +
 	"validUntil\x18\x0e \x01(\x03R\n" +
-	"validUntil\"l\n" +
+	"validUntil\x12$\n" +
+	"\rlastBindingID\x18\x0f \x01(\tR\rlastBindingID\x120\n" +
+	"\x13lastBindingRevision\x18\x10 \x01(\x03R\x13lastBindingRevision\"l\n" +
 	"\x11PromotionShopPage\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.shared.promotion.PromotionShopR\x04data\x12\x1e\n" +
 	"\n" +
@@ -2292,7 +6089,439 @@ const file_shared_promotion_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12,\n" +
 	"\x11promotionRevision\x18\x03 \x01(\x03R\x11promotionRevision\x12\x1c\n" +
-	"\tpendingID\x18\x04 \x01(\tR\tpendingIDBW\n" +
+	"\tpendingID\x18\x04 \x01(\tR\tpendingID\"\xff\x04\n" +
+	"\vCouponTerms\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x01 \x01(\tR\n" +
+	"campaignID\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12&\n" +
+	"\x0edeliveryMethod\x18\x05 \x01(\tR\x0edeliveryMethod\x12\x1c\n" +
+	"\tthreshold\x18\x06 \x01(\x03R\tthreshold\x12\x16\n" +
+	"\x06amount\x18\a \x01(\x03R\x06amount\x12\x18\n" +
+	"\apayRate\x18\b \x01(\x05R\apayRate\x12\x10\n" +
+	"\x03cap\x18\t \x01(\x03R\x03cap\x12\x1e\n" +
+	"\n" +
+	"combinable\x18\n" +
+	" \x01(\bR\n" +
+	"combinable\x12\x1a\n" +
+	"\bstartsAt\x18\v \x01(\x03R\bstartsAt\x12\x16\n" +
+	"\x06endsAt\x18\f \x01(\x03R\x06endsAt\x12 \n" +
+	"\vclaimEndsAt\x18\r \x01(\x03R\vclaimEndsAt\x12\x1a\n" +
+	"\btimeZone\x18\x0e \x01(\tR\btimeZone\x12&\n" +
+	"\x0eperMemberLimit\x18\x0f \x01(\x03R\x0eperMemberLimit\x126\n" +
+	"\x05shops\x18\x10 \x03(\v2 .api.shared.promotion.CouponShopR\x05shops\x12(\n" +
+	"\x0flimitedIdentity\x18\x11 \x01(\bR\x0flimitedIdentity\x126\n" +
+	"\x16currentIdentityAllowed\x18\x12 \x01(\bR\x16currentIdentityAllowed\x12\x1c\n" +
+	"\ttermsHash\x18\x13 \x01(\tR\ttermsHash\"\xa8\x01\n" +
+	"\n" +
+	"CouponShop\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vallProducts\x18\x03 \x01(\bR\vallProducts\x12\x1a\n" +
+	"\bproducts\x18\x04 \x01(\x05R\bproducts\x12\x12\n" +
+	"\x04skus\x18\x05 \x01(\x05R\x04skus\x12\x1c\n" +
+	"\tlocations\x18\x06 \x01(\x05R\tlocations\"e\n" +
+	"\x17ClaimableCouponsRequest\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1a\n" +
+	"\bpageSize\x18\x02 \x01(\x05R\bpageSize\x12\x16\n" +
+	"\x06cursor\x18\x03 \x01(\tR\x06cursor\"\x89\x01\n" +
+	"\x0eClaimableOffer\x127\n" +
+	"\x05terms\x18\x01 \x01(\v2!.api.shared.promotion.CouponTermsR\x05terms\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\x12\"\n" +
+	"\favailability\x18\x03 \x01(\tR\favailability\"l\n" +
+	"\x10ClaimableCoupons\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.promotion.ClaimableOfferR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xd2\x01\n" +
+	"\x12ClaimCouponRequest\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12\x16\n" +
+	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x03 \x01(\tR\n" +
+	"campaignID\x12\x1c\n" +
+	"\tversionID\x18\x04 \x01(\tR\tversionID\x12\x1c\n" +
+	"\ttermsHash\x18\x05 \x01(\tR\ttermsHash\x12*\n" +
+	"\x10expectedRevision\x18\x06 \x01(\x03R\x10expectedRevision\"\x9f\x01\n" +
+	"\rCouponReceipt\x12\x1a\n" +
+	"\bcouponID\x18\x01 \x01(\tR\bcouponID\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x02 \x01(\tR\n" +
+	"campaignID\x12\x1c\n" +
+	"\tversionID\x18\x03 \x01(\tR\tversionID\x12\x1c\n" +
+	"\tclaimedAt\x18\x04 \x01(\x03R\tclaimedAt\x12\x16\n" +
+	"\x06endsAt\x18\x05 \x01(\x03R\x06endsAt\"^\n" +
+	"\x10MyCouponsRequest\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1a\n" +
+	"\bpageSize\x18\x02 \x01(\x05R\bpageSize\x12\x16\n" +
+	"\x06cursor\x18\x03 \x01(\tR\x06cursor\"\xcb\x01\n" +
+	"\bMyCoupon\x12\x1a\n" +
+	"\bcouponID\x18\x01 \x01(\tR\bcouponID\x12\x16\n" +
+	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x127\n" +
+	"\x05terms\x18\x03 \x01(\v2!.api.shared.promotion.CouponTermsR\x05terms\x12\x1c\n" +
+	"\tclaimedAt\x18\x04 \x01(\x03R\tclaimedAt\x12\x1e\n" +
+	"\n" +
+	"generation\x18\x05 \x01(\x03R\n" +
+	"generation\x12\x14\n" +
+	"\x05state\x18\x06 \x01(\tR\x05state\"_\n" +
+	"\tMyCoupons\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.promotion.MyCouponR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xb8\x01\n" +
+	"\x1aListCampaignCouponsRequest\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x01 \x01(\tR\n" +
+	"campaignID\x12\x1a\n" +
+	"\bcouponID\x18\x02 \x01(\tR\bcouponID\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x16\n" +
+	"\x06cursor\x18\x04 \x01(\tR\x06cursor\x12*\n" +
+	"\x10originalMemberID\x18\x05 \x01(\tR\x10originalMemberID\"\xaa\x02\n" +
+	"\x0eCampaignCoupon\x12\x1a\n" +
+	"\bcouponID\x18\x01 \x01(\tR\bcouponID\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x16\n" +
+	"\x06shopID\x18\x03 \x01(\tR\x06shopID\x12\x1c\n" +
+	"\tclaimedAt\x18\x04 \x01(\x03R\tclaimedAt\x12\x16\n" +
+	"\x06endsAt\x18\x05 \x01(\x03R\x06endsAt\x12\x14\n" +
+	"\x05state\x18\x06 \x01(\tR\x05state\x12\x1c\n" +
+	"\tguarantee\x18\a \x01(\x03R\tguarantee\x12\x1a\n" +
+	"\bretained\x18\b \x01(\x03R\bretained\x12\x1e\n" +
+	"\n" +
+	"generation\x18\t \x01(\x03R\n" +
+	"generation\x12 \n" +
+	"\vrecoveryRef\x18\n" +
+	" \x01(\tR\vrecoveryRef\"k\n" +
+	"\x0fCampaignCoupons\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.promotion.CampaignCouponR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xbe\x02\n" +
+	"\x14RecoverCouponRequest\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x02 \x01(\tR\n" +
+	"campaignID\x12\x1a\n" +
+	"\bcouponID\x18\x03 \x01(\tR\bcouponID\x12*\n" +
+	"\x10originalMemberID\x18\x04 \x01(\tR\x10originalMemberID\x12 \n" +
+	"\vevidenceRef\x18\x05 \x01(\tR\vevidenceRef\x12.\n" +
+	"\x12expectedGeneration\x18\x06 \x01(\x03R\x12expectedGeneration\x12,\n" +
+	"\x11verifiedSameOwner\x18\a \x01(\bR\x11verifiedSameOwner\x12 \n" +
+	"\vrecoveryRef\x18\b \x01(\tR\vrecoveryRef\"\xbe\x06\n" +
+	"\x0fEvaluateRequest\x12\x18\n" +
+	"\aproject\x18\x01 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12&\n" +
+	"\x0esellerTenantID\x18\x03 \x01(\tR\x0esellerTenantID\x12\x16\n" +
+	"\x06shopID\x18\x04 \x01(\tR\x06shopID\x12$\n" +
+	"\rsellerPartyID\x18\x05 \x01(\tR\rsellerPartyID\x12$\n" +
+	"\rpartyRevision\x18\x06 \x01(\x03R\rpartyRevision\x12(\n" +
+	"\x0fsellerBindingID\x18\a \x01(\tR\x0fsellerBindingID\x12(\n" +
+	"\x0fbindingRevision\x18\b \x01(\x03R\x0fbindingRevision\x12,\n" +
+	"\x11promotionRevision\x18\t \x01(\x03R\x11promotionRevision\x12\x1c\n" +
+	"\tbuyerType\x18\n" +
+	" \x01(\tR\tbuyerType\x12$\n" +
+	"\rbuyerTenantID\x18\v \x01(\tR\rbuyerTenantID\x12\x18\n" +
+	"\abuyerID\x18\f \x01(\tR\abuyerID\x12\"\n" +
+	"\fidentityCode\x18\r \x01(\tR\fidentityCode\x12&\n" +
+	"\x0edeliveryMethod\x18\x0e \x01(\tR\x0edeliveryMethod\x12\x1e\n" +
+	"\n" +
+	"locationID\x18\x0f \x01(\tR\n" +
+	"locationID\x12\x1a\n" +
+	"\bcurrency\x18\x10 \x01(\tR\bcurrency\x12C\n" +
+	"\x05lines\x18\x11 \x03(\v2!.api.shared.promotion.PricingLineB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05lines\x12\x1c\n" +
+	"\tfeeAmount\x18\x12 \x01(\x03R\tfeeAmount\x12\x1e\n" +
+	"\n" +
+	"quoteUntil\x18\x13 \x01(\x03R\n" +
+	"quoteUntil\x12\x1e\n" +
+	"\n" +
+	"couponMode\x18\x14 \x01(\tR\n" +
+	"couponMode\x12\x1a\n" +
+	"\bcouponID\x18\x15 \x01(\tR\bcouponID\x12*\n" +
+	"\x10couponGeneration\x18\x16 \x01(\x03R\x10couponGeneration\x12\x1c\n" +
+	"\talgorithm\x18\x17 \x01(\tR\talgorithm\"\x85\x02\n" +
+	"\vPricingLine\x12\x16\n" +
+	"\x06lineNo\x18\x01 \x01(\x05R\x06lineNo\x12\x1c\n" +
+	"\tlistingID\x18\x02 \x01(\tR\tlistingID\x12\x1c\n" +
+	"\tproductID\x18\x03 \x01(\tR\tproductID\x12*\n" +
+	"\x10productVersionID\x18\x04 \x01(\tR\x10productVersionID\x12\x14\n" +
+	"\x05skuID\x18\x05 \x01(\tR\x05skuID\x12$\n" +
+	"\rofferRevision\x18\x06 \x01(\tR\rofferRevision\x12\x1e\n" +
+	"\n" +
+	"unitAmount\x18\a \x01(\x03R\n" +
+	"unitAmount\x12\x1a\n" +
+	"\bquantity\x18\b \x01(\x05R\bquantity\"[\n" +
+	"\rEvaluatedLine\x12\x16\n" +
+	"\x06lineNo\x18\x01 \x01(\x05R\x06lineNo\x12\x14\n" +
+	"\x05basis\x18\x02 \x01(\x03R\x05basis\x12\x1c\n" +
+	"\treduction\x18\x03 \x01(\x03R\treduction\"\xa1\x04\n" +
+	"\x12EvaluatedAllowance\x12\x18\n" +
+	"\atrigger\x18\x01 \x01(\tR\atrigger\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x02 \x01(\tR\n" +
+	"campaignID\x12\x1c\n" +
+	"\tversionID\x18\x03 \x01(\tR\tversionID\x12\x1c\n" +
+	"\ttermsHash\x18\x04 \x01(\tR\ttermsHash\x12\x14\n" +
+	"\x05title\x18\x05 \x01(\tR\x05title\x12\x1a\n" +
+	"\bcouponID\x18\x06 \x01(\tR\bcouponID\x12*\n" +
+	"\x10couponGeneration\x18\a \x01(\x03R\x10couponGeneration\x12\x1c\n" +
+	"\tthreshold\x18\b \x01(\x03R\tthreshold\x12 \n" +
+	"\vfixedAmount\x18\t \x01(\x03R\vfixedAmount\x12\x18\n" +
+	"\apayRate\x18\n" +
+	" \x01(\x05R\apayRate\x12\x10\n" +
+	"\x03cap\x18\v \x01(\x03R\x03cap\x12\x14\n" +
+	"\x05basis\x18\f \x01(\x03R\x05basis\x12\x1c\n" +
+	"\treduction\x18\r \x01(\x03R\treduction\x129\n" +
+	"\x05lines\x18\x0e \x03(\v2#.api.shared.promotion.EvaluatedLineR\x05lines\x12\x16\n" +
+	"\x06endsAt\x18\x0f \x01(\x03R\x06endsAt\x12$\n" +
+	"\rsellerPartyID\x18\x10 \x01(\tR\rsellerPartyID\x12\x1e\n" +
+	"\n" +
+	"combinable\x18\x11 \x01(\bR\n" +
+	"combinable\"\xa6\x02\n" +
+	"\fCouponOption\x12\x1a\n" +
+	"\bcouponID\x18\x01 \x01(\tR\bcouponID\x12\x1e\n" +
+	"\n" +
+	"generation\x18\x02 \x01(\x03R\n" +
+	"generation\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x16\n" +
+	"\x06endsAt\x18\x04 \x01(\x03R\x06endsAt\x12,\n" +
+	"\x11unavailableReason\x18\x05 \x01(\tR\x11unavailableReason\x120\n" +
+	"\x13automaticCampaignID\x18\x06 \x01(\tR\x13automaticCampaignID\x12&\n" +
+	"\x0etotalReduction\x18\a \x01(\x03R\x0etotalReduction\x12$\n" +
+	"\rpayableAmount\x18\b \x01(\x03R\rpayableAmount\"\xa9\x02\n" +
+	"\x11PromotionDecision\x12\x1c\n" +
+	"\talgorithm\x18\x01 \x01(\tR\talgorithm\x12 \n" +
+	"\vgoodsAmount\x18\x02 \x01(\x03R\vgoodsAmount\x12\x1c\n" +
+	"\tfeeAmount\x18\x03 \x01(\x03R\tfeeAmount\x12&\n" +
+	"\x0etotalReduction\x18\x04 \x01(\x03R\x0etotalReduction\x12$\n" +
+	"\rpayableAmount\x18\x05 \x01(\x03R\rpayableAmount\x12H\n" +
+	"\n" +
+	"allowances\x18\x06 \x03(\v2(.api.shared.promotion.EvaluatedAllowanceR\n" +
+	"allowances\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\a \x01(\x03R\n" +
+	"validUntil\"\xb7\x02\n" +
+	"\n" +
+	"Evaluation\x12C\n" +
+	"\bdecision\x18\x01 \x01(\v2'.api.shared.promotion.PromotionDecisionR\bdecision\x12\"\n" +
+	"\fdecisionHash\x18\x02 \x01(\tR\fdecisionHash\x12 \n" +
+	"\vevaluatedAt\x18\x03 \x01(\x03R\vevaluatedAt\x122\n" +
+	"\x14withoutCouponPayable\x18\x04 \x01(\x03R\x14withoutCouponPayable\x12<\n" +
+	"\aoptions\x18\x05 \x03(\v2\".api.shared.promotion.CouponOptionR\aoptions\x12,\n" +
+	"\x11unavailableReason\x18\x06 \x01(\tR\x11unavailableReason\"\xdd\x01\n" +
+	"\x0fPromotionOrigin\x12\x18\n" +
+	"\aproject\x18\x01 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12&\n" +
+	"\x0esellerTenantID\x18\x03 \x01(\tR\x0esellerTenantID\x12\x16\n" +
+	"\x06shopID\x18\x04 \x01(\tR\x06shopID\x12\x18\n" +
+	"\aorderID\x18\x05 \x01(\tR\aorderID\x12\x1c\n" +
+	"\treserveID\x18\x06 \x01(\tR\treserveID\x12\"\n" +
+	"\fdecisionHash\x18\a \x01(\tR\fdecisionHash\"\xf8\x01\n" +
+	"\x0eReserveRequest\x12=\n" +
+	"\x06origin\x18\x01 \x01(\v2%.api.shared.promotion.PromotionOriginR\x06origin\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12?\n" +
+	"\apricing\x18\x03 \x01(\v2%.api.shared.promotion.EvaluateRequestR\apricing\x12(\n" +
+	"\x0fexpectedPayable\x18\x04 \x01(\x03R\x0fexpectedPayable\x12\x1e\n" +
+	"\n" +
+	"coverUntil\x18\x05 \x01(\x03R\n" +
+	"coverUntil\"\xb7\x01\n" +
+	"\x13PromotionAcceptance\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x16\n" +
+	"\x06factID\x18\x02 \x01(\tR\x06factID\x12\x16\n" +
+	"\x06amount\x18\x03 \x01(\x03R\x06amount\x12\x1e\n" +
+	"\n" +
+	"occurredAt\x18\x04 \x01(\x03R\n" +
+	"occurredAt\x12 \n" +
+	"\vpayableFrom\x18\x05 \x01(\x03R\vpayableFrom\x12\x1a\n" +
+	"\bpayUntil\x18\x06 \x01(\x03R\bpayUntil\"\x89\x02\n" +
+	"\rCommitRequest\x12=\n" +
+	"\x06origin\x18\x01 \x01(\v2%.api.shared.promotion.PromotionOriginR\x06origin\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12$\n" +
+	"\rreservationID\x18\x03 \x01(\tR\rreservationID\x12*\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03R\x10expectedRevision\x12I\n" +
+	"\n" +
+	"acceptance\x18\x05 \x01(\v2).api.shared.promotion.PromotionAcceptanceR\n" +
+	"acceptance\"\x9f\x02\n" +
+	"\x11PromotionReversal\x12\x1e\n" +
+	"\n" +
+	"reversalID\x18\x01 \x01(\tR\n" +
+	"reversalID\x12*\n" +
+	"\x10reversalRevision\x18\x02 \x01(\x03R\x10reversalRevision\x12*\n" +
+	"\x10allSalesReversed\x18\x03 \x01(\bR\x10allSalesReversed\x12,\n" +
+	"\x11verifiedPrincipal\x18\x04 \x01(\x03R\x11verifiedPrincipal\x12$\n" +
+	"\rnoOutstanding\x18\x05 \x01(\bR\rnoOutstanding\x12\x1e\n" +
+	"\n" +
+	"evidenceID\x18\x06 \x01(\tR\n" +
+	"evidenceID\x12\x1e\n" +
+	"\n" +
+	"verifiedAt\x18\a \x01(\x03R\n" +
+	"verifiedAt\"\xfd\x02\n" +
+	"\x0eReleaseRequest\x12=\n" +
+	"\x06origin\x18\x01 \x01(\v2%.api.shared.promotion.PromotionOriginR\x06origin\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\x04 \x01(\tR\n" +
+	"decisionID\x12*\n" +
+	"\x10decisionRevision\x18\x05 \x01(\x03R\x10decisionRevision\x12\x1a\n" +
+	"\bterminal\x18\x06 \x01(\bR\bterminal\x12I\n" +
+	"\n" +
+	"acceptance\x18\a \x01(\v2).api.shared.promotion.PromotionAcceptanceR\n" +
+	"acceptance\x12C\n" +
+	"\breversal\x18\b \x01(\v2'.api.shared.promotion.PromotionReversalR\breversal\"\xeb\x02\n" +
+	"\x0eRestoreRequest\x12=\n" +
+	"\x06origin\x18\x01 \x01(\v2%.api.shared.promotion.PromotionOriginR\x06origin\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12$\n" +
+	"\rreservationID\x18\x03 \x01(\tR\rreservationID\x12*\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03R\x10expectedRevision\x12\x1a\n" +
+	"\bcommitID\x18\x05 \x01(\tR\bcommitID\x12I\n" +
+	"\n" +
+	"acceptance\x18\x06 \x01(\v2).api.shared.promotion.PromotionAcceptanceR\n" +
+	"acceptance\x12C\n" +
+	"\breversal\x18\a \x01(\v2'.api.shared.promotion.PromotionReversalR\breversal\"\xad\x04\n" +
+	"\x14PromotionReservation\x12=\n" +
+	"\x06origin\x18\x01 \x01(\v2%.api.shared.promotion.PromotionOriginR\x06origin\x12$\n" +
+	"\rreservationID\x18\x02 \x01(\tR\rreservationID\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12\x18\n" +
+	"\apayable\x18\x05 \x01(\x03R\apayable\x12\x1e\n" +
+	"\n" +
+	"coverUntil\x18\x06 \x01(\x03R\n" +
+	"coverUntil\x12\x1e\n" +
+	"\n" +
+	"reservedAt\x18\a \x01(\x03R\n" +
+	"reservedAt\x12,\n" +
+	"\x11needsVerification\x18\b \x01(\bR\x11needsVerification\x12\x1a\n" +
+	"\bcommitID\x18\t \x01(\tR\bcommitID\x12\x1e\n" +
+	"\n" +
+	"reversalID\x18\n" +
+	" \x01(\tR\n" +
+	"reversalID\x12\x1c\n" +
+	"\treleaseID\x18\v \x01(\tR\treleaseID\x12\x1c\n" +
+	"\trejection\x18\f \x01(\tR\trejection\x12=\n" +
+	"\x05items\x18\r \x03(\v2'.api.shared.promotion.ReservedAllowanceR\x05items\x12?\n" +
+	"\aactions\x18\x0e \x03(\v2%.api.shared.promotion.PromotionActionR\aactions\"\xf3\x02\n" +
+	"\x11ReservedAllowance\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x01 \x01(\tR\n" +
+	"campaignID\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x18\n" +
+	"\atrigger\x18\x03 \x01(\tR\atrigger\x12\x1a\n" +
+	"\bcouponID\x18\x04 \x01(\tR\bcouponID\x12*\n" +
+	"\x10couponGeneration\x18\x05 \x01(\x03R\x10couponGeneration\x12\x1c\n" +
+	"\treduction\x18\x06 \x01(\x03R\treduction\x12\x12\n" +
+	"\x04held\x18\a \x01(\x03R\x04held\x12&\n" +
+	"\x0ebudgetRevision\x18\b \x01(\x03R\x0ebudgetRevision\x12\x1c\n" +
+	"\talgorithm\x18\t \x01(\tR\talgorithm\x12F\n" +
+	"\tallowance\x18\n" +
+	" \x01(\v2(.api.shared.promotion.EvaluatedAllowanceR\tallowance\"\xad\x01\n" +
+	"\x0fPromotionAction\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12\x1a\n" +
+	"\bactionID\x18\x02 \x01(\tR\bactionID\x12\x0e\n" +
+	"\x02at\x18\x03 \x01(\x03R\x02at\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x1e\n" +
+	"\n" +
+	"evidenceID\x18\x06 \x01(\tR\n" +
+	"evidenceID\"\xbf\x03\n" +
+	"\x1fPreparePromotionHandoverRequest\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12*\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03R\x10expectedRevision\x12<\n" +
+	"\x19expectedPromotionRevision\x18\x04 \x01(\x03R\x19expectedPromotionRevision\x12,\n" +
+	"\x11originalBindingID\x18\x05 \x01(\tR\x11originalBindingID\x128\n" +
+	"\x17originalBindingRevision\x18\x06 \x01(\x03R\x17originalBindingRevision\x12$\n" +
+	"\rtargetPartyID\x18\a \x01(\tR\rtargetPartyID\x120\n" +
+	"\x13targetPartyRevision\x18\b \x01(\x03R\x13targetPartyRevision\x12\x1c\n" +
+	"\tnotBefore\x18\t \x01(\x03R\tnotBefore\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\n" +
+	" \x01(\x03R\n" +
+	"validUntil\"P\n" +
+	"\x16InspectHandoverRequest\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1e\n" +
+	"\n" +
+	"handoverID\x18\x02 \x01(\tR\n" +
+	"handoverID\"\xdd\x01\n" +
+	"\x0fCommitmentGroup\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x01 \x01(\tR\n" +
+	"campaignID\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x1c\n" +
+	"\ttermsHash\x18\x03 \x01(\tR\ttermsHash\x12\x16\n" +
+	"\x06endsAt\x18\x04 \x01(\x03R\x06endsAt\x12\x14\n" +
+	"\x05count\x18\x05 \x01(\x03R\x05count\x12*\n" +
+	"\x10guaranteedAmount\x18\x06 \x01(\x03R\x10guaranteedAmount\x12\x14\n" +
+	"\x05title\x18\a \x01(\tR\x05title\"\xa8\x05\n" +
+	"\x11PromotionHandover\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1e\n" +
+	"\n" +
+	"handoverID\x18\x02 \x01(\tR\n" +
+	"handoverID\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12,\n" +
+	"\x11promotionRevision\x18\x05 \x01(\x03R\x11promotionRevision\x12,\n" +
+	"\x11originalBindingID\x18\x06 \x01(\tR\x11originalBindingID\x128\n" +
+	"\x17originalBindingRevision\x18\a \x01(\x03R\x17originalBindingRevision\x12(\n" +
+	"\x0foriginalPartyID\x18\b \x01(\tR\x0foriginalPartyID\x12$\n" +
+	"\rtargetPartyID\x18\t \x01(\tR\rtargetPartyID\x120\n" +
+	"\x13targetPartyRevision\x18\n" +
+	" \x01(\x03R\x13targetPartyRevision\x12\x1c\n" +
+	"\tnotBefore\x18\v \x01(\x03R\tnotBefore\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\f \x01(\x03R\n" +
+	"validUntil\x12.\n" +
+	"\x12activatedBindingID\x18\r \x01(\tR\x12activatedBindingID\x12.\n" +
+	"\x12commitmentRevision\x18\x0e \x01(\x03R\x12commitmentRevision\x12*\n" +
+	"\x10commitmentDigest\x18\x0f \x01(\tR\x10commitmentDigest\x12G\n" +
+	"\vcommitments\x18\x10 \x03(\v2%.api.shared.promotion.CommitmentGroupR\vcommitments\"\xa7\x04\n" +
+	"\x15DecideHandoverRequest\x12\x16\n" +
+	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12\x1e\n" +
+	"\n" +
+	"handoverID\x18\x03 \x01(\tR\n" +
+	"handoverID\x12*\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03R\x10expectedRevision\x12<\n" +
+	"\x19expectedPromotionRevision\x18\x05 \x01(\x03R\x19expectedPromotionRevision\x12,\n" +
+	"\x11originalBindingID\x18\x06 \x01(\tR\x11originalBindingID\x128\n" +
+	"\x17originalBindingRevision\x18\a \x01(\x03R\x17originalBindingRevision\x12$\n" +
+	"\rtargetPartyID\x18\b \x01(\tR\rtargetPartyID\x120\n" +
+	"\x13targetPartyRevision\x18\t \x01(\x03R\x13targetPartyRevision\x12\x16\n" +
+	"\x06action\x18\n" +
+	" \x01(\tR\x06action\x12.\n" +
+	"\x12commitmentRevision\x18\v \x01(\x03R\x12commitmentRevision\x12*\n" +
+	"\x10commitmentDigest\x18\f \x01(\tR\x10commitmentDigest\x12\x1a\n" +
+	"\bevidence\x18\r \x01(\tR\bevidence\"\x82\x01\n" +
+	"\x1cListCampaignMovementsRequest\x12\x1e\n" +
+	"\n" +
+	"campaignID\x18\x01 \x01(\tR\n" +
+	"campaignID\x12&\n" +
+	"\x0ebeforeRevision\x18\x02 \x01(\x03R\x0ebeforeRevision\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\"\xaa\x03\n" +
+	"\x10CampaignMovement\x12\x16\n" +
+	"\x06action\x18\x01 \x01(\tR\x06action\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x16\n" +
+	"\x06shopID\x18\x03 \x01(\tR\x06shopID\x12&\n" +
+	"\x0ebudgetRevision\x18\x04 \x01(\x03R\x0ebudgetRevision\x12 \n" +
+	"\vlimitAmount\x18\x05 \x01(\x03R\vlimitAmount\x12\x1e\n" +
+	"\n" +
+	"guaranteed\x18\x06 \x01(\x03R\n" +
+	"guaranteed\x12\x12\n" +
+	"\x04held\x18\a \x01(\x03R\x04held\x12\x1a\n" +
+	"\bredeemed\x18\b \x01(\x03R\bredeemed\x12\x1a\n" +
+	"\bretained\x18\t \x01(\x03R\bretained\x12\x16\n" +
+	"\x06issued\x18\n" +
+	" \x01(\x03R\x06issued\x12\"\n" +
+	"\freservedUses\x18\v \x01(\x03R\freservedUses\x12\x18\n" +
+	"\anetUses\x18\f \x01(\x03R\anetUses\x12\x1e\n" +
+	"\n" +
+	"occurredAt\x18\r \x01(\x03R\n" +
+	"occurredAt\x12\x1c\n" +
+	"\treference\x18\x0e \x01(\tR\treference\"\x7f\n" +
+	"\x11CampaignMovements\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.promotion.CampaignMovementR\x04data\x12.\n" +
+	"\x12nextBeforeRevision\x18\x02 \x01(\x03R\x12nextBeforeRevisionBW\n" +
 	"\x14api.shared.promotionP\x01Z=github.com/zhixingdx/public/api/shared/promotion/v1;promotionb\x06proto3"
 
 var (
@@ -2307,32 +6536,71 @@ func file_shared_promotion_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_promotion_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_promotion_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_shared_promotion_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
 var file_shared_promotion_v1_plus_message_proto_goTypes = []any{
-	(*ListPromotionShopsRequest)(nil),   // 0: api.shared.promotion.ListPromotionShopsRequest
-	(*PromotionShop)(nil),               // 1: api.shared.promotion.PromotionShop
-	(*PromotionShopPage)(nil),           // 2: api.shared.promotion.PromotionShopPage
-	(*ListPromotionChoicesRequest)(nil), // 3: api.shared.promotion.ListPromotionChoicesRequest
-	(*ListingChoice)(nil),               // 4: api.shared.promotion.ListingChoice
-	(*LocationChoice)(nil),              // 5: api.shared.promotion.LocationChoice
-	(*PromotionChoices)(nil),            // 6: api.shared.promotion.PromotionChoices
-	(*ShopTarget)(nil),                  // 7: api.shared.promotion.ShopTarget
-	(*CampaignRule)(nil),                // 8: api.shared.promotion.CampaignRule
-	(*SaveCampaignRequest)(nil),         // 9: api.shared.promotion.SaveCampaignRequest
-	(*CampaignRequest)(nil),             // 10: api.shared.promotion.CampaignRequest
-	(*CampaignPageRequest)(nil),         // 11: api.shared.promotion.CampaignPageRequest
-	(*CampaignSummary)(nil),             // 12: api.shared.promotion.CampaignSummary
-	(*CampaignPage)(nil),                // 13: api.shared.promotion.CampaignPage
-	(*CampaignDetails)(nil),             // 14: api.shared.promotion.CampaignDetails
-	(*CampaignBudget)(nil),              // 15: api.shared.promotion.CampaignBudget
-	(*AdjustBudgetRequest)(nil),         // 16: api.shared.promotion.AdjustBudgetRequest
-	(*SellerConsent)(nil),               // 17: api.shared.promotion.SellerConsent
-	(*CampaignPreview)(nil),             // 18: api.shared.promotion.CampaignPreview
-	(*PublishCampaignRequest)(nil),      // 19: api.shared.promotion.PublishCampaignRequest
-	(*ControlCampaignRequest)(nil),      // 20: api.shared.promotion.ControlCampaignRequest
-	(*CampaignReceipt)(nil),             // 21: api.shared.promotion.CampaignReceipt
-	(*EnableShopPromotionRequest)(nil),  // 22: api.shared.promotion.EnableShopPromotionRequest
-	(*PromotionShopReceipt)(nil),        // 23: api.shared.promotion.PromotionShopReceipt
+	(*ListPromotionShopsRequest)(nil),       // 0: api.shared.promotion.ListPromotionShopsRequest
+	(*PromotionShop)(nil),                   // 1: api.shared.promotion.PromotionShop
+	(*PromotionShopPage)(nil),               // 2: api.shared.promotion.PromotionShopPage
+	(*ListPromotionChoicesRequest)(nil),     // 3: api.shared.promotion.ListPromotionChoicesRequest
+	(*ListingChoice)(nil),                   // 4: api.shared.promotion.ListingChoice
+	(*LocationChoice)(nil),                  // 5: api.shared.promotion.LocationChoice
+	(*PromotionChoices)(nil),                // 6: api.shared.promotion.PromotionChoices
+	(*ShopTarget)(nil),                      // 7: api.shared.promotion.ShopTarget
+	(*CampaignRule)(nil),                    // 8: api.shared.promotion.CampaignRule
+	(*SaveCampaignRequest)(nil),             // 9: api.shared.promotion.SaveCampaignRequest
+	(*CampaignRequest)(nil),                 // 10: api.shared.promotion.CampaignRequest
+	(*CampaignPageRequest)(nil),             // 11: api.shared.promotion.CampaignPageRequest
+	(*CampaignSummary)(nil),                 // 12: api.shared.promotion.CampaignSummary
+	(*CampaignPage)(nil),                    // 13: api.shared.promotion.CampaignPage
+	(*CampaignDetails)(nil),                 // 14: api.shared.promotion.CampaignDetails
+	(*CampaignBudget)(nil),                  // 15: api.shared.promotion.CampaignBudget
+	(*AdjustBudgetRequest)(nil),             // 16: api.shared.promotion.AdjustBudgetRequest
+	(*SellerConsent)(nil),                   // 17: api.shared.promotion.SellerConsent
+	(*CampaignPreview)(nil),                 // 18: api.shared.promotion.CampaignPreview
+	(*PublishCampaignRequest)(nil),          // 19: api.shared.promotion.PublishCampaignRequest
+	(*ControlCampaignRequest)(nil),          // 20: api.shared.promotion.ControlCampaignRequest
+	(*CampaignReceipt)(nil),                 // 21: api.shared.promotion.CampaignReceipt
+	(*EnableShopPromotionRequest)(nil),      // 22: api.shared.promotion.EnableShopPromotionRequest
+	(*PromotionShopReceipt)(nil),            // 23: api.shared.promotion.PromotionShopReceipt
+	(*CouponTerms)(nil),                     // 24: api.shared.promotion.CouponTerms
+	(*CouponShop)(nil),                      // 25: api.shared.promotion.CouponShop
+	(*ClaimableCouponsRequest)(nil),         // 26: api.shared.promotion.ClaimableCouponsRequest
+	(*ClaimableOffer)(nil),                  // 27: api.shared.promotion.ClaimableOffer
+	(*ClaimableCoupons)(nil),                // 28: api.shared.promotion.ClaimableCoupons
+	(*ClaimCouponRequest)(nil),              // 29: api.shared.promotion.ClaimCouponRequest
+	(*CouponReceipt)(nil),                   // 30: api.shared.promotion.CouponReceipt
+	(*MyCouponsRequest)(nil),                // 31: api.shared.promotion.MyCouponsRequest
+	(*MyCoupon)(nil),                        // 32: api.shared.promotion.MyCoupon
+	(*MyCoupons)(nil),                       // 33: api.shared.promotion.MyCoupons
+	(*ListCampaignCouponsRequest)(nil),      // 34: api.shared.promotion.ListCampaignCouponsRequest
+	(*CampaignCoupon)(nil),                  // 35: api.shared.promotion.CampaignCoupon
+	(*CampaignCoupons)(nil),                 // 36: api.shared.promotion.CampaignCoupons
+	(*RecoverCouponRequest)(nil),            // 37: api.shared.promotion.RecoverCouponRequest
+	(*EvaluateRequest)(nil),                 // 38: api.shared.promotion.EvaluateRequest
+	(*PricingLine)(nil),                     // 39: api.shared.promotion.PricingLine
+	(*EvaluatedLine)(nil),                   // 40: api.shared.promotion.EvaluatedLine
+	(*EvaluatedAllowance)(nil),              // 41: api.shared.promotion.EvaluatedAllowance
+	(*CouponOption)(nil),                    // 42: api.shared.promotion.CouponOption
+	(*PromotionDecision)(nil),               // 43: api.shared.promotion.PromotionDecision
+	(*Evaluation)(nil),                      // 44: api.shared.promotion.Evaluation
+	(*PromotionOrigin)(nil),                 // 45: api.shared.promotion.PromotionOrigin
+	(*ReserveRequest)(nil),                  // 46: api.shared.promotion.ReserveRequest
+	(*PromotionAcceptance)(nil),             // 47: api.shared.promotion.PromotionAcceptance
+	(*CommitRequest)(nil),                   // 48: api.shared.promotion.CommitRequest
+	(*PromotionReversal)(nil),               // 49: api.shared.promotion.PromotionReversal
+	(*ReleaseRequest)(nil),                  // 50: api.shared.promotion.ReleaseRequest
+	(*RestoreRequest)(nil),                  // 51: api.shared.promotion.RestoreRequest
+	(*PromotionReservation)(nil),            // 52: api.shared.promotion.PromotionReservation
+	(*ReservedAllowance)(nil),               // 53: api.shared.promotion.ReservedAllowance
+	(*PromotionAction)(nil),                 // 54: api.shared.promotion.PromotionAction
+	(*PreparePromotionHandoverRequest)(nil), // 55: api.shared.promotion.PreparePromotionHandoverRequest
+	(*InspectHandoverRequest)(nil),          // 56: api.shared.promotion.InspectHandoverRequest
+	(*CommitmentGroup)(nil),                 // 57: api.shared.promotion.CommitmentGroup
+	(*PromotionHandover)(nil),               // 58: api.shared.promotion.PromotionHandover
+	(*DecideHandoverRequest)(nil),           // 59: api.shared.promotion.DecideHandoverRequest
+	(*ListCampaignMovementsRequest)(nil),    // 60: api.shared.promotion.ListCampaignMovementsRequest
+	(*CampaignMovement)(nil),                // 61: api.shared.promotion.CampaignMovement
+	(*CampaignMovements)(nil),               // 62: api.shared.promotion.CampaignMovements
 }
 var file_shared_promotion_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.shared.promotion.PromotionShopPage.data:type_name -> api.shared.promotion.PromotionShop
@@ -2347,11 +6615,38 @@ var file_shared_promotion_v1_plus_message_proto_depIdxs = []int32{
 	15, // 9: api.shared.promotion.CampaignPreview.budget:type_name -> api.shared.promotion.CampaignBudget
 	1,  // 10: api.shared.promotion.CampaignPreview.shops:type_name -> api.shared.promotion.PromotionShop
 	17, // 11: api.shared.promotion.PublishCampaignRequest.consents:type_name -> api.shared.promotion.SellerConsent
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	25, // 12: api.shared.promotion.CouponTerms.shops:type_name -> api.shared.promotion.CouponShop
+	24, // 13: api.shared.promotion.ClaimableOffer.terms:type_name -> api.shared.promotion.CouponTerms
+	27, // 14: api.shared.promotion.ClaimableCoupons.data:type_name -> api.shared.promotion.ClaimableOffer
+	24, // 15: api.shared.promotion.MyCoupon.terms:type_name -> api.shared.promotion.CouponTerms
+	32, // 16: api.shared.promotion.MyCoupons.data:type_name -> api.shared.promotion.MyCoupon
+	35, // 17: api.shared.promotion.CampaignCoupons.data:type_name -> api.shared.promotion.CampaignCoupon
+	39, // 18: api.shared.promotion.EvaluateRequest.lines:type_name -> api.shared.promotion.PricingLine
+	40, // 19: api.shared.promotion.EvaluatedAllowance.lines:type_name -> api.shared.promotion.EvaluatedLine
+	41, // 20: api.shared.promotion.PromotionDecision.allowances:type_name -> api.shared.promotion.EvaluatedAllowance
+	43, // 21: api.shared.promotion.Evaluation.decision:type_name -> api.shared.promotion.PromotionDecision
+	42, // 22: api.shared.promotion.Evaluation.options:type_name -> api.shared.promotion.CouponOption
+	45, // 23: api.shared.promotion.ReserveRequest.origin:type_name -> api.shared.promotion.PromotionOrigin
+	38, // 24: api.shared.promotion.ReserveRequest.pricing:type_name -> api.shared.promotion.EvaluateRequest
+	45, // 25: api.shared.promotion.CommitRequest.origin:type_name -> api.shared.promotion.PromotionOrigin
+	47, // 26: api.shared.promotion.CommitRequest.acceptance:type_name -> api.shared.promotion.PromotionAcceptance
+	45, // 27: api.shared.promotion.ReleaseRequest.origin:type_name -> api.shared.promotion.PromotionOrigin
+	47, // 28: api.shared.promotion.ReleaseRequest.acceptance:type_name -> api.shared.promotion.PromotionAcceptance
+	49, // 29: api.shared.promotion.ReleaseRequest.reversal:type_name -> api.shared.promotion.PromotionReversal
+	45, // 30: api.shared.promotion.RestoreRequest.origin:type_name -> api.shared.promotion.PromotionOrigin
+	47, // 31: api.shared.promotion.RestoreRequest.acceptance:type_name -> api.shared.promotion.PromotionAcceptance
+	49, // 32: api.shared.promotion.RestoreRequest.reversal:type_name -> api.shared.promotion.PromotionReversal
+	45, // 33: api.shared.promotion.PromotionReservation.origin:type_name -> api.shared.promotion.PromotionOrigin
+	53, // 34: api.shared.promotion.PromotionReservation.items:type_name -> api.shared.promotion.ReservedAllowance
+	54, // 35: api.shared.promotion.PromotionReservation.actions:type_name -> api.shared.promotion.PromotionAction
+	41, // 36: api.shared.promotion.ReservedAllowance.allowance:type_name -> api.shared.promotion.EvaluatedAllowance
+	57, // 37: api.shared.promotion.PromotionHandover.commitments:type_name -> api.shared.promotion.CommitmentGroup
+	61, // 38: api.shared.promotion.CampaignMovements.data:type_name -> api.shared.promotion.CampaignMovement
+	39, // [39:39] is the sub-list for method output_type
+	39, // [39:39] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_shared_promotion_v1_plus_message_proto_init() }
@@ -2365,7 +6660,7 @@ func file_shared_promotion_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_promotion_v1_plus_message_proto_rawDesc), len(file_shared_promotion_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   63,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

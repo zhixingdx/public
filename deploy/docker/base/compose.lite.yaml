@@ -6,6 +6,7 @@ configs:
 services:
   base-subscription: !reset null
   shared-cart: !reset null
+  shared-promotion: !reset null
   base-dataset:
     depends_on:
       base-subscription: !reset null

@@ -93,6 +93,12 @@ type WorkerServer struct {
 	beforeStart []func(context.Context) error
 	afterStop   []func()
 	stopOnce    sync.Once
+
+	mu        sync.Mutex
+	stopping  bool
+	cancel    context.CancelFunc
+	startDone chan struct{}
+	started   bool // 在关闭 startDone 前写入，Stop 等待该通知后才读取。
 }
 
 // WorkerServerOption 配置 WorkerServer 的附加生命周期动作。
@@ -135,21 +141,49 @@ func NewWorkerServer(
 	return srv
 }
 
-// Start 启动 Temporal Worker 并阻塞至 Kratos App 下发取消信号。
+// Start 的父上下文可能在 Kratos 调用 Stop 后仍然有效，必须能独立停止。
 func (s *WorkerServer) Start(ctx context.Context) error {
 	if s == nil || s.worker == nil {
 		return nil
 	}
+	s.mu.Lock()
+	if s.stopping {
+		s.mu.Unlock()
+		return nil
+	}
+	if s.startDone != nil {
+		s.mu.Unlock()
+		return fmt.Errorf("同一个 Temporal Worker 不能重复启动")
+	}
+	run, cancel := context.WithCancel(ctx)
+	s.cancel = cancel
+	s.startDone = make(chan struct{})
+	s.mu.Unlock()
+	defer cancel()
+
+	err := s.startWorker(run)
+	s.started = err == nil
+	close(s.startDone)
+	if err != nil {
+		return err
+	}
+	<-run.Done()
+	return nil
+}
+
+func (s *WorkerServer) startWorker(ctx context.Context) error {
 	for _, before := range s.beforeStart {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		if err := before(ctx); err != nil {
 			return err
 		}
 	}
-	if err := s.worker.Start(); err != nil {
+	if err := ctx.Err(); err != nil {
 		return err
 	}
-	<-ctx.Done()
-	return nil
+	return s.worker.Start()
 }
 
 // Stop 幂等停止 Temporal Worker，并在排水完成后执行后置资源回收。
@@ -158,8 +192,17 @@ func (s *WorkerServer) Stop(_ context.Context) error {
 		return nil
 	}
 	s.stopOnce.Do(func() {
-		if s.worker != nil {
-			s.worker.Stop()
+		s.mu.Lock()
+		s.stopping = true
+		cancel, ready := s.cancel, s.startDone
+		s.mu.Unlock()
+		if cancel != nil {
+			cancel()
+			// 等启动钩子退出或 SDK 完成启动，避免并发启停及提前关闭客户端。
+			<-ready
+			if s.started {
+				s.worker.Stop()
+			}
 		}
 		for _, fn := range s.afterStop {
 			if fn != nil {

@@ -11,7 +11,7 @@ CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
 MODEL = ("base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
-PURCHASE = ("personal-catalog", "personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
+PURCHASE = ("personal-catalog", "personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-promotion", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
 
 
 class StaffMenusTest(unittest.TestCase):
@@ -94,6 +94,20 @@ class StaffMenusTest(unittest.TestCase):
         ])
         self.assertIn("'personal-catalog'", next(line for line in sql.splitlines() if 'policy VARCHAR' in line))
         self.assertIn("package='api.shared.cart' AND NOT FIND_IN_SET('shared-cart',@services)", sql)
+
+    def test_promotion_actions_are_scoped_per_staff_operation(self):
+        sql = WEB_MENUS.read_text()
+        actions = re.findall(r"\('([^']+)', '([^']*)', '/api\.shared\.promotion\.([^']+)'", sql)
+        levels = {
+            "read": "ListPromotionShops ListPromotionChoices ListCampaigns GetCampaign GetSharedCampaign PreviewCampaign GetCampaignBudget ListCampaignCoupons ListCampaignMovements InspectPromotionHandover",
+            "write": "SaveCampaign SaveSharedCampaign PauseCampaign ResumeCampaign",
+            "manage": "EnableShopPromotion PublishCampaign EndCampaign AdjustBudget RecoverCoupon PreparePromotionHandover ConfirmPromotionHandover CancelPromotionHandover",
+        }
+        expected = [("shared-promotion", level, "SharedPromotionManagePlus/" + name)
+                    for level, names in levels.items() for name in names.split()]
+        self.assertCountEqual(actions, expected)
+        self.assertIn("'shared-promotion'", next(line for line in sql.splitlines() if "policy VARCHAR" in line))
+        self.assertIn("'shared-promotion', 'app-console', '/admin/promotion'", sql)
 
     def test_documented_policy_names_match_seed(self):
         readme = (CHART / "examples/README.md").read_text()

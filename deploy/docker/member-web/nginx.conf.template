@@ -88,6 +88,12 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$cart;
     }
+    location ~ ^/api/shared/promotion/portal/plus/coupon/(?:available|claim|mine)$ {
+        limit_except POST { deny all; }
+        set $promotion shared-promotion:12121;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$promotion;
+    }
     location ~ ^/api/shared/catalog/portal/listing/accessible/(?:detail|list)$ {
         limit_except POST { deny all; }
         set $catalog shared-catalog:12116;

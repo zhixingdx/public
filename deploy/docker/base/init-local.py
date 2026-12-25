@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 from workflow_tls import (prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
-                          prepare_trade_tls, prepare_catalog_clients, prepare_cart_server_tls, prepare_stock_server_tls,
+                          prepare_trade_tls, prepare_catalog_clients, prepare_checkout_tls, prepare_stock_server_tls,
                           prepare_fulfillment_tls, prepare_subscription_tls)
 import secrets
 import shutil
@@ -270,7 +270,7 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        commerce = name in ("shared-cart", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade")
+        commerce = name in ("shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade")
         dsn_params = "parseTime=true&loc=UTC" if commerce or name == "shared-calendar" else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
@@ -350,7 +350,7 @@ def prepare_extended(folder, name):
         if name == "knowledge":
             config["server"] = {"grpc": {"mtls": {"certFile": "/knowledge-tls/cert.pem", "keyFile": "/knowledge-tls/key.pem",
                                                  "clientCAFile": "/knowledge-tls/ca.pem"}}}
-        if name in ("shared-cart", "shared-payment", "shared-trade"):
+        if name in ("shared-cart", "shared-promotion", "shared-payment", "shared-trade"):
             config["workflow"] = {"hostPort": "temporal:7233", "namespace": "default"}
         if name == "shared-trade":
             extra["commerceTLS"] = {"certFile": "/trade/cert.pem", "keyFile": "/trade/key.pem",
@@ -384,27 +384,31 @@ def prepare_extended(folder, name):
 
 
 def selected_extensions(target):
-    """仅在显式加入扩展组且已经取得账号核验证书时准备购物车。"""
-    if os.getenv("OIPIVOT_CART_PROFILE") != "extended":
-        return tuple(name for name in EXTENDED_SERVICES if name != "shared-cart")
-    for name in ("cert.pem", "key.pem", "ca.pem"):
-        path = target / "cart-account-tls" / name
-        if not path.is_file() or not path.stat().st_size:
-            raise SystemExit(f"缺少购物车账号归档专用凭据 {path}，请向本项目部署方取得材料。")
-    return EXTENDED_SERVICES
+    """购物车和营销各用本服务的账号核验证书，独立启用。"""
+    enabled = list(EXTENDED_SERVICES)
+    for service in ("cart", "promotion"):
+        if os.getenv(f"OIPIVOT_{service.upper()}_PROFILE") != "extended":
+            enabled.remove(f"shared-{service}")
+            continue
+        for name in ("cert.pem", "key.pem", "ca.pem"):
+            path = target / f"{service}-account-tls" / name
+            if not path.is_file() or not path.stat().st_size:
+                raise SystemExit(f"缺少 shared-{service} 账号归档专用凭据 {path}，请向本项目部署方取得材料。")
+    return tuple(enabled)
 
 
 def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
     if {"shared-project", "shared-ai"}.intersection(extended_services):
         prepare_project_ai_tls(target)
-    if {"shared-cart", "shared-trade", "shared-catalog", "shared-inventory", "shared-payment", "shared-fulfillment"}.intersection(extended_services):
+    if {"shared-cart", "shared-promotion", "shared-trade", "shared-catalog", "shared-inventory", "shared-payment", "shared-fulfillment"}.intersection(extended_services):
         prepare_trade_tls(target)
         prepare_catalog_clients(target, fulfillment=bool({"shared-fulfillment", "shared-trade"}.intersection(extended_services)),
-                                cart="shared-cart" in extended_services)
+                                cart="shared-cart" in extended_services, promotion="shared-promotion" in extended_services)
         prepare_subscription_tls(target)
-    if "shared-cart" in extended_services:
-        prepare_cart_server_tls(target)
+    for service in ("cart", "promotion"):
+        if f"shared-{service}" in extended_services:
+            prepare_checkout_tls(target, service)
     if "shared-inventory" in extended_services:
         prepare_stock_server_tls(target)
     if "shared-fulfillment" in extended_services or "shared-trade" in extended_services:

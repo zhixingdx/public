@@ -40,6 +40,29 @@ def config(docs, name):
 
 
 class CommerceChartTest(unittest.TestCase):
+    def test_promotion_credentials_and_isolation(self):
+        services = {name: {"enabled": True, "image": "example:test"} for name in ("promotion", "catalog")}
+        self.assertIn("base-audit-accounts", render(services=services).stderr)
+        raw = {"services": {"base-audit-accounts": "accounts:10012"}}
+        services["promotion"]["config"] = raw
+        self.assertIn("shared-catalog", render(services={"promotion": services["promotion"]}).stderr)
+        docs = objects(services=services)
+        cfg = config(docs, "promotion")
+        self.assertTrue(cfg["workflow"]["hostPort"])
+        self.assertFalse(cfg["extra"]["enableSales"])
+        self.assertEqual(cfg["services"]["base-audit-accounts"], "accounts:10012")
+        self.assertEqual(cfg["extra"]["commerceTLS"]["serverNames"], {"shared-catalog": "shared-catalog"})
+        self.assertNotEqual(cfg["extra"]["commerceTLS"]["keyFile"], cfg["extra"]["accountTLS"]["keyFile"])
+        self.assertEqual(cfg["server"]["grpc"]["addr"], "0.0.0.0:10121")
+        for target, client in (("catalog", "promotion"), ("promotion", "trade")):
+            from_rule = docs["NetworkPolicy", "shared-" + target + "-commerce-ingress"]["spec"]["ingress"][-1]
+            self.assertEqual(from_rule["from"], [{"podSelector": {"matchLabels": {INSTANCE: "shop", APP: "shared-" + client}}}])
+        raw["extra"] = {"enableSales": True}
+        self.assertTrue(config(objects(services=services), "promotion")["extra"]["enableSales"])
+        raw["extra"] = {"accountTLS": {"keyFile": "FORBIDDEN"}}
+        self.assertNotEqual(render(services=services).returncode, 0)
+        self.assertNotIn("FORBIDDEN", render(services=services).stdout)
+
     def test_cart_requires_verified_accounts_and_separate_clients(self):
         services = {name: {"enabled": True, "image": "example:test"} for name in ("cart", "catalog")}
         denied = render(services=services)

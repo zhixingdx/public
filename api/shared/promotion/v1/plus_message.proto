@@ -30,6 +30,8 @@ message PromotionShop {
   int64 promotionRevision = 12;
   string pendingID = 13;
   int64 validUntil = 14;
+  string lastBindingID = 15;
+  int64 lastBindingRevision = 16;
 }
 
 message PromotionShopPage {
@@ -227,4 +229,431 @@ message PromotionShopReceipt {
   int64 revision = 2;
   int64 promotionRevision = 3;
   string pendingID = 4;
+}
+
+// 只返回面向顾客的条款，不下发其他受众、限额余额和未获准展示的商品主档。
+message CouponTerms {
+  string campaignID = 1;
+  string versionID = 2;
+  string title = 3;
+  string description = 4;
+  string deliveryMethod = 5;
+  int64 threshold = 6;
+  int64 amount = 7;
+  int32 payRate = 8;
+  int64 cap = 9;
+  bool combinable = 10;
+  int64 startsAt = 11;
+  int64 endsAt = 12;
+  int64 claimEndsAt = 13;
+  string timeZone = 14;
+  int64 perMemberLimit = 15;
+  repeated CouponShop shops = 16;
+  bool limitedIdentity = 17;
+  bool currentIdentityAllowed = 18;
+  string termsHash = 19;
+}
+
+message CouponShop {
+  string shopID = 1;
+  string name = 2;
+  bool allProducts = 3;
+  int32 products = 4;
+  int32 skus = 5;
+  int32 locations = 6;
+}
+
+message ClaimableCouponsRequest {
+  string shopID = 1;
+  int32 pageSize = 2;
+  string cursor = 3;
+}
+
+message ClaimableOffer {
+  CouponTerms terms = 1;
+  int64 revision = 2;
+  // 可领取、已达个人限次或名额暂缺。
+  string availability = 3;
+}
+
+message ClaimableCoupons {
+  repeated ClaimableOffer data = 1;
+  string nextCursor = 2;
+}
+
+message ClaimCouponRequest {
+  string commandID = 1;
+  string shopID = 2;
+  string campaignID = 3;
+  string versionID = 4;
+  string termsHash = 5;
+  int64 expectedRevision = 6;
+}
+
+message CouponReceipt {
+  string couponID = 1;
+  string campaignID = 2;
+  string versionID = 3;
+  int64 claimedAt = 4;
+  int64 endsAt = 5;
+}
+
+message MyCouponsRequest {
+  string shopID = 1;
+  int32 pageSize = 2;
+  string cursor = 3;
+}
+
+message MyCoupon {
+  string couponID = 1;
+  string shopID = 2;
+  CouponTerms terms = 3;
+  int64 claimedAt = 4;
+  int64 generation = 5;
+  // upcoming、ready、held、redeemed 或 expired。
+  string state = 6;
+}
+
+message MyCoupons {
+  repeated MyCoupon data = 1;
+  string nextCursor = 2;
+}
+
+// 员工查证仅取该活动原券和保障情况，不返回成员资料或凭据。
+message ListCampaignCouponsRequest {
+  string campaignID = 1;
+  string couponID = 2;
+  int32 pageSize = 3;
+  string cursor = 4;
+  // 仅可在查一张原券并有找回权限时提供，用于核对当前恢复的同号账号。
+  string originalMemberID = 5;
+}
+
+message CampaignCoupon {
+  string couponID = 1;
+  string versionID = 2;
+  string shopID = 3;
+  int64 claimedAt = 4;
+  int64 endsAt = 5;
+  string state = 6;
+  int64 guarantee = 7;
+  int64 retained = 8;
+  int64 generation = 9;
+  // 绑定核验员工、原券及当次恢复的账号，不披露历史注销次数。
+  string recoveryRef = 10;
+}
+
+message CampaignCoupons {
+  repeated CampaignCoupon data = 1;
+  string nextCursor = 2;
+}
+
+message RecoverCouponRequest {
+  string commandID = 1;
+  string campaignID = 2;
+  string couponID = 3;
+  // 仅可核实同一成员账号，禁止指定新受让账号。
+  string originalMemberID = 4;
+  string evidenceRef = 5;
+  int64 expectedGeneration = 6;
+  bool verifiedSameOwner = 7;
+  string recoveryRef = 8;
+}
+
+// 以下消息只在交易中心持有专属 mTLS 工作负载身份时使用。金额为人民币分，截止均不含该秒。
+message EvaluateRequest {
+  string project = 1;
+  string realm = 2;
+  string sellerTenantID = 3;
+  string shopID = 4;
+  string sellerPartyID = 5;
+  int64 partyRevision = 6;
+  string sellerBindingID = 7;
+  int64 bindingRevision = 8;
+  int64 promotionRevision = 9;
+  // 本站成员为 member。跨单位采购为 staff，按 buyerTenantID 汇总限次，buyerID 记录原经办。
+  string buyerType = 10;
+  string buyerTenantID = 11;
+  string buyerID = 12;
+  string identityCode = 13;
+  string deliveryMethod = 14;
+  string locationID = 15;
+  string currency = 16;
+  repeated PricingLine lines = 17 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  // 费用只计应付，不计门槛或参与分摊。
+  int64 feeAmount = 18;
+  int64 quoteUntil = 19;
+  // recommend 推荐最优组合，none 不用券，select 仅限指定原券与使用代次。
+  string couponMode = 20;
+  string couponID = 21;
+  int64 couponGeneration = 22;
+  string algorithm = 23;
+}
+
+// 交易先按相同条件归并。同店、同网点、同交付方式下每条上架记录只出现一次，按 listingID 升序。
+message PricingLine {
+  int32 lineNo = 1;
+  string listingID = 2;
+  string productID = 3;
+  string productVersionID = 4;
+  string skuID = 5;
+  string offerRevision = 6;
+  int64 unitAmount = 7;
+  int32 quantity = 8;
+}
+
+message EvaluatedLine {
+  int32 lineNo = 1;
+  int64 basis = 2;
+  int64 reduction = 3;
+}
+
+// 交易须按算法版独立复算分摊。折让仅由本次成交销方承担。
+message EvaluatedAllowance {
+  string trigger = 1;
+  string campaignID = 2;
+  string versionID = 3;
+  string termsHash = 4;
+  string title = 5;
+  string couponID = 6;
+  int64 couponGeneration = 7;
+  int64 threshold = 8;
+  int64 fixedAmount = 9;
+  int32 payRate = 10;
+  int64 cap = 11;
+  int64 basis = 12;
+  int64 reduction = 13;
+  repeated EvaluatedLine lines = 14;
+  int64 endsAt = 15;
+  string sellerPartyID = 16;
+  bool combinable = 17;
+}
+
+message CouponOption {
+  string couponID = 1;
+  int64 generation = 2;
+  string title = 3;
+  int64 endsAt = 4;
+  // 不可用时说明条件，不回显其他账号或其他店的券。
+  string unavailableReason = 5;
+  string automaticCampaignID = 6;
+  int64 totalReduction = 7;
+  int64 payableAmount = 8;
+}
+
+message PromotionDecision {
+  string algorithm = 1;
+  int64 goodsAmount = 2;
+  int64 feeAmount = 3;
+  int64 totalReduction = 4;
+  int64 payableAmount = 5;
+  repeated EvaluatedAllowance allowances = 6;
+  int64 validUntil = 7;
+}
+
+message Evaluation {
+  // 指定券不可用时不产生决策或摘要，须重选。
+  PromotionDecision decision = 1;
+  string decisionHash = 2;
+  int64 evaluatedAt = 3;
+  int64 withoutCouponPayable = 4;
+  repeated CouponOption options = 5;
+  string unavailableReason = 6;
+}
+
+
+// 交易和营销共用原预留号。decisionHash 绑定首次确认的买方、销方、计价行和应付结果。
+message PromotionOrigin {
+  string project = 1;
+  string realm = 2;
+  string sellerTenantID = 3;
+  string shopID = 4;
+  string orderID = 5;
+  string reserveID = 6;
+  string decisionHash = 7;
+}
+
+message ReserveRequest {
+  PromotionOrigin origin = 1;
+  string commandID = 2;
+  EvaluateRequest pricing = 3;
+  int64 expectedPayable = 4;
+  // 最迟允许的付款截止，包含就绪等待余量。免付时为零。越过该点仍须保留占用直到交易查明原单。
+  int64 coverUntil = 5;
+}
+
+// 交易已采纳的唯一实收或免付依据。支付成功必须早于实际截止，免付不带付款时钟。
+message PromotionAcceptance {
+  string kind = 1;
+  string factID = 2;
+  int64 amount = 3;
+  int64 occurredAt = 4;
+  int64 payableFrom = 5;
+  int64 payUntil = 6;
+}
+
+message CommitRequest {
+  PromotionOrigin origin = 1;
+  string commandID = 2;
+  string reservationID = 3;
+  int64 expectedRevision = 4;
+  PromotionAcceptance acceptance = 5;
+}
+
+// 交易已正式决定全部份额销退，按原收款核实全部原款退清或免付无应退。
+// 补偿、少退、仅部分商品退回及额外费用不得构造此证明。
+message PromotionReversal {
+  string reversalID = 1;
+  int64 reversalRevision = 2;
+  bool allSalesReversed = 3;
+  int64 verifiedPrincipal = 4;
+  bool noOutstanding = 5;
+  string evidenceID = 6;
+  int64 verifiedAt = 7;
+}
+
+message ReleaseRequest {
+  PromotionOrigin origin = 1;
+  string commandID = 2;
+  // unopened、closed_unpaid、sealed 或 reversed。须有交易本地不可逆决定，禁止用超时或查无单解锁。
+  string reason = 3;
+  string decisionID = 4;
+  int64 decisionRevision = 5;
+  bool terminal = 6;
+  PromotionAcceptance acceptance = 7;
+  PromotionReversal reversal = 8;
+}
+
+message RestoreRequest {
+  PromotionOrigin origin = 1;
+  string commandID = 2;
+  string reservationID = 3;
+  int64 expectedRevision = 4;
+  string commitID = 5;
+  PromotionAcceptance acceptance = 6;
+  PromotionReversal reversal = 7;
+}
+
+message PromotionReservation {
+  PromotionOrigin origin = 1;
+  string reservationID = 2;
+  // held、rejected、released、committed 或 restored。未查到返回 NOT_FOUND，不代表未发送。
+  string state = 3;
+  int64 revision = 4;
+  int64 payable = 5;
+  int64 coverUntil = 6;
+  int64 reservedAt = 7;
+  bool needsVerification = 8;
+  string commitID = 9;
+  string reversalID = 10;
+  string releaseID = 11;
+  string rejection = 12;
+  repeated ReservedAllowance items = 13;
+  repeated PromotionAction actions = 14;
+}
+message ReservedAllowance {
+  string campaignID = 1;
+  string versionID = 2;
+  string trigger = 3;
+  string couponID = 4;
+  int64 couponGeneration = 5;
+  int64 reduction = 6;
+  int64 held = 7;
+  int64 budgetRevision = 8;
+  string algorithm = 9;
+  EvaluatedAllowance allowance = 10;
+}
+message PromotionAction {
+  string operation = 1;
+  string actionID = 2;
+  int64 at = 3;
+  string state = 4;
+  int64 revision = 5;
+  string evidenceID = 6;
+}
+
+
+message PreparePromotionHandoverRequest {
+  string shopID = 1;
+  string commandID = 2;
+  int64 expectedRevision = 3;
+  int64 expectedPromotionRevision = 4;
+  string originalBindingID = 5;
+  int64 originalBindingRevision = 6;
+  string targetPartyID = 7;
+  int64 targetPartyRevision = 8;
+  int64 notBefore = 9;
+  int64 validUntil = 10;
+}
+message InspectHandoverRequest {
+  string shopID = 1;
+  string handoverID = 2;
+}
+message CommitmentGroup {
+  string campaignID = 1;
+  string versionID = 2;
+  string termsHash = 3;
+  int64 endsAt = 4;
+  int64 count = 5;
+  int64 guaranteedAmount = 6;
+  string title = 7;
+}
+message PromotionHandover {
+  string shopID = 1;
+  string handoverID = 2;
+  string state = 3;
+  int64 revision = 4;
+  int64 promotionRevision = 5;
+  string originalBindingID = 6;
+  int64 originalBindingRevision = 7;
+  string originalPartyID = 8;
+  string targetPartyID = 9;
+  int64 targetPartyRevision = 10;
+  int64 notBefore = 11;
+  int64 validUntil = 12;
+  string activatedBindingID = 13;
+  int64 commitmentRevision = 14;
+  string commitmentDigest = 15;
+  repeated CommitmentGroup commitments = 16;
+}
+message DecideHandoverRequest {
+  string shopID = 1;
+  string commandID = 2;
+  string handoverID = 3;
+  int64 expectedRevision = 4;
+  int64 expectedPromotionRevision = 5;
+  string originalBindingID = 6;
+  int64 originalBindingRevision = 7;
+  string targetPartyID = 8;
+  int64 targetPartyRevision = 9;
+  // 撤销不带以下字段。确认须明示 accept 或 cleared，清单变化须重新核实。
+  string action = 10;
+  int64 commitmentRevision = 11;
+  string commitmentDigest = 12;
+  string evidence = 13;
+}
+message ListCampaignMovementsRequest {
+  string campaignID = 1;
+  int64 beforeRevision = 2;
+  int32 pageSize = 3;
+}
+message CampaignMovement {
+  string action = 1;
+  string versionID = 2;
+  string shopID = 3;
+  int64 budgetRevision = 4;
+  int64 limitAmount = 5;
+  int64 guaranteed = 6;
+  int64 held = 7;
+  int64 redeemed = 8;
+  int64 retained = 9;
+  int64 issued = 10;
+  int64 reservedUses = 11;
+  int64 netUses = 12;
+  int64 occurredAt = 13;
+  string reference = 14;
+}
+message CampaignMovements {
+  repeated CampaignMovement data = 1;
+  int64 nextBeforeRevision = 2;
 }

@@ -1303,3 +1303,25 @@ message PromotionLocation {
   string locationID = 1;
   string name = 2;
 }
+
+// 领券可见性只核实本站成员在当前店是否有合格商品，不披露商品、人员或经营资料。
+message CouponVisibilityRequest {
+  string realm = 1;
+  string buyerMemberID = 2;
+  string identityCode = 3;
+  string shopID = 4;
+  repeated CouponVisibilityScope scopes = 5 [(buf.validate.field).repeated = {min_items: 1, max_items: 40}];
+}
+message CouponVisibilityScope {
+  string deliveryMethod = 1;
+  string locationID = 2;
+  repeated string productIDs = 3 [(buf.validate.field).repeated = {max_items: 100, unique: true}];
+  repeated string skuIDs = 4 [(buf.validate.field).repeated = {max_items: 100, unique: true}];
+}
+message CouponVisibilityReply {
+  string tenantID = 1;
+  string realm = 2;
+  string shopID = 3;
+  int64 checkedAt = 4;
+  repeated bool visible = 5;
+}

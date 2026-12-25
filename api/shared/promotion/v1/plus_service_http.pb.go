@@ -18,17 +18,24 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedPromotionManagePlusAdjustBudget = "/api.shared.promotion.SharedPromotionManagePlus/AdjustBudget"
+const OperationSharedPromotionManagePlusCancelPromotionHandover = "/api.shared.promotion.SharedPromotionManagePlus/CancelPromotionHandover"
+const OperationSharedPromotionManagePlusConfirmPromotionHandover = "/api.shared.promotion.SharedPromotionManagePlus/ConfirmPromotionHandover"
 const OperationSharedPromotionManagePlusEnableShopPromotion = "/api.shared.promotion.SharedPromotionManagePlus/EnableShopPromotion"
 const OperationSharedPromotionManagePlusEndCampaign = "/api.shared.promotion.SharedPromotionManagePlus/EndCampaign"
 const OperationSharedPromotionManagePlusGetCampaign = "/api.shared.promotion.SharedPromotionManagePlus/GetCampaign"
 const OperationSharedPromotionManagePlusGetCampaignBudget = "/api.shared.promotion.SharedPromotionManagePlus/GetCampaignBudget"
 const OperationSharedPromotionManagePlusGetSharedCampaign = "/api.shared.promotion.SharedPromotionManagePlus/GetSharedCampaign"
+const OperationSharedPromotionManagePlusInspectPromotionHandover = "/api.shared.promotion.SharedPromotionManagePlus/InspectPromotionHandover"
+const OperationSharedPromotionManagePlusListCampaignCoupons = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaignCoupons"
+const OperationSharedPromotionManagePlusListCampaignMovements = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaignMovements"
 const OperationSharedPromotionManagePlusListCampaigns = "/api.shared.promotion.SharedPromotionManagePlus/ListCampaigns"
 const OperationSharedPromotionManagePlusListPromotionChoices = "/api.shared.promotion.SharedPromotionManagePlus/ListPromotionChoices"
 const OperationSharedPromotionManagePlusListPromotionShops = "/api.shared.promotion.SharedPromotionManagePlus/ListPromotionShops"
 const OperationSharedPromotionManagePlusPauseCampaign = "/api.shared.promotion.SharedPromotionManagePlus/PauseCampaign"
+const OperationSharedPromotionManagePlusPreparePromotionHandover = "/api.shared.promotion.SharedPromotionManagePlus/PreparePromotionHandover"
 const OperationSharedPromotionManagePlusPreviewCampaign = "/api.shared.promotion.SharedPromotionManagePlus/PreviewCampaign"
 const OperationSharedPromotionManagePlusPublishCampaign = "/api.shared.promotion.SharedPromotionManagePlus/PublishCampaign"
+const OperationSharedPromotionManagePlusRecoverCoupon = "/api.shared.promotion.SharedPromotionManagePlus/RecoverCoupon"
 const OperationSharedPromotionManagePlusResumeCampaign = "/api.shared.promotion.SharedPromotionManagePlus/ResumeCampaign"
 const OperationSharedPromotionManagePlusSaveCampaign = "/api.shared.promotion.SharedPromotionManagePlus/SaveCampaign"
 const OperationSharedPromotionManagePlusSaveSharedCampaign = "/api.shared.promotion.SharedPromotionManagePlus/SaveSharedCampaign"
@@ -36,6 +43,10 @@ const OperationSharedPromotionManagePlusSaveSharedCampaign = "/api.shared.promot
 type SharedPromotionManagePlusHTTPServer interface {
 	// AdjustBudget 调整活动全期预算
 	AdjustBudget(context.Context, *AdjustBudgetRequest) (*CampaignReceipt, error)
+	// CancelPromotionHandover 撤销本轮门店切换
+	CancelPromotionHandover(context.Context, *DecideHandoverRequest) (*PromotionShopReceipt, error)
+	// ConfirmPromotionHandover 确认承接原券或核清已无承诺
+	ConfirmPromotionHandover(context.Context, *DecideHandoverRequest) (*PromotionShopReceipt, error)
 	// EnableShopPromotion 确认当前销方并登记本店营销核价
 	EnableShopPromotion(context.Context, *EnableShopPromotionRequest) (*PromotionShopReceipt, error)
 	// EndCampaign 提前结束新优惠
@@ -46,6 +57,12 @@ type SharedPromotionManagePlusHTTPServer interface {
 	GetCampaignBudget(context.Context, *CampaignRequest) (*CampaignBudget, error)
 	// GetSharedCampaign 核对租户共用活动规则及版本
 	GetSharedCampaign(context.Context, *CampaignRequest) (*CampaignDetails, error)
+	// InspectPromotionHandover 核实门店切换和有效承诺
+	InspectPromotionHandover(context.Context, *InspectHandoverRequest) (*PromotionHandover, error)
+	// ListCampaignCoupons 核实活动发行及原券保障
+	ListCampaignCoupons(context.Context, *ListCampaignCouponsRequest) (*CampaignCoupons, error)
+	// ListCampaignMovements 核实活动预算和次数变动
+	ListCampaignMovements(context.Context, *ListCampaignMovementsRequest) (*CampaignMovements, error)
 	// ListCampaigns 查看营销活动列表
 	ListCampaigns(context.Context, *CampaignPageRequest) (*CampaignPage, error)
 	// ListPromotionChoices 选择适用商品、规格和网点
@@ -54,10 +71,14 @@ type SharedPromotionManagePlusHTTPServer interface {
 	ListPromotionShops(context.Context, *ListPromotionShopsRequest) (*PromotionShopPage, error)
 	// PauseCampaign 暂停新优惠
 	PauseCampaign(context.Context, *ControlCampaignRequest) (*CampaignReceipt, error)
+	// PreparePromotionHandover 发起门店销方切换
+	PreparePromotionHandover(context.Context, *PreparePromotionHandoverRequest) (*PromotionShopReceipt, error)
 	// PreviewCampaign 核对待发布规则和各店折让责任
 	PreviewCampaign(context.Context, *CampaignRequest) (*CampaignPreview, error)
 	// PublishCampaign 确认各店折让责任并发布活动
 	PublishCampaign(context.Context, *PublishCampaignRequest) (*CampaignReceipt, error)
+	// RecoverCoupon 核实本人后找回原有效券
+	RecoverCoupon(context.Context, *RecoverCouponRequest) (*CouponReceipt, error)
 	// ResumeCampaign 恢复新优惠
 	ResumeCampaign(context.Context, *ControlCampaignRequest) (*CampaignReceipt, error)
 	// SaveCampaign 保存本店活动草稿
@@ -83,6 +104,13 @@ func RegisterSharedPromotionManagePlusHTTPServer(s *http.Server, srv SharedPromo
 	r.Handle("POST", "/api/shared/promotion/manage/plus/campaign/end", _SharedPromotionManagePlus_EndCampaign0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/promotion/manage/plus/budget/get", _SharedPromotionManagePlus_GetCampaignBudget0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/promotion/manage/plus/budget/adjust", _SharedPromotionManagePlus_AdjustBudget0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/coupon/list", _SharedPromotionManagePlus_ListCampaignCoupons0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/coupon/recover", _SharedPromotionManagePlus_RecoverCoupon0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/handover/prepare", _SharedPromotionManagePlus_PreparePromotionHandover0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/handover/inspect", _SharedPromotionManagePlus_InspectPromotionHandover0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/handover/confirm", _SharedPromotionManagePlus_ConfirmPromotionHandover0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/handover/cancel", _SharedPromotionManagePlus_CancelPromotionHandover0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/promotion/manage/plus/budget/movements", _SharedPromotionManagePlus_ListCampaignMovements0_HTTP_Handler(srv))
 }
 
 func _SharedPromotionManagePlus_ListPromotionShops0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
@@ -370,9 +398,146 @@ func _SharedPromotionManagePlus_AdjustBudget0_HTTP_Handler(srv SharedPromotionMa
 	}
 }
 
+func _SharedPromotionManagePlus_ListCampaignCoupons0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCampaignCouponsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusListCampaignCoupons)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCampaignCoupons(ctx, req.(*ListCampaignCouponsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CampaignCoupons)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPromotionManagePlus_RecoverCoupon0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RecoverCouponRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusRecoverCoupon)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RecoverCoupon(ctx, req.(*RecoverCouponRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CouponReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPromotionManagePlus_PreparePromotionHandover0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreparePromotionHandoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusPreparePromotionHandover)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreparePromotionHandover(ctx, req.(*PreparePromotionHandoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PromotionShopReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPromotionManagePlus_InspectPromotionHandover0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in InspectHandoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusInspectPromotionHandover)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.InspectPromotionHandover(ctx, req.(*InspectHandoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PromotionHandover)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPromotionManagePlus_ConfirmPromotionHandover0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DecideHandoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusConfirmPromotionHandover)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ConfirmPromotionHandover(ctx, req.(*DecideHandoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PromotionShopReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPromotionManagePlus_CancelPromotionHandover0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DecideHandoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusCancelPromotionHandover)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelPromotionHandover(ctx, req.(*DecideHandoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PromotionShopReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPromotionManagePlus_ListCampaignMovements0_HTTP_Handler(srv SharedPromotionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCampaignMovementsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPromotionManagePlusListCampaignMovements)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCampaignMovements(ctx, req.(*ListCampaignMovementsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CampaignMovements)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedPromotionManagePlusHTTPClient interface {
 	// AdjustBudget 调整活动全期预算
 	AdjustBudget(ctx context.Context, req *AdjustBudgetRequest, opts ...http.CallOption) (rsp *CampaignReceipt, err error)
+	// CancelPromotionHandover 撤销本轮门店切换
+	CancelPromotionHandover(ctx context.Context, req *DecideHandoverRequest, opts ...http.CallOption) (rsp *PromotionShopReceipt, err error)
+	// ConfirmPromotionHandover 确认承接原券或核清已无承诺
+	ConfirmPromotionHandover(ctx context.Context, req *DecideHandoverRequest, opts ...http.CallOption) (rsp *PromotionShopReceipt, err error)
 	// EnableShopPromotion 确认当前销方并登记本店营销核价
 	EnableShopPromotion(ctx context.Context, req *EnableShopPromotionRequest, opts ...http.CallOption) (rsp *PromotionShopReceipt, err error)
 	// EndCampaign 提前结束新优惠
@@ -383,6 +548,12 @@ type SharedPromotionManagePlusHTTPClient interface {
 	GetCampaignBudget(ctx context.Context, req *CampaignRequest, opts ...http.CallOption) (rsp *CampaignBudget, err error)
 	// GetSharedCampaign 核对租户共用活动规则及版本
 	GetSharedCampaign(ctx context.Context, req *CampaignRequest, opts ...http.CallOption) (rsp *CampaignDetails, err error)
+	// InspectPromotionHandover 核实门店切换和有效承诺
+	InspectPromotionHandover(ctx context.Context, req *InspectHandoverRequest, opts ...http.CallOption) (rsp *PromotionHandover, err error)
+	// ListCampaignCoupons 核实活动发行及原券保障
+	ListCampaignCoupons(ctx context.Context, req *ListCampaignCouponsRequest, opts ...http.CallOption) (rsp *CampaignCoupons, err error)
+	// ListCampaignMovements 核实活动预算和次数变动
+	ListCampaignMovements(ctx context.Context, req *ListCampaignMovementsRequest, opts ...http.CallOption) (rsp *CampaignMovements, err error)
 	// ListCampaigns 查看营销活动列表
 	ListCampaigns(ctx context.Context, req *CampaignPageRequest, opts ...http.CallOption) (rsp *CampaignPage, err error)
 	// ListPromotionChoices 选择适用商品、规格和网点
@@ -391,10 +562,14 @@ type SharedPromotionManagePlusHTTPClient interface {
 	ListPromotionShops(ctx context.Context, req *ListPromotionShopsRequest, opts ...http.CallOption) (rsp *PromotionShopPage, err error)
 	// PauseCampaign 暂停新优惠
 	PauseCampaign(ctx context.Context, req *ControlCampaignRequest, opts ...http.CallOption) (rsp *CampaignReceipt, err error)
+	// PreparePromotionHandover 发起门店销方切换
+	PreparePromotionHandover(ctx context.Context, req *PreparePromotionHandoverRequest, opts ...http.CallOption) (rsp *PromotionShopReceipt, err error)
 	// PreviewCampaign 核对待发布规则和各店折让责任
 	PreviewCampaign(ctx context.Context, req *CampaignRequest, opts ...http.CallOption) (rsp *CampaignPreview, err error)
 	// PublishCampaign 确认各店折让责任并发布活动
 	PublishCampaign(ctx context.Context, req *PublishCampaignRequest, opts ...http.CallOption) (rsp *CampaignReceipt, err error)
+	// RecoverCoupon 核实本人后找回原有效券
+	RecoverCoupon(ctx context.Context, req *RecoverCouponRequest, opts ...http.CallOption) (rsp *CouponReceipt, err error)
 	// ResumeCampaign 恢复新优惠
 	ResumeCampaign(ctx context.Context, req *ControlCampaignRequest, opts ...http.CallOption) (rsp *CampaignReceipt, err error)
 	// SaveCampaign 保存本店活动草稿
@@ -420,6 +595,42 @@ func (c *SharedPromotionManagePlusHTTPClientImpl) AdjustBudget(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPromotionManagePlusAdjustBudget),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CancelPromotionHandover 撤销本轮门店切换
+func (c *SharedPromotionManagePlusHTTPClientImpl) CancelPromotionHandover(ctx context.Context, in *DecideHandoverRequest, opts ...http.CallOption) (*PromotionShopReceipt, error) {
+	var out PromotionShopReceipt
+	pattern := "/api/shared/promotion/manage/plus/handover/cancel"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusCancelPromotionHandover),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ConfirmPromotionHandover 确认承接原券或核清已无承诺
+func (c *SharedPromotionManagePlusHTTPClientImpl) ConfirmPromotionHandover(ctx context.Context, in *DecideHandoverRequest, opts ...http.CallOption) (*PromotionShopReceipt, error) {
+	var out PromotionShopReceipt
+	pattern := "/api/shared/promotion/manage/plus/handover/confirm"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusConfirmPromotionHandover),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -519,6 +730,60 @@ func (c *SharedPromotionManagePlusHTTPClientImpl) GetSharedCampaign(ctx context.
 	return &out, nil
 }
 
+// InspectPromotionHandover 核实门店切换和有效承诺
+func (c *SharedPromotionManagePlusHTTPClientImpl) InspectPromotionHandover(ctx context.Context, in *InspectHandoverRequest, opts ...http.CallOption) (*PromotionHandover, error) {
+	var out PromotionHandover
+	pattern := "/api/shared/promotion/manage/plus/handover/inspect"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusInspectPromotionHandover),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListCampaignCoupons 核实活动发行及原券保障
+func (c *SharedPromotionManagePlusHTTPClientImpl) ListCampaignCoupons(ctx context.Context, in *ListCampaignCouponsRequest, opts ...http.CallOption) (*CampaignCoupons, error) {
+	var out CampaignCoupons
+	pattern := "/api/shared/promotion/manage/plus/coupon/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusListCampaignCoupons),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListCampaignMovements 核实活动预算和次数变动
+func (c *SharedPromotionManagePlusHTTPClientImpl) ListCampaignMovements(ctx context.Context, in *ListCampaignMovementsRequest, opts ...http.CallOption) (*CampaignMovements, error) {
+	var out CampaignMovements
+	pattern := "/api/shared/promotion/manage/plus/budget/movements"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusListCampaignMovements),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListCampaigns 查看营销活动列表
 func (c *SharedPromotionManagePlusHTTPClientImpl) ListCampaigns(ctx context.Context, in *CampaignPageRequest, opts ...http.CallOption) (*CampaignPage, error) {
 	var out CampaignPage
@@ -591,6 +856,24 @@ func (c *SharedPromotionManagePlusHTTPClientImpl) PauseCampaign(ctx context.Cont
 	return &out, nil
 }
 
+// PreparePromotionHandover 发起门店销方切换
+func (c *SharedPromotionManagePlusHTTPClientImpl) PreparePromotionHandover(ctx context.Context, in *PreparePromotionHandoverRequest, opts ...http.CallOption) (*PromotionShopReceipt, error) {
+	var out PromotionShopReceipt
+	pattern := "/api/shared/promotion/manage/plus/handover/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusPreparePromotionHandover),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PreviewCampaign 核对待发布规则和各店折让责任
 func (c *SharedPromotionManagePlusHTTPClientImpl) PreviewCampaign(ctx context.Context, in *CampaignRequest, opts ...http.CallOption) (*CampaignPreview, error) {
 	var out CampaignPreview
@@ -618,6 +901,24 @@ func (c *SharedPromotionManagePlusHTTPClientImpl) PublishCampaign(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPromotionManagePlusPublishCampaign),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RecoverCoupon 核实本人后找回原有效券
+func (c *SharedPromotionManagePlusHTTPClientImpl) RecoverCoupon(ctx context.Context, in *RecoverCouponRequest, opts ...http.CallOption) (*CouponReceipt, error) {
+	var out CouponReceipt
+	pattern := "/api/shared/promotion/manage/plus/coupon/recover"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPromotionManagePlusRecoverCoupon),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

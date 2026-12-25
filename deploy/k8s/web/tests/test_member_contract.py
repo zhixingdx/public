@@ -73,8 +73,11 @@ class MemberContractTest(unittest.TestCase):
         # 履约批次查询和延期决定已注册到交易 Portal。校验具体路径，避免总数掩盖错配。
         for action in ("batches", "extension"):
             self.assertIn(f"/api/shared/trade/portal/buyer/service/{action}", expected["trade", "POST"])
-        self.assertEqual(counts, {"GET": 16, "POST": 220})
-        self.assertEqual(len(expected), 21)
+        self.assertEqual(expected["promotion", "POST"], {
+            f"/api/shared/promotion/portal/plus/coupon/{method}" for method in ("available", "claim", "mine")
+        })
+        self.assertEqual(counts, {"GET": 16, "POST": 223})
+        self.assertEqual(len(expected), 22)
         return expected, catalog
 
     def test_cart_is_personal_and_post_only(self):

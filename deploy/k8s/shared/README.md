@@ -47,6 +47,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | 服务 | 路由与授权 |
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的购物车选品、交易核价、店铺授权、配货范围和支付财务核验 |
+| promotion | 员工 Manage 11121，成员 Portal 12121。参见[营销部署](#营销部署) |
 | cart | 员工 Manage 11120，成员 Portal 12120。两端各 2 条本人路径，启用前完成[账号来源和证书配置](#购物车部署) |
 | trade | 员工 Manage 11117（53 条业务路径），成员 Portal 12117（14 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
 | inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
@@ -109,6 +110,7 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 | 员工和成员文件 | 启用对应的业务服务与 Base Static，使用 `storagePrefixes` 追加受信存储前缀。跨命名空间访问 `base-static:10004` 的名单见 [Base 清单](../base/catalog.yaml)。确保 `sharedNamespace` 和实际 Shared 命名空间一致。 |
 | frontend、member | Base 的成员站规则覆盖基本依赖。前端服务签发私有媒体时另配 base-static 和文件前缀，通行证绑定另配 base-user。员工站与成员站分别核对身份来源 |
 | catalog、trade | [交易入站策略](#交易入站策略)、目录和交易完整链路。成员访问限本站商品及本人订单，不接入订阅购买与支付财务接口 |
+| promotion | 仅开放本站可领列表、领券与本人券包 3 条 POST |
 | cart | 按[购物车部署](#购物车部署)启用，仅开放本站成员本人购物车的读取和修改 |
 | calendar、task、approval | 需要租户目录。任务和审批另需 IM 和工作流，审批还需静态服务。按业务配置来源及成员校验授权 |
 | operations、project、assessment、studio | 需要租户目录、静态服务、审批与 AI。运营和工作室另需统计，工作室还需知识库，项目还需任务、IM 和评论 |
@@ -129,6 +131,14 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 按员工操作授权。图片上传 `UploadCredential` 复用普通或订阅草稿权限，不另授予。
 
 启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易或同一 release 开启库存、履约、购物车之一时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用收款销方查询和店铺财务权限核验。内网方法禁止通过公网网关转发。
+
+## 营销部署
+
+`services.promotion.enabled` 与 `services.promotion.config.extra.enableSales` 默认关闭。当前实际交易尚未接入，只有隔离环境可开启发券测试。关闭后者不会解除门店在目录中的登记。
+
+1. 启用 [Base 入站](../base/README.md#交易服务入站)，登记账号实际来源、强验证审计入口和 `shared-promotion` 专属只读账号状态身份。设置 `services.promotion.config.services.base-audit-accounts`。启用同实例目录，或另配 `shared-catalog` 地址及网络策略。目录核对 `spiffe://<信任域>/service/shared-promotion`。
+2. 准备同版独立空库，在 `shared-promotion-runtime` 的 `config.yaml` 注入数据库、独立 `data.secret`、Redis 和审计凭据。Secret 根目录放置 `catalog-client.crt`、`catalog-client.key`、`catalog-ca.crt` 和 `account-client.crt`、`account-client.key`、`account-ca.crt`，分别核验 `shared-catalog` 与 `base-audit`。内网 10121 另备 DNS 为 `shared-promotion` 的 `service.crt`、`service.key` 与交易客户端签发根 `ca.crt`，仅向本实例的 `shared-trade` 开放。
+3. 配置镜像、[Temporal 到期任务](../../../backend/shared/promotion/README.md)和租户有效期校验，确认成员会话及管理授权。成员入口需配置 `services.promotion.memberSite` 并在对应站点开启 `extensions.promotionEnabled`。应急暂停新发券用 `extra.disabledWrites`，保留到期任务、查证和原订单收尾，禁止通过停用后端跳过营销核价。
 
 ## 购物车部署
 

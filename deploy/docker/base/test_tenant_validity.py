@@ -14,11 +14,12 @@ BASE = Path(__file__).resolve().parent
 ISSUERS = yaml.safe_load((BASE / "tenant-validity/subscription.yaml").read_text())["tenantValidity"]["allowedIssuers"]
 
 
-def render(mode, *targets, extended=True, purchase="false", pickup="false", cart="", accounts=""):
+def render(mode, *targets, extended=True, purchase="false", pickup="false", cart="", accounts="", promotion="", member_accounts=""):
     # 使用与 start.sh 相同的模式选择，覆盖 .env、无参、按需启动和完整部署。
     env = dict(os.environ, OIPIVOT_PROJECT="test-stack" if mode == "header" else "",
                TENANT_VALIDITY_MODE=mode, OIPIVOT_SUBSCRIPTION_PURCHASE=purchase,
-               OIPIVOT_PICKUP_FULFILLMENT=pickup, OIPIVOT_CART_PROFILE=cart, OIPIVOT_CART_ACCOUNTS_ADDR=accounts)
+               OIPIVOT_PICKUP_FULFILLMENT=pickup, OIPIVOT_CART_PROFILE=cart, OIPIVOT_CART_ACCOUNTS_ADDR=accounts,
+               OIPIVOT_PROMOTION_PROFILE=promotion, OIPIVOT_PROMOTION_ACCOUNTS_ADDR=member_accounts)
     cmd = """
     compose=(docker compose --env-file .env.example -f compose.yaml -f ../tenant-web/compose.yaml)
     source domain.sh
@@ -78,7 +79,7 @@ class TenantValidityTest(unittest.TestCase):
             services = spec["services"]
             self.assertEqual("base-subscription" in services, mode != "disabled")
             self.assertEqual(services["tenant-web"]["environment"]["TENANT_VALIDITY_MODE"], mode)
-            self.assertEqual(set(ISSUERS).difference(services), {"shared-cart"})
+            self.assertEqual(set(ISSUERS).difference(services), {"shared-cart", "shared-promotion"})
             for name, svc in services.items():
                 if not name.startswith(("base-", "shared-", "platform-base-")):
                     continue
@@ -157,6 +158,52 @@ class TenantValidityTest(unittest.TestCase):
                 self.assertFalse(mounts[path]["bind"]["create_host_path"])
             self.assertEqual("/run/tenant-validity.pem" in mounts, mode == "header")
             self.assertEqual("/etc/oipivot/cart/zzzzz.validity.jwt.yaml" in mounts, mode == "header")
+
+    def test_promotion_requires_account_authority_and_both_client_credentials(self):
+        self.assertIn("shared-promotion", ISSUERS)
+        self.assertNotIn("shared-promotion", render("local")["services"])
+        self.assertNotIn("shared-promotion", render("local", "shared-trade")["services"])
+        endpoint = "account-authority:10012"
+        for mode, profile, target in (("disabled", "extended", endpoint), ("local", "true", endpoint),
+                                      ("local", "extended", ""), ("local", "extended", "http://example:10012"),
+                                      ("local", "extended", "example:65536")):
+            with self.assertRaises(subprocess.CalledProcessError):
+                render(mode, promotion=profile, member_accounts=target)
+        for mode in ("local", "header"):
+            spec = render(mode, "shared-promotion", promotion="extended", member_accounts=endpoint)
+            self.assertNotIn("shared-trade", spec["services"])
+            promotion = spec["services"]["shared-promotion"]
+            self.assertNotIn("ports", promotion)
+            self.assertEqual(set(promotion["depends_on"]), {"mysql", "redis", "base-audit", "base-tenant", "base-iam",
+                                                       "shared-catalog", "shared-member", "base-subscription", "temporal"})
+            self.assertEqual(promotion["depends_on"]["temporal"]["condition"], "service_healthy")
+            files = {v["source"]: v["target"] for v in promotion["configs"]}
+            self.assertEqual(files["oipivot-project"], "/etc/oipivot/promotion/zzz.project.yaml")
+            self.assertEqual(files["tenant-validity"], "/etc/oipivot/promotion/zzzz.validity.yaml")
+            self.assertEqual(files["promotion-client"], "/etc/oipivot/promotion/zzz.client.yaml")
+            self.assertEqual(files["promotion-server"], "/etc/oipivot/promotion/zzz.server.yaml")
+            self.assertEqual(promotion["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
+            grpc = yaml.safe_load(spec["configs"]["promotion-server"]["content"])["server"]["grpc"]
+            self.assertEqual(grpc, {
+                "addr": "0.0.0.0:10121", "timeout": "15s",
+                "mtls": {"certFile": "/promotion-server/cert.pem", "keyFile": "/promotion-server/key.pem",
+                         "clientCAFile": "/promotion-server/ca.pem"},
+            })
+            cfg = yaml.safe_load(spec["configs"]["promotion-client"]["content"])
+            self.assertEqual(cfg["services"]["base-audit-accounts"], endpoint)
+            self.assertEqual(cfg["extra"]["accountTLS"]["serverNames"], {"base-audit": "base-audit"})
+            self.assertEqual(cfg["extra"]["commerceTLS"]["serverNames"], {"shared-catalog": "shared-catalog"})
+            mounts = {v["target"]: v for v in promotion["volumes"]}
+            self.assertTrue(all(v["read_only"] for v in mounts.values()))
+            self.assertEqual(Path(mounts["/catalog-client"]["source"]).name, "promotion-client-tls")
+            self.assertEqual(Path(mounts["/promotion-server"]["source"]).name, "promotion-server-tls")
+            self.assertNotIn("promotion-trade-tls", str(spec["services"]))
+            for key in ("certFile", "keyFile", "caFile"):
+                path = cfg["extra"]["accountTLS"][key]
+                self.assertEqual(Path(mounts[path]["source"]).parent.name, "promotion-account-tls")
+                self.assertFalse(mounts[path]["bind"]["create_host_path"])
+            self.assertEqual("/run/tenant-validity.pem" in mounts, mode == "header")
+            self.assertEqual("/etc/oipivot/promotion/zzzzz.validity.jwt.yaml" in mounts, mode == "header")
 
     def test_inventory_manage_and_catalog_client(self):
         self.assertIn("shared-inventory", ISSUERS)
@@ -265,7 +312,8 @@ class TenantValidityTest(unittest.TestCase):
             for name, service in lite.items():
                 deps = set(active[name].get("depends_on", {})) - {"base-subscription"}
                 self.assertEqual(deps, set(service.get("depends_on", {})), name)
-        services = render("local", cart="extended", accounts="account-authority:10012")["services"]
+        services = render("local", cart="extended", accounts="account-authority:10012",
+                          promotion="extended", member_accounts="account-authority:10012")["services"]
 
         def dependencies(name):
             direct = set(services[name].get("depends_on", {}))

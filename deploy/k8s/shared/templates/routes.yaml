@@ -28,7 +28,7 @@
 {{- $disabled := dict "id" $id "enabled" false "resource" "routes" }}
 {{- $rule := $disabled }}
 {{- $host := index $g (printf "%sHost" $role) }}
-{{- $shopPortal := and (has $service (list "catalog" "cart" "trade")) (eq $role "portal") }}
+{{- $shopPortal := and (has $service (list "catalog" "cart" "promotion" "trade")) (eq $role "portal") }}
 {{- $site := $item.memberSite | default dict }}
 {{- if and $shopPortal (not (or $site.tenantID $site.realm)) }}{{ $host = "" }}{{ end }}
 {{- if and $item.enabled $host (dig "routes" $role true $item) (or $route (not $spec.employeeListener)) }}
@@ -38,10 +38,10 @@
 {{- $rewrite := dict "headers" (dict "remove" $headers) }}
 {{- if $shopPortal }}
 {{- $validTenant := and (kindIs "string" $site.tenantID) (regexMatch "^[!-~]{1,15}$" $site.tenantID) (ne $site.tenantID "0") (not (hasPrefix "r:" $site.tenantID)) (not (contains "*" $site.tenantID)) (not (contains "$" $site.tenantID)) }}
-{{- if eq $service "cart" }}{{ $validTenant = and $validTenant (regexMatch "^[a-zA-Z0-9_-]+$" $site.tenantID) }}{{ end }}
+{{- if has $service (list "cart" "promotion") }}{{ $validTenant = and $validTenant (regexMatch "^[a-zA-Z0-9_-]+$" $site.tenantID) }}{{ end }}
 {{- $validRealm := and (kindIs "string" $site.realm) (regexMatch "^[a-z][a-z0-9-]{1,30}$" $site.realm) }}
 {{- if or (not $validTenant) (not $validRealm) (contains "*" $host) }}
-{{- fail "目录成员入口须绑定具体 portalHost 和有效的 services.catalog.memberSite.tenantID、realm 字符串，交易成员入口对应 services.trade.memberSite，购物车对应 services.cart.memberSite" }}
+{{- fail "目录成员入口须绑定具体 portalHost 和有效的 services.catalog.memberSite.tenantID、realm 字符串，交易成员入口对应 services.trade.memberSite，购物车对应 services.cart.memberSite，营销对应 services.promotion.memberSite" }}
 {{- end }}
 {{- $_ := set $rewrite.headers "set" (dict "X-Md-Global-Tenantid" $site.tenantID "X-Md-Global-Realm" $site.realm) }}
 {{- end }}
@@ -55,11 +55,11 @@
 {{- end }}
 {{- $node := dict "host" (printf "shared-%s.%s.svc.%s" $service $.Release.Namespace $.Values.clusterDomain) "port" (required "缺少上游 Service 端口" $port) "weight" 1 }}
 {{- $_ := set $value "uris" $uris }}
-{{- if has $service (list "catalog" "cart" "trade" "inventory" "fulfillment") }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
+{{- if has $service (list "catalog" "cart" "promotion" "trade" "inventory" "fulfillment") }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
 {{- $_ := set $value "hosts" (list $host) }}
 {{- $_ := set $value "priority" 10 }}
 {{- $_ := set $value "upstream" (dict "type" "roundrobin" "scheme" "http" "pass_host" "pass" "nodes" (list $node)) }}
-{{- if eq $service "cart" }}{{- $_ := set $value.upstream "retries" 0 }}{{- end }}
+{{- if has $service (list "cart" "promotion") }}{{- $_ := set $value.upstream "retries" 0 }}{{- end }}
 {{- $rule = dict "id" $id "enabled" true "resource" "routes" "value" $value }}
 {{- else }}
 {{- $params := dict "service" (printf "shared-%s" $service) "port" $port "uri" (printf "%s%s/*" $prefix $role) "hosts" (list $host) }}

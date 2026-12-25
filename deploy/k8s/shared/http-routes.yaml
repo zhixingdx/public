@@ -141,6 +141,40 @@ inventory:
       - supply/list
       - supply/options
       - supply/save
+promotion:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - plus/budget/adjust
+      - plus/budget/get
+      - plus/budget/movements
+      - plus/campaign/end
+      - plus/campaign/get
+      - plus/campaign/getShared
+      - plus/campaign/list
+      - plus/campaign/pause
+      - plus/campaign/preview
+      - plus/campaign/publish
+      - plus/campaign/resume
+      - plus/campaign/save
+      - plus/campaign/saveShared
+      - plus/coupon/list
+      - plus/coupon/recover
+      - plus/handover/cancel
+      - plus/handover/confirm
+      - plus/handover/inspect
+      - plus/handover/prepare
+      - plus/shop/choices
+      - plus/shop/enable
+      - plus/shop/list
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - plus/coupon/available
+      - plus/coupon/claim
+      - plus/coupon/mine
 cart:
   manage:
     listener: manage

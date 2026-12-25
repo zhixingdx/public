@@ -10,6 +10,7 @@ assessment:
   get: [assignment/accessible/detail]
 calendar: {}
 cart: {}
+promotion: {}
 catalog: {}
 elearning: {}
 operations:

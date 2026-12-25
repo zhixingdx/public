@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package api.shared.promotion;
+
+option go_package = "github.com/zhixingdx/public/api/shared/promotion/v1;promotion";
+option java_multiple_files = true;
+option java_package = "api.shared.promotion";
+
+import "google/api/annotations.proto";
+import "shared/promotion/v1/plus_message.proto";
+
+service SharedPromotionPortalPlus {
+  // 本店可领取的优惠券
+  rpc ListClaimableCoupons(ClaimableCouponsRequest) returns (ClaimableCoupons) {
+    option (google.api.http) = {post: "/api/shared/promotion/portal/plus/coupon/available" body: "*"};
+  }
+  // 为本人领取指定原券
+  rpc ClaimCoupon(ClaimCouponRequest) returns (CouponReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/portal/plus/coupon/claim" body: "*"};
+  }
+  // 查看本人券包
+  rpc ListMyCoupons(MyCouponsRequest) returns (MyCoupons) {
+    option (google.api.http) = {post: "/api/shared/promotion/portal/plus/coupon/mine" body: "*"};
+  }
+}

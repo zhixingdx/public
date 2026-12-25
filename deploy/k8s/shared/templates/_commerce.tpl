@@ -41,25 +41,32 @@
 {{- end -}}
 
 {{/* 账号代次必须显式指向强验证入口，不能从普通审计地址推断。 */}}
-{{- define "shared.cartClients" -}}
-{{- $raw := .services.cart.config | default dict -}}
+{{- define "shared.checkoutClients" -}}
+{{- $raw := (index .services .key).config | default dict -}}
 {{- $data := $raw.data | default dict -}}
 {{- $extra := $raw.extra | default dict -}}
 {{- $services := $raw.services | default dict -}}
-{{- if or (omit $raw "data" "extra" "services") (omit $data "noCreateSchema") (omit $extra "disabledWrites") (omit $services "shared-catalog" "shared-member" "base-audit" "base-audit-accounts" "base-tenant") -}}
-{{- fail "services.cart.config 只支持后端地址、data.noCreateSchema 和 extra.disabledWrites，凭据请使用运行时 Secret" -}}
+{{- $isPromo := eq .key "promotion" -}}
+{{- $other := omit $extra "disabledWrites" -}}
+{{- if $isPromo -}}
+{{- if not (kindIs "bool" $extra.enableSales) }}{{ fail "营销 enableSales 须为布尔值" }}{{ end -}}
+{{- $other = omit $other "enableSales" -}}
+{{- end -}}
+{{- if or (omit $raw "data" "extra" "services") (omit $data "noCreateSchema") $other (omit $services "shared-catalog" "shared-member" "base-audit" "base-audit-accounts" "base-tenant") -}}
+{{- fail (printf "services.%s.config 只支持后端地址、data.noCreateSchema 和业务开关，凭据请使用运行时 Secret" .key) -}}
 {{- end -}}
 {{- if not (and (kindIs "bool" $data.noCreateSchema) (kindIs "bool" $extra.disabledWrites)) -}}
-{{- fail "购物车 noCreateSchema 和 disabledWrites 须为布尔值" -}}
+{{- fail "noCreateSchema 和 disabledWrites 须为布尔值" -}}
 {{- end -}}
 {{- if not (and (kindIs "string" (index $services "base-audit-accounts")) (regexMatch "^[^[:space:]/@?#]+:[0-9]+$" (index $services "base-audit-accounts"))) -}}
-{{- fail "请显式配置 services.cart.config.services.base-audit-accounts，指向已登记账号来源的 mTLS 审计入口" -}}
+{{- fail (printf "请显式配置 services.%s.config.services.base-audit-accounts，指向已登记账号来源的 mTLS 审计入口" .key) -}}
 {{- end -}}
 {{- if and (not (.services.catalog | default dict).enabled) (not (index $services "shared-catalog")) -}}
-{{- fail "购物车依赖 shared-catalog，请启用 services.catalog 或指定 services.cart.config.services.shared-catalog" -}}
+{{- fail (printf "请启用 services.catalog 或指定 services.%s.config.services.shared-catalog" .key) -}}
 {{- end -}}
 {{- range $name, $peer := dict "catalog" "shared-catalog" "account" "base-audit" -}}
 {{- $prefix := printf "/run/service-secret/%s" $name -}}
-{{- $_ := set $.config.extra (printf "%sTLS" $name) (dict "certFile" (printf "%s-client.crt" $prefix) "keyFile" (printf "%s-client.key" $prefix) "caFile" (printf "%s-ca.crt" $prefix) "serverNames" (dict $peer $peer)) -}}
+{{- $field := ternary "commerce" $name (and $isPromo (eq $name "catalog")) -}}
+{{- $_ := set $.config.extra (printf "%sTLS" $field) (dict "certFile" (printf "%s-client.crt" $prefix) "keyFile" (printf "%s-client.key" $prefix) "caFile" (printf "%s-ca.crt" $prefix) "serverNames" (dict $peer $peer)) -}}
 {{- end -}}
 {{- end -}}

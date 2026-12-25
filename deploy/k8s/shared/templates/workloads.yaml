@@ -8,7 +8,9 @@
 {{- $localTrade := and (.Values.services.trade | default dict).enabled (.Values.services.fulfillment | default dict).enabled }}
 {{- $commerce := or $managed .Values.subscriptionPurchase.enabled $localTrade }}
 {{- $cart := dig "enabled" false (.Values.services.cart | default dict) }}
+{{- $promotion := dig "enabled" false (.Values.services.promotion | default dict) }}
 {{- if not (kindIs "bool" $cart) }}{{ fail "services.cart.enabled 必须是布尔值" }}{{ end }}
+{{- if not (kindIs "bool" $promotion) }}{{ fail "services.promotion.enabled 必须是布尔值" }}{{ end }}
 {{- $inventory := (.Values.services.inventory | default dict).enabled }}
 {{- $fulfillment := .Values.services.fulfillment | default dict }}
 {{- /* 只在本次发布同时启用两端且项目未显式关闭 AI 时装配正反向通道。 */}}
@@ -25,7 +27,7 @@
 {{- $_ := unset $ports "project" }}
 {{- end }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
-{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $cart $inventory $fulfillment.enabled) (eq $key "catalog")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $commerce $cart $promotion $inventory $fulfillment.enabled) (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $limits := mustMergeOverwrite (deepCopy ($.Values.resources.limits | default dict)) (dig "resources" "limits" (dict) $item) }}
 {{- $services := dict }}
@@ -39,9 +41,9 @@
 {{- if $requireMTLS }}
 {{- $mtls := dict "certFile" "/run/service-secret/service.crt" "keyFile" "/run/service-secret/service.key" "clientCAFile" "/run/service-secret/ca.crt" }}
 {{- $_ := set $cfg.server "grpc" (dict "mtls" $mtls) }}
-{{- if has $key (list "cart" "inventory") }}
+{{- if has $key (list "cart" "promotion" "inventory") }}
 {{- $_ := set $cfg.server.grpc "addr" (printf "0.0.0.0:%v" $ports.grpc) }}
-{{- $_ := set $cfg.server.grpc "timeout" "10s" }}
+{{- $_ := set $cfg.server.grpc "timeout" (ternary "15s" "10s" (eq $key "promotion")) }}
 {{- end }}
 {{- end }}
 {{- if hasKey $services "base-iam" }}
@@ -121,8 +123,8 @@
 {{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $base $.Values.clusterDomain) $.Values.subscriptionAddress) }}
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
-{{- if eq $key "cart" }}
-{{- include "shared.cartClients" (dict "services" $.Values.services "config" $merged) }}
+{{- if has $key (list "cart" "promotion") }}
+{{- include "shared.checkoutClients" (dict "key" $key "services" $.Values.services "config" $merged) }}
 {{- end }}
 {{- if and (eq $key "fulfillment") (hasKey ($item.config.server | default dict) "httpManage") }}{{ fail "履约员工入口由图表统一配置，请勿覆盖 server.httpManage" }}{{ end }}
 {{- if eq $key "fulfillment" }}
@@ -313,7 +315,7 @@ spec:
       ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
     {{- end }}
 {{- end }}
-{{- if or (has $key (list "cart" "fulfillment" "inventory")) (and (or $cart $inventory $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+{{- if or (has $key (list "cart" "promotion" "fulfillment" "inventory")) (and (or $cart $promotion $inventory $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -334,7 +336,7 @@ spec:
     {{- end }}
     {{- if and $spec.ports.grpc (ne $key "trade") }}
     - from:
-        {{- if or $commerce (has $key (list "cart" "inventory" "fulfillment")) }}
+        {{- if or $commerce (has $key (list "cart" "promotion" "inventory" "fulfillment")) }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-trade}
         {{- end }}
@@ -349,6 +351,10 @@ spec:
         {{- if and $cart (eq $key "catalog") }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-cart}
+        {{- end }}
+        {{- if and $promotion (eq $key "catalog") }}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-promotion}
         {{- end }}
         {{- if and $inventory (eq $key "catalog") }}
         - podSelector:

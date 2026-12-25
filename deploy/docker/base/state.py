@@ -21,8 +21,9 @@ def layout(env_file=None, init_origin=False):
         port = next(p["published"] for p in config["services"]["web"]["ports"] if p["target"] == 443)
         os.environ.setdefault("PLATFORM_STORAGE_ORIGIN", f"https://localhost:{port}")
         # 直接运行 init-local.py 时也以 Compose 最终选择为准。
-        if "shared-cart" in config["services"]:
-            os.environ["OIPIVOT_CART_PROFILE"] = "extended"
+        for name in ("cart", "promotion"):
+            if f"shared-{name}" in config["services"]:
+                os.environ[f"OIPIVOT_{name.upper()}_PROFILE"] = "extended"
     mount = next(v for v in config["services"]["mysql"]["volumes"] if v["target"] == "/run/db-root")
     return (Path(mount["source"]).parent, config["name"],
             {k: v["name"] for k, v in config["volumes"].items()}, config["services"]["redis"]["image"])
@@ -159,7 +160,7 @@ def replace_config(path, config):
 CORE_SERVICES = ("audit", "safe", "user", "tenant", "iam")
 EXTENDED_SERVICES = (
     "analysis", "crdt", "device", "im", "notify", "ontology", "knowledge", "model", "rtc", "stat", "subscription", "wechat", "workflow",
-    "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-catalog", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
+    "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-catalog", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
     "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations", "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade",
 )
 PROJECT_EXTENDED_SERVICES = ("notify", "shared-payment", "shared-task")

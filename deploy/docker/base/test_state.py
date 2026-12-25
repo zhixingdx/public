@@ -131,6 +131,65 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
                 INIT_LOCAL.initialize_extended(root, ("shared-cart",))
             self.assertEqual((account / "key.pem").read_text(), "managed")
 
+    def test_promotion_credentials_are_opt_in_and_do_not_replace_existing_material(self):
+        with tempfile.TemporaryDirectory() as name, patch.dict(os.environ, OIPIVOT_PROMOTION_PROFILE=""):
+            root = Path(name)
+            self.assertNotIn("shared-promotion", INIT_LOCAL.selected_extensions(root))
+            INIT_LOCAL.initialize_extended(root, ("shared-trade",))
+            directory = root / "commerce-tls"
+            bundle = directory / "catalog-server-tls/clients.pem"
+            client = directory / "promotion-client-tls"
+            original = {path: path.read_bytes() for path in directory.glob("*/*.pem")}
+            self.assertFalse(client.exists())
+            listener, trade = root / "promotion-server-tls", root / "promotion-trade-tls"
+            self.assertFalse(listener.exists() or trade.exists())
+            os.environ["OIPIVOT_PROMOTION_PROFILE"] = "extended"
+            with self.assertRaisesRegex(SystemExit, "promotion-account-tls"):
+                INIT_LOCAL.selected_extensions(root)
+            account = root / "promotion-account-tls"
+            self.assertFalse(account.exists())
+            account.mkdir()
+            for f in ("cert.pem", "key.pem", "ca.pem"):
+                (account / f).write_text("managed")
+            self.assertIn("shared-promotion", INIT_LOCAL.selected_extensions(root))
+            INIT_LOCAL.initialize_extended(root, ("shared-promotion",))
+            self.assertEqual(bundle.read_bytes(), original[bundle] + (client / "ca.pem").read_bytes())
+            for path, content in original.items():
+                if path != bundle:
+                    self.assertEqual(content, path.read_bytes())
+            self.assertEqual((client / "catalog-ca.pem").read_bytes(), (bundle.parent / "ca.pem").read_bytes())
+            san = subprocess.check_output(["openssl", "x509", "-in", client / "cert.pem", "-noout",
+                                           "-ext", "subjectAltName"], text=True)
+            self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-promotion")
+            subprocess.run(["openssl", "verify", "-purpose", "sslclient", "-CAfile", bundle, client / "cert.pem"],
+                           check=True, capture_output=True)
+            payment_ca = directory / "payment-server-tls/ca.pem"
+            self.assertNotEqual(subprocess.run(["openssl", "verify", "-CAfile", payment_ca, client / "cert.pem"],
+                                               capture_output=True).returncode, 0)
+            local = root / "extended/shared-promotion/config.yaml"
+            ca = listener / "ca.pem"
+            san = subprocess.check_output(["openssl", "x509", "-in", trade / "cert.pem", "-noout",
+                                           "-ext", "subjectAltName"], text=True)
+            self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-trade")
+            subprocess.run(["openssl", "verify", "-purpose", "sslserver", "-verify_hostname", "shared-promotion",
+                            "-CAfile", trade / "ca.pem", listener / "cert.pem"], check=True, capture_output=True)
+            subprocess.run(["openssl", "verify", "-purpose", "sslclient", "-CAfile", ca, trade / "cert.pem"],
+                           check=True, capture_output=True)
+            for other in (directory / "trade-client-tls", client):
+                self.assertNotEqual(subprocess.run(["openssl", "verify", "-CAfile", ca, other / "cert.pem"],
+                                                   capture_output=True).returncode, 0)
+            material = (local, client / "key.pem", account / "key.pem", listener / "key.pem", trade / "key.pem", ca)
+            before = [p.read_bytes() for p in material]
+            os.environ["OIPIVOT_PROMOTION_PROFILE"] = ""
+            INIT_LOCAL.initialize_extended(root, ("shared-catalog",))
+            self.assertEqual(original[bundle], bundle.read_bytes())
+            INIT_LOCAL.initialize_extended(root, ("shared-promotion",))
+            self.assertEqual(before, [p.read_bytes() for p in material])
+            (listener / "key.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.initialize_extended(root, ("shared-promotion",))
+            self.assertEqual((account / "key.pem").read_text(), "managed")
+
     def test_project_ai_mutual_identity_and_run_field_key(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -728,11 +787,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-cart", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-cart", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
                     for removed in ("sellerScopes", "tradeRoutes", "tradeFinanceScopes", "tradeLedgerScopes"):
                         self.assertNotIn(removed, cfg["extra"])
@@ -825,7 +884,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(legacy_im.stat().st_mode), 0o444)
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
-            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-catalog", "shared-comment",
+            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-catalog", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations",
                           "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)

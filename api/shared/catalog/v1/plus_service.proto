@@ -45,6 +45,8 @@ service SharedCatalogManagePlus {
   rpc ResolveOperatingScope(OperatingScopeRequest) returns (OperatingScopeReply);
   // 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
   rpc InspectPromotionTargets(InspectPromotionTargetsRequest) returns (InspectPromotionTargetsReply);
+  // 仅供营销服务核实已认证本站成员是否有适用商品。
+  rpc CheckCouponVisibility(CouponVisibilityRequest) returns (CouponVisibilityReply);
   // 仅限 shared-promotion 核实员工授权后启用营销、登记或处理销方切换
   rpc PromotionShopCommand(PromotionShopCommandRequest) returns (CommandResult);
   // 仅限内网 shared-inventory 核对指定店点的实物供货依据，不接受人员身份

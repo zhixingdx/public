@@ -65,8 +65,8 @@ def prepare_trade_tls(root):
     }, "Trade")
 
 
-def prepare_catalog_clients(root, *, fulfillment=False, cart=None):
-    """库存、履约、购物车访问目录各自签发，不扩展支付的信任范围。"""
+def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=None):
+    """库存、履约、购物车和营销访问目录各自签发，不扩展支付的信任范围。"""
     directory = root / "commerce-tls"
     clients = [directory / "inventory-client-tls"]
     prepare_identities(directory, {
@@ -79,13 +79,14 @@ def prepare_catalog_clients(root, *, fulfillment=False, cart=None):
             worker.name: ("shared-fulfillment", "URI:spiffe://oipivot.local/service/shared-fulfillment", "clientAuth"),
         }, "Fulfillment Scope")
         clients.append(worker)
-    buyer = directory / "cart-client-tls"
-    # 主启动脚本关闭购物车时只移出信任根，保留本机证书；未指定的独立联验沿用原选择。
-    if cart or (cart is None and buyer.exists()):
-        prepare_identities(directory, {
-            buyer.name: ("shared-cart", "URI:spiffe://oipivot.local/service/shared-cart", "clientAuth"),
-        }, "Cart")
-        clients.append(buyer)
+    # 未指定时独立联验沿用原选择，显式关闭只移出信任根，保留已签发的本机凭据。
+    for name, enabled, label in (("cart", cart, "Cart"), ("promotion", promotion, "Promotion")):
+        client = directory / f"{name}-client-tls"
+        if enabled or (enabled is None and client.exists()):
+            prepare_identities(directory, {
+                client.name: (f"shared-{name}", f"URI:spiffe://oipivot.local/service/shared-{name}", "clientAuth"),
+            }, label)
+            clients.append(client)
     _add_workload_trust(directory, directory / "catalog-server-tls", clients, "catalog-ca.pem")
 
 
@@ -105,12 +106,13 @@ def _add_workload_trust(directory, server, clients, server_ca_file):
             tmp.replace(path)
 
 
-def prepare_cart_server_tls(root):
-    """购物车选择暂留使用独立的交易调用证书，不复用目录、账号或支付凭据。"""
+def prepare_checkout_tls(root, service):
+    """交易访问购物车和营销各用专属证书，不共享信任根。"""
+    label = {"cart": "Cart Selection", "promotion": "Promotion Reservation"}[service]
     prepare_identities(root, {
-        "cart-server-tls": ("shared-cart", "DNS:shared-cart", "serverAuth"),
-        "cart-trade-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
-    }, "Cart Selection")
+        f"{service}-server-tls": (f"shared-{service}", f"DNS:shared-{service}", "serverAuth"),
+        f"{service}-trade-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
+    }, label)
 
 
 def prepare_stock_server_tls(root):

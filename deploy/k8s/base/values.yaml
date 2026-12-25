@@ -116,6 +116,7 @@ services:
           - shared-calendar
           - shared-catalog
           - shared-cart
+          - shared-promotion
           - shared-content
           - shared-elearning
           - shared-facility

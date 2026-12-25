@@ -70,4 +70,42 @@ service SharedPromotionManagePlus {
   rpc AdjustBudget(AdjustBudgetRequest) returns (CampaignReceipt) {
     option (google.api.http) = {post: "/api/shared/promotion/manage/plus/budget/adjust" body: "*"};
   }
+  // 核实活动发行及原券保障
+  rpc ListCampaignCoupons(ListCampaignCouponsRequest) returns (CampaignCoupons) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/coupon/list" body: "*"};
+  }
+  // 核实本人后找回原有效券
+  rpc RecoverCoupon(RecoverCouponRequest) returns (CouponReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/coupon/recover" body: "*"};
+  }
+  // 交易中心从已核实的合并计价行试算，不产生预算占用。
+  rpc Evaluate(EvaluateRequest) returns (Evaluation);
+  // 以下五个交易方法只在专用 mTLS 监听器注册，按原商单及组合预留号终决。
+  rpc Reserve(ReserveRequest) returns (PromotionReservation);
+  rpc GetReservation(PromotionOrigin) returns (PromotionReservation);
+  rpc Commit(CommitRequest) returns (PromotionReservation);
+  rpc Release(ReleaseRequest) returns (PromotionReservation);
+  rpc Restore(RestoreRequest) returns (PromotionReservation);
+
+
+  // 发起门店销方切换
+  rpc PreparePromotionHandover(PreparePromotionHandoverRequest) returns (PromotionShopReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/handover/prepare" body: "*"};
+  }
+  // 核实门店切换和有效承诺
+  rpc InspectPromotionHandover(InspectHandoverRequest) returns (PromotionHandover) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/handover/inspect" body: "*"};
+  }
+  // 确认承接原券或核清已无承诺
+  rpc ConfirmPromotionHandover(DecideHandoverRequest) returns (PromotionShopReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/handover/confirm" body: "*"};
+  }
+  // 撤销本轮门店切换
+  rpc CancelPromotionHandover(DecideHandoverRequest) returns (PromotionShopReceipt) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/handover/cancel" body: "*"};
+  }
+  // 核实活动预算和次数变动
+  rpc ListCampaignMovements(ListCampaignMovementsRequest) returns (CampaignMovements) {
+    option (google.api.http) = {post: "/api/shared/promotion/manage/plus/budget/movements" body: "*"};
+  }
 }

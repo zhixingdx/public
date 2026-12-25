@@ -53,6 +53,7 @@ INSERT INTO menu_seed VALUES
   -- 目录选品只授予品号查询，不随之开放库存管理入口。
   ('shared-inventory-items', '库存品查询', 'shared-inventory', 'app-console', NULL, 301, 1),
   ('shared-fulfillment', '履约工单', 'shared-fulfillment', 'app-console', '/admin/fulfillment', 311, 1),
+  ('shared-promotion', '营销优惠', 'shared-promotion', 'app-console', '/admin/promotion', 306, 1),
   ('shared-inventory', '库存管理', 'shared-inventory', 'app-console', '/admin/inventory', 309, 1),
   ('personal-catalog', '选购商品', 'shared-catalog', 'app-personal', '/workspace/catalog', 18, 1),
   ('personal-trade', '我的订单', 'shared-trade', 'app-personal', '/workspace/trade', 19, 1),
@@ -88,7 +89,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-promotion','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -230,6 +231,28 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-fulfillment', 'read', '/api.shared.fulfillment.SharedFulfillmentManagePlus/ListWorkReturns', '查看原单退回批次和交接记录'),
   ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/RecordReturnVisit', '登记原网点实物退回'),
   ('shared-fulfillment', 'write', '/api.shared.fulfillment.SharedFulfillmentManagePlus/ConfirmReturnArrival', '确认原供货仓实际收货'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/ListPromotionShops', '查看本人有权运营的店铺'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/ListPromotionChoices', '查询活动可选网点、商品和规格'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/ListCampaigns', '列出有权查看的活动'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/GetCampaign', '查看本店活动规则'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/GetSharedCampaign', '查看跨店共用活动'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/PreviewCampaign', '核实草稿和参与店铺'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/GetCampaignBudget', '核对全期额度和计数'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/ListCampaignCoupons', '查验原券与归属代次'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/ListCampaignMovements', '查看预算和使用流水'),
+  ('shared-promotion', 'read', '/api.shared.promotion.SharedPromotionManagePlus/InspectPromotionHandover', '清点换绑门店的原券承诺'),
+  ('shared-promotion', 'write', '/api.shared.promotion.SharedPromotionManagePlus/SaveCampaign', '维护本店营销草稿'),
+  ('shared-promotion', 'write', '/api.shared.promotion.SharedPromotionManagePlus/SaveSharedCampaign', '维护共用营销草稿'),
+  ('shared-promotion', 'write', '/api.shared.promotion.SharedPromotionManagePlus/PauseCampaign', '暂停活动'),
+  ('shared-promotion', 'write', '/api.shared.promotion.SharedPromotionManagePlus/ResumeCampaign', '恢复活动'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/EnableShopPromotion', '为店铺启用营销核价'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/PublishCampaign', '按参与店销方确认发布活动'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/EndCampaign', '结束活动'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/AdjustBudget', '调整活动全期额度'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/RecoverCoupon', '核实本人后找回原券'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/PreparePromotionHandover', '发起营销门店销方切换'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/ConfirmPromotionHandover', '签收原券承诺或确认结清'),
+  ('shared-promotion', 'manage', '/api.shared.promotion.SharedPromotionManagePlus/CancelPromotionHandover', '撤销营销门店销方切换'),
   ('shared-inventory-items', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListStockItems', '按租户查询库存品，无仓库数量'),
   ('shared-inventory', 'write', '/api.shared.inventory.SharedInventoryManagePlus/SaveStockItem', '登记库存品、修改名称或启停'),
   ('shared-inventory', 'read', '/api.shared.inventory.SharedInventoryManagePlus/ListSupplyOptions', '查找本人可配置供货的店铺网点与销方'),
@@ -1326,7 +1349,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
        CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-promotion','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

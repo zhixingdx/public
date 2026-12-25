@@ -8,7 +8,7 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
+  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-promotion|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4

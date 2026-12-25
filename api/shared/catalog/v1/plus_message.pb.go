@@ -11346,6 +11346,227 @@ func (x *PromotionLocation) GetName() string {
 	return ""
 }
 
+// 领券可见性只核实本站成员在当前店是否有合格商品，不披露商品、人员或经营资料。
+type CouponVisibilityRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Realm         string                   `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	BuyerMemberID string                   `protobuf:"bytes,2,opt,name=buyerMemberID,proto3" json:"buyerMemberID,omitempty"`
+	IdentityCode  string                   `protobuf:"bytes,3,opt,name=identityCode,proto3" json:"identityCode,omitempty"`
+	ShopID        string                   `protobuf:"bytes,4,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Scopes        []*CouponVisibilityScope `protobuf:"bytes,5,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponVisibilityRequest) Reset() {
+	*x = CouponVisibilityRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[122]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponVisibilityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponVisibilityRequest) ProtoMessage() {}
+
+func (x *CouponVisibilityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[122]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponVisibilityRequest.ProtoReflect.Descriptor instead.
+func (*CouponVisibilityRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{122}
+}
+
+func (x *CouponVisibilityRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *CouponVisibilityRequest) GetBuyerMemberID() string {
+	if x != nil {
+		return x.BuyerMemberID
+	}
+	return ""
+}
+
+func (x *CouponVisibilityRequest) GetIdentityCode() string {
+	if x != nil {
+		return x.IdentityCode
+	}
+	return ""
+}
+
+func (x *CouponVisibilityRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *CouponVisibilityRequest) GetScopes() []*CouponVisibilityScope {
+	if x != nil {
+		return x.Scopes
+	}
+	return nil
+}
+
+type CouponVisibilityScope struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	DeliveryMethod string                 `protobuf:"bytes,1,opt,name=deliveryMethod,proto3" json:"deliveryMethod,omitempty"`
+	LocationID     string                 `protobuf:"bytes,2,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	ProductIDs     []string               `protobuf:"bytes,3,rep,name=productIDs,proto3" json:"productIDs,omitempty"`
+	SkuIDs         []string               `protobuf:"bytes,4,rep,name=skuIDs,proto3" json:"skuIDs,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CouponVisibilityScope) Reset() {
+	*x = CouponVisibilityScope{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponVisibilityScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponVisibilityScope) ProtoMessage() {}
+
+func (x *CouponVisibilityScope) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponVisibilityScope.ProtoReflect.Descriptor instead.
+func (*CouponVisibilityScope) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *CouponVisibilityScope) GetDeliveryMethod() string {
+	if x != nil {
+		return x.DeliveryMethod
+	}
+	return ""
+}
+
+func (x *CouponVisibilityScope) GetLocationID() string {
+	if x != nil {
+		return x.LocationID
+	}
+	return ""
+}
+
+func (x *CouponVisibilityScope) GetProductIDs() []string {
+	if x != nil {
+		return x.ProductIDs
+	}
+	return nil
+}
+
+func (x *CouponVisibilityScope) GetSkuIDs() []string {
+	if x != nil {
+		return x.SkuIDs
+	}
+	return nil
+}
+
+type CouponVisibilityReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID        string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	CheckedAt     int64                  `protobuf:"varint,4,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	Visible       []bool                 `protobuf:"varint,5,rep,packed,name=visible,proto3" json:"visible,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CouponVisibilityReply) Reset() {
+	*x = CouponVisibilityReply{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[124]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CouponVisibilityReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CouponVisibilityReply) ProtoMessage() {}
+
+func (x *CouponVisibilityReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[124]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CouponVisibilityReply.ProtoReflect.Descriptor instead.
+func (*CouponVisibilityReply) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{124}
+}
+
+func (x *CouponVisibilityReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *CouponVisibilityReply) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *CouponVisibilityReply) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *CouponVisibilityReply) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *CouponVisibilityReply) GetVisible() []bool {
+	if x != nil {
+		return x.Visible
+	}
+	return nil
+}
+
 var File_shared_catalog_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
@@ -12543,7 +12764,31 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"locationID\x18\x01 \x01(\tR\n" +
 	"locationID\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04nameBQ\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\xe0\x01\n" +
+	"\x17CouponVisibilityRequest\x12\x14\n" +
+	"\x05realm\x18\x01 \x01(\tR\x05realm\x12$\n" +
+	"\rbuyerMemberID\x18\x02 \x01(\tR\rbuyerMemberID\x12\"\n" +
+	"\fidentityCode\x18\x03 \x01(\tR\fidentityCode\x12\x16\n" +
+	"\x06shopID\x18\x04 \x01(\tR\x06shopID\x12M\n" +
+	"\x06scopes\x18\x05 \x03(\v2).api.shared.catalog.CouponVisibilityScopeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10(R\x06scopes\"\xaf\x01\n" +
+	"\x15CouponVisibilityScope\x12&\n" +
+	"\x0edeliveryMethod\x18\x01 \x01(\tR\x0edeliveryMethod\x12\x1e\n" +
+	"\n" +
+	"locationID\x18\x02 \x01(\tR\n" +
+	"locationID\x12*\n" +
+	"\n" +
+	"productIDs\x18\x03 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\x10d\x18\x01R\n" +
+	"productIDs\x12\"\n" +
+	"\x06skuIDs\x18\x04 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\x10d\x18\x01R\x06skuIDs\"\x99\x01\n" +
+	"\x15CouponVisibilityReply\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x16\n" +
+	"\x06shopID\x18\x03 \x01(\tR\x06shopID\x12\x1c\n" +
+	"\tcheckedAt\x18\x04 \x01(\x03R\tcheckedAt\x12\x18\n" +
+	"\avisible\x18\x05 \x03(\bR\avisibleBQ\n" +
 	"\x12api.shared.catalogP\x01Z9github.com/zhixingdx/public/api/shared/catalog/v1;catalogb\x06proto3"
 
 var (
@@ -12558,7 +12803,7 @@ func file_shared_catalog_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_catalog_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 123)
+var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 126)
 var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*Spec)(nil),             // 0: api.shared.catalog.Spec
 	(*ProductAttribute)(nil), // 1: api.shared.catalog.ProductAttribute
@@ -12682,7 +12927,10 @@ var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*InspectPromotionTargetsReply)(nil),         // 119: api.shared.catalog.InspectPromotionTargetsReply
 	(*PromotionListing)(nil),                     // 120: api.shared.catalog.PromotionListing
 	(*PromotionLocation)(nil),                    // 121: api.shared.catalog.PromotionLocation
-	nil,                                          // 122: api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	(*CouponVisibilityRequest)(nil),              // 122: api.shared.catalog.CouponVisibilityRequest
+	(*CouponVisibilityScope)(nil),                // 123: api.shared.catalog.CouponVisibilityScope
+	(*CouponVisibilityReply)(nil),                // 124: api.shared.catalog.CouponVisibilityReply
+	nil,                                          // 125: api.shared.catalog.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	0,   // 0: api.shared.catalog.SKUInput.specs:type_name -> api.shared.catalog.Spec
@@ -12730,7 +12978,7 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	76,  // 42: api.shared.catalog.InspectSelectionsReply.items:type_name -> api.shared.catalog.InspectedSelection
 	42,  // 43: api.shared.catalog.InspectedSelection.current:type_name -> api.shared.catalog.Offer
 	41,  // 44: api.shared.catalog.ResolveOffersRequest.items:type_name -> api.shared.catalog.OfferItem
-	122, // 45: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	125, // 45: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
 	80,  // 46: api.shared.catalog.SubscriptionPlanPage.data:type_name -> api.shared.catalog.SubscriptionPlan
 	60,  // 47: api.shared.catalog.SaveSubscriptionDraftRequest.draft:type_name -> api.shared.catalog.SaveProductDraftRequest
 	46,  // 48: api.shared.catalog.SubscriptionOffer.item:type_name -> api.shared.catalog.ResolvedOffer
@@ -12764,11 +13012,12 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	116, // 76: api.shared.catalog.InspectPromotionTargetsReply.handover:type_name -> api.shared.catalog.PromotionHandoverView
 	120, // 77: api.shared.catalog.InspectPromotionTargetsReply.listings:type_name -> api.shared.catalog.PromotionListing
 	121, // 78: api.shared.catalog.InspectPromotionTargetsReply.locations:type_name -> api.shared.catalog.PromotionLocation
-	79,  // [79:79] is the sub-list for method output_type
-	79,  // [79:79] is the sub-list for method input_type
-	79,  // [79:79] is the sub-list for extension type_name
-	79,  // [79:79] is the sub-list for extension extendee
-	0,   // [0:79] is the sub-list for field type_name
+	123, // 79: api.shared.catalog.CouponVisibilityRequest.scopes:type_name -> api.shared.catalog.CouponVisibilityScope
+	80,  // [80:80] is the sub-list for method output_type
+	80,  // [80:80] is the sub-list for method input_type
+	80,  // [80:80] is the sub-list for extension type_name
+	80,  // [80:80] is the sub-list for extension extendee
+	0,   // [0:80] is the sub-list for field type_name
 }
 
 func init() { file_shared_catalog_v1_plus_message_proto_init() }
@@ -12784,7 +13033,7 @@ func file_shared_catalog_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_catalog_v1_plus_message_proto_rawDesc), len(file_shared_catalog_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   123,
+			NumMessages:   126,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
