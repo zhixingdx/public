@@ -20,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedTradeManagePlus_ResolveReturnScope_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ResolveReturnScope"
 	SharedTradeManagePlus_PreviewReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/PreviewReturn"
 	SharedTradeManagePlus_CreateQuote_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
 	SharedTradeManagePlus_GetQuote_FullMethodName                        = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
@@ -90,6 +91,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedTradeManagePlusClient interface {
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
+	ResolveReturnScope(ctx context.Context, in *ReturnScopeRequest, opts ...grpc.CallOption) (*ReturnScope, error)
 	PreviewReturn(ctx context.Context, in *PreviewReturnRequest, opts ...grpc.CallOption) (*ReturnPreview, error)
 	// 报价并核对所选规格
 	CreateQuote(ctx context.Context, in *CreateQuoteRequest, opts ...grpc.CallOption) (*QuoteView, error)
@@ -223,6 +225,16 @@ type sharedTradeManagePlusClient struct {
 
 func NewSharedTradeManagePlusClient(cc grpc.ClientConnInterface) SharedTradeManagePlusClient {
 	return &sharedTradeManagePlusClient{cc}
+}
+
+func (c *sharedTradeManagePlusClient) ResolveReturnScope(ctx context.Context, in *ReturnScopeRequest, opts ...grpc.CallOption) (*ReturnScope, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnScope)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ResolveReturnScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedTradeManagePlusClient) PreviewReturn(ctx context.Context, in *PreviewReturnRequest, opts ...grpc.CallOption) (*ReturnPreview, error) {
@@ -860,6 +872,7 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 // for forward compatibility.
 type SharedTradeManagePlusServer interface {
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
+	ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error)
 	PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error)
 	// 报价并核对所选规格
 	CreateQuote(context.Context, *CreateQuoteRequest) (*QuoteView, error)
@@ -995,6 +1008,9 @@ type SharedTradeManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedTradeManagePlusServer struct{}
 
+func (UnimplementedSharedTradeManagePlusServer) ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveReturnScope not implemented")
+}
 func (UnimplementedSharedTradeManagePlusServer) PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewReturn not implemented")
 }
@@ -1203,6 +1219,24 @@ func RegisterSharedTradeManagePlusServer(s grpc.ServiceRegistrar, srv SharedTrad
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedTradeManagePlus_ServiceDesc, srv)
+}
+
+func _SharedTradeManagePlus_ResolveReturnScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnScopeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ResolveReturnScope(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ResolveReturnScope_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ResolveReturnScope(ctx, req.(*ReturnScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedTradeManagePlus_PreviewReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2346,6 +2380,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.trade.SharedTradeManagePlus",
 	HandlerType: (*SharedTradeManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ResolveReturnScope",
+			Handler:    _SharedTradeManagePlus_ResolveReturnScope_Handler,
+		},
 		{
 			MethodName: "PreviewReturn",
 			Handler:    _SharedTradeManagePlus_PreviewReturn_Handler,

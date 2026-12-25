@@ -7605,6 +7605,218 @@ func (x *SetShopCollectionRequest) GetSellerBindingRevision() int64 {
 
 // 仅独立售后 mTLS 身份可递交。sellerTenantID 是资源归属，actorTenantID 是当前办事账号归属。
 // 受理、代录和审核的动作权限仍分别由身份入口验证。
+type ReturnScopeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	TenantID      string                 `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	ActorID       string                 `protobuf:"bytes,4,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	Access        string                 `protobuf:"bytes,5,opt,name=access,proto3" json:"access,omitempty"`
+	Subscription  bool                   `protobuf:"varint,6,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	ShopID        string                 `protobuf:"bytes,7,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnScopeRequest) Reset() {
+	*x = ReturnScopeRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnScopeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnScopeRequest) ProtoMessage() {}
+
+func (x *ReturnScopeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnScopeRequest.ProtoReflect.Descriptor instead.
+func (*ReturnScopeRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *ReturnScopeRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *ReturnScopeRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ReturnScopeRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ReturnScopeRequest) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *ReturnScopeRequest) GetAccess() string {
+	if x != nil {
+		return x.Access
+	}
+	return ""
+}
+
+func (x *ReturnScopeRequest) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+func (x *ReturnScopeRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+type ReturnBinding struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	SellerPartyID   string                 `protobuf:"bytes,1,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerBindingID string                 `protobuf:"bytes,2,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	Revision        int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ReturnBinding) Reset() {
+	*x = ReturnBinding{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnBinding) ProtoMessage() {}
+
+func (x *ReturnBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnBinding.ProtoReflect.Descriptor instead.
+func (*ReturnBinding) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *ReturnBinding) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *ReturnBinding) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *ReturnBinding) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type ReturnScope struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        *ReturnScopeRequest    `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	BuyerEpoch    int64                  `protobuf:"varint,2,opt,name=buyerEpoch,proto3" json:"buyerEpoch,omitempty"`
+	Bindings      []*ReturnBinding       `protobuf:"bytes,3,rep,name=bindings,proto3" json:"bindings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnScope) Reset() {
+	*x = ReturnScope{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnScope) ProtoMessage() {}
+
+func (x *ReturnScope) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnScope.ProtoReflect.Descriptor instead.
+func (*ReturnScope) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *ReturnScope) GetSource() *ReturnScopeRequest {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *ReturnScope) GetBuyerEpoch() int64 {
+	if x != nil {
+		return x.BuyerEpoch
+	}
+	return 0
+}
+
+func (x *ReturnScope) GetBindings() []*ReturnBinding {
+	if x != nil {
+		return x.Bindings
+	}
+	return nil
+}
+
 type ReturnOrigin struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Project        string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
@@ -7621,7 +7833,7 @@ type ReturnOrigin struct {
 
 func (x *ReturnOrigin) Reset() {
 	*x = ReturnOrigin{}
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7633,7 +7845,7 @@ func (x *ReturnOrigin) String() string {
 func (*ReturnOrigin) ProtoMessage() {}
 
 func (x *ReturnOrigin) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7646,7 +7858,7 @@ func (x *ReturnOrigin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnOrigin.ProtoReflect.Descriptor instead.
 func (*ReturnOrigin) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ReturnOrigin) GetProject() string {
@@ -7718,7 +7930,7 @@ type PreviewReturnRequest struct {
 
 func (x *PreviewReturnRequest) Reset() {
 	*x = PreviewReturnRequest{}
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7730,7 +7942,7 @@ func (x *PreviewReturnRequest) String() string {
 func (*PreviewReturnRequest) ProtoMessage() {}
 
 func (x *PreviewReturnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7743,7 +7955,7 @@ func (x *PreviewReturnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewReturnRequest.ProtoReflect.Descriptor instead.
 func (*PreviewReturnRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *PreviewReturnRequest) GetOrigin() *ReturnOrigin {
@@ -7785,7 +7997,7 @@ type ReturnShare struct {
 
 func (x *ReturnShare) Reset() {
 	*x = ReturnShare{}
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7797,7 +8009,7 @@ func (x *ReturnShare) String() string {
 func (*ReturnShare) ProtoMessage() {}
 
 func (x *ReturnShare) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7810,7 +8022,7 @@ func (x *ReturnShare) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnShare.ProtoReflect.Descriptor instead.
 func (*ReturnShare) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ReturnShare) GetRange() *ServiceRange {
@@ -7853,7 +8065,7 @@ type ReturnPreview struct {
 
 func (x *ReturnPreview) Reset() {
 	*x = ReturnPreview{}
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7865,7 +8077,7 @@ func (x *ReturnPreview) String() string {
 func (*ReturnPreview) ProtoMessage() {}
 
 func (x *ReturnPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7878,7 +8090,7 @@ func (x *ReturnPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnPreview.ProtoReflect.Descriptor instead.
 func (*ReturnPreview) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ReturnPreview) GetSummary() *OrderSummary {
@@ -8720,7 +8932,25 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x13sellerPartyRevision\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x13sellerPartyRevision\x12C\n" +
 	"\x0fsellerBindingID\x18\t \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x0fsellerBindingID\x12=\n" +
 	"\x15sellerBindingRevision\x18\n" +
-	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevision\"\x95\x03\n" +
+	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevision\"\xab\x02\n" +
+	"\x12ReturnScopeRequest\x12#\n" +
+	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x12\x1f\n" +
+	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x02(\x1fR\x05realm\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\btenantID\x12#\n" +
+	"\aactorID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aactorID\x12>\n" +
+	"\x06access\x18\x05 \x01(\tB&\xbaH#r!R\x06memberR\bpurchaseR\x05salesR\x06reviewR\x06access\x12\"\n" +
+	"\fsubscription\x18\x06 \x01(\bR\fsubscription\x12\x1f\n" +
+	"\x06shopID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06shopID\"{\n" +
+	"\rReturnBinding\x12$\n" +
+	"\rsellerPartyID\x18\x01 \x01(\tR\rsellerPartyID\x12(\n" +
+	"\x0fsellerBindingID\x18\x02 \x01(\tR\x0fsellerBindingID\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\xa8\x01\n" +
+	"\vReturnScope\x12<\n" +
+	"\x06source\x18\x01 \x01(\v2$.api.shared.trade.ReturnScopeRequestR\x06source\x12\x1e\n" +
+	"\n" +
+	"buyerEpoch\x18\x02 \x01(\x03R\n" +
+	"buyerEpoch\x12;\n" +
+	"\bbindings\x18\x03 \x03(\v2\x1f.api.shared.trade.ReturnBindingR\bbindings\"\x95\x03\n" +
 	"\fReturnOrigin\x12#\n" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x12\x1f\n" +
 	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x02(\x1fR\x05realm\x12;\n" +
@@ -8765,7 +8995,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 89)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 92)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -8851,11 +9081,14 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 81: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
 	(*GetShopCollectionRequest)(nil),             // 82: api.shared.trade.GetShopCollectionRequest
 	(*SetShopCollectionRequest)(nil),             // 83: api.shared.trade.SetShopCollectionRequest
-	(*ReturnOrigin)(nil),                         // 84: api.shared.trade.ReturnOrigin
-	(*PreviewReturnRequest)(nil),                 // 85: api.shared.trade.PreviewReturnRequest
-	(*ReturnShare)(nil),                          // 86: api.shared.trade.ReturnShare
-	(*ReturnPreview)(nil),                        // 87: api.shared.trade.ReturnPreview
-	nil,                                          // 88: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*ReturnScopeRequest)(nil),                   // 84: api.shared.trade.ReturnScopeRequest
+	(*ReturnBinding)(nil),                        // 85: api.shared.trade.ReturnBinding
+	(*ReturnScope)(nil),                          // 86: api.shared.trade.ReturnScope
+	(*ReturnOrigin)(nil),                         // 87: api.shared.trade.ReturnOrigin
+	(*PreviewReturnRequest)(nil),                 // 88: api.shared.trade.PreviewReturnRequest
+	(*ReturnShare)(nil),                          // 89: api.shared.trade.ReturnShare
+	(*ReturnPreview)(nil),                        // 90: api.shared.trade.ReturnPreview
+	nil,                                          // 91: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -8909,21 +9142,23 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	66, // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	67, // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	69, // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	88, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	91, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	34, // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	73, // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	78, // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
-	84, // 55: api.shared.trade.PreviewReturnRequest.origin:type_name -> api.shared.trade.ReturnOrigin
-	20, // 56: api.shared.trade.ReturnShare.range:type_name -> api.shared.trade.ServiceRange
-	43, // 57: api.shared.trade.ReturnPreview.summary:type_name -> api.shared.trade.OrderSummary
-	45, // 58: api.shared.trade.ReturnPreview.lines:type_name -> api.shared.trade.OrderLineView
-	26, // 59: api.shared.trade.ReturnPreview.work:type_name -> api.shared.trade.ServiceWork
-	86, // 60: api.shared.trade.ReturnPreview.shares:type_name -> api.shared.trade.ReturnShare
-	61, // [61:61] is the sub-list for method output_type
-	61, // [61:61] is the sub-list for method input_type
-	61, // [61:61] is the sub-list for extension type_name
-	61, // [61:61] is the sub-list for extension extendee
-	0,  // [0:61] is the sub-list for field type_name
+	84, // 55: api.shared.trade.ReturnScope.source:type_name -> api.shared.trade.ReturnScopeRequest
+	85, // 56: api.shared.trade.ReturnScope.bindings:type_name -> api.shared.trade.ReturnBinding
+	87, // 57: api.shared.trade.PreviewReturnRequest.origin:type_name -> api.shared.trade.ReturnOrigin
+	20, // 58: api.shared.trade.ReturnShare.range:type_name -> api.shared.trade.ServiceRange
+	43, // 59: api.shared.trade.ReturnPreview.summary:type_name -> api.shared.trade.OrderSummary
+	45, // 60: api.shared.trade.ReturnPreview.lines:type_name -> api.shared.trade.OrderLineView
+	26, // 61: api.shared.trade.ReturnPreview.work:type_name -> api.shared.trade.ServiceWork
+	89, // 62: api.shared.trade.ReturnPreview.shares:type_name -> api.shared.trade.ReturnShare
+	63, // [63:63] is the sub-list for method output_type
+	63, // [63:63] is the sub-list for method input_type
+	63, // [63:63] is the sub-list for extension type_name
+	63, // [63:63] is the sub-list for extension extendee
+	0,  // [0:63] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -8938,7 +9173,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   89,
+			NumMessages:   92,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

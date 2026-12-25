@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package api.shared.aftersale;
+
+option go_package = "github.com/zhixingdx/public/api/shared/aftersale/v1;aftersale";
+option java_multiple_files = true;
+option java_package = "api.shared.aftersale";
+
+import "google/api/annotations.proto";
+import "shared/aftersale/v1/plus_message.proto";
+
+service SharedAftersalePortalPlus {
+  rpc PreviewCase(PreviewRequest) returns (Intake) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/preview" body: "*"};
+  }
+  rpc OpenCase(Application) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/open" body: "*"};
+  }
+  rpc ListMyCases(CaseFilter) returns (ClaimPage) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/list" body: "*"};
+  }
+  rpc GetCase(CaseKey) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/get" body: "*"};
+  }
+  rpc AddEvidenceCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/addEvidence" body: "*"};
+  }
+  rpc ConfirmIntakeCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/confirmIntake" body: "*"};
+  }
+  rpc RejectIntakeCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/rejectIntake" body: "*"};
+  }
+  rpc WithdrawCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/portal/plus/member/withdraw" body: "*"};
+  }
+}

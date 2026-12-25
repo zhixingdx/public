@@ -894,6 +894,26 @@ message SetShopCollectionRequest {
 
 // 仅独立售后 mTLS 身份可递交。sellerTenantID 是资源归属，actorTenantID 是当前办事账号归属。
 // 受理、代录和审核的动作权限仍分别由身份入口验证。
+message ReturnScopeRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes:2,max_bytes:31}];
+  string tenantID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string actorID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string access = 5 [(buf.validate.field).string = {in:["member","purchase","sales","review"]}];
+  bool subscription = 6;
+  string shopID = 7 [(buf.validate.field).string.max_bytes = 15];
+}
+message ReturnBinding {
+  string sellerPartyID = 1;
+  string sellerBindingID = 2;
+  int64 revision = 3;
+}
+message ReturnScope {
+  ReturnScopeRequest source = 1;
+  int64 buyerEpoch = 2;
+  repeated ReturnBinding bindings = 3;
+}
+
 message ReturnOrigin {
   string project = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   string realm = 2 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];

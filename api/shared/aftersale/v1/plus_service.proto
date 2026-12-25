@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package api.shared.aftersale;
+
+option go_package = "github.com/zhixingdx/public/api/shared/aftersale/v1;aftersale";
+option java_multiple_files = true;
+option java_package = "api.shared.aftersale";
+
+import "google/api/annotations.proto";
+import "shared/aftersale/v1/plus_message.proto";
+
+service SharedAftersaleManagePlus {
+  rpc PreviewPurchaseCase(PreviewRequest) returns (Intake) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/preview" body: "*"};
+  }
+  rpc OpenPurchaseCase(Application) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/open" body: "*"};
+  }
+  rpc ListPurchaseCases(CaseFilter) returns (ClaimPage) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/list" body: "*"};
+  }
+  rpc GetPurchaseCase(CaseKey) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/get" body: "*"};
+  }
+  rpc AddEvidencePurchaseCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/addEvidence" body: "*"};
+  }
+  rpc ConfirmIntakePurchaseCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/confirmIntake" body: "*"};
+  }
+  rpc RejectIntakePurchaseCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/rejectIntake" body: "*"};
+  }
+  rpc WithdrawPurchaseCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/purchase/withdraw" body: "*"};
+  }
+  rpc PreviewSalesCase(PreviewRequest) returns (Intake) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/preview" body: "*"};
+  }
+  rpc RecordSalesCase(Application) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/record" body: "*"};
+  }
+  rpc ListSalesCases(CaseFilter) returns (ClaimPage) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/list" body: "*"};
+  }
+  rpc GetSalesCase(CaseKey) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/get" body: "*"};
+  }
+  rpc AddEvidenceSalesCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/addEvidence" body: "*"};
+  }
+  rpc AddNoteSalesCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/addNote" body: "*"};
+  }
+  rpc RequestEvidenceSalesCase(ChangeRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/requestEvidence" body: "*"};
+  }
+}

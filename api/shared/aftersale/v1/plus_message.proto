@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package api.shared.aftersale;
+
+option go_package = "github.com/zhixingdx/public/api/shared/aftersale/v1;aftersale";
+option java_multiple_files = true;
+option java_package = "api.shared.aftersale";
+
+import "buf/validate/validate.proto";
+
+// 资源归原始销售租户，经办账号只从当前入口取得。
+message OriginalOrder {
+ string sellerTenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15,pattern:"^[a-zA-Z0-9_-]+$"}];
+ string orderID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15,pattern:"^[a-zA-Z0-9_-]+$"}];
+ bool subscription = 3;
+}
+message CaseKey {
+ OriginalOrder source = 1 [(buf.validate.field).required = true];
+ string claimID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15,pattern:"^[a-zA-Z0-9_-]+$"}];
+ // 仅 Get 翻阅此前可见的记录使用，不参与命令。
+ int64 beforeRevision = 3 [(buf.validate.field).int64.gte = 0];
+}
+message PreviewRequest {
+ OriginalOrder source = 1 [(buf.validate.field).required = true];
+ int64 workRevision = 2 [(buf.validate.field).int64.gte = 0];
+ string afterBatchID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
+}
+message Interval {
+ string lineID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15,pattern:"^[a-zA-Z0-9_-]+$"}];
+ int32 first = 2 [(buf.validate.field).int32 = {gt:0,lte:999}];
+ int32 last = 3 [(buf.validate.field).int32 = {gt:0,lte:999}];
+ string batchID = 4 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
+}
+message IntakeRange {
+ Interval units = 1;
+ string state = 2;
+ int64 acceptedAt = 3;
+ int64 untilAt = 4;
+ string reviewReason = 5;
+ bool frozen = 6;
+}
+message UnitAmount {
+ int32 first = 1;
+ int32 last = 2;
+ int64 payable = 3;
+}
+message IntakeLine {
+ string lineID = 1;
+ string title = 2;
+ string skuCode = 3;
+ string salesUnit = 4;
+ string kind = 5;
+ string mode = 6;
+ int32 quantity = 7;
+ int64 originalAmount = 8;
+ repeated UnitAmount amounts = 9;
+ string terms = 10;
+ int32 days = 11;
+ string termStatus = 12;
+ int64 termStart = 13;
+ int64 termEnd = 14;
+}
+message Intake {
+ OriginalOrder source = 1;
+ int64 orderRevision = 2;
+ int64 workRevision = 3;
+ string progress = 4;
+ repeated IntakeLine lines = 5;
+ repeated IntakeRange ranges = 6;
+ string nextBatchID = 7;
+ int64 checkedAt = 8;
+}
+message Demand {
+ Interval units = 1 [(buf.validate.field).required = true];
+ string reason = 2 [(buf.validate.field).string = {in:["cancel","missing","quality","wrong","damaged","dispute","return","stop","other"]}];
+ string kind = 3 [(buf.validate.field).string = {in:["refund","return_refund","replace","redo","compensation","revoke","assistance"]}];
+ int64 amount = 4 [(buf.validate.field).int64.gte = 0];
+}
+message Application {
+ OriginalOrder source = 1 [(buf.validate.field).required = true];
+ string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:64,pattern:"^[a-zA-Z0-9_-]+$"}];
+ int64 orderRevision = 3 [(buf.validate.field).int64.gt = 0];
+ int64 workRevision = 4 [(buf.validate.field).int64.gte = 0];
+ repeated Demand demands = 5 [(buf.validate.field).repeated = {min_items:1,max_items:50}];
+ string note = 6 [(buf.validate.field).string.max_len = 500];
+ // 卖方代录须提供原始通知时刻和来源编号。
+ int64 notifiedAt = 7 [(buf.validate.field).int64.gte = 0];
+ string customerRef = 8 [(buf.validate.field).string = {max_bytes:127,pattern:"^[A-Za-z0-9_-]*$"}];
+}
+message ChangeRequest {
+ CaseKey key = 1 [(buf.validate.field).required = true];
+ string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:64,pattern:"^[a-zA-Z0-9_-]+$"}];
+ int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+ string note = 4 [(buf.validate.field).string.max_len = 500];
+}
+message ClaimSummary {
+ CaseKey key = 1;
+ string shopID = 2;
+ string status = 3;
+ string intake = 4;
+ int64 receivedAt = 5;
+ int64 notifiedAt = 6;
+ int64 revision = 7;
+ bool manual = 8;
+ int64 nextActionAt = 9;
+}
+message ClaimLine {
+ int32 itemNo = 1;
+ Demand demand = 2;
+ int64 acceptedAt = 3;
+ int64 untilAt = 4;
+ int64 originalAmount = 5;
+ string reviewReason = 6;
+ string productVersionID = 7;
+ string deliveryState = 8;
+}
+message Entry {
+ string operation = 1;
+ string actorSide = 2;
+ string note = 3;
+ int64 recordedAt = 4;
+ int64 revision = 5;
+}
+message ClaimDetail {
+ ClaimSummary summary = 1;
+ repeated ClaimLine items = 2;
+ repeated Entry entries = 3;
+ repeated string actions = 4;
+ int64 beforeRevision = 5;
+}
+message CaseFilter {
+ string shopID = 1 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
+ string status = 2 [(buf.validate.field).string.max_bytes = 31];
+ int32 pageSize = 3 [(buf.validate.field).int32 = {gte:0,lte:50}];
+ string cursor = 4 [(buf.validate.field).string.max_bytes = 512];
+ bool subscription = 5;
+}
+message ClaimPage {
+ repeated ClaimSummary rows = 1;
+ string nextCursor = 2;
+}
