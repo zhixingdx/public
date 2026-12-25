@@ -25,25 +25,30 @@ var File_shared_catalog_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_catalog_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/catalog/v1/plus_portal_service.proto\x12\x12api.shared.catalog\x1a\x1cgoogle/api/annotations.proto\x1a$shared/catalog/v1/plus_message.proto2\xe7\x02\n" +
+	"+shared/catalog/v1/plus_portal_service.proto\x12\x12api.shared.catalog\x1a\x1cgoogle/api/annotations.proto\x1a$shared/catalog/v1/plus_message.proto2\x94\x04\n" +
 	"\x17SharedCatalogPortalPlus\x12\xa1\x01\n" +
-	"\x12ListMemberListings\x12-.api.shared.catalog.ListMemberListingsRequest\x1a\x1d.api.shared.catalog.OfferPage\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/catalog/portal/listing/accessible/list\x12\xa7\x01\n" +
+	"\x12ListMemberListings\x12-.api.shared.catalog.ListMemberListingsRequest\x1a\x1d.api.shared.catalog.OfferPage\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/catalog/portal/listing/accessible/list\x12\xaa\x01\n" +
+	"\x10ListPickupPoints\x12+.api.shared.catalog.ListPickupPointsRequest\x1a!.api.shared.catalog.PickupOptions\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/catalog/portal/listing/accessible/pickup-points\x12\xa7\x01\n" +
 	"\x13DetailMemberListing\x12..api.shared.catalog.DetailMemberListingRequest\x1a\x1f.api.shared.catalog.OfferDetail\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/catalog/portal/listing/accessible/detailBQ\n" +
 	"\x12api.shared.catalogP\x01Z9github.com/zhixingdx/public/api/shared/catalog/v1;catalogb\x06proto3"
 
 var file_shared_catalog_v1_plus_portal_service_proto_goTypes = []any{
 	(*ListMemberListingsRequest)(nil),  // 0: api.shared.catalog.ListMemberListingsRequest
-	(*DetailMemberListingRequest)(nil), // 1: api.shared.catalog.DetailMemberListingRequest
-	(*OfferPage)(nil),                  // 2: api.shared.catalog.OfferPage
-	(*OfferDetail)(nil),                // 3: api.shared.catalog.OfferDetail
+	(*ListPickupPointsRequest)(nil),    // 1: api.shared.catalog.ListPickupPointsRequest
+	(*DetailMemberListingRequest)(nil), // 2: api.shared.catalog.DetailMemberListingRequest
+	(*OfferPage)(nil),                  // 3: api.shared.catalog.OfferPage
+	(*PickupOptions)(nil),              // 4: api.shared.catalog.PickupOptions
+	(*OfferDetail)(nil),                // 5: api.shared.catalog.OfferDetail
 }
 var file_shared_catalog_v1_plus_portal_service_proto_depIdxs = []int32{
 	0, // 0: api.shared.catalog.SharedCatalogPortalPlus.ListMemberListings:input_type -> api.shared.catalog.ListMemberListingsRequest
-	1, // 1: api.shared.catalog.SharedCatalogPortalPlus.DetailMemberListing:input_type -> api.shared.catalog.DetailMemberListingRequest
-	2, // 2: api.shared.catalog.SharedCatalogPortalPlus.ListMemberListings:output_type -> api.shared.catalog.OfferPage
-	3, // 3: api.shared.catalog.SharedCatalogPortalPlus.DetailMemberListing:output_type -> api.shared.catalog.OfferDetail
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	1, // 1: api.shared.catalog.SharedCatalogPortalPlus.ListPickupPoints:input_type -> api.shared.catalog.ListPickupPointsRequest
+	2, // 2: api.shared.catalog.SharedCatalogPortalPlus.DetailMemberListing:input_type -> api.shared.catalog.DetailMemberListingRequest
+	3, // 3: api.shared.catalog.SharedCatalogPortalPlus.ListMemberListings:output_type -> api.shared.catalog.OfferPage
+	4, // 4: api.shared.catalog.SharedCatalogPortalPlus.ListPickupPoints:output_type -> api.shared.catalog.PickupOptions
+	5, // 5: api.shared.catalog.SharedCatalogPortalPlus.DetailMemberListing:output_type -> api.shared.catalog.OfferDetail
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

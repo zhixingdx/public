@@ -67,6 +67,14 @@ service SharedTradeManagePlus {
   rpc GetDeliveryBatches(ServiceBatchesRequest) returns (ServiceWork) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/service/batches" body: "*"};
   }
+  // 获权员工为本单位采购单签发当次自提凭证
+  rpc IssuePickupPass(PickupPassRequest) returns (PickupPassReply) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/pickup/issue" body: "*"};
+  }
+  // 获权员工为本单位采购单撤销当次自提凭证
+  rpc RevokePickupPass(PickupPassRequest) returns (PickupPassReply) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/pickup/revoke" body: "*"};
+  }
   // 答复未交付份额延期提议
   rpc DecideExtension(DecideExtensionRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/service/extension" body: "*"};

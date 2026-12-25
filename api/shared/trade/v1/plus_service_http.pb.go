@@ -46,6 +46,7 @@ const OperationSharedTradeManagePlusGetSubscriptionAfterSale = "/api.shared.trad
 const OperationSharedTradeManagePlusGetSubscriptionOrder = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionOrder"
 const OperationSharedTradeManagePlusGetSubscriptionPayment = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionPayment"
 const OperationSharedTradeManagePlusGetSubscriptionQuote = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionQuote"
+const OperationSharedTradeManagePlusIssuePickupPass = "/api.shared.trade.SharedTradeManagePlus/IssuePickupPass"
 const OperationSharedTradeManagePlusListAfterSales = "/api.shared.trade.SharedTradeManagePlus/ListAfterSales"
 const OperationSharedTradeManagePlusListChecks = "/api.shared.trade.SharedTradeManagePlus/ListChecks"
 const OperationSharedTradeManagePlusListIssues = "/api.shared.trade.SharedTradeManagePlus/ListIssues"
@@ -69,6 +70,7 @@ const OperationSharedTradeManagePlusResumeSubscriptionPayment = "/api.shared.tra
 const OperationSharedTradeManagePlusReviewAfterSale = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
 const OperationSharedTradeManagePlusReviewIssue = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
 const OperationSharedTradeManagePlusReviewSubscriptionRefund = "/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund"
+const OperationSharedTradeManagePlusRevokePickupPass = "/api.shared.trade.SharedTradeManagePlus/RevokePickupPass"
 const OperationSharedTradeManagePlusSetServicePolicy = "/api.shared.trade.SharedTradeManagePlus/SetServicePolicy"
 const OperationSharedTradeManagePlusSetShopCollection = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
 const OperationSharedTradeManagePlusSetShopGate = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
@@ -134,6 +136,8 @@ type SharedTradeManagePlusHTTPServer interface {
 	GetSubscriptionPayment(context.Context, *GetPaymentRequest) (*PaymentView, error)
 	// GetSubscriptionQuote 查看本人订阅报价
 	GetSubscriptionQuote(context.Context, *GetQuoteRequest) (*QuoteView, error)
+	// IssuePickupPass 获权员工为本单位采购单签发当次自提凭证
+	IssuePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
 	// ListAfterSales 查询店铺售后
 	ListAfterSales(context.Context, *ListAfterSalesRequest) (*CasePage, error)
 	// ListChecks 查询按日核对历史
@@ -180,6 +184,8 @@ type SharedTradeManagePlusHTTPServer interface {
 	ReviewIssue(context.Context, *ReviewIssueRequest) (*IssueView, error)
 	// ReviewSubscriptionRefund 业务复核订阅售后
 	ReviewSubscriptionRefund(context.Context, *ReviewAfterSaleRequest) (*CaseView, error)
+	// RevokePickupPass 获权员工为本单位采购单撤销当次自提凭证
+	RevokePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
 	// SetServicePolicy 设置本店人工服务接单和交付时限
 	SetServicePolicy(context.Context, *SetServicePolicyRequest) (*ShopGateView, error)
 	// SetShopCollection 按支付方式绑定本店商户或启停收款
@@ -212,6 +218,8 @@ func RegisterSharedTradeManagePlusHTTPServer(s *http.Server, srv SharedTradeMana
 	r.Handle("POST", "/api/shared/trade/manage/buyer/order/cancel", _SharedTradeManagePlus_CancelOrder1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/delivery/accept", _SharedTradeManagePlus_AcceptServiceBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/service/batches", _SharedTradeManagePlus_GetDeliveryBatches1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/buyer/pickup/issue", _SharedTradeManagePlus_IssuePickupPass1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/buyer/pickup/revoke", _SharedTradeManagePlus_RevokePickupPass1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/buyer/service/extension", _SharedTradeManagePlus_DecideExtension1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/detail", _SharedTradeManagePlus_GetShopCollection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/set", _SharedTradeManagePlus_SetShopCollection0_HTTP_Handler(srv))
@@ -520,6 +528,44 @@ func _SharedTradeManagePlus_GetDeliveryBatches1_HTTP_Handler(srv SharedTradeMana
 			return err
 		}
 		reply := out.(*ServiceWork)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_IssuePickupPass1_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PickupPassRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusIssuePickupPass)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.IssuePickupPass(ctx, req.(*PickupPassRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PickupPassReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_RevokePickupPass1_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PickupPassRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusRevokePickupPass)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RevokePickupPass(ctx, req.(*PickupPassRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PickupPassReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1417,6 +1463,8 @@ type SharedTradeManagePlusHTTPClient interface {
 	GetSubscriptionPayment(ctx context.Context, req *GetPaymentRequest, opts ...http.CallOption) (rsp *PaymentView, err error)
 	// GetSubscriptionQuote 查看本人订阅报价
 	GetSubscriptionQuote(ctx context.Context, req *GetQuoteRequest, opts ...http.CallOption) (rsp *QuoteView, err error)
+	// IssuePickupPass 获权员工为本单位采购单签发当次自提凭证
+	IssuePickupPass(ctx context.Context, req *PickupPassRequest, opts ...http.CallOption) (rsp *PickupPassReply, err error)
 	// ListAfterSales 查询店铺售后
 	ListAfterSales(ctx context.Context, req *ListAfterSalesRequest, opts ...http.CallOption) (rsp *CasePage, err error)
 	// ListChecks 查询按日核对历史
@@ -1463,6 +1511,8 @@ type SharedTradeManagePlusHTTPClient interface {
 	ReviewIssue(ctx context.Context, req *ReviewIssueRequest, opts ...http.CallOption) (rsp *IssueView, err error)
 	// ReviewSubscriptionRefund 业务复核订阅售后
 	ReviewSubscriptionRefund(ctx context.Context, req *ReviewAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
+	// RevokePickupPass 获权员工为本单位采购单撤销当次自提凭证
+	RevokePickupPass(ctx context.Context, req *PickupPassRequest, opts ...http.CallOption) (rsp *PickupPassReply, err error)
 	// SetServicePolicy 设置本店人工服务接单和交付时限
 	SetServicePolicy(ctx context.Context, req *SetServicePolicyRequest, opts ...http.CallOption) (rsp *ShopGateView, err error)
 	// SetShopCollection 按支付方式绑定本店商户或启停收款
@@ -1991,6 +2041,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) GetSubscriptionQuote(ctx context.C
 	return &out, nil
 }
 
+// IssuePickupPass 获权员工为本单位采购单签发当次自提凭证
+func (c *SharedTradeManagePlusHTTPClientImpl) IssuePickupPass(ctx context.Context, in *PickupPassRequest, opts ...http.CallOption) (*PickupPassReply, error) {
+	var out PickupPassReply
+	pattern := "/api/shared/trade/manage/buyer/pickup/issue"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusIssuePickupPass),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListAfterSales 查询店铺售后
 func (c *SharedTradeManagePlusHTTPClientImpl) ListAfterSales(ctx context.Context, in *ListAfterSalesRequest, opts ...http.CallOption) (*CasePage, error) {
 	var out CasePage
@@ -2396,6 +2464,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) ReviewSubscriptionRefund(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusReviewSubscriptionRefund),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RevokePickupPass 获权员工为本单位采购单撤销当次自提凭证
+func (c *SharedTradeManagePlusHTTPClientImpl) RevokePickupPass(ctx context.Context, in *PickupPassRequest, opts ...http.CallOption) (*PickupPassReply, error) {
+	var out PickupPassReply
+	pattern := "/api/shared/trade/manage/buyer/pickup/revoke"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusRevokePickupPass),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -187,6 +187,33 @@ message DeliveryRequest {
   repeated ServiceRange ranges = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
 }
 
+// 交付页只展示代次和可办理状态。明码仅在新签发的同步响应中返回。
+message PickupBatch {
+  int64 preparedAt = 1;
+  int64 generation = 2;
+  string passState = 3;
+  int64 validUntil = 4;
+  bool handoverStarted = 5;
+  bool stopRequested = 6;
+}
+
+message PickupPassRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string batchID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 batchRevision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 expectedGeneration = 5 [(buf.validate.field).int64.gte = 0];
+  bool bearerConfirmed = 6;
+}
+
+message PickupPassReply {
+  string batchID = 1;
+  int64 batchRevision = 2;
+  int64 generation = 3;
+  int64 validUntil = 4;
+  string pass = 5;
+}
+
 message ServiceBatch {
   string batchID = 1;
   int64 revision = 2;
@@ -200,6 +227,7 @@ message ServiceBatch {
   string proofRecordID = 10;
   int64 acceptedAt = 11;
   repeated ServiceRange ranges = 12;
+  PickupBatch pickup = 13;
 }
 
 message ServiceWork {
@@ -422,6 +450,7 @@ message OrderSummary {
   // 成交后等待资源核销，未接单时仍可取消。
   bool resourcesPending = 30;
   PickupPoint pickup = 31;
+  int32 pickedUpQuantity = 32;
 }
 
 message OrderPage {

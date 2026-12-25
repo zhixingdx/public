@@ -34,6 +34,8 @@ const (
 	SharedTradeManagePlus_CancelOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
 	SharedTradeManagePlus_AcceptServiceBatch_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/AcceptServiceBatch"
 	SharedTradeManagePlus_GetDeliveryBatches_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetDeliveryBatches"
+	SharedTradeManagePlus_IssuePickupPass_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/IssuePickupPass"
+	SharedTradeManagePlus_RevokePickupPass_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/RevokePickupPass"
 	SharedTradeManagePlus_DecideExtension_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/DecideExtension"
 	SharedTradeManagePlus_GetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
 	SharedTradeManagePlus_SetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
@@ -112,6 +114,10 @@ type SharedTradeManagePlusClient interface {
 	AcceptServiceBatch(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 查看采购订单后续交付批次
 	GetDeliveryBatches(ctx context.Context, in *ServiceBatchesRequest, opts ...grpc.CallOption) (*ServiceWork, error)
+	// 获权员工为本单位采购单签发当次自提凭证
+	IssuePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error)
+	// 获权员工为本单位采购单撤销当次自提凭证
+	RevokePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error)
 	// 答复未交付份额延期提议
 	DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 按支付方式查看本店收款绑定与可用商户
@@ -344,6 +350,26 @@ func (c *sharedTradeManagePlusClient) GetDeliveryBatches(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ServiceWork)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetDeliveryBatches_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) IssuePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PickupPassReply)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_IssuePickupPass_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) RevokePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PickupPassReply)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RevokePickupPass_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -822,6 +848,10 @@ type SharedTradeManagePlusServer interface {
 	AcceptServiceBatch(context.Context, *DeliveryRequest) (*OrderView, error)
 	// 查看采购订单后续交付批次
 	GetDeliveryBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error)
+	// 获权员工为本单位采购单签发当次自提凭证
+	IssuePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
+	// 获权员工为本单位采购单撤销当次自提凭证
+	RevokePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
 	// 答复未交付份额延期提议
 	DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error)
 	// 按支付方式查看本店收款绑定与可用商户
@@ -961,6 +991,12 @@ func (UnimplementedSharedTradeManagePlusServer) AcceptServiceBatch(context.Conte
 }
 func (UnimplementedSharedTradeManagePlusServer) GetDeliveryBatches(context.Context, *ServiceBatchesRequest) (*ServiceWork, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDeliveryBatches not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) IssuePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssuePickupPass not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RevokePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokePickupPass not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method DecideExtension not implemented")
@@ -1363,6 +1399,42 @@ func _SharedTradeManagePlus_GetDeliveryBatches_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).GetDeliveryBatches(ctx, req.(*ServiceBatchesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_IssuePickupPass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PickupPassRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).IssuePickupPass(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_IssuePickupPass_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).IssuePickupPass(ctx, req.(*PickupPassRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_RevokePickupPass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PickupPassRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RevokePickupPass(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RevokePickupPass_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RevokePickupPass(ctx, req.(*PickupPassRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2221,6 +2293,14 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDeliveryBatches",
 			Handler:    _SharedTradeManagePlus_GetDeliveryBatches_Handler,
+		},
+		{
+			MethodName: "IssuePickupPass",
+			Handler:    _SharedTradeManagePlus_IssuePickupPass_Handler,
+		},
+		{
+			MethodName: "RevokePickupPass",
+			Handler:    _SharedTradeManagePlus_RevokePickupPass_Handler,
 		},
 		{
 			MethodName: "DecideExtension",

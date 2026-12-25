@@ -58,6 +58,14 @@ service SharedTradePortalPlus {
   rpc GetDeliveryBatches(ServiceBatchesRequest) returns (ServiceWork) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/service/batches" body: "*"};
   }
+  // [免权限] 本站成员为本人订单签发当次自提凭证
+  rpc IssuePickupPass(PickupPassRequest) returns (PickupPassReply) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/pickup/issue" body: "*"};
+  }
+  // [免权限] 本站成员为本人订单撤销当次自提凭证
+  rpc RevokePickupPass(PickupPassRequest) returns (PickupPassReply) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/pickup/revoke" body: "*"};
+  }
   // 答复未交付份额延期提议
   rpc DecideExtension(DecideExtensionRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/service/extension" body: "*"};

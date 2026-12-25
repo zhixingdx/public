@@ -52,6 +52,7 @@ const (
 	SharedCatalogManagePlus_GetManagedListing_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/GetManagedListing"
 	SharedCatalogManagePlus_ListPrices_FullMethodName                    = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
 	SharedCatalogManagePlus_ListAccessibleListings_FullMethodName        = "/api.shared.catalog.SharedCatalogManagePlus/ListAccessibleListings"
+	SharedCatalogManagePlus_ListPickupPoints_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListPickupPoints"
 	SharedCatalogManagePlus_DetailAccessibleListing_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/DetailAccessibleListing"
 	SharedCatalogManagePlus_ListVisibleSubscriptionOffers_FullMethodName = "/api.shared.catalog.SharedCatalogManagePlus/ListVisibleSubscriptionOffers"
 	SharedCatalogManagePlus_ResolveSubscriptionOffer_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/ResolveSubscriptionOffer"
@@ -144,6 +145,8 @@ type SharedCatalogManagePlusClient interface {
 	ListPrices(ctx context.Context, in *ListPricesRequest, opts ...grpc.CallOption) (*PricePage, error)
 	// 浏览可采购商品
 	ListAccessibleListings(ctx context.Context, in *ListAccessibleListingsRequest, opts ...grpc.CallOption) (*OfferPage, error)
+	// 查询所选实物共同开放的自提网点
+	ListPickupPoints(ctx context.Context, in *ListPickupPointsRequest, opts ...grpc.CallOption) (*PickupOptions, error)
 	// 查看可采购商品详情
 	DetailAccessibleListing(ctx context.Context, in *DetailAccessibleListingRequest, opts ...grpc.CallOption) (*OfferDetail, error)
 	// 仅限内网 shared-trade 按受信员工身份列举同渠道官方店的可购套餐
@@ -518,6 +521,16 @@ func (c *sharedCatalogManagePlusClient) ListAccessibleListings(ctx context.Conte
 	return out, nil
 }
 
+func (c *sharedCatalogManagePlusClient) ListPickupPoints(ctx context.Context, in *ListPickupPointsRequest, opts ...grpc.CallOption) (*PickupOptions, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PickupOptions)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListPickupPoints_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedCatalogManagePlusClient) DetailAccessibleListing(ctx context.Context, in *DetailAccessibleListingRequest, opts ...grpc.CallOption) (*OfferDetail, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OfferDetail)
@@ -806,6 +819,8 @@ type SharedCatalogManagePlusServer interface {
 	ListPrices(context.Context, *ListPricesRequest) (*PricePage, error)
 	// 浏览可采购商品
 	ListAccessibleListings(context.Context, *ListAccessibleListingsRequest) (*OfferPage, error)
+	// 查询所选实物共同开放的自提网点
+	ListPickupPoints(context.Context, *ListPickupPointsRequest) (*PickupOptions, error)
 	// 查看可采购商品详情
 	DetailAccessibleListing(context.Context, *DetailAccessibleListingRequest) (*OfferDetail, error)
 	// 仅限内网 shared-trade 按受信员工身份列举同渠道官方店的可购套餐
@@ -955,6 +970,9 @@ func (UnimplementedSharedCatalogManagePlusServer) ListPrices(context.Context, *L
 }
 func (UnimplementedSharedCatalogManagePlusServer) ListAccessibleListings(context.Context, *ListAccessibleListingsRequest) (*OfferPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAccessibleListings not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListPickupPoints(context.Context, *ListPickupPointsRequest) (*PickupOptions, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPickupPoints not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) DetailAccessibleListing(context.Context, *DetailAccessibleListingRequest) (*OfferDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAccessibleListing not implemented")
@@ -1620,6 +1638,24 @@ func _SharedCatalogManagePlus_ListAccessibleListings_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCatalogManagePlus_ListPickupPoints_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPickupPointsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListPickupPoints(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListPickupPoints_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListPickupPoints(ctx, req.(*ListPickupPointsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedCatalogManagePlus_DetailAccessibleListing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DetailAccessibleListingRequest)
 	if err := dec(in); err != nil {
@@ -2150,6 +2186,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAccessibleListings",
 			Handler:    _SharedCatalogManagePlus_ListAccessibleListings_Handler,
+		},
+		{
+			MethodName: "ListPickupPoints",
+			Handler:    _SharedCatalogManagePlus_ListPickupPoints_Handler,
 		},
 		{
 			MethodName: "DetailAccessibleListing",

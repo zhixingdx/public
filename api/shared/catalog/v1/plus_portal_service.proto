@@ -14,6 +14,10 @@ service SharedCatalogPortalPlus {
   rpc ListMemberListings(ListMemberListingsRequest) returns (OfferPage) {
     option (google.api.http) = {post: "/api/shared/catalog/portal/listing/accessible/list" body: "*"};
   }
+  // [免权限] 查询所选实物共同开放的自提网点
+  rpc ListPickupPoints(ListPickupPointsRequest) returns (PickupOptions) {
+    option (google.api.http) = {post: "/api/shared/catalog/portal/listing/accessible/pickup-points" body: "*"};
+  }
   // [免权限] 查看当前成员身份在本站可购的商品详情
   rpc DetailMemberListing(DetailMemberListingRequest) returns (OfferDetail) {
     option (google.api.http) = {post: "/api/shared/catalog/portal/listing/accessible/detail" body: "*"};

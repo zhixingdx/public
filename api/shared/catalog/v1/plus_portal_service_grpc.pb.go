@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedCatalogPortalPlus_ListMemberListings_FullMethodName  = "/api.shared.catalog.SharedCatalogPortalPlus/ListMemberListings"
+	SharedCatalogPortalPlus_ListPickupPoints_FullMethodName    = "/api.shared.catalog.SharedCatalogPortalPlus/ListPickupPoints"
 	SharedCatalogPortalPlus_DetailMemberListing_FullMethodName = "/api.shared.catalog.SharedCatalogPortalPlus/DetailMemberListing"
 )
 
@@ -29,6 +30,8 @@ const (
 type SharedCatalogPortalPlusClient interface {
 	// [免权限] 浏览当前成员身份在本站可购的商品
 	ListMemberListings(ctx context.Context, in *ListMemberListingsRequest, opts ...grpc.CallOption) (*OfferPage, error)
+	// [免权限] 查询所选实物共同开放的自提网点
+	ListPickupPoints(ctx context.Context, in *ListPickupPointsRequest, opts ...grpc.CallOption) (*PickupOptions, error)
 	// [免权限] 查看当前成员身份在本站可购的商品详情
 	DetailMemberListing(ctx context.Context, in *DetailMemberListingRequest, opts ...grpc.CallOption) (*OfferDetail, error)
 }
@@ -51,6 +54,16 @@ func (c *sharedCatalogPortalPlusClient) ListMemberListings(ctx context.Context, 
 	return out, nil
 }
 
+func (c *sharedCatalogPortalPlusClient) ListPickupPoints(ctx context.Context, in *ListPickupPointsRequest, opts ...grpc.CallOption) (*PickupOptions, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PickupOptions)
+	err := c.cc.Invoke(ctx, SharedCatalogPortalPlus_ListPickupPoints_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedCatalogPortalPlusClient) DetailMemberListing(ctx context.Context, in *DetailMemberListingRequest, opts ...grpc.CallOption) (*OfferDetail, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OfferDetail)
@@ -67,6 +80,8 @@ func (c *sharedCatalogPortalPlusClient) DetailMemberListing(ctx context.Context,
 type SharedCatalogPortalPlusServer interface {
 	// [免权限] 浏览当前成员身份在本站可购的商品
 	ListMemberListings(context.Context, *ListMemberListingsRequest) (*OfferPage, error)
+	// [免权限] 查询所选实物共同开放的自提网点
+	ListPickupPoints(context.Context, *ListPickupPointsRequest) (*PickupOptions, error)
 	// [免权限] 查看当前成员身份在本站可购的商品详情
 	DetailMemberListing(context.Context, *DetailMemberListingRequest) (*OfferDetail, error)
 	mustEmbedUnimplementedSharedCatalogPortalPlusServer()
@@ -81,6 +96,9 @@ type UnimplementedSharedCatalogPortalPlusServer struct{}
 
 func (UnimplementedSharedCatalogPortalPlusServer) ListMemberListings(context.Context, *ListMemberListingsRequest) (*OfferPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMemberListings not implemented")
+}
+func (UnimplementedSharedCatalogPortalPlusServer) ListPickupPoints(context.Context, *ListPickupPointsRequest) (*PickupOptions, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPickupPoints not implemented")
 }
 func (UnimplementedSharedCatalogPortalPlusServer) DetailMemberListing(context.Context, *DetailMemberListingRequest) (*OfferDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailMemberListing not implemented")
@@ -125,6 +143,24 @@ func _SharedCatalogPortalPlus_ListMemberListings_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCatalogPortalPlus_ListPickupPoints_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPickupPointsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogPortalPlusServer).ListPickupPoints(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogPortalPlus_ListPickupPoints_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogPortalPlusServer).ListPickupPoints(ctx, req.(*ListPickupPointsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedCatalogPortalPlus_DetailMemberListing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DetailMemberListingRequest)
 	if err := dec(in); err != nil {
@@ -153,6 +189,10 @@ var SharedCatalogPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListMemberListings",
 			Handler:    _SharedCatalogPortalPlus_ListMemberListings_Handler,
+		},
+		{
+			MethodName: "ListPickupPoints",
+			Handler:    _SharedCatalogPortalPlus_ListPickupPoints_Handler,
 		},
 		{
 			MethodName: "DetailMemberListing",

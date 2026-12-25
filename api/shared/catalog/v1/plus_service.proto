@@ -123,6 +123,10 @@ service SharedCatalogManagePlus {
   rpc ListAccessibleListings(ListAccessibleListingsRequest) returns (OfferPage) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/listing/accessible/list" body: "*"};
   }
+  // 查询所选实物共同开放的自提网点
+  rpc ListPickupPoints(ListPickupPointsRequest) returns (PickupOptions) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/accessible/pickup-points" body: "*"};
+  }
   // 查看可采购商品详情
   rpc DetailAccessibleListing(DetailAccessibleListingRequest) returns (OfferDetail) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/listing/accessible/detail" body: "*"};

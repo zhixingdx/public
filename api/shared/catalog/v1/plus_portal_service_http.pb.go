@@ -19,17 +19,21 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationSharedCatalogPortalPlusDetailMemberListing = "/api.shared.catalog.SharedCatalogPortalPlus/DetailMemberListing"
 const OperationSharedCatalogPortalPlusListMemberListings = "/api.shared.catalog.SharedCatalogPortalPlus/ListMemberListings"
+const OperationSharedCatalogPortalPlusListPickupPoints = "/api.shared.catalog.SharedCatalogPortalPlus/ListPickupPoints"
 
 type SharedCatalogPortalPlusHTTPServer interface {
 	// DetailMemberListing [免权限] 查看当前成员身份在本站可购的商品详情
 	DetailMemberListing(context.Context, *DetailMemberListingRequest) (*OfferDetail, error)
 	// ListMemberListings [免权限] 浏览当前成员身份在本站可购的商品
 	ListMemberListings(context.Context, *ListMemberListingsRequest) (*OfferPage, error)
+	// ListPickupPoints [免权限] 查询所选实物共同开放的自提网点
+	ListPickupPoints(context.Context, *ListPickupPointsRequest) (*PickupOptions, error)
 }
 
 func RegisterSharedCatalogPortalPlusHTTPServer(s *http.Server, srv SharedCatalogPortalPlusHTTPServer) {
 	r := s.Route("/")
 	r.Handle("POST", "/api/shared/catalog/portal/listing/accessible/list", _SharedCatalogPortalPlus_ListMemberListings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/portal/listing/accessible/pickup-points", _SharedCatalogPortalPlus_ListPickupPoints0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/portal/listing/accessible/detail", _SharedCatalogPortalPlus_DetailMemberListing0_HTTP_Handler(srv))
 }
 
@@ -48,6 +52,25 @@ func _SharedCatalogPortalPlus_ListMemberListings0_HTTP_Handler(srv SharedCatalog
 			return err
 		}
 		reply := out.(*OfferPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCatalogPortalPlus_ListPickupPoints0_HTTP_Handler(srv SharedCatalogPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListPickupPointsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogPortalPlusListPickupPoints)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPickupPoints(ctx, req.(*ListPickupPointsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PickupOptions)
 		return ctx.Result(200, reply)
 	}
 }
@@ -76,6 +99,8 @@ type SharedCatalogPortalPlusHTTPClient interface {
 	DetailMemberListing(ctx context.Context, req *DetailMemberListingRequest, opts ...http.CallOption) (rsp *OfferDetail, err error)
 	// ListMemberListings [免权限] 浏览当前成员身份在本站可购的商品
 	ListMemberListings(ctx context.Context, req *ListMemberListingsRequest, opts ...http.CallOption) (rsp *OfferPage, err error)
+	// ListPickupPoints [免权限] 查询所选实物共同开放的自提网点
+	ListPickupPoints(ctx context.Context, req *ListPickupPointsRequest, opts ...http.CallOption) (rsp *PickupOptions, err error)
 }
 
 type SharedCatalogPortalPlusHTTPClientImpl struct {
@@ -113,6 +138,24 @@ func (c *SharedCatalogPortalPlusHTTPClientImpl) ListMemberListings(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedCatalogPortalPlusListMemberListings),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPickupPoints [免权限] 查询所选实物共同开放的自提网点
+func (c *SharedCatalogPortalPlusHTTPClientImpl) ListPickupPoints(ctx context.Context, in *ListPickupPointsRequest, opts ...http.CallOption) (*PickupOptions, error) {
+	var out PickupOptions
+	pattern := "/api/shared/catalog/portal/listing/accessible/pickup-points"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogPortalPlusListPickupPoints),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -33,6 +33,7 @@ const OperationSharedCatalogManagePlusListManagedProducts = "/api.shared.catalog
 const OperationSharedCatalogManagePlusListManagedShops = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
 const OperationSharedCatalogManagePlusListMyOperatingLocations = "/api.shared.catalog.SharedCatalogManagePlus/ListMyOperatingLocations"
 const OperationSharedCatalogManagePlusListMyShopScopes = "/api.shared.catalog.SharedCatalogManagePlus/ListMyShopScopes"
+const OperationSharedCatalogManagePlusListPickupPoints = "/api.shared.catalog.SharedCatalogManagePlus/ListPickupPoints"
 const OperationSharedCatalogManagePlusListPrices = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
 const OperationSharedCatalogManagePlusListProductVersions = "/api.shared.catalog.SharedCatalogManagePlus/ListProductVersions"
 const OperationSharedCatalogManagePlusListSelectableProductVersions = "/api.shared.catalog.SharedCatalogManagePlus/ListSelectableProductVersions"
@@ -92,6 +93,8 @@ type SharedCatalogManagePlusHTTPServer interface {
 	ListMyOperatingLocations(context.Context, *ListMyOperatingLocationsRequest) (*LocationPage, error)
 	// ListMyShopScopes 查看本人当前获准的店铺、动作和原单范围
 	ListMyShopScopes(context.Context, *ListMyShopScopesRequest) (*MyShopScopePage, error)
+	// ListPickupPoints 查询所选实物共同开放的自提网点
+	ListPickupPoints(context.Context, *ListPickupPointsRequest) (*PickupOptions, error)
 	// ListPrices 查看价格历史
 	ListPrices(context.Context, *ListPricesRequest) (*PricePage, error)
 	// ListProductVersions 查看商品版本历史
@@ -174,6 +177,7 @@ func RegisterSharedCatalogManagePlusHTTPServer(s *http.Server, srv SharedCatalog
 	r.Handle("POST", "/api/shared/catalog/manage/listing/detail", _SharedCatalogManagePlus_GetManagedListing0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/listing/price/list", _SharedCatalogManagePlus_ListPrices0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/listing/accessible/list", _SharedCatalogManagePlus_ListAccessibleListings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/manage/listing/accessible/pickup-points", _SharedCatalogManagePlus_ListPickupPoints1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/listing/accessible/detail", _SharedCatalogManagePlus_DetailAccessibleListing0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/sellerParty/review", _SharedCatalogManagePlus_ReviewSellerParty0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/seller/bind", _SharedCatalogManagePlus_BindShopSeller0_HTTP_Handler(srv))
@@ -650,6 +654,25 @@ func _SharedCatalogManagePlus_ListAccessibleListings0_HTTP_Handler(srv SharedCat
 	}
 }
 
+func _SharedCatalogManagePlus_ListPickupPoints1_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListPickupPointsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogManagePlusListPickupPoints)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPickupPoints(ctx, req.(*ListPickupPointsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PickupOptions)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedCatalogManagePlus_DetailAccessibleListing0_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in DetailAccessibleListingRequest
@@ -1023,6 +1046,8 @@ type SharedCatalogManagePlusHTTPClient interface {
 	ListMyOperatingLocations(ctx context.Context, req *ListMyOperatingLocationsRequest, opts ...http.CallOption) (rsp *LocationPage, err error)
 	// ListMyShopScopes 查看本人当前获准的店铺、动作和原单范围
 	ListMyShopScopes(ctx context.Context, req *ListMyShopScopesRequest, opts ...http.CallOption) (rsp *MyShopScopePage, err error)
+	// ListPickupPoints 查询所选实物共同开放的自提网点
+	ListPickupPoints(ctx context.Context, req *ListPickupPointsRequest, opts ...http.CallOption) (rsp *PickupOptions, err error)
 	// ListPrices 查看价格历史
 	ListPrices(ctx context.Context, req *ListPricesRequest, opts ...http.CallOption) (rsp *PricePage, err error)
 	// ListProductVersions 查看商品版本历史
@@ -1348,6 +1373,24 @@ func (c *SharedCatalogManagePlusHTTPClientImpl) ListMyShopScopes(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedCatalogManagePlusListMyShopScopes),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPickupPoints 查询所选实物共同开放的自提网点
+func (c *SharedCatalogManagePlusHTTPClientImpl) ListPickupPoints(ctx context.Context, in *ListPickupPointsRequest, opts ...http.CallOption) (*PickupOptions, error) {
+	var out PickupOptions
+	pattern := "/api/shared/catalog/manage/listing/accessible/pickup-points"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogManagePlusListPickupPoints),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

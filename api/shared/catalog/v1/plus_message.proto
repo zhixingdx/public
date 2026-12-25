@@ -787,6 +787,20 @@ message ListPricesRequest {
   int64 priceRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
 }
 
+// 取本店所选上架项共同开放的网点。成员由会话确定本站，员工采购须指定销方租户。
+message ListPickupPointsRequest {
+  string sellerTenantID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  repeated string listingIDs = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_bytes: 15}}}];
+}
+
+message PickupOptions {
+  string sellerTenantID = 1;
+  string shopID = 2;
+  repeated PickupPoint points = 3;
+  int64 checkedAt = 4;
+}
+
 message ListAccessibleListingsRequest {
   string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
