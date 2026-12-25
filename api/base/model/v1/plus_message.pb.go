@@ -224,11 +224,13 @@ func (x *Selection) GetRequireFixedVersion() bool {
 }
 
 type ResolveRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Selection     *Selection             `protobuf:"bytes,2,opt,name=selection,proto3" json:"selection,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Context   *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Selection *Selection             `protobuf:"bytes,2,opt,name=selection,proto3" json:"selection,omitempty"`
+	// 仅 Resolve 按本次输出限制报价，0 表示只取计划。
+	MaxOutputTokens int32 `protobuf:"varint,3,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ResolveRequest) Reset() {
@@ -275,13 +277,22 @@ func (x *ResolveRequest) GetSelection() *Selection {
 	return nil
 }
 
+func (x *ResolveRequest) GetMaxOutputTokens() int32 {
+	if x != nil {
+		return x.MaxOutputTokens
+	}
+	return 0
+}
+
 type CheckRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Context            *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
 	Selection          *Selection             `protobuf:"bytes,2,opt,name=selection,proto3" json:"selection,omitempty"`
 	ExpectedPlanDigest string                 `protobuf:"bytes,3,opt,name=expectedPlanDigest,proto3" json:"expectedPlanDigest,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 复核既定计划并按本次输出限制重新报价，0 表示只取计划。
+	MaxOutputTokens int32 `protobuf:"varint,4,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CheckRequest) Reset() {
@@ -335,6 +346,13 @@ func (x *CheckRequest) GetExpectedPlanDigest() string {
 	return ""
 }
 
+func (x *CheckRequest) GetMaxOutputTokens() int32 {
+	if x != nil {
+		return x.MaxOutputTokens
+	}
+	return 0
+}
+
 type Plan struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	PlanDigest          string                 `protobuf:"bytes,1,opt,name=planDigest,proto3" json:"planDigest,omitempty"`
@@ -349,8 +367,15 @@ type Plan struct {
 	Capabilities        []string               `protobuf:"bytes,10,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
 	MaxInputBytes       int32                  `protobuf:"varint,11,opt,name=maxInputBytes,proto3" json:"maxInputBytes,omitempty"`
 	Title               string                 `protobuf:"bytes,12,opt,name=title,proto3" json:"title,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 下列报价仅对内网 Resolve、Check 返回。CREDITS 扣点，PILOT 试用，NOT_APPLICABLE 自配。
+	ChargeMode         string `protobuf:"bytes,13,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxChargeMicros    *int64 `protobuf:"varint,14,opt,name=maxChargeMicros,proto3,oneof" json:"maxChargeMicros,omitempty"`
+	QuotedOutputTokens int32  `protobuf:"varint,15,opt,name=quotedOutputTokens,proto3" json:"quotedOutputTokens,omitempty"`
+	// 点价排他截止 Unix 秒，0 表示无固定截止。计划变更会提前失效。
+	QuoteUntil    int64  `protobuf:"varint,16,opt,name=quoteUntil,proto3" json:"quoteUntil,omitempty"`
+	QuoteDigest   string `protobuf:"bytes,17,opt,name=quoteDigest,proto3" json:"quoteDigest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Plan) Reset() {
@@ -463,6 +488,41 @@ func (x *Plan) GetMaxInputBytes() int32 {
 func (x *Plan) GetTitle() string {
 	if x != nil {
 		return x.Title
+	}
+	return ""
+}
+
+func (x *Plan) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *Plan) GetMaxChargeMicros() int64 {
+	if x != nil && x.MaxChargeMicros != nil {
+		return *x.MaxChargeMicros
+	}
+	return 0
+}
+
+func (x *Plan) GetQuotedOutputTokens() int32 {
+	if x != nil {
+		return x.QuotedOutputTokens
+	}
+	return 0
+}
+
+func (x *Plan) GetQuoteUntil() int64 {
+	if x != nil {
+		return x.QuoteUntil
+	}
+	return 0
+}
+
+func (x *Plan) GetQuoteDigest() string {
+	if x != nil {
+		return x.QuoteDigest
 	}
 	return ""
 }
@@ -772,8 +832,12 @@ type GenerateRequest struct {
 	MaxOutputTokens    int32                  `protobuf:"varint,9,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
 	DeadlineAt         int64                  `protobuf:"varint,10,opt,name=deadlineAt,proto3" json:"deadlineAt,omitempty"`
 	Temperature        *float64               `protobuf:"fixed64,11,opt,name=temperature,proto3,oneof" json:"temperature,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// shared-ai 单次授权的最大微点。点数模式不得缺失，0 仅允许不扣点。
+	MaxChargeMicros *int64 `protobuf:"varint,12,opt,name=maxChargeMicros,proto3,oneof" json:"maxChargeMicros,omitempty"`
+	// 提供时须匹配本次计划、输出限制与报价。
+	ExpectedQuoteDigest string `protobuf:"bytes,13,opt,name=expectedQuoteDigest,proto3" json:"expectedQuoteDigest,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GenerateRequest) Reset() {
@@ -883,6 +947,20 @@ func (x *GenerateRequest) GetTemperature() float64 {
 	return 0
 }
 
+func (x *GenerateRequest) GetMaxChargeMicros() int64 {
+	if x != nil && x.MaxChargeMicros != nil {
+		return *x.MaxChargeMicros
+	}
+	return 0
+}
+
+func (x *GenerateRequest) GetExpectedQuoteDigest() string {
+	if x != nil {
+		return x.ExpectedQuoteDigest
+	}
+	return ""
+}
+
 type CallKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -966,8 +1044,14 @@ type Receipt struct {
 	InputTokens         *int64                 `protobuf:"varint,11,opt,name=inputTokens,proto3,oneof" json:"inputTokens,omitempty"`
 	OutputTokens        *int64                 `protobuf:"varint,12,opt,name=outputTokens,proto3,oneof" json:"outputTokens,omitempty"`
 	ErrorCode           string                 `protobuf:"bytes,13,opt,name=errorCode,proto3" json:"errorCode,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 仅向受托调用方返回。确认实扣仅在 COMMITTED 后有值，不受后续冲正影响。
+	ChargeMode      string `protobuf:"bytes,14,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxChargeMicros *int64 `protobuf:"varint,15,opt,name=maxChargeMicros,proto3,oneof" json:"maxChargeMicros,omitempty"`
+	ChargedMicros   *int64 `protobuf:"varint,16,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	// 同一原单的结算阶段修订，不代表执行或用量修订。
+	SettlementRev int64 `protobuf:"varint,17,opt,name=settlementRev,proto3" json:"settlementRev,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Receipt) Reset() {
@@ -1089,6 +1173,34 @@ func (x *Receipt) GetErrorCode() string {
 		return x.ErrorCode
 	}
 	return ""
+}
+
+func (x *Receipt) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *Receipt) GetMaxChargeMicros() int64 {
+	if x != nil && x.MaxChargeMicros != nil {
+		return *x.MaxChargeMicros
+	}
+	return 0
+}
+
+func (x *Receipt) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *Receipt) GetSettlementRev() int64 {
+	if x != nil {
+		return x.SettlementRev
+	}
+	return 0
 }
 
 type GenerateReply struct {
@@ -3216,14 +3328,16 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\x10requiredFeatures\x18\x04 \x03(\tR\x10requiredFeatures\x12&\n" +
 	"\x0eallowedRegions\x18\x05 \x03(\tR\x0eallowedRegions\x12 \n" +
 	"\vsensitivity\x18\x06 \x01(\tR\vsensitivity\x120\n" +
-	"\x13requireFixedVersion\x18\a \x01(\bR\x13requireFixedVersion\"\x96\x01\n" +
+	"\x13requireFixedVersion\x18\a \x01(\bR\x13requireFixedVersion\"\xcd\x01\n" +
 	"\x0eResolveRequest\x12C\n" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12?\n" +
-	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\"\xcd\x01\n" +
+	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x125\n" +
+	"\x0fmaxOutputTokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\x84\x02\n" +
 	"\fCheckRequest\x12C\n" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12?\n" +
 	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x127\n" +
-	"\x12expectedPlanDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12expectedPlanDigest\"\x96\x03\n" +
+	"\x12expectedPlanDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12expectedPlanDigest\x125\n" +
+	"\x0fmaxOutputTokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xeb\x04\n" +
 	"\x04Plan\x12\x1e\n" +
 	"\n" +
 	"planDigest\x18\x01 \x01(\tR\n" +
@@ -3239,7 +3353,17 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\fcapabilities\x18\n" +
 	" \x03(\tR\fcapabilities\x12$\n" +
 	"\rmaxInputBytes\x18\v \x01(\x05R\rmaxInputBytes\x12\x14\n" +
-	"\x05title\x18\f \x01(\tR\x05title\":\n" +
+	"\x05title\x18\f \x01(\tR\x05title\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\r \x01(\tR\n" +
+	"chargeMode\x12-\n" +
+	"\x0fmaxChargeMicros\x18\x0e \x01(\x03H\x00R\x0fmaxChargeMicros\x88\x01\x01\x12.\n" +
+	"\x12quotedOutputTokens\x18\x0f \x01(\x05R\x12quotedOutputTokens\x12\x1e\n" +
+	"\n" +
+	"quoteUntil\x18\x10 \x01(\x03R\n" +
+	"quoteUntil\x12 \n" +
+	"\vquoteDigest\x18\x11 \x01(\tR\vquoteDigestB\x12\n" +
+	"\x10_maxChargeMicros\":\n" +
 	"\x0eAvailableReply\x12(\n" +
 	"\x04data\x18\x01 \x03(\v2\x14.api.base.model.PlanR\x04data\"b\n" +
 	"\bToolCall\x12\x0e\n" +
@@ -3262,7 +3386,7 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\ttoolCalls\x18\x03 \x03(\v2\x18.api.base.model.ToolCallR\ttoolCalls\x12\x1e\n" +
 	"\n" +
 	"toolCallID\x18\x04 \x01(\tR\n" +
-	"toolCallID\"\xcb\x04\n" +
+	"toolCallID\"\xd2\x05\n" +
 	"\x0fGenerateRequest\x12C\n" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12?\n" +
 	"\tselection\x18\x02 \x01(\v2\x19.api.base.model.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x12)\n" +
@@ -3277,13 +3401,16 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"deadlineAt\x18\n" +
 	" \x01(\x03R\n" +
 	"deadlineAt\x12%\n" +
-	"\vtemperature\x18\v \x01(\x01H\x00R\vtemperature\x88\x01\x01B\x0e\n" +
-	"\f_temperature\"\xb7\x01\n" +
+	"\vtemperature\x18\v \x01(\x01H\x00R\vtemperature\x88\x01\x01\x126\n" +
+	"\x0fmaxChargeMicros\x18\f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x01R\x0fmaxChargeMicros\x88\x01\x01\x129\n" +
+	"\x13expectedQuoteDigest\x18\r \x01(\tB\a\xbaH\x04r\x02(@R\x13expectedQuoteDigestB\x0e\n" +
+	"\f_temperatureB\x12\n" +
+	"\x10_maxChargeMicros\"\xb7\x01\n" +
 	"\aCallKey\x12C\n" +
 	"\acontext\x18\x01 \x01(\v2!.api.base.model.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12\x1f\n" +
 	"\x06callID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06callID\x12)\n" +
 	"\voperationID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\voperationID\x12\x1b\n" +
-	"\x04step\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\x04step\"\xd2\x03\n" +
+	"\x04step\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\x04step\"\x98\x05\n" +
 	"\aReceipt\x12\x16\n" +
 	"\x06callID\x18\x01 \x01(\tR\x06callID\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\"\n" +
@@ -3300,9 +3427,17 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\tR\busageRef\x12%\n" +
 	"\vinputTokens\x18\v \x01(\x03H\x00R\vinputTokens\x88\x01\x01\x12'\n" +
 	"\foutputTokens\x18\f \x01(\x03H\x01R\foutputTokens\x88\x01\x01\x12\x1c\n" +
-	"\terrorCode\x18\r \x01(\tR\terrorCodeB\x0e\n" +
+	"\terrorCode\x18\r \x01(\tR\terrorCode\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\x0e \x01(\tR\n" +
+	"chargeMode\x12-\n" +
+	"\x0fmaxChargeMicros\x18\x0f \x01(\x03H\x02R\x0fmaxChargeMicros\x88\x01\x01\x12)\n" +
+	"\rchargedMicros\x18\x10 \x01(\x03H\x03R\rchargedMicros\x88\x01\x01\x12$\n" +
+	"\rsettlementRev\x18\x11 \x01(\x03R\rsettlementRevB\x0e\n" +
 	"\f_inputTokensB\x0f\n" +
-	"\r_outputTokens\"\x8e\x01\n" +
+	"\r_outputTokensB\x12\n" +
+	"\x10_maxChargeMicrosB\x10\n" +
+	"\x0e_chargedMicros\"\x8e\x01\n" +
 	"\rGenerateReply\x12\x12\n" +
 	"\x04text\x18\x01 \x01(\tR\x04text\x126\n" +
 	"\ttoolCalls\x18\x02 \x03(\v2\x18.api.base.model.ToolCallR\ttoolCalls\x121\n" +
@@ -3610,6 +3745,7 @@ func file_base_model_v1_plus_message_proto_init() {
 	if File_base_model_v1_plus_message_proto != nil {
 		return
 	}
+	file_base_model_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
 	file_base_model_v1_plus_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_base_model_v1_plus_message_proto_msgTypes[12].OneofWrappers = []any{}
 	file_base_model_v1_plus_message_proto_msgTypes[34].OneofWrappers = []any{}

@@ -64,6 +64,7 @@ class PaymentTest(unittest.TestCase):
         self.assertEqual(cfg["portalAuth"], {"type": "iam", "addr": "base-iam.b.svc.test.local:10006"})
         self.assertEqual(cfg["services"]["base-audit"], "base-audit.b.svc.test.local:10012")
         self.assertEqual(cfg["services"]["base-tenant"], "base-tenant.b.svc.test.local:10017")
+        self.assertEqual(cfg["services"]["base-static"], "base-static.b.svc.test.local:10004")
         self.assertEqual(cfg["services"]["base-subscription"], "base-subscription.b.svc.test.local:10011")
         self.assertEqual(cfg["extra"], {"callbackBaseURL": "https://pay.test"})
         self.assertEqual(cfg["workflow"], {"hostPort": "temporal-frontend.temporal.svc:7233", "namespace": "dev-shared"})
@@ -84,17 +85,23 @@ class PaymentTest(unittest.TestCase):
         proto = (root / "backend/api/shared/payment/v1/plus_portal_service.proto").read_text()
         prefix = "/api/shared/payment/portal/trade/"
         paths = [s for s in re.findall(r'post\s*:\s*"([^"]+)"', proto) if s.startswith(prefix)]
-        self.assertEqual(len(paths), 5)
+        self.assertEqual(len(paths), 11)
         for name in ("nginx.conf.template", "site.local.conf"):
             source = (root / "deploy/docker/tenant-web" / name).read_text()
             regex = next(line.split()[2] for line in source.splitlines() if "location ~ ^" + prefix in line)
-            self.assertTrue(all(re.fullmatch(regex, path) for path in paths))
+            for path in paths:
+                enabled = name == "nginx.conf.template" or "/payouts/" not in path
+                self.assertEqual(bool(re.fullmatch(regex, path)), enabled, path)
             self.assertIn("limit_except POST { deny all; }", source.split(regex)[1].split("set $")[0])
             self.assertIn("location " + prefix + " { return 404; }", source)
             self.assertIsNone(re.fullmatch(regex, prefix + "refunds/create"))
+            self.assertIsNone(re.fullmatch(regex, prefix + "payouts/execute"))
+        self.assertNotIn("trade/payouts/", (root / "deploy/k8s/web/staff-http.yaml").read_text())
         self.assertNotIn("/api/shared/payment/", (root / "deploy/docker/member-web/nginx.conf.template").read_text())
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
-        for method in ("ListTradePayments", "ListTradeRefunds", "ReviewTradeRefund", "ListTradeDifferences", "ReviewTradeDifference"):
+        for method in ("ListTradePayments", "ListTradeRefunds", "ReviewTradeRefund", "ListTradeDifferences", "ReviewTradeDifference",
+                       "ListExternalPayoutReviews", "GetExternalPayoutDetail", "PreparePayoutEvidence", "PreviewPayoutEvidence",
+                       "SubmitPayoutEvidence", "ReviewPayoutEvidence"):
             self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
 
     def test_refund_settings_are_console_only(self):

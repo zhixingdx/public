@@ -168,6 +168,12 @@ payment:
       - trade/differences/list
       - trade/differences/review
       - trade/payments/list
+      - trade/payouts/detail
+      - trade/payouts/list
+      - trade/payouts/prepare
+      - trade/payouts/preview
+      - trade/payouts/review
+      - trade/payouts/submit
       - trade/refunds/list
       - trade/refunds/review
   callback: # POST 通知与 GET 授权回跳分开，模板在整个分组外锚定路径。

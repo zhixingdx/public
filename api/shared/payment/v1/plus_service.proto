@@ -65,4 +65,12 @@ service SharedPaymentManagePlus {
   rpc GetTradeRefund(GetTradeRefundRequest) returns (TradeRefundView);
   // [内网 gRPC] 按原店铺、账期和资金修订核对交易收付
   rpc ListTradeFunds(ListTradeFundsRequest) returns (TradeFundsPage);
+  // 登记商户另付责任，不发起任何资金指令
+  rpc OpenExternalPayoutReview(OpenExternalPayoutReviewRequest) returns (ExternalPayoutReview);
+  // 查询该责任当前已核和更正，不返回银行原件
+  rpc GetExternalPayoutReview(ExternalPayoutKey) returns (ExternalPayoutReview);
+  // 仅终止有未付确证的部分，可先于登记到达
+  rpc CloseExternalPayoutReview(CloseExternalPayoutReviewRequest) returns (ExternalPayoutReview);
+  // 按卖方租户、固定上界和提交次序读取核验变更
+  rpc ListExternalPayoutChanges(ListExternalPayoutChangesRequest) returns (ExternalPayoutChangesPage);
 }

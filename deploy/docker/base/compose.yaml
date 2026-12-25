@@ -7,6 +7,9 @@ configs:
       project: "${OIPIVOT_PROJECT:-oipivot-local}"
   tenant-validity:
     file: ./tenant-validity/http.yaml
+  payment-storage:
+    content: |
+      services: {base-static: "base-static:10004"}
   knowledge-workflow:
     content: |
       extra:
@@ -581,6 +584,7 @@ services:
     <<: *service
     configs:
       - {source: oipivot-project, target: /etc/oipivot/payment/zzz.project.yaml}
+      - {source: payment-storage, target: /etc/oipivot/payment/zz.storage.yaml}
       - {source: tenant-validity, target: /etc/oipivot/payment/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-payment:${OIPIVOT_TAG:-dev}

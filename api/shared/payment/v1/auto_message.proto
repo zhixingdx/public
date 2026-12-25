@@ -180,6 +180,80 @@ message MultiDifferenceDecisionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message FinanceSequenceDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message FinanceSequenceMultiReply {
+  repeated FinanceSequenceDetailReply data = 1;
+}
+
+message FinanceSequenceListReply {
+  // 数据
+  repeated FinanceSequenceDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneFinanceSequenceRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFinanceSequenceRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message FinancialFactDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message FinancialFactMultiReply {
+  repeated FinancialFactDetailReply data = 1;
+}
+
+message FinancialFactListReply {
+  // 数据
+  repeated FinancialFactDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneFinancialFactRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFinancialFactRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message FundsDayDetailReply {
   // ID
   string id = 1;
@@ -363,6 +437,121 @@ message OnePartnerApplicationRequest {
 }
 
 message MultiPartnerApplicationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message PayoutAllocationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message PayoutAllocationMultiReply {
+  repeated PayoutAllocationDetailReply data = 1;
+}
+
+message PayoutAllocationListReply {
+  // 数据
+  repeated PayoutAllocationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePayoutAllocationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPayoutAllocationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message PayoutReviewDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message PayoutReviewMultiReply {
+  repeated PayoutReviewDetailReply data = 1;
+}
+
+message PayoutReviewListReply {
+  // 数据
+  repeated PayoutReviewDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePayoutReviewRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPayoutReviewRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message PayoutTransferDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message PayoutTransferMultiReply {
+  repeated PayoutTransferDetailReply data = 1;
+}
+
+message PayoutTransferListReply {
+  // 数据
+  repeated PayoutTransferDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePayoutTransferRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPayoutTransferRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

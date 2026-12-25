@@ -852,3 +852,169 @@ message ShopRefundOwnerView {
   string staffID = 2;
   int64 revision = 3;
 }
+
+// 商户自行在原渠道之外承担的付款。机构及卖方租户来自已认证调用方。
+// 销方绑定沿用成交时快照。责任号区分同一处置内的原货款与独立费用。
+message ExternalPayoutKey {
+  ShopRefundOwnerKey shop = 1;
+  string orderID = 2;
+  string decisionID = 3;
+  string obligationID = 4;
+  string kind = 5; // principal / expense
+  int32 round = 6;
+}
+message OpenExternalPayoutReviewRequest {
+  ExternalPayoutKey key = 1;
+  TradePaymentKey payment = 2; // 仅退原款必传，免付订单的费用不得伪造原支付
+  int64 amount = 3;
+  string currency = 4;
+  string approvalDigest = 5;
+  string consentRef = 6;
+  string applicantID = 7;
+  string businessReviewerID = 8;
+  string exceptionReviewerID = 9;
+  string payeeRef = 10; // 经交易确认的收款对象引用，不传收款账号
+}
+message CloseExternalPayoutReviewRequest {
+  ExternalPayoutKey key = 1;
+  int64 expectedRevision = 2;
+  string unpaidProofRef = 3;
+}
+message ExternalPayoutResult {
+  string allocationID = 1;
+  string originalAllocationID = 2;
+  int64 amount = 3; // 转出为正数，退汇为负数
+  int64 occurredAt = 4;
+  int64 confirmedAt = 5;
+  int64 revision = 6;
+}
+message ExternalPayoutReview {
+  ExternalPayoutKey key = 1;
+  string reviewID = 2;
+  int64 revision = 3;
+  string status = 4;
+  int64 amount = 5;
+  string currency = 6;
+  int64 paidAmount = 7;
+  int64 returnedAmount = 8;
+  int64 pendingAmount = 9;
+  int64 releasedAmount = 10;
+  int64 outstandingAmount = 11;
+  repeated ExternalPayoutResult results = 12;
+  int64 transferredAmount = 13; // 退汇后已由新审批轮次承接的金额
+}
+message ListExternalPayoutChangesRequest {
+  int64 after = 1;
+  int64 upper = 2;
+  int32 limit = 3;
+}
+message ExternalPayoutChange {
+  int64 sequence = 1;
+  string reviewID = 2;
+  ExternalPayoutKey key = 3;
+  int64 revision = 4;
+  string allocationID = 5;
+  string originalAllocationID = 6;
+}
+message ExternalPayoutChangesPage {
+  repeated ExternalPayoutChange items = 1;
+  int64 next = 2;
+  int64 upper = 3;
+  bool hasMore = 4;
+}
+
+message ListExternalPayoutReviewsRequest {
+  string realm = 1;
+  string shopID = 2;
+  string orderID = 3;
+  string status = 4;
+  int32 limit = 5;
+  string cursor = 6;
+}
+message ExternalPayoutReviewsPage {
+  repeated ExternalPayoutReview items = 1;
+  string nextCursor = 2;
+}
+message ExternalPayoutRef {
+  string realm = 1;
+  string shopID = 2;
+  string reviewID = 3;
+}
+message PayoutFileRequest {
+  ExternalPayoutRef review = 1;
+  int64 expectedRevision = 2;
+  string commandID = 3;
+  string name = 4;
+  string type = 5;
+  int64 sizeBytes = 6;
+}
+message PayoutUpload {
+  string id = 1;
+  string uploadURL = 2;
+  string temporaryURL = 3;
+  int64 expiresAt = 4;
+}
+message PayoutFile {
+  string id = 1;
+  string name = 2;
+  string temporaryURL = 3;
+  string sha256 = 4;
+  string type = 5;
+  int64 sizeBytes = 6;
+}
+message PayoutPreviewRequest {
+  ExternalPayoutRef review = 1;
+  string allocationID = 2;
+}
+message PayoutPreview {
+  string url = 1;
+  int64 expiresAt = 2;
+}
+message SubmitPayoutEvidenceRequest {
+  ExternalPayoutRef review = 1;
+  int64 expectedRevision = 2;
+  string commandID = 3;
+  string originalAllocationID = 4; // 非空为该明细发生的退汇
+  string institution = 5;
+  string traceNo = 6;
+  string accountRef = 7; // 账簿引用，不填原始账号
+  string payeeRef = 8;
+  int64 transferAmount = 9;
+  int64 occurredAt = 10;
+  int64 amount = 11;
+  PayoutFile file = 12;
+  bool reportOnly = 13; // 仅登记超额、重复或迟到证据，不作正向核销
+}
+message ReviewPayoutEvidenceRequest {
+  ExternalPayoutRef review = 1;
+  int64 expectedRevision = 2;
+  string allocationID = 3;
+  string decision = 4; // verified / unproven / disputed
+  string verificationRef = 5;
+  bool verifiedParties = 6;
+  bool verifiedTransfer = 7;
+}
+message PayoutAllocationView {
+  string allocationID = 1;
+  string originalAllocationID = 2;
+  string institution = 3;
+  string traceNo = 4;
+  string accountRef = 5;
+  string payeeRef = 6;
+  int64 transferAmount = 7;
+  int64 occurredAt = 8;
+  int64 amount = 9;
+  string submittedBy = 10;
+  string reviewedBy = 11;
+  string decision = 12;
+  string verificationRef = 13;
+  string fileName = 14;
+  string digest = 15;
+  bool canReview = 16;
+  bool reportOnly = 17;
+}
+message ExternalPayoutDetail {
+  ExternalPayoutReview review = 1;
+  string payeeRef = 2;
+  repeated PayoutAllocationView allocations = 3;
+}

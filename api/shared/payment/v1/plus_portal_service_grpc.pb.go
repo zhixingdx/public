@@ -50,6 +50,12 @@ const (
 	SharedPaymentPortalPlus_ReviewTradeRefund_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
 	SharedPaymentPortalPlus_ListTradeDifferences_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
 	SharedPaymentPortalPlus_ReviewTradeDifference_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
+	SharedPaymentPortalPlus_ListExternalPayoutReviews_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/ListExternalPayoutReviews"
+	SharedPaymentPortalPlus_GetExternalPayoutDetail_FullMethodName    = "/api.shared.payment.SharedPaymentPortalPlus/GetExternalPayoutDetail"
+	SharedPaymentPortalPlus_PreparePayoutEvidence_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/PreparePayoutEvidence"
+	SharedPaymentPortalPlus_PreviewPayoutEvidence_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/PreviewPayoutEvidence"
+	SharedPaymentPortalPlus_SubmitPayoutEvidence_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPayoutEvidence"
+	SharedPaymentPortalPlus_ReviewPayoutEvidence_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/ReviewPayoutEvidence"
 )
 
 // SharedPaymentPortalPlusClient is the client API for SharedPaymentPortalPlus service.
@@ -118,6 +124,18 @@ type SharedPaymentPortalPlusClient interface {
 	ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...grpc.CallOption) (*TradeDifferencesPage, error)
 	// 登记差异证据或由另一人复核
 	ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...grpc.CallOption) (*TradeDifferenceView, error)
+	// 查看原销方授权范围内的商户另付核验单
+	ListExternalPayoutReviews(ctx context.Context, in *ListExternalPayoutReviewsRequest, opts ...grpc.CallOption) (*ExternalPayoutReviewsPage, error)
+	// 查看核验单和出款分配
+	GetExternalPayoutDetail(ctx context.Context, in *ExternalPayoutRef, opts ...grpc.CallOption) (*ExternalPayoutDetail, error)
+	// 签发私有回单上传凭证
+	PreparePayoutEvidence(ctx context.Context, in *PayoutFileRequest, opts ...grpc.CallOption) (*PayoutUpload, error)
+	// 查看授权范围内的私有回单
+	PreviewPayoutEvidence(ctx context.Context, in *PayoutPreviewRequest, opts ...grpc.CallOption) (*PayoutPreview, error)
+	// 登记商户出款或退汇，不能执行资金操作
+	SubmitPayoutEvidence(ctx context.Context, in *SubmitPayoutEvidenceRequest, opts ...grpc.CallOption) (*ExternalPayoutDetail, error)
+	// 按原分配独立核实商户出款或退汇
+	ReviewPayoutEvidence(ctx context.Context, in *ReviewPayoutEvidenceRequest, opts ...grpc.CallOption) (*ExternalPayoutDetail, error)
 }
 
 type sharedPaymentPortalPlusClient struct {
@@ -438,6 +456,66 @@ func (c *sharedPaymentPortalPlusClient) ReviewTradeDifference(ctx context.Contex
 	return out, nil
 }
 
+func (c *sharedPaymentPortalPlusClient) ListExternalPayoutReviews(ctx context.Context, in *ListExternalPayoutReviewsRequest, opts ...grpc.CallOption) (*ExternalPayoutReviewsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExternalPayoutReviewsPage)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListExternalPayoutReviews_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) GetExternalPayoutDetail(ctx context.Context, in *ExternalPayoutRef, opts ...grpc.CallOption) (*ExternalPayoutDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExternalPayoutDetail)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_GetExternalPayoutDetail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) PreparePayoutEvidence(ctx context.Context, in *PayoutFileRequest, opts ...grpc.CallOption) (*PayoutUpload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PayoutUpload)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_PreparePayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) PreviewPayoutEvidence(ctx context.Context, in *PayoutPreviewRequest, opts ...grpc.CallOption) (*PayoutPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PayoutPreview)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_PreviewPayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) SubmitPayoutEvidence(ctx context.Context, in *SubmitPayoutEvidenceRequest, opts ...grpc.CallOption) (*ExternalPayoutDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExternalPayoutDetail)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SubmitPayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ReviewPayoutEvidence(ctx context.Context, in *ReviewPayoutEvidenceRequest, opts ...grpc.CallOption) (*ExternalPayoutDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExternalPayoutDetail)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ReviewPayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedPaymentPortalPlusServer is the server API for SharedPaymentPortalPlus service.
 // All implementations must embed UnimplementedSharedPaymentPortalPlusServer
 // for forward compatibility.
@@ -504,6 +582,18 @@ type SharedPaymentPortalPlusServer interface {
 	ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error)
 	// 登记差异证据或由另一人复核
 	ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error)
+	// 查看原销方授权范围内的商户另付核验单
+	ListExternalPayoutReviews(context.Context, *ListExternalPayoutReviewsRequest) (*ExternalPayoutReviewsPage, error)
+	// 查看核验单和出款分配
+	GetExternalPayoutDetail(context.Context, *ExternalPayoutRef) (*ExternalPayoutDetail, error)
+	// 签发私有回单上传凭证
+	PreparePayoutEvidence(context.Context, *PayoutFileRequest) (*PayoutUpload, error)
+	// 查看授权范围内的私有回单
+	PreviewPayoutEvidence(context.Context, *PayoutPreviewRequest) (*PayoutPreview, error)
+	// 登记商户出款或退汇，不能执行资金操作
+	SubmitPayoutEvidence(context.Context, *SubmitPayoutEvidenceRequest) (*ExternalPayoutDetail, error)
+	// 按原分配独立核实商户出款或退汇
+	ReviewPayoutEvidence(context.Context, *ReviewPayoutEvidenceRequest) (*ExternalPayoutDetail, error)
 	mustEmbedUnimplementedSharedPaymentPortalPlusServer()
 }
 
@@ -606,6 +696,24 @@ func (UnimplementedSharedPaymentPortalPlusServer) ListTradeDifferences(context.C
 }
 func (UnimplementedSharedPaymentPortalPlusServer) ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReviewTradeDifference not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ListExternalPayoutReviews(context.Context, *ListExternalPayoutReviewsRequest) (*ExternalPayoutReviewsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListExternalPayoutReviews not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) GetExternalPayoutDetail(context.Context, *ExternalPayoutRef) (*ExternalPayoutDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetExternalPayoutDetail not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) PreparePayoutEvidence(context.Context, *PayoutFileRequest) (*PayoutUpload, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreparePayoutEvidence not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) PreviewPayoutEvidence(context.Context, *PayoutPreviewRequest) (*PayoutPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewPayoutEvidence not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) SubmitPayoutEvidence(context.Context, *SubmitPayoutEvidenceRequest) (*ExternalPayoutDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitPayoutEvidence not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ReviewPayoutEvidence(context.Context, *ReviewPayoutEvidenceRequest) (*ExternalPayoutDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewPayoutEvidence not implemented")
 }
 func (UnimplementedSharedPaymentPortalPlusServer) mustEmbedUnimplementedSharedPaymentPortalPlusServer() {
 }
@@ -1187,6 +1295,114 @@ func _SharedPaymentPortalPlus_ReviewTradeDifference_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedPaymentPortalPlus_ListExternalPayoutReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListExternalPayoutReviewsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ListExternalPayoutReviews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ListExternalPayoutReviews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ListExternalPayoutReviews(ctx, req.(*ListExternalPayoutReviewsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_GetExternalPayoutDetail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExternalPayoutRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).GetExternalPayoutDetail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_GetExternalPayoutDetail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).GetExternalPayoutDetail(ctx, req.(*ExternalPayoutRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_PreparePayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PayoutFileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).PreparePayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_PreparePayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).PreparePayoutEvidence(ctx, req.(*PayoutFileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_PreviewPayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PayoutPreviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).PreviewPayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_PreviewPayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).PreviewPayoutEvidence(ctx, req.(*PayoutPreviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_SubmitPayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitPayoutEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).SubmitPayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_SubmitPayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).SubmitPayoutEvidence(ctx, req.(*SubmitPayoutEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ReviewPayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewPayoutEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ReviewPayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ReviewPayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ReviewPayoutEvidence(ctx, req.(*ReviewPayoutEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedPaymentPortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedPaymentPortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1317,6 +1533,30 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReviewTradeDifference",
 			Handler:    _SharedPaymentPortalPlus_ReviewTradeDifference_Handler,
+		},
+		{
+			MethodName: "ListExternalPayoutReviews",
+			Handler:    _SharedPaymentPortalPlus_ListExternalPayoutReviews_Handler,
+		},
+		{
+			MethodName: "GetExternalPayoutDetail",
+			Handler:    _SharedPaymentPortalPlus_GetExternalPayoutDetail_Handler,
+		},
+		{
+			MethodName: "PreparePayoutEvidence",
+			Handler:    _SharedPaymentPortalPlus_PreparePayoutEvidence_Handler,
+		},
+		{
+			MethodName: "PreviewPayoutEvidence",
+			Handler:    _SharedPaymentPortalPlus_PreviewPayoutEvidence_Handler,
+		},
+		{
+			MethodName: "SubmitPayoutEvidence",
+			Handler:    _SharedPaymentPortalPlus_SubmitPayoutEvidence_Handler,
+		},
+		{
+			MethodName: "ReviewPayoutEvidence",
+			Handler:    _SharedPaymentPortalPlus_ReviewPayoutEvidence_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

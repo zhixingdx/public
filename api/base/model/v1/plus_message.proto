@@ -34,12 +34,16 @@ message Selection {
 message ResolveRequest {
   InvocationContext context = 1 [(buf.validate.field).required = true];
   Selection selection = 2 [(buf.validate.field).required = true];
+  // 仅 Resolve 按本次输出限制报价，0 表示只取计划。
+  int32 maxOutputTokens = 3 [(buf.validate.field).int32 = {gte: 0, lte: 65536}];
 }
 
 message CheckRequest {
   InvocationContext context = 1 [(buf.validate.field).required = true];
   Selection selection = 2 [(buf.validate.field).required = true];
   string expectedPlanDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  // 复核既定计划并按本次输出限制重新报价，0 表示只取计划。
+  int32 maxOutputTokens = 4 [(buf.validate.field).int32 = {gte: 0, lte: 65536}];
 }
 
 message Plan {
@@ -55,6 +59,13 @@ message Plan {
   repeated string capabilities = 10;
   int32 maxInputBytes = 11;
   string title = 12;
+  // 下列报价仅对内网 Resolve、Check 返回。CREDITS 扣点，PILOT 试用，NOT_APPLICABLE 自配。
+  string chargeMode = 13;
+  optional int64 maxChargeMicros = 14;
+  int32 quotedOutputTokens = 15;
+  // 点价排他截止 Unix 秒，0 表示无固定截止。计划变更会提前失效。
+  int64 quoteUntil = 16;
+  string quoteDigest = 17;
 }
 
 message AvailableReply { repeated Plan data = 1; }
@@ -96,6 +107,10 @@ message GenerateRequest {
   int32 maxOutputTokens = 9 [(buf.validate.field).int32 = {gte: 1, lte: 65536}];
   int64 deadlineAt = 10;
   optional double temperature = 11;
+  // shared-ai 单次授权的最大微点。点数模式不得缺失，0 仅允许不扣点。
+  optional int64 maxChargeMicros = 12 [(buf.validate.field).int64.gte = 0];
+  // 提供时须匹配本次计划、输出限制与报价。
+  string expectedQuoteDigest = 13 [(buf.validate.field).string.max_bytes = 64];
 }
 
 message CallKey {
@@ -119,6 +134,12 @@ message Receipt {
   optional int64 inputTokens = 11;
   optional int64 outputTokens = 12;
   string errorCode = 13;
+  // 仅向受托调用方返回。确认实扣仅在 COMMITTED 后有值，不受后续冲正影响。
+  string chargeMode = 14;
+  optional int64 maxChargeMicros = 15;
+  optional int64 chargedMicros = 16;
+  // 同一原单的结算阶段修订，不代表执行或用量修订。
+  int64 settlementRev = 17;
 }
 
 message GenerateReply {

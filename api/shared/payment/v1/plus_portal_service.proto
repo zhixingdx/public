@@ -175,4 +175,28 @@ service SharedPaymentPortalPlus {
   rpc ReviewTradeDifference(ReviewTradeDifferenceRequest) returns (TradeDifferenceView) {
     option (google.api.http) = {post: "/api/shared/payment/portal/trade/differences/review" body: "*"};
   }
+  // 查看原销方授权范围内的商户另付核验单
+  rpc ListExternalPayoutReviews(ListExternalPayoutReviewsRequest) returns (ExternalPayoutReviewsPage) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/list" body: "*"};
+  }
+  // 查看核验单和出款分配
+  rpc GetExternalPayoutDetail(ExternalPayoutRef) returns (ExternalPayoutDetail) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/detail" body: "*"};
+  }
+  // 签发私有回单上传凭证
+  rpc PreparePayoutEvidence(PayoutFileRequest) returns (PayoutUpload) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/prepare" body: "*"};
+  }
+  // 查看授权范围内的私有回单
+  rpc PreviewPayoutEvidence(PayoutPreviewRequest) returns (PayoutPreview) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/preview" body: "*"};
+  }
+  // 登记商户出款或退汇，不能执行资金操作
+  rpc SubmitPayoutEvidence(SubmitPayoutEvidenceRequest) returns (ExternalPayoutDetail) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/submit" body: "*"};
+  }
+  // 按原分配独立核实商户出款或退汇
+  rpc ReviewPayoutEvidence(ReviewPayoutEvidenceRequest) returns (ExternalPayoutDetail) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/review" body: "*"};
+  }
 }
