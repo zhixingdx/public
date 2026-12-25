@@ -32,6 +32,7 @@ const OperationSharedCatalogManagePlusListManagedListings = "/api.shared.catalog
 const OperationSharedCatalogManagePlusListManagedProducts = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedProducts"
 const OperationSharedCatalogManagePlusListManagedShops = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
 const OperationSharedCatalogManagePlusListMyOperatingLocations = "/api.shared.catalog.SharedCatalogManagePlus/ListMyOperatingLocations"
+const OperationSharedCatalogManagePlusListMyShopScopes = "/api.shared.catalog.SharedCatalogManagePlus/ListMyShopScopes"
 const OperationSharedCatalogManagePlusListPrices = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
 const OperationSharedCatalogManagePlusListProductVersions = "/api.shared.catalog.SharedCatalogManagePlus/ListProductVersions"
 const OperationSharedCatalogManagePlusListSelectableProductVersions = "/api.shared.catalog.SharedCatalogManagePlus/ListSelectableProductVersions"
@@ -89,6 +90,8 @@ type SharedCatalogManagePlusHTTPServer interface {
 	ListManagedShops(context.Context, *ListManagedShopsRequest) (*ShopPage, error)
 	// ListMyOperatingLocations 查看获授权的经营网点
 	ListMyOperatingLocations(context.Context, *ListMyOperatingLocationsRequest) (*LocationPage, error)
+	// ListMyShopScopes 查看本人当前获准的店铺、动作和原单范围
+	ListMyShopScopes(context.Context, *ListMyShopScopesRequest) (*MyShopScopePage, error)
 	// ListPrices 查看价格历史
 	ListPrices(context.Context, *ListPricesRequest) (*PricePage, error)
 	// ListProductVersions 查看商品版本历史
@@ -150,6 +153,7 @@ func RegisterSharedCatalogManagePlusHTTPServer(s *http.Server, srv SharedCatalog
 	r.Handle("POST", "/api/shared/catalog/manage/uploadCredential", _SharedCatalogManagePlus_UploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/create", _SharedCatalogManagePlus_CreateShop0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/list", _SharedCatalogManagePlus_ListManagedShops0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/manage/shop/scope/list", _SharedCatalogManagePlus_ListMyShopScopes0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/grant/list", _SharedCatalogManagePlus_ListShopGrants0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/grant/set", _SharedCatalogManagePlus_SetShopGrant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/enable", _SharedCatalogManagePlus_SetShopEnabled0_HTTP_Handler(srv))
@@ -243,6 +247,25 @@ func _SharedCatalogManagePlus_ListManagedShops0_HTTP_Handler(srv SharedCatalogMa
 			return err
 		}
 		reply := out.(*ShopPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCatalogManagePlus_ListMyShopScopes0_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMyShopScopesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogManagePlusListMyShopScopes)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyShopScopes(ctx, req.(*ListMyShopScopesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MyShopScopePage)
 		return ctx.Result(200, reply)
 	}
 }
@@ -998,6 +1021,8 @@ type SharedCatalogManagePlusHTTPClient interface {
 	ListManagedShops(ctx context.Context, req *ListManagedShopsRequest, opts ...http.CallOption) (rsp *ShopPage, err error)
 	// ListMyOperatingLocations 查看获授权的经营网点
 	ListMyOperatingLocations(ctx context.Context, req *ListMyOperatingLocationsRequest, opts ...http.CallOption) (rsp *LocationPage, err error)
+	// ListMyShopScopes 查看本人当前获准的店铺、动作和原单范围
+	ListMyShopScopes(ctx context.Context, req *ListMyShopScopesRequest, opts ...http.CallOption) (rsp *MyShopScopePage, err error)
 	// ListPrices 查看价格历史
 	ListPrices(ctx context.Context, req *ListPricesRequest, opts ...http.CallOption) (rsp *PricePage, err error)
 	// ListProductVersions 查看商品版本历史
@@ -1305,6 +1330,24 @@ func (c *SharedCatalogManagePlusHTTPClientImpl) ListMyOperatingLocations(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedCatalogManagePlusListMyOperatingLocations),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyShopScopes 查看本人当前获准的店铺、动作和原单范围
+func (c *SharedCatalogManagePlusHTTPClientImpl) ListMyShopScopes(ctx context.Context, in *ListMyShopScopesRequest, opts ...http.CallOption) (*MyShopScopePage, error) {
+	var out MyShopScopePage
+	pattern := "/api/shared/catalog/manage/shop/scope/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogManagePlusListMyShopScopes),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

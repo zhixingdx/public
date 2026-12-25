@@ -23,6 +23,10 @@ service SharedCatalogManagePlus {
   rpc ListManagedShops(ListManagedShopsRequest) returns (ShopPage) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/list" body: "*"};
   }
+  // 查看本人当前获准的店铺、动作和原单范围
+  rpc ListMyShopScopes(ListMyShopScopesRequest) returns (MyShopScopePage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/scope/list" body: "*"};
+  }
   // 查询本单位店铺和逐店员工授权
   rpc ListShopGrants(ListShopGrantsRequest) returns (ShopGrantPage) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/grant/list" body: "*"};

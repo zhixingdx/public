@@ -78,7 +78,9 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 14)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 88)
+        self.assertEqual(len(paths(rules)), 89)
+        scopes = [p for r in rules for p in r.get("value", {}).get("uris", []) if p.endswith("/shop/scope/list")]
+        self.assertEqual(scopes, ["/api/shared/catalog/manage/shop/scope/list"])
         for rule in rules:
             value = rule["value"]
             self.assertIn(["scheme", "==", "https"], value["vars"])
@@ -148,13 +150,13 @@ class StaffSiteTest(unittest.TestCase):
             "category/list", "listing/detail", "listing/enable", "listing/list", "listing/price/list",
             "listing/price/replace", "listing/save", "product/list", "product/publish", "product/version/detail",
             "product/version/list", "shop/list", "shop/product/apply", "shop/product/preview", "shop/product/resume",
-            "shop/product/versions", "subscription/draft/save", "subscription/plan/list", "uploadCredential",
+            "shop/product/versions", "shop/scope/list", "subscription/draft/save", "subscription/plan/list", "uploadCredential",
         }
         self.assertEqual({p for p in paths(seller) if p.startswith(catalog)}, {catalog + p for p in seller_catalog})
         self.assertTrue(seller_catalog <= set(shared["catalog"]["manage"]["paths"]))
         self.assertNotIn(trade + "seller/gate/set", paths(seller))
         self.assertFalse(any("/payment/portal/" in p for p in paths(seller)))
-        self.assertEqual(paths(finance) - paths(buyer), {
+        self.assertEqual(paths(finance) - paths(buyer), {catalog + "shop/scope/list"} | {
             "/api/shared/payment/portal/trade/" + p for p in ("payments/list", "refunds/list", "refunds/review")
         })
         self.assertEqual(paths(full) - (paths(seller) | paths(finance)), {"/api/base/iam/portal/password/change"})

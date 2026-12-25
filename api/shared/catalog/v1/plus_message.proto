@@ -555,6 +555,8 @@ message ResolvedOffer {
   int32 stockQuantity = 41;
   string acceptanceTerms = 42;
   string confirmationNotice = 43;
+  // 绑定的生效起点，含该 Unix 秒。旧订单以本次成交的完整绑定期为准。
+  int64 sellerBindingFrom = 44;
 }
 
 message ResolveOffersReply {
@@ -883,6 +885,23 @@ message ListShopGrantsRequest {
   int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string cursor = 3 [(buf.validate.field).string = {max_bytes: 512}];
   string staffID = 4 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  // 仅分页列出本店可授予的销方绑定，不同时查询员工或网点。
+  bool sellerBindingsOnly = 5;
+}
+
+// 仅含已经开始生效的本店绑定。零截止表示长期有效。
+message GrantSellerBinding {
+  string sellerBindingID = 1;
+  string sellerPartyID = 2;
+  string sellerName = 3;
+  int64 validFrom = 4;
+  int64 validUntil = 5;
+}
+
+// 逐动作授予原单范围，不能用于管理当前店铺、开售或收款绑定。
+message HistoricalGrant {
+  string operation = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  repeated string sellerBindingIDs = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
 }
 
 message ShopGrantView {
@@ -891,6 +910,7 @@ message ShopGrantView {
   repeated string operations = 3;
   int64 revision = 4;
   repeated LocationGrant scopedOperations = 5;
+  repeated HistoricalGrant historicalGrants = 6;
 }
 
 message ShopGrantPage {
@@ -899,6 +919,7 @@ message ShopGrantPage {
   repeated ShopView shops = 3;
   // 单店授权只列可选网点的编号、公开名称及关联状态。
   repeated LocationView locations = 4;
+  repeated GrantSellerBinding sellerBindings = 5;
 }
 
 // 覆盖该员工在单店的权限。撤权须显式指定 revoke 且操作集为空。
@@ -910,6 +931,31 @@ message SetShopGrantRequest {
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
   bool revoke = 6;
   repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 1}];
+  repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 10}];
+}
+
+message ListMyShopScopesRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 3 [(buf.validate.field).string = {max_bytes: 512}];
+}
+
+// 只用于本人选择经营范围。业务请求仍须由交易、支付分别核验身份和原单授权。
+message MyShopScope {
+  string shopID = 1;
+  string shopName = 2;
+  int64 revision = 3;
+  // 当前店铺的交易和财务动作，只有指定原单权限时为空。
+  repeated string operations = 4;
+  // 没有当前店权或没有当前绑定时为空。
+  string sellerBindingID = 5;
+  repeated HistoricalGrant historicalGrants = 6;
+  repeated GrantSellerBinding sellerBindings = 7;
+}
+
+message MyShopScopePage {
+  repeated MyShopScope data = 1;
+  string nextCursor = 2;
 }
 
 message TradeShopGrantsRequest {
@@ -917,9 +963,19 @@ message TradeShopGrantsRequest {
   string staffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
 }
 
+// 原单必须同时匹配店铺、实际销方和绑定期，空集合不表示全店。
+message SellerScope {
+  string sellerPartyID = 1;
+  string sellerBindingID = 2;
+}
+
 message TradeShopGrant {
   string shopID = 1;
   repeated string operations = 2;
+  repeated SellerScope sellerScopes = 3;
+  int64 revision = 4;
+  // 同一店可有多行，仅此标志为真时可按动作管理当前店铺。
+  bool currentShop = 5;
 }
 
 message TradeShopGrantsReply {
@@ -935,6 +991,8 @@ message ShopFinanceRequest {
 
 message ShopFinanceReply {
   bool allowed = 1;
+  repeated SellerScope sellerScopes = 2;
+  int64 revision = 3;
 }
 
 // 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。

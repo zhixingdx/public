@@ -23,6 +23,7 @@ const (
 	SharedCatalogManagePlus_UploadCredential_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/UploadCredential"
 	SharedCatalogManagePlus_CreateShop_FullMethodName                    = "/api.shared.catalog.SharedCatalogManagePlus/CreateShop"
 	SharedCatalogManagePlus_ListManagedShops_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
+	SharedCatalogManagePlus_ListMyShopScopes_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListMyShopScopes"
 	SharedCatalogManagePlus_ListShopGrants_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants"
 	SharedCatalogManagePlus_SetShopGrant_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant"
 	SharedCatalogManagePlus_ListTradeShopGrants_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListTradeShopGrants"
@@ -79,6 +80,8 @@ type SharedCatalogManagePlusClient interface {
 	CreateShop(ctx context.Context, in *CreateShopRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 查看获准店铺
 	ListManagedShops(ctx context.Context, in *ListManagedShopsRequest, opts ...grpc.CallOption) (*ShopPage, error)
+	// 查看本人当前获准的店铺、动作和原单范围
+	ListMyShopScopes(ctx context.Context, in *ListMyShopScopesRequest, opts ...grpc.CallOption) (*MyShopScopePage, error)
 	// 查询本单位店铺和逐店员工授权
 	ListShopGrants(ctx context.Context, in *ListShopGrantsRequest, opts ...grpc.CallOption) (*ShopGrantPage, error)
 	// 为本单位员工分配或撤销店铺权限
@@ -201,6 +204,16 @@ func (c *sharedCatalogManagePlusClient) ListManagedShops(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ShopPage)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListManagedShops_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListMyShopScopes(ctx context.Context, in *ListMyShopScopesRequest, opts ...grpc.CallOption) (*MyShopScopePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyShopScopePage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListMyShopScopes_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -657,6 +670,8 @@ type SharedCatalogManagePlusServer interface {
 	CreateShop(context.Context, *CreateShopRequest) (*CommandResult, error)
 	// 查看获准店铺
 	ListManagedShops(context.Context, *ListManagedShopsRequest) (*ShopPage, error)
+	// 查看本人当前获准的店铺、动作和原单范围
+	ListMyShopScopes(context.Context, *ListMyShopScopesRequest) (*MyShopScopePage, error)
 	// 查询本单位店铺和逐店员工授权
 	ListShopGrants(context.Context, *ListShopGrantsRequest) (*ShopGrantPage, error)
 	// 为本单位员工分配或撤销店铺权限
@@ -763,6 +778,9 @@ func (UnimplementedSharedCatalogManagePlusServer) CreateShop(context.Context, *C
 }
 func (UnimplementedSharedCatalogManagePlusServer) ListManagedShops(context.Context, *ListManagedShopsRequest) (*ShopPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListManagedShops not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListMyShopScopes(context.Context, *ListMyShopScopesRequest) (*MyShopScopePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyShopScopes not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) ListShopGrants(context.Context, *ListShopGrantsRequest) (*ShopGrantPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListShopGrants not implemented")
@@ -968,6 +986,24 @@ func _SharedCatalogManagePlus_ListManagedShops_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).ListManagedShops(ctx, req.(*ListManagedShopsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListMyShopScopes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyShopScopesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListMyShopScopes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListMyShopScopes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListMyShopScopes(ctx, req.(*ListMyShopScopesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1782,6 +1818,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListManagedShops",
 			Handler:    _SharedCatalogManagePlus_ListManagedShops_Handler,
+		},
+		{
+			MethodName: "ListMyShopScopes",
+			Handler:    _SharedCatalogManagePlus_ListMyShopScopes_Handler,
 		},
 		{
 			MethodName: "ListShopGrants",

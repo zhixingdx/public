@@ -46,6 +46,8 @@ INSERT INTO menu_seed VALUES
   ('shared-approval-templates', '模板管理', 'shared-approval', 'app-console', '/system/approval/templates', 280, 1),
   ('shared-operations-workspace', '活动与合作', 'shared-operations', 'app-workspace', '/workspace/operations', 75, 1),
   ('shared-operations-admin', '运营管理', 'shared-operations', 'app-console', '/system/operations', 300, 1),
+  -- 销售与店铺财务共用本人范围查询。无页面，避免给这两类员工附带商品目录入口。
+  ('shared-catalog-scope', '本人店铺和原单范围', 'shared-catalog', 'app-console', NULL, 302, 1),
   ('shared-catalog', '商品目录', 'shared-catalog', 'app-console', '/admin/catalog', 303, 1),
   ('personal-catalog', '选购商品', 'shared-catalog', 'app-personal', '/workspace/catalog', 18, 1),
   ('personal-trade', '我的订单', 'shared-trade', 'app-personal', '/workspace/trade', 19, 1),
@@ -191,6 +193,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('payment-partner', 'read', '/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization', '核实支付宝商家授权'),
   ('payment-partner', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant', '查看商户总账授权'),
   ('payment-partner', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant', '管理商户总账授权'),
+  ('shared-catalog-scope', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListMyShopScopes', '查看本人店铺和原单授权范围'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants', '查看店铺员工授权'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant', '管理店铺员工授权'),
   ('payment-partner', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners', '查看收款商户及签约进度'),

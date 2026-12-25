@@ -101,6 +101,7 @@ catalog:
       - sellerParty/review
       - shop/create
       - shop/enable
+      - shop/scope/list
       - shop/grant/list
       - shop/grant/set
       - shop/group/items/set

@@ -393,7 +393,7 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/catalog/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 41)
+        self.assertEqual(len(paths), 42)
         self.assertCountEqual(route["uris"], paths)
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.catalog\.SharedCatalogManagePlus/(\w+)'", policies)
@@ -410,7 +410,7 @@ class SharedChartTest(unittest.TestCase):
             pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
             self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $service")[0])
             self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
-            for action in ("health", "resolveOffers", "listTradeShopGrants", "checkShopFinance",
+            for action in ("health", "resolveOffers", "listTradeShopGrants", "checkShopFinance", "resolveCollectionSeller",
                            "resolveSubscriptionOffer", "listVisibleSubscriptionOffers", "listing/add",
                            "shop/delete", "shop/product/delete", "location/delete", "sellerParty/approve"):
                 self.assertIsNone(re.fullmatch(pattern, prefix + action))

@@ -79,7 +79,7 @@ extra:
 
 在仓库根运行 `deploy/docker/tenant-web/start.sh shared-catalog`。[Compose](compose.yaml) 启动 IAM、租户、成员、存储和审计依赖，挂载目录的本地配置和存储配置。使用独立空库及同版镜像、菜单和前端，按[目录部署说明](../../../backend/shared/catalog/README.md#部署和恢复)核对十六张表及索引。
 
-1. 获权员工进入 `/t/tw-local-east/admin/catalog` 开店。新店默认停用，创建者获得本店的启停、选品、上架、定价、陈列和网点关联权限。授权管理员在「店铺授权」分配本店动作，员工另需相应 IAM 权限。开店不会授予租户主档、销方绑定、交易或财务权限。
+1. 获权员工进入 `/t/tw-local-east/admin/catalog` 开店。新店默认停用，创建者获得本店的启停、选品、上架、定价、陈列和网点关联权限。授权管理员在「店铺授权」分配本店动作，员工另需相应 IAM 权限。开店不会授予租户主档、销方绑定、交易或财务权限。办理销售、复核、收款配置或店铺财务时须给租户和对应员工角色授予 `shared-catalog-scope-read` 供员工自查，无需开通商品目录页面。换绑后如需继续处理旧单，请按[原绑定期授权](../../../backend/shared/catalog/README.md#换绑后的原单权限)逐项指定。
 2. 由租户核准销售主体，具有本店绑定权限的员工将店铺绑定到该主体，再启用店铺。主档人员建立并启用分类、保存草稿和发布。店员按整款预览并确认选版，再逐个规格配置受众、价格和上下架。实物还需建立可用自提网点、关联本店并在选版时选择网点。当前实物仅可展示与目录核价。
 3. 另一单位员工从 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应 Web 容器。两端仅代理各自的 HTTP 路径。本地 10116 缺少双向证书时只注册探针。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
 

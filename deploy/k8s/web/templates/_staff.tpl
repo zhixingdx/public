@@ -43,7 +43,7 @@ end
     {{- $routes := include "web.publicationRoutes" (dict "root" $.root "listener" $listener "port" $spec.port "plugins" $plugins) | fromJsonArray -}}
     {{- $rules = concat $rules $routes -}}
   {{- end -}}
-  {{- $args := dict "root" $.root "id" $id "tier" $tier "service" $service "listener" $listener "method" $method "paths" $paths "port" $spec.port "plugins" $plugins -}}
+  {{- $args := dict "root" $.root "id" $id "tier" $tier "service" $service "listener" $listener "method" $method "paths" (uniq $paths) "port" $spec.port "plugins" $plugins -}}
   {{- $rules = append $rules (include "web.siteRule" $args | fromJson) -}}
 {{- end -}}
 {{- mustToJson $rules -}}

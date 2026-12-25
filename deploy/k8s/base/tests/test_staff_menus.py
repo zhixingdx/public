@@ -11,7 +11,7 @@ CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
 MODEL = ("shared-ai-models", "shared-ai-agents", "project-settings")
-PURCHASE = ("personal-subscription", "shared-catalog", "shared-trade", "trade-finance", "payment-partner")
+PURCHASE = ("personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-trade", "trade-finance", "payment-partner")
 
 
 class StaffMenusTest(unittest.TestCase):
@@ -88,12 +88,13 @@ class StaffMenusTest(unittest.TestCase):
         sql = WEB_MENUS.read_text()
         for name in (*PURCHASE, *MODEL, "personal-agents"):
             with self.subTest(menu=name):
-                pattern = rf"^  \('{name}', '([^']+)', '([^']+)', '(app-[a-z]+)', '([^']+)', (\d+), ([01])\)"
+                pattern = rf"^  \('{name}', '([^']+)', '([^']+)', '(app-[a-z]+)', (?:'([^']+)'|NULL), (\d+), ([01])\)"
                 title, service, app, path, sort, enabled = re.search(pattern, sql, re.MULTILINE).groups()
+                self.assertEqual(path is None, name == "shared-catalog-scope")
                 root = menus[app]["id"]
                 self.assertEqual(menus[name], {
                     "name": name, "level": "menu", "service": service, "title": title,
-                    "parent_id": root, "root_id": root, "path": path, "sort": int(sort),
+                    "parent_id": root, "root_id": root, **({"path": path} if path else {}), "sort": int(sort),
                     "switch": enabled == "1",
                 })
 

@@ -49,8 +49,8 @@ helm upgrade --install web-acme deploy/k8s/web -n dev-web -f acme.yaml --reset-v
 | 站点配置 | 额外开放范围 |
 | --- | --- |
 | `staffSite.enabled: true` | 员工登录和退出、本人菜单、服务期限和资源包、订阅选购、续期、本人订单及售后、模型管理、智能体广场和项目进展智能体选择 |
-| `staffSite.seller` | 订阅商品草稿与上传、发布、整款选版与预览、复售、定价和上下架，销售订单、售后及退款复核 |
-| `staffSite.finance` | 交易收退款查询与财务审核 |
+| `staffSite.seller` | 读取本人店铺及原单范围，订阅商品草稿与上传、发布、整款选版与预览、复售、定价和上下架，销售订单、售后及退款复核 |
+| `staffSite.finance` | 读取本人店铺及原单范围，交易收退款查询与财务审核 |
 | `staffSite.passwordChange` | 员工修改密码 |
 | `staffSite.thirdPartyLogin` | 已有 IAM 第三方登录授权和授权码换票 |
 

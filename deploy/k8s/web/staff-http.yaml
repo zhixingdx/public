@@ -72,6 +72,7 @@ shared-trade-post:
     - subscription/seller/record
     - subscription/seller/review
 shared-catalog-post:
+  finance: [shop/scope/list]
   port: 11116
   seller:
     - category/list
@@ -86,6 +87,7 @@ shared-catalog-post:
     - product/version/detail
     - product/version/list
     - shop/list
+    - shop/scope/list
     - shop/product/apply
     - shop/product/preview
     - shop/product/resume

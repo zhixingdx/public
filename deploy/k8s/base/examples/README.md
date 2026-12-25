@@ -8,12 +8,12 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-static-usage|base-subscription-overview|shared-ai-models|shared-ai-agents|project-settings|personal-subscription|shared-catalog|shared-trade|trade-finance|payment-partner)$/ &&
+  $2 ~ /^(base-static-usage|base-subscription-overview|shared-ai-models|shared-ai-agents|project-settings|personal-subscription|shared-catalog|shared-catalog-scope|shared-trade|trade-finance|payment-partner)$/ &&
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
     if ($2 == "shared-ai-agents" && rpc[3] !~ /^(ListAgentGrants|UpsertAgentGrant)$/) next
-    if ($2 != "base-subscription-overview" && $2 != "base-static-usage") policy = policy "-" rpc[3]
+    if ($2 !~ /^(base-subscription-overview|base-static-usage|shared-catalog-scope)$/) policy = policy "-" rpc[3]
     print $2 "\t" $4 "\t" policy "\t" $6 "\t" $8
   }
 ' deploy/docker/tenant-web/menus.sql
@@ -29,11 +29,12 @@ awk -F"'" '
 | 项目管理 `project-settings` | 使用 `ListProgressAgents` 查询进展起草可选智能体，实际起草仍核验项目业务权限。 |
 | 智能体广场 `personal-agents` | 个人菜单按员工会话与上架可见范围访问。成员另用成员站 Portal。 |
 | 商品目录 `shared-catalog` | 官方店套餐草稿需 `ListShopSubscriptionPlans`、`SaveSubscriptionDraft`。门店整款选版依次使用 `ListSelectableProductVersions`、`PreviewShopProductChange`、`ApplyShopProductChange`。复售另授 `ResumeShopProduct`。上传按对应草稿权限核验。主体核准、销方绑定、发布、定价和上下架分别按职责授予。店铺授权管理员另需 `ListShopGrants`、`SetShopGrant` |
+| 本人店铺和原单范围 `shared-catalog-scope` | 无页面。办理销售、复核、收款配置或店铺财务时，须给租户和对应员工角色授予 `shared-catalog-scope-read`，仅含 `ListMyShopScopes`。无需开通商品目录管理页面。商户总账另行授权 |
 | 收款管理 `payment-partner` | 查看商户与进度用 `ListMyPartners`。微信进件另授 `RefreshPartnerApplication`、`UploadPartnerImage`、`SubmitPartnerApplication`。支付宝授权另授 `StartAlipayAuthorization`、`RefreshAlipayAuthorization`。申请解约用 `RequestPartnerExit`。商户总账授权管理员另需 `GetMerchantGrant`、`SetMerchantGrant` |
 | 销售订单 `shared-trade` | 启停交易用 `GetShopGate`、`SetShopGate`。按支付方式查看与绑定店铺商户用 `GetShopCollection`、`SetShopCollection`。订单与售后查询用 `ListSalesOrders`、`GetSalesOrder`、`ListAfterSales`、`GetSalesAfterSale`。订阅客服试算和代录用 `PreviewSalesSubscriptionRefund`、`RecordSubscriptionRefund`，复核与特批分别用 `ReviewSubscriptionRefund`、`ApproveSubscriptionException` |
 | 交易财务 `trade-finance` | 收退款查询用 `ListTradePayments`、`ListTradeRefunds`，退款审核用 `ReviewTradeRefund`。账单差异用 `ListTradeDifferences`、`ReviewTradeDifference`。财务与业务经办、复核、特批分人 |
 
-IAM 授予菜单与操作后，还需按[商品目录](../../../../backend/shared/catalog/README.md)逐店授权销方绑定（`sellerBinding`）、启停（`catalog`）、选品（`selection`）、价格（`price`）、上架（`listing`）、陈列（`display`）、网点关联（`location`）、普通销售（`trade`）、收款绑定（`collection`）、业务复核（`review`）及本店财务动作。交易和支付分别通过内网 mTLS 调用目录的 `ListTradeShopGrants` 和 `CheckShopFinance`，两者都不分配给员工。商户总账由「收款管理」按商户与员工独立授权。
+IAM 授予菜单与操作后，还需按[商品目录](../../../../backend/shared/catalog/README.md)逐店授权销方绑定（`sellerBinding`）、启停（`catalog`）、选品（`selection`）、价格（`price`）、上架（`listing`）、陈列（`display`）、网点关联（`location`）、普通销售（`trade`）、收款绑定（`collection`）、业务复核（`review`）及本店财务动作。换绑前的旧单按[原绑定期](../../../../backend/shared/catalog/README.md#换绑后的原单权限)另授。交易和支付分别通过内网 mTLS 调用目录的 `ListTradeShopGrants` 和 `CheckShopFinance`，两者都不分配给员工。商户总账由「收款管理」按商户与员工独立授权。
 
 平台运维配置直联商户和卖方白名单，签约商户由平台员工核准。经营员工在「销售订单」按微信和支付宝分别绑定并启用商户。每店每种方式最多启用一个，租户员工无需录入支付密钥。
 

@@ -144,6 +144,17 @@ message QuoteLineView {
   int64 saleUntil = 5;
 }
 
+// 目录核定的实际销方和绑定期。按交易确认时快照保留，不随店铺后续换绑而变。
+message SellerSnapshot {
+  string sellerPartyID = 1;
+  string sellerName = 2;
+  int64 partyRevision = 3;
+  string sellerBindingID = 4;
+  int64 bindingRevision = 5;
+  int64 sellerBindingFrom = 6;
+  int64 bindingUntil = 7;
+}
+
 message QuoteView {
   string quoteID = 1;
   int64 revision = 2;
@@ -157,6 +168,7 @@ message QuoteView {
   string state = 10;
   repeated QuoteLineView lines = 11;
   SubscriptionPreview subscription = 12;
+  SellerSnapshot seller = 13;
 }
 
 message OrderSummary {
@@ -179,6 +191,7 @@ message OrderSummary {
   bool riskHeld = 17;
   string purpose = 18;
   string reservationState = 19;
+  SellerSnapshot seller = 20;
 }
 
 message OrderPage {
@@ -349,12 +362,21 @@ message ListChecksRequest {
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string billDate = 4 [(buf.validate.field).string = {max_bytes: 10, pattern: "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"}];
+  option (buf.validate.message).cel = {
+    id: "check_seller_scope"
+    message: "incomplete seller scope"
+    expression: "(this.sellerPartyID == '') == (this.sellerBindingID == '')"
+  };
+  string sellerPartyID = 5 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  string sellerBindingID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
 }
 
 message RecheckDayRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string billDate = 3 [(buf.validate.field).string = {len_bytes: 10, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
+  string sellerPartyID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
+  string sellerBindingID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
 }
 
 message CaseLine {
@@ -391,6 +413,8 @@ message CaseView {
   int64 confirmedAt = 25;
   // 冻结跨过约定停服点且已核实解冻，需人工核实是否损失时长。仅作提示，不代表已断服或已补时。
   bool needsTimeReview = 26;
+  string sellerPartyID = 27;
+  string sellerBindingID = 28;
 }
 
 message CasePage {
@@ -429,6 +453,8 @@ message IssueView {
   string refundAttemptID = 20;
   int64 resolvedAt = 21;
   string runID = 22;
+  string sellerPartyID = 23;
+  string sellerBindingID = 24;
 }
 
 message IssuePage {
@@ -448,6 +474,8 @@ message CheckView {
   int64 differenceCount = 9;
   int64 finishedAt = 10;
   int64 dayRevision = 11;
+  string sellerPartyID = 12;
+  string sellerBindingID = 13;
 }
 
 message CheckPage {

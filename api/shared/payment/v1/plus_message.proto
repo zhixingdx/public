@@ -336,6 +336,8 @@ message TradePaymentKey {
   string attemptID = 9 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   // 空值表示普通商品。由交易按成交用途提供，全部查付、查退和对账须核对。
   string purpose = 10 [(buf.validate.field).string = {in: ["", "tenant_subscription"]}];
+  string sellerPartyID = 11 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
+  string sellerBindingID = 12 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
 }
 
 // CreateTradePaymentRequest 限人民币分，截止时间为销售单承诺的 Unix 秒。
@@ -432,11 +434,15 @@ message ListTradeFundsRequest {
   optional int64 expectedRevision = 5 [(buf.validate.field).int64.gte = 0];
   string cursor = 6 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 7 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string sellerPartyID = 8 [(buf.validate.field).string = {min_bytes: 0, max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  string sellerBindingID = 9 [(buf.validate.field).string = {min_bytes: 0, max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
 }
 
 message TradeFundsDay {
   string billDate = 1;
   int64 revision = 2;
+  string sellerPartyID = 3;
+  string sellerBindingID = 4;
 }
 
 message TradeFundsEntry {
@@ -449,6 +455,8 @@ message TradeFundsEntry {
   int64 occurredAt = 7;
   int64 revision = 8;
   string reconcile = 9;
+  string sellerPartyID = 10;
+  string sellerBindingID = 11;
 }
 
 message TradeFundsPage {
@@ -497,6 +505,8 @@ message TradePaymentDetail {
   int64 paidAt = 9;
   string reconcile = 10;
   int64 createdAt = 11;
+  string sellerPartyID = 12;
+  string sellerBindingID = 13;
 }
 
 message TradePaymentsPage {
@@ -557,6 +567,8 @@ message TradeRefundDetail {
   string disposition = 24;
   int64 standardAmount = 25;
   bool exceptionApproved = 26;
+  string sellerPartyID = 27;
+  string sellerBindingID = 28;
 }
 
 message TradeRefundsPage {
@@ -600,6 +612,8 @@ message TradeDifferenceView {
   int64 createdAt = 13;
   int64 resolvedAt = 14;
   int64 updatedAt = 15;
+  string sellerPartyID = 16;
+  string sellerBindingID = 17;
 }
 
 message TradeDifferencesPage {
@@ -669,7 +683,14 @@ message PartnerMerchants {
   repeated string onboardingMethods = 3;
 }
 message CollectionShop { string realm = 1; string shopID = 2; string staffID = 3; string paymentMethod = 4; }
-message ShopPaymentMethodsRequest { string realm = 1; string shopID = 2; string currency = 3; int64 amount = 4; }
+message ShopPaymentMethodsRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string currency = 3 [(buf.validate.field).string.const = "CNY"];
+  int64 amount = 4 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
+  string sellerPartyID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
+  string sellerBindingID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]+$"}];
+}
 message ShopPaymentMethodsReply { repeated string paymentMethods = 1; }
 message MerchantGrantKey { string channelID = 1; string staffID = 2; }
 message MerchantGrantInput { MerchantGrantKey key = 1; repeated string operations = 2; int64 revision = 3; }
