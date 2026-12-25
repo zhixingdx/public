@@ -377,33 +377,33 @@ message CreateTradePaymentReply {
   string checkoutURL = 3;
 }
 
-// 托管退款按原付款键办理。账期以北京时间自然日为准。
+// 按原支付、决议和轮次办理。原号重试不能增加轮次，只有上轮已明确允许重办才可再次审批。
 message RequestTradeRefundRequest {
+  reserved 3, 8;
+  reserved "afterSaleID", "issueID";
   TradePaymentKey key = 1 [(buf.validate.field).required = true];
   string refundAttemptID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string afterSaleID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 amount = 4 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
   string currency = 5 [(buf.validate.field).string.const = "CNY"];
-  string businessReviewerStaffID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  // 操作者按原卖方租户内员工账号区分。支付只接受受信交易服务冻结的原始账号。
+  string businessReviewerStaffID = 6 [(buf.validate.field).string = {min_bytes:1, max_bytes:15, pattern:"^[A-Za-z0-9_-]+$"}];
   string reasonCode = 7 [(buf.validate.field).string = {
-    in: [
-      "not_started",
-      "quality",
-      "agreed_cancel",
-      "duplicate_payment",
-      "late_payment"
-    ]
+    in: ["not_started", "quality", "agreed_cancel", "duplicate_payment", "late_payment"]
   }];
-  string issueID = 8 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
   string winningAttemptID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
   int64 closedAt = 10 [(buf.validate.field).int64.gte = 0];
   int64 noAcceptAfter = 11 [(buf.validate.field).int64.gte = 0];
-  // 仅订阅售后使用，卖方代录、特批、业务审核与财务不得兼任。
-  string sellerApplicantID = 12 [(buf.validate.field).string.max_bytes = 15];
-  string exceptionReviewerID = 13 [(buf.validate.field).string.max_bytes = 15];
-  string approvalDigest = 14 [(buf.validate.field).string.max_bytes = 64];
+  string sellerApplicantID = 12 [(buf.validate.field).string = {max_bytes:15, pattern:"^[A-Za-z0-9_-]*$"}];
+  string exceptionReviewerID = 13 [(buf.validate.field).string = {max_bytes:15, pattern:"^[A-Za-z0-9_-]*$"}];
+  string approvalDigest = 14 [(buf.validate.field).string = {len_bytes:64, pattern:"^[0-9a-f]{64}$"}];
   string disposition = 15 [(buf.validate.field).string = {in: ["", "revoke", "compensate"]}];
   int64 standardAmount = 16 [(buf.validate.field).int64 = {gte: 0, lte: 999999999}];
+  string decisionSource = 17 [(buf.validate.field).string = {in: ["aftersale", "cancellation", "abnormal"]}];
+  string decisionID = 18 [(buf.validate.field).string = {min_bytes:1, max_bytes:15, pattern:"^[A-Za-z0-9_-]+$"}];
+  int32 round = 19 [(buf.validate.field).int32.gt = 0];
+  // 原始执行凭证的不可变摘要。互斥，均非单人授权，店主须在支付端逐笔另行确认。
+  string blockedCancellationRef = 20 [(buf.validate.field).string = {max_bytes:64, pattern:"^([0-9a-f]{64})?$"}];
+  string acceptedReturnRef = 21 [(buf.validate.field).string = {max_bytes:64, pattern:"^([0-9a-f]{64})?$"}];
 }
 
 message GetTradeRefundRequest {
@@ -417,14 +417,20 @@ message TradeRefundView {
   string refundID = 3;
   string refundNo = 4;
   string refundAttemptID = 5;
-  string afterSaleID = 6;
-  string issueID = 7;
+  reserved 6, 7;
+  reserved "afterSaleID", "issueID";
   int64 amount = 8;
   string currency = 9;
   string status = 10;
   int64 refundedAt = 11;
   int64 revision = 12;
   string reconcile = 13;
+  string decisionSource = 14;
+  string decisionID = 15;
+  int32 round = 16;
+  string approvalDigest = 17;
+  // 仅当已明确未出款、原号不可再出款且允许重审后开新轮次时返回 true。
+  bool noPayoutConfirmed = 18;
 }
 
 message ListTradeFundsRequest {
@@ -458,6 +464,11 @@ message TradeFundsEntry {
   string reconcile = 9;
   string sellerPartyID = 10;
   string sellerBindingID = 11;
+  // 以下字段仅退款行有值。
+  string decisionSource = 12;
+  string decisionID = 13;
+  int32 round = 14;
+  string approvalDigest = 15;
 }
 
 message TradeFundsPage {
@@ -549,8 +560,8 @@ message TradeRefundDetail {
   string refundID = 5;
   string refundNo = 6;
   string refundAttemptID = 7;
-  string afterSaleID = 8;
-  string issueID = 9;
+  reserved 8, 9;
+  reserved "afterSaleID", "issueID";
   string winningAttemptID = 10;
   int64 amount = 11;
   string currency = 12;
@@ -570,6 +581,15 @@ message TradeRefundDetail {
   bool exceptionApproved = 26;
   string sellerPartyID = 27;
   string sellerBindingID = 28;
+  string decisionSource = 29;
+  string decisionID = 30;
+  int32 round = 31;
+  bool noPayoutConfirmed = 32;
+  string reviewPath = 33;
+  // 证据类型只供提示，服务端审核时重新核对店主和额度。
+  string ownerEvidence = 34;
+  // 只表明当前账号与本笔业务经办账号互斥，另需财务审核授权。
+  bool canReviewIndependently = 35;
 }
 
 message TradeRefundsPage {
@@ -583,7 +603,9 @@ message ReviewTradeRefundRequest {
   string refundID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 1];
   optional bool approved = 5 [(buf.validate.field).required = true];
-  string decisionCode = 6 [(buf.validate.field).string = {in: ["approved", "rejected"]}];
+  string decisionCode = 6 [(buf.validate.field).string = {in: ["approved", "rejected", "provider_check"]}];
+  // 独立复核、店主限额内另行确认，或仅按原号核实服务商结果。
+  string reviewPath = 7 [(buf.validate.field).string = {in: ["independent", "owner", "provider"]}];
 }
 
 message ListTradeDifferencesRequest {
@@ -792,3 +814,41 @@ message PartnerApplicationKey { string applicationID = 1; }
 message PartnerExit { string channelID = 1; int64 revision = 2; }
 message PartnerExitConfirmation { PartnerTarget target = 1; PartnerExit request = 2; bool verified = 3; }
 message PartnerListRequest {}
+
+// 渠道仅作定位，原支付机构、环境和实际商户相同的所有店铺共用上限。
+message RefundLimitKey { string channelID = 1; }
+message RefundLimitInput {
+  RefundLimitKey key = 1;
+  int64 perPaymentLimit = 2;
+  int64 dailyLimit = 3;
+  int64 expectedRevision = 4;
+  bool inherit = 5;
+}
+// 金额单位为人民币分。只公开配置，不公开跨店余额或其他门店退款。
+message RefundLimitView {
+  RefundLimitKey key = 1;
+  int64 revision = 2;
+  int64 perPaymentLimit = 3;
+  int64 dailyLimit = 4;
+  int64 platformPerPaymentLimit = 5;
+  int64 platformDailyLimit = 6;
+  int64 effectivePerPaymentLimit = 7;
+  int64 effectiveDailyLimit = 8;
+  bool inherit = 9;
+}
+message ShopRefundOwnerKey {
+  string realm = 1;
+  string shopID = 2;
+  string sellerPartyID = 3;
+  string sellerBindingID = 4;
+}
+message ShopRefundOwnerInput {
+  ShopRefundOwnerKey key = 1;
+  string staffID = 2; // 空表示撤销指派。
+  int64 expectedRevision = 3;
+}
+message ShopRefundOwnerView {
+  ShopRefundOwnerKey key = 1;
+  string staffID = 2;
+  int64 revision = 3;
+}

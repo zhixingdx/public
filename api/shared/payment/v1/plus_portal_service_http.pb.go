@@ -22,6 +22,8 @@ const OperationSharedPaymentPortalPlusFinanceOrders = "/api.shared.payment.Share
 const OperationSharedPaymentPortalPlusFinanceRefunds = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
 const OperationSharedPaymentPortalPlusFinanceSubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
 const OperationSharedPaymentPortalPlusGetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
+const OperationSharedPaymentPortalPlusGetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/GetRefundLimit"
+const OperationSharedPaymentPortalPlusGetShopRefundOwner = "/api.shared.payment.SharedPaymentPortalPlus/GetShopRefundOwner"
 const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
 const OperationSharedPaymentPortalPlusListMyPartners = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
 const OperationSharedPaymentPortalPlusListMyRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
@@ -41,6 +43,8 @@ const OperationSharedPaymentPortalPlusReviewTradeDifference = "/api.shared.payme
 const OperationSharedPaymentPortalPlusReviewTradeRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
 const OperationSharedPaymentPortalPlusSetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant"
 const OperationSharedPaymentPortalPlusSetMyAutoRenew = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
+const OperationSharedPaymentPortalPlusSetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/SetRefundLimit"
+const OperationSharedPaymentPortalPlusSetShopRefundOwner = "/api.shared.payment.SharedPaymentPortalPlus/SetShopRefundOwner"
 const OperationSharedPaymentPortalPlusStartAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
 const OperationSharedPaymentPortalPlusSubmitPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPartnerApplication"
 const OperationSharedPaymentPortalPlusUploadPartnerImage = "/api.shared.payment.SharedPaymentPortalPlus/UploadPartnerImage"
@@ -56,6 +60,10 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	FinanceSubscriptions(context.Context, *Page) (*SubscriptionPage, error)
 	// GetMerchantGrant 查看本单位商户总账授权
 	GetMerchantGrant(context.Context, *MerchantGrantKey) (*MerchantGrantInput, error)
+	// GetRefundLimit 查看本单位实际商户的单人退款上限
+	GetRefundLimit(context.Context, *RefundLimitKey) (*RefundLimitView, error)
+	// GetShopRefundOwner 按销售主体和绑定期查询退款店主
+	GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error)
 	// ListMyOrders 查询本人订单列表
 	ListMyOrders(context.Context, *Page) (*OrderPage, error)
 	// ListMyPartners 查看本单位商户签约及解约进度
@@ -94,6 +102,10 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	SetMerchantGrant(context.Context, *MerchantGrantInput) (*MerchantGrantInput, error)
 	// SetMyAutoRenew 更新本人计费订阅续期意愿
 	SetMyAutoRenew(context.Context, *SubscriptionChoice) (*SubscriptionView, error)
+	// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
+	SetRefundLimit(context.Context, *RefundLimitInput) (*RefundLimitView, error)
+	// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
+	SetShopRefundOwner(context.Context, *ShopRefundOwnerInput) (*ShopRefundOwnerView, error)
 	// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
 	StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error)
 	// SubmitPartnerApplication 提交或补充企业进件申请
@@ -104,6 +116,10 @@ type SharedPaymentPortalPlusHTTPServer interface {
 
 func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPaymentPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/payment/portal/refund/limit/detail", _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/refund/limit/set", _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/refund/owner/detail", _SharedPaymentPortalPlus_GetShopRefundOwner0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/refund/owner/set", _SharedPaymentPortalPlus_SetShopRefundOwner0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/start", _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/refresh", _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/grant/detail", _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv))
@@ -131,6 +147,82 @@ func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/review", _SharedPaymentPortalPlus_ReviewTradeRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/differences/list", _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/differences/review", _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv))
+}
+
+func _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RefundLimitKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetRefundLimit)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetRefundLimit(ctx, req.(*RefundLimitKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RefundLimitView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RefundLimitInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetRefundLimit)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetRefundLimit(ctx, req.(*RefundLimitInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RefundLimitView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_GetShopRefundOwner0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ShopRefundOwnerKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetShopRefundOwner)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetShopRefundOwner(ctx, req.(*ShopRefundOwnerKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopRefundOwnerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_SetShopRefundOwner0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ShopRefundOwnerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetShopRefundOwner)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetShopRefundOwner(ctx, req.(*ShopRefundOwnerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopRefundOwnerView)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -657,6 +749,10 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	FinanceSubscriptions(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *SubscriptionPage, err error)
 	// GetMerchantGrant 查看本单位商户总账授权
 	GetMerchantGrant(ctx context.Context, req *MerchantGrantKey, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
+	// GetRefundLimit 查看本单位实际商户的单人退款上限
+	GetRefundLimit(ctx context.Context, req *RefundLimitKey, opts ...http.CallOption) (rsp *RefundLimitView, err error)
+	// GetShopRefundOwner 按销售主体和绑定期查询退款店主
+	GetShopRefundOwner(ctx context.Context, req *ShopRefundOwnerKey, opts ...http.CallOption) (rsp *ShopRefundOwnerView, err error)
 	// ListMyOrders 查询本人订单列表
 	ListMyOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
 	// ListMyPartners 查看本单位商户签约及解约进度
@@ -695,6 +791,10 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	SetMerchantGrant(ctx context.Context, req *MerchantGrantInput, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
 	// SetMyAutoRenew 更新本人计费订阅续期意愿
 	SetMyAutoRenew(ctx context.Context, req *SubscriptionChoice, opts ...http.CallOption) (rsp *SubscriptionView, err error)
+	// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
+	SetRefundLimit(ctx context.Context, req *RefundLimitInput, opts ...http.CallOption) (rsp *RefundLimitView, err error)
+	// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
+	SetShopRefundOwner(ctx context.Context, req *ShopRefundOwnerInput, opts ...http.CallOption) (rsp *ShopRefundOwnerView, err error)
 	// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
 	StartAlipayAuthorization(ctx context.Context, req *PartnerListRequest, opts ...http.CallOption) (rsp *PartnerProgress, err error)
 	// SubmitPartnerApplication 提交或补充企业进件申请
@@ -792,6 +892,42 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetMerchantGrant(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusGetMerchantGrant),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetRefundLimit 查看本单位实际商户的单人退款上限
+func (c *SharedPaymentPortalPlusHTTPClientImpl) GetRefundLimit(ctx context.Context, in *RefundLimitKey, opts ...http.CallOption) (*RefundLimitView, error) {
+	var out RefundLimitView
+	pattern := "/api/shared/payment/portal/refund/limit/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusGetRefundLimit),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetShopRefundOwner 按销售主体和绑定期查询退款店主
+func (c *SharedPaymentPortalPlusHTTPClientImpl) GetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerKey, opts ...http.CallOption) (*ShopRefundOwnerView, error) {
+	var out ShopRefundOwnerView
+	pattern := "/api/shared/payment/portal/refund/owner/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusGetShopRefundOwner),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1134,6 +1270,42 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMyAutoRenew(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusSetMyAutoRenew),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
+func (c *SharedPaymentPortalPlusHTTPClientImpl) SetRefundLimit(ctx context.Context, in *RefundLimitInput, opts ...http.CallOption) (*RefundLimitView, error) {
+	var out RefundLimitView
+	pattern := "/api/shared/payment/portal/refund/limit/set"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusSetRefundLimit),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
+func (c *SharedPaymentPortalPlusHTTPClientImpl) SetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerInput, opts ...http.CallOption) (*ShopRefundOwnerView, error) {
+	var out ShopRefundOwnerView
+	pattern := "/api/shared/payment/portal/refund/owner/set"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusSetShopRefundOwner),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

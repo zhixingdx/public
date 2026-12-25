@@ -10,6 +10,23 @@ option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
 service SharedPaymentPortalPlus {
+  // 查看本单位实际商户的单人退款上限
+  rpc GetRefundLimit(RefundLimitKey) returns (RefundLimitView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/refund/limit/detail" body: "*"};
+  }
+  // 调低、停用或恢复本单位实际商户的单人退款上限
+  rpc SetRefundLimit(RefundLimitInput) returns (RefundLimitView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/refund/limit/set" body: "*"};
+  }
+  // 按销售主体和绑定期查询退款店主
+  rpc GetShopRefundOwner(ShopRefundOwnerKey) returns (ShopRefundOwnerView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/refund/owner/detail" body: "*"};
+  }
+  // 按销售主体和绑定期指定或撤销退款店主
+  rpc SetShopRefundOwner(ShopRefundOwnerInput) returns (ShopRefundOwnerView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/refund/owner/set" body: "*"};
+  }
+
   // 为本单位签发支付宝商家授权邀请
   rpc StartAlipayAuthorization(PartnerListRequest) returns (PartnerProgress) {
     option (google.api.http) = {post: "/api/shared/payment/portal/partner/alipay/start" body: "*"};

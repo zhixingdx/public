@@ -324,7 +324,7 @@ message ListAfterSalesRequest {
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   // time_review 仅筛选可能受冻结影响的已解冻退订，返回原售后状态。
-  string state = 4 [(buf.validate.field).string = {in: ["", "requested", "withdrawn", "approved", "rejected", "refunding", "refunded", "failed", "exception_review", "confirming", "freezing", "revoking", "unfreezing", "time_review"]}];
+  string state = 4 [(buf.validate.field).string = {in: ["", "requested", "withdrawn", "approved", "rejected", "refunding", "refunded", "failed", "retry_review", "retry_exception", "exception_review", "confirming", "freezing", "revoking", "unfreezing", "time_review"]}];
   int64 from = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
   int64 until = 6 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
 }
@@ -433,6 +433,9 @@ message CaseView {
   bool needsTimeReview = 26;
   string sellerPartyID = 27;
   string sellerBindingID = 28;
+  // 最新执行轮，尚未发起退款为 0。重审期间仍显示上一轮结果。
+  string decisionSource = 29;
+  int32 round = 30;
 }
 
 message CasePage {

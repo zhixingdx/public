@@ -3466,8 +3466,11 @@ type CaseView struct {
 	NeedsTimeReview bool   `protobuf:"varint,26,opt,name=needsTimeReview,proto3" json:"needsTimeReview,omitempty"`
 	SellerPartyID   string `protobuf:"bytes,27,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
 	SellerBindingID string `protobuf:"bytes,28,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 最新执行轮，尚未发起退款为 0。重审期间仍显示上一轮结果。
+	DecisionSource string `protobuf:"bytes,29,opt,name=decisionSource,proto3" json:"decisionSource,omitempty"`
+	Round          int32  `protobuf:"varint,30,opt,name=round,proto3" json:"round,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CaseView) Reset() {
@@ -3694,6 +3697,20 @@ func (x *CaseView) GetSellerBindingID() string {
 		return x.SellerBindingID
 	}
 	return ""
+}
+
+func (x *CaseView) GetDecisionSource() string {
+	if x != nil {
+		return x.DecisionSource
+	}
+	return ""
+}
+
+func (x *CaseView) GetRound() int32 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
 }
 
 type CasePage struct {
@@ -5582,12 +5599,12 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\vafterSaleID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\x123\n" +
 	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\"E\n" +
 	"\fAfterSaleKey\x125\n" +
-	"\vafterSaleID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\"\xf6\x03\n" +
+	"\vafterSaleID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\"\x95\x04\n" +
 	"\x15ListAfterSalesRequest\x12+\n" +
 	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12*\n" +
 	"\x06cursor\x18\x02 \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
-	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\xb2\x01\n" +
-	"\x05state\x18\x04 \x01(\tB\x9b\x01\xbaH\x97\x01r\x94\x01R\x00R\trequestedR\twithdrawnR\bapprovedR\brejectedR\trefundingR\brefundedR\x06failedR\x10exception_reviewR\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\xd1\x01\n" +
+	"\x05state\x18\x04 \x01(\tB\xba\x01\xbaH\xb6\x01r\xb3\x01R\x00R\trequestedR\twithdrawnR\bapprovedR\brejectedR\trefundingR\brefundedR\x06failedR\fretry_reviewR\x0fretry_exceptionR\x10exception_reviewR\n" +
 	"confirmingR\bfreezingR\brevokingR\n" +
 	"unfreezingR\vtime_reviewR\x05state\x12\"\n" +
 	"\x04from\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x04from\x12$\n" +
@@ -5646,7 +5663,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\bCaseLine\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x05R\bquantity\x12\x16\n" +
-	"\x06amount\x18\x03 \x01(\x03R\x06amount\"\x9a\a\n" +
+	"\x06amount\x18\x03 \x01(\x03R\x06amount\"\xd8\a\n" +
 	"\bCaseView\x12 \n" +
 	"\vafterSaleID\x18\x01 \x01(\tR\vafterSaleID\x12\x18\n" +
 	"\aorderID\x18\x02 \x01(\tR\aorderID\x12\x1a\n" +
@@ -5684,7 +5701,9 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\vconfirmedAt\x18\x19 \x01(\x03R\vconfirmedAt\x12(\n" +
 	"\x0fneedsTimeReview\x18\x1a \x01(\bR\x0fneedsTimeReview\x12$\n" +
 	"\rsellerPartyID\x18\x1b \x01(\tR\rsellerPartyID\x12(\n" +
-	"\x0fsellerBindingID\x18\x1c \x01(\tR\x0fsellerBindingID\"Z\n" +
+	"\x0fsellerBindingID\x18\x1c \x01(\tR\x0fsellerBindingID\x12&\n" +
+	"\x0edecisionSource\x18\x1d \x01(\tR\x0edecisionSource\x12\x14\n" +
+	"\x05round\x18\x1e \x01(\x05R\x05round\"Z\n" +
 	"\bCasePage\x12.\n" +
 	"\x04data\x18\x01 \x03(\v2\x1a.api.shared.trade.CaseViewR\x04data\x12\x1e\n" +
 	"\n" +

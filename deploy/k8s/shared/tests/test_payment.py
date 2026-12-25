@@ -97,6 +97,25 @@ class PaymentTest(unittest.TestCase):
         for method in ("ListTradePayments", "ListTradeRefunds", "ReviewTradeRefund", "ListTradeDifferences", "ReviewTradeDifference"):
             self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
 
+    def test_refund_settings_are_console_only(self):
+        root = CHART.parents[2]
+        policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        staff = (root / "deploy/k8s/web/staff-http.yaml").read_text()
+        prefix = "/api/shared/payment/portal/refund/"
+        for name in ("nginx.conf.template", "site.local.conf"):
+            source = (root / "deploy/docker/tenant-web" / name).read_text()
+            regex = next(line.split()[2] for line in source.splitlines() if "location ~ ^" + prefix in line)
+            self.assertIn("limit_except POST { deny all; }", source.split(regex)[1].split("set $")[0])
+            self.assertIn("location " + prefix + " { return 404; }", source)
+            for item, menu, resource in (("owner", "trade-finance", "ShopRefundOwner"), ("limit", "payment-partner", "RefundLimit")):
+                self.assertNotIn("refund/" + item + "/", staff)
+                for action, level, operation in (("detail", "read", "Get"), ("set", "manage", "Set")):
+                    path = prefix + item + "/" + action
+                    self.assertTrue(re.fullmatch(regex, path), path)
+                    method = "/api.shared.payment.SharedPaymentPortalPlus/" + operation + resource
+                    self.assertEqual(policies.count(f"('{menu}', '{level}', '{method}'"), 1)
+                self.assertFalse(re.fullmatch(regex, prefix + item + "/list"))
+
     def test_partner_and_merchant_grants_are_staff_only(self):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/payment/v1/plus_portal_service.proto").read_text()

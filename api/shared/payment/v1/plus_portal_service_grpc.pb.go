@@ -19,6 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedPaymentPortalPlus_GetRefundLimit_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/GetRefundLimit"
+	SharedPaymentPortalPlus_SetRefundLimit_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/SetRefundLimit"
+	SharedPaymentPortalPlus_GetShopRefundOwner_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/GetShopRefundOwner"
+	SharedPaymentPortalPlus_SetShopRefundOwner_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/SetShopRefundOwner"
 	SharedPaymentPortalPlus_StartAlipayAuthorization_FullMethodName   = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
 	SharedPaymentPortalPlus_RefreshAlipayAuthorization_FullMethodName = "/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization"
 	SharedPaymentPortalPlus_GetMerchantGrant_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
@@ -52,6 +56,14 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedPaymentPortalPlusClient interface {
+	// 查看本单位实际商户的单人退款上限
+	GetRefundLimit(ctx context.Context, in *RefundLimitKey, opts ...grpc.CallOption) (*RefundLimitView, error)
+	// 调低、停用或恢复本单位实际商户的单人退款上限
+	SetRefundLimit(ctx context.Context, in *RefundLimitInput, opts ...grpc.CallOption) (*RefundLimitView, error)
+	// 按销售主体和绑定期查询退款店主
+	GetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerKey, opts ...grpc.CallOption) (*ShopRefundOwnerView, error)
+	// 按销售主体和绑定期指定或撤销退款店主
+	SetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerInput, opts ...grpc.CallOption) (*ShopRefundOwnerView, error)
 	// 为本单位签发支付宝商家授权邀请
 	StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...grpc.CallOption) (*PartnerProgress, error)
 	// 核验本单位支付宝授权状态
@@ -114,6 +126,46 @@ type sharedPaymentPortalPlusClient struct {
 
 func NewSharedPaymentPortalPlusClient(cc grpc.ClientConnInterface) SharedPaymentPortalPlusClient {
 	return &sharedPaymentPortalPlusClient{cc}
+}
+
+func (c *sharedPaymentPortalPlusClient) GetRefundLimit(ctx context.Context, in *RefundLimitKey, opts ...grpc.CallOption) (*RefundLimitView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RefundLimitView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_GetRefundLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) SetRefundLimit(ctx context.Context, in *RefundLimitInput, opts ...grpc.CallOption) (*RefundLimitView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RefundLimitView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SetRefundLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) GetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerKey, opts ...grpc.CallOption) (*ShopRefundOwnerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopRefundOwnerView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_GetShopRefundOwner_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) SetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerInput, opts ...grpc.CallOption) (*ShopRefundOwnerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopRefundOwnerView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SetShopRefundOwner_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedPaymentPortalPlusClient) StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...grpc.CallOption) (*PartnerProgress, error) {
@@ -390,6 +442,14 @@ func (c *sharedPaymentPortalPlusClient) ReviewTradeDifference(ctx context.Contex
 // All implementations must embed UnimplementedSharedPaymentPortalPlusServer
 // for forward compatibility.
 type SharedPaymentPortalPlusServer interface {
+	// 查看本单位实际商户的单人退款上限
+	GetRefundLimit(context.Context, *RefundLimitKey) (*RefundLimitView, error)
+	// 调低、停用或恢复本单位实际商户的单人退款上限
+	SetRefundLimit(context.Context, *RefundLimitInput) (*RefundLimitView, error)
+	// 按销售主体和绑定期查询退款店主
+	GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error)
+	// 按销售主体和绑定期指定或撤销退款店主
+	SetShopRefundOwner(context.Context, *ShopRefundOwnerInput) (*ShopRefundOwnerView, error)
 	// 为本单位签发支付宝商家授权邀请
 	StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error)
 	// 核验本单位支付宝授权状态
@@ -454,6 +514,18 @@ type SharedPaymentPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedPaymentPortalPlusServer struct{}
 
+func (UnimplementedSharedPaymentPortalPlusServer) GetRefundLimit(context.Context, *RefundLimitKey) (*RefundLimitView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRefundLimit not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) SetRefundLimit(context.Context, *RefundLimitInput) (*RefundLimitView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetRefundLimit not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetShopRefundOwner not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) SetShopRefundOwner(context.Context, *ShopRefundOwnerInput) (*ShopRefundOwnerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetShopRefundOwner not implemented")
+}
 func (UnimplementedSharedPaymentPortalPlusServer) StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error) {
 	return nil, status.Error(codes.Unimplemented, "method StartAlipayAuthorization not implemented")
 }
@@ -555,6 +627,78 @@ func RegisterSharedPaymentPortalPlusServer(s grpc.ServiceRegistrar, srv SharedPa
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedPaymentPortalPlus_ServiceDesc, srv)
+}
+
+func _SharedPaymentPortalPlus_GetRefundLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RefundLimitKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).GetRefundLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_GetRefundLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).GetRefundLimit(ctx, req.(*RefundLimitKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_SetRefundLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RefundLimitInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).SetRefundLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_SetRefundLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).SetRefundLimit(ctx, req.(*RefundLimitInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_GetShopRefundOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShopRefundOwnerKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).GetShopRefundOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_GetShopRefundOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).GetShopRefundOwner(ctx, req.(*ShopRefundOwnerKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_SetShopRefundOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShopRefundOwnerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).SetShopRefundOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_SetShopRefundOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).SetShopRefundOwner(ctx, req.(*ShopRefundOwnerInput))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedPaymentPortalPlus_StartAlipayAuthorization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1050,6 +1194,22 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.payment.SharedPaymentPortalPlus",
 	HandlerType: (*SharedPaymentPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetRefundLimit",
+			Handler:    _SharedPaymentPortalPlus_GetRefundLimit_Handler,
+		},
+		{
+			MethodName: "SetRefundLimit",
+			Handler:    _SharedPaymentPortalPlus_SetRefundLimit_Handler,
+		},
+		{
+			MethodName: "GetShopRefundOwner",
+			Handler:    _SharedPaymentPortalPlus_GetShopRefundOwner_Handler,
+		},
+		{
+			MethodName: "SetShopRefundOwner",
+			Handler:    _SharedPaymentPortalPlus_SetShopRefundOwner_Handler,
+		},
 		{
 			MethodName: "StartAlipayAuthorization",
 			Handler:    _SharedPaymentPortalPlus_StartAlipayAuthorization_Handler,

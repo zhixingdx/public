@@ -156,6 +156,10 @@ payment:
       - partner/refresh
       - partner/submit
       - partner/upload
+      - refund/limit/detail
+      - refund/limit/set
+      - refund/owner/detail
+      - refund/owner/set
       - refunds/mine
       - refunds/request
       - subscriptions/cancel
