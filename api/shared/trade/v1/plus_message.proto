@@ -891,3 +891,44 @@ message SetShopCollectionRequest {
   string sellerBindingID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
   int64 sellerBindingRevision = 10 [(buf.validate.field).int64.gte = 0];
 }
+
+// 仅独立售后 mTLS 身份可递交。sellerTenantID 是资源归属，actorTenantID 是当前办事账号归属。
+// 受理、代录和审核的动作权限仍分别由身份入口验证。
+message ReturnOrigin {
+  string project = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
+  string sellerTenantID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string orderID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string actorTenantID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string actorID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string access = 7 [(buf.validate.field).string = {in: ["member", "staff", "purchase", "sales", "review"]}];
+  bool subscription = 8;
+}
+
+message PreviewReturnRequest {
+  ReturnOrigin origin = 1 [(buf.validate.field).required = true];
+  // 分页或定位指定批次时核对同一工单修订。两种方式互斥。
+  int64 workRevision = 2 [(buf.validate.field).int64.gte = 0];
+  string afterBatchID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
+  string batchID = 4 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
+}
+
+message ReturnShare {
+  ServiceRange range = 1;
+  string state = 2;
+  bool frozen = 3;
+}
+
+// 只回传售后需要的成交、分配和交付依据，排除支付会话、提货码、原始附件、购物车与券标识。
+message ReturnPreview {
+  OrderSummary summary = 1;
+  string buyerID = 2;
+  repeated OrderLineView lines = 3;
+  int64 paidAt = 4;
+  // awaiting_acceptance、unassigned、confirmed、unavailable、subscription。
+  string progress = 5;
+  ServiceWork work = 6;
+  repeated ReturnShare shares = 7;
+  int64 checkedAt = 8;
+  int64 buyerEpoch = 9;
+}

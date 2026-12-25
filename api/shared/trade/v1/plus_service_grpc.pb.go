@@ -20,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedTradeManagePlus_PreviewReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/PreviewReturn"
 	SharedTradeManagePlus_CreateQuote_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
 	SharedTradeManagePlus_GetQuote_FullMethodName                        = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
 	SharedTradeManagePlus_ConfirmQuote_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
@@ -88,6 +89,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedTradeManagePlusClient interface {
+	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
+	PreviewReturn(ctx context.Context, in *PreviewReturnRequest, opts ...grpc.CallOption) (*ReturnPreview, error)
 	// 报价并核对所选规格
 	CreateQuote(ctx context.Context, in *CreateQuoteRequest, opts ...grpc.CallOption) (*QuoteView, error)
 	// 查看本人报价
@@ -220,6 +223,16 @@ type sharedTradeManagePlusClient struct {
 
 func NewSharedTradeManagePlusClient(cc grpc.ClientConnInterface) SharedTradeManagePlusClient {
 	return &sharedTradeManagePlusClient{cc}
+}
+
+func (c *sharedTradeManagePlusClient) PreviewReturn(ctx context.Context, in *PreviewReturnRequest, opts ...grpc.CallOption) (*ReturnPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnPreview)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_PreviewReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedTradeManagePlusClient) CreateQuote(ctx context.Context, in *CreateQuoteRequest, opts ...grpc.CallOption) (*QuoteView, error) {
@@ -846,6 +859,8 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 // All implementations must embed UnimplementedSharedTradeManagePlusServer
 // for forward compatibility.
 type SharedTradeManagePlusServer interface {
+	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
+	PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error)
 	// 报价并核对所选规格
 	CreateQuote(context.Context, *CreateQuoteRequest) (*QuoteView, error)
 	// 查看本人报价
@@ -980,6 +995,9 @@ type SharedTradeManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedTradeManagePlusServer struct{}
 
+func (UnimplementedSharedTradeManagePlusServer) PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewReturn not implemented")
+}
 func (UnimplementedSharedTradeManagePlusServer) CreateQuote(context.Context, *CreateQuoteRequest) (*QuoteView, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateQuote not implemented")
 }
@@ -1185,6 +1203,24 @@ func RegisterSharedTradeManagePlusServer(s grpc.ServiceRegistrar, srv SharedTrad
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedTradeManagePlus_ServiceDesc, srv)
+}
+
+func _SharedTradeManagePlus_PreviewReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewReturnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).PreviewReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_PreviewReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).PreviewReturn(ctx, req.(*PreviewReturnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedTradeManagePlus_CreateQuote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2310,6 +2346,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.trade.SharedTradeManagePlus",
 	HandlerType: (*SharedTradeManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "PreviewReturn",
+			Handler:    _SharedTradeManagePlus_PreviewReturn_Handler,
+		},
 		{
 			MethodName: "CreateQuote",
 			Handler:    _SharedTradeManagePlus_CreateQuote_Handler,

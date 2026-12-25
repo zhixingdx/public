@@ -11,6 +11,8 @@ import "shared/payment/v1/plus_message.proto";
 import "shared/trade/v1/plus_message.proto";
 
 service SharedTradeManagePlus {
+  // 仅独立售后内网工作负载查询原商单。预览不占用份额。
+  rpc PreviewReturn(PreviewReturnRequest) returns (ReturnPreview);
   // 报价并核对所选规格
   rpc CreateQuote(CreateQuoteRequest) returns (QuoteView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/quote/create" body: "*"};

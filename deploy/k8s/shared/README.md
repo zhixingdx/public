@@ -167,6 +167,8 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 
 ## 交易入站策略
 
+开放 `services.trade.memberSite` 前，先向强验证的审计入口登记成员来源和 `shared-trade` 只读账号状态证书。显式设置 `services.trade.config.services.base-audit-accounts`，在 `shared-trade-runtime` 放置 `account-client.crt`、`account-client.key` 与 `account-ca.crt`。服务端名称为 `base-audit`。仅员工采购和订阅无需开通。交易内部 `PreviewReturn` 不注册 HTTP，当前网络策略继续关闭 10117 业务入站，售后上线时单独配置双向认证与入站范围。
+
 目录 `ca.crt` 应包含各获准调用方的客户端信任根。履约使用独立客户证书和 URI SAN `spiffe://<信任域>/service/shared-fulfillment`，客户端仅信任目录服务端 CA。不得将此证书的签发根加入支付服务。目录按方法、动作、员工及店点、销方绑定期再次核验，不能凭网络通行读取交易、库存或财务信息。
 
 **人工履约工作台**　设置 `services.fulfillment.enabled: true`，并启用目录或显式填写 `services.fulfillment.config.services.shared-catalog`。与同版交易一同部署，不在 Secret 或自定义配置覆盖 `server.httpManage`。各店首次销售人工服务前须配置接单方式及服务时限。按次商品须额外设置 `services.trade.config.extra.perUnitService: true`。

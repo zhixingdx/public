@@ -7603,6 +7603,347 @@ func (x *SetShopCollectionRequest) GetSellerBindingRevision() int64 {
 	return 0
 }
 
+// 仅独立售后 mTLS 身份可递交。sellerTenantID 是资源归属，actorTenantID 是当前办事账号归属。
+// 受理、代录和审核的动作权限仍分别由身份入口验证。
+type ReturnOrigin struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Project        string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Realm          string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	SellerTenantID string                 `protobuf:"bytes,3,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	OrderID        string                 `protobuf:"bytes,4,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ActorTenantID  string                 `protobuf:"bytes,5,opt,name=actorTenantID,proto3" json:"actorTenantID,omitempty"`
+	ActorID        string                 `protobuf:"bytes,6,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	Access         string                 `protobuf:"bytes,7,opt,name=access,proto3" json:"access,omitempty"`
+	Subscription   bool                   `protobuf:"varint,8,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReturnOrigin) Reset() {
+	*x = ReturnOrigin{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnOrigin) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnOrigin) ProtoMessage() {}
+
+func (x *ReturnOrigin) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnOrigin.ProtoReflect.Descriptor instead.
+func (*ReturnOrigin) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *ReturnOrigin) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetActorTenantID() string {
+	if x != nil {
+		return x.ActorTenantID
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetAccess() string {
+	if x != nil {
+		return x.Access
+	}
+	return ""
+}
+
+func (x *ReturnOrigin) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+type PreviewReturnRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Origin *ReturnOrigin          `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	// 分页或定位指定批次时核对同一工单修订。两种方式互斥。
+	WorkRevision  int64  `protobuf:"varint,2,opt,name=workRevision,proto3" json:"workRevision,omitempty"`
+	AfterBatchID  string `protobuf:"bytes,3,opt,name=afterBatchID,proto3" json:"afterBatchID,omitempty"`
+	BatchID       string `protobuf:"bytes,4,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewReturnRequest) Reset() {
+	*x = PreviewReturnRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewReturnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewReturnRequest) ProtoMessage() {}
+
+func (x *PreviewReturnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewReturnRequest.ProtoReflect.Descriptor instead.
+func (*PreviewReturnRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *PreviewReturnRequest) GetOrigin() *ReturnOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *PreviewReturnRequest) GetWorkRevision() int64 {
+	if x != nil {
+		return x.WorkRevision
+	}
+	return 0
+}
+
+func (x *PreviewReturnRequest) GetAfterBatchID() string {
+	if x != nil {
+		return x.AfterBatchID
+	}
+	return ""
+}
+
+func (x *PreviewReturnRequest) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+type ReturnShare struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Range         *ServiceRange          `protobuf:"bytes,1,opt,name=range,proto3" json:"range,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Frozen        bool                   `protobuf:"varint,3,opt,name=frozen,proto3" json:"frozen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnShare) Reset() {
+	*x = ReturnShare{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnShare) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnShare) ProtoMessage() {}
+
+func (x *ReturnShare) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnShare.ProtoReflect.Descriptor instead.
+func (*ReturnShare) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *ReturnShare) GetRange() *ServiceRange {
+	if x != nil {
+		return x.Range
+	}
+	return nil
+}
+
+func (x *ReturnShare) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ReturnShare) GetFrozen() bool {
+	if x != nil {
+		return x.Frozen
+	}
+	return false
+}
+
+// 只回传售后需要的成交、分配和交付依据，排除支付会话、提货码、原始附件、购物车与券标识。
+type ReturnPreview struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Summary *OrderSummary          `protobuf:"bytes,1,opt,name=summary,proto3" json:"summary,omitempty"`
+	BuyerID string                 `protobuf:"bytes,2,opt,name=buyerID,proto3" json:"buyerID,omitempty"`
+	Lines   []*OrderLineView       `protobuf:"bytes,3,rep,name=lines,proto3" json:"lines,omitempty"`
+	PaidAt  int64                  `protobuf:"varint,4,opt,name=paidAt,proto3" json:"paidAt,omitempty"`
+	// awaiting_acceptance、unassigned、confirmed、unavailable、subscription。
+	Progress      string         `protobuf:"bytes,5,opt,name=progress,proto3" json:"progress,omitempty"`
+	Work          *ServiceWork   `protobuf:"bytes,6,opt,name=work,proto3" json:"work,omitempty"`
+	Shares        []*ReturnShare `protobuf:"bytes,7,rep,name=shares,proto3" json:"shares,omitempty"`
+	CheckedAt     int64          `protobuf:"varint,8,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	BuyerEpoch    int64          `protobuf:"varint,9,opt,name=buyerEpoch,proto3" json:"buyerEpoch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnPreview) Reset() {
+	*x = ReturnPreview{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[87]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnPreview) ProtoMessage() {}
+
+func (x *ReturnPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[87]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnPreview.ProtoReflect.Descriptor instead.
+func (*ReturnPreview) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{87}
+}
+
+func (x *ReturnPreview) GetSummary() *OrderSummary {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+func (x *ReturnPreview) GetBuyerID() string {
+	if x != nil {
+		return x.BuyerID
+	}
+	return ""
+}
+
+func (x *ReturnPreview) GetLines() []*OrderLineView {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *ReturnPreview) GetPaidAt() int64 {
+	if x != nil {
+		return x.PaidAt
+	}
+	return 0
+}
+
+func (x *ReturnPreview) GetProgress() string {
+	if x != nil {
+		return x.Progress
+	}
+	return ""
+}
+
+func (x *ReturnPreview) GetWork() *ServiceWork {
+	if x != nil {
+		return x.Work
+	}
+	return nil
+}
+
+func (x *ReturnPreview) GetShares() []*ReturnShare {
+	if x != nil {
+		return x.Shares
+	}
+	return nil
+}
+
+func (x *ReturnPreview) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *ReturnPreview) GetBuyerEpoch() int64 {
+	if x != nil {
+		return x.BuyerEpoch
+	}
+	return 0
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -8379,7 +8720,37 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x13sellerPartyRevision\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x13sellerPartyRevision\x12C\n" +
 	"\x0fsellerBindingID\x18\t \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x0fsellerBindingID\x12=\n" +
 	"\x15sellerBindingRevision\x18\n" +
-	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevisionBK\n" +
+	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevision\"\x95\x03\n" +
+	"\fReturnOrigin\x12#\n" +
+	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x12\x1f\n" +
+	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x02(\x1fR\x05realm\x12;\n" +
+	"\x0esellerTenantID\x18\x03 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x0esellerTenantID\x12-\n" +
+	"\aorderID\x18\x04 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x129\n" +
+	"\ractorTenantID\x18\x05 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\ractorTenantID\x12-\n" +
+	"\aactorID\x18\x06 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aactorID\x12E\n" +
+	"\x06access\x18\a \x01(\tB-\xbaH*r(R\x06memberR\x05staffR\bpurchaseR\x05salesR\x06reviewR\x06access\x12\"\n" +
+	"\fsubscription\x18\b \x01(\bR\fsubscription\"\xe7\x01\n" +
+	"\x14PreviewReturnRequest\x12>\n" +
+	"\x06origin\x18\x01 \x01(\v2\x1e.api.shared.trade.ReturnOriginB\x06\xbaH\x03\xc8\x01\x01R\x06origin\x12+\n" +
+	"\fworkRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\fworkRevision\x125\n" +
+	"\fafterBatchID\x18\x03 \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\fafterBatchID\x12+\n" +
+	"\abatchID\x18\x04 \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\abatchID\"q\n" +
+	"\vReturnShare\x124\n" +
+	"\x05range\x18\x01 \x01(\v2\x1e.api.shared.trade.ServiceRangeR\x05range\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
+	"\x06frozen\x18\x03 \x01(\bR\x06frozen\"\xf6\x02\n" +
+	"\rReturnPreview\x128\n" +
+	"\asummary\x18\x01 \x01(\v2\x1e.api.shared.trade.OrderSummaryR\asummary\x12\x18\n" +
+	"\abuyerID\x18\x02 \x01(\tR\abuyerID\x125\n" +
+	"\x05lines\x18\x03 \x03(\v2\x1f.api.shared.trade.OrderLineViewR\x05lines\x12\x16\n" +
+	"\x06paidAt\x18\x04 \x01(\x03R\x06paidAt\x12\x1a\n" +
+	"\bprogress\x18\x05 \x01(\tR\bprogress\x121\n" +
+	"\x04work\x18\x06 \x01(\v2\x1d.api.shared.trade.ServiceWorkR\x04work\x125\n" +
+	"\x06shares\x18\a \x03(\v2\x1d.api.shared.trade.ReturnShareR\x06shares\x12\x1c\n" +
+	"\tcheckedAt\x18\b \x01(\x03R\tcheckedAt\x12\x1e\n" +
+	"\n" +
+	"buyerEpoch\x18\t \x01(\x03R\n" +
+	"buyerEpochBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -8394,7 +8765,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 89)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -8480,7 +8851,11 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 81: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
 	(*GetShopCollectionRequest)(nil),             // 82: api.shared.trade.GetShopCollectionRequest
 	(*SetShopCollectionRequest)(nil),             // 83: api.shared.trade.SetShopCollectionRequest
-	nil,                                          // 84: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*ReturnOrigin)(nil),                         // 84: api.shared.trade.ReturnOrigin
+	(*PreviewReturnRequest)(nil),                 // 85: api.shared.trade.PreviewReturnRequest
+	(*ReturnShare)(nil),                          // 86: api.shared.trade.ReturnShare
+	(*ReturnPreview)(nil),                        // 87: api.shared.trade.ReturnPreview
+	nil,                                          // 88: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -8534,15 +8909,21 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	66, // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	67, // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	69, // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	84, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	88, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	34, // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	73, // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	78, // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
-	55, // [55:55] is the sub-list for method output_type
-	55, // [55:55] is the sub-list for method input_type
-	55, // [55:55] is the sub-list for extension type_name
-	55, // [55:55] is the sub-list for extension extendee
-	0,  // [0:55] is the sub-list for field type_name
+	84, // 55: api.shared.trade.PreviewReturnRequest.origin:type_name -> api.shared.trade.ReturnOrigin
+	20, // 56: api.shared.trade.ReturnShare.range:type_name -> api.shared.trade.ServiceRange
+	43, // 57: api.shared.trade.ReturnPreview.summary:type_name -> api.shared.trade.OrderSummary
+	45, // 58: api.shared.trade.ReturnPreview.lines:type_name -> api.shared.trade.OrderLineView
+	26, // 59: api.shared.trade.ReturnPreview.work:type_name -> api.shared.trade.ServiceWork
+	86, // 60: api.shared.trade.ReturnPreview.shares:type_name -> api.shared.trade.ReturnShare
+	61, // [61:61] is the sub-list for method output_type
+	61, // [61:61] is the sub-list for method input_type
+	61, // [61:61] is the sub-list for extension type_name
+	61, // [61:61] is the sub-list for extension extendee
+	0,  // [0:61] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -8557,7 +8938,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   85,
+			NumMessages:   89,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

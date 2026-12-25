@@ -348,10 +348,16 @@ class SharedChartTest(unittest.TestCase):
                                    capture_output=True, text=True)
         self.assertNotEqual(rejection.returncode, 0)
         self.assertIn("services.trade.memberSite", rejection.stderr)
-        rendered = subprocess.check_output([*args, "--set-string",
-            "services.trade.memberSite.tenantID=seller,services.trade.memberSite.realm=default"], text=True)
+        site = "services.trade.memberSite.tenantID=seller,services.trade.memberSite.realm=default"
+        missing = subprocess.run([*args, "--set-string", site], capture_output=True, text=True)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("base-audit-accounts", missing.stderr)
+        rendered = subprocess.check_output([*args, "--set-string", site,
+            "--set-string", "services.trade.config.services.base-audit-accounts=accounts:10012"], text=True)
         docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
         cfg = yaml.safe_load(docs["ConfigMap", "shared-trade-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["services"]["base-audit-accounts"], "accounts:10012")
+        self.assertEqual(cfg["extra"]["accountTLS"]["serverNames"], {"base-audit": "base-audit"})
         self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
         self.assertTrue(cfg["data"]["noCreateSchema"])
         self.assertEqual(cfg["workflow"]["namespace"], "dev-shared")
@@ -387,7 +393,10 @@ class SharedChartTest(unittest.TestCase):
                 self.assertNotIn("set", headers)
                 policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
                 assigned = re.findall(r"'/api\.shared\.trade\.SharedTradeManagePlus/(\w+)'", policies)
-                self.assertCountEqual(assigned, re.findall(r"rpc (\w+)\(", proto))
+                internal = re.findall(r"rpc (\w+)\([^)]+\)\s+returns\s+\([^)]+\)\s*;", proto)
+                self.assertCountEqual(internal, ["PreviewReturn"])
+                self.assertFalse(set(internal).intersection(assigned))
+                self.assertCountEqual(assigned + internal, re.findall(r"rpc (\w+)\(", proto))
                 files = ["tenant-web/nginx.conf.template", "tenant-web/site.local.conf"]
             else:
                 self.assertEqual(headers["set"], {"X-Md-Global-Tenantid": "seller", "X-Md-Global-Realm": "default"})

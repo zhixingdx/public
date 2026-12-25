@@ -122,6 +122,8 @@ extra:
 
 ## 订单与交易
 
+成员交易需先完成[账号来源登记](../../../backend/base/audit/README.md#账号删除和恢复确认)。在 `.local/extended/shared-trade/config.yaml` 设 `services.base-audit-accounts` 指向独立的双向认证入口。在仅交易挂载的 `.local/commerce-tls/trade-client-tls/` 下另放专用账号证书、私钥和签发根，`extra.accountTLS` 的 `certFile`、`keyFile`、`caFile` 分别指向 `/trade/account.crt`、`/trade/account.key`、`/trade/account-ca.crt`，并设 `serverNames.base-audit=base-audit`。不复用目录或普通审计凭据。只有员工采购或官方订阅时可不配。
+
 交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 查询收款销方、店铺绑定并按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。主 Compose 已为目录强制双向 TLS，这个覆盖层为支付启用相同校验，已有明文支付调用方需先准备客户端证书。
 
 **可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。

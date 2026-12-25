@@ -2,6 +2,9 @@
 {{- define "shared.tradeClients" -}}
 {{- $config := .config -}}
 {{- $overrides := (.services.trade.config | default dict).services | default dict -}}
+{{- $extra := $config.extra | default dict -}}
+{{- $clients := dict -}}
+{{- if .commerce -}}
 {{- range $key := list "catalog" "payment" "fulfillment" -}}
 {{- $name := printf "shared-%s" $key -}}
 {{- $local := (index $.services $key | default dict).enabled -}}
@@ -11,8 +14,7 @@
 {{- end -}}
 
 {{/* 仅注入文件引用。显式配置整组保留，避免混合不同签发方的证书和私钥。 */}}
-{{- $extra := $config.extra | default dict -}}
-{{- $clients := dict
+{{- $clients = dict
     "commerceTLS" (dict
         "certFile" "/run/service-secret/service.crt"
         "keyFile" "/run/service-secret/service.key"
@@ -23,6 +25,18 @@
         "keyFile" "/run/service-secret/fulfillment-client.key"
         "caFile" "/run/service-secret/fulfillment-ca.crt"
         "serverNames" (dict "shared-fulfillment" "shared-fulfillment")) -}}
+{{- end -}}
+{{- $site := .services.trade.memberSite | default dict -}}
+{{- $authority := index $overrides "base-audit-accounts" -}}
+{{- if or (and $site.tenantID $site.realm) $authority $extra.accountTLS -}}
+{{- if not (and (kindIs "string" $authority) (regexMatch "^[^[:space:]/@?#]+:[0-9]+$" $authority)) -}}
+{{- fail "交易成员入口需要显式配置 services.trade.config.services.base-audit-accounts 指向已登记成员来源的双向认证审计入口" -}}
+{{- end -}}
+{{- if not (hasKey $extra "accountTLS") -}}
+{{- $_ := set $extra "accountTLS" (dict "certFile" "/run/service-secret/account-client.crt" "keyFile" "/run/service-secret/account-client.key" "caFile" "/run/service-secret/account-ca.crt" "serverNames" (dict "base-audit" "base-audit")) -}}
+{{- end -}}
+{{- $_ := set $clients "accountTLS" $extra.accountTLS -}}
+{{- end -}}
 {{- range $key, $defaults := $clients -}}
 {{- $tls := $config.grpcClientTLS -}}
 {{- if hasKey $extra $key -}}
