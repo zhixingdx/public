@@ -4148,6 +4148,8 @@ type PartnerApproval struct {
 	ApplicationID string                 `protobuf:"bytes,6,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
 	ChannelID     string                 `protobuf:"bytes,7,opt,name=channelID,proto3" json:"channelID,omitempty"`
 	PaymentMethod string                 `protobuf:"bytes,8,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	SellerPartyID string                 `protobuf:"bytes,9,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	EvidenceRef   string                 `protobuf:"bytes,10,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4238,6 +4240,20 @@ func (x *PartnerApproval) GetPaymentMethod() string {
 	return ""
 }
 
+func (x *PartnerApproval) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *PartnerApproval) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
 type PartnerMerchant struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	ChannelID      string                 `protobuf:"bytes,1,opt,name=channelID,proto3" json:"channelID,omitempty"`
@@ -4249,6 +4265,7 @@ type PartnerMerchant struct {
 	PaymentMethod  string                 `protobuf:"bytes,7,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
 	Direct         bool                   `protobuf:"varint,8,opt,name=direct,proto3" json:"direct,omitempty"`
 	MerchantRef    string                 `protobuf:"bytes,9,opt,name=merchantRef,proto3" json:"merchantRef,omitempty"`
+	SellerPartyID  string                 `protobuf:"bytes,10,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -4342,6 +4359,13 @@ func (x *PartnerMerchant) GetDirect() bool {
 func (x *PartnerMerchant) GetMerchantRef() string {
 	if x != nil {
 		return x.MerchantRef
+	}
+	return ""
+}
+
+func (x *PartnerMerchant) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
 	}
 	return ""
 }
@@ -4700,14 +4724,18 @@ func (x *MerchantGrantInput) GetRevision() int64 {
 }
 
 type CollectionBinding struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Shop          *CollectionShop        `protobuf:"bytes,1,opt,name=shop,proto3" json:"shop,omitempty"`
-	ChannelID     string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
-	Enabled       bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	GrantRevision int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Shop                  *CollectionShop        `protobuf:"bytes,1,opt,name=shop,proto3" json:"shop,omitempty"`
+	ChannelID             string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	Enabled               bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Revision              int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	GrantRevision         int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	SellerPartyID         string                 `protobuf:"bytes,6,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,7,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingID       string                 `protobuf:"bytes,8,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,9,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *CollectionBinding) Reset() {
@@ -4775,15 +4803,52 @@ func (x *CollectionBinding) GetGrantRevision() int64 {
 	return 0
 }
 
+func (x *CollectionBinding) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *CollectionBinding) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *CollectionBinding) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *CollectionBinding) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
+}
+
 type ShopCollectionView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Merchants     []*PartnerMerchant     `protobuf:"bytes,1,rep,name=merchants,proto3" json:"merchants,omitempty"`
-	ChannelID     string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
-	Enabled       bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	Direct        bool                   `protobuf:"varint,5,opt,name=direct,proto3" json:"direct,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Merchants             []*PartnerMerchant     `protobuf:"bytes,1,rep,name=merchants,proto3" json:"merchants,omitempty"`
+	ChannelID             string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	Enabled               bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Revision              int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	Direct                bool                   `protobuf:"varint,5,opt,name=direct,proto3" json:"direct,omitempty"`
+	SellerPartyID         string                 `protobuf:"bytes,6,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerName            string                 `protobuf:"bytes,7,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,8,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingID       string                 `protobuf:"bytes,9,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,10,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	SellerEnabled         bool                   `protobuf:"varint,11,opt,name=sellerEnabled,proto3" json:"sellerEnabled,omitempty"`
+	// 原始开关与当前收款能力分开，已过期的绑定也可以按原修订关闭。
+	BindingActive  bool `protobuf:"varint,12,opt,name=bindingActive,proto3" json:"bindingActive,omitempty"`
+	BindingCurrent bool `protobuf:"varint,13,opt,name=bindingCurrent,proto3" json:"bindingCurrent,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ShopCollectionView) Reset() {
@@ -4847,6 +4912,62 @@ func (x *ShopCollectionView) GetRevision() int64 {
 func (x *ShopCollectionView) GetDirect() bool {
 	if x != nil {
 		return x.Direct
+	}
+	return false
+}
+
+func (x *ShopCollectionView) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *ShopCollectionView) GetSellerName() string {
+	if x != nil {
+		return x.SellerName
+	}
+	return ""
+}
+
+func (x *ShopCollectionView) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *ShopCollectionView) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *ShopCollectionView) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
+}
+
+func (x *ShopCollectionView) GetSellerEnabled() bool {
+	if x != nil {
+		return x.SellerEnabled
+	}
+	return false
+}
+
+func (x *ShopCollectionView) GetBindingActive() bool {
+	if x != nil {
+		return x.BindingActive
+	}
+	return false
+}
+
+func (x *ShopCollectionView) GetBindingCurrent() bool {
+	if x != nil {
+		return x.BindingCurrent
 	}
 	return false
 }
@@ -5961,7 +6082,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\b \x01(\x03R\brevision\"A\n" +
 	"\rPartnerTarget\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
-	"\x05realm\x18\x02 \x01(\tR\x05realm\"\xa6\x02\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\"\xa5\x03\n" +
 	"\x0fPartnerApproval\x129\n" +
 	"\x06target\x18\x01 \x01(\v2!.api.shared.payment.PartnerTargetR\x06target\x12\x1a\n" +
 	"\bsubMchID\x18\x02 \x01(\tR\bsubMchID\x12\x1c\n" +
@@ -5970,7 +6091,10 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\x05 \x01(\x03R\brevision\x12$\n" +
 	"\rapplicationID\x18\x06 \x01(\tR\rapplicationID\x12\x1c\n" +
 	"\tchannelID\x18\a \x01(\tR\tchannelID\x12$\n" +
-	"\rpaymentMethod\x18\b \x01(\tR\rpaymentMethod\"\xa9\x02\n" +
+	"\rpaymentMethod\x18\b \x01(\tR\rpaymentMethod\x12?\n" +
+	"\rsellerPartyID\x18\t \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID\x12<\n" +
+	"\vevidenceRef\x18\n" +
+	" \x01(\tB\x1a\xbaH\x17r\x15(\x7f2\x11^[A-Za-z0-9_.-]*$R\vevidenceRef\"\xcf\x02\n" +
 	"\x0fPartnerMerchant\x12\x1c\n" +
 	"\tchannelID\x18\x01 \x01(\tR\tchannelID\x12&\n" +
 	"\x0emerchantSuffix\x18\x02 \x01(\tR\x0emerchantSuffix\x12\x1c\n" +
@@ -5980,7 +6104,9 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\texitState\x18\x06 \x01(\tR\texitState\x12$\n" +
 	"\rpaymentMethod\x18\a \x01(\tR\rpaymentMethod\x12\x16\n" +
 	"\x06direct\x18\b \x01(\bR\x06direct\x12 \n" +
-	"\vmerchantRef\x18\t \x01(\tR\vmerchantRef\"\xcc\x01\n" +
+	"\vmerchantRef\x18\t \x01(\tR\vmerchantRef\x12$\n" +
+	"\rsellerPartyID\x18\n" +
+	" \x01(\tR\rsellerPartyID\"\xcc\x01\n" +
 	"\x10PartnerMerchants\x12A\n" +
 	"\tmerchants\x18\x01 \x03(\v2#.api.shared.payment.PartnerMerchantR\tmerchants\x12G\n" +
 	"\fapplications\x18\x02 \x03(\v2#.api.shared.payment.PartnerProgressR\fapplications\x12,\n" +
@@ -6005,19 +6131,34 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"operations\x18\x02 \x03(\tR\n" +
 	"operations\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\x03R\brevision\"\xc5\x01\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\xc5\x03\n" +
 	"\x11CollectionBinding\x126\n" +
 	"\x04shop\x18\x01 \x01(\v2\".api.shared.payment.CollectionShopR\x04shop\x12\x1c\n" +
 	"\tchannelID\x18\x02 \x01(\tR\tchannelID\x12\x18\n" +
 	"\aenabled\x18\x03 \x01(\bR\aenabled\x12\x1a\n" +
 	"\brevision\x18\x04 \x01(\x03R\brevision\x12$\n" +
-	"\rgrantRevision\x18\x05 \x01(\x03R\rgrantRevision\"\xc3\x01\n" +
+	"\rgrantRevision\x18\x05 \x01(\x03R\rgrantRevision\x12?\n" +
+	"\rsellerPartyID\x18\x06 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID\x129\n" +
+	"\x13sellerPartyRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x13sellerPartyRevision\x12C\n" +
+	"\x0fsellerBindingID\x18\b \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x0fsellerBindingID\x12=\n" +
+	"\x15sellerBindingRevision\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevision\"\x8f\x04\n" +
 	"\x12ShopCollectionView\x12A\n" +
 	"\tmerchants\x18\x01 \x03(\v2#.api.shared.payment.PartnerMerchantR\tmerchants\x12\x1c\n" +
 	"\tchannelID\x18\x02 \x01(\tR\tchannelID\x12\x18\n" +
 	"\aenabled\x18\x03 \x01(\bR\aenabled\x12\x1a\n" +
 	"\brevision\x18\x04 \x01(\x03R\brevision\x12\x16\n" +
-	"\x06direct\x18\x05 \x01(\bR\x06direct\"(\n" +
+	"\x06direct\x18\x05 \x01(\bR\x06direct\x12$\n" +
+	"\rsellerPartyID\x18\x06 \x01(\tR\rsellerPartyID\x12\x1e\n" +
+	"\n" +
+	"sellerName\x18\a \x01(\tR\n" +
+	"sellerName\x120\n" +
+	"\x13sellerPartyRevision\x18\b \x01(\x03R\x13sellerPartyRevision\x12(\n" +
+	"\x0fsellerBindingID\x18\t \x01(\tR\x0fsellerBindingID\x124\n" +
+	"\x15sellerBindingRevision\x18\n" +
+	" \x01(\x03R\x15sellerBindingRevision\x12$\n" +
+	"\rsellerEnabled\x18\v \x01(\bR\rsellerEnabled\x12$\n" +
+	"\rbindingActive\x18\f \x01(\bR\rbindingActive\x12&\n" +
+	"\x0ebindingCurrent\x18\r \x01(\bR\x0ebindingCurrent\"(\n" +
 	"\fPartnerImage\x12\x18\n" +
 	"\acontent\x18\x01 \x01(\fR\acontent\"'\n" +
 	"\x0fPartnerImageRef\x12\x14\n" +

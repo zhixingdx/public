@@ -4888,15 +4888,19 @@ func (x *GetShopCollectionRequest) GetPaymentMethod() string {
 
 // 两个版本分别锁定本店当前绑定和平台核准的商户。
 type SetShopCollectionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	ChannelID     string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
-	Enabled       bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	GrantRevision int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
-	PaymentMethod string                 `protobuf:"bytes,6,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	ShopID                string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ChannelID             string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	Enabled               bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Revision              int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	GrantRevision         int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	PaymentMethod         string                 `protobuf:"bytes,6,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	SellerPartyID         string                 `protobuf:"bytes,7,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,8,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingID       string                 `protobuf:"bytes,9,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,10,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *SetShopCollectionRequest) Reset() {
@@ -4969,6 +4973,34 @@ func (x *SetShopCollectionRequest) GetPaymentMethod() string {
 		return x.PaymentMethod
 	}
 	return ""
+}
+
+func (x *SetShopCollectionRequest) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *SetShopCollectionRequest) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *SetShopCollectionRequest) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *SetShopCollectionRequest) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
 }
 
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
@@ -5458,14 +5490,19 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"compensateR\vdisposition\"\x92\x01\n" +
 	"\x18GetShopCollectionRequest\x12+\n" +
 	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12I\n" +
-	"\rpaymentMethod\x18\x02 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"\xb3\x02\n" +
+	"\rpaymentMethod\x18\x02 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"\xb1\x04\n" +
 	"\x18SetShopCollectionRequest\x12+\n" +
-	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x121\n" +
-	"\tchannelID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tchannelID\x12\x18\n" +
+	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12/\n" +
+	"\tchannelID\x18\x02 \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\tchannelID\x12\x18\n" +
 	"\aenabled\x18\x03 \x01(\bR\aenabled\x12#\n" +
 	"\brevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\brevision\x12-\n" +
-	"\rgrantRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\rgrantRevision\x12I\n" +
-	"\rpaymentMethod\x18\x06 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethodBK\n" +
+	"\rgrantRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rgrantRevision\x12I\n" +
+	"\rpaymentMethod\x18\x06 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\x12?\n" +
+	"\rsellerPartyID\x18\a \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID\x129\n" +
+	"\x13sellerPartyRevision\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x13sellerPartyRevision\x12C\n" +
+	"\x0fsellerBindingID\x18\t \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x0fsellerBindingID\x12=\n" +
+	"\x15sellerBindingRevision\x18\n" +
+	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevisionBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (

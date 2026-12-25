@@ -85,7 +85,7 @@ extra:
 
 ## 订单与交易
 
-交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
+交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 查询收款销方、店铺绑定并按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
 
 **可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。
 
@@ -101,7 +101,7 @@ extra:
 
 解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的两套客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。
 
-先登记店铺、授权并启用。平台按[支付配置](../../../backend/shared/payment/README.md)核准直联或服务商渠道，店铺员工按支付方式选择商户并启用收款。商户总账另行授权，店铺财务权限不能代替总账授权。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。用 `make verify SERVICE=shared-fulfillment` 验证内网履约，用 `make verify SERVICE=shared-trade` 在隔离网络联验模拟收款和真实派单。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
+先登记店铺、授权并绑定已核准的销售主体。平台按[支付配置](../../../backend/shared/payment/README.md#平台直联与店铺收款)为该 `sellerPartyID` 配置直联渠道或核准签约商户。店铺员工按支付方式选择商户并启用收款，筹备店可提前配置，开售前须启用店铺。商户总账另行授权，店铺财务权限不能代替总账授权。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。用 `make verify SERVICE=shared-fulfillment` 验证内网履约，用 `make verify SERVICE=shared-trade` 在隔离网络联验模拟收款和真实派单。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
 
 员工在经营单位进入 `/t/tw-local-east/admin/trade?shopID=店铺编号` 处理订单，采购员工从工作台的「我的订单」「单位采购」查看订单。本站成员使用 `/zh/member/trade`。切换经营单位或成员身份后重新核验，严禁用不同员工的付款码替换原单。
 

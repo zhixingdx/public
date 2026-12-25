@@ -27,6 +27,7 @@ const (
 	SharedCatalogManagePlus_SetShopGrant_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant"
 	SharedCatalogManagePlus_ListTradeShopGrants_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListTradeShopGrants"
 	SharedCatalogManagePlus_CheckShopFinance_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/CheckShopFinance"
+	SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/ResolveCollectionSeller"
 	SharedCatalogManagePlus_SetShopEnabled_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
 	SharedCatalogManagePlus_SaveCategory_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
 	SharedCatalogManagePlus_SetCategoryEnabled_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
@@ -86,6 +87,8 @@ type SharedCatalogManagePlusClient interface {
 	ListTradeShopGrants(ctx context.Context, in *TradeShopGrantsRequest, opts ...grpc.CallOption) (*TradeShopGrantsReply, error)
 	// 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
 	CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error)
+	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
+	ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error)
 	// 启用或停用店铺
 	SetShopEnabled(ctx context.Context, in *SetShopEnabledRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 保存商品类目
@@ -238,6 +241,16 @@ func (c *sharedCatalogManagePlusClient) CheckShopFinance(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ShopFinanceReply)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_CheckShopFinance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CollectionSellerReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -652,6 +665,8 @@ type SharedCatalogManagePlusServer interface {
 	ListTradeShopGrants(context.Context, *TradeShopGrantsRequest) (*TradeShopGrantsReply, error)
 	// 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
 	CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error)
+	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
+	ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error)
 	// 启用或停用店铺
 	SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error)
 	// 保存商品类目
@@ -760,6 +775,9 @@ func (UnimplementedSharedCatalogManagePlusServer) ListTradeShopGrants(context.Co
 }
 func (UnimplementedSharedCatalogManagePlusServer) CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckShopFinance not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveCollectionSeller not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetShopEnabled not implemented")
@@ -1022,6 +1040,24 @@ func _SharedCatalogManagePlus_CheckShopFinance_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).CheckShopFinance(ctx, req.(*ShopFinanceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ResolveCollectionSeller_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CollectionSellerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ResolveCollectionSeller(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ResolveCollectionSeller(ctx, req.(*CollectionSellerRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1762,6 +1798,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckShopFinance",
 			Handler:    _SharedCatalogManagePlus_CheckShopFinance_Handler,
+		},
+		{
+			MethodName: "ResolveCollectionSeller",
+			Handler:    _SharedCatalogManagePlus_ResolveCollectionSeller_Handler,
 		},
 		{
 			MethodName: "SetShopEnabled",

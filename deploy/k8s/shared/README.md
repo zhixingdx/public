@@ -120,7 +120,7 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 
 Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 按员工操作授权。图片上传 `UploadCredential` 复用普通或订阅草稿权限，不另授予。
 
-启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用具体店铺与财务动作核验。内网方法禁止通过公网网关转发。
+启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用收款销方查询和店铺财务权限核验。内网方法禁止通过公网网关转发。
 
 ## 交易入站策略
 
@@ -128,7 +128,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 
 | 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 同一命名空间、同一 release 的内网工作负载 |
 | --- | --- | --- |
-| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验店铺财务权限 |
+| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限 |
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
 | shared-trade | 11117、12117 | 无。10117 只供探测 |
 | shared-fulfillment | 无 | `shared-trade` 经 10118 派单、履约查证 |
@@ -207,7 +207,7 @@ subscriptionPurchase:
 
 以上域名和 `gateway.portalHost` 使用互不相同的具体小写域名。未指定的入口不开放。网关需在 APISIX 终止 TLS 并启用与 Base 站点相同的 `serverless-pre-function` 插件。外部管理网关时自行提供对应回调地址和同等限制。网络策略只允许受控网关连接两个 HTTP 端口，10111 仅放行已授权的内网工作负载。成员本人及员工代表机构付款均从交易服务进入。
 
-按[交易托管支付](../../../backend/shared/payment/README.md#交易托管支付)配置卖方及服务动作授权，直联渠道由平台配置，服务商商户由平台核准。获权店员按店和支付方式绑定并开启收款，店铺财务权限与商户总账权限分开授权。停收新单时仅关闭相应店铺的收款绑定，在途资金结清前保留原授权、历史版本密钥、回调入口和 Temporal 巡检。
+按[交易托管支付](../../../backend/shared/payment/README.md#交易托管支付)配置卖方及服务动作授权，平台为目录核准的 `sellerPartyID` [配置直联渠道或核准签约商户](../../../backend/shared/payment/README.md#平台直联与店铺收款)。获权店员按店和支付方式绑定当前销方的商户并开启收款，店铺财务权限与商户总账权限分开授权。停收新单时仅关闭相应店铺的收款绑定，在途资金结清前保留原授权、历史版本密钥、回调入口和 Temporal 巡检。
 
 ## 日历部署
 

@@ -8389,6 +8389,170 @@ func (x *ShopFinanceReply) GetAllowed() bool {
 	return false
 }
 
+// 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。
+type CollectionSellerRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Realm         string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID        string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SellerPartyID string                 `protobuf:"bytes,3,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CollectionSellerRequest) Reset() {
+	*x = CollectionSellerRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[93]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CollectionSellerRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CollectionSellerRequest) ProtoMessage() {}
+
+func (x *CollectionSellerRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[93]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CollectionSellerRequest.ProtoReflect.Descriptor instead.
+func (*CollectionSellerRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{93}
+}
+
+func (x *CollectionSellerRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *CollectionSellerRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *CollectionSellerRequest) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+// 只返回核准结论和修订。按销方查询省略绑定和店铺字段，店铺无当前绑定时仅返回 shopEnabled。
+type CollectionSellerReply struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	SellerPartyID         string                 `protobuf:"bytes,1,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerName            string                 `protobuf:"bytes,2,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,3,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingID       string                 `protobuf:"bytes,4,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,5,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	// 当前绑定的排他截止时间，Unix 秒。有绑定且为零时表示永久。
+	BindingUntil  int64 `protobuf:"varint,6,opt,name=bindingUntil,proto3" json:"bindingUntil,omitempty"`
+	SellerEnabled bool  `protobuf:"varint,7,opt,name=sellerEnabled,proto3" json:"sellerEnabled,omitempty"`
+	// 店铺已启用且未临时打烊，独立于销方核准状态。
+	ShopEnabled   bool `protobuf:"varint,8,opt,name=shopEnabled,proto3" json:"shopEnabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CollectionSellerReply) Reset() {
+	*x = CollectionSellerReply{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[94]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CollectionSellerReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CollectionSellerReply) ProtoMessage() {}
+
+func (x *CollectionSellerReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[94]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CollectionSellerReply.ProtoReflect.Descriptor instead.
+func (*CollectionSellerReply) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{94}
+}
+
+func (x *CollectionSellerReply) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *CollectionSellerReply) GetSellerName() string {
+	if x != nil {
+		return x.SellerName
+	}
+	return ""
+}
+
+func (x *CollectionSellerReply) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *CollectionSellerReply) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *CollectionSellerReply) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
+}
+
+func (x *CollectionSellerReply) GetBindingUntil() int64 {
+	if x != nil {
+		return x.BindingUntil
+	}
+	return 0
+}
+
+func (x *CollectionSellerReply) GetSellerEnabled() bool {
+	if x != nil {
+		return x.SellerEnabled
+	}
+	return false
+}
+
+func (x *CollectionSellerReply) GetShopEnabled() bool {
+	if x != nil {
+		return x.ShopEnabled
+	}
+	return false
+}
+
 var File_shared_catalog_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
@@ -9257,7 +9421,23 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x03 \x01(\tB \xbaH\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x12>\n" +
 	"\toperation\x18\x04 \x01(\tB \xbaH\x1dr\x1b \x01(?2\x15^[A-Za-z0-9_-]{1,63}$R\toperation\",\n" +
 	"\x10ShopFinanceReply\x12\x18\n" +
-	"\aallowed\x18\x01 \x01(\bR\aallowedBQ\n" +
+	"\aallowed\x18\x01 \x01(\bR\aallowed\"\xc2\x02\n" +
+	"\x17CollectionSellerRequest\x123\n" +
+	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x121\n" +
+	"\x06shopID\x18\x02 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x06shopID\x12?\n" +
+	"\rsellerPartyID\x18\x03 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID:~\xbaH{\x1ay\n" +
+	"\x18collection_seller_target\x12*店铺与销方必须且只能指定一项\x1a1(this.shopID != '') != (this.sellerPartyID != '')\"\xdb\x02\n" +
+	"\x15CollectionSellerReply\x12$\n" +
+	"\rsellerPartyID\x18\x01 \x01(\tR\rsellerPartyID\x12\x1e\n" +
+	"\n" +
+	"sellerName\x18\x02 \x01(\tR\n" +
+	"sellerName\x120\n" +
+	"\x13sellerPartyRevision\x18\x03 \x01(\x03R\x13sellerPartyRevision\x12(\n" +
+	"\x0fsellerBindingID\x18\x04 \x01(\tR\x0fsellerBindingID\x124\n" +
+	"\x15sellerBindingRevision\x18\x05 \x01(\x03R\x15sellerBindingRevision\x12\"\n" +
+	"\fbindingUntil\x18\x06 \x01(\x03R\fbindingUntil\x12$\n" +
+	"\rsellerEnabled\x18\a \x01(\bR\rsellerEnabled\x12 \n" +
+	"\vshopEnabled\x18\b \x01(\bR\vshopEnabledBQ\n" +
 	"\x12api.shared.catalogP\x01Z9github.com/zhixingdx/public/api/shared/catalog/v1;catalogb\x06proto3"
 
 var (
@@ -9272,7 +9452,7 @@ func file_shared_catalog_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_catalog_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 94)
+var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 96)
 var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*Spec)(nil),             // 0: api.shared.catalog.Spec
 	(*ProductAttribute)(nil), // 1: api.shared.catalog.ProductAttribute
@@ -9367,7 +9547,9 @@ var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*TradeShopGrantsReply)(nil),                 // 90: api.shared.catalog.TradeShopGrantsReply
 	(*ShopFinanceRequest)(nil),                   // 91: api.shared.catalog.ShopFinanceRequest
 	(*ShopFinanceReply)(nil),                     // 92: api.shared.catalog.ShopFinanceReply
-	nil,                                          // 93: api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	(*CollectionSellerRequest)(nil),              // 93: api.shared.catalog.CollectionSellerRequest
+	(*CollectionSellerReply)(nil),                // 94: api.shared.catalog.CollectionSellerReply
+	nil,                                          // 95: api.shared.catalog.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.catalog.SKUInput.specs:type_name -> api.shared.catalog.Spec
@@ -9412,7 +9594,7 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 39: api.shared.catalog.SaveProductDraftRequest.attributes:type_name -> api.shared.catalog.ProductAttribute
 	7,  // 40: api.shared.catalog.ReplacePricesRequest.prices:type_name -> api.shared.catalog.PriceInput
 	41, // 41: api.shared.catalog.ResolveOffersRequest.items:type_name -> api.shared.catalog.OfferItem
-	93, // 42: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	95, // 42: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
 	76, // 43: api.shared.catalog.SubscriptionPlanPage.data:type_name -> api.shared.catalog.SubscriptionPlan
 	60, // 44: api.shared.catalog.SaveSubscriptionDraftRequest.draft:type_name -> api.shared.catalog.SaveProductDraftRequest
 	46, // 45: api.shared.catalog.SubscriptionOffer.item:type_name -> api.shared.catalog.ResolvedOffer
@@ -9444,7 +9626,7 @@ func file_shared_catalog_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_catalog_v1_plus_message_proto_rawDesc), len(file_shared_catalog_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   94,
+			NumMessages:   96,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -936,3 +936,29 @@ message ShopFinanceRequest {
 message ShopFinanceReply {
   bool allowed = 1;
 }
+
+// 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。
+message CollectionSellerRequest {
+  option (buf.validate.message).cel = {
+    id: "collection_seller_target"
+    message: "店铺与销方必须且只能指定一项"
+    expression: "(this.shopID != '') != (this.sellerPartyID != '')"
+  };
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  string sellerPartyID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+}
+
+// 只返回核准结论和修订。按销方查询省略绑定和店铺字段，店铺无当前绑定时仅返回 shopEnabled。
+message CollectionSellerReply {
+  string sellerPartyID = 1;
+  string sellerName = 2;
+  int64 sellerPartyRevision = 3;
+  string sellerBindingID = 4;
+  int64 sellerBindingRevision = 5;
+  // 当前绑定的排他截止时间，Unix 秒。有绑定且为零时表示永久。
+  int64 bindingUntil = 6;
+  bool sellerEnabled = 7;
+  // 店铺已启用且未临时打烊，独立于销方核准状态。
+  bool shopEnabled = 8;
+}

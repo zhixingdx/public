@@ -556,9 +556,13 @@ message GetShopCollectionRequest {
 // 两个版本分别锁定本店当前绑定和平台核准的商户。
 message SetShopCollectionRequest {
   string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string channelID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string channelID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
   bool enabled = 3;
   int64 revision = 4 [(buf.validate.field).int64.gte = 0];
-  int64 grantRevision = 5 [(buf.validate.field).int64.gt = 0];
+  int64 grantRevision = 5 [(buf.validate.field).int64.gte = 0];
   string paymentMethod = 6 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
+  string sellerPartyID = 7 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  int64 sellerPartyRevision = 8 [(buf.validate.field).int64.gte = 0];
+  string sellerBindingID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
+  int64 sellerBindingRevision = 10 [(buf.validate.field).int64.gte = 0];
 }
