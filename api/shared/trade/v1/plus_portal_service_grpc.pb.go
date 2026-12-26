@@ -34,8 +34,6 @@ const (
 	SharedTradePortalPlus_IssuePickupPass_FullMethodName      = "/api.shared.trade.SharedTradePortalPlus/IssuePickupPass"
 	SharedTradePortalPlus_RevokePickupPass_FullMethodName     = "/api.shared.trade.SharedTradePortalPlus/RevokePickupPass"
 	SharedTradePortalPlus_DecideExtension_FullMethodName      = "/api.shared.trade.SharedTradePortalPlus/DecideExtension"
-	SharedTradePortalPlus_RequestAfterSale_FullMethodName     = "/api.shared.trade.SharedTradePortalPlus/RequestAfterSale"
-	SharedTradePortalPlus_WithdrawAfterSale_FullMethodName    = "/api.shared.trade.SharedTradePortalPlus/WithdrawAfterSale"
 	SharedTradePortalPlus_GetPurchaseAfterSale_FullMethodName = "/api.shared.trade.SharedTradePortalPlus/GetPurchaseAfterSale"
 )
 
@@ -73,10 +71,6 @@ type SharedTradePortalPlusClient interface {
 	RevokePickupPass(ctx context.Context, in *PickupPassRequest, opts ...grpc.CallOption) (*PickupPassReply, error)
 	// 答复未交付份额延期提议
 	DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...grpc.CallOption) (*OrderView, error)
-	// [免权限] 本站成员按订单行申请售后
-	RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
-	// [免权限] 本站成员撤回本人申请
-	WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
 	// [免权限] 本站成员查询原单售后进度
 	GetPurchaseAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error)
 }
@@ -239,26 +233,6 @@ func (c *sharedTradePortalPlusClient) DecideExtension(ctx context.Context, in *D
 	return out, nil
 }
 
-func (c *sharedTradePortalPlusClient) RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CaseView)
-	err := c.cc.Invoke(ctx, SharedTradePortalPlus_RequestAfterSale_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedTradePortalPlusClient) WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CaseView)
-	err := c.cc.Invoke(ctx, SharedTradePortalPlus_WithdrawAfterSale_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedTradePortalPlusClient) GetPurchaseAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CaseView)
@@ -303,10 +277,6 @@ type SharedTradePortalPlusServer interface {
 	RevokePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
 	// 答复未交付份额延期提议
 	DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error)
-	// [免权限] 本站成员按订单行申请售后
-	RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error)
-	// [免权限] 本站成员撤回本人申请
-	WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
 	// [免权限] 本站成员查询原单售后进度
 	GetPurchaseAfterSale(context.Context, *AfterSaleKey) (*CaseView, error)
 	mustEmbedUnimplementedSharedTradePortalPlusServer()
@@ -363,12 +333,6 @@ func (UnimplementedSharedTradePortalPlusServer) RevokePickupPass(context.Context
 }
 func (UnimplementedSharedTradePortalPlusServer) DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method DecideExtension not implemented")
-}
-func (UnimplementedSharedTradePortalPlusServer) RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error) {
-	return nil, status.Error(codes.Unimplemented, "method RequestAfterSale not implemented")
-}
-func (UnimplementedSharedTradePortalPlusServer) WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error) {
-	return nil, status.Error(codes.Unimplemented, "method WithdrawAfterSale not implemented")
 }
 func (UnimplementedSharedTradePortalPlusServer) GetPurchaseAfterSale(context.Context, *AfterSaleKey) (*CaseView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPurchaseAfterSale not implemented")
@@ -664,42 +628,6 @@ func _SharedTradePortalPlus_DecideExtension_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedTradePortalPlus_RequestAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RequestAfterSaleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedTradePortalPlusServer).RequestAfterSale(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedTradePortalPlus_RequestAfterSale_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedTradePortalPlusServer).RequestAfterSale(ctx, req.(*RequestAfterSaleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedTradePortalPlus_WithdrawAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(WithdrawAfterSaleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedTradePortalPlusServer).WithdrawAfterSale(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedTradePortalPlus_WithdrawAfterSale_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedTradePortalPlusServer).WithdrawAfterSale(ctx, req.(*WithdrawAfterSaleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedTradePortalPlus_GetPurchaseAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AfterSaleKey)
 	if err := dec(in); err != nil {
@@ -784,14 +712,6 @@ var SharedTradePortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DecideExtension",
 			Handler:    _SharedTradePortalPlus_DecideExtension_Handler,
-		},
-		{
-			MethodName: "RequestAfterSale",
-			Handler:    _SharedTradePortalPlus_RequestAfterSale_Handler,
-		},
-		{
-			MethodName: "WithdrawAfterSale",
-			Handler:    _SharedTradePortalPlus_WithdrawAfterSale_Handler,
 		},
 		{
 			MethodName: "GetPurchaseAfterSale",

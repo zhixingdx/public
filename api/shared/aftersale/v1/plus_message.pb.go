@@ -1036,6 +1036,9 @@ type ClaimLine struct {
 	ReviewReason     string                 `protobuf:"bytes,6,opt,name=reviewReason,proto3" json:"reviewReason,omitempty"`
 	ProductVersionID string                 `protobuf:"bytes,7,opt,name=productVersionID,proto3" json:"productVersionID,omitempty"`
 	DeliveryState    string                 `protobuf:"bytes,8,opt,name=deliveryState,proto3" json:"deliveryState,omitempty"`
+	Title            string                 `protobuf:"bytes,9,opt,name=title,proto3" json:"title,omitempty"`
+	SkuCode          string                 `protobuf:"bytes,10,opt,name=skuCode,proto3" json:"skuCode,omitempty"`
+	SalesUnit        string                 `protobuf:"bytes,11,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1122,6 +1125,27 @@ func (x *ClaimLine) GetProductVersionID() string {
 func (x *ClaimLine) GetDeliveryState() string {
 	if x != nil {
 		return x.DeliveryState
+	}
+	return ""
+}
+
+func (x *ClaimLine) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ClaimLine) GetSkuCode() string {
+	if x != nil {
+		return x.SkuCode
+	}
+	return ""
+}
+
+func (x *ClaimLine) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
 	}
 	return ""
 }
@@ -1295,12 +1319,14 @@ func (x *ClaimDetail) GetResolutions() []*ResolutionView {
 }
 
 type CaseFilter struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
-	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	Cursor        string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	Subscription  bool                   `protobuf:"varint,5,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	ShopID       string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Status       string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	PageSize     int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Cursor       string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Subscription bool                   `protobuf:"varint,5,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	// 从订单详情进入时只查原单，仍受当前租户、本人及店铺权限约束。
+	Source        *OriginalOrder `protobuf:"bytes,6,opt,name=source,proto3" json:"source,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1368,6 +1394,13 @@ func (x *CaseFilter) GetSubscription() bool {
 		return x.Subscription
 	}
 	return false
+}
+
+func (x *CaseFilter) GetSource() *OriginalOrder {
+	if x != nil {
+		return x.Source
+	}
+	return nil
 }
 
 type ClaimPage struct {
@@ -1759,8 +1792,10 @@ type ResolutionView struct {
 	ExpenseAmount     int64                  `protobuf:"varint,24,opt,name=expenseAmount,proto3" json:"expenseAmount,omitempty"`
 	ExpensePaid       int64                  `protobuf:"varint,25,opt,name=expensePaid,proto3" json:"expensePaid,omitempty"`
 	ExpenseStatus     string                 `protobuf:"bytes,26,opt,name=expenseStatus,proto3" json:"expenseStatus,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// 仅销售侧。原路退款与商户另付按该处置编号核对，不使用整张售后单号。
+	DecisionID    string `protobuf:"bytes,27,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ResolutionView) Reset() {
@@ -1975,6 +2010,13 @@ func (x *ResolutionView) GetExpenseStatus() string {
 	return ""
 }
 
+func (x *ResolutionView) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
 var File_shared_aftersale_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
@@ -2079,7 +2121,7 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"notifiedAt\x12\x1a\n" +
 	"\brevision\x18\a \x01(\x03R\brevision\x12\x16\n" +
 	"\x06manual\x18\b \x01(\bR\x06manual\x12\"\n" +
-	"\fnextActionAt\x18\t \x01(\x03R\fnextActionAt\"\xb1\x02\n" +
+	"\fnextActionAt\x18\t \x01(\x03R\fnextActionAt\"\xff\x02\n" +
 	"\tClaimLine\x12\x16\n" +
 	"\x06itemNo\x18\x01 \x01(\x05R\x06itemNo\x124\n" +
 	"\x06demand\x18\x02 \x01(\v2\x1c.api.shared.aftersale.DemandR\x06demand\x12\x1e\n" +
@@ -2090,7 +2132,11 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\x0eoriginalAmount\x18\x05 \x01(\x03R\x0eoriginalAmount\x12\"\n" +
 	"\freviewReason\x18\x06 \x01(\tR\freviewReason\x12*\n" +
 	"\x10productVersionID\x18\a \x01(\tR\x10productVersionID\x12$\n" +
-	"\rdeliveryState\x18\b \x01(\tR\rdeliveryState\"\xb7\x01\n" +
+	"\rdeliveryState\x18\b \x01(\tR\rdeliveryState\x12\x14\n" +
+	"\x05title\x18\t \x01(\tR\x05title\x12\x18\n" +
+	"\askuCode\x18\n" +
+	" \x01(\tR\askuCode\x12\x1c\n" +
+	"\tsalesUnit\x18\v \x01(\tR\tsalesUnit\"\xb7\x01\n" +
 	"\x05Entry\x12\x1c\n" +
 	"\toperation\x18\x01 \x01(\tR\toperation\x12\x1c\n" +
 	"\tactorSide\x18\x02 \x01(\tR\tactorSide\x12\x12\n" +
@@ -2106,14 +2152,15 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\aentries\x18\x03 \x03(\v2\x1b.api.shared.aftersale.EntryR\aentries\x12\x18\n" +
 	"\aactions\x18\x04 \x03(\tR\aactions\x12&\n" +
 	"\x0ebeforeRevision\x18\x05 \x01(\x03R\x0ebeforeRevision\x12F\n" +
-	"\vresolutions\x18\x06 \x03(\v2$.api.shared.aftersale.ResolutionViewR\vresolutions\"\xcd\x01\n" +
+	"\vresolutions\x18\x06 \x03(\v2$.api.shared.aftersale.ResolutionViewR\vresolutions\"\x8a\x02\n" +
 	"\n" +
 	"CaseFilter\x121\n" +
 	"\x06shopID\x18\x01 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[a-zA-Z0-9_-]*$R\x06shopID\x12\x1f\n" +
 	"\x06status\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06status\x12%\n" +
 	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\x12 \n" +
 	"\x06cursor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\x12\"\n" +
-	"\fsubscription\x18\x05 \x01(\bR\fsubscription\"c\n" +
+	"\fsubscription\x18\x05 \x01(\bR\fsubscription\x12;\n" +
+	"\x06source\x18\x06 \x01(\v2#.api.shared.aftersale.OriginalOrderR\x06source\"c\n" +
 	"\tClaimPage\x126\n" +
 	"\x04rows\x18\x01 \x03(\v2\".api.shared.aftersale.ClaimSummaryR\x04rows\x12\x1e\n" +
 	"\n" +
@@ -2152,7 +2199,7 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\trouteKind\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x10R\trouteKind\x12/\n" +
 	"\vrouteAmount\x18\f \x01(\x03B\r\xbaH\n" +
 	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\vrouteAmount\x125\n" +
-	"\bpayeeRef\x18\r \x01(\tB\x19\xbaH\x16r\x14(?2\x10^[a-zA-Z0-9_-]*$R\bpayeeRef\"\xbc\a\n" +
+	"\bpayeeRef\x18\r \x01(\tB\x19\xbaH\x16r\x14(?2\x10^[a-zA-Z0-9_-]*$R\bpayeeRef\"\xdc\a\n" +
 	"\x0eResolutionView\x12\"\n" +
 	"\fresolutionID\x18\x01 \x01(\tR\fresolutionID\x12\"\n" +
 	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x126\n" +
@@ -2180,7 +2227,10 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\x0eexternalStatus\x18\x17 \x01(\tR\x0eexternalStatus\x12$\n" +
 	"\rexpenseAmount\x18\x18 \x01(\x03R\rexpenseAmount\x12 \n" +
 	"\vexpensePaid\x18\x19 \x01(\x03R\vexpensePaid\x12$\n" +
-	"\rexpenseStatus\x18\x1a \x01(\tR\rexpenseStatusBW\n" +
+	"\rexpenseStatus\x18\x1a \x01(\tR\rexpenseStatus\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\x1b \x01(\tR\n" +
+	"decisionIDBW\n" +
 	"\x14api.shared.aftersaleP\x01Z=github.com/zhixingdx/public/api/shared/aftersale/v1;aftersaleb\x06proto3"
 
 var (
@@ -2238,16 +2288,17 @@ var file_shared_aftersale_v1_plus_message_proto_depIdxs = []int32{
 	12, // 15: api.shared.aftersale.ClaimDetail.items:type_name -> api.shared.aftersale.ClaimLine
 	13, // 16: api.shared.aftersale.ClaimDetail.entries:type_name -> api.shared.aftersale.Entry
 	20, // 17: api.shared.aftersale.ClaimDetail.resolutions:type_name -> api.shared.aftersale.ResolutionView
-	11, // 18: api.shared.aftersale.ClaimPage.rows:type_name -> api.shared.aftersale.ClaimSummary
-	1,  // 19: api.shared.aftersale.ProposeRequest.key:type_name -> api.shared.aftersale.CaseKey
-	17, // 20: api.shared.aftersale.ProposeRequest.parts:type_name -> api.shared.aftersale.ProposalPart
-	1,  // 21: api.shared.aftersale.ResolutionRequest.key:type_name -> api.shared.aftersale.CaseKey
-	17, // 22: api.shared.aftersale.ResolutionView.part:type_name -> api.shared.aftersale.ProposalPart
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	0,  // 18: api.shared.aftersale.CaseFilter.source:type_name -> api.shared.aftersale.OriginalOrder
+	11, // 19: api.shared.aftersale.ClaimPage.rows:type_name -> api.shared.aftersale.ClaimSummary
+	1,  // 20: api.shared.aftersale.ProposeRequest.key:type_name -> api.shared.aftersale.CaseKey
+	17, // 21: api.shared.aftersale.ProposeRequest.parts:type_name -> api.shared.aftersale.ProposalPart
+	1,  // 22: api.shared.aftersale.ResolutionRequest.key:type_name -> api.shared.aftersale.CaseKey
+	17, // 23: api.shared.aftersale.ResolutionView.part:type_name -> api.shared.aftersale.ProposalPart
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_shared_aftersale_v1_plus_message_proto_init() }

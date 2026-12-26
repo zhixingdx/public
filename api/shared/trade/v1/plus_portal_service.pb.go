@@ -25,7 +25,7 @@ var File_shared_trade_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	")shared/trade/v1/plus_portal_service.proto\x12\x10api.shared.trade\x1a\x1cgoogle/api/annotations.proto\x1a\"shared/trade/v1/plus_message.proto2\xc2\x14\n" +
+	")shared/trade/v1/plus_portal_service.proto\x12\x10api.shared.trade\x1a\x1cgoogle/api/annotations.proto\x1a\"shared/trade/v1/plus_message.proto2\x8d\x12\n" +
 	"\x15SharedTradePortalPlus\x12\x8e\x01\n" +
 	"\vCreateQuote\x12*.api.shared.trade.CreateMemberQuoteRequest\x1a\x1b.api.shared.trade.QuoteView\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/trade/portal/buyer/quote/create\x12\x82\x01\n" +
 	"\bGetQuote\x12!.api.shared.trade.GetQuoteRequest\x1a\x1b.api.shared.trade.QuoteView\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/trade/portal/buyer/quote/detail\x12\x8b\x01\n" +
@@ -43,9 +43,7 @@ const file_shared_trade_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x12GetDeliveryBatches\x12'.api.shared.trade.ServiceBatchesRequest\x1a\x1d.api.shared.trade.ServiceWork\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/trade/portal/buyer/service/batches\x12\x91\x01\n" +
 	"\x0fIssuePickupPass\x12#.api.shared.trade.PickupPassRequest\x1a!.api.shared.trade.PickupPassReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/trade/portal/buyer/pickup/issue\x12\x93\x01\n" +
 	"\x10RevokePickupPass\x12#.api.shared.trade.PickupPassRequest\x1a!.api.shared.trade.PickupPassReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/trade/portal/buyer/pickup/revoke\x12\x95\x01\n" +
-	"\x0fDecideExtension\x12(.api.shared.trade.DecideExtensionRequest\x1a\x1b.api.shared.trade.OrderView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/portal/buyer/service/extension\x12\x96\x01\n" +
-	"\x10RequestAfterSale\x12).api.shared.trade.RequestAfterSaleRequest\x1a\x1a.api.shared.trade.CaseView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/portal/buyer/afterSale/request\x12\x99\x01\n" +
-	"\x11WithdrawAfterSale\x12*.api.shared.trade.WithdrawAfterSaleRequest\x1a\x1a.api.shared.trade.CaseView\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/trade/portal/buyer/afterSale/withdraw\x12\x8e\x01\n" +
+	"\x0fDecideExtension\x12(.api.shared.trade.DecideExtensionRequest\x1a\x1b.api.shared.trade.OrderView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/portal/buyer/service/extension\x12\x8e\x01\n" +
 	"\x14GetPurchaseAfterSale\x12\x1e.api.shared.trade.AfterSaleKey\x1a\x1a.api.shared.trade.CaseView\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/portal/buyer/afterSale/detailBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
@@ -63,17 +61,15 @@ var file_shared_trade_v1_plus_portal_service_proto_goTypes = []any{
 	(*ServiceBatchesRequest)(nil),    // 10: api.shared.trade.ServiceBatchesRequest
 	(*PickupPassRequest)(nil),        // 11: api.shared.trade.PickupPassRequest
 	(*DecideExtensionRequest)(nil),   // 12: api.shared.trade.DecideExtensionRequest
-	(*RequestAfterSaleRequest)(nil),  // 13: api.shared.trade.RequestAfterSaleRequest
-	(*WithdrawAfterSaleRequest)(nil), // 14: api.shared.trade.WithdrawAfterSaleRequest
-	(*AfterSaleKey)(nil),             // 15: api.shared.trade.AfterSaleKey
-	(*QuoteView)(nil),                // 16: api.shared.trade.QuoteView
-	(*OrderView)(nil),                // 17: api.shared.trade.OrderView
-	(*OrderPage)(nil),                // 18: api.shared.trade.OrderPage
-	(*PaymentAction)(nil),            // 19: api.shared.trade.PaymentAction
-	(*PaymentView)(nil),              // 20: api.shared.trade.PaymentView
-	(*ServiceWork)(nil),              // 21: api.shared.trade.ServiceWork
-	(*PickupPassReply)(nil),          // 22: api.shared.trade.PickupPassReply
-	(*CaseView)(nil),                 // 23: api.shared.trade.CaseView
+	(*AfterSaleKey)(nil),             // 13: api.shared.trade.AfterSaleKey
+	(*QuoteView)(nil),                // 14: api.shared.trade.QuoteView
+	(*OrderView)(nil),                // 15: api.shared.trade.OrderView
+	(*OrderPage)(nil),                // 16: api.shared.trade.OrderPage
+	(*PaymentAction)(nil),            // 17: api.shared.trade.PaymentAction
+	(*PaymentView)(nil),              // 18: api.shared.trade.PaymentView
+	(*ServiceWork)(nil),              // 19: api.shared.trade.ServiceWork
+	(*PickupPassReply)(nil),          // 20: api.shared.trade.PickupPassReply
+	(*CaseView)(nil),                 // 21: api.shared.trade.CaseView
 }
 var file_shared_trade_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.SharedTradePortalPlus.CreateQuote:input_type -> api.shared.trade.CreateMemberQuoteRequest
@@ -91,29 +87,25 @@ var file_shared_trade_v1_plus_portal_service_proto_depIdxs = []int32{
 	11, // 12: api.shared.trade.SharedTradePortalPlus.IssuePickupPass:input_type -> api.shared.trade.PickupPassRequest
 	11, // 13: api.shared.trade.SharedTradePortalPlus.RevokePickupPass:input_type -> api.shared.trade.PickupPassRequest
 	12, // 14: api.shared.trade.SharedTradePortalPlus.DecideExtension:input_type -> api.shared.trade.DecideExtensionRequest
-	13, // 15: api.shared.trade.SharedTradePortalPlus.RequestAfterSale:input_type -> api.shared.trade.RequestAfterSaleRequest
-	14, // 16: api.shared.trade.SharedTradePortalPlus.WithdrawAfterSale:input_type -> api.shared.trade.WithdrawAfterSaleRequest
-	15, // 17: api.shared.trade.SharedTradePortalPlus.GetPurchaseAfterSale:input_type -> api.shared.trade.AfterSaleKey
-	16, // 18: api.shared.trade.SharedTradePortalPlus.CreateQuote:output_type -> api.shared.trade.QuoteView
-	16, // 19: api.shared.trade.SharedTradePortalPlus.GetQuote:output_type -> api.shared.trade.QuoteView
-	17, // 20: api.shared.trade.SharedTradePortalPlus.ConfirmQuote:output_type -> api.shared.trade.OrderView
-	18, // 21: api.shared.trade.SharedTradePortalPlus.ListMyOrders:output_type -> api.shared.trade.OrderPage
-	17, // 22: api.shared.trade.SharedTradePortalPlus.GetMyOrder:output_type -> api.shared.trade.OrderView
-	19, // 23: api.shared.trade.SharedTradePortalPlus.StartPayment:output_type -> api.shared.trade.PaymentAction
-	20, // 24: api.shared.trade.SharedTradePortalPlus.GetPayment:output_type -> api.shared.trade.PaymentView
-	19, // 25: api.shared.trade.SharedTradePortalPlus.ResumePayment:output_type -> api.shared.trade.PaymentAction
-	17, // 26: api.shared.trade.SharedTradePortalPlus.ClosePaymentAttempt:output_type -> api.shared.trade.OrderView
-	17, // 27: api.shared.trade.SharedTradePortalPlus.CancelOrder:output_type -> api.shared.trade.OrderView
-	17, // 28: api.shared.trade.SharedTradePortalPlus.AcceptDelivery:output_type -> api.shared.trade.OrderView
-	21, // 29: api.shared.trade.SharedTradePortalPlus.GetDeliveryBatches:output_type -> api.shared.trade.ServiceWork
-	22, // 30: api.shared.trade.SharedTradePortalPlus.IssuePickupPass:output_type -> api.shared.trade.PickupPassReply
-	22, // 31: api.shared.trade.SharedTradePortalPlus.RevokePickupPass:output_type -> api.shared.trade.PickupPassReply
-	17, // 32: api.shared.trade.SharedTradePortalPlus.DecideExtension:output_type -> api.shared.trade.OrderView
-	23, // 33: api.shared.trade.SharedTradePortalPlus.RequestAfterSale:output_type -> api.shared.trade.CaseView
-	23, // 34: api.shared.trade.SharedTradePortalPlus.WithdrawAfterSale:output_type -> api.shared.trade.CaseView
-	23, // 35: api.shared.trade.SharedTradePortalPlus.GetPurchaseAfterSale:output_type -> api.shared.trade.CaseView
-	18, // [18:36] is the sub-list for method output_type
-	0,  // [0:18] is the sub-list for method input_type
+	13, // 15: api.shared.trade.SharedTradePortalPlus.GetPurchaseAfterSale:input_type -> api.shared.trade.AfterSaleKey
+	14, // 16: api.shared.trade.SharedTradePortalPlus.CreateQuote:output_type -> api.shared.trade.QuoteView
+	14, // 17: api.shared.trade.SharedTradePortalPlus.GetQuote:output_type -> api.shared.trade.QuoteView
+	15, // 18: api.shared.trade.SharedTradePortalPlus.ConfirmQuote:output_type -> api.shared.trade.OrderView
+	16, // 19: api.shared.trade.SharedTradePortalPlus.ListMyOrders:output_type -> api.shared.trade.OrderPage
+	15, // 20: api.shared.trade.SharedTradePortalPlus.GetMyOrder:output_type -> api.shared.trade.OrderView
+	17, // 21: api.shared.trade.SharedTradePortalPlus.StartPayment:output_type -> api.shared.trade.PaymentAction
+	18, // 22: api.shared.trade.SharedTradePortalPlus.GetPayment:output_type -> api.shared.trade.PaymentView
+	17, // 23: api.shared.trade.SharedTradePortalPlus.ResumePayment:output_type -> api.shared.trade.PaymentAction
+	15, // 24: api.shared.trade.SharedTradePortalPlus.ClosePaymentAttempt:output_type -> api.shared.trade.OrderView
+	15, // 25: api.shared.trade.SharedTradePortalPlus.CancelOrder:output_type -> api.shared.trade.OrderView
+	15, // 26: api.shared.trade.SharedTradePortalPlus.AcceptDelivery:output_type -> api.shared.trade.OrderView
+	19, // 27: api.shared.trade.SharedTradePortalPlus.GetDeliveryBatches:output_type -> api.shared.trade.ServiceWork
+	20, // 28: api.shared.trade.SharedTradePortalPlus.IssuePickupPass:output_type -> api.shared.trade.PickupPassReply
+	20, // 29: api.shared.trade.SharedTradePortalPlus.RevokePickupPass:output_type -> api.shared.trade.PickupPassReply
+	15, // 30: api.shared.trade.SharedTradePortalPlus.DecideExtension:output_type -> api.shared.trade.OrderView
+	21, // 31: api.shared.trade.SharedTradePortalPlus.GetPurchaseAfterSale:output_type -> api.shared.trade.CaseView
+	16, // [16:32] is the sub-list for method output_type
+	0,  // [0:16] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

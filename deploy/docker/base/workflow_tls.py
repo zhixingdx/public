@@ -106,6 +106,14 @@ def _add_workload_trust(directory, server, clients, server_ca_file):
             tmp.replace(path)
 
 
+def prepare_return_tls(root):
+    """只给售后签发访问交易原单的专用身份。"""
+    prepare_identities(root, {
+        "trade-server-tls": ("shared-trade", "DNS:shared-trade", "serverAuth"),
+        "trade-aftersale-tls": ("shared-aftersale", "URI:spiffe://oipivot.local/service/shared-aftersale", "clientAuth"),
+    }, "Trade Returns")
+
+
 def prepare_checkout_tls(root, service):
     """交易访问购物车和营销各用专属证书，不共享信任根。"""
     label = {"cart": "Cart Selection", "promotion": "Promotion Reservation"}[service]

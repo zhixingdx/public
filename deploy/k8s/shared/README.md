@@ -49,7 +49,8 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针及经双向证书核验的购物车选品、交易核价、店铺授权、配货范围和支付财务核验 |
 | promotion | 员工 Manage 11121，成员 Portal 12121。参见[营销部署](#营销部署) |
 | cart | 员工 Manage 11120，成员 Portal 12120。两端各 2 条本人路径，启用前完成[账号来源和证书配置](#购物车部署) |
-| trade | 员工 Manage 11117（53 条业务路径），成员 Portal 12117（14 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
+| aftersale | 员工 Manage 11122（22 条）、成员 Portal 12122（12 条）。配置 `services.aftersale.memberSite` 时须与同 release 的交易一致。运行时 Secret 提供 `trade-client.crt`、`trade-client.key`、`trade-ca.crt`，交易端须信任售后身份。独立安装需显式配置交易地址并放行对应来源 |
+| trade | 员工 Manage 11117（59 条业务路径），成员 Portal 12117（16 条本人路径）。启用售后后 10117 须配置双向认证。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
 | inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
 | fulfillment | 员工 Manage 11118，内网 gRPC 10118 默认仅放行交易，独立授权后财务可只读取数。工作台核验目录经营权，官方店订阅交付另需订阅商业入口 |
 | payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
@@ -187,7 +188,8 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 | shared-cart | 11120、12120 | `shared-trade` 经 10120 调用 `ResolveSelection`、`HoldSelection`、`GetSelectionHold`、`ConsumeSelection`、`ReleaseSelection` |
 | shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作、登记退回或查证流水 |
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
-| shared-trade | 11117、12117 | 无。10117 只供探测 |
+| shared-trade | 11117、12117 | 启用售后后，同 release 的 `shared-aftersale` 经 10117 核验原单、办理分项处置和查询回执 |
+| shared-aftersale | 11122、12122 | 10122 仅探测 |
 | shared-fulfillment | 11118 | `shared-trade` 经 10118 派单、履约查证。履约经 10116 核实原单员工经营权 |
 
 按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、支付、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。

@@ -40,6 +40,23 @@ def config(docs, name):
 
 
 class CommerceChartTest(unittest.TestCase):
+    def test_aftersale_client_and_trade_inbound_boundary(self):
+        self.assertIn("售后依赖交易", render(("aftersale",)).stderr)
+        services = {s: {"enabled": True, "image": "example:test"} for s in (*SERVICES, "aftersale")}
+        docs = objects(services=services)
+        cfg = config(docs, "aftersale")
+        self.assertEqual(cfg["extra"]["tradeTLS"]["serverNames"], {"shared-trade": "shared-trade"})
+        self.assertEqual(cfg["services"]["shared-trade"], "shared-trade.sandbox-shared.svc.cluster.example:10117")
+        self.assertTrue(config(docs, "trade")["server"]["grpc"]["mtls"]["clientCAFile"])
+        self.assertTrue(cfg["workflow"]["hostPort"])
+        ingress = docs["NetworkPolicy", "shared-trade-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual([row["from"] for row in ingress if any(p["port"] == 10117 for p in row["ports"])],
+                         [[{"podSelector": {"matchLabels": {INSTANCE: "shop", APP: "shared-aftersale"}}}]])
+        ingress = docs["NetworkPolicy", "shared-aftersale-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual({p["port"] for row in ingress for p in row["ports"]}, {11122, 12122})
+        services["aftersale"]["memberSite"] = {"tenantID": "other", "realm": "default"}
+        self.assertIn("同一成员站", render(services=services).stderr)
+
     def test_promotion_credentials_and_isolation(self):
         services = {name: {"enabled": True, "image": "example:test"} for name in ("promotion", "catalog")}
         self.assertIn("base-audit-accounts", render(services=services).stderr)

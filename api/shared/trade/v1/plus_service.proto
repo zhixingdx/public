@@ -139,14 +139,6 @@ service SharedTradeManagePlus {
   rpc GetSalesBatches(ServiceBatchesRequest) returns (ServiceWork) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/service/batches" body: "*"};
   }
-  // 按订单行申请售后
-  rpc RequestAfterSale(RequestAfterSaleRequest) returns (CaseView) {
-    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/afterSale/request" body: "*"};
-  }
-  // 撤回本人申请
-  rpc WithdrawAfterSale(WithdrawAfterSaleRequest) returns (CaseView) {
-    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/afterSale/withdraw" body: "*"};
-  }
   // 查询原单售后进度
   rpc GetPurchaseAfterSale(AfterSaleKey) returns (CaseView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/afterSale/detail" body: "*"};
@@ -158,10 +150,6 @@ service SharedTradeManagePlus {
   // 读取店铺售后明细
   rpc GetSalesAfterSale(AfterSaleKey) returns (CaseView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/afterSale/detail" body: "*"};
-  }
-  // 在自助期限外按客户凭据代录售后
-  rpc RecordAfterSale(RecordAfterSaleRequest) returns (CaseView) {
-    option (google.api.http) = {post: "/api/shared/trade/manage/seller/afterSale/record" body: "*"};
   }
   // 独立复核售后与服务处置
   rpc ReviewAfterSale(ReviewAfterSaleRequest) returns (CaseView) {

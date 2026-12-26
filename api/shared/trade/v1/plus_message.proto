@@ -564,16 +564,6 @@ message ShopGateView {
   ServicePolicy pickupPolicy = 5;
 }
 
-// 售后申请沿用原订单身份和行余额，复核与实际出款分离。
-message RequestAfterSaleRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
-  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}}}];
-  string reasonCode = 5 [(buf.validate.field).string = {in: ["not_started", "quality", "agreed_cancel"]}];
-  string note = 6 [(buf.validate.field).string = {max_len: 500, max_bytes: 2000, pattern: "^(\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?)?$"}];
-}
-
 message WithdrawAfterSaleRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
@@ -597,16 +587,6 @@ message ListAfterSalesRequest {
   string state = 4 [(buf.validate.field).string = {in: ["", "requested", "withdrawn", "approved", "rejected", "refunding", "refunded", "failed", "retry_review", "retry_exception", "exception_review", "confirming", "freezing", "revoking", "unfreezing", "time_review"]}];
   int64 from = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
   int64 until = 6 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
-}
-
-message RecordAfterSaleRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
-  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}}}];
-  string reasonCode = 5 [(buf.validate.field).string = {in: ["not_started", "quality", "agreed_cancel"]}];
-  string note = 6 [(buf.validate.field).string = {min_len: 1, max_len: 500, max_bytes: 2000, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
-  string customerRef = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[a-zA-Z0-9_-]{1,127}$"}];
 }
 
 message ReviewAfterSaleRequest {

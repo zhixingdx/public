@@ -30,11 +30,9 @@ const OperationSharedTradePortalPlusGetPurchaseAfterSale = "/api.shared.trade.Sh
 const OperationSharedTradePortalPlusGetQuote = "/api.shared.trade.SharedTradePortalPlus/GetQuote"
 const OperationSharedTradePortalPlusIssuePickupPass = "/api.shared.trade.SharedTradePortalPlus/IssuePickupPass"
 const OperationSharedTradePortalPlusListMyOrders = "/api.shared.trade.SharedTradePortalPlus/ListMyOrders"
-const OperationSharedTradePortalPlusRequestAfterSale = "/api.shared.trade.SharedTradePortalPlus/RequestAfterSale"
 const OperationSharedTradePortalPlusResumePayment = "/api.shared.trade.SharedTradePortalPlus/ResumePayment"
 const OperationSharedTradePortalPlusRevokePickupPass = "/api.shared.trade.SharedTradePortalPlus/RevokePickupPass"
 const OperationSharedTradePortalPlusStartPayment = "/api.shared.trade.SharedTradePortalPlus/StartPayment"
-const OperationSharedTradePortalPlusWithdrawAfterSale = "/api.shared.trade.SharedTradePortalPlus/WithdrawAfterSale"
 
 type SharedTradePortalPlusHTTPServer interface {
 	// AcceptDelivery 核对实际举证并查收本批全部份额
@@ -63,16 +61,12 @@ type SharedTradePortalPlusHTTPServer interface {
 	IssuePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
 	// ListMyOrders [免权限] 本站成员查询本人发起的订单
 	ListMyOrders(context.Context, *ListOrdersRequest) (*OrderPage, error)
-	// RequestAfterSale [免权限] 本站成员按订单行申请售后
-	RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error)
 	// ResumePayment [免权限] 本站成员由原发起人续取付款码
 	ResumePayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error)
 	// RevokePickupPass [免权限] 本站成员为本人订单撤销当次自提凭证
 	RevokePickupPass(context.Context, *PickupPassRequest) (*PickupPassReply, error)
 	// StartPayment [免权限] 本站成员为待付订单发起付款
 	StartPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
-	// WithdrawAfterSale [免权限] 本站成员撤回本人申请
-	WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
 }
 
 func RegisterSharedTradePortalPlusHTTPServer(s *http.Server, srv SharedTradePortalPlusHTTPServer) {
@@ -92,8 +86,6 @@ func RegisterSharedTradePortalPlusHTTPServer(s *http.Server, srv SharedTradePort
 	r.Handle("POST", "/api/shared/trade/portal/buyer/pickup/issue", _SharedTradePortalPlus_IssuePickupPass0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/pickup/revoke", _SharedTradePortalPlus_RevokePickupPass0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/service/extension", _SharedTradePortalPlus_DecideExtension0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/request", _SharedTradePortalPlus_RequestAfterSale0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/withdraw", _SharedTradePortalPlus_WithdrawAfterSale0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/portal/buyer/afterSale/detail", _SharedTradePortalPlus_GetPurchaseAfterSale0_HTTP_Handler(srv))
 }
 
@@ -382,44 +374,6 @@ func _SharedTradePortalPlus_DecideExtension0_HTTP_Handler(srv SharedTradePortalP
 	}
 }
 
-func _SharedTradePortalPlus_RequestAfterSale0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RequestAfterSaleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedTradePortalPlusRequestAfterSale)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RequestAfterSale(ctx, req.(*RequestAfterSaleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CaseView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedTradePortalPlus_WithdrawAfterSale0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in WithdrawAfterSaleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedTradePortalPlusWithdrawAfterSale)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.WithdrawAfterSale(ctx, req.(*WithdrawAfterSaleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CaseView)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedTradePortalPlus_GetPurchaseAfterSale0_HTTP_Handler(srv SharedTradePortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AfterSaleKey
@@ -466,16 +420,12 @@ type SharedTradePortalPlusHTTPClient interface {
 	IssuePickupPass(ctx context.Context, req *PickupPassRequest, opts ...http.CallOption) (rsp *PickupPassReply, err error)
 	// ListMyOrders [免权限] 本站成员查询本人发起的订单
 	ListMyOrders(ctx context.Context, req *ListOrdersRequest, opts ...http.CallOption) (rsp *OrderPage, err error)
-	// RequestAfterSale [免权限] 本站成员按订单行申请售后
-	RequestAfterSale(ctx context.Context, req *RequestAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 	// ResumePayment [免权限] 本站成员由原发起人续取付款码
 	ResumePayment(ctx context.Context, req *ResumePaymentRequest, opts ...http.CallOption) (rsp *PaymentAction, err error)
 	// RevokePickupPass [免权限] 本站成员为本人订单撤销当次自提凭证
 	RevokePickupPass(ctx context.Context, req *PickupPassRequest, opts ...http.CallOption) (rsp *PickupPassReply, err error)
 	// StartPayment [免权限] 本站成员为待付订单发起付款
 	StartPayment(ctx context.Context, req *StartPaymentRequest, opts ...http.CallOption) (rsp *PaymentAction, err error)
-	// WithdrawAfterSale [免权限] 本站成员撤回本人申请
-	WithdrawAfterSale(ctx context.Context, req *WithdrawAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 }
 
 type SharedTradePortalPlusHTTPClientImpl struct {
@@ -720,24 +670,6 @@ func (c *SharedTradePortalPlusHTTPClientImpl) ListMyOrders(ctx context.Context, 
 	return &out, nil
 }
 
-// RequestAfterSale [免权限] 本站成员按订单行申请售后
-func (c *SharedTradePortalPlusHTTPClientImpl) RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...http.CallOption) (*CaseView, error) {
-	var out CaseView
-	pattern := "/api/shared/trade/portal/buyer/afterSale/request"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTradePortalPlusRequestAfterSale),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ResumePayment [免权限] 本站成员由原发起人续取付款码
 func (c *SharedTradePortalPlusHTTPClientImpl) ResumePayment(ctx context.Context, in *ResumePaymentRequest, opts ...http.CallOption) (*PaymentAction, error) {
 	var out PaymentAction
@@ -783,24 +715,6 @@ func (c *SharedTradePortalPlusHTTPClientImpl) StartPayment(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradePortalPlusStartPayment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// WithdrawAfterSale [免权限] 本站成员撤回本人申请
-func (c *SharedTradePortalPlusHTTPClientImpl) WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...http.CallOption) (*CaseView, error) {
-	var out CaseView
-	pattern := "/api/shared/trade/portal/buyer/afterSale/withdraw"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTradePortalPlusWithdrawAfterSale),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

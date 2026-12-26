@@ -116,6 +116,9 @@ message ClaimLine {
  string reviewReason = 6;
  string productVersionID = 7;
  string deliveryState = 8;
+ string title = 9;
+ string skuCode = 10;
+ string salesUnit = 11;
 }
 message Entry {
  string operation = 1;
@@ -139,6 +142,8 @@ message CaseFilter {
  int32 pageSize = 3 [(buf.validate.field).int32 = {gte:0,lte:50}];
  string cursor = 4 [(buf.validate.field).string.max_bytes = 512];
  bool subscription = 5;
+ // 从订单详情进入时只查原单，仍受当前租户、本人及店铺权限约束。
+ OriginalOrder source = 6;
 }
 message ClaimPage {
  repeated ClaimSummary rows = 1;
@@ -204,4 +209,6 @@ message ResolutionView {
   int64 expenseAmount = 24;
   int64 expensePaid = 25;
   string expenseStatus = 26;
+  // 仅销售侧。原路退款与商户另付按该处置编号核对，不使用整张售后单号。
+  string decisionID = 27;
 }

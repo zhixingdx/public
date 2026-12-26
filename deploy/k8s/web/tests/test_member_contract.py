@@ -76,8 +76,15 @@ class MemberContractTest(unittest.TestCase):
         self.assertEqual(expected["promotion", "POST"], {
             f"/api/shared/promotion/portal/plus/coupon/{method}" for method in ("available", "claim", "mine")
         })
-        self.assertEqual(counts, {"GET": 16, "POST": 223})
-        self.assertEqual(len(expected), 22)
+        self.assertEqual(expected["aftersale", "POST"], {
+            f"/api/shared/aftersale/portal/plus/member/{method}" for method in (
+                "agree", "disagree", "appeal", "withdrawPart", "preview", "open", "list", "get",
+                "addEvidence", "confirmIntake", "rejectIntake", "withdraw",
+            )
+        })
+        self.assertNotIn("/api/shared/trade/portal/buyer/afterSale/request", expected["trade", "POST"])
+        self.assertEqual(counts, {"GET": 16, "POST": 236})
+        self.assertEqual(len(expected), 23)
         return expected, catalog
 
     def test_cart_is_personal_and_post_only(self):

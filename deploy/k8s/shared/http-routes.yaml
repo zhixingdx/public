@@ -5,8 +5,6 @@ trade:
     upstreamPrefix: manage
     paths:
       - buyer/afterSale/detail
-      - buyer/afterSale/request
-      - buyer/afterSale/withdraw
       - buyer/delivery/accept
       - buyer/my/detail
       - buyer/my/list
@@ -28,7 +26,6 @@ trade:
       - buyer/service/extension
       - seller/afterSale/detail
       - seller/afterSale/list
-      - seller/afterSale/record
       - seller/afterSale/review
       - seller/check/list
       - seller/check/retry
@@ -71,8 +68,6 @@ trade:
     upstreamPrefix: portal
     paths:
       - buyer/afterSale/detail
-      - buyer/afterSale/request
-      - buyer/afterSale/withdraw
       - buyer/delivery/accept
       - buyer/my/detail
       - buyer/my/list
@@ -147,6 +142,49 @@ inventory:
       - supply/list
       - supply/options
       - supply/save
+aftersale:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - plus/purchase/addEvidence
+      - plus/purchase/agree
+      - plus/purchase/appeal
+      - plus/purchase/confirmIntake
+      - plus/purchase/disagree
+      - plus/purchase/get
+      - plus/purchase/list
+      - plus/purchase/open
+      - plus/purchase/preview
+      - plus/purchase/rejectIntake
+      - plus/purchase/withdraw
+      - plus/purchase/withdrawPart
+      - plus/sales/addEvidence
+      - plus/sales/addNote
+      - plus/sales/approveException
+      - plus/sales/execute
+      - plus/sales/get
+      - plus/sales/list
+      - plus/sales/preview
+      - plus/sales/propose
+      - plus/sales/record
+      - plus/sales/requestEvidence
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - plus/member/addEvidence
+      - plus/member/agree
+      - plus/member/appeal
+      - plus/member/confirmIntake
+      - plus/member/disagree
+      - plus/member/get
+      - plus/member/list
+      - plus/member/open
+      - plus/member/preview
+      - plus/member/rejectIntake
+      - plus/member/withdraw
+      - plus/member/withdrawPart
 promotion:
   manage:
     listener: manage

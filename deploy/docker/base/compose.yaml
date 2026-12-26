@@ -54,6 +54,19 @@ configs:
       server:
         grpc:
           mtls: {certFile: /catalog/cert.pem, keyFile: /catalog/key.pem, clientCAFile: /catalog/clients.pem}
+  trade-returns:
+    content: |
+      server:
+        grpc:
+          mtls: {certFile: /trade-server/cert.pem, keyFile: /trade-server/key.pem, clientCAFile: /trade-server/ca.pem}
+  aftersale-client:
+    content: |
+      extra:
+        tradeTLS:
+          certFile: /trade-client/cert.pem
+          keyFile: /trade-client/key.pem
+          caFile: /trade-client/ca.pem
+          serverNames: {shared-trade: shared-trade}
   cart-server:
     content: |
       server:
@@ -851,9 +864,31 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-fulfillment/config.yaml:/etc/oipivot/fulfillment/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-server-tls:/fulfillment:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/fulfillment-client-tls:/catalog-client:ro
+  shared-aftersale:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-aftersale:${OIPIVOT_TAG:-dev}
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/aftersale/zzz.project.yaml}
+      - {source: aftersale-client, target: /etc/oipivot/aftersale/zzz.client.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/aftersale/zzzz.validity.yaml}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
+      shared-trade: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-aftersale/config.yaml:/etc/oipivot/aftersale/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-aftersale-tls:/trade-client:ro
   shared-trade:
     <<: *service
+    environment: {OIPIVOT_REQUIRE_GRPC_MTLS: "true"}
     configs:
+      - {source: trade-returns, target: /etc/oipivot/trade/zzz.returns.yaml}
       - {source: oipivot-project, target: /etc/oipivot/trade/zzz.project.yaml}
       - {source: fulfillment-client, target: /etc/oipivot/trade/zzz.fulfillment.yaml}
       - {source: tenant-validity, target: /etc/oipivot/trade/zzzz.validity.yaml}
@@ -871,6 +906,7 @@ services:
       temporal: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-trade/config.yaml:/etc/oipivot/trade/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-server-tls:/trade-server:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/trade-client-tls:/trade:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-client-tls:/fulfillment:ro
   shared-project:

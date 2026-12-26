@@ -88,6 +88,12 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$cart;
     }
+    location ~ ^/api/shared/aftersale/portal/plus/(?:member/addEvidence|member/agree|member/appeal|member/confirmIntake|member/disagree|member/get|member/list|member/open|member/preview|member/rejectIntake|member/withdraw|member/withdrawPart)$ {
+        limit_except POST { deny all; }
+        set $aftersale shared-aftersale:12122;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$aftersale;
+    }
     location ~ ^/api/shared/promotion/portal/plus/coupon/(?:available|claim|mine)$ {
         limit_except POST { deny all; }
         set $promotion shared-promotion:12121;
@@ -100,7 +106,7 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$catalog;
     }
-    location ~ ^/api/shared/trade/portal/(?:buyer/afterSale/detail|buyer/afterSale/request|buyer/afterSale/withdraw|buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/payment/close|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/pickup/issue|buyer/pickup/revoke|buyer/quote/create|buyer/quote/detail|buyer/service/batches|buyer/service/extension)$ {
+    location ~ ^/api/shared/trade/portal/(?:buyer/afterSale/detail|buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/payment/close|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/pickup/issue|buyer/pickup/revoke|buyer/quote/create|buyer/quote/detail|buyer/service/batches|buyer/service/extension)$ {
         limit_except POST { deny all; }
         set $trade shared-trade:12117;
         resolver 127.0.0.11 valid=10s;

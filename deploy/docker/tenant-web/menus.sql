@@ -884,6 +884,28 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund', '业务复核订阅售后'),
   ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException', '特批订阅退款及补偿'),
   ('personal-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/CreateQuote', '生成采购报价'),
+  ('shared-trade', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/ExecuteSalesCase', '销售 · 执行生效处置与提请资金复核'),
+  ('shared-trade', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/ProposeSalesCase', '销售 · 拟议分项处置'),
+  ('shared-trade', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/ApproveExceptionSalesCase', '销售 · 独立特批售后例外'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/AgreePurchaseCase', '采购 · 确认分项方案或商户另付'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/DisagreePurchaseCase', '采购 · 拒绝分项方案或商户另付'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/AppealPurchaseCase', '采购 · 申请复议'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/WithdrawPartPurchaseCase', '采购 · 撤回未执行分项'),
+  ('personal-purchases', 'read', '/api.shared.aftersale.SharedAftersaleManagePlus/PreviewPurchaseCase', '采购 · 核对原单可申请范围'),
+  ('personal-purchases', 'write', '/api.shared.aftersale.SharedAftersaleManagePlus/OpenPurchaseCase', '采购 · 发起售后'),
+  ('personal-purchases', 'read', '/api.shared.aftersale.SharedAftersaleManagePlus/ListPurchaseCases', '采购 · 查看售后案件列表'),
+  ('personal-purchases', 'read', '/api.shared.aftersale.SharedAftersaleManagePlus/GetPurchaseCase', '采购 · 查看售后详情'),
+  ('personal-purchases', 'write', '/api.shared.aftersale.SharedAftersaleManagePlus/AddEvidencePurchaseCase', '采购 · 补充售后证据'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/ConfirmIntakePurchaseCase', '采购 · 确认商户代录'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/RejectIntakePurchaseCase', '采购 · 拒绝商户代录'),
+  ('personal-purchases', 'manage', '/api.shared.aftersale.SharedAftersaleManagePlus/WithdrawPurchaseCase', '采购 · 撤回本人申请'),
+  ('shared-trade', 'read', '/api.shared.aftersale.SharedAftersaleManagePlus/PreviewSalesCase', '销售 · 核对原单可申请范围'),
+  ('shared-trade', 'write', '/api.shared.aftersale.SharedAftersaleManagePlus/RecordSalesCase', '销售 · 代录买方诉求'),
+  ('shared-trade', 'read', '/api.shared.aftersale.SharedAftersaleManagePlus/ListSalesCases', '销售 · 查看售后案件列表'),
+  ('shared-trade', 'read', '/api.shared.aftersale.SharedAftersaleManagePlus/GetSalesCase', '销售 · 查看售后详情'),
+  ('shared-trade', 'write', '/api.shared.aftersale.SharedAftersaleManagePlus/AddEvidenceSalesCase', '销售 · 补充售后证据'),
+  ('shared-trade', 'write', '/api.shared.aftersale.SharedAftersaleManagePlus/AddNoteSalesCase', '销售 · 登记内部备注'),
+  ('shared-trade', 'write', '/api.shared.aftersale.SharedAftersaleManagePlus/RequestEvidenceSalesCase', '销售 · 要求补充证据'),
   ('personal-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetQuote', '核对本人报价'),
   ('personal-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/ConfirmQuote', '确认采购订单'),
   ('personal-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/ListMyOrders', '查看本人订单列表'),
@@ -897,8 +919,6 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/IssuePickupPass', '签发单位采购提货码'),
   ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/RevokePickupPass', '撤销单位采购提货码'),
   ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/DecideExtension', '同意或拒绝单位采购延期'),
-  ('personal-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/RequestAfterSale', '提交采购售后申请'),
-  ('personal-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale', '撤回本人售后申请'),
   ('personal-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale', '查看采购售后进度'),
   ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/CancelPurchaseOrder', '按单位授权取消采购单'),
   ('personal-purchases', 'manage', '/api.shared.trade.SharedTradeManagePlus/ConfirmPayeeChange', '确认采购收款商户变化并付款'),
@@ -918,7 +938,6 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSalesBatches', '查看销售订单的服务交付批次'),
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/ListAfterSales', '查看店铺售后列表'),
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale', '查看售后详情'),
-  ('shared-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/RecordAfterSale', '客服代录售后申请'),
   ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale', '裁决售后申请'),
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/ListIssues', '查看交易异常列表'),
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetIssue', '查看交易异常证据'),
@@ -1330,6 +1349,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
 
 DELETE FROM menu_seed WHERE NOT FIND_IN_SET(service,@services);
 -- 选购菜单归目录。未部署购物车时仍保留原有目录入口，不登记购物车操作。
+DELETE FROM action_seed WHERE package='api.shared.aftersale' AND NOT FIND_IN_SET('shared-aftersale',@services);
 DELETE FROM action_seed WHERE package='api.shared.cart' AND NOT FIND_IN_SET('shared-cart',@services);
 DELETE a FROM action_seed a LEFT JOIN menu_seed m ON m.name=a.menu WHERE m.name IS NULL;
 

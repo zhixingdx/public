@@ -70,14 +70,6 @@ service SharedTradePortalPlus {
   rpc DecideExtension(DecideExtensionRequest) returns (OrderView) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/service/extension" body: "*"};
   }
-  // [免权限] 本站成员按订单行申请售后
-  rpc RequestAfterSale(RequestAfterSaleRequest) returns (CaseView) {
-    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/afterSale/request" body: "*"};
-  }
-  // [免权限] 本站成员撤回本人申请
-  rpc WithdrawAfterSale(WithdrawAfterSaleRequest) returns (CaseView) {
-    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/afterSale/withdraw" body: "*"};
-  }
   // [免权限] 本站成员查询原单售后进度
   rpc GetPurchaseAfterSale(AfterSaleKey) returns (CaseView) {
     option (google.api.http) = {post: "/api/shared/trade/portal/buyer/afterSale/detail" body: "*"};
