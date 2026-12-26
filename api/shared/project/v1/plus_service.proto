@@ -68,10 +68,10 @@ service SharedProjectManagePlus {
       body: "*"
     };
   }
-  // 查询本单位与当前渠道获准的官方进展起草智能体
-  rpc ListProgressAgents(ProjectQuery) returns (ListProgressAgentsReply) {
+  // 查询本单位和当前渠道可选的项目助手绑定
+  rpc ListAssistantBindings(ListAssistantBindingsRequest) returns (BindingChoices) {
     option (google.api.http) = {
-      post: "/api/shared/project/manage/project/listProgressAgents"
+      post: "/api/shared/project/manage/project/listAssistantBindings"
       body: "*"
     };
   }

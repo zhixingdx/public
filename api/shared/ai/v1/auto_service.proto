@@ -104,6 +104,9 @@ service SharedAiManage {
     };
   }
 
+  // 编辑版本控制元数据
+  rpc EditAgentVersionMetadata(EditAgentVersionMetadataRequest) returns (AgentVersionDetailReply) {}
+
   // 恢复AI工作流归档
   rpc RestoreAiWorkflow(RestoreAiWorkflowRequest) returns (AiWorkflowDetailReply) {
     option (google.api.http) = {

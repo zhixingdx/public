@@ -44,6 +44,8 @@ end
     {{- $rules = concat $rules $routes -}}
   {{- end -}}
   {{- $args := dict "root" $.root "id" $id "tier" $tier "service" $service "listener" $listener "method" $method "paths" (uniq $paths) "port" $spec.port "plugins" $plugins -}}
+  {{- /* 同步试跑仅首次成功响应携带答案。上游须留出两轮推理和终态提交的时间。 */ -}}
+  {{- if eq $group "shared-ai-trial-post" }}{{ $_ := set $args "timeout" (dict "connect" 5 "send" 60 "read" 120) }}{{ end -}}
   {{- $rules = append $rules (include "web.siteRule" $args | fromJson) -}}
 {{- end -}}
 {{- mustToJson $rules -}}

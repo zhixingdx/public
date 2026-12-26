@@ -92,7 +92,7 @@ const (
 	BoundExecutionResultState_BOUND_EXECUTION_RESULT_STATE_NOT_READY   BoundExecutionResultState = 1
 	BoundExecutionResultState_BOUND_EXECUTION_RESULT_STATE_AVAILABLE   BoundExecutionResultState = 2
 	BoundExecutionResultState_BOUND_EXECUTION_RESULT_STATE_EXPIRED     BoundExecutionResultState = 3
-	BoundExecutionResultState_BOUND_EXECUTION_RESULT_STATE_ABSENT      BoundExecutionResultState = 4 // 失败终态无正文。
+	BoundExecutionResultState_BOUND_EXECUTION_RESULT_STATE_ABSENT      BoundExecutionResultState = 4 // 失败或已失去原目标读取资格，保留计量回执，不提供正文。
 )
 
 // Enum value maps for BoundExecutionResultState.
@@ -201,8 +201,10 @@ type ResolveBoundExecutionRequest struct {
 	Purpose             string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	AgentID             string                 `protobuf:"bytes,3,opt,name=agentID,proto3" json:"agentID,omitempty"`                             // 同租户已启用的单位 Agent，1 至 15 字节。
 	OutputSchemaVersion string                 `protobuf:"bytes,4,opt,name=outputSchemaVersion,proto3" json:"outputSchemaVersion,omitempty"`     // 必填，登记的不可变版本，1 至 127 字节，不接收内联 Schema。
-	ExpectedVersionID   *string                `protobuf:"bytes,5,opt,name=expectedVersionID,proto3,oneof" json:"expectedVersionID,omitempty"`   // 指定时只校验该 Agent 版本仍可执行，禁止降级或追随最新。
+	ExpectedVersionID   *string                `protobuf:"bytes,5,opt,name=expectedVersionID,proto3,oneof" json:"expectedVersionID,omitempty"`   // 必填，指定本次已经冻结的 Agent 版本，禁止降级或追随最新。
 	ExpectedSpecDigest  *string                `protobuf:"bytes,6,opt,name=expectedSpecDigest,proto3,oneof" json:"expectedSpecDigest,omitempty"` // 必须同时提供 expectedVersionID，重算不符拒绝。
+	Binding             *AgentBindingRef       `protobuf:"bytes,7,opt,name=binding,proto3" json:"binding,omitempty"`                             // 必须提供 pinned 引用、准入修订和单版本资格修订。
+	TargetDigest        string                 `protobuf:"bytes,8,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -275,6 +277,20 @@ func (x *ResolveBoundExecutionRequest) GetExpectedVersionID() string {
 func (x *ResolveBoundExecutionRequest) GetExpectedSpecDigest() string {
 	if x != nil && x.ExpectedSpecDigest != nil {
 		return *x.ExpectedSpecDigest
+	}
+	return ""
+}
+
+func (x *ResolveBoundExecutionRequest) GetBinding() *AgentBindingRef {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *ResolveBoundExecutionRequest) GetTargetDigest() string {
+	if x != nil {
+		return x.TargetDigest
 	}
 	return ""
 }
@@ -426,8 +442,9 @@ func (x *BoundExecutionLimits) GetMinDedupRetentionSeconds() uint32 {
 // 只返回允许调用服务留存的配置。提供方凭据、内部路由、指令全文不得进入响应。
 // 通过用途和 Schema 版本在受控目录中定位模板、校验器和参数。主体不可自带模型或指令。
 // 必填项均需有值。模型 ID 及配置版本完整保存，不截断到计量表的短标识。
-// specDigest v1 对 [ "bound-execution.v1", callerID, tenantID, purpose, config ] 的
-// RFC 8785 规范 JSON UTF-8 字节求摘要。config 仅含字段 1 至 18，键采用下列字段名，
+// specDigest v2 对 [ "bound-execution.v2", callerID, tenantID, purpose, config ] 的
+// RFC 8785 规范 JSON UTF-8 字节求摘要。config 含字段 1 至 18、20 至 22，键采用下列字段名，
+// binding 含五个同名字段，其中两个 int64 修订以无前导零的十进制字符串表示。
 // 缺失的 optional 省略，其他标量按实际字符串、整数或布尔值编码。禁止对 PB 序列化字节求摘要。
 // 未知配置版本拒绝执行。新增影响执行的字段须升级摘要规范，旧版本保留原解释。
 type BoundExecutionSpec struct {
@@ -451,6 +468,9 @@ type BoundExecutionSpec struct {
 	RequireDeploymentVersion bool                   `protobuf:"varint,17,opt,name=requireDeploymentVersion,proto3" json:"requireDeploymentVersion,omitempty"` // 为真时须提供可核对的固定部署版本。
 	DeploymentVersion        *string                `protobuf:"bytes,18,opt,name=deploymentVersion,proto3,oneof" json:"deploymentVersion,omitempty"`          // 已知且受控的目标部署版本，强制时缺失则拒绝解析。
 	SpecDigest               string                 `protobuf:"bytes,19,opt,name=specDigest,proto3" json:"specDigest,omitempty"`
+	Binding                  *AgentBindingRef       `protobuf:"bytes,20,opt,name=binding,proto3" json:"binding,omitempty"`
+	TargetDigest             string                 `protobuf:"bytes,21,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
+	Realm                    string                 `protobuf:"bytes,22,opt,name=realm,proto3" json:"realm,omitempty"` // 从可信的渠道上下文获取，异步派发按此恢复。
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
@@ -614,6 +634,27 @@ func (x *BoundExecutionSpec) GetDeploymentVersion() string {
 func (x *BoundExecutionSpec) GetSpecDigest() string {
 	if x != nil {
 		return x.SpecDigest
+	}
+	return ""
+}
+
+func (x *BoundExecutionSpec) GetBinding() *AgentBindingRef {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *BoundExecutionSpec) GetTargetDigest() string {
+	if x != nil {
+		return x.TargetDigest
+	}
+	return ""
+}
+
+func (x *BoundExecutionSpec) GetRealm() string {
+	if x != nil {
+		return x.Realm
 	}
 	return ""
 }
@@ -1373,14 +1414,16 @@ var File_shared_ai_v1_bound_execution_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_bound_execution_proto_rawDesc = "" +
 	"\n" +
-	"\"shared/ai/v1/bound_execution.proto\x12\rapi.shared.ai\"\xb5\x02\n" +
+	"\"shared/ai/v1/bound_execution.proto\x12\rapi.shared.ai\x1a shared/ai/v1/agent_binding.proto\"\x93\x03\n" +
 	"\x1cResolveBoundExecutionRequest\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x18\n" +
 	"\apurpose\x18\x02 \x01(\tR\apurpose\x12\x18\n" +
 	"\aagentID\x18\x03 \x01(\tR\aagentID\x120\n" +
 	"\x13outputSchemaVersion\x18\x04 \x01(\tR\x13outputSchemaVersion\x121\n" +
 	"\x11expectedVersionID\x18\x05 \x01(\tH\x00R\x11expectedVersionID\x88\x01\x01\x123\n" +
-	"\x12expectedSpecDigest\x18\x06 \x01(\tH\x01R\x12expectedSpecDigest\x88\x01\x01B\x14\n" +
+	"\x12expectedSpecDigest\x18\x06 \x01(\tH\x01R\x12expectedSpecDigest\x88\x01\x01\x128\n" +
+	"\abinding\x18\a \x01(\v2\x1e.api.shared.ai.AgentBindingRefR\abinding\x12\"\n" +
+	"\ftargetDigest\x18\b \x01(\tR\ftargetDigestB\x14\n" +
 	"\x12_expectedVersionIDB\x15\n" +
 	"\x13_expectedSpecDigest\"\xec\x01\n" +
 	"\x1aResolveBoundExecutionReply\x125\n" +
@@ -1393,7 +1436,7 @@ const file_shared_ai_v1_bound_execution_proto_rawDesc = "" +
 	"\x0emaxOutputBytes\x18\x02 \x01(\rR\x0emaxOutputBytes\x12$\n" +
 	"\rmaxRunSeconds\x18\x03 \x01(\rR\rmaxRunSeconds\x126\n" +
 	"\x16resultRetentionSeconds\x18\x04 \x01(\rR\x16resultRetentionSeconds\x12:\n" +
-	"\x18minDedupRetentionSeconds\x18\x05 \x01(\rR\x18minDedupRetentionSeconds\"\xf0\x06\n" +
+	"\x18minDedupRetentionSeconds\x18\x05 \x01(\rR\x18minDedupRetentionSeconds\"\xe4\a\n" +
 	"\x12BoundExecutionSpec\x12$\n" +
 	"\rassetTenantID\x18\x01 \x01(\tR\rassetTenantID\x12\x18\n" +
 	"\aagentID\x18\x02 \x01(\tR\aagentID\x12&\n" +
@@ -1416,7 +1459,10 @@ const file_shared_ai_v1_bound_execution_proto_rawDesc = "" +
 	"\x11deploymentVersion\x18\x12 \x01(\tH\x01R\x11deploymentVersion\x88\x01\x01\x12\x1e\n" +
 	"\n" +
 	"specDigest\x18\x13 \x01(\tR\n" +
-	"specDigestB\x0e\n" +
+	"specDigest\x128\n" +
+	"\abinding\x18\x14 \x01(\v2\x1e.api.shared.ai.AgentBindingRefR\abinding\x12\"\n" +
+	"\ftargetDigest\x18\x15 \x01(\tR\ftargetDigest\x12\x14\n" +
+	"\x05realm\x18\x16 \x01(\tR\x05realmB\x0e\n" +
 	"\f_temperatureB\x14\n" +
 	"\x12_deploymentVersion\"\xa1\x02\n" +
 	"\x18RunBoundExecutionRequest\x12\x1a\n" +
@@ -1572,25 +1618,28 @@ var file_shared_ai_v1_bound_execution_proto_goTypes = []any{
 	(*BoundExecutionReceipt)(nil),        // 12: api.shared.ai.BoundExecutionReceipt
 	(*BoundExecutionUsage)(nil),          // 13: api.shared.ai.BoundExecutionUsage
 	(*BoundExecutionFailure)(nil),        // 14: api.shared.ai.BoundExecutionFailure
+	(*AgentBindingRef)(nil),              // 15: api.shared.ai.AgentBindingRef
 }
 var file_shared_ai_v1_bound_execution_proto_depIdxs = []int32{
-	6,  // 0: api.shared.ai.ResolveBoundExecutionReply.spec:type_name -> api.shared.ai.BoundExecutionSpec
-	5,  // 1: api.shared.ai.ResolveBoundExecutionReply.limits:type_name -> api.shared.ai.BoundExecutionLimits
-	6,  // 2: api.shared.ai.RunBoundExecutionRequest.expectedSpec:type_name -> api.shared.ai.BoundExecutionSpec
-	11, // 3: api.shared.ai.RunBoundExecutionReply.status:type_name -> api.shared.ai.BoundExecutionStatus
-	11, // 4: api.shared.ai.GetBoundExecutionReply.status:type_name -> api.shared.ai.BoundExecutionStatus
-	12, // 5: api.shared.ai.GetBoundExecutionReply.receipt:type_name -> api.shared.ai.BoundExecutionReceipt
-	14, // 6: api.shared.ai.GetBoundExecutionReply.failure:type_name -> api.shared.ai.BoundExecutionFailure
-	0,  // 7: api.shared.ai.BoundExecutionStatus.state:type_name -> api.shared.ai.BoundExecutionState
-	1,  // 8: api.shared.ai.BoundExecutionStatus.resultState:type_name -> api.shared.ai.BoundExecutionResultState
-	6,  // 9: api.shared.ai.BoundExecutionReceipt.executedSpec:type_name -> api.shared.ai.BoundExecutionSpec
-	13, // 10: api.shared.ai.BoundExecutionReceipt.usage:type_name -> api.shared.ai.BoundExecutionUsage
-	2,  // 11: api.shared.ai.BoundExecutionUsage.billingState:type_name -> api.shared.ai.BoundExecutionBillingState
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	15, // 0: api.shared.ai.ResolveBoundExecutionRequest.binding:type_name -> api.shared.ai.AgentBindingRef
+	6,  // 1: api.shared.ai.ResolveBoundExecutionReply.spec:type_name -> api.shared.ai.BoundExecutionSpec
+	5,  // 2: api.shared.ai.ResolveBoundExecutionReply.limits:type_name -> api.shared.ai.BoundExecutionLimits
+	15, // 3: api.shared.ai.BoundExecutionSpec.binding:type_name -> api.shared.ai.AgentBindingRef
+	6,  // 4: api.shared.ai.RunBoundExecutionRequest.expectedSpec:type_name -> api.shared.ai.BoundExecutionSpec
+	11, // 5: api.shared.ai.RunBoundExecutionReply.status:type_name -> api.shared.ai.BoundExecutionStatus
+	11, // 6: api.shared.ai.GetBoundExecutionReply.status:type_name -> api.shared.ai.BoundExecutionStatus
+	12, // 7: api.shared.ai.GetBoundExecutionReply.receipt:type_name -> api.shared.ai.BoundExecutionReceipt
+	14, // 8: api.shared.ai.GetBoundExecutionReply.failure:type_name -> api.shared.ai.BoundExecutionFailure
+	0,  // 9: api.shared.ai.BoundExecutionStatus.state:type_name -> api.shared.ai.BoundExecutionState
+	1,  // 10: api.shared.ai.BoundExecutionStatus.resultState:type_name -> api.shared.ai.BoundExecutionResultState
+	6,  // 11: api.shared.ai.BoundExecutionReceipt.executedSpec:type_name -> api.shared.ai.BoundExecutionSpec
+	13, // 12: api.shared.ai.BoundExecutionReceipt.usage:type_name -> api.shared.ai.BoundExecutionUsage
+	2,  // 13: api.shared.ai.BoundExecutionUsage.billingState:type_name -> api.shared.ai.BoundExecutionBillingState
+	14, // [14:14] is the sub-list for method output_type
+	14, // [14:14] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_bound_execution_proto_init() }
@@ -1598,6 +1647,7 @@ func file_shared_ai_v1_bound_execution_proto_init() {
 	if File_shared_ai_v1_bound_execution_proto != nil {
 		return
 	}
+	file_shared_ai_v1_agent_binding_proto_init()
 	file_shared_ai_v1_bound_execution_proto_msgTypes[0].OneofWrappers = []any{}
 	file_shared_ai_v1_bound_execution_proto_msgTypes[3].OneofWrappers = []any{}
 	file_shared_ai_v1_bound_execution_proto_msgTypes[4].OneofWrappers = []any{}

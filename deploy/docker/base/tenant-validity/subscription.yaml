@@ -20,6 +20,7 @@ tenantValidity:
     - shared-calendar
     - shared-aftersale
     - shared-invoice
+    - shared-finance
     - shared-cart
     - shared-promotion
     - shared-catalog

@@ -127,6 +127,23 @@ class StaffMenusTest(unittest.TestCase):
             ("base-subscription-budgets", "write", "SetBudget"),
         ])
 
+    def test_project_assistant_bindings_are_project_admin_only(self):
+        sql = WEB_MENUS.read_text()
+        self.assertIn("'project-settings'", next(line for line in sql.splitlines() if 'policy VARCHAR' in line))
+        grants = re.findall(
+            r"\('([^']+)', '([^']*)', '/api\.shared\.project\.SharedProjectManagePlus/"
+            r"(ListAssistantBindings|ReadTenantSetting|UpdateTenantSetting)'", sql)
+        self.assertCountEqual(grants, [('project-settings', 'read', 'ListAssistantBindings'),
+                                       ('project-settings', 'read', 'ReadTenantSetting'),
+                                       ('project-settings', 'write', 'UpdateTenantSetting')])
+        routes = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())["project"]
+        private = {"project/listAssistantBindings", "project/readTenantSetting", "project/updateTenantSetting",
+                   "project/draftProgress"}
+        public = {"project/previewPlan", "project/askProject", "project/recordProgress"}
+        self.assertTrue(private | public <= set(routes["manage"]["paths"]))
+        self.assertTrue(public <= set(routes["portal"]["paths"]))
+        self.assertTrue(private.isdisjoint(routes["portal"]["paths"]))
+
     def test_ai_diagnostics_are_independent_of_personal_access(self):
         sql = WEB_MENUS.read_text()
         self.assertNotIn('/api.shared.ai.SharedAiManagePlus/GetMyRun', sql)
@@ -140,6 +157,7 @@ class StaffMenusTest(unittest.TestCase):
         expected = {
             "PrepareTrial": "read", "StartTrial": "write", "GetTrial": "read", "CancelRun": "write",
             "PrepareKnowledgeTrial": "read", "StartKnowledgeTrial": "write", "GetKnowledgeTrial": "read",
+            "PrepareAgentTrial": "read", "StartAgentTrial": "write", "GetAgentTrial": "read",
             "PrepareGroundedTrial": "read", "StartGroundedTrial": "write", "GetGroundedTrial": "read",
             "PrepareReadonlyTrial": "read", "StartReadonlyTrial": "write", "GetReadonlyTrial": "read",
             "CompareRuns": "read", "NominateSample": "write", "ApplyCandidate": "write",
@@ -150,6 +168,28 @@ class StaffMenusTest(unittest.TestCase):
         self.assertCountEqual(actions, [('shared-ai-runs', level, name) for name, level in expected.items()])
         self.assertIn("'/api.shared.ai.SharedAiManagePlus/DebugAgent'", next(
             line for line in sql.splitlines() if 'policy VARCHAR' in line))
+
+    def test_trial_routes_are_staff_only_and_match_contract(self):
+        proto = (ROOT / "backend/api/shared/ai/v1/plus_service.proto").read_text()
+        expected = re.findall(r'post: "/api/shared/ai/manage/(run/[^"]+)"', proto)
+        staff = yaml.safe_load((CHART.parent / "web/staff-http.yaml").read_text())
+        shared = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())["ai"]
+        staff_paths = staff["shared-ai-post"]["paths"] + staff["shared-ai-trial-post"]["paths"]
+        for routes in (shared["manage"]["paths"], staff_paths):
+            self.assertCountEqual([p for p in routes if p.startswith("run/")], expected)
+        self.assertEqual(["run/my/detail"], [p for p in shared["portal"]["paths"] if p.startswith("run/")])
+        independent = (WEB_MENUS.parent / "site.local.conf").read_text()
+        routes = re.findall(r"location ~ (\^/api/shared/ai/manage/\S+) \{(\s+limit_except POST.*?\n    \})", independent, re.S)
+        for path in expected:
+            with self.subTest(path=path):
+                matches = [block for rule, block in routes if re.fullmatch(rule, "/api/shared/ai/manage/" + path)]
+                self.assertEqual(len(matches), 1)
+                if path in ("run/grounded/start", "run/agent/start"):
+                    self.assertIn("proxy_read_timeout 120s;", matches[0])
+                    self.assertIn("proxy_next_upstream off;", matches[0])
+                else:
+                    self.assertNotIn("proxy_read_timeout", matches[0])
+        self.assertFalse(any(re.fullmatch(rule, "/api/shared/ai/manage/run/agent/apply") for rule, _ in routes))
 
     def test_cart_actions_are_independent_of_purchase_and_catalog_permissions(self):
         sql = WEB_MENUS.read_text()
@@ -182,7 +222,7 @@ class StaffMenusTest(unittest.TestCase):
         self.assertEqual(command[-1], str(WEB_MENUS.relative_to(ROOT)))
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=True)
 
-        # 按 Docker 中的策略生成表达式核对拆分粒度。智能体管理只导出本次新增的业务授权。
+        # 按 Docker 中的策略生成表达式核对拆分粒度。智能体管理单列业务授权、调试和绑定操作。
         sql = WEB_MENUS.read_text()
         expression = re.search(r"policy VARCHAR\(\d+\) AS .*?menu IN \(([^)]+)\)", sql)[1]
         per_method = set(re.findall(r"'([^']+)'", expression))
@@ -193,7 +233,17 @@ class StaffMenusTest(unittest.TestCase):
                 continue
             policy = f"{menu}-{level}"
             if menu == "shared-ai-agents":
-                if path.rsplit("/", 1)[1] not in ("ListAgentGrants", "UpsertAgentGrant", "DebugAgent"):
+                if path.rsplit("/", 1)[1] not in (
+                    "ListAgentGrants", "UpsertAgentGrant", "DebugAgent",
+                    "QueryAgentBindings",
+                    "AgentBindingHistory",
+                    "AgentBindingAssets",
+                    "PreviewAgentBinding",
+                    "SaveAgentBindingDraft",
+                    "PublishAgentBinding",
+                    "ManageAgentBinding",
+                    "SetAgentBusinessEligibility",
+                ):
                     continue
                 self.assertIn(path, next(line for line in sql.splitlines() if "policy VARCHAR" in line))
             if menu in per_method or menu == "shared-ai-agents":

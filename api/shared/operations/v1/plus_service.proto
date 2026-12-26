@@ -156,6 +156,21 @@ service SharedOperationsManagePlus {
       body: "*"
     };
   }
+  // 查询本单位单件作品评审绑定，可选指定绑定的历史发布版。
+  rpc ListEvaluationBindings(ListEvaluationBindingsRequest) returns (BindingChoices) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/listEvaluationBindings"
+      body: "*"
+    };
+  }
+  // 预检活动将固定的评审目标。
+  rpc PreviewEvaluationBinding(PreviewEvaluationBindingRequest) returns (EvaluationBinding) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/previewEvaluationBinding"
+      body: "*"
+    };
+  }
+
   // 执行作品的智能体辅助评分
   rpc EvaluateWithAI(ResourceKey) returns (EvaluationView) {
     option (google.api.http) = {

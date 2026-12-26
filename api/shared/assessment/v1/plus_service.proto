@@ -573,7 +573,7 @@ service SharedAssessmentManagePlus {
   rpc CheckEligibility(EligibilityRequest) returns (EligibilityReply);
   // 仅内网，核验服务身份和租户，测评服务通知行业侧成绩变更，仅行业侧注册
   rpc ResultChanged(ResultEvent) returns (DeliveryAck);
-  // 查询允许用于评分的单位智能体
+  // 查询当前题库可选的评分绑定或指定绑定的可用版本
   rpc ListGradingAgents(AgentFilter) returns (GraderOptionPage) {
     option (google.api.http) = {
       post: "/api/shared/assessment/manage/grading/agent/list"

@@ -19,6 +19,8 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedAiManagePlusAgentBindingAssets = "/api.shared.ai.SharedAiManagePlus/AgentBindingAssets"
+const OperationSharedAiManagePlusAgentBindingHistory = "/api.shared.ai.SharedAiManagePlus/AgentBindingHistory"
 const OperationSharedAiManagePlusApplyCandidate = "/api.shared.ai.SharedAiManagePlus/ApplyCandidate"
 const OperationSharedAiManagePlusBindAgentDigitalHuman = "/api.shared.ai.SharedAiManagePlus/BindAgentDigitalHuman"
 const OperationSharedAiManagePlusBindAgentLibrary = "/api.shared.ai.SharedAiManagePlus/BindAgentLibrary"
@@ -35,6 +37,7 @@ const OperationSharedAiManagePlusDeleteMyConversation = "/api.shared.ai.SharedAi
 const OperationSharedAiManagePlusDiscoverApplications = "/api.shared.ai.SharedAiManagePlus/DiscoverApplications"
 const OperationSharedAiManagePlusFeedbackMyMessage = "/api.shared.ai.SharedAiManagePlus/FeedbackMyMessage"
 const OperationSharedAiManagePlusGetAgentDebugReport = "/api.shared.ai.SharedAiManagePlus/GetAgentDebugReport"
+const OperationSharedAiManagePlusGetAgentTrial = "/api.shared.ai.SharedAiManagePlus/GetAgentTrial"
 const OperationSharedAiManagePlusGetEvalBatch = "/api.shared.ai.SharedAiManagePlus/GetEvalBatch"
 const OperationSharedAiManagePlusGetEvidence = "/api.shared.ai.SharedAiManagePlus/GetEvidence"
 const OperationSharedAiManagePlusGetGroundedTrial = "/api.shared.ai.SharedAiManagePlus/GetGroundedTrial"
@@ -72,28 +75,36 @@ const OperationSharedAiManagePlusListPlazaAgents = "/api.shared.ai.SharedAiManag
 const OperationSharedAiManagePlusListProviders = "/api.shared.ai.SharedAiManagePlus/ListProviders"
 const OperationSharedAiManagePlusListRuns = "/api.shared.ai.SharedAiManagePlus/ListRuns"
 const OperationSharedAiManagePlusListSteps = "/api.shared.ai.SharedAiManagePlus/ListSteps"
+const OperationSharedAiManagePlusManageAgentBinding = "/api.shared.ai.SharedAiManagePlus/ManageAgentBinding"
 const OperationSharedAiManagePlusMyTextToSpeech = "/api.shared.ai.SharedAiManagePlus/MyTextToSpeech"
 const OperationSharedAiManagePlusNominateSample = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+const OperationSharedAiManagePlusPrepareAgentTrial = "/api.shared.ai.SharedAiManagePlus/PrepareAgentTrial"
 const OperationSharedAiManagePlusPrepareEvalBatch = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
 const OperationSharedAiManagePlusPrepareGroundedTrial = "/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial"
 const OperationSharedAiManagePlusPrepareKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/PrepareKnowledgeTrial"
 const OperationSharedAiManagePlusPrepareReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
 const OperationSharedAiManagePlusPrepareTrial = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
+const OperationSharedAiManagePlusPreviewAgentBinding = "/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding"
+const OperationSharedAiManagePlusPublishAgentBinding = "/api.shared.ai.SharedAiManagePlus/PublishAgentBinding"
 const OperationSharedAiManagePlusPublishAgentPublication = "/api.shared.ai.SharedAiManagePlus/PublishAgentPublication"
 const OperationSharedAiManagePlusPublishConfigShare = "/api.shared.ai.SharedAiManagePlus/PublishConfigShare"
 const OperationSharedAiManagePlusPublishMyMessageArtifact = "/api.shared.ai.SharedAiManagePlus/PublishMyMessageArtifact"
+const OperationSharedAiManagePlusQueryAgentBindings = "/api.shared.ai.SharedAiManagePlus/QueryAgentBindings"
 const OperationSharedAiManagePlusRenameMyConversation = "/api.shared.ai.SharedAiManagePlus/RenameMyConversation"
 const OperationSharedAiManagePlusRetrieveAccessibleLibraryChunks = "/api.shared.ai.SharedAiManagePlus/RetrieveAccessibleLibraryChunks"
 const OperationSharedAiManagePlusRevokeConfigShare = "/api.shared.ai.SharedAiManagePlus/RevokeConfigShare"
 const OperationSharedAiManagePlusRunAgent = "/api.shared.ai.SharedAiManagePlus/RunAgent"
 const OperationSharedAiManagePlusRunPlazaAgent = "/api.shared.ai.SharedAiManagePlus/RunPlazaAgent"
+const OperationSharedAiManagePlusSaveAgentBindingDraft = "/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft"
 const OperationSharedAiManagePlusSaveMyAgent = "/api.shared.ai.SharedAiManagePlus/SaveMyAgent"
 const OperationSharedAiManagePlusSaveMyArtifact = "/api.shared.ai.SharedAiManagePlus/SaveMyArtifact"
+const OperationSharedAiManagePlusSetAgentBusinessEligibility = "/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility"
 const OperationSharedAiManagePlusSetDigitalHumanVisibility = "/api.shared.ai.SharedAiManagePlus/SetDigitalHumanVisibility"
 const OperationSharedAiManagePlusSetMyAgentFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyAgentFavorite"
 const OperationSharedAiManagePlusSetMyConversationFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
 const OperationSharedAiManagePlusSetSkillVisibility = "/api.shared.ai.SharedAiManagePlus/SetSkillVisibility"
 const OperationSharedAiManagePlusSetVoiceToneVisibility = "/api.shared.ai.SharedAiManagePlus/SetVoiceToneVisibility"
+const OperationSharedAiManagePlusStartAgentTrial = "/api.shared.ai.SharedAiManagePlus/StartAgentTrial"
 const OperationSharedAiManagePlusStartEvalBatch = "/api.shared.ai.SharedAiManagePlus/StartEvalBatch"
 const OperationSharedAiManagePlusStartGroundedTrial = "/api.shared.ai.SharedAiManagePlus/StartGroundedTrial"
 const OperationSharedAiManagePlusStartKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/StartKnowledgeTrial"
@@ -118,6 +129,10 @@ const OperationSharedAiManagePlusUpsertAgentGrant = "/api.shared.ai.SharedAiMana
 const OperationSharedAiManagePlusUpsertOntologyAgentBinding = "/api.shared.ai.SharedAiManagePlus/UpsertOntologyAgentBinding"
 
 type SharedAiManagePlusHTTPServer interface {
+	// AgentBindingAssets 查看指定用途的已发布助手和可用授权
+	AgentBindingAssets(context.Context, *BindingQuery) (*BindingAssets, error)
+	// AgentBindingHistory 查看业务绑定版本历史
+	AgentBindingHistory(context.Context, *BindingQuery) (*BindingHistory, error)
 	// ApplyCandidate 按受试版本提交候选草稿。
 	ApplyCandidate(context.Context, *TrialKey) (*AppliedCandidate, error)
 	// BindAgentDigitalHuman 为智能体挂载可访问数字人形象
@@ -150,6 +165,8 @@ type SharedAiManagePlusHTTPServer interface {
 	FeedbackMyMessage(context.Context, *FeedbackMyMessageRequest) (*emptypb.Empty, error)
 	// GetAgentDebugReport 查询智能体草稿调试运行诊断报告
 	GetAgentDebugReport(context.Context, *GetAgentDebugReportRequest) (*GetAgentDebugReportReply, error)
+	// GetAgentTrial 复核本人真实 Agent 运行与对照证据，不恢复回答。
+	GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error)
 	// GetEvalBatch 查询本人批次进度，不返回逐条执行输入或结果。
 	GetEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
 	// GetEvidence 按当前权限查看步骤的证据摘要
@@ -224,10 +241,14 @@ type SharedAiManagePlusHTTPServer interface {
 	ListRuns(context.Context, *ListRunsRequest) (*ListRunsReply, error)
 	// ListSteps 分页读取有权排查的运行步骤
 	ListSteps(context.Context, *ListStepsRequest) (*ListStepsReply, error)
+	// ManageAgentBinding 控制业务绑定启停、版本停用、弃稿或退役
+	ManageAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error)
 	// MyTextToSpeech [免权限] 调用广场上架或本人自建智能体同步语音合成
 	MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// PrepareAgentTrial 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+	PrepareAgentTrial(context.Context, *AgentTrialSpec) (*AgentTrialPlan, error)
 	// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
 	PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error)
 	// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
@@ -238,12 +259,18 @@ type SharedAiManagePlusHTTPServer interface {
 	PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error)
 	// PrepareTrial 校验隔离试验或分叉并预览合成输入。
 	PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error)
+	// PreviewAgentBinding 预检绑定发布、历史激活与使用范围
+	PreviewAgentBinding(context.Context, *BindingCommand) (*BindingPreview, error)
+	// PublishAgentBinding 发布或激活已预检的业务绑定版本
+	PublishAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error)
 	// PublishAgentPublication 发布或更新智能体市场上架记录
 	PublishAgentPublication(context.Context, *PublishAgentPublicationRequest) (*AgentPublicationSummary, error)
 	// PublishConfigShare 发布官方配置跨租户共享
 	PublishConfigShare(context.Context, *PublishShareRequest) (*ConfigID, error)
 	// PublishMyMessageArtifact [免权限] 将本人已完成消息回答发布为可编辑文档产物
 	PublishMyMessageArtifact(context.Context, *PublishMyMessageArtifactRequest) (*MyArtifactDetail, error)
+	// QueryAgentBindings 查询本渠道业务绑定与生效版本
+	QueryAgentBindings(context.Context, *BindingQuery) (*BindingRecords, error)
 	// RenameMyConversation [免权限] 修改本人会话名称
 	RenameMyConversation(context.Context, *RenameMyConversationRequest) (*emptypb.Empty, error)
 	// RetrieveAccessibleLibraryChunks 在可访问知识库范围内执行知识片段召回检索
@@ -254,10 +281,14 @@ type SharedAiManagePlusHTTPServer interface {
 	RunAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
 	// RunPlazaAgent [免权限] 调用智能体广场已上架智能体对话
 	RunPlazaAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// SaveAgentBindingDraft 创建或编辑业务绑定草稿
+	SaveAgentBindingDraft(context.Context, *BindingDraft) (*BindingRecord, error)
 	// SaveMyAgent [免权限] 创建或更新并发布本人自建智能体
 	SaveMyAgent(context.Context, *SaveMyAgentRequest) (*MyAgentDetail, error)
 	// SaveMyArtifact [免权限] 基于期望内容摘要保存本人产物修订
 	SaveMyArtifact(context.Context, *SaveMyArtifactRequest) (*MyArtifactDetail, error)
+	// SetAgentBusinessEligibility 停用或重新核准本单位智能体版本的业务使用资格
+	SetAgentBusinessEligibility(context.Context, *BusinessEligibility) (*BindingAsset, error)
 	// SetDigitalHumanVisibility 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetDigitalHumanVisibility(context.Context, *SetDigitalHumanVisibilityRequest) (*DigitalHumanVisibilityReply, error)
 	// SetMyAgentFavorite [免权限] 收藏或取消收藏广场智能体
@@ -268,6 +299,8 @@ type SharedAiManagePlusHTTPServer interface {
 	SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error)
+	// StartAgentTrial 明确确认后仅受理一次合成 Agent 试跑。
+	StartAgentTrial(context.Context, *StartAgentTrialRequest) (*AgentTrialRun, error)
 	// StartEvalBatch 确认清单后按命令号受理，执行在后台推进。
 	StartEvalBatch(context.Context, *StartEvalBatchRequest) (*EvalProgress, error)
 	// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
@@ -316,6 +349,17 @@ type SharedAiManagePlusHTTPServer interface {
 
 func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/ai/manage/binding/list", _SharedAiManagePlus_QueryAgentBindings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/history", _SharedAiManagePlus_AgentBindingHistory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/assets", _SharedAiManagePlus_AgentBindingAssets0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/draft", _SharedAiManagePlus_SaveAgentBindingDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/preview", _SharedAiManagePlus_PreviewAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/publish", _SharedAiManagePlus_PublishAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/manage", _SharedAiManagePlus_ManageAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/binding/eligibility", _SharedAiManagePlus_SetAgentBusinessEligibility0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/agent/prepare", _SharedAiManagePlus_PrepareAgentTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/agent/start", _SharedAiManagePlus_StartAgentTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/run/agent/detail", _SharedAiManagePlus_GetAgentTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/eval/prepare", _SharedAiManagePlus_PrepareEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/eval/start", _SharedAiManagePlus_StartEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/eval/detail", _SharedAiManagePlus_GetEvalBatch0_HTTP_Handler(srv))
@@ -413,6 +457,215 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/profile", _SharedAiManagePlus_GetMySpeechProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/tts", _SharedAiManagePlus_MyTextToSpeech0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/session", _SharedAiManagePlus_CreateMySpeechSession0_HTTP_Handler(srv))
+}
+
+func _SharedAiManagePlus_QueryAgentBindings0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusQueryAgentBindings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryAgentBindings(ctx, req.(*BindingQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingRecords)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_AgentBindingHistory0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusAgentBindingHistory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AgentBindingHistory(ctx, req.(*BindingQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingHistory)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_AgentBindingAssets0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusAgentBindingAssets)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AgentBindingAssets(ctx, req.(*BindingQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingAssets)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_SaveAgentBindingDraft0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingDraft
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusSaveAgentBindingDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveAgentBindingDraft(ctx, req.(*BindingDraft))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingRecord)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_PreviewAgentBinding0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPreviewAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewAgentBinding(ctx, req.(*BindingCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingPreview)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_PublishAgentBinding0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPublishAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishAgentBinding(ctx, req.(*BindingCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingRecord)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_ManageAgentBinding0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindingCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusManageAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ManageAgentBinding(ctx, req.(*BindingCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingRecord)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_SetAgentBusinessEligibility0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BusinessEligibility
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusSetAgentBusinessEligibility)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetAgentBusinessEligibility(ctx, req.(*BusinessEligibility))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingAsset)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_PrepareAgentTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AgentTrialSpec
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPrepareAgentTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareAgentTrial(ctx, req.(*AgentTrialSpec))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentTrialPlan)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_StartAgentTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartAgentTrialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusStartAgentTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartAgentTrial(ctx, req.(*StartAgentTrialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_GetAgentTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AgentTrialKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusGetAgentTrial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAgentTrial(ctx, req.(*AgentTrialKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentTrialRun)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedAiManagePlus_PrepareEvalBatch0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
@@ -2259,6 +2512,10 @@ func _SharedAiManagePlus_CreateMySpeechSession0_HTTP_Handler(srv SharedAiManageP
 }
 
 type SharedAiManagePlusHTTPClient interface {
+	// AgentBindingAssets 查看指定用途的已发布助手和可用授权
+	AgentBindingAssets(ctx context.Context, req *BindingQuery, opts ...http.CallOption) (rsp *BindingAssets, err error)
+	// AgentBindingHistory 查看业务绑定版本历史
+	AgentBindingHistory(ctx context.Context, req *BindingQuery, opts ...http.CallOption) (rsp *BindingHistory, err error)
 	// ApplyCandidate 按受试版本提交候选草稿。
 	ApplyCandidate(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *AppliedCandidate, err error)
 	// BindAgentDigitalHuman 为智能体挂载可访问数字人形象
@@ -2291,6 +2548,8 @@ type SharedAiManagePlusHTTPClient interface {
 	FeedbackMyMessage(ctx context.Context, req *FeedbackMyMessageRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// GetAgentDebugReport 查询智能体草稿调试运行诊断报告
 	GetAgentDebugReport(ctx context.Context, req *GetAgentDebugReportRequest, opts ...http.CallOption) (rsp *GetAgentDebugReportReply, err error)
+	// GetAgentTrial 复核本人真实 Agent 运行与对照证据，不恢复回答。
+	GetAgentTrial(ctx context.Context, req *AgentTrialKey, opts ...http.CallOption) (rsp *AgentTrialRun, err error)
 	// GetEvalBatch 查询本人批次进度，不返回逐条执行输入或结果。
 	GetEvalBatch(ctx context.Context, req *EvalBatchKey, opts ...http.CallOption) (rsp *EvalProgress, err error)
 	// GetEvidence 按当前权限查看步骤的证据摘要
@@ -2365,10 +2624,14 @@ type SharedAiManagePlusHTTPClient interface {
 	ListRuns(ctx context.Context, req *ListRunsRequest, opts ...http.CallOption) (rsp *ListRunsReply, err error)
 	// ListSteps 分页读取有权排查的运行步骤
 	ListSteps(ctx context.Context, req *ListStepsRequest, opts ...http.CallOption) (rsp *ListStepsReply, err error)
+	// ManageAgentBinding 控制业务绑定启停、版本停用、弃稿或退役
+	ManageAgentBinding(ctx context.Context, req *BindingCommand, opts ...http.CallOption) (rsp *BindingRecord, err error)
 	// MyTextToSpeech [免权限] 调用广场上架或本人自建智能体同步语音合成
 	MyTextToSpeech(ctx context.Context, req *MyTextToSpeechRequest, opts ...http.CallOption) (rsp *TextToSpeechReply, err error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *SamplePreview, err error)
+	// PrepareAgentTrial 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+	PrepareAgentTrial(ctx context.Context, req *AgentTrialSpec, opts ...http.CallOption) (rsp *AgentTrialPlan, err error)
 	// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
 	PrepareEvalBatch(ctx context.Context, req *EvalSpec, opts ...http.CallOption) (rsp *EvalPlan, err error)
 	// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
@@ -2379,12 +2642,18 @@ type SharedAiManagePlusHTTPClient interface {
 	PrepareReadonlyTrial(ctx context.Context, req *ReadonlyTrialSpec, opts ...http.CallOption) (rsp *ReadonlyTrialPlan, err error)
 	// PrepareTrial 校验隔离试验或分叉并预览合成输入。
 	PrepareTrial(ctx context.Context, req *TrialSpec, opts ...http.CallOption) (rsp *TrialPlan, err error)
+	// PreviewAgentBinding 预检绑定发布、历史激活与使用范围
+	PreviewAgentBinding(ctx context.Context, req *BindingCommand, opts ...http.CallOption) (rsp *BindingPreview, err error)
+	// PublishAgentBinding 发布或激活已预检的业务绑定版本
+	PublishAgentBinding(ctx context.Context, req *BindingCommand, opts ...http.CallOption) (rsp *BindingRecord, err error)
 	// PublishAgentPublication 发布或更新智能体市场上架记录
 	PublishAgentPublication(ctx context.Context, req *PublishAgentPublicationRequest, opts ...http.CallOption) (rsp *AgentPublicationSummary, err error)
 	// PublishConfigShare 发布官方配置跨租户共享
 	PublishConfigShare(ctx context.Context, req *PublishShareRequest, opts ...http.CallOption) (rsp *ConfigID, err error)
 	// PublishMyMessageArtifact [免权限] 将本人已完成消息回答发布为可编辑文档产物
 	PublishMyMessageArtifact(ctx context.Context, req *PublishMyMessageArtifactRequest, opts ...http.CallOption) (rsp *MyArtifactDetail, err error)
+	// QueryAgentBindings 查询本渠道业务绑定与生效版本
+	QueryAgentBindings(ctx context.Context, req *BindingQuery, opts ...http.CallOption) (rsp *BindingRecords, err error)
 	// RenameMyConversation [免权限] 修改本人会话名称
 	RenameMyConversation(ctx context.Context, req *RenameMyConversationRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// RetrieveAccessibleLibraryChunks 在可访问知识库范围内执行知识片段召回检索
@@ -2395,10 +2664,14 @@ type SharedAiManagePlusHTTPClient interface {
 	RunAgent(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// RunPlazaAgent [免权限] 调用智能体广场已上架智能体对话
 	RunPlazaAgent(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	// SaveAgentBindingDraft 创建或编辑业务绑定草稿
+	SaveAgentBindingDraft(ctx context.Context, req *BindingDraft, opts ...http.CallOption) (rsp *BindingRecord, err error)
 	// SaveMyAgent [免权限] 创建或更新并发布本人自建智能体
 	SaveMyAgent(ctx context.Context, req *SaveMyAgentRequest, opts ...http.CallOption) (rsp *MyAgentDetail, err error)
 	// SaveMyArtifact [免权限] 基于期望内容摘要保存本人产物修订
 	SaveMyArtifact(ctx context.Context, req *SaveMyArtifactRequest, opts ...http.CallOption) (rsp *MyArtifactDetail, err error)
+	// SetAgentBusinessEligibility 停用或重新核准本单位智能体版本的业务使用资格
+	SetAgentBusinessEligibility(ctx context.Context, req *BusinessEligibility, opts ...http.CallOption) (rsp *BindingAsset, err error)
 	// SetDigitalHumanVisibility 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetDigitalHumanVisibility(ctx context.Context, req *SetDigitalHumanVisibilityRequest, opts ...http.CallOption) (rsp *DigitalHumanVisibilityReply, err error)
 	// SetMyAgentFavorite [免权限] 收藏或取消收藏广场智能体
@@ -2409,6 +2682,8 @@ type SharedAiManagePlusHTTPClient interface {
 	SetSkillVisibility(ctx context.Context, req *SetSkillVisibilityRequest, opts ...http.CallOption) (rsp *SkillVisibilityReply, err error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(ctx context.Context, req *SetVoiceToneVisibilityRequest, opts ...http.CallOption) (rsp *VoiceToneVisibilityReply, err error)
+	// StartAgentTrial 明确确认后仅受理一次合成 Agent 试跑。
+	StartAgentTrial(ctx context.Context, req *StartAgentTrialRequest, opts ...http.CallOption) (rsp *AgentTrialRun, err error)
 	// StartEvalBatch 确认清单后按命令号受理，执行在后台推进。
 	StartEvalBatch(ctx context.Context, req *StartEvalBatchRequest, opts ...http.CallOption) (rsp *EvalProgress, err error)
 	// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
@@ -2461,6 +2736,42 @@ type SharedAiManagePlusHTTPClientImpl struct {
 
 func NewSharedAiManagePlusHTTPClient(client *http.Client) SharedAiManagePlusHTTPClient {
 	return &SharedAiManagePlusHTTPClientImpl{client}
+}
+
+// AgentBindingAssets 查看指定用途的已发布助手和可用授权
+func (c *SharedAiManagePlusHTTPClientImpl) AgentBindingAssets(ctx context.Context, in *BindingQuery, opts ...http.CallOption) (*BindingAssets, error) {
+	var out BindingAssets
+	pattern := "/api/shared/ai/manage/binding/assets"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusAgentBindingAssets),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AgentBindingHistory 查看业务绑定版本历史
+func (c *SharedAiManagePlusHTTPClientImpl) AgentBindingHistory(ctx context.Context, in *BindingQuery, opts ...http.CallOption) (*BindingHistory, error) {
+	var out BindingHistory
+	pattern := "/api/shared/ai/manage/binding/history"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusAgentBindingHistory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // ApplyCandidate 按受试版本提交候选草稿。
@@ -2742,6 +3053,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) GetAgentDebugReport(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusGetAgentDebugReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAgentTrial 复核本人真实 Agent 运行与对照证据，不恢复回答。
+func (c *SharedAiManagePlusHTTPClientImpl) GetAgentTrial(ctx context.Context, in *AgentTrialKey, opts ...http.CallOption) (*AgentTrialRun, error) {
+	var out AgentTrialRun
+	pattern := "/api/shared/ai/manage/run/agent/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusGetAgentTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3417,6 +3746,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) ListSteps(ctx context.Context, in *Li
 	return &out, nil
 }
 
+// ManageAgentBinding 控制业务绑定启停、版本停用、弃稿或退役
+func (c *SharedAiManagePlusHTTPClientImpl) ManageAgentBinding(ctx context.Context, in *BindingCommand, opts ...http.CallOption) (*BindingRecord, error) {
+	var out BindingRecord
+	pattern := "/api/shared/ai/manage/binding/manage"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusManageAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // MyTextToSpeech [免权限] 调用广场上架或本人自建智能体同步语音合成
 func (c *SharedAiManagePlusHTTPClientImpl) MyTextToSpeech(ctx context.Context, in *MyTextToSpeechRequest, opts ...http.CallOption) (*TextToSpeechReply, error) {
 	var out TextToSpeechReply
@@ -3444,6 +3791,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) NominateSample(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusNominateSample),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PrepareAgentTrial 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+func (c *SharedAiManagePlusHTTPClientImpl) PrepareAgentTrial(ctx context.Context, in *AgentTrialSpec, opts ...http.CallOption) (*AgentTrialPlan, error) {
+	var out AgentTrialPlan
+	pattern := "/api/shared/ai/manage/run/agent/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPrepareAgentTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3543,6 +3908,42 @@ func (c *SharedAiManagePlusHTTPClientImpl) PrepareTrial(ctx context.Context, in 
 	return &out, nil
 }
 
+// PreviewAgentBinding 预检绑定发布、历史激活与使用范围
+func (c *SharedAiManagePlusHTTPClientImpl) PreviewAgentBinding(ctx context.Context, in *BindingCommand, opts ...http.CallOption) (*BindingPreview, error) {
+	var out BindingPreview
+	pattern := "/api/shared/ai/manage/binding/preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPreviewAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishAgentBinding 发布或激活已预检的业务绑定版本
+func (c *SharedAiManagePlusHTTPClientImpl) PublishAgentBinding(ctx context.Context, in *BindingCommand, opts ...http.CallOption) (*BindingRecord, error) {
+	var out BindingRecord
+	pattern := "/api/shared/ai/manage/binding/publish"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPublishAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PublishAgentPublication 发布或更新智能体市场上架记录
 func (c *SharedAiManagePlusHTTPClientImpl) PublishAgentPublication(ctx context.Context, in *PublishAgentPublicationRequest, opts ...http.CallOption) (*AgentPublicationSummary, error) {
 	var out AgentPublicationSummary
@@ -3588,6 +3989,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) PublishMyMessageArtifact(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusPublishMyMessageArtifact),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryAgentBindings 查询本渠道业务绑定与生效版本
+func (c *SharedAiManagePlusHTTPClientImpl) QueryAgentBindings(ctx context.Context, in *BindingQuery, opts ...http.CallOption) (*BindingRecords, error) {
+	var out BindingRecords
+	pattern := "/api/shared/ai/manage/binding/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusQueryAgentBindings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3687,6 +4106,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) RunPlazaAgent(ctx context.Context, in
 	return &out, nil
 }
 
+// SaveAgentBindingDraft 创建或编辑业务绑定草稿
+func (c *SharedAiManagePlusHTTPClientImpl) SaveAgentBindingDraft(ctx context.Context, in *BindingDraft, opts ...http.CallOption) (*BindingRecord, error) {
+	var out BindingRecord
+	pattern := "/api/shared/ai/manage/binding/draft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusSaveAgentBindingDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SaveMyAgent [免权限] 创建或更新并发布本人自建智能体
 func (c *SharedAiManagePlusHTTPClientImpl) SaveMyAgent(ctx context.Context, in *SaveMyAgentRequest, opts ...http.CallOption) (*MyAgentDetail, error) {
 	var out MyAgentDetail
@@ -3714,6 +4151,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) SaveMyArtifact(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusSaveMyArtifact),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetAgentBusinessEligibility 停用或重新核准本单位智能体版本的业务使用资格
+func (c *SharedAiManagePlusHTTPClientImpl) SetAgentBusinessEligibility(ctx context.Context, in *BusinessEligibility, opts ...http.CallOption) (*BindingAsset, error) {
+	var out BindingAsset
+	pattern := "/api/shared/ai/manage/binding/eligibility"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusSetAgentBusinessEligibility),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3804,6 +4259,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) SetVoiceToneVisibility(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusSetVoiceToneVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartAgentTrial 明确确认后仅受理一次合成 Agent 试跑。
+func (c *SharedAiManagePlusHTTPClientImpl) StartAgentTrial(ctx context.Context, in *StartAgentTrialRequest, opts ...http.CallOption) (*AgentTrialRun, error) {
+	var out AgentTrialRun
+	pattern := "/api/shared/ai/manage/run/agent/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusStartAgentTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

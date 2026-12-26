@@ -994,11 +994,11 @@ message SetShopGrantRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string staffID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 29, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 30, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
   bool revoke = 6;
   repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 9}];
-  repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 18}];
+  repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 19}];
 }
 
 message ListMyShopScopesRequest {
@@ -1073,7 +1073,7 @@ message OperatingScopeRequest {
   string tenantID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string realm = 2 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
   string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  string operation = 4 [(buf.validate.field).string = {in: ["promotion", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve", "serviceStart", "serviceSubmit", "invoice"]}];
+  string operation = 4 [(buf.validate.field).string = {in: ["promotion", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve", "serviceStart", "serviceSubmit", "invoice", "finance"]}];
   repeated OperatingCandidate candidates = 5 [(buf.validate.field).repeated = {max_items: 100}];
   int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string cursor = 7 [(buf.validate.field).string = {max_bytes: 512}];

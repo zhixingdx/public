@@ -57,8 +57,20 @@
 {{- end }}
 {{- if eq $service "model" }}{{ $targets = append $targets "base-subscription:15011" }}{{ end }}
 {{- $cfg := include "base.config" (dict "root" $ "shared" $shared "item" $item "service" $service "name" $name "spec" $spec "platformIAMAddr" $platformIAMAddr) }}
+{{- /* 归档确认使用源库独立 Worker。没有业务 workflow 时仍需连接，平台 IAM 也不例外。 */}}
+{{- $auditAddress := "" }}
+{{- $auditNamespace := "" }}
+{{- if $spec.auditConfirmations }}
+{{- $workflow := ($cfg | fromYaml).workflow | default dict }}
+{{- $auditAddress = required (printf "%s 的审计确认需要 shared.temporal" $name) (coalesce $workflow.hostPort $shared.temporal) }}
+{{- $auditNamespace = coalesce $workflow.namespace $shared.temporalNamespace $.Release.Namespace }}
+{{- range $var := $item.env }}
+{{- if has $var.name (list "OIPIVOT_AUDIT_TEMPORAL_ADDRESS" "OIPIVOT_AUDIT_TEMPORAL_NAMESPACE") }}{{ fail (printf "%s 的审计确认连接由图表统一注入，请删除重复环境变量 %s" $name $var.name) }}{{ end }}
+{{- end }}
+{{- end }}
 {{- range $infra := $spec.infrastructure }}
 {{- $addr := get $shared $infra }}
+{{- if and (eq $infra "temporal") $spec.auditConfirmations }}{{ $addr = $auditAddress }}{{ end }}
 {{- if has $infra (list "objectStore" "search") }}
 {{- if eq $infra "objectStore" }}{{ $addr = get $shared.objectStore "endpoint" }}{{ end }}
 {{- $url := urlParse (required (printf "%s 需要 shared.%s 地址" $name $infra) $addr) }}
@@ -67,6 +79,7 @@
 {{- end }}
 {{- $targets = append $targets (required (printf "%s 需要 shared.%s 地址" $name $infra) $addr) }}
 {{- end }}
+{{- if and $spec.auditConfirmations (not (has $auditAddress $targets)) }}{{ $targets = append $targets $auditAddress }}{{ end }}
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -149,8 +162,12 @@ spec:
             {{- with pick $limits "ephemeral-storage" }}
             limits: {{ . | toJson }}
             {{- end }}
-          {{- if or $item.env (has $service (list "user" "tenant" "iam")) }}
+          {{- if or $item.env $spec.auditConfirmations (has $service (list "user" "tenant" "iam")) }}
           env:
+            {{- if $spec.auditConfirmations }}
+            - {name: OIPIVOT_AUDIT_TEMPORAL_ADDRESS, value: {{ $auditAddress | quote }}}
+            - {name: OIPIVOT_AUDIT_TEMPORAL_NAMESPACE, value: {{ $auditNamespace | quote }}}
+            {{- end }}
             {{- if has $service (list "user" "tenant" "iam") }}
             - {name: OIPIVOT_FIELD_KEYS_FILE, value: /run/base-secret/fields.json}
             {{- if ne $service "tenant" }}

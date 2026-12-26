@@ -1,28 +1,30 @@
 name: oipivot-paas-trial
 include: !override
   - path: [../paas/compose.yaml, ../paas/trial.yaml]
+x-wait-namespace: &wait-namespace
+  depends_on:
+    temporal-namespace: {condition: service_completed_successfully}
 services:
-  base-static:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  base-artifact:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  base-analysis:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  base-knowledge:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  base-workflow:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  base-stat:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  shared-approval:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
-  shared-comment:
-    depends_on:
-      temporal-namespace: {condition: service_completed_successfully}
+  base-analysis: *wait-namespace
+  base-artifact: *wait-namespace
+  base-dataset: *wait-namespace
+  base-iam: *wait-namespace
+  base-knowledge: *wait-namespace
+  base-model: *wait-namespace
+  base-notify: *wait-namespace
+  base-stat: *wait-namespace
+  base-static: *wait-namespace
+  base-tenant: *wait-namespace
+  base-user: *wait-namespace
+  base-workflow: *wait-namespace
+  platform-base-iam: *wait-namespace
+  shared-ai: *wait-namespace
+  shared-approval: *wait-namespace
+  shared-comment: *wait-namespace
+  shared-content: *wait-namespace
+  shared-facility: *wait-namespace
+  shared-frontend: *wait-namespace
+  shared-member: *wait-namespace
+  shared-operations: *wait-namespace
+  shared-studio: *wait-namespace
+  shared-task: *wait-namespace

@@ -54,10 +54,28 @@ base-model-post:
     - usage/list
 shared-ai-post:
   port: 11105
-  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/readonly/prepare, run/readonly/start, run/readonly/detail, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, eval/prepare, eval/start, eval/detail, eval/stop, listAgentGrants, upsertAgentGrant, translation/translate]
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/readonly/prepare, run/readonly/start, run/readonly/detail, run/knowledge/prepare, run/knowledge/start, run/knowledge/detail, run/grounded/prepare, run/grounded/detail, run/agent/prepare, run/agent/detail, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, eval/prepare, eval/start, eval/detail, eval/stop, binding/list, binding/history, binding/assets, binding/preview, binding/draft, binding/publish, binding/manage, binding/eligibility, listAgentGrants, upsertAgentGrant, translation/translate]
+shared-ai-trial-post:
+  port: 11105
+  paths: [run/grounded/start, run/agent/start]
 shared-project-post:
   port: 11115
-  paths: [project/listProgressAgents]
+  # 项目设置、本人项目及三项助手建议与采纳。治理、送审等操作仍走统一站。
+  paths:
+    - project/askProject
+    - project/capabilities
+    - project/createDeliverable
+    - project/createProject
+    - project/createWorkItem
+    - project/detailMyProject
+    - project/draftProgress
+    - project/listAssistantBindings
+    - project/listMyProjects
+    - project/previewPlan
+    - project/readTenantSetting
+    - project/recordProgress
+    - project/startProject
+    - project/updateTenantSetting
 shared-trade-post:
   port: 11117
   paths:

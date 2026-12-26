@@ -4,6 +4,8 @@ syntax = "proto3";
 
 package api.shared.ai;
 
+import "shared/ai/v1/agent_binding.proto";
+
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
 option java_multiple_files = true;
 option java_package = "api.shared.ai";
@@ -13,8 +15,10 @@ message ResolveBoundExecutionRequest {
   string purpose = 2;
   string agentID = 3; // 同租户已启用的单位 Agent，1 至 15 字节。
   string outputSchemaVersion = 4; // 必填，登记的不可变版本，1 至 127 字节，不接收内联 Schema。
-  optional string expectedVersionID = 5; // 指定时只校验该 Agent 版本仍可执行，禁止降级或追随最新。
+  optional string expectedVersionID = 5; // 必填，指定本次已经冻结的 Agent 版本，禁止降级或追随最新。
   optional string expectedSpecDigest = 6; // 必须同时提供 expectedVersionID，重算不符拒绝。
+  AgentBindingRef binding = 7; // 必须提供 pinned 引用、准入修订和单版本资格修订。
+  string targetDigest = 8;
 }
 
 message ResolveBoundExecutionReply {
@@ -35,8 +39,9 @@ message BoundExecutionLimits {
 // 只返回允许调用服务留存的配置。提供方凭据、内部路由、指令全文不得进入响应。
 // 通过用途和 Schema 版本在受控目录中定位模板、校验器和参数。主体不可自带模型或指令。
 // 必填项均需有值。模型 ID 及配置版本完整保存，不截断到计量表的短标识。
-// specDigest v1 对 [ "bound-execution.v1", callerID, tenantID, purpose, config ] 的
-// RFC 8785 规范 JSON UTF-8 字节求摘要。config 仅含字段 1 至 18，键采用下列字段名，
+// specDigest v2 对 [ "bound-execution.v2", callerID, tenantID, purpose, config ] 的
+// RFC 8785 规范 JSON UTF-8 字节求摘要。config 含字段 1 至 18、20 至 22，键采用下列字段名，
+// binding 含五个同名字段，其中两个 int64 修订以无前导零的十进制字符串表示。
 // 缺失的 optional 省略，其他标量按实际字符串、整数或布尔值编码。禁止对 PB 序列化字节求摘要。
 // 未知配置版本拒绝执行。新增影响执行的字段须升级摘要规范，旧版本保留原解释。
 message BoundExecutionSpec {
@@ -59,6 +64,9 @@ message BoundExecutionSpec {
   bool requireDeploymentVersion = 17; // 为真时须提供可核对的固定部署版本。
   optional string deploymentVersion = 18; // 已知且受控的目标部署版本，强制时缺失则拒绝解析。
   string specDigest = 19;
+  AgentBindingRef binding = 20;
+  string targetDigest = 21;
+  string realm = 22; // 从可信的渠道上下文获取，异步派发按此恢复。
 }
 
 // 唯一键 (callerID, tenantID, purpose, commandID)。先验权、验包、重算摘要，再查重。
@@ -166,7 +174,7 @@ enum BoundExecutionResultState {
   BOUND_EXECUTION_RESULT_STATE_NOT_READY = 1;
   BOUND_EXECUTION_RESULT_STATE_AVAILABLE = 2;
   BOUND_EXECUTION_RESULT_STATE_EXPIRED = 3;
-  BOUND_EXECUTION_RESULT_STATE_ABSENT = 4; // 失败终态无正文。
+  BOUND_EXECUTION_RESULT_STATE_ABSENT = 4; // 失败或已失去原目标读取资格，保留计量回执，不提供正文。
 }
 
 enum BoundExecutionBillingState {

@@ -11,7 +11,7 @@ audit:
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   memberSiteClients: [shared-frontend, shared-member]
-  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
+  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-finance, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10012, manage: 11012, portal: 12012}
   requires: []
   infrastructure: [mysql, collector]
@@ -20,6 +20,7 @@ crdt:
   requires: [audit]
   infrastructure: [redis]
 dataset:
+  auditConfirmations: true
   tenantValidity: true
   ports: {grpc: 10019, manage: 11019, portal: 12019}
   requires: [audit, tenant]
@@ -29,10 +30,11 @@ device:
   requires: [audit]
   infrastructure: [mysql, redis, objectStore]
 iam:
+  auditConfirmations: true
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   memberSiteClients: [shared-frontend, shared-member]
-  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
+  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-finance, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10006, manage: 11006, portal: 12006}
   requires: [platform-iam, safe]
   infrastructure: [mysql, redis, temporal]
@@ -42,6 +44,7 @@ im:
   requires: [audit, iam, safe]
   infrastructure: [mysql, redis]
 notify:
+  auditConfirmations: true
   tenantValidity: true
   ports: {grpc: 10002, manage: 11002, portal: 12002}
   requires: [audit]
@@ -52,6 +55,7 @@ ontology:
   requires: [audit]
   infrastructure: [mysql]
 knowledge:
+  auditConfirmations: true
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   ports: {grpc: 10013, manage: 11013, portal: 12013}
@@ -63,6 +67,7 @@ eval:
   requires: [audit, iam, platform-iam, tenant, subscription]
   infrastructure: [mysql, redis, temporal]
 model:
+  auditConfirmations: true
   tenantValidity: true
   ports: {grpc: 10021, manage: 11021, portal: 12021}
   requires: [audit, iam, platform-iam, tenant, subscription]
@@ -83,9 +88,10 @@ stat:
   requires: [audit, tenant]
   infrastructure: [mysql, redis, temporal, search]
 static:
+  auditConfirmations: true
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
-  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-catalog, shared-payment, shared-inventory, shared-invoice, shared-ai, shared-operations, shared-facility, shared-assessment]
+  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-catalog, shared-payment, shared-inventory, shared-invoice, shared-finance, shared-ai, shared-operations, shared-facility, shared-assessment]
   ports: {grpc: 10004, manage: 11004, portal: 12004}
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]
@@ -94,13 +100,15 @@ subscription:
   requires: [audit, tenant]
   infrastructure: [mysql]
 tenant:
+  auditConfirmations: true
   knowledgeClients: [shared-studio]
   memberSiteClients: [shared-frontend]
-  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
+  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-finance, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10017, manage: 11017, portal: 12017}
   requires: [audit, user]
   infrastructure: [mysql, redis]
 user:
+  auditConfirmations: true
   ports: {grpc: 10007, manage: 11007, portal: 12007}
   requires: [audit]
   infrastructure: [mysql, redis]
@@ -115,6 +123,7 @@ workflow:
   requires: [audit]
   infrastructure: [mysql, redis, temporal]
 platform-iam:
+  auditConfirmations: true
   commerceClients: [shared-payment]
   ports: {grpc: 10006, manage: 11006, portal: 12006}
   requires: [audit, tenant, user, safe]

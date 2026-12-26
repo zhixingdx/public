@@ -4,6 +4,8 @@
 
 租户 IAM 从 `shared.temporal` 与 `shared.temporalNamespace` 取得调度配置。安装前先创建对应的 Temporal namespace，默认使用 Release.Namespace。平台 IAM 不消费租户队列，不能挂载 workflow 配置。切换版本前核对[开通计划与回退步骤](../../../backend/base/iam/README.md#部署)。
 
+[审计确认补投](../README.md#审计确认补投)复用上述连接，优先采用服务已有的 `workflow.hostPort` 和 `workflow.namespace`。平台 IAM 可从 `platformIAM.shared` 覆盖地址和命名空间，只启用独立的审计队列。启动前 `wait-dependencies` 会等待相应的 Temporal 端口可达。
+
 全部实例的配置见[完整 values 示例](../examples/base-values.yaml)。通过 `helm get values base -n dev-base` 可回读集群当前的环境参数。
 
 服务容器默认请求 `25m` CPU、`64Mi` 内存和 `64Mi` 临时存储，临时存储上限 `1Gi`。通过 `resources.requests` 和 `resources.limits.ephemeral-storage` 调整，`services.<服务>.resources` 和 `platformIAM.resources` 按字段覆盖。CPU 和内存仍只渲染请求。`wait-dependencies` 初始化容器固定请求 `5m` CPU 和 `8Mi` 内存。

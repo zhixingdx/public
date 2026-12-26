@@ -121,6 +121,7 @@ services:
           - shared-promotion
           - shared-aftersale
           - shared-invoice
+          - shared-finance
           - shared-content
           - shared-elearning
           - shared-facility

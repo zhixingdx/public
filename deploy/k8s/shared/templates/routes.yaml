@@ -55,16 +55,40 @@
 {{- end }}
 {{- $node := dict "host" (printf "shared-%s.%s.svc.%s" $service $.Release.Namespace $.Values.clusterDomain) "port" (required "缺少上游 Service 端口" $port) "weight" 1 }}
 {{- $_ := set $value "uris" $uris }}
-{{- if has $service (list "catalog" "cart" "promotion" "aftersale" "invoice" "trade" "inventory" "fulfillment") }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
+{{- if has $service (list "catalog" "cart" "promotion" "aftersale" "invoice" "trade" "inventory" "finance" "fulfillment") }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
 {{- $_ := set $value "hosts" (list $host) }}
 {{- $_ := set $value "priority" 10 }}
 {{- $_ := set $value "upstream" (dict "type" "roundrobin" "scheme" "http" "pass_host" "pass" "nodes" (list $node)) }}
-{{- if has $service (list "cart" "promotion" "aftersale" "invoice") }}{{- $_ := set $value.upstream "retries" 0 }}{{- end }}
+{{- if has $service (list "cart" "promotion" "aftersale" "invoice" "finance") }}{{- $_ := set $value.upstream "retries" 0 }}{{- end }}
 {{- $rule = dict "id" $id "enabled" true "resource" "routes" "value" $value }}
 {{- else }}
 {{- $params := dict "service" (printf "shared-%s" $service) "port" $port "uri" (printf "%s%s/*" $prefix $role) "hosts" (list $host) }}
 {{- $rule = dict "id" $id "enabled" true "template" "micro" "parameters" $params "value" $value }}
 {{- end }}
+{{- end }}
+{{- /* 只从已开放的员工路径拆出同步启动，保留原身份头处理。关闭服务或路由时也回收独立规则。 */}}
+{{- if and (eq $service "ai") (eq $role "manage") }}
+{{- $trialOff := dict "id" "shared-ai-trial-start" "enabled" false "resource" "routes" }}
+{{- $trial := $trialOff }}
+{{- if $rule.enabled }}
+{{- $sync := list "/api/shared/ai/manage/run/agent/start" "/api/shared/ai/manage/run/grounded/start" }}
+{{- $starts := list }}
+{{- $other := list }}
+{{- range $uri := $rule.value.uris }}
+{{- if has $uri $sync }}{{ $starts = append $starts $uri }}{{ else }}{{ $other = append $other $uri }}{{ end }}
+{{- end }}
+{{- if $starts }}
+{{- $value := deepCopy $rule.value }}
+{{- $_ := set $rule.value "uris" $other }}
+{{- $_ := set $value "uris" $starts }}
+{{- $_ := set $value "methods" (list "POST") }}
+{{- $_ := set $value.upstream "retries" 0 }}
+{{- $_ := set $value.upstream "timeout" (dict "connect" 5 "send" 60 "read" 120) }}
+{{- $trial = dict "id" $trialOff.id "enabled" true "resource" "routes" "value" $value }}
+{{- end }}
+{{- end }}
+{{- $apply = append $apply $trial }}
+{{- $remove = append $remove $trialOff }}
 {{- end }}
 {{- $apply = append $apply $rule }}
 {{- $remove = append $remove $disabled }}

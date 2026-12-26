@@ -30,7 +30,7 @@ var File_shared_ai_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fshared/ai/v1/auto_service.proto\x12\rapi.shared.ai\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fshared/ai/v1/auto_message.proto2\xae\\\n" +
+	"\x1fshared/ai/v1/auto_service.proto\x12\rapi.shared.ai\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fshared/ai/v1/auto_message.proto2\xa4]\n" +
 	"\x0eSharedAiManage\x12[\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/shared/ai/manage/health\x12\x83\x01\n" +
 	"\fRestoreAgent\x12\".api.shared.ai.RestoreAgentRequest\x1a\x1f.api.shared.ai.AgentDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/ai/manage/agent/restore\x12z\n" +
@@ -44,7 +44,8 @@ const file_shared_ai_v1_auto_service_proto_rawDesc = "" +
 	"\x15DeprecateAgentVersion\x12%.api.shared.ai.OneAgentVersionRequest\x1a\x1f.api.shared.ai.AgentDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/ai/manage/agent/deprecateVersion\x12\x9b\x01\n" +
 	"\x14ActivateAgentVersion\x12*.api.shared.ai.ActivateAgentVersionRequest\x1a\x1f.api.shared.ai.AgentDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/ai/manage/agent/activateVersion\x12\x96\x01\n" +
 	"\x12DetailAgentVersion\x12%.api.shared.ai.OneAgentVersionRequest\x1a&.api.shared.ai.AgentVersionDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/ai/manage/agentVersion/detail\x12\x94\x01\n" +
-	"\x10ListAgentVersion\x12&.api.shared.ai.ListAgentVersionRequest\x1a$.api.shared.ai.AgentVersionListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/ai/manage/agentVersion/list\x12\x97\x01\n" +
+	"\x10ListAgentVersion\x12&.api.shared.ai.ListAgentVersionRequest\x1a$.api.shared.ai.AgentVersionListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/ai/manage/agentVersion/list\x12t\n" +
+	"\x18EditAgentVersionMetadata\x12..api.shared.ai.EditAgentVersionMetadataRequest\x1a&.api.shared.ai.AgentVersionDetailReply\"\x00\x12\x97\x01\n" +
 	"\x11RestoreAiWorkflow\x12'.api.shared.ai.RestoreAiWorkflowRequest\x1a$.api.shared.ai.AiWorkflowDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/ai/manage/aiWorkflow/restore\x12\x8e\x01\n" +
 	"\x10DetailAiWorkflow\x12#.api.shared.ai.OneAiWorkflowRequest\x1a$.api.shared.ai.AiWorkflowDetailReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/shared/ai/manage/aiWorkflow/detail\x12~\n" +
 	"\rDelAiWorkflow\x12%.api.shared.ai.MultiAiWorkflowRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/ai/manage/aiWorkflow/del\x12\x8c\x01\n" +
@@ -128,84 +129,85 @@ var file_shared_ai_v1_auto_service_proto_goTypes = []any{
 	(*OneAgentVersionRequest)(nil),           // 9: api.shared.ai.OneAgentVersionRequest
 	(*ActivateAgentVersionRequest)(nil),      // 10: api.shared.ai.ActivateAgentVersionRequest
 	(*ListAgentVersionRequest)(nil),          // 11: api.shared.ai.ListAgentVersionRequest
-	(*RestoreAiWorkflowRequest)(nil),         // 12: api.shared.ai.RestoreAiWorkflowRequest
-	(*OneAiWorkflowRequest)(nil),             // 13: api.shared.ai.OneAiWorkflowRequest
-	(*MultiAiWorkflowRequest)(nil),           // 14: api.shared.ai.MultiAiWorkflowRequest
-	(*ListAiWorkflowRequest)(nil),            // 15: api.shared.ai.ListAiWorkflowRequest
-	(*AddAiWorkflowRequest)(nil),             // 16: api.shared.ai.AddAiWorkflowRequest
-	(*AddAiWorkflowDraftRequest)(nil),        // 17: api.shared.ai.AddAiWorkflowDraftRequest
-	(*EditAiWorkflowDraftRequest)(nil),       // 18: api.shared.ai.EditAiWorkflowDraftRequest
-	(*PublishAiWorkflowDraftRequest)(nil),    // 19: api.shared.ai.PublishAiWorkflowDraftRequest
-	(*DelAiWorkflowDraftRequest)(nil),        // 20: api.shared.ai.DelAiWorkflowDraftRequest
-	(*OneAiWorkflowVersionRequest)(nil),      // 21: api.shared.ai.OneAiWorkflowVersionRequest
-	(*ActivateAiWorkflowVersionRequest)(nil), // 22: api.shared.ai.ActivateAiWorkflowVersionRequest
-	(*ListAiWorkflowVersionRequest)(nil),     // 23: api.shared.ai.ListAiWorkflowVersionRequest
-	(*RestoreDigitalHumanRequest)(nil),       // 24: api.shared.ai.RestoreDigitalHumanRequest
-	(*AddDigitalHumanRequest)(nil),           // 25: api.shared.ai.AddDigitalHumanRequest
-	(*EditDigitalHumanRequest)(nil),          // 26: api.shared.ai.EditDigitalHumanRequest
-	(*OneDigitalHumanRequest)(nil),           // 27: api.shared.ai.OneDigitalHumanRequest
-	(*MultiDigitalHumanRequest)(nil),         // 28: api.shared.ai.MultiDigitalHumanRequest
-	(*ListDigitalHumanRequest)(nil),          // 29: api.shared.ai.ListDigitalHumanRequest
-	(*OneOntologyAgentBindingRequest)(nil),   // 30: api.shared.ai.OneOntologyAgentBindingRequest
-	(*MultiOntologyAgentBindingRequest)(nil), // 31: api.shared.ai.MultiOntologyAgentBindingRequest
-	(*RestoreProviderRequest)(nil),           // 32: api.shared.ai.RestoreProviderRequest
-	(*OneProviderRequest)(nil),               // 33: api.shared.ai.OneProviderRequest
-	(*MultiProviderRequest)(nil),             // 34: api.shared.ai.MultiProviderRequest
-	(*AddProviderRequest)(nil),               // 35: api.shared.ai.AddProviderRequest
-	(*AddProviderDraftRequest)(nil),          // 36: api.shared.ai.AddProviderDraftRequest
-	(*EditProviderDraftRequest)(nil),         // 37: api.shared.ai.EditProviderDraftRequest
-	(*PublishProviderDraftRequest)(nil),      // 38: api.shared.ai.PublishProviderDraftRequest
-	(*DelProviderDraftRequest)(nil),          // 39: api.shared.ai.DelProviderDraftRequest
-	(*OneProviderVersionRequest)(nil),        // 40: api.shared.ai.OneProviderVersionRequest
-	(*ActivateProviderVersionRequest)(nil),   // 41: api.shared.ai.ActivateProviderVersionRequest
-	(*ListProviderVersionRequest)(nil),       // 42: api.shared.ai.ListProviderVersionRequest
-	(*RestoreSkillRequest)(nil),              // 43: api.shared.ai.RestoreSkillRequest
-	(*OneSkillRequest)(nil),                  // 44: api.shared.ai.OneSkillRequest
-	(*MultiSkillRequest)(nil),                // 45: api.shared.ai.MultiSkillRequest
-	(*ListSkillRequest)(nil),                 // 46: api.shared.ai.ListSkillRequest
-	(*AddSkillRequest)(nil),                  // 47: api.shared.ai.AddSkillRequest
-	(*AddSkillDraftRequest)(nil),             // 48: api.shared.ai.AddSkillDraftRequest
-	(*EditSkillDraftRequest)(nil),            // 49: api.shared.ai.EditSkillDraftRequest
-	(*PublishSkillDraftRequest)(nil),         // 50: api.shared.ai.PublishSkillDraftRequest
-	(*DelSkillDraftRequest)(nil),             // 51: api.shared.ai.DelSkillDraftRequest
-	(*OneSkillVersionRequest)(nil),           // 52: api.shared.ai.OneSkillVersionRequest
-	(*ActivateSkillVersionRequest)(nil),      // 53: api.shared.ai.ActivateSkillVersionRequest
-	(*ListSkillVersionRequest)(nil),          // 54: api.shared.ai.ListSkillVersionRequest
-	(*RestoreSpeechConfigRequest)(nil),       // 55: api.shared.ai.RestoreSpeechConfigRequest
-	(*AddSpeechConfigRequest)(nil),           // 56: api.shared.ai.AddSpeechConfigRequest
-	(*EditSpeechConfigRequest)(nil),          // 57: api.shared.ai.EditSpeechConfigRequest
-	(*OneSpeechConfigRequest)(nil),           // 58: api.shared.ai.OneSpeechConfigRequest
-	(*MultiSpeechConfigRequest)(nil),         // 59: api.shared.ai.MultiSpeechConfigRequest
-	(*ListSpeechConfigRequest)(nil),          // 60: api.shared.ai.ListSpeechConfigRequest
-	(*RestoreVoiceToneRequest)(nil),          // 61: api.shared.ai.RestoreVoiceToneRequest
-	(*AddVoiceToneRequest)(nil),              // 62: api.shared.ai.AddVoiceToneRequest
-	(*EditVoiceToneRequest)(nil),             // 63: api.shared.ai.EditVoiceToneRequest
-	(*OneVoiceToneRequest)(nil),              // 64: api.shared.ai.OneVoiceToneRequest
-	(*MultiVoiceToneRequest)(nil),            // 65: api.shared.ai.MultiVoiceToneRequest
-	(*ListVoiceToneRequest)(nil),             // 66: api.shared.ai.ListVoiceToneRequest
-	(*v1.Bool)(nil),                          // 67: api.apicommon.Bool
-	(*AgentDetailReply)(nil),                 // 68: api.shared.ai.AgentDetailReply
-	(*v1.BigNum)(nil),                        // 69: api.apicommon.BigNum
-	(*AgentVersionDetailReply)(nil),          // 70: api.shared.ai.AgentVersionDetailReply
-	(*AgentVersionListReply)(nil),            // 71: api.shared.ai.AgentVersionListReply
-	(*AiWorkflowDetailReply)(nil),            // 72: api.shared.ai.AiWorkflowDetailReply
-	(*AiWorkflowListReply)(nil),              // 73: api.shared.ai.AiWorkflowListReply
-	(*AiWorkflowVersionDetailReply)(nil),     // 74: api.shared.ai.AiWorkflowVersionDetailReply
-	(*AiWorkflowVersionListReply)(nil),       // 75: api.shared.ai.AiWorkflowVersionListReply
-	(*DigitalHumanDetailReply)(nil),          // 76: api.shared.ai.DigitalHumanDetailReply
-	(*DigitalHumanListReply)(nil),            // 77: api.shared.ai.DigitalHumanListReply
-	(*OntologyAgentBindingDetailReply)(nil),  // 78: api.shared.ai.OntologyAgentBindingDetailReply
-	(*ProviderDetailReply)(nil),              // 79: api.shared.ai.ProviderDetailReply
-	(*ProviderVersionDetailReply)(nil),       // 80: api.shared.ai.ProviderVersionDetailReply
-	(*ProviderVersionListReply)(nil),         // 81: api.shared.ai.ProviderVersionListReply
-	(*SkillDetailReply)(nil),                 // 82: api.shared.ai.SkillDetailReply
-	(*SkillListReply)(nil),                   // 83: api.shared.ai.SkillListReply
-	(*SkillVersionDetailReply)(nil),          // 84: api.shared.ai.SkillVersionDetailReply
-	(*SkillVersionListReply)(nil),            // 85: api.shared.ai.SkillVersionListReply
-	(*SpeechConfigDetailReply)(nil),          // 86: api.shared.ai.SpeechConfigDetailReply
-	(*SpeechConfigListReply)(nil),            // 87: api.shared.ai.SpeechConfigListReply
-	(*VoiceToneDetailReply)(nil),             // 88: api.shared.ai.VoiceToneDetailReply
-	(*VoiceToneListReply)(nil),               // 89: api.shared.ai.VoiceToneListReply
+	(*EditAgentVersionMetadataRequest)(nil),  // 12: api.shared.ai.EditAgentVersionMetadataRequest
+	(*RestoreAiWorkflowRequest)(nil),         // 13: api.shared.ai.RestoreAiWorkflowRequest
+	(*OneAiWorkflowRequest)(nil),             // 14: api.shared.ai.OneAiWorkflowRequest
+	(*MultiAiWorkflowRequest)(nil),           // 15: api.shared.ai.MultiAiWorkflowRequest
+	(*ListAiWorkflowRequest)(nil),            // 16: api.shared.ai.ListAiWorkflowRequest
+	(*AddAiWorkflowRequest)(nil),             // 17: api.shared.ai.AddAiWorkflowRequest
+	(*AddAiWorkflowDraftRequest)(nil),        // 18: api.shared.ai.AddAiWorkflowDraftRequest
+	(*EditAiWorkflowDraftRequest)(nil),       // 19: api.shared.ai.EditAiWorkflowDraftRequest
+	(*PublishAiWorkflowDraftRequest)(nil),    // 20: api.shared.ai.PublishAiWorkflowDraftRequest
+	(*DelAiWorkflowDraftRequest)(nil),        // 21: api.shared.ai.DelAiWorkflowDraftRequest
+	(*OneAiWorkflowVersionRequest)(nil),      // 22: api.shared.ai.OneAiWorkflowVersionRequest
+	(*ActivateAiWorkflowVersionRequest)(nil), // 23: api.shared.ai.ActivateAiWorkflowVersionRequest
+	(*ListAiWorkflowVersionRequest)(nil),     // 24: api.shared.ai.ListAiWorkflowVersionRequest
+	(*RestoreDigitalHumanRequest)(nil),       // 25: api.shared.ai.RestoreDigitalHumanRequest
+	(*AddDigitalHumanRequest)(nil),           // 26: api.shared.ai.AddDigitalHumanRequest
+	(*EditDigitalHumanRequest)(nil),          // 27: api.shared.ai.EditDigitalHumanRequest
+	(*OneDigitalHumanRequest)(nil),           // 28: api.shared.ai.OneDigitalHumanRequest
+	(*MultiDigitalHumanRequest)(nil),         // 29: api.shared.ai.MultiDigitalHumanRequest
+	(*ListDigitalHumanRequest)(nil),          // 30: api.shared.ai.ListDigitalHumanRequest
+	(*OneOntologyAgentBindingRequest)(nil),   // 31: api.shared.ai.OneOntologyAgentBindingRequest
+	(*MultiOntologyAgentBindingRequest)(nil), // 32: api.shared.ai.MultiOntologyAgentBindingRequest
+	(*RestoreProviderRequest)(nil),           // 33: api.shared.ai.RestoreProviderRequest
+	(*OneProviderRequest)(nil),               // 34: api.shared.ai.OneProviderRequest
+	(*MultiProviderRequest)(nil),             // 35: api.shared.ai.MultiProviderRequest
+	(*AddProviderRequest)(nil),               // 36: api.shared.ai.AddProviderRequest
+	(*AddProviderDraftRequest)(nil),          // 37: api.shared.ai.AddProviderDraftRequest
+	(*EditProviderDraftRequest)(nil),         // 38: api.shared.ai.EditProviderDraftRequest
+	(*PublishProviderDraftRequest)(nil),      // 39: api.shared.ai.PublishProviderDraftRequest
+	(*DelProviderDraftRequest)(nil),          // 40: api.shared.ai.DelProviderDraftRequest
+	(*OneProviderVersionRequest)(nil),        // 41: api.shared.ai.OneProviderVersionRequest
+	(*ActivateProviderVersionRequest)(nil),   // 42: api.shared.ai.ActivateProviderVersionRequest
+	(*ListProviderVersionRequest)(nil),       // 43: api.shared.ai.ListProviderVersionRequest
+	(*RestoreSkillRequest)(nil),              // 44: api.shared.ai.RestoreSkillRequest
+	(*OneSkillRequest)(nil),                  // 45: api.shared.ai.OneSkillRequest
+	(*MultiSkillRequest)(nil),                // 46: api.shared.ai.MultiSkillRequest
+	(*ListSkillRequest)(nil),                 // 47: api.shared.ai.ListSkillRequest
+	(*AddSkillRequest)(nil),                  // 48: api.shared.ai.AddSkillRequest
+	(*AddSkillDraftRequest)(nil),             // 49: api.shared.ai.AddSkillDraftRequest
+	(*EditSkillDraftRequest)(nil),            // 50: api.shared.ai.EditSkillDraftRequest
+	(*PublishSkillDraftRequest)(nil),         // 51: api.shared.ai.PublishSkillDraftRequest
+	(*DelSkillDraftRequest)(nil),             // 52: api.shared.ai.DelSkillDraftRequest
+	(*OneSkillVersionRequest)(nil),           // 53: api.shared.ai.OneSkillVersionRequest
+	(*ActivateSkillVersionRequest)(nil),      // 54: api.shared.ai.ActivateSkillVersionRequest
+	(*ListSkillVersionRequest)(nil),          // 55: api.shared.ai.ListSkillVersionRequest
+	(*RestoreSpeechConfigRequest)(nil),       // 56: api.shared.ai.RestoreSpeechConfigRequest
+	(*AddSpeechConfigRequest)(nil),           // 57: api.shared.ai.AddSpeechConfigRequest
+	(*EditSpeechConfigRequest)(nil),          // 58: api.shared.ai.EditSpeechConfigRequest
+	(*OneSpeechConfigRequest)(nil),           // 59: api.shared.ai.OneSpeechConfigRequest
+	(*MultiSpeechConfigRequest)(nil),         // 60: api.shared.ai.MultiSpeechConfigRequest
+	(*ListSpeechConfigRequest)(nil),          // 61: api.shared.ai.ListSpeechConfigRequest
+	(*RestoreVoiceToneRequest)(nil),          // 62: api.shared.ai.RestoreVoiceToneRequest
+	(*AddVoiceToneRequest)(nil),              // 63: api.shared.ai.AddVoiceToneRequest
+	(*EditVoiceToneRequest)(nil),             // 64: api.shared.ai.EditVoiceToneRequest
+	(*OneVoiceToneRequest)(nil),              // 65: api.shared.ai.OneVoiceToneRequest
+	(*MultiVoiceToneRequest)(nil),            // 66: api.shared.ai.MultiVoiceToneRequest
+	(*ListVoiceToneRequest)(nil),             // 67: api.shared.ai.ListVoiceToneRequest
+	(*v1.Bool)(nil),                          // 68: api.apicommon.Bool
+	(*AgentDetailReply)(nil),                 // 69: api.shared.ai.AgentDetailReply
+	(*v1.BigNum)(nil),                        // 70: api.apicommon.BigNum
+	(*AgentVersionDetailReply)(nil),          // 71: api.shared.ai.AgentVersionDetailReply
+	(*AgentVersionListReply)(nil),            // 72: api.shared.ai.AgentVersionListReply
+	(*AiWorkflowDetailReply)(nil),            // 73: api.shared.ai.AiWorkflowDetailReply
+	(*AiWorkflowListReply)(nil),              // 74: api.shared.ai.AiWorkflowListReply
+	(*AiWorkflowVersionDetailReply)(nil),     // 75: api.shared.ai.AiWorkflowVersionDetailReply
+	(*AiWorkflowVersionListReply)(nil),       // 76: api.shared.ai.AiWorkflowVersionListReply
+	(*DigitalHumanDetailReply)(nil),          // 77: api.shared.ai.DigitalHumanDetailReply
+	(*DigitalHumanListReply)(nil),            // 78: api.shared.ai.DigitalHumanListReply
+	(*OntologyAgentBindingDetailReply)(nil),  // 79: api.shared.ai.OntologyAgentBindingDetailReply
+	(*ProviderDetailReply)(nil),              // 80: api.shared.ai.ProviderDetailReply
+	(*ProviderVersionDetailReply)(nil),       // 81: api.shared.ai.ProviderVersionDetailReply
+	(*ProviderVersionListReply)(nil),         // 82: api.shared.ai.ProviderVersionListReply
+	(*SkillDetailReply)(nil),                 // 83: api.shared.ai.SkillDetailReply
+	(*SkillListReply)(nil),                   // 84: api.shared.ai.SkillListReply
+	(*SkillVersionDetailReply)(nil),          // 85: api.shared.ai.SkillVersionDetailReply
+	(*SkillVersionListReply)(nil),            // 86: api.shared.ai.SkillVersionListReply
+	(*SpeechConfigDetailReply)(nil),          // 87: api.shared.ai.SpeechConfigDetailReply
+	(*SpeechConfigListReply)(nil),            // 88: api.shared.ai.SpeechConfigListReply
+	(*VoiceToneDetailReply)(nil),             // 89: api.shared.ai.VoiceToneDetailReply
+	(*VoiceToneListReply)(nil),               // 90: api.shared.ai.VoiceToneListReply
 }
 var file_shared_ai_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.ai.SharedAiManage.Health:input_type -> google.protobuf.Empty
@@ -221,157 +223,159 @@ var file_shared_ai_v1_auto_service_proto_depIdxs = []int32{
 	10, // 10: api.shared.ai.SharedAiManage.ActivateAgentVersion:input_type -> api.shared.ai.ActivateAgentVersionRequest
 	9,  // 11: api.shared.ai.SharedAiManage.DetailAgentVersion:input_type -> api.shared.ai.OneAgentVersionRequest
 	11, // 12: api.shared.ai.SharedAiManage.ListAgentVersion:input_type -> api.shared.ai.ListAgentVersionRequest
-	12, // 13: api.shared.ai.SharedAiManage.RestoreAiWorkflow:input_type -> api.shared.ai.RestoreAiWorkflowRequest
-	13, // 14: api.shared.ai.SharedAiManage.DetailAiWorkflow:input_type -> api.shared.ai.OneAiWorkflowRequest
-	14, // 15: api.shared.ai.SharedAiManage.DelAiWorkflow:input_type -> api.shared.ai.MultiAiWorkflowRequest
-	15, // 16: api.shared.ai.SharedAiManage.ListAiWorkflow:input_type -> api.shared.ai.ListAiWorkflowRequest
-	14, // 17: api.shared.ai.SharedAiManage.EnableAiWorkflow:input_type -> api.shared.ai.MultiAiWorkflowRequest
-	14, // 18: api.shared.ai.SharedAiManage.DisableAiWorkflow:input_type -> api.shared.ai.MultiAiWorkflowRequest
-	16, // 19: api.shared.ai.SharedAiManage.AddAiWorkflow:input_type -> api.shared.ai.AddAiWorkflowRequest
-	17, // 20: api.shared.ai.SharedAiManage.AddAiWorkflowDraft:input_type -> api.shared.ai.AddAiWorkflowDraftRequest
-	18, // 21: api.shared.ai.SharedAiManage.EditAiWorkflowDraft:input_type -> api.shared.ai.EditAiWorkflowDraftRequest
-	19, // 22: api.shared.ai.SharedAiManage.PublishAiWorkflowDraft:input_type -> api.shared.ai.PublishAiWorkflowDraftRequest
-	20, // 23: api.shared.ai.SharedAiManage.DelAiWorkflowDraft:input_type -> api.shared.ai.DelAiWorkflowDraftRequest
-	21, // 24: api.shared.ai.SharedAiManage.DeprecateAiWorkflowVersion:input_type -> api.shared.ai.OneAiWorkflowVersionRequest
-	22, // 25: api.shared.ai.SharedAiManage.ActivateAiWorkflowVersion:input_type -> api.shared.ai.ActivateAiWorkflowVersionRequest
-	21, // 26: api.shared.ai.SharedAiManage.DetailAiWorkflowVersion:input_type -> api.shared.ai.OneAiWorkflowVersionRequest
-	23, // 27: api.shared.ai.SharedAiManage.ListAiWorkflowVersion:input_type -> api.shared.ai.ListAiWorkflowVersionRequest
-	24, // 28: api.shared.ai.SharedAiManage.RestoreDigitalHuman:input_type -> api.shared.ai.RestoreDigitalHumanRequest
-	25, // 29: api.shared.ai.SharedAiManage.AddDigitalHuman:input_type -> api.shared.ai.AddDigitalHumanRequest
-	26, // 30: api.shared.ai.SharedAiManage.EditDigitalHuman:input_type -> api.shared.ai.EditDigitalHumanRequest
-	27, // 31: api.shared.ai.SharedAiManage.DetailDigitalHuman:input_type -> api.shared.ai.OneDigitalHumanRequest
-	28, // 32: api.shared.ai.SharedAiManage.DelDigitalHuman:input_type -> api.shared.ai.MultiDigitalHumanRequest
-	29, // 33: api.shared.ai.SharedAiManage.ListDigitalHuman:input_type -> api.shared.ai.ListDigitalHumanRequest
-	28, // 34: api.shared.ai.SharedAiManage.EnableDigitalHuman:input_type -> api.shared.ai.MultiDigitalHumanRequest
-	28, // 35: api.shared.ai.SharedAiManage.DisableDigitalHuman:input_type -> api.shared.ai.MultiDigitalHumanRequest
-	30, // 36: api.shared.ai.SharedAiManage.DetailOntologyAgentBinding:input_type -> api.shared.ai.OneOntologyAgentBindingRequest
-	31, // 37: api.shared.ai.SharedAiManage.DelOntologyAgentBinding:input_type -> api.shared.ai.MultiOntologyAgentBindingRequest
-	31, // 38: api.shared.ai.SharedAiManage.EnableOntologyAgentBinding:input_type -> api.shared.ai.MultiOntologyAgentBindingRequest
-	31, // 39: api.shared.ai.SharedAiManage.DisableOntologyAgentBinding:input_type -> api.shared.ai.MultiOntologyAgentBindingRequest
-	32, // 40: api.shared.ai.SharedAiManage.RestoreProvider:input_type -> api.shared.ai.RestoreProviderRequest
-	33, // 41: api.shared.ai.SharedAiManage.DetailProvider:input_type -> api.shared.ai.OneProviderRequest
-	34, // 42: api.shared.ai.SharedAiManage.DelProvider:input_type -> api.shared.ai.MultiProviderRequest
-	35, // 43: api.shared.ai.SharedAiManage.AddProvider:input_type -> api.shared.ai.AddProviderRequest
-	36, // 44: api.shared.ai.SharedAiManage.AddProviderDraft:input_type -> api.shared.ai.AddProviderDraftRequest
-	37, // 45: api.shared.ai.SharedAiManage.EditProviderDraft:input_type -> api.shared.ai.EditProviderDraftRequest
-	38, // 46: api.shared.ai.SharedAiManage.PublishProviderDraft:input_type -> api.shared.ai.PublishProviderDraftRequest
-	39, // 47: api.shared.ai.SharedAiManage.DelProviderDraft:input_type -> api.shared.ai.DelProviderDraftRequest
-	40, // 48: api.shared.ai.SharedAiManage.DeprecateProviderVersion:input_type -> api.shared.ai.OneProviderVersionRequest
-	41, // 49: api.shared.ai.SharedAiManage.ActivateProviderVersion:input_type -> api.shared.ai.ActivateProviderVersionRequest
-	40, // 50: api.shared.ai.SharedAiManage.DetailProviderVersion:input_type -> api.shared.ai.OneProviderVersionRequest
-	42, // 51: api.shared.ai.SharedAiManage.ListProviderVersion:input_type -> api.shared.ai.ListProviderVersionRequest
-	43, // 52: api.shared.ai.SharedAiManage.RestoreSkill:input_type -> api.shared.ai.RestoreSkillRequest
-	44, // 53: api.shared.ai.SharedAiManage.DetailSkill:input_type -> api.shared.ai.OneSkillRequest
-	45, // 54: api.shared.ai.SharedAiManage.DelSkill:input_type -> api.shared.ai.MultiSkillRequest
-	46, // 55: api.shared.ai.SharedAiManage.ListSkill:input_type -> api.shared.ai.ListSkillRequest
-	45, // 56: api.shared.ai.SharedAiManage.EnableSkill:input_type -> api.shared.ai.MultiSkillRequest
-	45, // 57: api.shared.ai.SharedAiManage.DisableSkill:input_type -> api.shared.ai.MultiSkillRequest
-	47, // 58: api.shared.ai.SharedAiManage.AddSkill:input_type -> api.shared.ai.AddSkillRequest
-	48, // 59: api.shared.ai.SharedAiManage.AddSkillDraft:input_type -> api.shared.ai.AddSkillDraftRequest
-	49, // 60: api.shared.ai.SharedAiManage.EditSkillDraft:input_type -> api.shared.ai.EditSkillDraftRequest
-	50, // 61: api.shared.ai.SharedAiManage.PublishSkillDraft:input_type -> api.shared.ai.PublishSkillDraftRequest
-	51, // 62: api.shared.ai.SharedAiManage.DelSkillDraft:input_type -> api.shared.ai.DelSkillDraftRequest
-	52, // 63: api.shared.ai.SharedAiManage.DeprecateSkillVersion:input_type -> api.shared.ai.OneSkillVersionRequest
-	53, // 64: api.shared.ai.SharedAiManage.ActivateSkillVersion:input_type -> api.shared.ai.ActivateSkillVersionRequest
-	52, // 65: api.shared.ai.SharedAiManage.DetailSkillVersion:input_type -> api.shared.ai.OneSkillVersionRequest
-	54, // 66: api.shared.ai.SharedAiManage.ListSkillVersion:input_type -> api.shared.ai.ListSkillVersionRequest
-	55, // 67: api.shared.ai.SharedAiManage.RestoreSpeechConfig:input_type -> api.shared.ai.RestoreSpeechConfigRequest
-	56, // 68: api.shared.ai.SharedAiManage.AddSpeechConfig:input_type -> api.shared.ai.AddSpeechConfigRequest
-	57, // 69: api.shared.ai.SharedAiManage.EditSpeechConfig:input_type -> api.shared.ai.EditSpeechConfigRequest
-	58, // 70: api.shared.ai.SharedAiManage.DetailSpeechConfig:input_type -> api.shared.ai.OneSpeechConfigRequest
-	59, // 71: api.shared.ai.SharedAiManage.DelSpeechConfig:input_type -> api.shared.ai.MultiSpeechConfigRequest
-	60, // 72: api.shared.ai.SharedAiManage.ListSpeechConfig:input_type -> api.shared.ai.ListSpeechConfigRequest
-	61, // 73: api.shared.ai.SharedAiManage.RestoreVoiceTone:input_type -> api.shared.ai.RestoreVoiceToneRequest
-	62, // 74: api.shared.ai.SharedAiManage.AddVoiceTone:input_type -> api.shared.ai.AddVoiceToneRequest
-	63, // 75: api.shared.ai.SharedAiManage.EditVoiceTone:input_type -> api.shared.ai.EditVoiceToneRequest
-	64, // 76: api.shared.ai.SharedAiManage.DetailVoiceTone:input_type -> api.shared.ai.OneVoiceToneRequest
-	65, // 77: api.shared.ai.SharedAiManage.DelVoiceTone:input_type -> api.shared.ai.MultiVoiceToneRequest
-	66, // 78: api.shared.ai.SharedAiManage.ListVoiceTone:input_type -> api.shared.ai.ListVoiceToneRequest
-	65, // 79: api.shared.ai.SharedAiManage.EnableVoiceTone:input_type -> api.shared.ai.MultiVoiceToneRequest
-	65, // 80: api.shared.ai.SharedAiManage.DisableVoiceTone:input_type -> api.shared.ai.MultiVoiceToneRequest
-	67, // 81: api.shared.ai.SharedAiManage.Health:output_type -> api.apicommon.Bool
-	68, // 82: api.shared.ai.SharedAiManage.RestoreAgent:output_type -> api.shared.ai.AgentDetailReply
-	68, // 83: api.shared.ai.SharedAiManage.DetailAgent:output_type -> api.shared.ai.AgentDetailReply
-	69, // 84: api.shared.ai.SharedAiManage.DelAgent:output_type -> api.apicommon.BigNum
-	68, // 85: api.shared.ai.SharedAiManage.AddAgent:output_type -> api.shared.ai.AgentDetailReply
-	68, // 86: api.shared.ai.SharedAiManage.AddAgentDraft:output_type -> api.shared.ai.AgentDetailReply
-	68, // 87: api.shared.ai.SharedAiManage.EditAgentDraft:output_type -> api.shared.ai.AgentDetailReply
-	68, // 88: api.shared.ai.SharedAiManage.PublishAgentDraft:output_type -> api.shared.ai.AgentDetailReply
-	68, // 89: api.shared.ai.SharedAiManage.DelAgentDraft:output_type -> api.shared.ai.AgentDetailReply
-	68, // 90: api.shared.ai.SharedAiManage.DeprecateAgentVersion:output_type -> api.shared.ai.AgentDetailReply
-	68, // 91: api.shared.ai.SharedAiManage.ActivateAgentVersion:output_type -> api.shared.ai.AgentDetailReply
-	70, // 92: api.shared.ai.SharedAiManage.DetailAgentVersion:output_type -> api.shared.ai.AgentVersionDetailReply
-	71, // 93: api.shared.ai.SharedAiManage.ListAgentVersion:output_type -> api.shared.ai.AgentVersionListReply
-	72, // 94: api.shared.ai.SharedAiManage.RestoreAiWorkflow:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 95: api.shared.ai.SharedAiManage.DetailAiWorkflow:output_type -> api.shared.ai.AiWorkflowDetailReply
-	69, // 96: api.shared.ai.SharedAiManage.DelAiWorkflow:output_type -> api.apicommon.BigNum
-	73, // 97: api.shared.ai.SharedAiManage.ListAiWorkflow:output_type -> api.shared.ai.AiWorkflowListReply
-	69, // 98: api.shared.ai.SharedAiManage.EnableAiWorkflow:output_type -> api.apicommon.BigNum
-	69, // 99: api.shared.ai.SharedAiManage.DisableAiWorkflow:output_type -> api.apicommon.BigNum
-	72, // 100: api.shared.ai.SharedAiManage.AddAiWorkflow:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 101: api.shared.ai.SharedAiManage.AddAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 102: api.shared.ai.SharedAiManage.EditAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 103: api.shared.ai.SharedAiManage.PublishAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 104: api.shared.ai.SharedAiManage.DelAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 105: api.shared.ai.SharedAiManage.DeprecateAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowDetailReply
-	72, // 106: api.shared.ai.SharedAiManage.ActivateAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowDetailReply
-	74, // 107: api.shared.ai.SharedAiManage.DetailAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowVersionDetailReply
-	75, // 108: api.shared.ai.SharedAiManage.ListAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowVersionListReply
-	76, // 109: api.shared.ai.SharedAiManage.RestoreDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
-	76, // 110: api.shared.ai.SharedAiManage.AddDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
-	76, // 111: api.shared.ai.SharedAiManage.EditDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
-	76, // 112: api.shared.ai.SharedAiManage.DetailDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
-	69, // 113: api.shared.ai.SharedAiManage.DelDigitalHuman:output_type -> api.apicommon.BigNum
-	77, // 114: api.shared.ai.SharedAiManage.ListDigitalHuman:output_type -> api.shared.ai.DigitalHumanListReply
-	69, // 115: api.shared.ai.SharedAiManage.EnableDigitalHuman:output_type -> api.apicommon.BigNum
-	69, // 116: api.shared.ai.SharedAiManage.DisableDigitalHuman:output_type -> api.apicommon.BigNum
-	78, // 117: api.shared.ai.SharedAiManage.DetailOntologyAgentBinding:output_type -> api.shared.ai.OntologyAgentBindingDetailReply
-	69, // 118: api.shared.ai.SharedAiManage.DelOntologyAgentBinding:output_type -> api.apicommon.BigNum
-	69, // 119: api.shared.ai.SharedAiManage.EnableOntologyAgentBinding:output_type -> api.apicommon.BigNum
-	69, // 120: api.shared.ai.SharedAiManage.DisableOntologyAgentBinding:output_type -> api.apicommon.BigNum
-	79, // 121: api.shared.ai.SharedAiManage.RestoreProvider:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 122: api.shared.ai.SharedAiManage.DetailProvider:output_type -> api.shared.ai.ProviderDetailReply
-	69, // 123: api.shared.ai.SharedAiManage.DelProvider:output_type -> api.apicommon.BigNum
-	79, // 124: api.shared.ai.SharedAiManage.AddProvider:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 125: api.shared.ai.SharedAiManage.AddProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 126: api.shared.ai.SharedAiManage.EditProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 127: api.shared.ai.SharedAiManage.PublishProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 128: api.shared.ai.SharedAiManage.DelProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 129: api.shared.ai.SharedAiManage.DeprecateProviderVersion:output_type -> api.shared.ai.ProviderDetailReply
-	79, // 130: api.shared.ai.SharedAiManage.ActivateProviderVersion:output_type -> api.shared.ai.ProviderDetailReply
-	80, // 131: api.shared.ai.SharedAiManage.DetailProviderVersion:output_type -> api.shared.ai.ProviderVersionDetailReply
-	81, // 132: api.shared.ai.SharedAiManage.ListProviderVersion:output_type -> api.shared.ai.ProviderVersionListReply
-	82, // 133: api.shared.ai.SharedAiManage.RestoreSkill:output_type -> api.shared.ai.SkillDetailReply
-	82, // 134: api.shared.ai.SharedAiManage.DetailSkill:output_type -> api.shared.ai.SkillDetailReply
-	69, // 135: api.shared.ai.SharedAiManage.DelSkill:output_type -> api.apicommon.BigNum
-	83, // 136: api.shared.ai.SharedAiManage.ListSkill:output_type -> api.shared.ai.SkillListReply
-	69, // 137: api.shared.ai.SharedAiManage.EnableSkill:output_type -> api.apicommon.BigNum
-	69, // 138: api.shared.ai.SharedAiManage.DisableSkill:output_type -> api.apicommon.BigNum
-	82, // 139: api.shared.ai.SharedAiManage.AddSkill:output_type -> api.shared.ai.SkillDetailReply
-	82, // 140: api.shared.ai.SharedAiManage.AddSkillDraft:output_type -> api.shared.ai.SkillDetailReply
-	82, // 141: api.shared.ai.SharedAiManage.EditSkillDraft:output_type -> api.shared.ai.SkillDetailReply
-	82, // 142: api.shared.ai.SharedAiManage.PublishSkillDraft:output_type -> api.shared.ai.SkillDetailReply
-	82, // 143: api.shared.ai.SharedAiManage.DelSkillDraft:output_type -> api.shared.ai.SkillDetailReply
-	82, // 144: api.shared.ai.SharedAiManage.DeprecateSkillVersion:output_type -> api.shared.ai.SkillDetailReply
-	82, // 145: api.shared.ai.SharedAiManage.ActivateSkillVersion:output_type -> api.shared.ai.SkillDetailReply
-	84, // 146: api.shared.ai.SharedAiManage.DetailSkillVersion:output_type -> api.shared.ai.SkillVersionDetailReply
-	85, // 147: api.shared.ai.SharedAiManage.ListSkillVersion:output_type -> api.shared.ai.SkillVersionListReply
-	86, // 148: api.shared.ai.SharedAiManage.RestoreSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
-	86, // 149: api.shared.ai.SharedAiManage.AddSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
-	86, // 150: api.shared.ai.SharedAiManage.EditSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
-	86, // 151: api.shared.ai.SharedAiManage.DetailSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
-	69, // 152: api.shared.ai.SharedAiManage.DelSpeechConfig:output_type -> api.apicommon.BigNum
-	87, // 153: api.shared.ai.SharedAiManage.ListSpeechConfig:output_type -> api.shared.ai.SpeechConfigListReply
-	88, // 154: api.shared.ai.SharedAiManage.RestoreVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
-	88, // 155: api.shared.ai.SharedAiManage.AddVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
-	88, // 156: api.shared.ai.SharedAiManage.EditVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
-	88, // 157: api.shared.ai.SharedAiManage.DetailVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
-	69, // 158: api.shared.ai.SharedAiManage.DelVoiceTone:output_type -> api.apicommon.BigNum
-	89, // 159: api.shared.ai.SharedAiManage.ListVoiceTone:output_type -> api.shared.ai.VoiceToneListReply
-	69, // 160: api.shared.ai.SharedAiManage.EnableVoiceTone:output_type -> api.apicommon.BigNum
-	69, // 161: api.shared.ai.SharedAiManage.DisableVoiceTone:output_type -> api.apicommon.BigNum
-	81, // [81:162] is the sub-list for method output_type
-	0,  // [0:81] is the sub-list for method input_type
+	12, // 13: api.shared.ai.SharedAiManage.EditAgentVersionMetadata:input_type -> api.shared.ai.EditAgentVersionMetadataRequest
+	13, // 14: api.shared.ai.SharedAiManage.RestoreAiWorkflow:input_type -> api.shared.ai.RestoreAiWorkflowRequest
+	14, // 15: api.shared.ai.SharedAiManage.DetailAiWorkflow:input_type -> api.shared.ai.OneAiWorkflowRequest
+	15, // 16: api.shared.ai.SharedAiManage.DelAiWorkflow:input_type -> api.shared.ai.MultiAiWorkflowRequest
+	16, // 17: api.shared.ai.SharedAiManage.ListAiWorkflow:input_type -> api.shared.ai.ListAiWorkflowRequest
+	15, // 18: api.shared.ai.SharedAiManage.EnableAiWorkflow:input_type -> api.shared.ai.MultiAiWorkflowRequest
+	15, // 19: api.shared.ai.SharedAiManage.DisableAiWorkflow:input_type -> api.shared.ai.MultiAiWorkflowRequest
+	17, // 20: api.shared.ai.SharedAiManage.AddAiWorkflow:input_type -> api.shared.ai.AddAiWorkflowRequest
+	18, // 21: api.shared.ai.SharedAiManage.AddAiWorkflowDraft:input_type -> api.shared.ai.AddAiWorkflowDraftRequest
+	19, // 22: api.shared.ai.SharedAiManage.EditAiWorkflowDraft:input_type -> api.shared.ai.EditAiWorkflowDraftRequest
+	20, // 23: api.shared.ai.SharedAiManage.PublishAiWorkflowDraft:input_type -> api.shared.ai.PublishAiWorkflowDraftRequest
+	21, // 24: api.shared.ai.SharedAiManage.DelAiWorkflowDraft:input_type -> api.shared.ai.DelAiWorkflowDraftRequest
+	22, // 25: api.shared.ai.SharedAiManage.DeprecateAiWorkflowVersion:input_type -> api.shared.ai.OneAiWorkflowVersionRequest
+	23, // 26: api.shared.ai.SharedAiManage.ActivateAiWorkflowVersion:input_type -> api.shared.ai.ActivateAiWorkflowVersionRequest
+	22, // 27: api.shared.ai.SharedAiManage.DetailAiWorkflowVersion:input_type -> api.shared.ai.OneAiWorkflowVersionRequest
+	24, // 28: api.shared.ai.SharedAiManage.ListAiWorkflowVersion:input_type -> api.shared.ai.ListAiWorkflowVersionRequest
+	25, // 29: api.shared.ai.SharedAiManage.RestoreDigitalHuman:input_type -> api.shared.ai.RestoreDigitalHumanRequest
+	26, // 30: api.shared.ai.SharedAiManage.AddDigitalHuman:input_type -> api.shared.ai.AddDigitalHumanRequest
+	27, // 31: api.shared.ai.SharedAiManage.EditDigitalHuman:input_type -> api.shared.ai.EditDigitalHumanRequest
+	28, // 32: api.shared.ai.SharedAiManage.DetailDigitalHuman:input_type -> api.shared.ai.OneDigitalHumanRequest
+	29, // 33: api.shared.ai.SharedAiManage.DelDigitalHuman:input_type -> api.shared.ai.MultiDigitalHumanRequest
+	30, // 34: api.shared.ai.SharedAiManage.ListDigitalHuman:input_type -> api.shared.ai.ListDigitalHumanRequest
+	29, // 35: api.shared.ai.SharedAiManage.EnableDigitalHuman:input_type -> api.shared.ai.MultiDigitalHumanRequest
+	29, // 36: api.shared.ai.SharedAiManage.DisableDigitalHuman:input_type -> api.shared.ai.MultiDigitalHumanRequest
+	31, // 37: api.shared.ai.SharedAiManage.DetailOntologyAgentBinding:input_type -> api.shared.ai.OneOntologyAgentBindingRequest
+	32, // 38: api.shared.ai.SharedAiManage.DelOntologyAgentBinding:input_type -> api.shared.ai.MultiOntologyAgentBindingRequest
+	32, // 39: api.shared.ai.SharedAiManage.EnableOntologyAgentBinding:input_type -> api.shared.ai.MultiOntologyAgentBindingRequest
+	32, // 40: api.shared.ai.SharedAiManage.DisableOntologyAgentBinding:input_type -> api.shared.ai.MultiOntologyAgentBindingRequest
+	33, // 41: api.shared.ai.SharedAiManage.RestoreProvider:input_type -> api.shared.ai.RestoreProviderRequest
+	34, // 42: api.shared.ai.SharedAiManage.DetailProvider:input_type -> api.shared.ai.OneProviderRequest
+	35, // 43: api.shared.ai.SharedAiManage.DelProvider:input_type -> api.shared.ai.MultiProviderRequest
+	36, // 44: api.shared.ai.SharedAiManage.AddProvider:input_type -> api.shared.ai.AddProviderRequest
+	37, // 45: api.shared.ai.SharedAiManage.AddProviderDraft:input_type -> api.shared.ai.AddProviderDraftRequest
+	38, // 46: api.shared.ai.SharedAiManage.EditProviderDraft:input_type -> api.shared.ai.EditProviderDraftRequest
+	39, // 47: api.shared.ai.SharedAiManage.PublishProviderDraft:input_type -> api.shared.ai.PublishProviderDraftRequest
+	40, // 48: api.shared.ai.SharedAiManage.DelProviderDraft:input_type -> api.shared.ai.DelProviderDraftRequest
+	41, // 49: api.shared.ai.SharedAiManage.DeprecateProviderVersion:input_type -> api.shared.ai.OneProviderVersionRequest
+	42, // 50: api.shared.ai.SharedAiManage.ActivateProviderVersion:input_type -> api.shared.ai.ActivateProviderVersionRequest
+	41, // 51: api.shared.ai.SharedAiManage.DetailProviderVersion:input_type -> api.shared.ai.OneProviderVersionRequest
+	43, // 52: api.shared.ai.SharedAiManage.ListProviderVersion:input_type -> api.shared.ai.ListProviderVersionRequest
+	44, // 53: api.shared.ai.SharedAiManage.RestoreSkill:input_type -> api.shared.ai.RestoreSkillRequest
+	45, // 54: api.shared.ai.SharedAiManage.DetailSkill:input_type -> api.shared.ai.OneSkillRequest
+	46, // 55: api.shared.ai.SharedAiManage.DelSkill:input_type -> api.shared.ai.MultiSkillRequest
+	47, // 56: api.shared.ai.SharedAiManage.ListSkill:input_type -> api.shared.ai.ListSkillRequest
+	46, // 57: api.shared.ai.SharedAiManage.EnableSkill:input_type -> api.shared.ai.MultiSkillRequest
+	46, // 58: api.shared.ai.SharedAiManage.DisableSkill:input_type -> api.shared.ai.MultiSkillRequest
+	48, // 59: api.shared.ai.SharedAiManage.AddSkill:input_type -> api.shared.ai.AddSkillRequest
+	49, // 60: api.shared.ai.SharedAiManage.AddSkillDraft:input_type -> api.shared.ai.AddSkillDraftRequest
+	50, // 61: api.shared.ai.SharedAiManage.EditSkillDraft:input_type -> api.shared.ai.EditSkillDraftRequest
+	51, // 62: api.shared.ai.SharedAiManage.PublishSkillDraft:input_type -> api.shared.ai.PublishSkillDraftRequest
+	52, // 63: api.shared.ai.SharedAiManage.DelSkillDraft:input_type -> api.shared.ai.DelSkillDraftRequest
+	53, // 64: api.shared.ai.SharedAiManage.DeprecateSkillVersion:input_type -> api.shared.ai.OneSkillVersionRequest
+	54, // 65: api.shared.ai.SharedAiManage.ActivateSkillVersion:input_type -> api.shared.ai.ActivateSkillVersionRequest
+	53, // 66: api.shared.ai.SharedAiManage.DetailSkillVersion:input_type -> api.shared.ai.OneSkillVersionRequest
+	55, // 67: api.shared.ai.SharedAiManage.ListSkillVersion:input_type -> api.shared.ai.ListSkillVersionRequest
+	56, // 68: api.shared.ai.SharedAiManage.RestoreSpeechConfig:input_type -> api.shared.ai.RestoreSpeechConfigRequest
+	57, // 69: api.shared.ai.SharedAiManage.AddSpeechConfig:input_type -> api.shared.ai.AddSpeechConfigRequest
+	58, // 70: api.shared.ai.SharedAiManage.EditSpeechConfig:input_type -> api.shared.ai.EditSpeechConfigRequest
+	59, // 71: api.shared.ai.SharedAiManage.DetailSpeechConfig:input_type -> api.shared.ai.OneSpeechConfigRequest
+	60, // 72: api.shared.ai.SharedAiManage.DelSpeechConfig:input_type -> api.shared.ai.MultiSpeechConfigRequest
+	61, // 73: api.shared.ai.SharedAiManage.ListSpeechConfig:input_type -> api.shared.ai.ListSpeechConfigRequest
+	62, // 74: api.shared.ai.SharedAiManage.RestoreVoiceTone:input_type -> api.shared.ai.RestoreVoiceToneRequest
+	63, // 75: api.shared.ai.SharedAiManage.AddVoiceTone:input_type -> api.shared.ai.AddVoiceToneRequest
+	64, // 76: api.shared.ai.SharedAiManage.EditVoiceTone:input_type -> api.shared.ai.EditVoiceToneRequest
+	65, // 77: api.shared.ai.SharedAiManage.DetailVoiceTone:input_type -> api.shared.ai.OneVoiceToneRequest
+	66, // 78: api.shared.ai.SharedAiManage.DelVoiceTone:input_type -> api.shared.ai.MultiVoiceToneRequest
+	67, // 79: api.shared.ai.SharedAiManage.ListVoiceTone:input_type -> api.shared.ai.ListVoiceToneRequest
+	66, // 80: api.shared.ai.SharedAiManage.EnableVoiceTone:input_type -> api.shared.ai.MultiVoiceToneRequest
+	66, // 81: api.shared.ai.SharedAiManage.DisableVoiceTone:input_type -> api.shared.ai.MultiVoiceToneRequest
+	68, // 82: api.shared.ai.SharedAiManage.Health:output_type -> api.apicommon.Bool
+	69, // 83: api.shared.ai.SharedAiManage.RestoreAgent:output_type -> api.shared.ai.AgentDetailReply
+	69, // 84: api.shared.ai.SharedAiManage.DetailAgent:output_type -> api.shared.ai.AgentDetailReply
+	70, // 85: api.shared.ai.SharedAiManage.DelAgent:output_type -> api.apicommon.BigNum
+	69, // 86: api.shared.ai.SharedAiManage.AddAgent:output_type -> api.shared.ai.AgentDetailReply
+	69, // 87: api.shared.ai.SharedAiManage.AddAgentDraft:output_type -> api.shared.ai.AgentDetailReply
+	69, // 88: api.shared.ai.SharedAiManage.EditAgentDraft:output_type -> api.shared.ai.AgentDetailReply
+	69, // 89: api.shared.ai.SharedAiManage.PublishAgentDraft:output_type -> api.shared.ai.AgentDetailReply
+	69, // 90: api.shared.ai.SharedAiManage.DelAgentDraft:output_type -> api.shared.ai.AgentDetailReply
+	69, // 91: api.shared.ai.SharedAiManage.DeprecateAgentVersion:output_type -> api.shared.ai.AgentDetailReply
+	69, // 92: api.shared.ai.SharedAiManage.ActivateAgentVersion:output_type -> api.shared.ai.AgentDetailReply
+	71, // 93: api.shared.ai.SharedAiManage.DetailAgentVersion:output_type -> api.shared.ai.AgentVersionDetailReply
+	72, // 94: api.shared.ai.SharedAiManage.ListAgentVersion:output_type -> api.shared.ai.AgentVersionListReply
+	71, // 95: api.shared.ai.SharedAiManage.EditAgentVersionMetadata:output_type -> api.shared.ai.AgentVersionDetailReply
+	73, // 96: api.shared.ai.SharedAiManage.RestoreAiWorkflow:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 97: api.shared.ai.SharedAiManage.DetailAiWorkflow:output_type -> api.shared.ai.AiWorkflowDetailReply
+	70, // 98: api.shared.ai.SharedAiManage.DelAiWorkflow:output_type -> api.apicommon.BigNum
+	74, // 99: api.shared.ai.SharedAiManage.ListAiWorkflow:output_type -> api.shared.ai.AiWorkflowListReply
+	70, // 100: api.shared.ai.SharedAiManage.EnableAiWorkflow:output_type -> api.apicommon.BigNum
+	70, // 101: api.shared.ai.SharedAiManage.DisableAiWorkflow:output_type -> api.apicommon.BigNum
+	73, // 102: api.shared.ai.SharedAiManage.AddAiWorkflow:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 103: api.shared.ai.SharedAiManage.AddAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 104: api.shared.ai.SharedAiManage.EditAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 105: api.shared.ai.SharedAiManage.PublishAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 106: api.shared.ai.SharedAiManage.DelAiWorkflowDraft:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 107: api.shared.ai.SharedAiManage.DeprecateAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowDetailReply
+	73, // 108: api.shared.ai.SharedAiManage.ActivateAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowDetailReply
+	75, // 109: api.shared.ai.SharedAiManage.DetailAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowVersionDetailReply
+	76, // 110: api.shared.ai.SharedAiManage.ListAiWorkflowVersion:output_type -> api.shared.ai.AiWorkflowVersionListReply
+	77, // 111: api.shared.ai.SharedAiManage.RestoreDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
+	77, // 112: api.shared.ai.SharedAiManage.AddDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
+	77, // 113: api.shared.ai.SharedAiManage.EditDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
+	77, // 114: api.shared.ai.SharedAiManage.DetailDigitalHuman:output_type -> api.shared.ai.DigitalHumanDetailReply
+	70, // 115: api.shared.ai.SharedAiManage.DelDigitalHuman:output_type -> api.apicommon.BigNum
+	78, // 116: api.shared.ai.SharedAiManage.ListDigitalHuman:output_type -> api.shared.ai.DigitalHumanListReply
+	70, // 117: api.shared.ai.SharedAiManage.EnableDigitalHuman:output_type -> api.apicommon.BigNum
+	70, // 118: api.shared.ai.SharedAiManage.DisableDigitalHuman:output_type -> api.apicommon.BigNum
+	79, // 119: api.shared.ai.SharedAiManage.DetailOntologyAgentBinding:output_type -> api.shared.ai.OntologyAgentBindingDetailReply
+	70, // 120: api.shared.ai.SharedAiManage.DelOntologyAgentBinding:output_type -> api.apicommon.BigNum
+	70, // 121: api.shared.ai.SharedAiManage.EnableOntologyAgentBinding:output_type -> api.apicommon.BigNum
+	70, // 122: api.shared.ai.SharedAiManage.DisableOntologyAgentBinding:output_type -> api.apicommon.BigNum
+	80, // 123: api.shared.ai.SharedAiManage.RestoreProvider:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 124: api.shared.ai.SharedAiManage.DetailProvider:output_type -> api.shared.ai.ProviderDetailReply
+	70, // 125: api.shared.ai.SharedAiManage.DelProvider:output_type -> api.apicommon.BigNum
+	80, // 126: api.shared.ai.SharedAiManage.AddProvider:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 127: api.shared.ai.SharedAiManage.AddProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 128: api.shared.ai.SharedAiManage.EditProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 129: api.shared.ai.SharedAiManage.PublishProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 130: api.shared.ai.SharedAiManage.DelProviderDraft:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 131: api.shared.ai.SharedAiManage.DeprecateProviderVersion:output_type -> api.shared.ai.ProviderDetailReply
+	80, // 132: api.shared.ai.SharedAiManage.ActivateProviderVersion:output_type -> api.shared.ai.ProviderDetailReply
+	81, // 133: api.shared.ai.SharedAiManage.DetailProviderVersion:output_type -> api.shared.ai.ProviderVersionDetailReply
+	82, // 134: api.shared.ai.SharedAiManage.ListProviderVersion:output_type -> api.shared.ai.ProviderVersionListReply
+	83, // 135: api.shared.ai.SharedAiManage.RestoreSkill:output_type -> api.shared.ai.SkillDetailReply
+	83, // 136: api.shared.ai.SharedAiManage.DetailSkill:output_type -> api.shared.ai.SkillDetailReply
+	70, // 137: api.shared.ai.SharedAiManage.DelSkill:output_type -> api.apicommon.BigNum
+	84, // 138: api.shared.ai.SharedAiManage.ListSkill:output_type -> api.shared.ai.SkillListReply
+	70, // 139: api.shared.ai.SharedAiManage.EnableSkill:output_type -> api.apicommon.BigNum
+	70, // 140: api.shared.ai.SharedAiManage.DisableSkill:output_type -> api.apicommon.BigNum
+	83, // 141: api.shared.ai.SharedAiManage.AddSkill:output_type -> api.shared.ai.SkillDetailReply
+	83, // 142: api.shared.ai.SharedAiManage.AddSkillDraft:output_type -> api.shared.ai.SkillDetailReply
+	83, // 143: api.shared.ai.SharedAiManage.EditSkillDraft:output_type -> api.shared.ai.SkillDetailReply
+	83, // 144: api.shared.ai.SharedAiManage.PublishSkillDraft:output_type -> api.shared.ai.SkillDetailReply
+	83, // 145: api.shared.ai.SharedAiManage.DelSkillDraft:output_type -> api.shared.ai.SkillDetailReply
+	83, // 146: api.shared.ai.SharedAiManage.DeprecateSkillVersion:output_type -> api.shared.ai.SkillDetailReply
+	83, // 147: api.shared.ai.SharedAiManage.ActivateSkillVersion:output_type -> api.shared.ai.SkillDetailReply
+	85, // 148: api.shared.ai.SharedAiManage.DetailSkillVersion:output_type -> api.shared.ai.SkillVersionDetailReply
+	86, // 149: api.shared.ai.SharedAiManage.ListSkillVersion:output_type -> api.shared.ai.SkillVersionListReply
+	87, // 150: api.shared.ai.SharedAiManage.RestoreSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
+	87, // 151: api.shared.ai.SharedAiManage.AddSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
+	87, // 152: api.shared.ai.SharedAiManage.EditSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
+	87, // 153: api.shared.ai.SharedAiManage.DetailSpeechConfig:output_type -> api.shared.ai.SpeechConfigDetailReply
+	70, // 154: api.shared.ai.SharedAiManage.DelSpeechConfig:output_type -> api.apicommon.BigNum
+	88, // 155: api.shared.ai.SharedAiManage.ListSpeechConfig:output_type -> api.shared.ai.SpeechConfigListReply
+	89, // 156: api.shared.ai.SharedAiManage.RestoreVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
+	89, // 157: api.shared.ai.SharedAiManage.AddVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
+	89, // 158: api.shared.ai.SharedAiManage.EditVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
+	89, // 159: api.shared.ai.SharedAiManage.DetailVoiceTone:output_type -> api.shared.ai.VoiceToneDetailReply
+	70, // 160: api.shared.ai.SharedAiManage.DelVoiceTone:output_type -> api.apicommon.BigNum
+	90, // 161: api.shared.ai.SharedAiManage.ListVoiceTone:output_type -> api.shared.ai.VoiceToneListReply
+	70, // 162: api.shared.ai.SharedAiManage.EnableVoiceTone:output_type -> api.apicommon.BigNum
+	70, // 163: api.shared.ai.SharedAiManage.DisableVoiceTone:output_type -> api.apicommon.BigNum
+	82, // [82:164] is the sub-list for method output_type
+	0,  // [0:82] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

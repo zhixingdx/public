@@ -192,6 +192,32 @@ class SharedChartTest(unittest.TestCase):
         employee = rules["shared-ai-manage"]["value"]
         self.assertEqual(employee["upstream"]["nodes"][0]["port"], 11105)
         self.assertNotIn("regex_uri", employee["plugins"]["proxy-rewrite"])
+        trial = rules["shared-ai-trial-start"]["value"]
+        self.assertCountEqual(trial["uris"], [f"/api/shared/ai/manage/run/{mode}/start" for mode in ("grounded", "agent")])
+        self.assertFalse(set(trial["uris"]).intersection(employee["uris"]))
+        self.assertEqual(trial["methods"], ["POST"])
+        self.assertEqual(trial["hosts"], employee["hosts"])
+        self.assertEqual(trial["plugins"], employee["plugins"])
+        self.assertEqual(trial["upstream"]["nodes"], employee["upstream"]["nodes"])
+        self.assertEqual(trial["upstream"]["retries"], 0)
+        self.assertEqual(trial["upstream"]["timeout"]["read"], 120)
+        remove = {rule["id"]: rule for rule in json.loads(routes["data"]["remove.json"])["rules"]}
+        self.assertFalse(remove["shared-ai-trial-start"]["enabled"])
+
+    def test_ai_trial_gateway_is_removed_when_management_is_disabled(self):
+        for extra in ("services.ai.enabled=false", "services.ai.routes.manage=false", "gateway.manageHost="):
+            with self.subTest(extra=extra):
+                rendered = subprocess.check_output([
+                    "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+                    "--set", "services.ai.enabled=true,services.ai.image=shared-ai:test,redis.address=redis:6379",
+                    "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test", "--set", extra,
+                ], text=True)
+                routes = next(doc for doc in yaml.safe_load_all(rendered)
+                              if doc and doc["kind"] == "ConfigMap" and doc["metadata"]["name"] == "shared-routes")
+                for plan in ("apply.json", "remove.json"):
+                    rules = {rule["id"]: rule for rule in json.loads(routes["data"][plan])["rules"]}
+                    self.assertFalse(rules["shared-ai-trial-start"]["enabled"])
+                    self.assertFalse(rules["shared-ai-manage"]["enabled"])
 
     def test_independent_subscription_client_credentials(self):
         args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
@@ -320,9 +346,15 @@ class SharedChartTest(unittest.TestCase):
         by_id = {rule["id"]: rule for rule in rules}
         root = CHART.parents[2]
         api = root / "backend/api/shared/operations/v1"
+        menu = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        for rpc, action in (("ListEvaluationBindings", "read"), ("PreviewEvaluationBinding", "read"),
+                            ("EvaluateWithAI", "manage")):
+            prefix = "/api.shared.operations.SharedOperationsManagePlus/" + rpc
+            assignments = re.findall(r"\('([^']+)', '([^']+)', '" + re.escape(prefix) + "'", menu)
+            self.assertEqual(assignments, [("shared-operations-admin", action)])
         paths = {path for src in api.glob("*service.proto") for path in
                  re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
-        for role, port, count in (("manage", 11103, 226), ("portal", 12103, 35)):
+        for role, port, count in (("manage", 11103, 228), ("portal", 12103, 35)):
             route = by_id["shared-operations-" + role]["value"]
             prefix = "/api/shared/operations/" + role + "/"
             expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}
@@ -445,7 +477,7 @@ class SharedChartTest(unittest.TestCase):
                     "GetReturnProgress", "AuthorizeReverse", "ApproveReturn",
                     "PreviewInvoice", "HoldInvoice", "GetInvoiceHold", "BeginInvoiceIssue",
                     "CommitInvoice", "ReleaseInvoice", "ListInvoiceAdjustments",
-                    "BeginInvoiceAdjustment", "AcknowledgeInvoiceAdjustment",
+                    "BeginInvoiceAdjustment", "AcknowledgeInvoiceAdjustment", "ListFinancialFacts",
                 ])
                 self.assertFalse(set(internal).intersection(assigned))
                 self.assertCountEqual(assigned + internal, re.findall(r"rpc (\w+)\(", proto))

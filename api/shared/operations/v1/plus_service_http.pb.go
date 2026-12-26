@@ -32,7 +32,9 @@ const OperationSharedOperationsManagePlusGetMyOpportunityProgress = "/api.shared
 const OperationSharedOperationsManagePlusGetOpportunityMetadata = "/api.shared.operations.SharedOperationsManagePlus/GetOpportunityMetadata"
 const OperationSharedOperationsManagePlusGetSchemaUsage = "/api.shared.operations.SharedOperationsManagePlus/GetSchemaUsage"
 const OperationSharedOperationsManagePlusIssueCheckinCode = "/api.shared.operations.SharedOperationsManagePlus/IssueCheckinCode"
+const OperationSharedOperationsManagePlusListEvaluationBindings = "/api.shared.operations.SharedOperationsManagePlus/ListEvaluationBindings"
 const OperationSharedOperationsManagePlusListManagedOpportunities = "/api.shared.operations.SharedOperationsManagePlus/ListManagedOpportunities"
+const OperationSharedOperationsManagePlusPreviewEvaluationBinding = "/api.shared.operations.SharedOperationsManagePlus/PreviewEvaluationBinding"
 const OperationSharedOperationsManagePlusProcessInterest = "/api.shared.operations.SharedOperationsManagePlus/ProcessInterest"
 const OperationSharedOperationsManagePlusPublishManagedOpportunity = "/api.shared.operations.SharedOperationsManagePlus/PublishManagedOpportunity"
 const OperationSharedOperationsManagePlusPublishMyOpportunity = "/api.shared.operations.SharedOperationsManagePlus/PublishMyOpportunity"
@@ -80,8 +82,12 @@ type SharedOperationsManagePlusHTTPServer interface {
 	GetSchemaUsage(context.Context, *ResourceKey) (*SchemaUsage, error)
 	// IssueCheckinCode 更新现场签到码
 	IssueCheckinCode(context.Context, *ResourceKey) (*CheckinCode, error)
+	// ListEvaluationBindings 查询本单位单件作品评审绑定，可选指定绑定的历史发布版。
+	ListEvaluationBindings(context.Context, *ListEvaluationBindingsRequest) (*BindingChoices, error)
 	// ListManagedOpportunities 管理本单位合作机会
 	ListManagedOpportunities(context.Context, *EntryPage) (*OpportunityFeed, error)
+	// PreviewEvaluationBinding 预检活动将固定的评审目标。
+	PreviewEvaluationBinding(context.Context, *PreviewEvaluationBindingRequest) (*EvaluationBinding, error)
 	// ProcessInterest [免权限] 处理本人负责机会的合作意向
 	ProcessInterest(context.Context, *DecisionRequest) (*ActionReceipt, error)
 	// PublishManagedOpportunity 管理员提交合作发布审批
@@ -144,6 +150,8 @@ func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOper
 	r.Handle("POST", "/api/shared/operations/manage/activityCheckin/issue", _SharedOperationsManagePlus_IssueCheckinCode0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activityCheckin/record", _SharedOperationsManagePlus_RecordCheckin0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/assign", _SharedOperationsManagePlus_AssignEvaluators0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/listEvaluationBindings", _SharedOperationsManagePlus_ListEvaluationBindings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/previewEvaluationBinding", _SharedOperationsManagePlus_PreviewEvaluationBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/ai", _SharedOperationsManagePlus_EvaluateWithAI0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySubmission/confirm", _SharedOperationsManagePlus_ConfirmResult0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySubmission/publish", _SharedOperationsManagePlus_PublishResult0_HTTP_Handler(srv))
@@ -539,6 +547,44 @@ func _SharedOperationsManagePlus_AssignEvaluators0_HTTP_Handler(srv SharedOperat
 	}
 }
 
+func _SharedOperationsManagePlus_ListEvaluationBindings0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListEvaluationBindingsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusListEvaluationBindings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListEvaluationBindings(ctx, req.(*ListEvaluationBindingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindingChoices)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManagePlus_PreviewEvaluationBinding0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewEvaluationBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusPreviewEvaluationBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewEvaluationBinding(ctx, req.(*PreviewEvaluationBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EvaluationBinding)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedOperationsManagePlus_EvaluateWithAI0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
@@ -813,8 +859,12 @@ type SharedOperationsManagePlusHTTPClient interface {
 	GetSchemaUsage(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *SchemaUsage, err error)
 	// IssueCheckinCode 更新现场签到码
 	IssueCheckinCode(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *CheckinCode, err error)
+	// ListEvaluationBindings 查询本单位单件作品评审绑定，可选指定绑定的历史发布版。
+	ListEvaluationBindings(ctx context.Context, req *ListEvaluationBindingsRequest, opts ...http.CallOption) (rsp *BindingChoices, err error)
 	// ListManagedOpportunities 管理本单位合作机会
 	ListManagedOpportunities(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *OpportunityFeed, err error)
+	// PreviewEvaluationBinding 预检活动将固定的评审目标。
+	PreviewEvaluationBinding(ctx context.Context, req *PreviewEvaluationBindingRequest, opts ...http.CallOption) (rsp *EvaluationBinding, err error)
 	// ProcessInterest [免权限] 处理本人负责机会的合作意向
 	ProcessInterest(ctx context.Context, req *DecisionRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
 	// PublishManagedOpportunity 管理员提交合作发布审批
@@ -1097,6 +1147,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) IssueCheckinCode(ctx context.
 	return &out, nil
 }
 
+// ListEvaluationBindings 查询本单位单件作品评审绑定，可选指定绑定的历史发布版。
+func (c *SharedOperationsManagePlusHTTPClientImpl) ListEvaluationBindings(ctx context.Context, in *ListEvaluationBindingsRequest, opts ...http.CallOption) (*BindingChoices, error) {
+	var out BindingChoices
+	pattern := "/api/shared/operations/manage/activity/listEvaluationBindings"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusListEvaluationBindings),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListManagedOpportunities 管理本单位合作机会
 func (c *SharedOperationsManagePlusHTTPClientImpl) ListManagedOpportunities(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*OpportunityFeed, error) {
 	var out OpportunityFeed
@@ -1106,6 +1174,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) ListManagedOpportunities(ctx 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManagePlusListManagedOpportunities),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewEvaluationBinding 预检活动将固定的评审目标。
+func (c *SharedOperationsManagePlusHTTPClientImpl) PreviewEvaluationBinding(ctx context.Context, in *PreviewEvaluationBindingRequest, opts ...http.CallOption) (*EvaluationBinding, error) {
+	var out EvaluationBinding
+	pattern := "/api/shared/operations/manage/activity/previewEvaluationBinding"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusPreviewEvaluationBinding),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

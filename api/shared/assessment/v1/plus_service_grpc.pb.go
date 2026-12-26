@@ -284,7 +284,7 @@ type SharedAssessmentManagePlusClient interface {
 	CheckEligibility(ctx context.Context, in *EligibilityRequest, opts ...grpc.CallOption) (*EligibilityReply, error)
 	// 仅内网，核验服务身份和租户，测评服务通知行业侧成绩变更，仅行业侧注册
 	ResultChanged(ctx context.Context, in *ResultEvent, opts ...grpc.CallOption) (*DeliveryAck, error)
-	// 查询允许用于评分的单位智能体
+	// 查询当前题库可选的评分绑定或指定绑定的可用版本
 	ListGradingAgents(ctx context.Context, in *AgentFilter, opts ...grpc.CallOption) (*GraderOptionPage, error)
 	// 预览本次场次或重评的评分计划
 	PreviewGradingPlan(ctx context.Context, in *PlanPreviewRequest, opts ...grpc.CallOption) (*PlanPreview, error)
@@ -1366,7 +1366,7 @@ type SharedAssessmentManagePlusServer interface {
 	CheckEligibility(context.Context, *EligibilityRequest) (*EligibilityReply, error)
 	// 仅内网，核验服务身份和租户，测评服务通知行业侧成绩变更，仅行业侧注册
 	ResultChanged(context.Context, *ResultEvent) (*DeliveryAck, error)
-	// 查询允许用于评分的单位智能体
+	// 查询当前题库可选的评分绑定或指定绑定的可用版本
 	ListGradingAgents(context.Context, *AgentFilter) (*GraderOptionPage, error)
 	// 预览本次场次或重评的评分计划
 	PreviewGradingPlan(context.Context, *PlanPreviewRequest) (*PlanPreview, error)

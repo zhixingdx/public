@@ -53,11 +53,11 @@ const OperationSharedProjectManagePlusFinishPhase = "/api.shared.project.SharedP
 const OperationSharedProjectManagePlusInviteParticipant = "/api.shared.project.SharedProjectManagePlus/InviteParticipant"
 const OperationSharedProjectManagePlusInvitePartner = "/api.shared.project.SharedProjectManagePlus/InvitePartner"
 const OperationSharedProjectManagePlusLinkTaskToDeliverable = "/api.shared.project.SharedProjectManagePlus/LinkTaskToDeliverable"
+const OperationSharedProjectManagePlusListAssistantBindings = "/api.shared.project.SharedProjectManagePlus/ListAssistantBindings"
 const OperationSharedProjectManagePlusListComments = "/api.shared.project.SharedProjectManagePlus/ListComments"
 const OperationSharedProjectManagePlusListGovernance = "/api.shared.project.SharedProjectManagePlus/ListGovernance"
 const OperationSharedProjectManagePlusListInvitations = "/api.shared.project.SharedProjectManagePlus/ListInvitations"
 const OperationSharedProjectManagePlusListMyProjects = "/api.shared.project.SharedProjectManagePlus/ListMyProjects"
-const OperationSharedProjectManagePlusListProgressAgents = "/api.shared.project.SharedProjectManagePlus/ListProgressAgents"
 const OperationSharedProjectManagePlusListPublishedReleases = "/api.shared.project.SharedProjectManagePlus/ListPublishedReleases"
 const OperationSharedProjectManagePlusOfferRelease = "/api.shared.project.SharedProjectManagePlus/OfferRelease"
 const OperationSharedProjectManagePlusPauseProject = "/api.shared.project.SharedProjectManagePlus/PauseProject"
@@ -169,6 +169,8 @@ type SharedProjectManagePlusHTTPServer interface {
 	InvitePartner(context.Context, *ProjectCommand) (*ActionResult, error)
 	// LinkTaskToDeliverable [免权限] 关联或解除任务与交付
 	LinkTaskToDeliverable(context.Context, *ProjectCommand) (*ActionResult, error)
+	// ListAssistantBindings 查询本单位和当前渠道可选的项目助手绑定
+	ListAssistantBindings(context.Context, *ListAssistantBindingsRequest) (*BindingChoices, error)
 	// ListComments [免权限] 阅读讨论
 	ListComments(context.Context, *ProjectQuery) (*CommentList, error)
 	// ListGovernance 查询组织治理待办
@@ -177,8 +179,6 @@ type SharedProjectManagePlusHTTPServer interface {
 	ListInvitations(context.Context, *ProjectQuery) (*ProjectList, error)
 	// ListMyProjects [免权限] 查询我加入的项目
 	ListMyProjects(context.Context, *ProjectQuery) (*ProjectList, error)
-	// ListProgressAgents 查询本单位与当前渠道获准的官方进展起草智能体
-	ListProgressAgents(context.Context, *ProjectQuery) (*ListProgressAgentsReply, error)
 	// ListPublishedReleases [免权限] 查询已发布成果
 	ListPublishedReleases(context.Context, *ProjectQuery) (*ProjectList, error)
 	// OfferRelease [免权限] 交接获准的成果副本
@@ -265,7 +265,7 @@ func RegisterSharedProjectManagePlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/manage/project/resolveProjectDuty", _SharedProjectManagePlus_ResolveProjectDuty1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/checkClosure", _SharedProjectManagePlus_CheckClosure1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/capabilities", _SharedProjectManagePlus_Capabilities1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/project/manage/project/listProgressAgents", _SharedProjectManagePlus_ListProgressAgents0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/project/manage/project/listAssistantBindings", _SharedProjectManagePlus_ListAssistantBindings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/readTenantSetting", _SharedProjectManagePlus_ReadTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/updateTenantSetting", _SharedProjectManagePlus_UpdateTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/appointReplacement", _SharedProjectManagePlus_AppointReplacement0_HTTP_Handler(srv))
@@ -489,21 +489,21 @@ func _SharedProjectManagePlus_Capabilities1_HTTP_Handler(srv SharedProjectManage
 	}
 }
 
-func _SharedProjectManagePlus_ListProgressAgents0_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedProjectManagePlus_ListAssistantBindings0_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ProjectQuery
+		var in ListAssistantBindingsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedProjectManagePlusListProgressAgents)
+		http.SetOperation(ctx, OperationSharedProjectManagePlusListAssistantBindings)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListProgressAgents(ctx, req.(*ProjectQuery))
+			return srv.ListAssistantBindings(ctx, req.(*ListAssistantBindingsRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ListProgressAgentsReply)
+		reply := out.(*BindingChoices)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1892,6 +1892,8 @@ type SharedProjectManagePlusHTTPClient interface {
 	InvitePartner(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// LinkTaskToDeliverable [免权限] 关联或解除任务与交付
 	LinkTaskToDeliverable(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
+	// ListAssistantBindings 查询本单位和当前渠道可选的项目助手绑定
+	ListAssistantBindings(ctx context.Context, req *ListAssistantBindingsRequest, opts ...http.CallOption) (rsp *BindingChoices, err error)
 	// ListComments [免权限] 阅读讨论
 	ListComments(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *CommentList, err error)
 	// ListGovernance 查询组织治理待办
@@ -1900,8 +1902,6 @@ type SharedProjectManagePlusHTTPClient interface {
 	ListInvitations(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *ProjectList, err error)
 	// ListMyProjects [免权限] 查询我加入的项目
 	ListMyProjects(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *ProjectList, err error)
-	// ListProgressAgents 查询本单位与当前渠道获准的官方进展起草智能体
-	ListProgressAgents(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *ListProgressAgentsReply, err error)
 	// ListPublishedReleases [免权限] 查询已发布成果
 	ListPublishedReleases(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *ProjectList, err error)
 	// OfferRelease [免权限] 交接获准的成果副本
@@ -2634,6 +2634,24 @@ func (c *SharedProjectManagePlusHTTPClientImpl) LinkTaskToDeliverable(ctx contex
 	return &out, nil
 }
 
+// ListAssistantBindings 查询本单位和当前渠道可选的项目助手绑定
+func (c *SharedProjectManagePlusHTTPClientImpl) ListAssistantBindings(ctx context.Context, in *ListAssistantBindingsRequest, opts ...http.CallOption) (*BindingChoices, error) {
+	var out BindingChoices
+	pattern := "/api/shared/project/manage/project/listAssistantBindings"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedProjectManagePlusListAssistantBindings),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListComments [免权限] 阅读讨论
 func (c *SharedProjectManagePlusHTTPClientImpl) ListComments(ctx context.Context, in *ProjectQuery, opts ...http.CallOption) (*CommentList, error) {
 	var out CommentList
@@ -2697,24 +2715,6 @@ func (c *SharedProjectManagePlusHTTPClientImpl) ListMyProjects(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedProjectManagePlusListMyProjects),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListProgressAgents 查询本单位与当前渠道获准的官方进展起草智能体
-func (c *SharedProjectManagePlusHTTPClientImpl) ListProgressAgents(ctx context.Context, in *ProjectQuery, opts ...http.CallOption) (*ListProgressAgentsReply, error) {
-	var out ListProgressAgentsReply
-	pattern := "/api/shared/project/manage/project/listProgressAgents"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedProjectManagePlusListProgressAgents),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

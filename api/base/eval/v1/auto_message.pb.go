@@ -1658,7 +1658,7 @@ type ExpectationDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 题目修订号
 	SampleID string `protobuf:"bytes,2,opt,name=sampleID,proto3" json:"sampleID,omitempty"`
-	// 合成语料修订
+	// 合成语料修订，无库场景留空
 	Corpus string `protobuf:"bytes,3,opt,name=corpus,proto3" json:"corpus,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -2756,6 +2756,389 @@ func (x *MultiItemRequest) GetTenantID() string {
 	return ""
 }
 
+type ItemCallDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 实验号
+	ExperimentID string `protobuf:"bytes,2,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
+	// 条目号
+	ItemID string `protobuf:"bytes,3,opt,name=itemID,proto3" json:"itemID,omitempty"`
+	// 稳定模型步骤
+	StepKey string `protobuf:"bytes,4,opt,name=stepKey,proto3" json:"stepKey,omitempty"`
+	// 模型受理号
+	CallID string `protobuf:"bytes,5,opt,name=callID,proto3" json:"callID,omitempty"`
+	// 核销状态
+	State string `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	// 签约上限微点
+	Cap int64 `protobuf:"varint,7,opt,name=cap,proto3" json:"cap,omitempty"`
+	// 已核实耗用微点，未知为空
+	Used *int64 `protobuf:"varint,8,opt,name=used,proto3,oneof" json:"used,omitempty"`
+	// 原单核销修订
+	Rev int64 `protobuf:"varint,9,opt,name=rev,proto3" json:"rev,omitempty"`
+	// 运行与原单关联摘要
+	Digest string `protobuf:"bytes,10,opt,name=digest,proto3" json:"digest,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ItemCallDetailReply) Reset() {
+	*x = ItemCallDetailReply{}
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ItemCallDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ItemCallDetailReply) ProtoMessage() {}
+
+func (x *ItemCallDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ItemCallDetailReply.ProtoReflect.Descriptor instead.
+func (*ItemCallDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ItemCallDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetExperimentID() string {
+	if x != nil {
+		return x.ExperimentID
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetItemID() string {
+	if x != nil {
+		return x.ItemID
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetStepKey() string {
+	if x != nil {
+		return x.StepKey
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetCallID() string {
+	if x != nil {
+		return x.CallID
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetCap() int64 {
+	if x != nil {
+		return x.Cap
+	}
+	return 0
+}
+
+func (x *ItemCallDetailReply) GetUsed() int64 {
+	if x != nil && x.Used != nil {
+		return *x.Used
+	}
+	return 0
+}
+
+func (x *ItemCallDetailReply) GetRev() int64 {
+	if x != nil {
+		return x.Rev
+	}
+	return 0
+}
+
+func (x *ItemCallDetailReply) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *ItemCallDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ItemCallDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ItemCallDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+type ItemCallMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ItemCallDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ItemCallMultiReply) Reset() {
+	*x = ItemCallMultiReply{}
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ItemCallMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ItemCallMultiReply) ProtoMessage() {}
+
+func (x *ItemCallMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ItemCallMultiReply.ProtoReflect.Descriptor instead.
+func (*ItemCallMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ItemCallMultiReply) GetData() []*ItemCallDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ItemCallListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ItemCallDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ItemCallListReply) Reset() {
+	*x = ItemCallListReply{}
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ItemCallListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ItemCallListReply) ProtoMessage() {}
+
+func (x *ItemCallListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ItemCallListReply.ProtoReflect.Descriptor instead.
+func (*ItemCallListReply) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ItemCallListReply) GetData() []*ItemCallDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ItemCallListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ItemCallListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ItemCallListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ItemCallListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneItemCallRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneItemCallRequest) Reset() {
+	*x = OneItemCallRequest{}
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneItemCallRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneItemCallRequest) ProtoMessage() {}
+
+func (x *OneItemCallRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneItemCallRequest.ProtoReflect.Descriptor instead.
+func (*OneItemCallRequest) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *OneItemCallRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *OneItemCallRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+type MultiItemCallRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiItemCallRequest) Reset() {
+	*x = MultiItemCallRequest{}
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiItemCallRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiItemCallRequest) ProtoMessage() {}
+
+func (x *MultiItemCallRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiItemCallRequest.ProtoReflect.Descriptor instead.
+func (*MultiItemCallRequest) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *MultiItemCallRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *MultiItemCallRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type ProfileDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2792,7 +3175,7 @@ type ProfileDetailReply struct {
 
 func (x *ProfileDetailReply) Reset() {
 	*x = ProfileDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2804,7 +3187,7 @@ func (x *ProfileDetailReply) String() string {
 func (*ProfileDetailReply) ProtoMessage() {}
 
 func (x *ProfileDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2817,7 +3200,7 @@ func (x *ProfileDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileDetailReply.ProtoReflect.Descriptor instead.
 func (*ProfileDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ProfileDetailReply) GetId() string {
@@ -2927,7 +3310,7 @@ type ProfileMultiReply struct {
 
 func (x *ProfileMultiReply) Reset() {
 	*x = ProfileMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2939,7 +3322,7 @@ func (x *ProfileMultiReply) String() string {
 func (*ProfileMultiReply) ProtoMessage() {}
 
 func (x *ProfileMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2952,7 +3335,7 @@ func (x *ProfileMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileMultiReply.ProtoReflect.Descriptor instead.
 func (*ProfileMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ProfileMultiReply) GetData() []*ProfileDetailReply {
@@ -2998,7 +3381,7 @@ type ProfileRowsItem struct {
 
 func (x *ProfileRowsItem) Reset() {
 	*x = ProfileRowsItem{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3010,7 +3393,7 @@ func (x *ProfileRowsItem) String() string {
 func (*ProfileRowsItem) ProtoMessage() {}
 
 func (x *ProfileRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3023,7 +3406,7 @@ func (x *ProfileRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileRowsItem.ProtoReflect.Descriptor instead.
 func (*ProfileRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ProfileRowsItem) GetId() string {
@@ -3133,7 +3516,7 @@ type ProfileRowsReply struct {
 
 func (x *ProfileRowsReply) Reset() {
 	*x = ProfileRowsReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3145,7 +3528,7 @@ func (x *ProfileRowsReply) String() string {
 func (*ProfileRowsReply) ProtoMessage() {}
 
 func (x *ProfileRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3158,7 +3541,7 @@ func (x *ProfileRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileRowsReply.ProtoReflect.Descriptor instead.
 func (*ProfileRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ProfileRowsReply) GetData() []*ProfileRowsItem {
@@ -3186,7 +3569,7 @@ type ProfileListReply struct {
 
 func (x *ProfileListReply) Reset() {
 	*x = ProfileListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3198,7 +3581,7 @@ func (x *ProfileListReply) String() string {
 func (*ProfileListReply) ProtoMessage() {}
 
 func (x *ProfileListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3211,7 +3594,7 @@ func (x *ProfileListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileListReply.ProtoReflect.Descriptor instead.
 func (*ProfileListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ProfileListReply) GetData() []*ProfileRowsItem {
@@ -3260,7 +3643,7 @@ type OneProfileRequest struct {
 
 func (x *OneProfileRequest) Reset() {
 	*x = OneProfileRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3272,7 +3655,7 @@ func (x *OneProfileRequest) String() string {
 func (*OneProfileRequest) ProtoMessage() {}
 
 func (x *OneProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3285,7 +3668,7 @@ func (x *OneProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneProfileRequest.ProtoReflect.Descriptor instead.
 func (*OneProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *OneProfileRequest) GetId() string {
@@ -3312,7 +3695,7 @@ type MultiProfileRequest struct {
 
 func (x *MultiProfileRequest) Reset() {
 	*x = MultiProfileRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3324,7 +3707,7 @@ func (x *MultiProfileRequest) String() string {
 func (*MultiProfileRequest) ProtoMessage() {}
 
 func (x *MultiProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3337,7 +3720,7 @@ func (x *MultiProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiProfileRequest.ProtoReflect.Descriptor instead.
 func (*MultiProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *MultiProfileRequest) GetIds() []string {
@@ -3366,7 +3749,7 @@ type ProfileDraftInput struct {
 
 func (x *ProfileDraftInput) Reset() {
 	*x = ProfileDraftInput{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3378,7 +3761,7 @@ func (x *ProfileDraftInput) String() string {
 func (*ProfileDraftInput) ProtoMessage() {}
 
 func (x *ProfileDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3391,7 +3774,7 @@ func (x *ProfileDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileDraftInput.ProtoReflect.Descriptor instead.
 func (*ProfileDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ProfileDraftInput) GetRules() string {
@@ -3428,7 +3811,7 @@ type AddProfileRequest struct {
 
 func (x *AddProfileRequest) Reset() {
 	*x = AddProfileRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3440,7 +3823,7 @@ func (x *AddProfileRequest) String() string {
 func (*AddProfileRequest) ProtoMessage() {}
 
 func (x *AddProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3453,7 +3836,7 @@ func (x *AddProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddProfileRequest.ProtoReflect.Descriptor instead.
 func (*AddProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AddProfileRequest) GetScope() string {
@@ -3509,7 +3892,7 @@ type AddProfileDraftRequest struct {
 
 func (x *AddProfileDraftRequest) Reset() {
 	*x = AddProfileDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3521,7 +3904,7 @@ func (x *AddProfileDraftRequest) String() string {
 func (*AddProfileDraftRequest) ProtoMessage() {}
 
 func (x *AddProfileDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3534,7 +3917,7 @@ func (x *AddProfileDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddProfileDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddProfileDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AddProfileDraftRequest) GetId() string {
@@ -3569,7 +3952,7 @@ type EditProfileDraftRequest struct {
 
 func (x *EditProfileDraftRequest) Reset() {
 	*x = EditProfileDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3581,7 +3964,7 @@ func (x *EditProfileDraftRequest) String() string {
 func (*EditProfileDraftRequest) ProtoMessage() {}
 
 func (x *EditProfileDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3594,7 +3977,7 @@ func (x *EditProfileDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditProfileDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditProfileDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *EditProfileDraftRequest) GetId() string {
@@ -3628,7 +4011,7 @@ type PublishProfileDraftRequest struct {
 
 func (x *PublishProfileDraftRequest) Reset() {
 	*x = PublishProfileDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3640,7 +4023,7 @@ func (x *PublishProfileDraftRequest) String() string {
 func (*PublishProfileDraftRequest) ProtoMessage() {}
 
 func (x *PublishProfileDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3653,7 +4036,7 @@ func (x *PublishProfileDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishProfileDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishProfileDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *PublishProfileDraftRequest) GetId() string {
@@ -3680,7 +4063,7 @@ type DelProfileDraftRequest struct {
 
 func (x *DelProfileDraftRequest) Reset() {
 	*x = DelProfileDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3692,7 +4075,7 @@ func (x *DelProfileDraftRequest) String() string {
 func (*DelProfileDraftRequest) ProtoMessage() {}
 
 func (x *DelProfileDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3705,7 +4088,7 @@ func (x *DelProfileDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelProfileDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelProfileDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *DelProfileDraftRequest) GetId() string {
@@ -3734,7 +4117,7 @@ type ActivateProfileVersionRequest struct {
 
 func (x *ActivateProfileVersionRequest) Reset() {
 	*x = ActivateProfileVersionRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3746,7 +4129,7 @@ func (x *ActivateProfileVersionRequest) String() string {
 func (*ActivateProfileVersionRequest) ProtoMessage() {}
 
 func (x *ActivateProfileVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3759,7 +4142,7 @@ func (x *ActivateProfileVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateProfileVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateProfileVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ActivateProfileVersionRequest) GetId() string {
@@ -3810,7 +4193,7 @@ type ProfileVersionDetailReply struct {
 
 func (x *ProfileVersionDetailReply) Reset() {
 	*x = ProfileVersionDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3822,7 +4205,7 @@ func (x *ProfileVersionDetailReply) String() string {
 func (*ProfileVersionDetailReply) ProtoMessage() {}
 
 func (x *ProfileVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3835,7 +4218,7 @@ func (x *ProfileVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*ProfileVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ProfileVersionDetailReply) GetId() string {
@@ -3938,7 +4321,7 @@ type ProfileVersionMultiReply struct {
 
 func (x *ProfileVersionMultiReply) Reset() {
 	*x = ProfileVersionMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3950,7 +4333,7 @@ func (x *ProfileVersionMultiReply) String() string {
 func (*ProfileVersionMultiReply) ProtoMessage() {}
 
 func (x *ProfileVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3963,7 +4346,7 @@ func (x *ProfileVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*ProfileVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ProfileVersionMultiReply) GetData() []*ProfileVersionDetailReply {
@@ -4005,7 +4388,7 @@ type ProfileVersionRowsItem struct {
 
 func (x *ProfileVersionRowsItem) Reset() {
 	*x = ProfileVersionRowsItem{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4017,7 +4400,7 @@ func (x *ProfileVersionRowsItem) String() string {
 func (*ProfileVersionRowsItem) ProtoMessage() {}
 
 func (x *ProfileVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4030,7 +4413,7 @@ func (x *ProfileVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*ProfileVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ProfileVersionRowsItem) GetId() string {
@@ -4126,7 +4509,7 @@ type ProfileVersionRowsReply struct {
 
 func (x *ProfileVersionRowsReply) Reset() {
 	*x = ProfileVersionRowsReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4138,7 +4521,7 @@ func (x *ProfileVersionRowsReply) String() string {
 func (*ProfileVersionRowsReply) ProtoMessage() {}
 
 func (x *ProfileVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4151,7 +4534,7 @@ func (x *ProfileVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*ProfileVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ProfileVersionRowsReply) GetData() []*ProfileVersionRowsItem {
@@ -4179,7 +4562,7 @@ type ProfileVersionListReply struct {
 
 func (x *ProfileVersionListReply) Reset() {
 	*x = ProfileVersionListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4191,7 +4574,7 @@ func (x *ProfileVersionListReply) String() string {
 func (*ProfileVersionListReply) ProtoMessage() {}
 
 func (x *ProfileVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4204,7 +4587,7 @@ func (x *ProfileVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileVersionListReply.ProtoReflect.Descriptor instead.
 func (*ProfileVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ProfileVersionListReply) GetData() []*ProfileVersionRowsItem {
@@ -4253,7 +4636,7 @@ type OneProfileVersionRequest struct {
 
 func (x *OneProfileVersionRequest) Reset() {
 	*x = OneProfileVersionRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4265,7 +4648,7 @@ func (x *OneProfileVersionRequest) String() string {
 func (*OneProfileVersionRequest) ProtoMessage() {}
 
 func (x *OneProfileVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4278,7 +4661,7 @@ func (x *OneProfileVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneProfileVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneProfileVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *OneProfileVersionRequest) GetId() string {
@@ -4305,7 +4688,7 @@ type MultiProfileVersionRequest struct {
 
 func (x *MultiProfileVersionRequest) Reset() {
 	*x = MultiProfileVersionRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4317,7 +4700,7 @@ func (x *MultiProfileVersionRequest) String() string {
 func (*MultiProfileVersionRequest) ProtoMessage() {}
 
 func (x *MultiProfileVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4330,7 +4713,7 @@ func (x *MultiProfileVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiProfileVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiProfileVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *MultiProfileVersionRequest) GetIds() []string {
@@ -4373,7 +4756,7 @@ type ReportDetailReply struct {
 
 func (x *ReportDetailReply) Reset() {
 	*x = ReportDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4385,7 +4768,7 @@ func (x *ReportDetailReply) String() string {
 func (*ReportDetailReply) ProtoMessage() {}
 
 func (x *ReportDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4398,7 +4781,7 @@ func (x *ReportDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDetailReply.ProtoReflect.Descriptor instead.
 func (*ReportDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ReportDetailReply) GetId() string {
@@ -4473,7 +4856,7 @@ type ReportMultiReply struct {
 
 func (x *ReportMultiReply) Reset() {
 	*x = ReportMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4485,7 +4868,7 @@ func (x *ReportMultiReply) String() string {
 func (*ReportMultiReply) ProtoMessage() {}
 
 func (x *ReportMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4498,7 +4881,7 @@ func (x *ReportMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportMultiReply.ProtoReflect.Descriptor instead.
 func (*ReportMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ReportMultiReply) GetData() []*ReportDetailReply {
@@ -4526,7 +4909,7 @@ type ReportListReply struct {
 
 func (x *ReportListReply) Reset() {
 	*x = ReportListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4538,7 +4921,7 @@ func (x *ReportListReply) String() string {
 func (*ReportListReply) ProtoMessage() {}
 
 func (x *ReportListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4551,7 +4934,7 @@ func (x *ReportListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportListReply.ProtoReflect.Descriptor instead.
 func (*ReportListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ReportListReply) GetData() []*ReportDetailReply {
@@ -4600,7 +4983,7 @@ type OneReportRequest struct {
 
 func (x *OneReportRequest) Reset() {
 	*x = OneReportRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4612,7 +4995,7 @@ func (x *OneReportRequest) String() string {
 func (*OneReportRequest) ProtoMessage() {}
 
 func (x *OneReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4625,7 +5008,7 @@ func (x *OneReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneReportRequest.ProtoReflect.Descriptor instead.
 func (*OneReportRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *OneReportRequest) GetId() string {
@@ -4652,7 +5035,7 @@ type MultiReportRequest struct {
 
 func (x *MultiReportRequest) Reset() {
 	*x = MultiReportRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4664,7 +5047,7 @@ func (x *MultiReportRequest) String() string {
 func (*MultiReportRequest) ProtoMessage() {}
 
 func (x *MultiReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4677,7 +5060,7 @@ func (x *MultiReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiReportRequest.ProtoReflect.Descriptor instead.
 func (*MultiReportRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *MultiReportRequest) GetIds() []string {
@@ -4720,7 +5103,7 @@ type SampleDetailReply struct {
 
 func (x *SampleDetailReply) Reset() {
 	*x = SampleDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4732,7 +5115,7 @@ func (x *SampleDetailReply) String() string {
 func (*SampleDetailReply) ProtoMessage() {}
 
 func (x *SampleDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4745,7 +5128,7 @@ func (x *SampleDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SampleDetailReply.ProtoReflect.Descriptor instead.
 func (*SampleDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *SampleDetailReply) GetId() string {
@@ -4820,7 +5203,7 @@ type SampleMultiReply struct {
 
 func (x *SampleMultiReply) Reset() {
 	*x = SampleMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4832,7 +5215,7 @@ func (x *SampleMultiReply) String() string {
 func (*SampleMultiReply) ProtoMessage() {}
 
 func (x *SampleMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4845,7 +5228,7 @@ func (x *SampleMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SampleMultiReply.ProtoReflect.Descriptor instead.
 func (*SampleMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SampleMultiReply) GetData() []*SampleDetailReply {
@@ -4873,7 +5256,7 @@ type SampleListReply struct {
 
 func (x *SampleListReply) Reset() {
 	*x = SampleListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4885,7 +5268,7 @@ func (x *SampleListReply) String() string {
 func (*SampleListReply) ProtoMessage() {}
 
 func (x *SampleListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4898,7 +5281,7 @@ func (x *SampleListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SampleListReply.ProtoReflect.Descriptor instead.
 func (*SampleListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *SampleListReply) GetData() []*SampleDetailReply {
@@ -4947,7 +5330,7 @@ type OneSampleRequest struct {
 
 func (x *OneSampleRequest) Reset() {
 	*x = OneSampleRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4959,7 +5342,7 @@ func (x *OneSampleRequest) String() string {
 func (*OneSampleRequest) ProtoMessage() {}
 
 func (x *OneSampleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4972,7 +5355,7 @@ func (x *OneSampleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSampleRequest.ProtoReflect.Descriptor instead.
 func (*OneSampleRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *OneSampleRequest) GetId() string {
@@ -4999,7 +5382,7 @@ type MultiSampleRequest struct {
 
 func (x *MultiSampleRequest) Reset() {
 	*x = MultiSampleRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5011,7 +5394,7 @@ func (x *MultiSampleRequest) String() string {
 func (*MultiSampleRequest) ProtoMessage() {}
 
 func (x *MultiSampleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5024,7 +5407,7 @@ func (x *MultiSampleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSampleRequest.ProtoReflect.Descriptor instead.
 func (*MultiSampleRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *MultiSampleRequest) GetIds() []string {
@@ -5071,7 +5454,7 @@ type ScoreDetailReply struct {
 
 func (x *ScoreDetailReply) Reset() {
 	*x = ScoreDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5083,7 +5466,7 @@ func (x *ScoreDetailReply) String() string {
 func (*ScoreDetailReply) ProtoMessage() {}
 
 func (x *ScoreDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5096,7 +5479,7 @@ func (x *ScoreDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoreDetailReply.ProtoReflect.Descriptor instead.
 func (*ScoreDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ScoreDetailReply) GetId() string {
@@ -5185,7 +5568,7 @@ type ScoreMultiReply struct {
 
 func (x *ScoreMultiReply) Reset() {
 	*x = ScoreMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5197,7 +5580,7 @@ func (x *ScoreMultiReply) String() string {
 func (*ScoreMultiReply) ProtoMessage() {}
 
 func (x *ScoreMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5210,7 +5593,7 @@ func (x *ScoreMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoreMultiReply.ProtoReflect.Descriptor instead.
 func (*ScoreMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ScoreMultiReply) GetData() []*ScoreDetailReply {
@@ -5238,7 +5621,7 @@ type ScoreListReply struct {
 
 func (x *ScoreListReply) Reset() {
 	*x = ScoreListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5250,7 +5633,7 @@ func (x *ScoreListReply) String() string {
 func (*ScoreListReply) ProtoMessage() {}
 
 func (x *ScoreListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5263,7 +5646,7 @@ func (x *ScoreListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoreListReply.ProtoReflect.Descriptor instead.
 func (*ScoreListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ScoreListReply) GetData() []*ScoreDetailReply {
@@ -5312,7 +5695,7 @@ type OneScoreRequest struct {
 
 func (x *OneScoreRequest) Reset() {
 	*x = OneScoreRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5324,7 +5707,7 @@ func (x *OneScoreRequest) String() string {
 func (*OneScoreRequest) ProtoMessage() {}
 
 func (x *OneScoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5337,7 +5720,7 @@ func (x *OneScoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneScoreRequest.ProtoReflect.Descriptor instead.
 func (*OneScoreRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *OneScoreRequest) GetId() string {
@@ -5364,7 +5747,7 @@ type MultiScoreRequest struct {
 
 func (x *MultiScoreRequest) Reset() {
 	*x = MultiScoreRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5376,7 +5759,7 @@ func (x *MultiScoreRequest) String() string {
 func (*MultiScoreRequest) ProtoMessage() {}
 
 func (x *MultiScoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5389,7 +5772,7 @@ func (x *MultiScoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiScoreRequest.ProtoReflect.Descriptor instead.
 func (*MultiScoreRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MultiScoreRequest) GetIds() []string {
@@ -5416,6 +5799,10 @@ type SuiteDetailReply struct {
 	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	// 回归或保留
 	Split string `protobuf:"bytes,4,opt,name=split,proto3" json:"split,omitempty"`
+	// Agent 回答契约，组件题集留空
+	Contract string `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
+	// Agent 是否提供知识工具
+	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版本 ID
@@ -5442,7 +5829,7 @@ type SuiteDetailReply struct {
 
 func (x *SuiteDetailReply) Reset() {
 	*x = SuiteDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5454,7 +5841,7 @@ func (x *SuiteDetailReply) String() string {
 func (*SuiteDetailReply) ProtoMessage() {}
 
 func (x *SuiteDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5467,7 +5854,7 @@ func (x *SuiteDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteDetailReply.ProtoReflect.Descriptor instead.
 func (*SuiteDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *SuiteDetailReply) GetId() string {
@@ -5496,6 +5883,20 @@ func (x *SuiteDetailReply) GetSplit() string {
 		return x.Split
 	}
 	return ""
+}
+
+func (x *SuiteDetailReply) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *SuiteDetailReply) GetKnowledge() bool {
+	if x != nil {
+		return x.Knowledge
+	}
+	return false
 }
 
 func (x *SuiteDetailReply) GetDraftVersionID() string {
@@ -5577,7 +5978,7 @@ type SuiteMultiReply struct {
 
 func (x *SuiteMultiReply) Reset() {
 	*x = SuiteMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5589,7 +5990,7 @@ func (x *SuiteMultiReply) String() string {
 func (*SuiteMultiReply) ProtoMessage() {}
 
 func (x *SuiteMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5602,7 +6003,7 @@ func (x *SuiteMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteMultiReply.ProtoReflect.Descriptor instead.
 func (*SuiteMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *SuiteMultiReply) GetData() []*SuiteDetailReply {
@@ -5622,6 +6023,10 @@ type SuiteRowsItem struct {
 	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	// 回归或保留
 	Split string `protobuf:"bytes,4,opt,name=split,proto3" json:"split,omitempty"`
+	// Agent 回答契约，组件题集留空
+	Contract string `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
+	// Agent 是否提供知识工具
+	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版本 ID
@@ -5648,7 +6053,7 @@ type SuiteRowsItem struct {
 
 func (x *SuiteRowsItem) Reset() {
 	*x = SuiteRowsItem{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5660,7 +6065,7 @@ func (x *SuiteRowsItem) String() string {
 func (*SuiteRowsItem) ProtoMessage() {}
 
 func (x *SuiteRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5673,7 +6078,7 @@ func (x *SuiteRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteRowsItem.ProtoReflect.Descriptor instead.
 func (*SuiteRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *SuiteRowsItem) GetId() string {
@@ -5702,6 +6107,20 @@ func (x *SuiteRowsItem) GetSplit() string {
 		return x.Split
 	}
 	return ""
+}
+
+func (x *SuiteRowsItem) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *SuiteRowsItem) GetKnowledge() bool {
+	if x != nil {
+		return x.Knowledge
+	}
+	return false
 }
 
 func (x *SuiteRowsItem) GetDraftVersionID() string {
@@ -5783,7 +6202,7 @@ type SuiteRowsReply struct {
 
 func (x *SuiteRowsReply) Reset() {
 	*x = SuiteRowsReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5795,7 +6214,7 @@ func (x *SuiteRowsReply) String() string {
 func (*SuiteRowsReply) ProtoMessage() {}
 
 func (x *SuiteRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5808,7 +6227,7 @@ func (x *SuiteRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteRowsReply.ProtoReflect.Descriptor instead.
 func (*SuiteRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *SuiteRowsReply) GetData() []*SuiteRowsItem {
@@ -5836,7 +6255,7 @@ type SuiteListReply struct {
 
 func (x *SuiteListReply) Reset() {
 	*x = SuiteListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5848,7 +6267,7 @@ func (x *SuiteListReply) String() string {
 func (*SuiteListReply) ProtoMessage() {}
 
 func (x *SuiteListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5861,7 +6280,7 @@ func (x *SuiteListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteListReply.ProtoReflect.Descriptor instead.
 func (*SuiteListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *SuiteListReply) GetData() []*SuiteRowsItem {
@@ -5910,7 +6329,7 @@ type OneSuiteRequest struct {
 
 func (x *OneSuiteRequest) Reset() {
 	*x = OneSuiteRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5922,7 +6341,7 @@ func (x *OneSuiteRequest) String() string {
 func (*OneSuiteRequest) ProtoMessage() {}
 
 func (x *OneSuiteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5935,7 +6354,7 @@ func (x *OneSuiteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSuiteRequest.ProtoReflect.Descriptor instead.
 func (*OneSuiteRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *OneSuiteRequest) GetId() string {
@@ -5962,7 +6381,7 @@ type MultiSuiteRequest struct {
 
 func (x *MultiSuiteRequest) Reset() {
 	*x = MultiSuiteRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5974,7 +6393,7 @@ func (x *MultiSuiteRequest) String() string {
 func (*MultiSuiteRequest) ProtoMessage() {}
 
 func (x *MultiSuiteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5987,7 +6406,7 @@ func (x *MultiSuiteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSuiteRequest.ProtoReflect.Descriptor instead.
 func (*MultiSuiteRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *MultiSuiteRequest) GetIds() []string {
@@ -6006,7 +6425,7 @@ func (x *MultiSuiteRequest) GetTenantID() string {
 
 type SuiteDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 合成语料修订
+	// [必填] 合成语料修订，无库场景留空
 	Corpus string `protobuf:"bytes,3,opt,name=corpus,proto3" json:"corpus,omitempty"`
 	// [必填] 有序题目修订清单
 	Samples string `protobuf:"bytes,4,opt,name=samples,proto3" json:"samples,omitempty"`
@@ -6018,7 +6437,7 @@ type SuiteDraftInput struct {
 
 func (x *SuiteDraftInput) Reset() {
 	*x = SuiteDraftInput{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6030,7 +6449,7 @@ func (x *SuiteDraftInput) String() string {
 func (*SuiteDraftInput) ProtoMessage() {}
 
 func (x *SuiteDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6043,7 +6462,7 @@ func (x *SuiteDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteDraftInput.ProtoReflect.Descriptor instead.
 func (*SuiteDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *SuiteDraftInput) GetCorpus() string {
@@ -6075,6 +6494,10 @@ type AddSuiteRequest struct {
 	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	// [必填] 回归或保留
 	Split string `protobuf:"bytes,4,opt,name=split,proto3" json:"split,omitempty"`
+	// Agent 回答契约，组件题集留空
+	Contract string `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
+	// Agent 是否提供知识工具
+	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// [必填] 租户 ID
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
@@ -6087,7 +6510,7 @@ type AddSuiteRequest struct {
 
 func (x *AddSuiteRequest) Reset() {
 	*x = AddSuiteRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6099,7 +6522,7 @@ func (x *AddSuiteRequest) String() string {
 func (*AddSuiteRequest) ProtoMessage() {}
 
 func (x *AddSuiteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6112,7 +6535,7 @@ func (x *AddSuiteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSuiteRequest.ProtoReflect.Descriptor instead.
 func (*AddSuiteRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *AddSuiteRequest) GetScope() string {
@@ -6134,6 +6557,20 @@ func (x *AddSuiteRequest) GetSplit() string {
 		return x.Split
 	}
 	return ""
+}
+
+func (x *AddSuiteRequest) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *AddSuiteRequest) GetKnowledge() bool {
+	if x != nil {
+		return x.Knowledge
+	}
+	return false
 }
 
 func (x *AddSuiteRequest) GetTenantID() string {
@@ -6168,7 +6605,7 @@ type AddSuiteDraftRequest struct {
 
 func (x *AddSuiteDraftRequest) Reset() {
 	*x = AddSuiteDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6180,7 +6617,7 @@ func (x *AddSuiteDraftRequest) String() string {
 func (*AddSuiteDraftRequest) ProtoMessage() {}
 
 func (x *AddSuiteDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6193,7 +6630,7 @@ func (x *AddSuiteDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSuiteDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddSuiteDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *AddSuiteDraftRequest) GetId() string {
@@ -6228,7 +6665,7 @@ type EditSuiteDraftRequest struct {
 
 func (x *EditSuiteDraftRequest) Reset() {
 	*x = EditSuiteDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6240,7 +6677,7 @@ func (x *EditSuiteDraftRequest) String() string {
 func (*EditSuiteDraftRequest) ProtoMessage() {}
 
 func (x *EditSuiteDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6253,7 +6690,7 @@ func (x *EditSuiteDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSuiteDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditSuiteDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *EditSuiteDraftRequest) GetId() string {
@@ -6287,7 +6724,7 @@ type PublishSuiteDraftRequest struct {
 
 func (x *PublishSuiteDraftRequest) Reset() {
 	*x = PublishSuiteDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6299,7 +6736,7 @@ func (x *PublishSuiteDraftRequest) String() string {
 func (*PublishSuiteDraftRequest) ProtoMessage() {}
 
 func (x *PublishSuiteDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6312,7 +6749,7 @@ func (x *PublishSuiteDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishSuiteDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishSuiteDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *PublishSuiteDraftRequest) GetId() string {
@@ -6339,7 +6776,7 @@ type DelSuiteDraftRequest struct {
 
 func (x *DelSuiteDraftRequest) Reset() {
 	*x = DelSuiteDraftRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6351,7 +6788,7 @@ func (x *DelSuiteDraftRequest) String() string {
 func (*DelSuiteDraftRequest) ProtoMessage() {}
 
 func (x *DelSuiteDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6364,7 +6801,7 @@ func (x *DelSuiteDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelSuiteDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelSuiteDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *DelSuiteDraftRequest) GetId() string {
@@ -6393,7 +6830,7 @@ type ActivateSuiteVersionRequest struct {
 
 func (x *ActivateSuiteVersionRequest) Reset() {
 	*x = ActivateSuiteVersionRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6405,7 +6842,7 @@ func (x *ActivateSuiteVersionRequest) String() string {
 func (*ActivateSuiteVersionRequest) ProtoMessage() {}
 
 func (x *ActivateSuiteVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6418,7 +6855,7 @@ func (x *ActivateSuiteVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateSuiteVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateSuiteVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ActivateSuiteVersionRequest) GetId() string {
@@ -6441,7 +6878,7 @@ type SuiteVersionDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 资源号
 	SuiteID string `protobuf:"bytes,2,opt,name=suiteID,proto3" json:"suiteID,omitempty"`
-	// 合成语料修订
+	// 合成语料修订，无库场景留空
 	Corpus string `protobuf:"bytes,3,opt,name=corpus,proto3" json:"corpus,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -6471,7 +6908,7 @@ type SuiteVersionDetailReply struct {
 
 func (x *SuiteVersionDetailReply) Reset() {
 	*x = SuiteVersionDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6483,7 +6920,7 @@ func (x *SuiteVersionDetailReply) String() string {
 func (*SuiteVersionDetailReply) ProtoMessage() {}
 
 func (x *SuiteVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6496,7 +6933,7 @@ func (x *SuiteVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*SuiteVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *SuiteVersionDetailReply) GetId() string {
@@ -6606,7 +7043,7 @@ type SuiteVersionMultiReply struct {
 
 func (x *SuiteVersionMultiReply) Reset() {
 	*x = SuiteVersionMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6618,7 +7055,7 @@ func (x *SuiteVersionMultiReply) String() string {
 func (*SuiteVersionMultiReply) ProtoMessage() {}
 
 func (x *SuiteVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6631,7 +7068,7 @@ func (x *SuiteVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*SuiteVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *SuiteVersionMultiReply) GetData() []*SuiteVersionDetailReply {
@@ -6645,7 +7082,7 @@ type SuiteVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 合成语料修订
+	// 合成语料修订，无库场景留空
 	Corpus string `protobuf:"bytes,3,opt,name=corpus,proto3" json:"corpus,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -6675,7 +7112,7 @@ type SuiteVersionRowsItem struct {
 
 func (x *SuiteVersionRowsItem) Reset() {
 	*x = SuiteVersionRowsItem{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6687,7 +7124,7 @@ func (x *SuiteVersionRowsItem) String() string {
 func (*SuiteVersionRowsItem) ProtoMessage() {}
 
 func (x *SuiteVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6700,7 +7137,7 @@ func (x *SuiteVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*SuiteVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *SuiteVersionRowsItem) GetId() string {
@@ -6803,7 +7240,7 @@ type SuiteVersionRowsReply struct {
 
 func (x *SuiteVersionRowsReply) Reset() {
 	*x = SuiteVersionRowsReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6815,7 +7252,7 @@ func (x *SuiteVersionRowsReply) String() string {
 func (*SuiteVersionRowsReply) ProtoMessage() {}
 
 func (x *SuiteVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6828,7 +7265,7 @@ func (x *SuiteVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*SuiteVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *SuiteVersionRowsReply) GetData() []*SuiteVersionRowsItem {
@@ -6856,7 +7293,7 @@ type SuiteVersionListReply struct {
 
 func (x *SuiteVersionListReply) Reset() {
 	*x = SuiteVersionListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6868,7 +7305,7 @@ func (x *SuiteVersionListReply) String() string {
 func (*SuiteVersionListReply) ProtoMessage() {}
 
 func (x *SuiteVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6881,7 +7318,7 @@ func (x *SuiteVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteVersionListReply.ProtoReflect.Descriptor instead.
 func (*SuiteVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{90}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *SuiteVersionListReply) GetData() []*SuiteVersionRowsItem {
@@ -6930,7 +7367,7 @@ type OneSuiteVersionRequest struct {
 
 func (x *OneSuiteVersionRequest) Reset() {
 	*x = OneSuiteVersionRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6942,7 +7379,7 @@ func (x *OneSuiteVersionRequest) String() string {
 func (*OneSuiteVersionRequest) ProtoMessage() {}
 
 func (x *OneSuiteVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6955,7 +7392,7 @@ func (x *OneSuiteVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSuiteVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneSuiteVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{91}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *OneSuiteVersionRequest) GetId() string {
@@ -6982,7 +7419,7 @@ type MultiSuiteVersionRequest struct {
 
 func (x *MultiSuiteVersionRequest) Reset() {
 	*x = MultiSuiteVersionRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6994,7 +7431,7 @@ func (x *MultiSuiteVersionRequest) String() string {
 func (*MultiSuiteVersionRequest) ProtoMessage() {}
 
 func (x *MultiSuiteVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7007,7 +7444,7 @@ func (x *MultiSuiteVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSuiteVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiSuiteVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{92}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *MultiSuiteVersionRequest) GetIds() []string {
@@ -7046,7 +7483,7 @@ type VariantDetailReply struct {
 
 func (x *VariantDetailReply) Reset() {
 	*x = VariantDetailReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7058,7 +7495,7 @@ func (x *VariantDetailReply) String() string {
 func (*VariantDetailReply) ProtoMessage() {}
 
 func (x *VariantDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7071,7 +7508,7 @@ func (x *VariantDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariantDetailReply.ProtoReflect.Descriptor instead.
 func (*VariantDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{93}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *VariantDetailReply) GetId() string {
@@ -7132,7 +7569,7 @@ type VariantMultiReply struct {
 
 func (x *VariantMultiReply) Reset() {
 	*x = VariantMultiReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7144,7 +7581,7 @@ func (x *VariantMultiReply) String() string {
 func (*VariantMultiReply) ProtoMessage() {}
 
 func (x *VariantMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7157,7 +7594,7 @@ func (x *VariantMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariantMultiReply.ProtoReflect.Descriptor instead.
 func (*VariantMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{94}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *VariantMultiReply) GetData() []*VariantDetailReply {
@@ -7185,7 +7622,7 @@ type VariantListReply struct {
 
 func (x *VariantListReply) Reset() {
 	*x = VariantListReply{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7197,7 +7634,7 @@ func (x *VariantListReply) String() string {
 func (*VariantListReply) ProtoMessage() {}
 
 func (x *VariantListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7210,7 +7647,7 @@ func (x *VariantListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariantListReply.ProtoReflect.Descriptor instead.
 func (*VariantListReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{95}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *VariantListReply) GetData() []*VariantDetailReply {
@@ -7259,7 +7696,7 @@ type OneVariantRequest struct {
 
 func (x *OneVariantRequest) Reset() {
 	*x = OneVariantRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7271,7 +7708,7 @@ func (x *OneVariantRequest) String() string {
 func (*OneVariantRequest) ProtoMessage() {}
 
 func (x *OneVariantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7284,7 +7721,7 @@ func (x *OneVariantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneVariantRequest.ProtoReflect.Descriptor instead.
 func (*OneVariantRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{96}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *OneVariantRequest) GetId() string {
@@ -7311,7 +7748,7 @@ type MultiVariantRequest struct {
 
 func (x *MultiVariantRequest) Reset() {
 	*x = MultiVariantRequest{}
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[97]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7323,7 +7760,7 @@ func (x *MultiVariantRequest) String() string {
 func (*MultiVariantRequest) ProtoMessage() {}
 
 func (x *MultiVariantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_auto_message_proto_msgTypes[97]
+	mi := &file_base_eval_v1_auto_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7336,7 +7773,7 @@ func (x *MultiVariantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiVariantRequest.ProtoReflect.Descriptor instead.
 func (*MultiVariantRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{97}
+	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *MultiVariantRequest) GetIds() []string {
@@ -7622,6 +8059,42 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"T\n" +
 	"\x10MultiItemRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xe6\x02\n" +
+	"\x13ItemCallDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
+	"\fexperimentID\x18\x02 \x01(\tR\fexperimentID\x12\x16\n" +
+	"\x06itemID\x18\x03 \x01(\tR\x06itemID\x12\x18\n" +
+	"\astepKey\x18\x04 \x01(\tR\astepKey\x12\x16\n" +
+	"\x06callID\x18\x05 \x01(\tR\x06callID\x12\x14\n" +
+	"\x05state\x18\x06 \x01(\tR\x05state\x12\x10\n" +
+	"\x03cap\x18\a \x01(\x03R\x03cap\x12\x17\n" +
+	"\x04used\x18\b \x01(\x03H\x00R\x04used\x88\x01\x01\x12\x10\n" +
+	"\x03rev\x18\t \x01(\x03R\x03rev\x12\x16\n" +
+	"\x06digest\x18\n" +
+	" \x01(\tR\x06digest\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\a\n" +
+	"\x05_used\"L\n" +
+	"\x12ItemCallMultiReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.base.eval.ItemCallDetailReplyR\x04data\"\xb1\x01\n" +
+	"\x11ItemCallListReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.base.eval.ItemCallDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"S\n" +
+	"\x12OneItemCallRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"X\n" +
+	"\x14MultiItemCallRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xbc\x05\n" +
 	"\x12ProfileDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
@@ -7869,12 +8342,14 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiScoreRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb8\x05\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xf2\x05\n" +
 	"\x10SuiteDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
-	"\x05split\x18\x04 \x01(\tR\x05split\x12+\n" +
+	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
+	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
+	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -7896,12 +8371,14 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"F\n" +
 	"\x0fSuiteMultiReply\x123\n" +
-	"\x04data\x18\x01 \x03(\v2\x1f.api.base.eval.SuiteDetailReplyR\x04data\"\xaf\x05\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.api.base.eval.SuiteDetailReplyR\x04data\"\xe9\x05\n" +
 	"\rSuiteRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
-	"\x05split\x18\x04 \x01(\tR\x05split\x12+\n" +
+	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
+	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
+	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -7941,11 +8418,13 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\x0fSuiteDraftInput\x12\x1e\n" +
 	"\x06corpus\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06corpus\x12 \n" +
 	"\asamples\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\asamples\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\x82\x02\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xbc\x02\n" +
 	"\x0fAddSuiteRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x1c\n" +
-	"\x05split\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05split\x12@\n" +
+	"\x05split\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05split\x12\x1a\n" +
+	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
+	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12@\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12<\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1e.api.base.eval.SuiteDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb1\x01\n" +
@@ -8070,7 +8549,7 @@ func file_base_eval_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_eval_v1_auto_message_proto_rawDescData
 }
 
-var file_base_eval_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 98)
+var file_base_eval_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 103)
 var file_base_eval_v1_auto_message_proto_goTypes = []any{
 	(*EvaluatorDetailReply)(nil),            // 0: api.base.eval.EvaluatorDetailReply
 	(*EvaluatorMultiReply)(nil),             // 1: api.base.eval.EvaluatorMultiReply
@@ -8108,68 +8587,73 @@ var file_base_eval_v1_auto_message_proto_goTypes = []any{
 	(*ItemListReply)(nil),                   // 33: api.base.eval.ItemListReply
 	(*OneItemRequest)(nil),                  // 34: api.base.eval.OneItemRequest
 	(*MultiItemRequest)(nil),                // 35: api.base.eval.MultiItemRequest
-	(*ProfileDetailReply)(nil),              // 36: api.base.eval.ProfileDetailReply
-	(*ProfileMultiReply)(nil),               // 37: api.base.eval.ProfileMultiReply
-	(*ProfileRowsItem)(nil),                 // 38: api.base.eval.ProfileRowsItem
-	(*ProfileRowsReply)(nil),                // 39: api.base.eval.ProfileRowsReply
-	(*ProfileListReply)(nil),                // 40: api.base.eval.ProfileListReply
-	(*OneProfileRequest)(nil),               // 41: api.base.eval.OneProfileRequest
-	(*MultiProfileRequest)(nil),             // 42: api.base.eval.MultiProfileRequest
-	(*ProfileDraftInput)(nil),               // 43: api.base.eval.ProfileDraftInput
-	(*AddProfileRequest)(nil),               // 44: api.base.eval.AddProfileRequest
-	(*AddProfileDraftRequest)(nil),          // 45: api.base.eval.AddProfileDraftRequest
-	(*EditProfileDraftRequest)(nil),         // 46: api.base.eval.EditProfileDraftRequest
-	(*PublishProfileDraftRequest)(nil),      // 47: api.base.eval.PublishProfileDraftRequest
-	(*DelProfileDraftRequest)(nil),          // 48: api.base.eval.DelProfileDraftRequest
-	(*ActivateProfileVersionRequest)(nil),   // 49: api.base.eval.ActivateProfileVersionRequest
-	(*ProfileVersionDetailReply)(nil),       // 50: api.base.eval.ProfileVersionDetailReply
-	(*ProfileVersionMultiReply)(nil),        // 51: api.base.eval.ProfileVersionMultiReply
-	(*ProfileVersionRowsItem)(nil),          // 52: api.base.eval.ProfileVersionRowsItem
-	(*ProfileVersionRowsReply)(nil),         // 53: api.base.eval.ProfileVersionRowsReply
-	(*ProfileVersionListReply)(nil),         // 54: api.base.eval.ProfileVersionListReply
-	(*OneProfileVersionRequest)(nil),        // 55: api.base.eval.OneProfileVersionRequest
-	(*MultiProfileVersionRequest)(nil),      // 56: api.base.eval.MultiProfileVersionRequest
-	(*ReportDetailReply)(nil),               // 57: api.base.eval.ReportDetailReply
-	(*ReportMultiReply)(nil),                // 58: api.base.eval.ReportMultiReply
-	(*ReportListReply)(nil),                 // 59: api.base.eval.ReportListReply
-	(*OneReportRequest)(nil),                // 60: api.base.eval.OneReportRequest
-	(*MultiReportRequest)(nil),              // 61: api.base.eval.MultiReportRequest
-	(*SampleDetailReply)(nil),               // 62: api.base.eval.SampleDetailReply
-	(*SampleMultiReply)(nil),                // 63: api.base.eval.SampleMultiReply
-	(*SampleListReply)(nil),                 // 64: api.base.eval.SampleListReply
-	(*OneSampleRequest)(nil),                // 65: api.base.eval.OneSampleRequest
-	(*MultiSampleRequest)(nil),              // 66: api.base.eval.MultiSampleRequest
-	(*ScoreDetailReply)(nil),                // 67: api.base.eval.ScoreDetailReply
-	(*ScoreMultiReply)(nil),                 // 68: api.base.eval.ScoreMultiReply
-	(*ScoreListReply)(nil),                  // 69: api.base.eval.ScoreListReply
-	(*OneScoreRequest)(nil),                 // 70: api.base.eval.OneScoreRequest
-	(*MultiScoreRequest)(nil),               // 71: api.base.eval.MultiScoreRequest
-	(*SuiteDetailReply)(nil),                // 72: api.base.eval.SuiteDetailReply
-	(*SuiteMultiReply)(nil),                 // 73: api.base.eval.SuiteMultiReply
-	(*SuiteRowsItem)(nil),                   // 74: api.base.eval.SuiteRowsItem
-	(*SuiteRowsReply)(nil),                  // 75: api.base.eval.SuiteRowsReply
-	(*SuiteListReply)(nil),                  // 76: api.base.eval.SuiteListReply
-	(*OneSuiteRequest)(nil),                 // 77: api.base.eval.OneSuiteRequest
-	(*MultiSuiteRequest)(nil),               // 78: api.base.eval.MultiSuiteRequest
-	(*SuiteDraftInput)(nil),                 // 79: api.base.eval.SuiteDraftInput
-	(*AddSuiteRequest)(nil),                 // 80: api.base.eval.AddSuiteRequest
-	(*AddSuiteDraftRequest)(nil),            // 81: api.base.eval.AddSuiteDraftRequest
-	(*EditSuiteDraftRequest)(nil),           // 82: api.base.eval.EditSuiteDraftRequest
-	(*PublishSuiteDraftRequest)(nil),        // 83: api.base.eval.PublishSuiteDraftRequest
-	(*DelSuiteDraftRequest)(nil),            // 84: api.base.eval.DelSuiteDraftRequest
-	(*ActivateSuiteVersionRequest)(nil),     // 85: api.base.eval.ActivateSuiteVersionRequest
-	(*SuiteVersionDetailReply)(nil),         // 86: api.base.eval.SuiteVersionDetailReply
-	(*SuiteVersionMultiReply)(nil),          // 87: api.base.eval.SuiteVersionMultiReply
-	(*SuiteVersionRowsItem)(nil),            // 88: api.base.eval.SuiteVersionRowsItem
-	(*SuiteVersionRowsReply)(nil),           // 89: api.base.eval.SuiteVersionRowsReply
-	(*SuiteVersionListReply)(nil),           // 90: api.base.eval.SuiteVersionListReply
-	(*OneSuiteVersionRequest)(nil),          // 91: api.base.eval.OneSuiteVersionRequest
-	(*MultiSuiteVersionRequest)(nil),        // 92: api.base.eval.MultiSuiteVersionRequest
-	(*VariantDetailReply)(nil),              // 93: api.base.eval.VariantDetailReply
-	(*VariantMultiReply)(nil),               // 94: api.base.eval.VariantMultiReply
-	(*VariantListReply)(nil),                // 95: api.base.eval.VariantListReply
-	(*OneVariantRequest)(nil),               // 96: api.base.eval.OneVariantRequest
-	(*MultiVariantRequest)(nil),             // 97: api.base.eval.MultiVariantRequest
+	(*ItemCallDetailReply)(nil),             // 36: api.base.eval.ItemCallDetailReply
+	(*ItemCallMultiReply)(nil),              // 37: api.base.eval.ItemCallMultiReply
+	(*ItemCallListReply)(nil),               // 38: api.base.eval.ItemCallListReply
+	(*OneItemCallRequest)(nil),              // 39: api.base.eval.OneItemCallRequest
+	(*MultiItemCallRequest)(nil),            // 40: api.base.eval.MultiItemCallRequest
+	(*ProfileDetailReply)(nil),              // 41: api.base.eval.ProfileDetailReply
+	(*ProfileMultiReply)(nil),               // 42: api.base.eval.ProfileMultiReply
+	(*ProfileRowsItem)(nil),                 // 43: api.base.eval.ProfileRowsItem
+	(*ProfileRowsReply)(nil),                // 44: api.base.eval.ProfileRowsReply
+	(*ProfileListReply)(nil),                // 45: api.base.eval.ProfileListReply
+	(*OneProfileRequest)(nil),               // 46: api.base.eval.OneProfileRequest
+	(*MultiProfileRequest)(nil),             // 47: api.base.eval.MultiProfileRequest
+	(*ProfileDraftInput)(nil),               // 48: api.base.eval.ProfileDraftInput
+	(*AddProfileRequest)(nil),               // 49: api.base.eval.AddProfileRequest
+	(*AddProfileDraftRequest)(nil),          // 50: api.base.eval.AddProfileDraftRequest
+	(*EditProfileDraftRequest)(nil),         // 51: api.base.eval.EditProfileDraftRequest
+	(*PublishProfileDraftRequest)(nil),      // 52: api.base.eval.PublishProfileDraftRequest
+	(*DelProfileDraftRequest)(nil),          // 53: api.base.eval.DelProfileDraftRequest
+	(*ActivateProfileVersionRequest)(nil),   // 54: api.base.eval.ActivateProfileVersionRequest
+	(*ProfileVersionDetailReply)(nil),       // 55: api.base.eval.ProfileVersionDetailReply
+	(*ProfileVersionMultiReply)(nil),        // 56: api.base.eval.ProfileVersionMultiReply
+	(*ProfileVersionRowsItem)(nil),          // 57: api.base.eval.ProfileVersionRowsItem
+	(*ProfileVersionRowsReply)(nil),         // 58: api.base.eval.ProfileVersionRowsReply
+	(*ProfileVersionListReply)(nil),         // 59: api.base.eval.ProfileVersionListReply
+	(*OneProfileVersionRequest)(nil),        // 60: api.base.eval.OneProfileVersionRequest
+	(*MultiProfileVersionRequest)(nil),      // 61: api.base.eval.MultiProfileVersionRequest
+	(*ReportDetailReply)(nil),               // 62: api.base.eval.ReportDetailReply
+	(*ReportMultiReply)(nil),                // 63: api.base.eval.ReportMultiReply
+	(*ReportListReply)(nil),                 // 64: api.base.eval.ReportListReply
+	(*OneReportRequest)(nil),                // 65: api.base.eval.OneReportRequest
+	(*MultiReportRequest)(nil),              // 66: api.base.eval.MultiReportRequest
+	(*SampleDetailReply)(nil),               // 67: api.base.eval.SampleDetailReply
+	(*SampleMultiReply)(nil),                // 68: api.base.eval.SampleMultiReply
+	(*SampleListReply)(nil),                 // 69: api.base.eval.SampleListReply
+	(*OneSampleRequest)(nil),                // 70: api.base.eval.OneSampleRequest
+	(*MultiSampleRequest)(nil),              // 71: api.base.eval.MultiSampleRequest
+	(*ScoreDetailReply)(nil),                // 72: api.base.eval.ScoreDetailReply
+	(*ScoreMultiReply)(nil),                 // 73: api.base.eval.ScoreMultiReply
+	(*ScoreListReply)(nil),                  // 74: api.base.eval.ScoreListReply
+	(*OneScoreRequest)(nil),                 // 75: api.base.eval.OneScoreRequest
+	(*MultiScoreRequest)(nil),               // 76: api.base.eval.MultiScoreRequest
+	(*SuiteDetailReply)(nil),                // 77: api.base.eval.SuiteDetailReply
+	(*SuiteMultiReply)(nil),                 // 78: api.base.eval.SuiteMultiReply
+	(*SuiteRowsItem)(nil),                   // 79: api.base.eval.SuiteRowsItem
+	(*SuiteRowsReply)(nil),                  // 80: api.base.eval.SuiteRowsReply
+	(*SuiteListReply)(nil),                  // 81: api.base.eval.SuiteListReply
+	(*OneSuiteRequest)(nil),                 // 82: api.base.eval.OneSuiteRequest
+	(*MultiSuiteRequest)(nil),               // 83: api.base.eval.MultiSuiteRequest
+	(*SuiteDraftInput)(nil),                 // 84: api.base.eval.SuiteDraftInput
+	(*AddSuiteRequest)(nil),                 // 85: api.base.eval.AddSuiteRequest
+	(*AddSuiteDraftRequest)(nil),            // 86: api.base.eval.AddSuiteDraftRequest
+	(*EditSuiteDraftRequest)(nil),           // 87: api.base.eval.EditSuiteDraftRequest
+	(*PublishSuiteDraftRequest)(nil),        // 88: api.base.eval.PublishSuiteDraftRequest
+	(*DelSuiteDraftRequest)(nil),            // 89: api.base.eval.DelSuiteDraftRequest
+	(*ActivateSuiteVersionRequest)(nil),     // 90: api.base.eval.ActivateSuiteVersionRequest
+	(*SuiteVersionDetailReply)(nil),         // 91: api.base.eval.SuiteVersionDetailReply
+	(*SuiteVersionMultiReply)(nil),          // 92: api.base.eval.SuiteVersionMultiReply
+	(*SuiteVersionRowsItem)(nil),            // 93: api.base.eval.SuiteVersionRowsItem
+	(*SuiteVersionRowsReply)(nil),           // 94: api.base.eval.SuiteVersionRowsReply
+	(*SuiteVersionListReply)(nil),           // 95: api.base.eval.SuiteVersionListReply
+	(*OneSuiteVersionRequest)(nil),          // 96: api.base.eval.OneSuiteVersionRequest
+	(*MultiSuiteVersionRequest)(nil),        // 97: api.base.eval.MultiSuiteVersionRequest
+	(*VariantDetailReply)(nil),              // 98: api.base.eval.VariantDetailReply
+	(*VariantMultiReply)(nil),               // 99: api.base.eval.VariantMultiReply
+	(*VariantListReply)(nil),                // 100: api.base.eval.VariantListReply
+	(*OneVariantRequest)(nil),               // 101: api.base.eval.OneVariantRequest
+	(*MultiVariantRequest)(nil),             // 102: api.base.eval.MultiVariantRequest
 }
 var file_base_eval_v1_auto_message_proto_depIdxs = []int32{
 	14, // 0: api.base.eval.EvaluatorDetailReply.draftVersion:type_name -> api.base.eval.EvaluatorVersionDetailReply
@@ -8191,45 +8675,47 @@ var file_base_eval_v1_auto_message_proto_depIdxs = []int32{
 	26, // 16: api.base.eval.ExperimentListReply.data:type_name -> api.base.eval.ExperimentDetailReply
 	31, // 17: api.base.eval.ItemMultiReply.data:type_name -> api.base.eval.ItemDetailReply
 	31, // 18: api.base.eval.ItemListReply.data:type_name -> api.base.eval.ItemDetailReply
-	50, // 19: api.base.eval.ProfileDetailReply.draftVersion:type_name -> api.base.eval.ProfileVersionDetailReply
-	50, // 20: api.base.eval.ProfileDetailReply.publishedVersion:type_name -> api.base.eval.ProfileVersionDetailReply
-	36, // 21: api.base.eval.ProfileMultiReply.data:type_name -> api.base.eval.ProfileDetailReply
-	52, // 22: api.base.eval.ProfileRowsItem.draftVersion:type_name -> api.base.eval.ProfileVersionRowsItem
-	52, // 23: api.base.eval.ProfileRowsItem.publishedVersion:type_name -> api.base.eval.ProfileVersionRowsItem
-	38, // 24: api.base.eval.ProfileRowsReply.data:type_name -> api.base.eval.ProfileRowsItem
-	38, // 25: api.base.eval.ProfileListReply.data:type_name -> api.base.eval.ProfileRowsItem
-	43, // 26: api.base.eval.AddProfileRequest.draft:type_name -> api.base.eval.ProfileDraftInput
-	43, // 27: api.base.eval.AddProfileDraftRequest.draft:type_name -> api.base.eval.ProfileDraftInput
-	43, // 28: api.base.eval.EditProfileDraftRequest.draft:type_name -> api.base.eval.ProfileDraftInput
-	50, // 29: api.base.eval.ProfileVersionMultiReply.data:type_name -> api.base.eval.ProfileVersionDetailReply
-	52, // 30: api.base.eval.ProfileVersionRowsReply.data:type_name -> api.base.eval.ProfileVersionRowsItem
-	52, // 31: api.base.eval.ProfileVersionListReply.data:type_name -> api.base.eval.ProfileVersionRowsItem
-	57, // 32: api.base.eval.ReportMultiReply.data:type_name -> api.base.eval.ReportDetailReply
-	57, // 33: api.base.eval.ReportListReply.data:type_name -> api.base.eval.ReportDetailReply
-	62, // 34: api.base.eval.SampleMultiReply.data:type_name -> api.base.eval.SampleDetailReply
-	62, // 35: api.base.eval.SampleListReply.data:type_name -> api.base.eval.SampleDetailReply
-	67, // 36: api.base.eval.ScoreMultiReply.data:type_name -> api.base.eval.ScoreDetailReply
-	67, // 37: api.base.eval.ScoreListReply.data:type_name -> api.base.eval.ScoreDetailReply
-	86, // 38: api.base.eval.SuiteDetailReply.draftVersion:type_name -> api.base.eval.SuiteVersionDetailReply
-	86, // 39: api.base.eval.SuiteDetailReply.publishedVersion:type_name -> api.base.eval.SuiteVersionDetailReply
-	72, // 40: api.base.eval.SuiteMultiReply.data:type_name -> api.base.eval.SuiteDetailReply
-	88, // 41: api.base.eval.SuiteRowsItem.draftVersion:type_name -> api.base.eval.SuiteVersionRowsItem
-	88, // 42: api.base.eval.SuiteRowsItem.publishedVersion:type_name -> api.base.eval.SuiteVersionRowsItem
-	74, // 43: api.base.eval.SuiteRowsReply.data:type_name -> api.base.eval.SuiteRowsItem
-	74, // 44: api.base.eval.SuiteListReply.data:type_name -> api.base.eval.SuiteRowsItem
-	79, // 45: api.base.eval.AddSuiteRequest.draft:type_name -> api.base.eval.SuiteDraftInput
-	79, // 46: api.base.eval.AddSuiteDraftRequest.draft:type_name -> api.base.eval.SuiteDraftInput
-	79, // 47: api.base.eval.EditSuiteDraftRequest.draft:type_name -> api.base.eval.SuiteDraftInput
-	86, // 48: api.base.eval.SuiteVersionMultiReply.data:type_name -> api.base.eval.SuiteVersionDetailReply
-	88, // 49: api.base.eval.SuiteVersionRowsReply.data:type_name -> api.base.eval.SuiteVersionRowsItem
-	88, // 50: api.base.eval.SuiteVersionListReply.data:type_name -> api.base.eval.SuiteVersionRowsItem
-	93, // 51: api.base.eval.VariantMultiReply.data:type_name -> api.base.eval.VariantDetailReply
-	93, // 52: api.base.eval.VariantListReply.data:type_name -> api.base.eval.VariantDetailReply
-	53, // [53:53] is the sub-list for method output_type
-	53, // [53:53] is the sub-list for method input_type
-	53, // [53:53] is the sub-list for extension type_name
-	53, // [53:53] is the sub-list for extension extendee
-	0,  // [0:53] is the sub-list for field type_name
+	36, // 19: api.base.eval.ItemCallMultiReply.data:type_name -> api.base.eval.ItemCallDetailReply
+	36, // 20: api.base.eval.ItemCallListReply.data:type_name -> api.base.eval.ItemCallDetailReply
+	55, // 21: api.base.eval.ProfileDetailReply.draftVersion:type_name -> api.base.eval.ProfileVersionDetailReply
+	55, // 22: api.base.eval.ProfileDetailReply.publishedVersion:type_name -> api.base.eval.ProfileVersionDetailReply
+	41, // 23: api.base.eval.ProfileMultiReply.data:type_name -> api.base.eval.ProfileDetailReply
+	57, // 24: api.base.eval.ProfileRowsItem.draftVersion:type_name -> api.base.eval.ProfileVersionRowsItem
+	57, // 25: api.base.eval.ProfileRowsItem.publishedVersion:type_name -> api.base.eval.ProfileVersionRowsItem
+	43, // 26: api.base.eval.ProfileRowsReply.data:type_name -> api.base.eval.ProfileRowsItem
+	43, // 27: api.base.eval.ProfileListReply.data:type_name -> api.base.eval.ProfileRowsItem
+	48, // 28: api.base.eval.AddProfileRequest.draft:type_name -> api.base.eval.ProfileDraftInput
+	48, // 29: api.base.eval.AddProfileDraftRequest.draft:type_name -> api.base.eval.ProfileDraftInput
+	48, // 30: api.base.eval.EditProfileDraftRequest.draft:type_name -> api.base.eval.ProfileDraftInput
+	55, // 31: api.base.eval.ProfileVersionMultiReply.data:type_name -> api.base.eval.ProfileVersionDetailReply
+	57, // 32: api.base.eval.ProfileVersionRowsReply.data:type_name -> api.base.eval.ProfileVersionRowsItem
+	57, // 33: api.base.eval.ProfileVersionListReply.data:type_name -> api.base.eval.ProfileVersionRowsItem
+	62, // 34: api.base.eval.ReportMultiReply.data:type_name -> api.base.eval.ReportDetailReply
+	62, // 35: api.base.eval.ReportListReply.data:type_name -> api.base.eval.ReportDetailReply
+	67, // 36: api.base.eval.SampleMultiReply.data:type_name -> api.base.eval.SampleDetailReply
+	67, // 37: api.base.eval.SampleListReply.data:type_name -> api.base.eval.SampleDetailReply
+	72, // 38: api.base.eval.ScoreMultiReply.data:type_name -> api.base.eval.ScoreDetailReply
+	72, // 39: api.base.eval.ScoreListReply.data:type_name -> api.base.eval.ScoreDetailReply
+	91, // 40: api.base.eval.SuiteDetailReply.draftVersion:type_name -> api.base.eval.SuiteVersionDetailReply
+	91, // 41: api.base.eval.SuiteDetailReply.publishedVersion:type_name -> api.base.eval.SuiteVersionDetailReply
+	77, // 42: api.base.eval.SuiteMultiReply.data:type_name -> api.base.eval.SuiteDetailReply
+	93, // 43: api.base.eval.SuiteRowsItem.draftVersion:type_name -> api.base.eval.SuiteVersionRowsItem
+	93, // 44: api.base.eval.SuiteRowsItem.publishedVersion:type_name -> api.base.eval.SuiteVersionRowsItem
+	79, // 45: api.base.eval.SuiteRowsReply.data:type_name -> api.base.eval.SuiteRowsItem
+	79, // 46: api.base.eval.SuiteListReply.data:type_name -> api.base.eval.SuiteRowsItem
+	84, // 47: api.base.eval.AddSuiteRequest.draft:type_name -> api.base.eval.SuiteDraftInput
+	84, // 48: api.base.eval.AddSuiteDraftRequest.draft:type_name -> api.base.eval.SuiteDraftInput
+	84, // 49: api.base.eval.EditSuiteDraftRequest.draft:type_name -> api.base.eval.SuiteDraftInput
+	91, // 50: api.base.eval.SuiteVersionMultiReply.data:type_name -> api.base.eval.SuiteVersionDetailReply
+	93, // 51: api.base.eval.SuiteVersionRowsReply.data:type_name -> api.base.eval.SuiteVersionRowsItem
+	93, // 52: api.base.eval.SuiteVersionListReply.data:type_name -> api.base.eval.SuiteVersionRowsItem
+	98, // 53: api.base.eval.VariantMultiReply.data:type_name -> api.base.eval.VariantDetailReply
+	98, // 54: api.base.eval.VariantListReply.data:type_name -> api.base.eval.VariantDetailReply
+	55, // [55:55] is the sub-list for method output_type
+	55, // [55:55] is the sub-list for method input_type
+	55, // [55:55] is the sub-list for extension type_name
+	55, // [55:55] is the sub-list for extension extendee
+	0,  // [0:55] is the sub-list for field type_name
 }
 
 func init() { file_base_eval_v1_auto_message_proto_init() }
@@ -8245,24 +8731,25 @@ func file_base_eval_v1_auto_message_proto_init() {
 	file_base_eval_v1_auto_message_proto_msgTypes[21].OneofWrappers = []any{}
 	file_base_eval_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
 	file_base_eval_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[38].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
 	file_base_eval_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[52].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[62].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[55].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[57].OneofWrappers = []any{}
 	file_base_eval_v1_auto_message_proto_msgTypes[67].OneofWrappers = []any{}
 	file_base_eval_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[74].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[79].OneofWrappers = []any{}
 	file_base_eval_v1_auto_message_proto_msgTypes[86].OneofWrappers = []any{}
-	file_base_eval_v1_auto_message_proto_msgTypes[88].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[91].OneofWrappers = []any{}
+	file_base_eval_v1_auto_message_proto_msgTypes[93].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_eval_v1_auto_message_proto_rawDesc), len(file_base_eval_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   98,
+			NumMessages:   103,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

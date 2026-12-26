@@ -1185,8 +1185,6 @@ message QueryActivityVersionPortalRequest {
   optional int64 evaluationEnd = 25;
   // 评分结构版本
   optional string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  optional string agentID = 27;
   // 最早发布结果时间
   optional int64 resultTime = 29;
   // 本人可见得分
@@ -1341,8 +1339,6 @@ message ListActivityVersionPortalRequest {
   optional int64 evaluationEnd = 25;
   // 评分结构版本
   optional string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  optional string agentID = 27;
   // 最早发布结果时间
   optional int64 resultTime = 29;
   // 本人可见得分
@@ -1497,8 +1493,6 @@ message ActivityVersionPortalDetailReply {
   int64 evaluationEnd = 25;
   // 评分结构版本
   string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  string agentID = 27;
   // 评审说明
   string evaluationInstructions = 28;
   // 最早发布结果时间
@@ -1602,8 +1596,6 @@ message ActivityVersionPortalRowsItem {
   int64 evaluationEnd = 25;
   // 评分结构版本
   string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  string agentID = 27;
   // 最早发布结果时间
   int64 resultTime = 29;
   // 本人可见得分

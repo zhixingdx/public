@@ -247,12 +247,301 @@ func (x *ProjectQuery) GetContentType() string {
 	return ""
 }
 
+// 项目端只保存选择，不接受资产、部署或授权参数。
+type AgentBindingRef struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BindingID        string                 `protobuf:"bytes,1,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	Mode             string                 `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
+	BindingVersionID string                 `protobuf:"bytes,3,opt,name=bindingVersionID,proto3" json:"bindingVersionID,omitempty"`
+	AccessRevision   int64                  `protobuf:"varint,4,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	SecurityRevision int64                  `protobuf:"varint,5,opt,name=securityRevision,proto3" json:"securityRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AgentBindingRef) Reset() {
+	*x = AgentBindingRef{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentBindingRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentBindingRef) ProtoMessage() {}
+
+func (x *AgentBindingRef) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentBindingRef.ProtoReflect.Descriptor instead.
+func (*AgentBindingRef) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AgentBindingRef) GetBindingID() string {
+	if x != nil {
+		return x.BindingID
+	}
+	return ""
+}
+
+func (x *AgentBindingRef) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *AgentBindingRef) GetBindingVersionID() string {
+	if x != nil {
+		return x.BindingVersionID
+	}
+	return ""
+}
+
+func (x *AgentBindingRef) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *AgentBindingRef) GetSecurityRevision() int64 {
+	if x != nil {
+		return x.SecurityRevision
+	}
+	return 0
+}
+
+// 仅展示项目管理员选择所需的字段。服务端执行时单独解析资质与实际目标。
+type BindingChoice struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BindingID        string                 `protobuf:"bytes,1,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	BindingVersionID string                 `protobuf:"bytes,2,opt,name=bindingVersionID,proto3" json:"bindingVersionID,omitempty"`
+	Code             string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	Title            string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Revision         int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	Current          bool                   `protobuf:"varint,6,opt,name=current,proto3" json:"current,omitempty"`
+	AccessRevision   int64                  `protobuf:"varint,7,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	SecurityRevision int64                  `protobuf:"varint,8,opt,name=securityRevision,proto3" json:"securityRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *BindingChoice) Reset() {
+	*x = BindingChoice{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingChoice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingChoice) ProtoMessage() {}
+
+func (x *BindingChoice) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingChoice.ProtoReflect.Descriptor instead.
+func (*BindingChoice) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BindingChoice) GetBindingID() string {
+	if x != nil {
+		return x.BindingID
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetBindingVersionID() string {
+	if x != nil {
+		return x.BindingVersionID
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *BindingChoice) GetCurrent() bool {
+	if x != nil {
+		return x.Current
+	}
+	return false
+}
+
+func (x *BindingChoice) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *BindingChoice) GetSecurityRevision() int64 {
+	if x != nil {
+		return x.SecurityRevision
+	}
+	return 0
+}
+
+type BindingChoices struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*BindingChoice       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingChoices) Reset() {
+	*x = BindingChoices{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingChoices) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingChoices) ProtoMessage() {}
+
+func (x *BindingChoices) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingChoices.ProtoReflect.Descriptor instead.
+func (*BindingChoices) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *BindingChoices) GetData() []*BindingChoice {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BindingChoices) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+// 每项独立选择，省略该项表示关闭。所有引用均由项目服务通过当前租户和渠道复核。
+type ProjectBindings struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PreviewPlan   *AgentBindingRef       `protobuf:"bytes,1,opt,name=previewPlan,proto3" json:"previewPlan,omitempty"`
+	DraftProgress *AgentBindingRef       `protobuf:"bytes,2,opt,name=draftProgress,proto3" json:"draftProgress,omitempty"`
+	AskProject    *AgentBindingRef       `protobuf:"bytes,3,opt,name=askProject,proto3" json:"askProject,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectBindings) Reset() {
+	*x = ProjectBindings{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectBindings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectBindings) ProtoMessage() {}
+
+func (x *ProjectBindings) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectBindings.ProtoReflect.Descriptor instead.
+func (*ProjectBindings) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ProjectBindings) GetPreviewPlan() *AgentBindingRef {
+	if x != nil {
+		return x.PreviewPlan
+	}
+	return nil
+}
+
+func (x *ProjectBindings) GetDraftProgress() *AgentBindingRef {
+	if x != nil {
+		return x.DraftProgress
+	}
+	return nil
+}
+
+func (x *ProjectBindings) GetAskProject() *AgentBindingRef {
+	if x != nil {
+		return x.AskProject
+	}
+	return nil
+}
+
 // 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
 type ProjectCommand struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
-	ProgressGrantID        string                 `protobuf:"bytes,46,opt,name=progressGrantID,proto3" json:"progressGrantID,omitempty"`
-	ProgressGrantRevision  int64                  `protobuf:"varint,47,opt,name=progressGrantRevision,proto3" json:"progressGrantRevision,omitempty"`
-	ProgressAgentVersionID string                 `protobuf:"bytes,48,opt,name=progressAgentVersionID,proto3" json:"progressAgentVersionID,omitempty"`
+	Bindings               *ProjectBindings       `protobuf:"bytes,50,opt,name=bindings,proto3" json:"bindings,omitempty"`
 	ProgressAllowedSources []string               `protobuf:"bytes,49,rep,name=progressAllowedSources,proto3" json:"progressAllowedSources,omitempty"`
 	CommandID              string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	ProjectID              string                 `protobuf:"bytes,2,opt,name=projectID,proto3" json:"projectID,omitempty"`
@@ -281,7 +570,6 @@ type ProjectCommand struct {
 	Enabled                bool                   `protobuf:"varint,25,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	AllowMemberCreate      bool                   `protobuf:"varint,26,opt,name=allowMemberCreate,proto3" json:"allowMemberCreate,omitempty"`
 	AiEnabled              bool                   `protobuf:"varint,27,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
-	AgentID                string                 `protobuf:"bytes,28,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	Token                  string                 `protobuf:"bytes,29,opt,name=token,proto3" json:"token,omitempty"`
 	TenantID               string                 `protobuf:"bytes,30,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	SelectedIDs            []string               `protobuf:"bytes,31,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
@@ -306,7 +594,7 @@ type ProjectCommand struct {
 
 func (x *ProjectCommand) Reset() {
 	*x = ProjectCommand{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[2]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -318,7 +606,7 @@ func (x *ProjectCommand) String() string {
 func (*ProjectCommand) ProtoMessage() {}
 
 func (x *ProjectCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[2]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -331,28 +619,14 @@ func (x *ProjectCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectCommand.ProtoReflect.Descriptor instead.
 func (*ProjectCommand) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{2}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *ProjectCommand) GetProgressGrantID() string {
+func (x *ProjectCommand) GetBindings() *ProjectBindings {
 	if x != nil {
-		return x.ProgressGrantID
+		return x.Bindings
 	}
-	return ""
-}
-
-func (x *ProjectCommand) GetProgressGrantRevision() int64 {
-	if x != nil {
-		return x.ProgressGrantRevision
-	}
-	return 0
-}
-
-func (x *ProjectCommand) GetProgressAgentVersionID() string {
-	if x != nil {
-		return x.ProgressAgentVersionID
-	}
-	return ""
+	return nil
 }
 
 func (x *ProjectCommand) GetProgressAllowedSources() []string {
@@ -551,13 +825,6 @@ func (x *ProjectCommand) GetAiEnabled() bool {
 	return false
 }
 
-func (x *ProjectCommand) GetAgentID() string {
-	if x != nil {
-		return x.AgentID
-	}
-	return ""
-}
-
 func (x *ProjectCommand) GetToken() string {
 	if x != nil {
 		return x.Token
@@ -691,7 +958,7 @@ type ActionResult struct {
 
 func (x *ActionResult) Reset() {
 	*x = ActionResult{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[3]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -703,7 +970,7 @@ func (x *ActionResult) String() string {
 func (*ActionResult) ProtoMessage() {}
 
 func (x *ActionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[3]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -716,7 +983,7 @@ func (x *ActionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionResult.ProtoReflect.Descriptor instead.
 func (*ActionResult) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{3}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ActionResult) GetProjectID() string {
@@ -763,13 +1030,10 @@ func (x *ActionResult) GetReplayed() bool {
 
 type SettingView struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
-	ProgressGrantID        string                 `protobuf:"bytes,14,opt,name=progressGrantID,proto3" json:"progressGrantID,omitempty"`
-	ProgressGrantRevision  int64                  `protobuf:"varint,15,opt,name=progressGrantRevision,proto3" json:"progressGrantRevision,omitempty"`
-	ProgressAgentVersionID string                 `protobuf:"bytes,16,opt,name=progressAgentVersionID,proto3" json:"progressAgentVersionID,omitempty"`
+	Bindings               *ProjectBindings       `protobuf:"bytes,18,opt,name=bindings,proto3" json:"bindings,omitempty"`
 	ProgressAllowedSources []string               `protobuf:"bytes,17,rep,name=progressAllowedSources,proto3" json:"progressAllowedSources,omitempty"`
 	AllowMemberCreate      bool                   `protobuf:"varint,1,opt,name=allowMemberCreate,proto3" json:"allowMemberCreate,omitempty"`
 	AiEnabled              bool                   `protobuf:"varint,2,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
-	AgentID                string                 `protobuf:"bytes,3,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	Revision               int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
 	Self                   *Account               `protobuf:"bytes,5,opt,name=self,proto3" json:"self,omitempty"`
 	Identity               string                 `protobuf:"bytes,6,opt,name=identity,proto3" json:"identity,omitempty"`
@@ -786,7 +1050,7 @@ type SettingView struct {
 
 func (x *SettingView) Reset() {
 	*x = SettingView{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -798,7 +1062,7 @@ func (x *SettingView) String() string {
 func (*SettingView) ProtoMessage() {}
 
 func (x *SettingView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -811,28 +1075,14 @@ func (x *SettingView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SettingView.ProtoReflect.Descriptor instead.
 func (*SettingView) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *SettingView) GetProgressGrantID() string {
+func (x *SettingView) GetBindings() *ProjectBindings {
 	if x != nil {
-		return x.ProgressGrantID
+		return x.Bindings
 	}
-	return ""
-}
-
-func (x *SettingView) GetProgressGrantRevision() int64 {
-	if x != nil {
-		return x.ProgressGrantRevision
-	}
-	return 0
-}
-
-func (x *SettingView) GetProgressAgentVersionID() string {
-	if x != nil {
-		return x.ProgressAgentVersionID
-	}
-	return ""
+	return nil
 }
 
 func (x *SettingView) GetProgressAllowedSources() []string {
@@ -854,13 +1104,6 @@ func (x *SettingView) GetAiEnabled() bool {
 		return x.AiEnabled
 	}
 	return false
-}
-
-func (x *SettingView) GetAgentID() string {
-	if x != nil {
-		return x.AgentID
-	}
-	return ""
 }
 
 func (x *SettingView) GetRevision() int64 {
@@ -949,7 +1192,7 @@ type ParticipantView struct {
 
 func (x *ParticipantView) Reset() {
 	*x = ParticipantView{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -961,7 +1204,7 @@ func (x *ParticipantView) String() string {
 func (*ParticipantView) ProtoMessage() {}
 
 func (x *ParticipantView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -974,7 +1217,7 @@ func (x *ParticipantView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParticipantView.ProtoReflect.Descriptor instead.
 func (*ParticipantView) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ParticipantView) GetId() string {
@@ -1082,7 +1325,7 @@ type ProjectItem struct {
 
 func (x *ProjectItem) Reset() {
 	*x = ProjectItem{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[6]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1094,7 +1337,7 @@ func (x *ProjectItem) String() string {
 func (*ProjectItem) ProtoMessage() {}
 
 func (x *ProjectItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[6]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1107,7 +1350,7 @@ func (x *ProjectItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectItem.ProtoReflect.Descriptor instead.
 func (*ProjectItem) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ProjectItem) GetId() string {
@@ -1443,7 +1686,7 @@ type ProjectView struct {
 
 func (x *ProjectView) Reset() {
 	*x = ProjectView{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[7]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1455,7 +1698,7 @@ func (x *ProjectView) String() string {
 func (*ProjectView) ProtoMessage() {}
 
 func (x *ProjectView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[7]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1468,7 +1711,7 @@ func (x *ProjectView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectView.ProtoReflect.Descriptor instead.
 func (*ProjectView) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ProjectView) GetId() string {
@@ -1797,7 +2040,7 @@ type ProjectList struct {
 
 func (x *ProjectList) Reset() {
 	*x = ProjectList{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[8]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1809,7 +2052,7 @@ func (x *ProjectList) String() string {
 func (*ProjectList) ProtoMessage() {}
 
 func (x *ProjectList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[8]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1822,7 +2065,7 @@ func (x *ProjectList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectList.ProtoReflect.Descriptor instead.
 func (*ProjectList) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ProjectList) GetData() []*ProjectView {
@@ -1860,7 +2103,7 @@ type FileTicket struct {
 
 func (x *FileTicket) Reset() {
 	*x = FileTicket{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[9]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1872,7 +2115,7 @@ func (x *FileTicket) String() string {
 func (*FileTicket) ProtoMessage() {}
 
 func (x *FileTicket) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[9]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1885,7 +2128,7 @@ func (x *FileTicket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileTicket.ProtoReflect.Descriptor instead.
 func (*FileTicket) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *FileTicket) GetUrl() string {
@@ -1940,7 +2183,7 @@ type CommentList struct {
 
 func (x *CommentList) Reset() {
 	*x = CommentList{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1952,7 +2195,7 @@ func (x *CommentList) String() string {
 func (*CommentList) ProtoMessage() {}
 
 func (x *CommentList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1965,7 +2208,7 @@ func (x *CommentList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommentList.ProtoReflect.Descriptor instead.
 func (*CommentList) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CommentList) GetData() []*ProjectItem {
@@ -1982,32 +2225,31 @@ func (x *CommentList) GetTotal() int64 {
 	return 0
 }
 
-type ProgressAgent struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	GrantID        string                 `protobuf:"bytes,1,opt,name=grantID,proto3" json:"grantID,omitempty"`
-	GrantRevision  int64                  `protobuf:"varint,2,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
-	AgentVersionID string                 `protobuf:"bytes,3,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
-	Title          string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
-	AllowedSources []string               `protobuf:"bytes,5,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+type ListAssistantBindingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Action        string                 `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
+	BindingID     string                 `protobuf:"bytes,2,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	After         string                 `protobuf:"bytes,3,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ProgressAgent) Reset() {
-	*x = ProgressAgent{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
+func (x *ListAssistantBindingsRequest) Reset() {
+	*x = ListAssistantBindingsRequest{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ProgressAgent) String() string {
+func (x *ListAssistantBindingsRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ProgressAgent) ProtoMessage() {}
+func (*ListAssistantBindingsRequest) ProtoMessage() {}
 
-func (x *ProgressAgent) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
+func (x *ListAssistantBindingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2018,117 +2260,59 @@ func (x *ProgressAgent) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ProgressAgent.ProtoReflect.Descriptor instead.
-func (*ProgressAgent) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{11}
+// Deprecated: Use ListAssistantBindingsRequest.ProtoReflect.Descriptor instead.
+func (*ListAssistantBindingsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *ProgressAgent) GetGrantID() string {
+func (x *ListAssistantBindingsRequest) GetAction() string {
 	if x != nil {
-		return x.GrantID
+		return x.Action
 	}
 	return ""
 }
 
-func (x *ProgressAgent) GetGrantRevision() int64 {
+func (x *ListAssistantBindingsRequest) GetBindingID() string {
 	if x != nil {
-		return x.GrantRevision
+		return x.BindingID
+	}
+	return ""
+}
+
+func (x *ListAssistantBindingsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListAssistantBindingsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
 	}
 	return 0
 }
 
-func (x *ProgressAgent) GetAgentVersionID() string {
-	if x != nil {
-		return x.AgentVersionID
-	}
-	return ""
-}
-
-func (x *ProgressAgent) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *ProgressAgent) GetAllowedSources() []string {
-	if x != nil {
-		return x.AllowedSources
-	}
-	return nil
-}
-
-type ListProgressAgentsReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*ProgressAgent       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListProgressAgentsReply) Reset() {
-	*x = ListProgressAgentsReply{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListProgressAgentsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListProgressAgentsReply) ProtoMessage() {}
-
-func (x *ListProgressAgentsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListProgressAgentsReply.ProtoReflect.Descriptor instead.
-func (*ListProgressAgentsReply) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *ListProgressAgentsReply) GetData() []*ProgressAgent {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *ListProgressAgentsReply) GetNext() string {
-	if x != nil {
-		return x.Next
-	}
-	return ""
-}
-
 type Suggestion struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Source        string                 `protobuf:"bytes,6,opt,name=source,proto3" json:"source,omitempty"`
-	Metering      string                 `protobuf:"bytes,7,opt,name=metering,proto3" json:"metering,omitempty"`
-	Replayed      bool                   `protobuf:"varint,8,opt,name=replayed,proto3" json:"replayed,omitempty"`
-	Status        string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
-	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
-	Data          []*ProjectItem         `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	SelectedIDs   []string               `protobuf:"bytes,3,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
-	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	ProjectRunID  string                 `protobuf:"bytes,5,opt,name=projectRunID,proto3" json:"projectRunID,omitempty"`
-	AiRunID       string                 `protobuf:"bytes,10,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Source          string                 `protobuf:"bytes,6,opt,name=source,proto3" json:"source,omitempty"`
+	Metering        string                 `protobuf:"bytes,7,opt,name=metering,proto3" json:"metering,omitempty"`
+	Replayed        bool                   `protobuf:"varint,8,opt,name=replayed,proto3" json:"replayed,omitempty"`
+	Status          string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
+	Text            string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Data            []*ProjectItem         `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
+	SelectedIDs     []string               `protobuf:"bytes,3,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
+	Revision        int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	ProjectRunID    string                 `protobuf:"bytes,5,opt,name=projectRunID,proto3" json:"projectRunID,omitempty"`
+	AiRunID         string                 `protobuf:"bytes,10,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	BindingRevision int64                  `protobuf:"varint,11,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Suggestion) Reset() {
 	*x = Suggestion{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2140,7 +2324,7 @@ func (x *Suggestion) String() string {
 func (*Suggestion) ProtoMessage() {}
 
 func (x *Suggestion) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2153,7 +2337,7 @@ func (x *Suggestion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Suggestion.ProtoReflect.Descriptor instead.
 func (*Suggestion) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Suggestion) GetSource() string {
@@ -2226,6 +2410,13 @@ func (x *Suggestion) GetAiRunID() string {
 	return ""
 }
 
+func (x *Suggestion) GetBindingRevision() int64 {
+	if x != nil {
+		return x.BindingRevision
+	}
+	return 0
+}
+
 // 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。
 type GetAgentRunOutcomeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2244,7 +2435,7 @@ type GetAgentRunOutcomeRequest struct {
 
 func (x *GetAgentRunOutcomeRequest) Reset() {
 	*x = GetAgentRunOutcomeRequest{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2256,7 +2447,7 @@ func (x *GetAgentRunOutcomeRequest) String() string {
 func (*GetAgentRunOutcomeRequest) ProtoMessage() {}
 
 func (x *GetAgentRunOutcomeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2269,7 +2460,7 @@ func (x *GetAgentRunOutcomeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentRunOutcomeRequest.ProtoReflect.Descriptor instead.
 func (*GetAgentRunOutcomeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetAgentRunOutcomeRequest) GetTenantID() string {
@@ -2349,7 +2540,7 @@ type AgentRunOutcome struct {
 
 func (x *AgentRunOutcome) Reset() {
 	*x = AgentRunOutcome{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2361,7 +2552,7 @@ func (x *AgentRunOutcome) String() string {
 func (*AgentRunOutcome) ProtoMessage() {}
 
 func (x *AgentRunOutcome) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2374,7 +2565,7 @@ func (x *AgentRunOutcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRunOutcome.ProtoReflect.Descriptor instead.
 func (*AgentRunOutcome) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AgentRunOutcome) GetProjectRunID() string {
@@ -2447,11 +2638,33 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\vselectedIDs\x18\v \x03(\tB)\xbaH&\x92\x01#\x10d\x18\x01\"\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\vselectedIDs\x12$\n" +
 	"\bfileName\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bfileName\x12*\n" +
 	"\tsizeBytes\x18\r \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x802(\x00R\tsizeBytes\x12)\n" +
-	"\vcontentType\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x7fR\vcontentType\"\x84\x12\n" +
-	"\x0eProjectCommand\x121\n" +
-	"\x0fprogressGrantID\x18. \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fprogressGrantID\x12=\n" +
-	"\x15progressGrantRevision\x18/ \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15progressGrantRevision\x12?\n" +
-	"\x16progressAgentVersionID\x180 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x16progressAgentVersionID\x12X\n" +
+	"\vcontentType\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x7fR\vcontentType\"\xad\x02\n" +
+	"\x0fAgentBindingRef\x12:\n" +
+	"\tbindingID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\tbindingID\x12)\n" +
+	"\x04mode\x18\x02 \x01(\tB\x15\xbaH\x12r\x10R\x06followR\x06pinnedR\x04mode\x12M\n" +
+	"\x10bindingVersionID\x18\x03 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\x10bindingVersionID\x12/\n" +
+	"\x0eaccessRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0eaccessRevision\x123\n" +
+	"\x10securityRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10securityRevision\"\x8d\x02\n" +
+	"\rBindingChoice\x12\x1c\n" +
+	"\tbindingID\x18\x01 \x01(\tR\tbindingID\x12*\n" +
+	"\x10bindingVersionID\x18\x02 \x01(\tR\x10bindingVersionID\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x18\n" +
+	"\acurrent\x18\x06 \x01(\bR\acurrent\x12&\n" +
+	"\x0eaccessRevision\x18\a \x01(\x03R\x0eaccessRevision\x12*\n" +
+	"\x10securityRevision\x18\b \x01(\x03R\x10securityRevision\"[\n" +
+	"\x0eBindingChoices\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.project.BindingChoiceR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xe8\x01\n" +
+	"\x0fProjectBindings\x12E\n" +
+	"\vpreviewPlan\x18\x01 \x01(\v2#.api.shared.project.AgentBindingRefR\vpreviewPlan\x12I\n" +
+	"\rdraftProgress\x18\x02 \x01(\v2#.api.shared.project.AgentBindingRefR\rdraftProgress\x12C\n" +
+	"\n" +
+	"askProject\x18\x03 \x01(\v2#.api.shared.project.AgentBindingRefR\n" +
+	"askProject\"\xb6\x11\n" +
+	"\x0eProjectCommand\x12?\n" +
+	"\bbindings\x182 \x01(\v2#.api.shared.project.ProjectBindingsR\bbindings\x12X\n" +
 	"\x16progressAllowedSources\x181 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x16progressAllowedSources\x12=\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x1f\xbaH\x1cr\x1a \x10(?2\x14^[!-.0-9;-~]{16,63}$R\tcommandID\x12?\n" +
 	"\tprojectID\x18\x02 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tprojectID\x12=\n" +
@@ -2482,8 +2695,7 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\bpriority\x18\x18 \x01(\tB\a\xbaH\x04r\x02(?R\bpriority\x12\x18\n" +
 	"\aenabled\x18\x19 \x01(\bR\aenabled\x12,\n" +
 	"\x11allowMemberCreate\x18\x1a \x01(\bR\x11allowMemberCreate\x12\x1c\n" +
-	"\taiEnabled\x18\x1b \x01(\bR\taiEnabled\x12;\n" +
-	"\aagentID\x18\x1c \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\aagentID\x12\x1e\n" +
+	"\taiEnabled\x18\x1b \x01(\bR\taiEnabled\x12\x1e\n" +
 	"\x05token\x18\x1d \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x05token\x12#\n" +
 	"\btenantID\x18\x1e \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12K\n" +
 	"\vselectedIDs\x18\x1f \x03(\tB)\xbaH&\x92\x01#\x10d\x18\x01\"\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\vselectedIDs\x12$\n" +
@@ -2506,22 +2718,19 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\x06health\x18* \x01(\tB\a\xbaH\x04r\x02(?R\x06health\x12E\n" +
 	"\fprojectRunID\x18+ \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\fprojectRunID\x12#\n" +
 	"\bidentity\x18, \x01(\tB\a\xbaH\x04r\x02(?R\bidentity\x12?\n" +
-	"\tpartnerID\x18- \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tpartnerID\"\xae\x01\n" +
+	"\tpartnerID\x18- \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tpartnerIDJ\x04\b\x1c\x10\x1dJ\x04\b.\x10/J\x04\b/\x100J\x04\b0\x101R\aagentIDR\x0fprogressGrantIDR\x15progressGrantRevisionR\x16progressAgentVersionID\"\xae\x01\n" +
 	"\fActionResult\x12\x1c\n" +
 	"\tprojectID\x18\x01 \x01(\tR\tprojectID\x12\x1a\n" +
 	"\bobjectID\x18\x02 \x01(\tR\bobjectID\x12\x1a\n" +
 	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12\x14\n" +
 	"\x05token\x18\x05 \x01(\tR\x05token\x12\x1a\n" +
-	"\breplayed\x18\x06 \x01(\bR\breplayed\"\xdd\x05\n" +
-	"\vSettingView\x121\n" +
-	"\x0fprogressGrantID\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fprogressGrantID\x12=\n" +
-	"\x15progressGrantRevision\x18\x0f \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15progressGrantRevision\x12?\n" +
-	"\x16progressAgentVersionID\x18\x10 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x16progressAgentVersionID\x12X\n" +
+	"\breplayed\x18\x06 \x01(\bR\breplayed\"\xb2\x05\n" +
+	"\vSettingView\x12?\n" +
+	"\bbindings\x18\x12 \x01(\v2#.api.shared.project.ProjectBindingsR\bbindings\x12X\n" +
 	"\x16progressAllowedSources\x18\x11 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x16progressAllowedSources\x12,\n" +
 	"\x11allowMemberCreate\x18\x01 \x01(\bR\x11allowMemberCreate\x12\x1c\n" +
-	"\taiEnabled\x18\x02 \x01(\bR\taiEnabled\x12\x18\n" +
-	"\aagentID\x18\x03 \x01(\tR\aagentID\x12\x1a\n" +
+	"\taiEnabled\x18\x02 \x01(\bR\taiEnabled\x12\x1a\n" +
 	"\brevision\x18\x04 \x01(\x03R\brevision\x12/\n" +
 	"\x04self\x18\x05 \x01(\v2\x1b.api.shared.project.AccountR\x04self\x12\x1a\n" +
 	"\bidentity\x18\x06 \x01(\tR\bidentity\x12\x16\n" +
@@ -2532,7 +2741,7 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\bR\vfileEnabled\x12&\n" +
 	"\x0ecommentEnabled\x18\v \x01(\bR\x0ecommentEnabled\x12(\n" +
 	"\x0fapprovalEnabled\x18\f \x01(\bR\x0fapprovalEnabled\x12&\n" +
-	"\x0eallowedActions\x18\r \x03(\tR\x0eallowedActions\"\xfc\x01\n" +
+	"\x0eallowedActions\x18\r \x03(\tR\x0eallowedActionsJ\x04\b\x03\x10\x04J\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x10\x10\x11R\aagentIDR\x0fprogressGrantIDR\x15progressGrantRevisionR\x16progressAgentVersionID\"\xfc\x01\n" +
 	"\x0fParticipantView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
 	"\aaccount\x18\x02 \x01(\v2\x1b.api.shared.project.AccountR\aaccount\x12\x12\n" +
@@ -2660,16 +2869,13 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"X\n" +
 	"\vCommentList\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.project.ProjectItemR\x04data\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\xb5\x01\n" +
-	"\rProgressAgent\x12\x18\n" +
-	"\agrantID\x18\x01 \x01(\tR\agrantID\x12$\n" +
-	"\rgrantRevision\x18\x02 \x01(\x03R\rgrantRevision\x12&\n" +
-	"\x0eagentVersionID\x18\x03 \x01(\tR\x0eagentVersionID\x12\x14\n" +
-	"\x05title\x18\x04 \x01(\tR\x05title\x12&\n" +
-	"\x0eallowedSources\x18\x05 \x03(\tR\x0eallowedSources\"d\n" +
-	"\x17ListProgressAgentsReply\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.shared.project.ProgressAgentR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xb9\x02\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xe6\x01\n" +
+	"\x1cListAssistantBindingsRequest\x12E\n" +
+	"\x06action\x18\x01 \x01(\tB-\xbaH*r(R\vpreviewPlanR\rdraftProgressR\n" +
+	"askProjectR\x06action\x12?\n" +
+	"\tbindingID\x18\x02 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tbindingID\x12\x1d\n" +
+	"\x05after\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\x05after\x12\x1f\n" +
+	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\xe3\x02\n" +
 	"\n" +
 	"Suggestion\x12\x16\n" +
 	"\x06source\x18\x06 \x01(\tR\x06source\x12\x1a\n" +
@@ -2682,7 +2888,8 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\x04 \x01(\x03R\brevision\x12\"\n" +
 	"\fprojectRunID\x18\x05 \x01(\tR\fprojectRunID\x12\x18\n" +
 	"\aaiRunID\x18\n" +
-	" \x01(\tR\aaiRunID\"\xc4\x03\n" +
+	" \x01(\tR\aaiRunID\x12(\n" +
+	"\x0fbindingRevision\x18\v \x01(\x03R\x0fbindingRevision\"\xc4\x03\n" +
 	"\x19GetAgentRunOutcomeRequest\x12%\n" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x1f\n" +
 	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x12E\n" +
@@ -2719,59 +2926,67 @@ func file_shared_project_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_project_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_shared_project_v1_plus_message_proto_goTypes = []any{
-	(*Account)(nil),                   // 0: api.shared.project.Account
-	(*ProjectQuery)(nil),              // 1: api.shared.project.ProjectQuery
-	(*ProjectCommand)(nil),            // 2: api.shared.project.ProjectCommand
-	(*ActionResult)(nil),              // 3: api.shared.project.ActionResult
-	(*SettingView)(nil),               // 4: api.shared.project.SettingView
-	(*ParticipantView)(nil),           // 5: api.shared.project.ParticipantView
-	(*ProjectItem)(nil),               // 6: api.shared.project.ProjectItem
-	(*ProjectView)(nil),               // 7: api.shared.project.ProjectView
-	(*ProjectList)(nil),               // 8: api.shared.project.ProjectList
-	(*FileTicket)(nil),                // 9: api.shared.project.FileTicket
-	(*CommentList)(nil),               // 10: api.shared.project.CommentList
-	(*ProgressAgent)(nil),             // 11: api.shared.project.ProgressAgent
-	(*ListProgressAgentsReply)(nil),   // 12: api.shared.project.ListProgressAgentsReply
-	(*Suggestion)(nil),                // 13: api.shared.project.Suggestion
-	(*GetAgentRunOutcomeRequest)(nil), // 14: api.shared.project.GetAgentRunOutcomeRequest
-	(*AgentRunOutcome)(nil),           // 15: api.shared.project.AgentRunOutcome
-	nil,                               // 16: api.shared.project.FileTicket.HeadersEntry
+	(*Account)(nil),                      // 0: api.shared.project.Account
+	(*ProjectQuery)(nil),                 // 1: api.shared.project.ProjectQuery
+	(*AgentBindingRef)(nil),              // 2: api.shared.project.AgentBindingRef
+	(*BindingChoice)(nil),                // 3: api.shared.project.BindingChoice
+	(*BindingChoices)(nil),               // 4: api.shared.project.BindingChoices
+	(*ProjectBindings)(nil),              // 5: api.shared.project.ProjectBindings
+	(*ProjectCommand)(nil),               // 6: api.shared.project.ProjectCommand
+	(*ActionResult)(nil),                 // 7: api.shared.project.ActionResult
+	(*SettingView)(nil),                  // 8: api.shared.project.SettingView
+	(*ParticipantView)(nil),              // 9: api.shared.project.ParticipantView
+	(*ProjectItem)(nil),                  // 10: api.shared.project.ProjectItem
+	(*ProjectView)(nil),                  // 11: api.shared.project.ProjectView
+	(*ProjectList)(nil),                  // 12: api.shared.project.ProjectList
+	(*FileTicket)(nil),                   // 13: api.shared.project.FileTicket
+	(*CommentList)(nil),                  // 14: api.shared.project.CommentList
+	(*ListAssistantBindingsRequest)(nil), // 15: api.shared.project.ListAssistantBindingsRequest
+	(*Suggestion)(nil),                   // 16: api.shared.project.Suggestion
+	(*GetAgentRunOutcomeRequest)(nil),    // 17: api.shared.project.GetAgentRunOutcomeRequest
+	(*AgentRunOutcome)(nil),              // 18: api.shared.project.AgentRunOutcome
+	nil,                                  // 19: api.shared.project.FileTicket.HeadersEntry
 }
 var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
-	0,  // 0: api.shared.project.ProjectCommand.account:type_name -> api.shared.project.Account
-	0,  // 1: api.shared.project.SettingView.self:type_name -> api.shared.project.Account
-	0,  // 2: api.shared.project.ParticipantView.account:type_name -> api.shared.project.Account
-	0,  // 3: api.shared.project.ProjectItem.account:type_name -> api.shared.project.Account
-	5,  // 4: api.shared.project.ProjectView.participants:type_name -> api.shared.project.ParticipantView
-	6,  // 5: api.shared.project.ProjectView.invitations:type_name -> api.shared.project.ProjectItem
-	6,  // 6: api.shared.project.ProjectView.phases:type_name -> api.shared.project.ProjectItem
-	6,  // 7: api.shared.project.ProjectView.workItems:type_name -> api.shared.project.ProjectItem
-	6,  // 8: api.shared.project.ProjectView.dependencies:type_name -> api.shared.project.ProjectItem
-	6,  // 9: api.shared.project.ProjectView.deliverables:type_name -> api.shared.project.ProjectItem
-	6,  // 10: api.shared.project.ProjectView.rounds:type_name -> api.shared.project.ProjectItem
-	6,  // 11: api.shared.project.ProjectView.milestones:type_name -> api.shared.project.ProjectItem
-	6,  // 12: api.shared.project.ProjectView.concerns:type_name -> api.shared.project.ProjectItem
-	6,  // 13: api.shared.project.ProjectView.records:type_name -> api.shared.project.ProjectItem
-	6,  // 14: api.shared.project.ProjectView.attachments:type_name -> api.shared.project.ProjectItem
-	6,  // 15: api.shared.project.ProjectView.partners:type_name -> api.shared.project.ProjectItem
-	6,  // 16: api.shared.project.ProjectView.grants:type_name -> api.shared.project.ProjectItem
-	6,  // 17: api.shared.project.ProjectView.releases:type_name -> api.shared.project.ProjectItem
-	6,  // 18: api.shared.project.ProjectView.activities:type_name -> api.shared.project.ProjectItem
-	6,  // 19: api.shared.project.ProjectView.handovers:type_name -> api.shared.project.ProjectItem
-	6,  // 20: api.shared.project.ProjectView.deliveries:type_name -> api.shared.project.ProjectItem
-	7,  // 21: api.shared.project.ProjectList.data:type_name -> api.shared.project.ProjectView
-	6,  // 22: api.shared.project.ProjectList.items:type_name -> api.shared.project.ProjectItem
-	16, // 23: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
-	6,  // 24: api.shared.project.CommentList.data:type_name -> api.shared.project.ProjectItem
-	11, // 25: api.shared.project.ListProgressAgentsReply.data:type_name -> api.shared.project.ProgressAgent
-	6,  // 26: api.shared.project.Suggestion.data:type_name -> api.shared.project.ProjectItem
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	3,  // 0: api.shared.project.BindingChoices.data:type_name -> api.shared.project.BindingChoice
+	2,  // 1: api.shared.project.ProjectBindings.previewPlan:type_name -> api.shared.project.AgentBindingRef
+	2,  // 2: api.shared.project.ProjectBindings.draftProgress:type_name -> api.shared.project.AgentBindingRef
+	2,  // 3: api.shared.project.ProjectBindings.askProject:type_name -> api.shared.project.AgentBindingRef
+	5,  // 4: api.shared.project.ProjectCommand.bindings:type_name -> api.shared.project.ProjectBindings
+	0,  // 5: api.shared.project.ProjectCommand.account:type_name -> api.shared.project.Account
+	5,  // 6: api.shared.project.SettingView.bindings:type_name -> api.shared.project.ProjectBindings
+	0,  // 7: api.shared.project.SettingView.self:type_name -> api.shared.project.Account
+	0,  // 8: api.shared.project.ParticipantView.account:type_name -> api.shared.project.Account
+	0,  // 9: api.shared.project.ProjectItem.account:type_name -> api.shared.project.Account
+	9,  // 10: api.shared.project.ProjectView.participants:type_name -> api.shared.project.ParticipantView
+	10, // 11: api.shared.project.ProjectView.invitations:type_name -> api.shared.project.ProjectItem
+	10, // 12: api.shared.project.ProjectView.phases:type_name -> api.shared.project.ProjectItem
+	10, // 13: api.shared.project.ProjectView.workItems:type_name -> api.shared.project.ProjectItem
+	10, // 14: api.shared.project.ProjectView.dependencies:type_name -> api.shared.project.ProjectItem
+	10, // 15: api.shared.project.ProjectView.deliverables:type_name -> api.shared.project.ProjectItem
+	10, // 16: api.shared.project.ProjectView.rounds:type_name -> api.shared.project.ProjectItem
+	10, // 17: api.shared.project.ProjectView.milestones:type_name -> api.shared.project.ProjectItem
+	10, // 18: api.shared.project.ProjectView.concerns:type_name -> api.shared.project.ProjectItem
+	10, // 19: api.shared.project.ProjectView.records:type_name -> api.shared.project.ProjectItem
+	10, // 20: api.shared.project.ProjectView.attachments:type_name -> api.shared.project.ProjectItem
+	10, // 21: api.shared.project.ProjectView.partners:type_name -> api.shared.project.ProjectItem
+	10, // 22: api.shared.project.ProjectView.grants:type_name -> api.shared.project.ProjectItem
+	10, // 23: api.shared.project.ProjectView.releases:type_name -> api.shared.project.ProjectItem
+	10, // 24: api.shared.project.ProjectView.activities:type_name -> api.shared.project.ProjectItem
+	10, // 25: api.shared.project.ProjectView.handovers:type_name -> api.shared.project.ProjectItem
+	10, // 26: api.shared.project.ProjectView.deliveries:type_name -> api.shared.project.ProjectItem
+	11, // 27: api.shared.project.ProjectList.data:type_name -> api.shared.project.ProjectView
+	10, // 28: api.shared.project.ProjectList.items:type_name -> api.shared.project.ProjectItem
+	19, // 29: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
+	10, // 30: api.shared.project.CommentList.data:type_name -> api.shared.project.ProjectItem
+	10, // 31: api.shared.project.Suggestion.data:type_name -> api.shared.project.ProjectItem
+	32, // [32:32] is the sub-list for method output_type
+	32, // [32:32] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_shared_project_v1_plus_message_proto_init() }
@@ -2785,7 +3000,7 @@ func file_shared_project_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_project_v1_plus_message_proto_rawDesc), len(file_shared_project_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   17,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

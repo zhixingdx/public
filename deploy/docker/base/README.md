@@ -65,6 +65,8 @@ extra:
 
 租户 IAM 等待 Temporal 健康，加载 [tenant-iam.yaml](tenant-iam.yaml) 中的 `default` namespace。平台 IAM 由初始化脚本设置 `extra.disable_join_openings: true`，不挂此文件。首次切换、异常排查和回退见 [IAM 部署](../../../backend/base/iam/README.md#部署)。
 
+启用删除归档的服务（含两套 IAM）等待 Temporal 健康，PaaS 试用环境还等待命名空间初始化完成。Compose 统一注入 `OIPIVOT_AUDIT_TEMPORAL_ADDRESS=temporal:7233` 和 `OIPIVOT_AUDIT_TEMPORAL_NAMESPACE=default`。升级时用原来的启动入口重新创建受影响容器，单独执行 `restart` 无法加载新增环境变量。无需改动已有 `.local` 配置。按[审计确认补投](../../k8s/README.md#审计确认补投)核对计划与队列。
+
 业务 IAM 通过 `.local/tenant-identity/iam/config.local.yaml` 的 `extra.initTenants.data` 初始化官方单位 `10000`（`kind=official`、`realm=default`），与平台租户 `1000` 分开。首次初始化可通过环境变量 `OIPIVOT_OFFICIAL_ADMIN_PHONE` 指定管理员手机号，未设置时使用 `.local/iam/login.local.yaml` 中已配置的管理员手机号，口令独立生成。再次运行保留已有种子。已有本机部署重新运行初始化并重启 `base-iam` 后生效。使用自定义 YAML 或外部租户种子时请在对应来源维护官方单位。
 
 所有租户都可由具备 `SetTemplateVisibility` 权限的员工共享本单位任务模板。升级 `shared-task` 前，从实际挂载的任务配置（默认 `.local/extended/shared-task/config.yaml`）删除 `extra.officialTenantID`。初始化会保留已有配置，新镜像遇到旧键会拒绝启动。保留成员开关、流程授权和数据库连接，更新镜像与配置后重建任务容器。业务 IAM 的官方单位、审批和 AI 服务的配置不受影响。
@@ -119,6 +121,14 @@ extra:
 单人调账默认关闭。确需开通时，在 `OIPIVOT_LOCAL_DIR` 指向的 `extended/shared-inventory/config.yaml` 中合并 `extra.singleOwnerAdjustment`，按库存品基础单位同时填写 `perEventLimit` 和 `dailyLimit` 两个正整数，单次不高于当日，当日不超过一万亿。重建库存并核对各副本一致。平台上限不赋予员工权限，租户仍须设置库点与库存品政策。关闭时删除整个配置项，勿填零值。
 
 员工在 `/t/tw-local-east/admin/inventory` 新建库存品。库存品选择还需开通 `shared-inventory-items` 菜单对应的查询动作。启用店铺、销方和自提网点后，在店铺授权授予 `stockBind`。开空仓不会自动授予库内权限。授权管理员明确授予查看、配置、供货、收货和质检，换库时需要原库和新库两边的供货权。配置员工先看影响再改安全库存。顾客退回由履约通过原有内网证书登记，实收先进隔离。员工在管理台按原库点权限查看和检验退回，凭证通过原有私有存储入口上传和预览。营业员只需库存摘要入口及对应店点的 `stockRead`，看不到其他店点和库内余额。停用和恢复见[库存验收](../../../docker/acceptance/inventory/README.md)。
+
+## 租户财务
+
+使用扩展组和交易覆盖文件 `compose.trade.yaml`。先按本机初始化流程准备 `shared-finance` 独立数据库、审计身份、订阅有效期校验、私有存储和 Temporal。财务服务只向员工管理台开放 11124 端口下的 35 个 POST 路由。更新管理台菜单和代理配置后，再按[员工分工](../../../backend/shared/finance/README.md#员工管理台)授权。交易财务和租户财务分别设置权限。
+
+初始化为五个上游分别生成或补全客户端和服务端信任链。目录和支付分别挂载 `commerce-tls/finance-client-tls`、`commerce-tls/payment-finance-tls`，交易、履约和发票分别挂载 `trade-finance-tls`、`fulfillment-finance-tls`、`invoice-finance-tls`。客户端只挂自己的目录。上游服务端的 `clients.pem` 包含允许的调用方信任根。只更新证书文件不会让运行中的连接重新握手，启用前重建受影响的本机容器并复核受信调用和拒绝用例。
+
+取数默认关闭。在 `.local/extended/` 对应服务的私有配置中按[上游授权清单](../../../backend/shared/finance/README.md#运行与恢复)分别配置。销售、采购与订阅均按接收方租户授权。未开放的来源须显示缺资料或待核。密钥和银行原件不能提交到仓库。
 
 ## 订单与交易
 

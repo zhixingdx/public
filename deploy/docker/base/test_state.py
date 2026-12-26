@@ -71,6 +71,51 @@ def create_minimal_core_material(root):
     write("dataset/config.local.yaml", db_config("dataset"))
 
 
+class AuditTemporalTest(unittest.TestCase):
+    def check_worker(self, path, service, audit):
+        # 生成归档逻辑不会自动改写服务的 Wire。核对实际构建入口，防止只入队却无人补投。
+        self.assertTrue("runtime.BindConfirmationOutbox(r.data.db)" in audit, "auto_audit.go 未绑定当前源库的确认队列")
+        self.assertTrue("func NewGeneratedAuditSource(" in audit, "auto_audit.go 缺少 NewGeneratedAuditSource")
+        source = f'return confirmation.Source{{Service: "{service}", Runtime: d.auditRuntime}}'
+        self.assertTrue(source in audit, "auto_audit.go 的补投来源与服务名或审计运行时不匹配")
+        provider = "NewGeneratedAuditSource"
+        if service == "base-iam":
+            provider = "NewIamAuditSource"
+            roles = path.with_name("audit_source.go").read_text()
+            self.assertIn("source := NewGeneratedAuditSource(d)", roles)
+            self.assertIn("source.PlatformIAM = cfg.DisableJoinOpenings", roles)
+        wire = (path.parents[2] / "cmd/app/wire_gen.go").read_text()
+        binding = re.search(rf"(?m)^\s*(\w+) := data\.{provider}\(", wire)
+        self.assertIsNotNone(binding, f"wire_gen.go 缺少 data.{provider}")
+        app = re.search(rf"(?m)^\s*[\w ,]+ := confirmation\.NewApp\([^\n]*, {binding[1]}\)$", wire)
+        self.assertIsNotNone(app, f"wire_gen.go 未将 data.{provider} 的结果交给 confirmation.NewApp")
+
+    def test_archive_services(self):
+        # make check 无需 Docker 或 Helm。对照生成的源库入口检查 Compose 和两套 Chart 的声明。
+        deploy = Path(__file__).resolve().parents[2]
+        sources = set()
+        for path in (deploy.parent / "backend").glob("*/*/internal/data/auto_audit.go"):
+            audit = path.read_text()
+            if "EnqueueDeleteConfirmations(" not in audit:
+                continue
+            service = "-".join(path.parts[-5:-3])
+            sources.add(service)
+            with self.subTest(service=service):
+                self.check_worker(path, service, audit)
+        self.assertIn("base-iam", sources)
+        sources.add("platform-base-iam")
+        compose = Path(__file__).with_name("compose.yaml").read_text().split("\nservices:\n", 1)[1]
+        services = re.findall(r"^  ([\w-]+):\n((?:^    .*\n|^\n)*)", compose, re.MULTILINE)
+        self.assertEqual({name for name, body in services if "*audit-temporal" in body or "*audit-keys" in body}, sources)
+        enabled = set()
+        for chart in ("base", "shared"):
+            catalog = (deploy / "k8s" / chart / "catalog.yaml").read_text()
+            for key, body in re.findall(r"^([\w-]+):\n((?:^  .*\n)*)", catalog, re.MULTILINE):
+                if "auditConfirmations: true" in body:
+                    enabled.add("platform-base-iam" if key == "platform-iam" else f"{chart}-{key}")
+        self.assertEqual(enabled, sources)
+
+
 class WorkflowTLSMaterialTest(unittest.TestCase):
     def test_cart_credentials_are_opt_in_and_do_not_replace_existing_material(self):
         with tempfile.TemporaryDirectory() as name, patch.dict(os.environ, OIPIVOT_CART_PROFILE=""):
@@ -283,7 +328,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertNotEqual((client / "ca.pem").read_bytes(), (payment / "ca.pem").read_bytes())
             self.assertEqual((server / "clients.pem").read_bytes(),
                              (server / "ca.pem").read_bytes() + (client / "ca.pem").read_bytes())
-            self.assertFalse((payment / "clients.pem").exists())
+            self.assertEqual((payment / "clients.pem").read_bytes(), (payment / "ca.pem").read_bytes())
             self.assertFalse((client / "ca.key").exists())
             for path, data in before.items():
                 self.assertEqual(path.read_bytes(), data)
@@ -312,7 +357,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertEqual(bundle.read_bytes(), old[bundle] + (worker / "ca.pem").read_bytes())
             self.assertEqual((worker / "catalog-ca.pem").read_bytes(), (server / "ca.pem").read_bytes())
             self.assertFalse((worker / "ca.key").exists())
-            self.assertFalse((payment / "clients.pem").exists())
+            self.assertEqual((payment / "clients.pem").read_bytes(), (payment / "ca.pem").read_bytes())
             self.assertNotEqual((worker / "ca.pem").read_bytes(), (root / "fulfillment-server-tls/ca.pem").read_bytes())
             for path, data in old.items():
                 if path != bundle:
@@ -787,11 +832,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
                     for removed in ("sellerScopes", "tradeRoutes", "tradeFinanceScopes", "tradeLedgerScopes"):
                         self.assertNotIn(removed, cfg["extra"])
@@ -884,7 +929,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(legacy_im.stat().st_mode), 0o444)
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
-            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-catalog", "shared-comment",
+            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations",
                           "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
@@ -949,6 +994,30 @@ class LocalDomainTest(unittest.TestCase):
                 for side in ("purchase", "sales"):
                     uri = f"/api/shared/{service}/manage/plus/{side}/list"
                     self.assertTrue(any(re.match(p, uri) for p in paths), (header, uri))
+
+    def test_finance_uses_separate_clients_and_preserves_certificates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            INIT_LOCAL.initialize_extended(root, ("shared-finance",))
+            config = json.loads((root / "extended/shared-finance/config.yaml").read_text())
+            self.assertEqual(config["workflow"]["hostPort"], "temporal:7233")
+            self.assertEqual(len(config["data"]["secret"]), 32)
+            self.assertNotIn("financeReader", config["extra"])
+            clients = {}
+            for name in ("trade", "invoice", "payment", "catalog", "fulfillment"):
+                path = root / "commerce-tls" if name in ("catalog", "payment") else root
+                client = path / ("finance-client-tls" if name == "catalog" else name + "-finance-tls")
+                server = path / (name + "-server-tls")
+                cert = client / "cert.pem"
+                san = subprocess.check_output(["openssl", "x509", "-in", cert, "-noout", "-ext", "subjectAltName"], text=True)
+                self.assertIn("URI:spiffe://oipivot.local/service/shared-finance", san)
+                for ca, leaf in ((server / "clients.pem", cert), (client / (name + "-ca.pem"), server / "cert.pem")):
+                    subprocess.run(["openssl", "verify", "-CAfile", ca, leaf], check=True, capture_output=True)
+                clients[cert] = cert.read_bytes()
+            self.assertEqual(len(set(clients.values())), 5)
+            INIT_LOCAL.initialize_extended(root, ("shared-invoice", "shared-trade", "shared-fulfillment", "shared-payment"))
+            for cert, prior in clients.items():
+                self.assertEqual(cert.read_bytes(), prior)
 
     def test_domain_file_proxy_matches_storage_limits(self):
         # 上传直连存储，域名入口和内层网关应使用同一上限，普通页面保留自己的限制。

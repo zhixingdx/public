@@ -5212,8 +5212,6 @@ type QueryActivityVersionPortalRequest struct {
 	EvaluationEnd *int64 `protobuf:"varint,25,opt,name=evaluationEnd,proto3,oneof" json:"evaluationEnd,omitempty"`
 	// 评分结构版本
 	EvaluationSchemaVersionID *string `protobuf:"bytes,26,opt,name=evaluationSchemaVersionID,proto3,oneof" json:"evaluationSchemaVersionID,omitempty"`
-	// 辅助评审智能体
-	AgentID *string `protobuf:"bytes,27,opt,name=agentID,proto3,oneof" json:"agentID,omitempty"`
 	// 最早发布结果时间
 	ResultTime *int64 `protobuf:"varint,29,opt,name=resultTime,proto3,oneof" json:"resultTime,omitempty"`
 	// 本人可见得分
@@ -5514,13 +5512,6 @@ func (x *QueryActivityVersionPortalRequest) GetEvaluationEnd() int64 {
 func (x *QueryActivityVersionPortalRequest) GetEvaluationSchemaVersionID() string {
 	if x != nil && x.EvaluationSchemaVersionID != nil {
 		return *x.EvaluationSchemaVersionID
-	}
-	return ""
-}
-
-func (x *QueryActivityVersionPortalRequest) GetAgentID() string {
-	if x != nil && x.AgentID != nil {
-		return *x.AgentID
 	}
 	return ""
 }
@@ -5886,8 +5877,6 @@ type ListActivityVersionPortalRequest struct {
 	EvaluationEnd *int64 `protobuf:"varint,25,opt,name=evaluationEnd,proto3,oneof" json:"evaluationEnd,omitempty"`
 	// 评分结构版本
 	EvaluationSchemaVersionID *string `protobuf:"bytes,26,opt,name=evaluationSchemaVersionID,proto3,oneof" json:"evaluationSchemaVersionID,omitempty"`
-	// 辅助评审智能体
-	AgentID *string `protobuf:"bytes,27,opt,name=agentID,proto3,oneof" json:"agentID,omitempty"`
 	// 最早发布结果时间
 	ResultTime *int64 `protobuf:"varint,29,opt,name=resultTime,proto3,oneof" json:"resultTime,omitempty"`
 	// 本人可见得分
@@ -6188,13 +6177,6 @@ func (x *ListActivityVersionPortalRequest) GetEvaluationEnd() int64 {
 func (x *ListActivityVersionPortalRequest) GetEvaluationSchemaVersionID() string {
 	if x != nil && x.EvaluationSchemaVersionID != nil {
 		return *x.EvaluationSchemaVersionID
-	}
-	return ""
-}
-
-func (x *ListActivityVersionPortalRequest) GetAgentID() string {
-	if x != nil && x.AgentID != nil {
-		return *x.AgentID
 	}
 	return ""
 }
@@ -6560,8 +6542,6 @@ type ActivityVersionPortalDetailReply struct {
 	EvaluationEnd int64 `protobuf:"varint,25,opt,name=evaluationEnd,proto3" json:"evaluationEnd,omitempty"`
 	// 评分结构版本
 	EvaluationSchemaVersionID string `protobuf:"bytes,26,opt,name=evaluationSchemaVersionID,proto3" json:"evaluationSchemaVersionID,omitempty"`
-	// 辅助评审智能体
-	AgentID string `protobuf:"bytes,27,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	// 评审说明
 	EvaluationInstructions string `protobuf:"bytes,28,opt,name=evaluationInstructions,proto3" json:"evaluationInstructions,omitempty"`
 	// 最早发布结果时间
@@ -6820,13 +6800,6 @@ func (x *ActivityVersionPortalDetailReply) GetEvaluationSchemaVersionID() string
 	return ""
 }
 
-func (x *ActivityVersionPortalDetailReply) GetAgentID() string {
-	if x != nil {
-		return x.AgentID
-	}
-	return ""
-}
-
 func (x *ActivityVersionPortalDetailReply) GetEvaluationInstructions() string {
 	if x != nil {
 		return x.EvaluationInstructions
@@ -7071,8 +7044,6 @@ type ActivityVersionPortalRowsItem struct {
 	EvaluationEnd int64 `protobuf:"varint,25,opt,name=evaluationEnd,proto3" json:"evaluationEnd,omitempty"`
 	// 评分结构版本
 	EvaluationSchemaVersionID string `protobuf:"bytes,26,opt,name=evaluationSchemaVersionID,proto3" json:"evaluationSchemaVersionID,omitempty"`
-	// 辅助评审智能体
-	AgentID string `protobuf:"bytes,27,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	// 最早发布结果时间
 	ResultTime int64 `protobuf:"varint,29,opt,name=resultTime,proto3" json:"resultTime,omitempty"`
 	// 本人可见得分
@@ -7315,13 +7286,6 @@ func (x *ActivityVersionPortalRowsItem) GetEvaluationEnd() int64 {
 func (x *ActivityVersionPortalRowsItem) GetEvaluationSchemaVersionID() string {
 	if x != nil {
 		return x.EvaluationSchemaVersionID
-	}
-	return ""
-}
-
-func (x *ActivityVersionPortalRowsItem) GetAgentID() string {
-	if x != nil {
-		return x.AgentID
 	}
 	return ""
 }
@@ -19443,7 +19407,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xd4\x1e\n" +
+	"totalPages\"\xa9\x1e\n" +
 	"!QueryActivityVersionPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -19478,67 +19442,66 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\vcanEvaluate\x18\x17 \x01(\bH\x16R\vcanEvaluate\x88\x01\x01\x12-\n" +
 	"\x0fevaluationStart\x18\x18 \x01(\x03H\x17R\x0fevaluationStart\x88\x01\x01\x12)\n" +
 	"\revaluationEnd\x18\x19 \x01(\x03H\x18R\revaluationEnd\x88\x01\x01\x12A\n" +
-	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tH\x19R\x19evaluationSchemaVersionID\x88\x01\x01\x12\x1d\n" +
-	"\aagentID\x18\x1b \x01(\tH\x1aR\aagentID\x88\x01\x01\x12#\n" +
+	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tH\x19R\x19evaluationSchemaVersionID\x88\x01\x01\x12#\n" +
 	"\n" +
-	"resultTime\x18\x1d \x01(\x03H\x1bR\n" +
+	"resultTime\x18\x1d \x01(\x03H\x1aR\n" +
 	"resultTime\x88\x01\x01\x12!\n" +
-	"\tshowScore\x18\x1e \x01(\bH\x1cR\tshowScore\x88\x01\x01\x12)\n" +
-	"\rpublicResults\x18\x1f \x01(\bH\x1dR\rpublicResults\x88\x01\x01\x12$\n" +
+	"\tshowScore\x18\x1e \x01(\bH\x1bR\tshowScore\x88\x01\x01\x12)\n" +
+	"\rpublicResults\x18\x1f \x01(\bH\x1cR\rpublicResults\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x1eR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x1dR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x1fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x1eR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH R\x05title\x88\x01\x01\x12 \n" +
-	"\brevision\x18\xef\x01 \x01(\x03H!R\brevision\x88\x01\x01\x12A\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x1fR\x05title\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H R\brevision\x88\x01\x01\x12A\n" +
 	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
-	"deprecatedH\"R\x06status\x88\x01\x01\x12&\n" +
-	"\vcontentHash\x18\xf1\x01 \x01(\tH#R\vcontentHash\x88\x01\x01\x12*\n" +
-	"\rpublishedTime\x18\xf2\x01 \x01(\x03H$R\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH%R\x10publishedByStaff\x88\x01\x01\x12$\n" +
+	"deprecatedH!R\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\"R\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H#R\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH$R\x10publishedByStaff\x88\x01\x01\x12$\n" +
 	"\n" +
-	"titleLocal\x18\xb0\x02 \x01(\tH&R\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tH%R\n" +
 	"titleLocal\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH'R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH&R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12#\n" +
 	"\factivityIDIn\x18\x9d\x04 \x03(\tR\factivityIDIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H(R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H)R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H*R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H+R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H,R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H-R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H.R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H/R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH0R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH1R\ftitleNotLike\x88\x01\x01\x12\x1f\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H'R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H(R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H)R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H*R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H+R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H,R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H-R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H.R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH/R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH0R\ftitleNotLike\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"revisionIn\x18\xa1) \x03(\x03R\n" +
 	"revisionIn\x12%\n" +
 	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
 	"\n" +
-	"revisionGt\x18\xa3) \x01(\x03H2R\n" +
+	"revisionGt\x18\xa3) \x01(\x03H1R\n" +
 	"revisionGt\x88\x01\x01\x12&\n" +
-	"\vrevisionGte\x18\xa4) \x01(\x03H3R\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H2R\vrevisionGte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"revisionLt\x18\xa5) \x01(\x03H4R\n" +
+	"revisionLt\x18\xa5) \x01(\x03H3R\n" +
 	"revisionLt\x88\x01\x01\x12&\n" +
-	"\vrevisionLte\x18\xa6) \x01(\x03H5R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H4R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
 	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
 	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
 	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
-	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H6R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeGte\x18\xe0) \x01(\x03H7R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
-	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H8R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H9R\x10publishedTimeLte\x88\x01\x01\x12'\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H5R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H6R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H7R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H8R\x10publishedTimeLte\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
 	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H:R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H;R\x06offset\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H9R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H:R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_activityIDB\f\n" +
@@ -19571,9 +19534,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\f_canEvaluateB\x12\n" +
 	"\x10_evaluationStartB\x10\n" +
 	"\x0e_evaluationEndB\x1c\n" +
-	"\x1a_evaluationSchemaVersionIDB\n" +
-	"\n" +
-	"\b_agentIDB\r\n" +
+	"\x1a_evaluationSchemaVersionIDB\r\n" +
 	"\v_resultTimeB\f\n" +
 	"\n" +
 	"_showScoreB\x10\n" +
@@ -19608,7 +19569,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd6\x1e\n" +
+	"\a_offset\"\xab\x1e\n" +
 	" ListActivityVersionPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -19643,67 +19604,66 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\vcanEvaluate\x18\x17 \x01(\bH\x16R\vcanEvaluate\x88\x01\x01\x12-\n" +
 	"\x0fevaluationStart\x18\x18 \x01(\x03H\x17R\x0fevaluationStart\x88\x01\x01\x12)\n" +
 	"\revaluationEnd\x18\x19 \x01(\x03H\x18R\revaluationEnd\x88\x01\x01\x12A\n" +
-	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tH\x19R\x19evaluationSchemaVersionID\x88\x01\x01\x12\x1d\n" +
-	"\aagentID\x18\x1b \x01(\tH\x1aR\aagentID\x88\x01\x01\x12#\n" +
+	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tH\x19R\x19evaluationSchemaVersionID\x88\x01\x01\x12#\n" +
 	"\n" +
-	"resultTime\x18\x1d \x01(\x03H\x1bR\n" +
+	"resultTime\x18\x1d \x01(\x03H\x1aR\n" +
 	"resultTime\x88\x01\x01\x12!\n" +
-	"\tshowScore\x18\x1e \x01(\bH\x1cR\tshowScore\x88\x01\x01\x12)\n" +
-	"\rpublicResults\x18\x1f \x01(\bH\x1dR\rpublicResults\x88\x01\x01\x12$\n" +
+	"\tshowScore\x18\x1e \x01(\bH\x1bR\tshowScore\x88\x01\x01\x12)\n" +
+	"\rpublicResults\x18\x1f \x01(\bH\x1cR\rpublicResults\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x1eR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x1dR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x1fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x1eR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH R\x05title\x88\x01\x01\x12 \n" +
-	"\brevision\x18\xef\x01 \x01(\x03H!R\brevision\x88\x01\x01\x12A\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x1fR\x05title\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H R\brevision\x88\x01\x01\x12A\n" +
 	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
-	"deprecatedH\"R\x06status\x88\x01\x01\x12&\n" +
-	"\vcontentHash\x18\xf1\x01 \x01(\tH#R\vcontentHash\x88\x01\x01\x12*\n" +
-	"\rpublishedTime\x18\xf2\x01 \x01(\x03H$R\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH%R\x10publishedByStaff\x88\x01\x01\x12$\n" +
+	"deprecatedH!R\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\"R\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H#R\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH$R\x10publishedByStaff\x88\x01\x01\x12$\n" +
 	"\n" +
-	"titleLocal\x18\xb0\x02 \x01(\tH&R\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tH%R\n" +
 	"titleLocal\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH'R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH&R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12#\n" +
 	"\factivityIDIn\x18\x9d\x04 \x03(\tR\factivityIDIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H(R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H)R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H*R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H+R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H,R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H-R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H.R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H/R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH0R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH1R\ftitleNotLike\x88\x01\x01\x12\x1f\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H'R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H(R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H)R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H*R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H+R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H,R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H-R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H.R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH/R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH0R\ftitleNotLike\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"revisionIn\x18\xa1) \x03(\x03R\n" +
 	"revisionIn\x12%\n" +
 	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
 	"\n" +
-	"revisionGt\x18\xa3) \x01(\x03H2R\n" +
+	"revisionGt\x18\xa3) \x01(\x03H1R\n" +
 	"revisionGt\x88\x01\x01\x12&\n" +
-	"\vrevisionGte\x18\xa4) \x01(\x03H3R\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H2R\vrevisionGte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"revisionLt\x18\xa5) \x01(\x03H4R\n" +
+	"revisionLt\x18\xa5) \x01(\x03H3R\n" +
 	"revisionLt\x88\x01\x01\x12&\n" +
-	"\vrevisionLte\x18\xa6) \x01(\x03H5R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H4R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
 	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
 	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
 	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
-	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H6R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeGte\x18\xe0) \x01(\x03H7R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
-	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H8R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H9R\x10publishedTimeLte\x88\x01\x01\x12'\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H5R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H6R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H7R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H8R\x10publishedTimeLte\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
 	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H:R\x04page\x88\x01\x01\x12+\n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H9R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H;R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H:R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_activityIDB\f\n" +
@@ -19736,9 +19696,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\f_canEvaluateB\x12\n" +
 	"\x10_evaluationStartB\x10\n" +
 	"\x0e_evaluationEndB\x1c\n" +
-	"\x1a_evaluationSchemaVersionIDB\n" +
-	"\n" +
-	"\b_agentIDB\r\n" +
+	"\x1a_evaluationSchemaVersionIDB\r\n" +
 	"\v_resultTimeB\f\n" +
 	"\n" +
 	"_showScoreB\x10\n" +
@@ -19773,7 +19731,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x97\x0f\n" +
+	"\t_pageSize\"\xfd\x0e\n" +
 	" ActivityVersionPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
 	"\n" +
@@ -19807,8 +19765,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\vcanEvaluate\x18\x17 \x01(\bR\vcanEvaluate\x12(\n" +
 	"\x0fevaluationStart\x18\x18 \x01(\x03R\x0fevaluationStart\x12$\n" +
 	"\revaluationEnd\x18\x19 \x01(\x03R\revaluationEnd\x12<\n" +
-	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tR\x19evaluationSchemaVersionID\x12\x18\n" +
-	"\aagentID\x18\x1b \x01(\tR\aagentID\x126\n" +
+	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tR\x19evaluationSchemaVersionID\x126\n" +
 	"\x16evaluationInstructions\x18\x1c \x01(\tR\x16evaluationInstructions\x12\x1e\n" +
 	"\n" +
 	"resultTime\x18\x1d \x01(\x03R\n" +
@@ -19850,7 +19807,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_summaryLocalB\r\n" +
 	"\v_coverLocal\"n\n" +
 	"\x1fActivityVersionPortalMultiReply\x12K\n" +
-	"\x04data\x18\x01 \x03(\v27.api.shared.operations.ActivityVersionPortalDetailReplyR\x04data\"\xb0\f\n" +
+	"\x04data\x18\x01 \x03(\v27.api.shared.operations.ActivityVersionPortalDetailReplyR\x04data\"\x96\f\n" +
 	"\x1dActivityVersionPortalRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
 	"\n" +
@@ -19884,8 +19841,7 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\vcanEvaluate\x18\x17 \x01(\bR\vcanEvaluate\x12(\n" +
 	"\x0fevaluationStart\x18\x18 \x01(\x03R\x0fevaluationStart\x12$\n" +
 	"\revaluationEnd\x18\x19 \x01(\x03R\revaluationEnd\x12<\n" +
-	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tR\x19evaluationSchemaVersionID\x12\x18\n" +
-	"\aagentID\x18\x1b \x01(\tR\aagentID\x12\x1e\n" +
+	"\x19evaluationSchemaVersionID\x18\x1a \x01(\tR\x19evaluationSchemaVersionID\x12\x1e\n" +
 	"\n" +
 	"resultTime\x18\x1d \x01(\x03R\n" +
 	"resultTime\x12\x1c\n" +

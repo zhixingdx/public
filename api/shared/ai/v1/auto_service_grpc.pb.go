@@ -37,6 +37,7 @@ const (
 	SharedAiManage_ActivateAgentVersion_FullMethodName        = "/api.shared.ai.SharedAiManage/ActivateAgentVersion"
 	SharedAiManage_DetailAgentVersion_FullMethodName          = "/api.shared.ai.SharedAiManage/DetailAgentVersion"
 	SharedAiManage_ListAgentVersion_FullMethodName            = "/api.shared.ai.SharedAiManage/ListAgentVersion"
+	SharedAiManage_EditAgentVersionMetadata_FullMethodName    = "/api.shared.ai.SharedAiManage/EditAgentVersionMetadata"
 	SharedAiManage_RestoreAiWorkflow_FullMethodName           = "/api.shared.ai.SharedAiManage/RestoreAiWorkflow"
 	SharedAiManage_DetailAiWorkflow_FullMethodName            = "/api.shared.ai.SharedAiManage/DetailAiWorkflow"
 	SharedAiManage_DelAiWorkflow_FullMethodName               = "/api.shared.ai.SharedAiManage/DelAiWorkflow"
@@ -137,6 +138,8 @@ type SharedAiManageClient interface {
 	DetailAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...grpc.CallOption) (*AgentVersionDetailReply, error)
 	// 获取Agent版本列表
 	ListAgentVersion(ctx context.Context, in *ListAgentVersionRequest, opts ...grpc.CallOption) (*AgentVersionListReply, error)
+	// 编辑版本控制元数据
+	EditAgentVersionMetadata(ctx context.Context, in *EditAgentVersionMetadataRequest, opts ...grpc.CallOption) (*AgentVersionDetailReply, error)
 	// 恢复AI工作流归档
 	RestoreAiWorkflow(ctx context.Context, in *RestoreAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
 	// 获取AI工作流详情
@@ -407,6 +410,16 @@ func (c *sharedAiManageClient) ListAgentVersion(ctx context.Context, in *ListAge
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AgentVersionListReply)
 	err := c.cc.Invoke(ctx, SharedAiManage_ListAgentVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditAgentVersionMetadata(ctx context.Context, in *EditAgentVersionMetadataRequest, opts ...grpc.CallOption) (*AgentVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditAgentVersionMetadata_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1123,6 +1136,8 @@ type SharedAiManageServer interface {
 	DetailAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentVersionDetailReply, error)
 	// 获取Agent版本列表
 	ListAgentVersion(context.Context, *ListAgentVersionRequest) (*AgentVersionListReply, error)
+	// 编辑版本控制元数据
+	EditAgentVersionMetadata(context.Context, *EditAgentVersionMetadataRequest) (*AgentVersionDetailReply, error)
 	// 恢复AI工作流归档
 	RestoreAiWorkflow(context.Context, *RestoreAiWorkflowRequest) (*AiWorkflowDetailReply, error)
 	// 获取AI工作流详情
@@ -1307,6 +1322,9 @@ func (UnimplementedSharedAiManageServer) DetailAgentVersion(context.Context, *On
 }
 func (UnimplementedSharedAiManageServer) ListAgentVersion(context.Context, *ListAgentVersionRequest) (*AgentVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAgentVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditAgentVersionMetadata(context.Context, *EditAgentVersionMetadataRequest) (*AgentVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAgentVersionMetadata not implemented")
 }
 func (UnimplementedSharedAiManageServer) RestoreAiWorkflow(context.Context, *RestoreAiWorkflowRequest) (*AiWorkflowDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreAiWorkflow not implemented")
@@ -1763,6 +1781,24 @@ func _SharedAiManage_ListAgentVersion_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManageServer).ListAgentVersion(ctx, req.(*ListAgentVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditAgentVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAgentVersionMetadataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditAgentVersionMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditAgentVersionMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditAgentVersionMetadata(ctx, req.(*EditAgentVersionMetadataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3049,6 +3085,10 @@ var SharedAiManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAgentVersion",
 			Handler:    _SharedAiManage_ListAgentVersion_Handler,
+		},
+		{
+			MethodName: "EditAgentVersionMetadata",
+			Handler:    _SharedAiManage_EditAgentVersionMetadata_Handler,
 		},
 		{
 			MethodName: "RestoreAiWorkflow",

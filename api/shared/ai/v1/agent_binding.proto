@@ -1,0 +1,173 @@
+syntax = "proto3";
+package api.shared.ai;
+
+option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
+option java_multiple_files = true;
+option java_package = "api.shared.ai";
+
+// 业务配置只存这一选择。follow 禁填版本，pinned 必填已发布版本。
+message AgentBindingRef {
+  string bindingID = 1;
+  string mode = 2;
+  string bindingVersionID = 3;
+  int64 accessRevision = 4;
+  int64 securityRevision = 5;
+}
+
+// 内网按受信来源和用途解析，来源服务不可在请求体自行指定。
+message AgentBindingQuery {
+  string tenantID = 1;
+  string action = 2;
+  string contractVersion = 3;
+  string after = 4;
+  int32 limit = 5;
+  string bindingID = 6;
+}
+message AgentBindingResolution {
+  string tenantID = 1;
+  string action = 2;
+  string contractVersion = 3;
+  repeated AgentBindingRef refs = 4;
+  string actorType = 5;
+  string actorID = 6;
+  string identityCode = 7;
+}
+message BindingChoice {
+  string bindingID = 1;
+  string bindingVersionID = 2;
+  string code = 3;
+  string title = 4;
+  int64 revision = 5;
+  bool current = 6;
+  int64 releaseRevision = 7;
+  int64 accessRevision = 8;
+  int64 securityRevision = 9;
+  string agentVersionID = 10;
+  string targetDigest = 11;
+  repeated string allowedSources = 12;
+  string agentID = 13;
+  string assetTenantID = 14;
+  string grantID = 15;
+  int64 grantRevision = 16;
+  string executionMode = 17;
+  string source = 18;
+}
+message BindingChoices {
+  repeated BindingChoice data = 1;
+  string next = 2;
+}
+
+message BindingRecord {
+  string id = 1;
+  string tenantID = 2;
+  string realm = 3;
+  string code = 4;
+  string service = 5;
+  string action = 6;
+  string assetTenantID = 7;
+  string agentID = 8;
+  bool enabled = 9;
+  int64 releaseRevision = 10;
+  int64 accessRevision = 11;
+  string draftVersionID = 12;
+  string publishedVersionID = 13;
+  BindingRelease draft = 14;
+  BindingRelease current = 15;
+}
+message BindingRelease {
+  string id = 1;
+  string agentBindingID = 2;
+  int64 revision = 3;
+  string status = 4;
+  string contentHash = 5;
+  string title = 6;
+  string contractVersion = 7;
+  string agentVersionID = 8;
+  string grantID = 9;
+  int64 grantRevision = 10;
+  int64 eligibilityRevision = 11;
+  repeated string allowedSources = 12;
+  string manifest = 13;
+  string targetDigest = 14;
+  string proofRef = 15;
+  int64 validUntil = 16;
+  bool disabled = 17;
+  int64 securityRevision = 18;
+}
+message BindingTarget {
+  string manifest = 1;
+  string targetDigest = 2;
+  string executionMode = 3;
+  string deploymentVersionID = 4;
+  string source = 5;
+  string region = 6;
+  string recipient = 7;
+  string recipientDigest = 8;
+  string modelID = 9;
+  int32 maxTokens = 10;
+  int64 maxMicros = 11;
+}
+message BindingQuery {
+  string service = 1;
+  string action = 2;
+  string after = 3;
+  int32 limit = 4;
+  string bindingID = 5;
+  bool enabledOnly = 6;
+  string agentID = 7;
+}
+message BindingRecords { repeated BindingRecord data = 1; string next = 2; }
+message BindingHistory { repeated BindingRelease data = 1; string next = 2; BindingRecord binding = 3; }
+message BindingAsset {
+  string agentID = 1;
+  string agentVersionID = 2;
+  string title = 3;
+  int64 revision = 4;
+  repeated string allowedSources = 5;
+  string grantID = 6;
+  int64 grantRevision = 7;
+  int64 expiresAt = 8;
+  string executionMode = 9;
+  bool businessDisabled = 10;
+  int64 eligibilityRevision = 11;
+}
+message BindingAssets { repeated BindingAsset data = 1; string next = 2; }
+message BindingDraft {
+  string bindingID = 1;
+  string code = 2;
+  string service = 3;
+  string action = 4;
+  string title = 5;
+  string agentVersionID = 6;
+  repeated string allowedSources = 7;
+  string grantID = 8;
+  int64 grantRevision = 9;
+  string expectedDraftVersionID = 10;
+  string expectedContentHash = 11;
+  int64 expectedReleaseRevision = 12;
+  string proofRef = 13;
+}
+message BindingCommand {
+  string bindingID = 1;
+  string versionID = 2;
+  string expectedContentHash = 3;
+  string expectedPublishedVersionID = 4;
+  int64 expectedReleaseRevision = 5;
+  int64 expectedAccessRevision = 6;
+  int64 expectedSecurityRevision = 7;
+  string operation = 8;
+  string previewDigest = 9;
+}
+message BindingPreview {
+  BindingCommand command = 1;
+  BindingTarget target = 2;
+  BindingTarget previous = 3;
+  int64 validUntil = 4;
+  string reason = 5;
+  bool allowed = 6;
+}
+message BusinessEligibility {
+  string agentVersionID = 1;
+  int64 expectedRevision = 2;
+  bool disabled = 3;
+}

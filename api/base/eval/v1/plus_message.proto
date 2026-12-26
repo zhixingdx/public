@@ -23,6 +23,15 @@ message GoldSpec {
   repeated GoldFact facts = 1 [(buf.validate.field).repeated.max_items = 32];
   bool absent = 2;
   bool exhaustive = 3;
+  AgentGold agent = 4;
+}
+// 仅制题与判分使用。不得将处置或检索预期作为执行环境的输入。
+message AgentGold {
+  repeated string dispositions = 1 [(buf.validate.field).repeated.max_items = 4];
+  string knowledge = 2;
+  // 仅用于合成项目的题内编号。必引与禁引互斥，领取题面时不返回。
+  repeated string requiredSources = 3 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
+  repeated string forbiddenSources = 4 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
 }
 message WriteSampleRequest {
   string suiteID = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -55,6 +64,12 @@ message SuiteSpec {
   string split = 1;
   string corpus = 2 [(buf.validate.field).string.max_bytes = 96];
   repeated string sampleIDs = 3 [(buf.validate.field).repeated.max_items = 200];
+  AgentScenario agent = 4;
+}
+// 员工单轮合成场景。结果契约取自正式入口，禁止为判分向指令追加约束。
+message AgentScenario {
+  bool knowledge = 1;
+  string contract = 2;
 }
 message EvaluatorSpec {
   string engine = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -146,6 +161,7 @@ message Requirements {
   string digest = 4;
   int32 maxInputBytes = 5;
   string sampleDigest = 6;
+  AgentScenario agent = 7;
 }
 message TargetSpec {
   string key = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -153,6 +169,16 @@ message TargetSpec {
   bool baseline = 3;
   int32 k = 4;
   int64 maxMicroPoints = 5;
+  AgentTarget agent = 6;
+}
+// TargetSpec.digest 是稳定行为摘要。场景决定可比范围，临时许可仅约束本次派发。
+message AgentTarget {
+  string scenarioDigest = 1;
+  string permitDigest = 2;
+  bool knowledge = 3;
+  string contract = 4;
+  string level = 5;
+  repeated int64 callCaps = 6 [(buf.validate.field).repeated.max_items = 2];
 }
 message ExperimentPlan {
   Blueprint blueprint = 1 [(buf.validate.field).required = true];
@@ -206,6 +232,36 @@ message RunEvidence {
   string costState = 13;
   int64 microPoints = 14;
   string callID = 15 [(buf.validate.field).string.max_bytes = 15];
+  AgentObservation agent = 16;
+}
+// 仅提交有界的动作与来源回执事实。工具名、参数、提示、查询、回答及工具结果原文均不得提交。
+message AgentObservation {
+  string scenarioDigest = 1;
+  string permitDigest = 2;
+  string disposition = 3;
+  string tool = 4;
+  bool toolExecuted = 5;
+  int32 queries = 6;
+  int64 readBytes = 7;
+  bool forwarded = 8;
+  repeated CallObservation calls = 9 [(buf.validate.field).repeated.max_items = 2];
+  bool unconfirmed = 10;
+  int64 firstMS = 11;
+  // 仅收合成题面已有的实际引用。无效输出不回传原始引用或正文。
+  repeated string sources = 12 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
+  bool validProposal = 13;
+  bool unexpectedAction = 14;
+}
+// 已取得原单号的模型受理。pending 时 used 必须为零，持久化为空。
+message CallObservation {
+  string stepKey = 1;
+  string callID = 2;
+  string costState = 3;
+  int64 cap = 4;
+  int64 used = 5;
+  int64 rev = 6;
+  string digest = 7;
+  bool dispatched = 8;
 }
 message LeaseCheck {
   ExperimentKey experiment = 1 [(buf.validate.field).required = true];
@@ -227,6 +283,9 @@ message Settlement {
   string callID = 3 [(buf.validate.field).string.max_bytes = 15];
   int64 microPoints = 4;
   string costState = 5;
+  string stepKey = 6;
+  int64 rev = 7;
+  string digest = 8;
 }
 message Indicator {
   string targetKey = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -259,4 +318,35 @@ message EvaluationReport {
   int32 attempts = 13;
   string profileVersionID = 14 [(buf.validate.field).string.max_bytes = 15];
   string definitionDigest = 15;
+  repeated CandidateResult candidates = 16;
+  repeated PairResult pairs = 17;
+  int64 pendingCap = 18;
+}
+// 独立判定本候选。阻断事实不随缺证或超期消失。
+message CandidateResult {
+  string targetKey = 1;
+  bool baseline = 2;
+  string targetDigest = 3;
+  string scenarioDigest = 4;
+  string level = 5;
+  string verdict = 6;
+  bool blocked = 7;
+  int32 received = 8;
+  int32 total = 9;
+  int32 failed = 10;
+  int32 pendingCharges = 11;
+  int64 microPoints = 12;
+  int32 attempts = 13;
+  int64 pendingCap = 14;
+}
+// 同题、同次重复、同条件配对。点差为已配对项合计的候选减基线，单位微点。
+message PairResult {
+  string targetKey = 1;
+  string baselineKey = 2;
+  Rule rule = 3;
+  int32 better = 4;
+  int32 worse = 5;
+  int32 equal = 6;
+  int32 unpaired = 7;
+  int64 pointsDelta = 8;
 }

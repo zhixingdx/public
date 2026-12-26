@@ -16,6 +16,9 @@
 {{- $aftersale := dig "enabled" false (.Values.services.aftersale | default dict) }}
 {{- if not (kindIs "bool" $aftersale) }}{{ fail "services.aftersale.enabled 必须是布尔值" }}{{ end }}
 {{- if and $aftersale (not (.Values.services.trade | default dict).enabled) (not (dig "config" "services" "shared-trade" "" .Values.services.aftersale)) }}{{ fail "售后依赖交易，请启用 services.trade 或配置 services.aftersale.config.services.shared-trade" }}{{ end }}
+{{- $finance := dig "enabled" false (.Values.services.finance | default dict) }}
+{{- if not (kindIs "bool" $finance) }}{{ fail "services.finance.enabled 必须是布尔值" }}{{ end }}
+{{- $financePeers := list "catalog" "payment" "trade" "invoice" "fulfillment" }}
 {{- $invoice := dig "enabled" false (.Values.services.invoice | default dict) }}
 {{- if not (kindIs "bool" $invoice) }}{{ fail "services.invoice.enabled 必须是布尔值" }}{{ end }}
 {{- if and $invoice (not (.Values.services.trade | default dict).enabled) (not (dig "config" "services" "shared-trade" "" .Values.services.invoice)) }}{{ fail "发票依赖交易，请启用 services.trade 或配置 services.invoice.config.services.shared-trade" }}{{ end }}
@@ -36,7 +39,7 @@
 {{- $_ := unset $ports "project" }}
 {{- end }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
-{{- $requireMTLS := or $spec.requireGrpcMTLS (and (or $aftersale $invoice) (eq $key "trade")) (and (or $commerce $cart $promotion $inventory $invoice $fulfillment.enabled) (eq $key "catalog")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and $finance (has $key $financePeers)) (and (or $aftersale $invoice) (eq $key "trade")) (and (or $commerce $cart $promotion $inventory $invoice $fulfillment.enabled) (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $limits := mustMergeOverwrite (deepCopy ($.Values.resources.limits | default dict)) (dig "resources" "limits" (dict) $item) }}
 {{- $services := dict }}
@@ -50,7 +53,7 @@
 {{- if $requireMTLS }}
 {{- $mtls := dict "certFile" "/run/service-secret/service.crt" "keyFile" "/run/service-secret/service.key" "clientCAFile" "/run/service-secret/ca.crt" }}
 {{- $_ := set $cfg.server "grpc" (dict "mtls" $mtls) }}
-{{- if has $key (list "cart" "promotion" "inventory") }}
+{{- if or (has $key (list "cart" "promotion" "inventory")) (and $finance (eq $key "invoice")) }}
 {{- $_ := set $cfg.server.grpc "addr" (printf "0.0.0.0:%v" $ports.grpc) }}
 {{- $_ := set $cfg.server.grpc "timeout" (ternary "15s" "10s" (eq $key "promotion")) }}
 {{- end }}
@@ -209,6 +212,19 @@
 {{- end }}
 {{- $_ := set $merged.extra "tradeTLS" (dict "certFile" "/run/service-secret/trade-client.crt" "keyFile" "/run/service-secret/trade-client.key" "caFile" "/run/service-secret/trade-ca.crt" "serverNames" (dict "shared-trade" "shared-trade")) }}
 {{- end }}
+{{- if and (has $key (list "trade" "invoice")) (hasKey ($merged.extra | default dict) "financeReader") }}{{ fail "financeReader 的接收范围与游标密钥只能放在运行时 Secret" }}{{ end }}
+{{- if eq $key "finance" }}
+{{- if or (hasKey $item.config "manageAuth") (hasKey $item.config "portalAuth") (hasKey $item.config "server") (hasKey $item.config.data "secret") }}{{ fail "财务入口和员工认证由图表配置，密钥放到运行时 Secret" }}{{ end }}
+{{- $extra := $merged.extra | default dict }}
+{{- range $peer := $financePeers }}
+{{- $target := printf "shared-%s" $peer }}
+{{- $tlsName := printf "%sTLS" $peer }}
+{{- if or (not (index $merged.services $target)) (and (not (index $.Values.services $peer).enabled) (not (dig "config" "services" $target "" $item))) }}{{ fail (printf "财务依赖 %s，请启用或指定远端地址" $target) }}{{ end }}
+{{- if hasKey $extra $tlsName }}{{ fail (printf "财务 %s 由图表统一配置" $tlsName) }}{{ end }}
+{{- $_ := set $extra $tlsName (dict "certFile" (printf "/run/service-secret/%s-client.crt" $peer) "keyFile" (printf "/run/service-secret/%s-client.key" $peer) "caFile" (printf "/run/service-secret/%s-ca.crt" $peer) "serverNames" (dict $target $target)) }}
+{{- end }}
+{{- $_ := set $merged "extra" $extra }}
+{{- end }}
 {{- if eq $key "invoice" }}
 {{- if or (hasKey ($merged.extra | default dict) "tradeTLS") (hasKey ($merged.extra | default dict) "catalogTLS") }}{{ fail "发票 tradeTLS 由图表统一配置，证书放入专属运行时 Secret" }}{{ end }}
 {{- if or (not (index $merged.services "shared-trade")) (not (index $merged.services "shared-catalog")) (not (index $merged.services "base-static")) }}{{ fail "发票不可清空 shared-trade、shared-catalog 或 base-static" }}{{ end }}
@@ -281,8 +297,15 @@ spec:
             {{- with pick $limits "ephemeral-storage" }}
             limits: {{ . | toJson }}
             {{- end }}
-          {{- if or $spec.search (eq $key "member") $requireMTLS }}
+          {{- if or $spec.auditConfirmations $spec.search (eq $key "member") $requireMTLS }}
           env:
+            {{- if $spec.auditConfirmations }}
+            {{- /* 尊重业务队列已指定的连接，没有业务 Worker 时只启用源库确认。 */}}
+            {{- $workflow := $merged.workflow | default dict }}
+            {{- $address := required (printf "%s 的审计确认需要 temporal.address" $name) (coalesce $workflow.hostPort $.Values.temporal.address) }}
+            - {name: OIPIVOT_AUDIT_TEMPORAL_ADDRESS, value: {{ $address | quote }}}
+            - {name: OIPIVOT_AUDIT_TEMPORAL_NAMESPACE, value: {{ default $.Release.Namespace $workflow.namespace | quote }}}
+            {{- end }}
             {{- if $requireMTLS }}
             - {name: OIPIVOT_REQUIRE_GRPC_MTLS, value: "true"}
             {{- end }}
@@ -351,7 +374,7 @@ spec:
       ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
     {{- end }}
 {{- end }}
-{{- if or (and (or $aftersale $invoice) (eq $key "trade")) (has $key (list "cart" "promotion" "fulfillment" "inventory" "aftersale" "invoice")) (and (or $cart $promotion $inventory $invoice $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+{{- if or (eq $key "finance") (and $finance (has $key $financePeers)) (and (or $aftersale $invoice) (eq $key "trade")) (has $key (list "cart" "promotion" "fulfillment" "inventory" "aftersale" "invoice")) (and (or $cart $promotion $inventory $invoice $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -376,13 +399,19 @@ spec:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-aftersale}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}
+    {{- if and $finance (has $key $financePeers) }}
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-finance}
+      ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+    {{- end }}
     {{- if and $invoice (eq $key "trade") }}
     - from:
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-invoice}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}
-    {{- if and $spec.ports.grpc (not (has $key (list "trade" "aftersale" "invoice"))) }}
+    {{- if and $spec.ports.grpc (not (has $key (list "trade" "aftersale" "invoice" "finance"))) (or $commerce (ne $key "payment")) }}
     - from:
         {{- if or $commerce (has $key (list "cart" "promotion" "inventory" "fulfillment")) }}
         - podSelector:

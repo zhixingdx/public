@@ -466,8 +466,6 @@ message ListActivityRequest {
 }
 
 message ActivityDraftInput {
-  // 辅助评审智能体
-  string agentID = 27 [(buf.validate.field).string = {max_bytes: 15}];
   // 允许撤回后重新投稿
   bool allowResubmit = 22;
   // 附件
@@ -519,6 +517,8 @@ message ActivityDraftInput {
   }];
   // 活动结束时间
   int64 endDate = 4;
+  // 评审绑定选择与发布锁定版本
+  google.protobuf.Struct evaluationBinding = 27;
   // 评审截止
   int64 evaluationEnd = 25;
   // 评审说明
@@ -1656,8 +1656,6 @@ message ActivityEvaluationDetailReply {
   string evaluatorType = 4;
   // 评委或智能体
   string evaluatorID = 5;
-  // 智能体版本
-  string agentVersionID = 6;
   // 评分结构版本
   string schemaVersionID = 7;
   // 各维度分数
@@ -1695,8 +1693,6 @@ message ActivityEvaluationRowsItem {
   string evaluatorType = 4;
   // 评委或智能体
   string evaluatorID = 5;
-  // 智能体版本
-  string agentVersionID = 6;
   // 评分结构版本
   string schemaVersionID = 7;
   // 总分按百分之一分保存
@@ -1755,8 +1751,6 @@ message QueryActivityEvaluationRequest {
   optional string evaluatorType = 4;
   // 评委或智能体
   optional string evaluatorID = 5;
-  // 智能体版本
-  optional string agentVersionID = 6;
   // 评分结构版本
   optional string schemaVersionID = 7;
   // 总分按百分之一分保存
@@ -1821,8 +1815,6 @@ message ListActivityEvaluationRequest {
   optional string evaluatorType = 4;
   // 评委或智能体
   optional string evaluatorID = 5;
-  // 智能体版本
-  optional string agentVersionID = 6;
   // 评分结构版本
   optional string schemaVersionID = 7;
   // 总分按百分之一分保存
@@ -2468,8 +2460,8 @@ message ActivityVersionDetailReply {
   int64 evaluationEnd = 25;
   // 评分结构版本
   string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  string agentID = 27;
+  // 评审绑定选择与发布锁定版本
+  google.protobuf.Struct evaluationBinding = 27;
   // 评审说明
   string evaluationInstructions = 28;
   // 最早发布结果时间
@@ -2579,8 +2571,6 @@ message ActivityVersionRowsItem {
   int64 evaluationEnd = 25;
   // 评分结构版本
   string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  string agentID = 27;
   // 最早发布结果时间
   int64 resultTime = 29;
   // 本人可见得分
@@ -2700,8 +2690,6 @@ message QueryActivityVersionRequest {
   optional int64 evaluationEnd = 25;
   // 评分结构版本
   optional string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  optional string agentID = 27;
   // 最早发布结果时间
   optional int64 resultTime = 29;
   // 本人可见得分
@@ -2896,8 +2884,6 @@ message ListActivityVersionRequest {
   optional int64 evaluationEnd = 25;
   // 评分结构版本
   optional string evaluationSchemaVersionID = 26;
-  // 辅助评审智能体
-  optional string agentID = 27;
   // 最早发布结果时间
   optional int64 resultTime = 29;
   // 本人可见得分

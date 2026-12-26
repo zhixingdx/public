@@ -61,17 +61,17 @@ type PreparedRestore struct {
 
 // Runtime 统一同步存档和有界尽力发送，由接入服务的生命周期管理。
 type Runtime struct {
-	archiveStore     RecoveryStore
-	producer         *ProducerClient
-	logger           *log.Helper
-	mu               sync.Mutex
-	queue            chan TenantRecord
-	bytes            int
-	closed           bool
-	wg               sync.WaitGroup
-	stop             context.CancelFunc
-	stopConfirmation context.CancelFunc
-	dropped          atomic.Uint64
+	archiveStore  RecoveryStore
+	producer      *ProducerClient
+	logger        *log.Helper
+	mu            sync.Mutex
+	queue         chan TenantRecord
+	bytes         int
+	closed        bool
+	wg            sync.WaitGroup
+	stop          context.CancelFunc
+	sourceService string
+	dropped       atomic.Uint64
 }
 
 // NewRuntime 仅在显式接入服务创建发送 worker，缺少稳定来源时拒绝启动。
@@ -81,7 +81,7 @@ func NewRuntime(c *config.Config, service string, logger *log.Helper) (*Runtime,
 		return nil, err
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	r := &Runtime{producer: producer, logger: logger, queue: make(chan TenantRecord, 1000), stop: cancel}
+	r := &Runtime{producer: producer, sourceService: service, logger: logger, queue: make(chan TenantRecord, 1000), stop: cancel}
 	for i := 0; i < 2; i++ {
 		r.wg.Add(1)
 		go r.sendLoop(ctx)
@@ -331,9 +331,6 @@ func (r *Runtime) Close() {
 		return
 	}
 	r.closed = true
-	if r.stopConfirmation != nil {
-		r.stopConfirmation()
-	}
 	close(r.queue)
 	r.mu.Unlock()
 	done := make(chan struct{})

@@ -5912,9 +5912,11 @@ type KnowledgeTrialScope struct {
 	// 空值仅检索。合成资料送模须另行登记精确的模型接收范围。
 	RecipientDigest string `protobuf:"bytes,8,opt,name=recipientDigest,proto3" json:"recipientDigest,omitempty"`
 	// 评测仅用于本单位合成专库。纯预览只核验范围，执行快照逐条绑定实验与条目。
-	Eval          bool   `protobuf:"varint,9,opt,name=eval,proto3" json:"eval,omitempty"`
-	ExperimentID  string `protobuf:"bytes,10,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
-	ItemID        string `protobuf:"bytes,11,opt,name=itemID,proto3" json:"itemID,omitempty"`
+	Eval         bool   `protobuf:"varint,9,opt,name=eval,proto3" json:"eval,omitempty"`
+	ExperimentID string `protobuf:"bytes,10,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
+	ItemID       string `protobuf:"bytes,11,opt,name=itemID,proto3" json:"itemID,omitempty"`
+	// 真实 Agent 工具使用独立授权。调用参数来自模型，限定在合成专库。
+	Agent         bool `protobuf:"varint,12,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6024,6 +6026,13 @@ func (x *KnowledgeTrialScope) GetItemID() string {
 		return x.ItemID
 	}
 	return ""
+}
+
+func (x *KnowledgeTrialScope) GetAgent() bool {
+	if x != nil {
+		return x.Agent
+	}
+	return false
 }
 
 type KnowledgeTrialLimits struct {
@@ -6377,7 +6386,7 @@ type KnowledgeTrialReply struct {
 	Usage    *KnowledgeTrialUsage   `protobuf:"bytes,3,opt,name=usage,proto3" json:"usage,omitempty"`
 	// 执行期失败仅交付消耗与固定原因，不携带部分命中。空串为已完整执行。
 	Failure string `protobuf:"bytes,4,opt,name=failure,proto3" json:"failure,omitempty"`
-	// 仅本轮受限送模有候选时返回，用于实时复核，不能下载或复用为其他命令的许可。
+	// 受限送模有候选时返回。真实 Agent 完整零命中也颁发空清单回执，仅用于本轮复核。
 	EgressProof string `protobuf:"bytes,5,opt,name=egressProof,proto3" json:"egressProof,omitempty"`
 	// 仅评测返回，与最终排名一一对应。位置用节点内 Unicode 码点左闭右开区间。
 	Locations     []*EvalLocation `protobuf:"bytes,6,rep,name=locations,proto3" json:"locations,omitempty"`
@@ -6587,6 +6596,7 @@ type CheckTrialEgressRequest struct {
 	StepID      string                 `protobuf:"bytes,4,opt,name=stepID,proto3" json:"stepID,omitempty"`
 	EgressProof string                 `protobuf:"bytes,5,opt,name=egressProof,proto3" json:"egressProof,omitempty"`
 	// 按原排名递增。首个通过的序列固定本轮 S1 到 Sn 的材料。
+	// 仅真实 Agent 的零命中回执允许空序列，业务层核对原始清单。
 	Parts         []*TrialEgressPart `protobuf:"bytes,6,rep,name=parts,proto3" json:"parts,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8904,7 +8914,7 @@ const file_base_knowledge_v1_plus_message_proto_rawDesc = "" +
 	"\tfinalRank\x18\x01 \x01(\rR\tfinalRank\x12\x12\n" +
 	"\x04mode\x18\x02 \x01(\tR\x04mode\x12?\n" +
 	"\tlaneRanks\x18\x03 \x03(\v2!.api.base.knowledge.RetrievalRankR\tlaneRanks\x12*\n" +
-	"\x10excerptTruncated\x18\x04 \x01(\bR\x10excerptTruncated\"\xc3\x04\n" +
+	"\x10excerptTruncated\x18\x04 \x01(\bR\x10excerptTruncated\"\xd9\x04\n" +
 	"\x13KnowledgeTrialScope\x12@\n" +
 	"\bconsumer\x18\x01 \x01(\v2\x1c.api.base.knowledge.ConsumerB\x06\xbaH\x03\xc8\x01\x01R\bconsumer\x12J\n" +
 	"\tselection\x18\x02 \x01(\v2$.api.base.knowledge.LibrarySelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x129\n" +
@@ -8919,7 +8929,8 @@ const file_base_knowledge_v1_plus_message_proto_rawDesc = "" +
 	"\x04eval\x18\t \x01(\bR\x04eval\x12+\n" +
 	"\fexperimentID\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02(\x0fR\fexperimentID\x12\x1f\n" +
-	"\x06itemID\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06itemID\"\xd3\x02\n" +
+	"\x06itemID\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06itemID\x12\x14\n" +
+	"\x05agent\x18\f \x01(\bR\x05agent\"\xd3\x02\n" +
 	"\x14KnowledgeTrialLimits\x12\x1d\n" +
 	"\x04topK\x18\x01 \x01(\rB\t\xbaH\x06*\x04\x18\x05(\x01R\x04topK\x127\n" +
 	"\x10maxEvidenceBytes\x18\x02 \x01(\rB\v\xbaH\b*\x06\x18\x80\x80\x04(\x01R\x10maxEvidenceBytes\x12)\n" +
@@ -8972,15 +8983,14 @@ const file_base_knowledge_v1_plus_message_proto_rawDesc = "" +
 	"\x0fTrialEgressPart\x12\x1d\n" +
 	"\x04rank\x18\x01 \x01(\rB\t\xbaH\x06*\x04\x18\x05(\x01R\x04rank\x12@\n" +
 	"\bcitation\x18\x02 \x01(\v2\x1c.api.base.knowledge.CitationB\x06\xbaH\x03\xc8\x01\x01R\bcitation\x12;\n" +
-	"\rexcerptDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\rexcerptDigest\"\xf0\x02\n" +
+	"\rexcerptDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\rexcerptDigest\"\xee\x02\n" +
 	"\x17CheckTrialEgressRequest\x12E\n" +
 	"\x05scope\x18\x01 \x01(\v2'.api.base.knowledge.KnowledgeTrialScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12B\n" +
 	"\x04plan\x18\x02 \x01(\v2&.api.base.knowledge.KnowledgeTrialPlanB\x06\xbaH\x03\xc8\x01\x01R\x04plan\x12'\n" +
 	"\tcommandID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12!\n" +
 	"\x06stepID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06stepID\x127\n" +
-	"\vegressProof\x18\x05 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\vegressProof\x12E\n" +
-	"\x05parts\x18\x06 \x03(\v2#.api.base.knowledge.TrialEgressPartB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10\x05R\x05parts\"y\n" +
+	"\vegressProof\x18\x05 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\vegressProof\x12C\n" +
+	"\x05parts\x18\x06 \x03(\v2#.api.base.knowledge.TrialEgressPartB\b\xbaH\x05\x92\x01\x02\x10\x05R\x05parts\"y\n" +
 	"\x15CheckTrialEgressReply\x12 \n" +
 	"\vegressProof\x18\x01 \x01(\tR\vegressProof\x12\x1c\n" +
 	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\x12 \n" +

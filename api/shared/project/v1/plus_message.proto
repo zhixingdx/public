@@ -34,11 +34,43 @@ message ProjectQuery {
   string contentType = 14 [(buf.validate.field).string.max_bytes = 127];
 }
 
+// 项目端只保存选择，不接受资产、部署或授权参数。
+message AgentBindingRef {
+  string bindingID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string mode = 2 [(buf.validate.field).string = {in:["follow","pinned"]}];
+  string bindingVersionID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  int64 accessRevision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 securityRevision = 5 [(buf.validate.field).int64.gte = 0];
+}
+
+// 仅展示项目管理员选择所需的字段。服务端执行时单独解析资质与实际目标。
+message BindingChoice {
+  string bindingID = 1;
+  string bindingVersionID = 2;
+  string code = 3;
+  string title = 4;
+  int64 revision = 5;
+  bool current = 6;
+  int64 accessRevision = 7;
+  int64 securityRevision = 8;
+}
+message BindingChoices {
+  repeated BindingChoice data = 1;
+  string next = 2;
+}
+
+// 每项独立选择，省略该项表示关闭。所有引用均由项目服务通过当前租户和渠道复核。
+message ProjectBindings {
+  AgentBindingRef previewPlan = 1;
+  AgentBindingRef draftProgress = 2;
+  AgentBindingRef askProject = 3;
+}
+
 // 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
 message ProjectCommand {
-  string progressGrantID = 46 [(buf.validate.field).string.max_bytes = 15];
-  int64 progressGrantRevision = 47 [(buf.validate.field).int64.gte = 0];
-  string progressAgentVersionID = 48 [(buf.validate.field).string.max_bytes = 15];
+  reserved 28, 46, 47, 48;
+  reserved "agentID", "progressGrantID", "progressGrantRevision", "progressAgentVersionID";
+  ProjectBindings bindings = 50;
   repeated string progressAllowedSources = 49 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
   string commandID = 1 [(buf.validate.field).string = {min_bytes:16,max_bytes:63,pattern:"^[!-.0-9;-~]{16,63}$"}];
   string projectID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
@@ -67,7 +99,6 @@ message ProjectCommand {
   bool enabled = 25;
   bool allowMemberCreate = 26;
   bool aiEnabled = 27;
-  string agentID = 28 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string token = 29 [(buf.validate.field).string.max_bytes = 128];
   string tenantID = 30 [(buf.validate.field).string.max_bytes = 63];
   repeated string selectedIDs = 31 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15,pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
@@ -98,13 +129,12 @@ message ActionResult {
 }
 
 message SettingView {
-  string progressGrantID = 14 [(buf.validate.field).string.max_bytes = 15];
-  int64 progressGrantRevision = 15 [(buf.validate.field).int64.gte = 0];
-  string progressAgentVersionID = 16 [(buf.validate.field).string.max_bytes = 15];
+  reserved 3, 14, 15, 16;
+  reserved "agentID", "progressGrantID", "progressGrantRevision", "progressAgentVersionID";
+  ProjectBindings bindings = 18;
   repeated string progressAllowedSources = 17 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
   bool allowMemberCreate = 1;
   bool aiEnabled = 2;
-  string agentID = 3;
   int64 revision = 4;
   Account self = 5;
   string identity = 6;
@@ -237,16 +267,11 @@ message CommentList {
   repeated ProjectItem data = 1;
   int64 total = 2;
 }
-message ProgressAgent {
-  string grantID = 1;
-  int64 grantRevision = 2;
-  string agentVersionID = 3;
-  string title = 4;
-  repeated string allowedSources = 5;
-}
-message ListProgressAgentsReply {
-  repeated ProgressAgent data = 1;
-  string next = 2;
+message ListAssistantBindingsRequest {
+  string action = 1 [(buf.validate.field).string = {in:["previewPlan","draftProgress","askProject"]}];
+  string bindingID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string after = 3 [(buf.validate.field).string.max_bytes = 63];
+  int32 limit = 4 [(buf.validate.field).int32 = {gte:0,lte:100}];
 }
 
 message Suggestion {
@@ -260,6 +285,7 @@ message Suggestion {
   int64 revision = 4;
   string projectRunID = 5;
   string aiRunID = 10;
+  int64 bindingRevision = 11;
 }
 
 // 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。

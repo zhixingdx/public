@@ -4299,6 +4299,427 @@ func (x *TodoRetryRequest) GetKind() string {
 	return ""
 }
 
+// 活动管理员只选择本单位单件评审的绑定，参与方不可读取配置。
+type AgentBindingRef struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BindingID        string                 `protobuf:"bytes,1,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	Mode             string                 `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
+	BindingVersionID string                 `protobuf:"bytes,3,opt,name=bindingVersionID,proto3" json:"bindingVersionID,omitempty"`
+	AccessRevision   int64                  `protobuf:"varint,4,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	SecurityRevision int64                  `protobuf:"varint,5,opt,name=securityRevision,proto3" json:"securityRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AgentBindingRef) Reset() {
+	*x = AgentBindingRef{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentBindingRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentBindingRef) ProtoMessage() {}
+
+func (x *AgentBindingRef) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentBindingRef.ProtoReflect.Descriptor instead.
+func (*AgentBindingRef) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *AgentBindingRef) GetBindingID() string {
+	if x != nil {
+		return x.BindingID
+	}
+	return ""
+}
+
+func (x *AgentBindingRef) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *AgentBindingRef) GetBindingVersionID() string {
+	if x != nil {
+		return x.BindingVersionID
+	}
+	return ""
+}
+
+func (x *AgentBindingRef) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *AgentBindingRef) GetSecurityRevision() int64 {
+	if x != nil {
+		return x.SecurityRevision
+	}
+	return 0
+}
+
+// 仅展示活动管理员选择所需的字段。服务端执行时单独解析资质与实际目标。
+type BindingChoice struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BindingID        string                 `protobuf:"bytes,1,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	BindingVersionID string                 `protobuf:"bytes,2,opt,name=bindingVersionID,proto3" json:"bindingVersionID,omitempty"`
+	Code             string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	Title            string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Revision         int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	Current          bool                   `protobuf:"varint,6,opt,name=current,proto3" json:"current,omitempty"`
+	AccessRevision   int64                  `protobuf:"varint,7,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	SecurityRevision int64                  `protobuf:"varint,8,opt,name=securityRevision,proto3" json:"securityRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *BindingChoice) Reset() {
+	*x = BindingChoice{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingChoice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingChoice) ProtoMessage() {}
+
+func (x *BindingChoice) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingChoice.ProtoReflect.Descriptor instead.
+func (*BindingChoice) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *BindingChoice) GetBindingID() string {
+	if x != nil {
+		return x.BindingID
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetBindingVersionID() string {
+	if x != nil {
+		return x.BindingVersionID
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *BindingChoice) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *BindingChoice) GetCurrent() bool {
+	if x != nil {
+		return x.Current
+	}
+	return false
+}
+
+func (x *BindingChoice) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *BindingChoice) GetSecurityRevision() int64 {
+	if x != nil {
+		return x.SecurityRevision
+	}
+	return 0
+}
+
+type BindingChoices struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*BindingChoice       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingChoices) Reset() {
+	*x = BindingChoices{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingChoices) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingChoices) ProtoMessage() {}
+
+func (x *BindingChoices) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingChoices.ProtoReflect.Descriptor instead.
+func (*BindingChoices) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *BindingChoices) GetData() []*BindingChoice {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BindingChoices) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+type ListEvaluationBindingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BindingID     string                 `protobuf:"bytes,1,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	After         string                 `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEvaluationBindingsRequest) Reset() {
+	*x = ListEvaluationBindingsRequest{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEvaluationBindingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEvaluationBindingsRequest) ProtoMessage() {}
+
+func (x *ListEvaluationBindingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEvaluationBindingsRequest.ProtoReflect.Descriptor instead.
+func (*ListEvaluationBindingsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *ListEvaluationBindingsRequest) GetBindingID() string {
+	if x != nil {
+		return x.BindingID
+	}
+	return ""
+}
+
+func (x *ListEvaluationBindingsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListEvaluationBindingsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type PreviewEvaluationBindingRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Selection *AgentBindingRef       `protobuf:"bytes,1,opt,name=selection,proto3" json:"selection,omitempty"`
+	// 已有参与时沿用本届固定版本，不重新选取今天的跟随目标。
+	ActivityID    string `protobuf:"bytes,2,opt,name=activityID,proto3" json:"activityID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewEvaluationBindingRequest) Reset() {
+	*x = PreviewEvaluationBindingRequest{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewEvaluationBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewEvaluationBindingRequest) ProtoMessage() {}
+
+func (x *PreviewEvaluationBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewEvaluationBindingRequest.ProtoReflect.Descriptor instead.
+func (*PreviewEvaluationBindingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *PreviewEvaluationBindingRequest) GetSelection() *AgentBindingRef {
+	if x != nil {
+		return x.Selection
+	}
+	return nil
+}
+
+func (x *PreviewEvaluationBindingRequest) GetActivityID() string {
+	if x != nil {
+		return x.ActivityID
+	}
+	return ""
+}
+
+// 保存草稿时将本次预检结果原样写入 evaluationBinding，发布时重新解析并核对。
+type EvaluationBinding struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Selection    *AgentBindingRef       `protobuf:"bytes,1,opt,name=selection,proto3" json:"selection,omitempty"`
+	Resolved     *AgentBindingRef       `protobuf:"bytes,2,opt,name=resolved,proto3" json:"resolved,omitempty"`
+	TargetDigest string                 `protobuf:"bytes,3,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
+	Revision     int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 仅跟随模式预检时固定发布指针修订，防止切回原版后重用过期预检。
+	ReleaseRevision int64 `protobuf:"varint,5,opt,name=releaseRevision,proto3" json:"releaseRevision,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *EvaluationBinding) Reset() {
+	*x = EvaluationBinding{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationBinding) ProtoMessage() {}
+
+func (x *EvaluationBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationBinding.ProtoReflect.Descriptor instead.
+func (*EvaluationBinding) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *EvaluationBinding) GetSelection() *AgentBindingRef {
+	if x != nil {
+		return x.Selection
+	}
+	return nil
+}
+
+func (x *EvaluationBinding) GetResolved() *AgentBindingRef {
+	if x != nil {
+		return x.Resolved
+	}
+	return nil
+}
+
+func (x *EvaluationBinding) GetTargetDigest() string {
+	if x != nil {
+		return x.TargetDigest
+	}
+	return ""
+}
+
+func (x *EvaluationBinding) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *EvaluationBinding) GetReleaseRevision() int64 {
+	if x != nil {
+		return x.ReleaseRevision
+	}
+	return 0
+}
+
 var File_shared_operations_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
@@ -4747,7 +5168,40 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\"`\n" +
 	"\x10TodoRetryRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x121\n" +
-	"\x04kind\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18R\fannouncementR\bactivityR\x04kindBZ\n" +
+	"\x04kind\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18R\fannouncementR\bactivityR\x04kind\"\xad\x02\n" +
+	"\x0fAgentBindingRef\x12:\n" +
+	"\tbindingID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\tbindingID\x12)\n" +
+	"\x04mode\x18\x02 \x01(\tB\x15\xbaH\x12r\x10R\x06followR\x06pinnedR\x04mode\x12M\n" +
+	"\x10bindingVersionID\x18\x03 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\x10bindingVersionID\x12/\n" +
+	"\x0eaccessRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0eaccessRevision\x123\n" +
+	"\x10securityRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10securityRevision\"\x8d\x02\n" +
+	"\rBindingChoice\x12\x1c\n" +
+	"\tbindingID\x18\x01 \x01(\tR\tbindingID\x12*\n" +
+	"\x10bindingVersionID\x18\x02 \x01(\tR\x10bindingVersionID\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x18\n" +
+	"\acurrent\x18\x06 \x01(\bR\acurrent\x12&\n" +
+	"\x0eaccessRevision\x18\a \x01(\x03R\x0eaccessRevision\x12*\n" +
+	"\x10securityRevision\x18\b \x01(\x03R\x10securityRevision\"^\n" +
+	"\x0eBindingChoices\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.operations.BindingChoiceR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xa0\x01\n" +
+	"\x1dListEvaluationBindingsRequest\x12?\n" +
+	"\tbindingID\x18\x01 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tbindingID\x12\x1d\n" +
+	"\x05after\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x05after\x12\x1f\n" +
+	"\x05limit\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\xb2\x01\n" +
+	"\x1fPreviewEvaluationBindingRequest\x12L\n" +
+	"\tselection\x18\x01 \x01(\v2&.api.shared.operations.AgentBindingRefB\x06\xbaH\x03\xc8\x01\x01R\tselection\x12A\n" +
+	"\n" +
+	"activityID\x18\x02 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\n" +
+	"activityID\"\x87\x02\n" +
+	"\x11EvaluationBinding\x12D\n" +
+	"\tselection\x18\x01 \x01(\v2&.api.shared.operations.AgentBindingRefR\tselection\x12B\n" +
+	"\bresolved\x18\x02 \x01(\v2&.api.shared.operations.AgentBindingRefR\bresolved\x12\"\n" +
+	"\ftargetDigest\x18\x03 \x01(\tR\ftargetDigest\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12(\n" +
+	"\x0freleaseRevision\x18\x05 \x01(\x03R\x0freleaseRevisionBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var (
@@ -4762,129 +5216,139 @@ func file_shared_operations_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
+var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
 var file_shared_operations_v1_plus_message_proto_goTypes = []any{
-	(*CollectionNameRequest)(nil),         // 0: api.shared.operations.CollectionNameRequest
-	(*EntryPage)(nil),                     // 1: api.shared.operations.EntryPage
-	(*FormUploadRequest)(nil),             // 2: api.shared.operations.FormUploadRequest
-	(*AnswerInput)(nil),                   // 3: api.shared.operations.AnswerInput
-	(*AnswerView)(nil),                    // 4: api.shared.operations.AnswerView
-	(*GuestReceipt)(nil),                  // 5: api.shared.operations.GuestReceipt
-	(*AnnouncementPage)(nil),              // 6: api.shared.operations.AnnouncementPage
-	(*AnnouncementView)(nil),              // 7: api.shared.operations.AnnouncementView
-	(*AnnouncementFeed)(nil),              // 8: api.shared.operations.AnnouncementFeed
-	(*ActivityView)(nil),                  // 9: api.shared.operations.ActivityView
-	(*ActivityFeed)(nil),                  // 10: api.shared.operations.ActivityFeed
-	(*ResourceKey)(nil),                   // 11: api.shared.operations.ResourceKey
-	(*VersionKey)(nil),                    // 12: api.shared.operations.VersionKey
-	(*ParticipationPage)(nil),             // 13: api.shared.operations.ParticipationPage
-	(*ActionReceipt)(nil),                 // 14: api.shared.operations.ActionReceipt
-	(*DecisionRequest)(nil),               // 15: api.shared.operations.DecisionRequest
-	(*CancelActivityRequest)(nil),         // 16: api.shared.operations.CancelActivityRequest
-	(*CheckinRequest)(nil),                // 17: api.shared.operations.CheckinRequest
-	(*CheckinCode)(nil),                   // 18: api.shared.operations.CheckinCode
-	(*WorkRequest)(nil),                   // 19: api.shared.operations.WorkRequest
-	(*WorkView)(nil),                      // 20: api.shared.operations.WorkView
-	(*PublishedResultRequest)(nil),        // 21: api.shared.operations.PublishedResultRequest
-	(*PublishedResult)(nil),               // 22: api.shared.operations.PublishedResult
-	(*PublishedResultPage)(nil),           // 23: api.shared.operations.PublishedResultPage
-	(*WorkPage)(nil),                      // 24: api.shared.operations.WorkPage
-	(*AssignRequest)(nil),                 // 25: api.shared.operations.AssignRequest
-	(*ScoreRequest)(nil),                  // 26: api.shared.operations.ScoreRequest
-	(*EvaluationView)(nil),                // 27: api.shared.operations.EvaluationView
-	(*EvaluationPage)(nil),                // 28: api.shared.operations.EvaluationPage
-	(*ResultRequest)(nil),                 // 29: api.shared.operations.ResultRequest
-	(*ReceiptRequest)(nil),                // 30: api.shared.operations.ReceiptRequest
-	(*ReceiptView)(nil),                   // 31: api.shared.operations.ReceiptView
-	(*ManagedActivitySearch)(nil),         // 32: api.shared.operations.ManagedActivitySearch
-	(*ReceivedInterestPage)(nil),          // 33: api.shared.operations.ReceivedInterestPage
-	(*AudienceReportRequest)(nil),         // 34: api.shared.operations.AudienceReportRequest
-	(*RecipientRef)(nil),                  // 35: api.shared.operations.RecipientRef
-	(*AudienceReport)(nil),                // 36: api.shared.operations.AudienceReport
-	(*CollectionReport)(nil),              // 37: api.shared.operations.CollectionReport
-	(*FieldAggregate)(nil),                // 38: api.shared.operations.FieldAggregate
-	(*SchemaUsage)(nil),                   // 39: api.shared.operations.SchemaUsage
-	(*OpportunityKey)(nil),                // 40: api.shared.operations.OpportunityKey
-	(*OpportunityPublishRequest)(nil),     // 41: api.shared.operations.OpportunityPublishRequest
-	(*OpportunityProgress)(nil),           // 42: api.shared.operations.OpportunityProgress
-	(*OpportunityView)(nil),               // 43: api.shared.operations.OpportunityView
-	(*OpportunityFeed)(nil),               // 44: api.shared.operations.OpportunityFeed
-	(*InterestRequest)(nil),               // 45: api.shared.operations.InterestRequest
-	(*InterestView)(nil),                  // 46: api.shared.operations.InterestView
-	(*InterestPage)(nil),                  // 47: api.shared.operations.InterestPage
-	(*OpportunitySaveRequest)(nil),        // 48: api.shared.operations.OpportunitySaveRequest
-	(*MetadataKey)(nil),                   // 49: api.shared.operations.MetadataKey
-	(*MetadataChange)(nil),                // 50: api.shared.operations.MetadataChange
-	(*MetadataFilter)(nil),                // 51: api.shared.operations.MetadataFilter
-	(*MatchingResources)(nil),             // 52: api.shared.operations.MatchingResources
-	(*TodoRetryRequest)(nil),              // 53: api.shared.operations.TodoRetryRequest
-	nil,                                   // 54: api.shared.operations.CollectionReport.ByDayEntry
-	nil,                                   // 55: api.shared.operations.FieldAggregate.DistributionEntry
-	nil,                                   // 56: api.shared.operations.SchemaUsage.CountsEntry
-	nil,                                   // 57: api.shared.operations.OpportunityView.CountsEntry
-	nil,                                   // 58: api.shared.operations.OpportunityView.TitleI18nEntry
-	nil,                                   // 59: api.shared.operations.OpportunityView.ContentI18nEntry
-	nil,                                   // 60: api.shared.operations.OpportunityView.CoverI18nEntry
-	nil,                                   // 61: api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
-	nil,                                   // 62: api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
-	nil,                                   // 63: api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
-	(*structpb.Struct)(nil),               // 64: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),             // 65: api.apicommon.FileAttachment
-	(*ListActivityRequest)(nil),           // 66: api.shared.operations.ListActivityRequest
-	(*v1.ResourceMetadataSpace)(nil),      // 67: api.apicommon.ResourceMetadataSpace
-	(*v1.ResourceMetadataExpression)(nil), // 68: api.apicommon.ResourceMetadataExpression
+	(*CollectionNameRequest)(nil),           // 0: api.shared.operations.CollectionNameRequest
+	(*EntryPage)(nil),                       // 1: api.shared.operations.EntryPage
+	(*FormUploadRequest)(nil),               // 2: api.shared.operations.FormUploadRequest
+	(*AnswerInput)(nil),                     // 3: api.shared.operations.AnswerInput
+	(*AnswerView)(nil),                      // 4: api.shared.operations.AnswerView
+	(*GuestReceipt)(nil),                    // 5: api.shared.operations.GuestReceipt
+	(*AnnouncementPage)(nil),                // 6: api.shared.operations.AnnouncementPage
+	(*AnnouncementView)(nil),                // 7: api.shared.operations.AnnouncementView
+	(*AnnouncementFeed)(nil),                // 8: api.shared.operations.AnnouncementFeed
+	(*ActivityView)(nil),                    // 9: api.shared.operations.ActivityView
+	(*ActivityFeed)(nil),                    // 10: api.shared.operations.ActivityFeed
+	(*ResourceKey)(nil),                     // 11: api.shared.operations.ResourceKey
+	(*VersionKey)(nil),                      // 12: api.shared.operations.VersionKey
+	(*ParticipationPage)(nil),               // 13: api.shared.operations.ParticipationPage
+	(*ActionReceipt)(nil),                   // 14: api.shared.operations.ActionReceipt
+	(*DecisionRequest)(nil),                 // 15: api.shared.operations.DecisionRequest
+	(*CancelActivityRequest)(nil),           // 16: api.shared.operations.CancelActivityRequest
+	(*CheckinRequest)(nil),                  // 17: api.shared.operations.CheckinRequest
+	(*CheckinCode)(nil),                     // 18: api.shared.operations.CheckinCode
+	(*WorkRequest)(nil),                     // 19: api.shared.operations.WorkRequest
+	(*WorkView)(nil),                        // 20: api.shared.operations.WorkView
+	(*PublishedResultRequest)(nil),          // 21: api.shared.operations.PublishedResultRequest
+	(*PublishedResult)(nil),                 // 22: api.shared.operations.PublishedResult
+	(*PublishedResultPage)(nil),             // 23: api.shared.operations.PublishedResultPage
+	(*WorkPage)(nil),                        // 24: api.shared.operations.WorkPage
+	(*AssignRequest)(nil),                   // 25: api.shared.operations.AssignRequest
+	(*ScoreRequest)(nil),                    // 26: api.shared.operations.ScoreRequest
+	(*EvaluationView)(nil),                  // 27: api.shared.operations.EvaluationView
+	(*EvaluationPage)(nil),                  // 28: api.shared.operations.EvaluationPage
+	(*ResultRequest)(nil),                   // 29: api.shared.operations.ResultRequest
+	(*ReceiptRequest)(nil),                  // 30: api.shared.operations.ReceiptRequest
+	(*ReceiptView)(nil),                     // 31: api.shared.operations.ReceiptView
+	(*ManagedActivitySearch)(nil),           // 32: api.shared.operations.ManagedActivitySearch
+	(*ReceivedInterestPage)(nil),            // 33: api.shared.operations.ReceivedInterestPage
+	(*AudienceReportRequest)(nil),           // 34: api.shared.operations.AudienceReportRequest
+	(*RecipientRef)(nil),                    // 35: api.shared.operations.RecipientRef
+	(*AudienceReport)(nil),                  // 36: api.shared.operations.AudienceReport
+	(*CollectionReport)(nil),                // 37: api.shared.operations.CollectionReport
+	(*FieldAggregate)(nil),                  // 38: api.shared.operations.FieldAggregate
+	(*SchemaUsage)(nil),                     // 39: api.shared.operations.SchemaUsage
+	(*OpportunityKey)(nil),                  // 40: api.shared.operations.OpportunityKey
+	(*OpportunityPublishRequest)(nil),       // 41: api.shared.operations.OpportunityPublishRequest
+	(*OpportunityProgress)(nil),             // 42: api.shared.operations.OpportunityProgress
+	(*OpportunityView)(nil),                 // 43: api.shared.operations.OpportunityView
+	(*OpportunityFeed)(nil),                 // 44: api.shared.operations.OpportunityFeed
+	(*InterestRequest)(nil),                 // 45: api.shared.operations.InterestRequest
+	(*InterestView)(nil),                    // 46: api.shared.operations.InterestView
+	(*InterestPage)(nil),                    // 47: api.shared.operations.InterestPage
+	(*OpportunitySaveRequest)(nil),          // 48: api.shared.operations.OpportunitySaveRequest
+	(*MetadataKey)(nil),                     // 49: api.shared.operations.MetadataKey
+	(*MetadataChange)(nil),                  // 50: api.shared.operations.MetadataChange
+	(*MetadataFilter)(nil),                  // 51: api.shared.operations.MetadataFilter
+	(*MatchingResources)(nil),               // 52: api.shared.operations.MatchingResources
+	(*TodoRetryRequest)(nil),                // 53: api.shared.operations.TodoRetryRequest
+	(*AgentBindingRef)(nil),                 // 54: api.shared.operations.AgentBindingRef
+	(*BindingChoice)(nil),                   // 55: api.shared.operations.BindingChoice
+	(*BindingChoices)(nil),                  // 56: api.shared.operations.BindingChoices
+	(*ListEvaluationBindingsRequest)(nil),   // 57: api.shared.operations.ListEvaluationBindingsRequest
+	(*PreviewEvaluationBindingRequest)(nil), // 58: api.shared.operations.PreviewEvaluationBindingRequest
+	(*EvaluationBinding)(nil),               // 59: api.shared.operations.EvaluationBinding
+	nil,                                     // 60: api.shared.operations.CollectionReport.ByDayEntry
+	nil,                                     // 61: api.shared.operations.FieldAggregate.DistributionEntry
+	nil,                                     // 62: api.shared.operations.SchemaUsage.CountsEntry
+	nil,                                     // 63: api.shared.operations.OpportunityView.CountsEntry
+	nil,                                     // 64: api.shared.operations.OpportunityView.TitleI18nEntry
+	nil,                                     // 65: api.shared.operations.OpportunityView.ContentI18nEntry
+	nil,                                     // 66: api.shared.operations.OpportunityView.CoverI18nEntry
+	nil,                                     // 67: api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
+	nil,                                     // 68: api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
+	nil,                                     // 69: api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
+	(*structpb.Struct)(nil),                 // 70: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),               // 71: api.apicommon.FileAttachment
+	(*ListActivityRequest)(nil),             // 72: api.shared.operations.ListActivityRequest
+	(*v1.ResourceMetadataSpace)(nil),        // 73: api.apicommon.ResourceMetadataSpace
+	(*v1.ResourceMetadataExpression)(nil),   // 74: api.apicommon.ResourceMetadataExpression
 }
 var file_shared_operations_v1_plus_message_proto_depIdxs = []int32{
-	64, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
-	64, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
-	64, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
-	65, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
-	64, // 4: api.shared.operations.AnnouncementView.feedbackSchema:type_name -> google.protobuf.Struct
+	70, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
+	70, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
+	70, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
+	71, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
+	70, // 4: api.shared.operations.AnnouncementView.feedbackSchema:type_name -> google.protobuf.Struct
 	31, // 5: api.shared.operations.AnnouncementView.receipt:type_name -> api.shared.operations.ReceiptView
 	7,  // 6: api.shared.operations.AnnouncementFeed.data:type_name -> api.shared.operations.AnnouncementView
-	65, // 7: api.shared.operations.ActivityView.attachments:type_name -> api.apicommon.FileAttachment
-	64, // 8: api.shared.operations.ActivityView.registrationSchema:type_name -> google.protobuf.Struct
-	64, // 9: api.shared.operations.ActivityView.submissionSchema:type_name -> google.protobuf.Struct
+	71, // 7: api.shared.operations.ActivityView.attachments:type_name -> api.apicommon.FileAttachment
+	70, // 8: api.shared.operations.ActivityView.registrationSchema:type_name -> google.protobuf.Struct
+	70, // 9: api.shared.operations.ActivityView.submissionSchema:type_name -> google.protobuf.Struct
 	9,  // 10: api.shared.operations.ActivityFeed.data:type_name -> api.shared.operations.ActivityView
-	64, // 11: api.shared.operations.WorkRequest.content:type_name -> google.protobuf.Struct
-	64, // 12: api.shared.operations.WorkView.content:type_name -> google.protobuf.Struct
-	64, // 13: api.shared.operations.WorkView.schema:type_name -> google.protobuf.Struct
+	70, // 11: api.shared.operations.WorkRequest.content:type_name -> google.protobuf.Struct
+	70, // 12: api.shared.operations.WorkView.content:type_name -> google.protobuf.Struct
+	70, // 13: api.shared.operations.WorkView.schema:type_name -> google.protobuf.Struct
 	22, // 14: api.shared.operations.PublishedResultPage.data:type_name -> api.shared.operations.PublishedResult
 	20, // 15: api.shared.operations.WorkPage.data:type_name -> api.shared.operations.WorkView
-	64, // 16: api.shared.operations.ScoreRequest.content:type_name -> google.protobuf.Struct
+	70, // 16: api.shared.operations.ScoreRequest.content:type_name -> google.protobuf.Struct
 	20, // 17: api.shared.operations.EvaluationView.work:type_name -> api.shared.operations.WorkView
-	64, // 18: api.shared.operations.EvaluationView.schema:type_name -> google.protobuf.Struct
-	64, // 19: api.shared.operations.EvaluationView.content:type_name -> google.protobuf.Struct
+	70, // 18: api.shared.operations.EvaluationView.schema:type_name -> google.protobuf.Struct
+	70, // 19: api.shared.operations.EvaluationView.content:type_name -> google.protobuf.Struct
 	27, // 20: api.shared.operations.EvaluationPage.data:type_name -> api.shared.operations.EvaluationView
-	64, // 21: api.shared.operations.ReceiptRequest.content:type_name -> google.protobuf.Struct
-	64, // 22: api.shared.operations.ReceiptView.content:type_name -> google.protobuf.Struct
-	66, // 23: api.shared.operations.ManagedActivitySearch.filter:type_name -> api.shared.operations.ListActivityRequest
+	70, // 21: api.shared.operations.ReceiptRequest.content:type_name -> google.protobuf.Struct
+	70, // 22: api.shared.operations.ReceiptView.content:type_name -> google.protobuf.Struct
+	72, // 23: api.shared.operations.ManagedActivitySearch.filter:type_name -> api.shared.operations.ListActivityRequest
 	35, // 24: api.shared.operations.AudienceReport.missing:type_name -> api.shared.operations.RecipientRef
-	54, // 25: api.shared.operations.CollectionReport.byDay:type_name -> api.shared.operations.CollectionReport.ByDayEntry
+	60, // 25: api.shared.operations.CollectionReport.byDay:type_name -> api.shared.operations.CollectionReport.ByDayEntry
 	38, // 26: api.shared.operations.CollectionReport.fields:type_name -> api.shared.operations.FieldAggregate
-	55, // 27: api.shared.operations.FieldAggregate.distribution:type_name -> api.shared.operations.FieldAggregate.DistributionEntry
-	56, // 28: api.shared.operations.SchemaUsage.counts:type_name -> api.shared.operations.SchemaUsage.CountsEntry
-	65, // 29: api.shared.operations.OpportunityView.attachments:type_name -> api.apicommon.FileAttachment
-	64, // 30: api.shared.operations.OpportunityView.interestSchema:type_name -> google.protobuf.Struct
-	57, // 31: api.shared.operations.OpportunityView.counts:type_name -> api.shared.operations.OpportunityView.CountsEntry
-	58, // 32: api.shared.operations.OpportunityView.titleI18n:type_name -> api.shared.operations.OpportunityView.TitleI18nEntry
-	59, // 33: api.shared.operations.OpportunityView.contentI18n:type_name -> api.shared.operations.OpportunityView.ContentI18nEntry
-	60, // 34: api.shared.operations.OpportunityView.coverI18n:type_name -> api.shared.operations.OpportunityView.CoverI18nEntry
+	61, // 27: api.shared.operations.FieldAggregate.distribution:type_name -> api.shared.operations.FieldAggregate.DistributionEntry
+	62, // 28: api.shared.operations.SchemaUsage.counts:type_name -> api.shared.operations.SchemaUsage.CountsEntry
+	71, // 29: api.shared.operations.OpportunityView.attachments:type_name -> api.apicommon.FileAttachment
+	70, // 30: api.shared.operations.OpportunityView.interestSchema:type_name -> google.protobuf.Struct
+	63, // 31: api.shared.operations.OpportunityView.counts:type_name -> api.shared.operations.OpportunityView.CountsEntry
+	64, // 32: api.shared.operations.OpportunityView.titleI18n:type_name -> api.shared.operations.OpportunityView.TitleI18nEntry
+	65, // 33: api.shared.operations.OpportunityView.contentI18n:type_name -> api.shared.operations.OpportunityView.ContentI18nEntry
+	66, // 34: api.shared.operations.OpportunityView.coverI18n:type_name -> api.shared.operations.OpportunityView.CoverI18nEntry
 	43, // 35: api.shared.operations.OpportunityFeed.data:type_name -> api.shared.operations.OpportunityView
-	64, // 36: api.shared.operations.InterestRequest.content:type_name -> google.protobuf.Struct
-	64, // 37: api.shared.operations.InterestView.content:type_name -> google.protobuf.Struct
+	70, // 36: api.shared.operations.InterestRequest.content:type_name -> google.protobuf.Struct
+	70, // 37: api.shared.operations.InterestView.content:type_name -> google.protobuf.Struct
 	46, // 38: api.shared.operations.InterestPage.data:type_name -> api.shared.operations.InterestView
-	65, // 39: api.shared.operations.OpportunitySaveRequest.attachments:type_name -> api.apicommon.FileAttachment
-	61, // 40: api.shared.operations.OpportunitySaveRequest.titleI18n:type_name -> api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
-	62, // 41: api.shared.operations.OpportunitySaveRequest.contentI18n:type_name -> api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
-	63, // 42: api.shared.operations.OpportunitySaveRequest.coverI18n:type_name -> api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
-	67, // 43: api.shared.operations.MetadataChange.metadata:type_name -> api.apicommon.ResourceMetadataSpace
-	68, // 44: api.shared.operations.MetadataFilter.expression:type_name -> api.apicommon.ResourceMetadataExpression
-	45, // [45:45] is the sub-list for method output_type
-	45, // [45:45] is the sub-list for method input_type
-	45, // [45:45] is the sub-list for extension type_name
-	45, // [45:45] is the sub-list for extension extendee
-	0,  // [0:45] is the sub-list for field type_name
+	71, // 39: api.shared.operations.OpportunitySaveRequest.attachments:type_name -> api.apicommon.FileAttachment
+	67, // 40: api.shared.operations.OpportunitySaveRequest.titleI18n:type_name -> api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
+	68, // 41: api.shared.operations.OpportunitySaveRequest.contentI18n:type_name -> api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
+	69, // 42: api.shared.operations.OpportunitySaveRequest.coverI18n:type_name -> api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
+	73, // 43: api.shared.operations.MetadataChange.metadata:type_name -> api.apicommon.ResourceMetadataSpace
+	74, // 44: api.shared.operations.MetadataFilter.expression:type_name -> api.apicommon.ResourceMetadataExpression
+	55, // 45: api.shared.operations.BindingChoices.data:type_name -> api.shared.operations.BindingChoice
+	54, // 46: api.shared.operations.PreviewEvaluationBindingRequest.selection:type_name -> api.shared.operations.AgentBindingRef
+	54, // 47: api.shared.operations.EvaluationBinding.selection:type_name -> api.shared.operations.AgentBindingRef
+	54, // 48: api.shared.operations.EvaluationBinding.resolved:type_name -> api.shared.operations.AgentBindingRef
+	49, // [49:49] is the sub-list for method output_type
+	49, // [49:49] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_plus_message_proto_init() }
@@ -4905,7 +5369,7 @@ func file_shared_operations_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_plus_message_proto_rawDesc), len(file_shared_operations_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   64,
+			NumMessages:   70,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

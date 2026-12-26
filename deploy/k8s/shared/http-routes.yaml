@@ -102,6 +102,46 @@ fulfillment:
       - work/shops
       - work/start
       - work/submit
+finance:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - plus/checkSource
+      - plus/closePeriod
+      - plus/confirmBankImport
+      - plus/exportReport
+      - plus/getBankOriginal
+      - plus/getExport
+      - plus/getExportAccess
+      - plus/getPeriod
+      - plus/getReport
+      - plus/listAuthorities
+      - plus/listBankAccounts
+      - plus/listBankImports
+      - plus/listBankLines
+      - plus/listCorrections
+      - plus/listDifferences
+      - plus/listEntries
+      - plus/listExports
+      - plus/listFeeds
+      - plus/listMatches
+      - plus/listMyScopes
+      - plus/listRemittances
+      - plus/manageBankAccount
+      - plus/matchPayout
+      - plus/prepareBankUpload
+      - plus/previewBankImport
+      - plus/previewPeriod
+      - plus/requestMatchReversal
+      - plus/reviewDifference
+      - plus/reviewMatchReversal
+      - plus/reviewPeriod
+      - plus/setAuthority
+      - plus/startFeed
+      - plus/suggestMatches
+      - plus/syncFeed
+      - plus/trackDifference
 inventory:
   manage:
     listener: manage
@@ -485,6 +525,14 @@ ai:
       - library/accessible
       - library/retrieve
       - translation/translate
+      - binding/list
+      - binding/history
+      - binding/assets
+      - binding/preview
+      - binding/draft
+      - binding/publish
+      - binding/manage
+      - binding/eligibility
       - listAgentGrants
       - listAgents
       - upsertAgentGrant
@@ -500,6 +548,15 @@ ai:
       - run/readonly/prepare
       - run/readonly/start
       - run/readonly/detail
+      - run/knowledge/prepare
+      - run/knowledge/start
+      - run/knowledge/detail
+      - run/grounded/prepare
+      - run/grounded/start
+      - run/grounded/detail
+      - run/agent/prepare
+      - run/agent/start
+      - run/agent/detail
       - run/trial/prepare
       - run/trial/start
       - run/trial/detail
@@ -1298,9 +1355,9 @@ project:
       - project/inviteParticipant
       - project/invitePartner
       - project/linkTaskToDeliverable
+      - project/listAssistantBindings
       - project/listComments
       - project/listGovernance
-      - project/listProgressAgents
       - project/listInvitations
       - project/listMyProjects
       - project/listPublishedReleases
@@ -1427,10 +1484,12 @@ operations:
       - activity/editDraft
       - activity/enable
       - activity/list
+      - activity/listEvaluationBindings
       - activity/metadata/get
       - activity/metadata/replace
       - activity/metadata/search
       - activity/multi
+      - activity/previewEvaluationBinding
       - activity/publishDraft
       - activity/query
       - activity/queryOne

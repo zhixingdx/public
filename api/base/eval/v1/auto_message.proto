@@ -277,7 +277,7 @@ message ExpectationDetailReply {
   string id = 1;
   // 题目修订号
   string sampleID = 2;
-  // 合成语料修订
+  // 合成语料修订，无库场景留空
   string corpus = 3;
   // 创建时间
   int64 createTime = 201;
@@ -435,6 +435,65 @@ message OneItemRequest {
 }
 
 message MultiItemRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message ItemCallDetailReply {
+  // ID
+  string id = 1;
+  // 实验号
+  string experimentID = 2;
+  // 条目号
+  string itemID = 3;
+  // 稳定模型步骤
+  string stepKey = 4;
+  // 模型受理号
+  string callID = 5;
+  // 核销状态
+  string state = 6;
+  // 签约上限微点
+  int64 cap = 7;
+  // 已核实耗用微点，未知为空
+  optional int64 used = 8;
+  // 原单核销修订
+  int64 rev = 9;
+  // 运行与原单关联摘要
+  string digest = 10;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message ItemCallMultiReply {
+  repeated ItemCallDetailReply data = 1;
+}
+
+message ItemCallListReply {
+  // 数据
+  repeated ItemCallDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneItemCallRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiItemCallRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
@@ -859,6 +918,10 @@ message SuiteDetailReply {
   string code = 3;
   // 回归或保留
   string split = 4;
+  // Agent 回答契约，组件题集留空
+  string contract = 5;
+  // Agent 是否提供知识工具
+  bool knowledge = 6;
   // 当前草稿版本 ID
   optional string draftVersionID = 30;
   // 当前发布版本 ID
@@ -897,6 +960,10 @@ message SuiteRowsItem {
   string code = 3;
   // 回归或保留
   string split = 4;
+  // Agent 回答契约，组件题集留空
+  string contract = 5;
+  // Agent 是否提供知识工具
+  bool knowledge = 6;
   // 当前草稿版本 ID
   optional string draftVersionID = 30;
   // 当前发布版本 ID
@@ -951,7 +1018,7 @@ message MultiSuiteRequest {
 }
 
 message SuiteDraftInput {
-  // [必填] 合成语料修订
+  // [必填] 合成语料修订，无库场景留空
   string corpus = 3 [(buf.validate.field).required = true];
   // [必填] 有序题目修订清单
   string samples = 4 [(buf.validate.field).required = true];
@@ -969,6 +1036,10 @@ message AddSuiteRequest {
   string code = 3 [(buf.validate.field).required = true];
   // [必填] 回归或保留
   string split = 4 [(buf.validate.field).required = true];
+  // Agent 回答契约，组件题集留空
+  string contract = 5;
+  // Agent 是否提供知识工具
+  bool knowledge = 6;
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
@@ -1019,7 +1090,7 @@ message SuiteVersionDetailReply {
   string id = 1;
   // 资源号
   string suiteID = 2;
-  // 合成语料修订
+  // 合成语料修订，无库场景留空
   string corpus = 3;
   // 创建时间
   int64 createTime = 201;
@@ -1054,7 +1125,7 @@ message SuiteVersionMultiReply {
 message SuiteVersionRowsItem {
   // ID
   string id = 1;
-  // 合成语料修订
+  // 合成语料修订，无库场景留空
   string corpus = 3;
   // 创建时间
   int64 createTime = 201;

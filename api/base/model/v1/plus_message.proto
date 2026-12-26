@@ -32,10 +32,31 @@ message Selection {
   repeated string allowedRegions = 5;
   string sensitivity = 6;
   bool requireFixedVersion = 7;
-  // 仅由受信 shared-ai 在固定合成文本试跑中设置，与 grounded 互斥。
+  // 三种受托范围互斥。仅由受信 shared-ai 在固定合成文本试跑中设置。
   bool readonlyTrial = 8;
   // 仅由受信 shared-ai 在受限证据问答和评测生成中设置，按用途独立登记。
   GroundedScope grounded = 9;
+  // 真实 Agent 的试跑与评测按用途分别登记，仅供 shared-ai 的员工委托。
+  AgentScope agent = 10;
+}
+
+// 绑定本单位版本、实际系统指令与有序工具。只有知识工具场景允许指定语料。
+message AgentScope {
+  string agentVersionID = 1;
+  string assemblyDigest = 2;
+  string sampleDigest = 3;
+  string questionDigest = 4;
+  string corpusDigest = 5;
+  // 仅限已独立登记的进展起草候选，不允许附加工具或语料。
+  ProjectScope project = 6;
+}
+
+// 固定 shared-project/draftProgress/v1。题面与最终用户消息分别核准，仅评测报价时同时留空。
+message ProjectScope {
+  string contentDigest = 1;
+  string targetDigest = 2;
+  string path = 3;
+  string renderedDigest = 4;
 }
 
 // 仅描述登记的合成范围和固定题面，不携带对象标识或读取凭据。
@@ -81,13 +102,19 @@ message Plan {
   // 点价排他截止 Unix 秒，0 表示无固定截止。计划变更会提前失效。
   int64 quoteUntil = 16;
   string quoteDigest = 17;
-  // 试跑计划只公开已核验的提供方和实际区域，禁止包含地址、账号和凭据。
+  // 受托预检只公开已核验的提供方和实际区域，禁止包含地址、账号和凭据。
   string provider = 18;
   string region = 19;
-  // 以下字段仅供受托服务预检受限证据问答。接收方指纹独立于调用人、报价和本次命令。
+  // 受限证据问答、Agent 试跑评测及固定业务用途的接收方指纹独立于调用人、报价和本次命令。
   string recipientDigest = 20;
   string recipientLabel = 21;
   int32 groundedMaxBytes = 22;
+  // 受托 Agent 每轮完整报文的字节上限，覆盖工具声明、前轮工具调用、结果和协议开销。
+  int32 agentMaxBytes = 23;
+  // 仅在受托服务为固定业务用途预检时返回。语义与正式执行回执的 resolvedRevision 一致。
+  string upstreamRevision = 24;
+  // 仅在进展起草的固版正式计划及其受托试验中比较实际模型请求协议。
+  string projectPolicyDigest = 25;
 }
 
 message AvailableReply { repeated Plan data = 1; }
@@ -118,7 +145,7 @@ message Message {
 }
 
 // 仅供通过双向认证的 shared-ai 传入。受限试跑及评测都绑定已确认清单。
-// 评测每个条目恰有一次生成，batchID 与 experimentID 相同，ordinal 固定为 1。
+// 评测 batchID 与 experimentID 相同，ordinal 固定为 1。Agent 轮次由 step 单独标识。
 message ReadonlyTrialProof {
   string confirmationDigest = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
   int64 expiresAt = 2 [(buf.validate.field).int64.gt = 0];
@@ -127,6 +154,17 @@ message ReadonlyTrialProof {
   string path = 5 [(buf.validate.field).string = {in: ["direct", "adk"]}];
   // 必须与 selection.grounded 同时出现。固定文本试跑禁填。
   GroundedProof grounded = 6;
+  // 必须与 selection.agent 同时出现，禁止借用其他试跑证明。
+  AgentProof agent = 7;
+}
+
+// 第二轮须附上第一轮原单号、已核实来源回执摘要和工具返回原文摘要。
+// 来源权限仍由知识域核实。模型域独立比对实际出口、上次响应与本次消息。
+message AgentProof {
+  string recipientDigest = 1;
+  string previousCallID = 2;
+  string sourceDigest = 3;
+  string resultDigest = 4;
 }
 
 // 受托编排服务对已授权有序材料及实际消息的声明，不单独授予外发权限。
@@ -182,8 +220,12 @@ message Receipt {
   optional int64 chargedMicros = 16;
   // 同一原单的结算阶段修订，不代表执行或用量修订。
   int64 settlementRev = 17;
-  // 仅受托证据问答的完整回执。NOT_SENT、CLAIMED、RESPONDED 或 UNKNOWN。
+  // 仅受托证据问答及真实 Agent 的完整回执。NOT_SENT、CLAIMED、RESPONDED 或 UNKNOWN。
   string egress = 18;
+  // 仅内部 Agent 回执返回模型实际提出的工具数量。未知或未获准工具不转交执行。
+  int32 proposedTools = 19;
+  // 受托 Agent 拒绝工具请求的原因。forbidden、multiple、repeated 或 invalid。
+  string toolDecision = 20;
 }
 
 message GenerateReply {

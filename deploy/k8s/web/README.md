@@ -39,7 +39,7 @@ S3 使用桶的虚拟主机域名、HTTPS 和匿名可读的公开对象。工�
 [员工站点](../../../docs/tenant-web-site.md)的独立登录入口使用 `<租户标签>-t.<后缀>`。每个站点一个 Web release，放在 `<环境>-web`，上游是同环境的 `<环境>-base` 和 `<环境>-shared`。统一站和平台站无需配置 `staffSite`。
 
 1. 在 Base 设置 `services.tenant.config.extra.siteDomainSuffix`，与站点域名的后缀一致。准备 DNS、HTTPS、原始租户 ID 和实际所属渠道。标签按 [SiteIDLabel](../../../backend/pkg/tenant/site.go) 生成，例如 `Ab_1` 使用 `id-41625f31-t.dev.example.com`。每个 release 只接受一个明确域名。不要把同一域名同时配给 Base 或 Shared 的统一入口、其他 Web release 或兜底路由。
-2. 先完成[交易入站](../shared/README.md#交易入站策略)、[官方店订阅购买](../shared/README.md#官方店订阅购买)和[员工菜单与操作授权](../base/examples/README.md)。店铺登记、销方核准与绑定、员工授权、经营开关、网点和陈列由统一管理入口办理，平台另行配置套餐可售状态。员工独立站的[固定路径](staff-http.yaml)包含订阅、模型管理、智能体广场、本人进度、按独立 IAM 动作授权的运行诊断、隔离试验、评测资产、评测实验和项目进展智能体选择。评测实验只接入[员工操作](../base/examples/README.md)，不转发内部领题、证据或补交接口。独立站的智能体动态路径只允许已上架 ID 的 GET 名片和 POST 对话。
+2. 先完成[交易入站](../shared/README.md#交易入站策略)、[官方店订阅购买](../shared/README.md#官方店订阅购买)和[员工菜单与操作授权](../base/examples/README.md)。店铺登记、销方核准与绑定、员工授权、经营开关、网点和陈列由统一管理入口办理，平台另行配置套餐可售状态。员工独立站的[固定路径](staff-http.yaml)包含订阅、模型管理、智能体广场、本人进度、按独立 IAM 动作授权的运行诊断、隔离试验、评测资产、评测实验和项目助手。独立站开放项目设置读写、按操作查询候选绑定、本人项目列表与详情、创建与启动项目、拆解与采纳任务和交付物、进展起草与记录、项目问答。各项仍须当前 IAM 和项目业务资格。治理、审批和其他项目动作走统一站。评测实验只接入[员工操作](../base/examples/README.md)，不转发内部领题、证据或补交接口。独立站的智能体动态路径只允许已上架 ID 的 GET 名片和 POST 对话。
 3. 从[示例](../examples/staff-web-values.yaml)复制一份环境配置，替换域名、租户、渠道和镜像摘要。构建镜像时须选 `--target tenant-web`。发布流水线已经选用该目标。员工独立站要求 Nginx 模式，使用 `/usr/share/nginx/html-tenant`。旧单入口镜像无此目录，现有 S3 流水线仅发布统一站。
 4. 先执行服务端预演，核对角色和原有规则，再执行升级。以下为 Helm 3 命令，传入完整的站点配置。
 
@@ -50,7 +50,7 @@ helm upgrade --install web-acme deploy/k8s/web -n dev-web -f acme.yaml --reset-v
 
 | 站点配置 | 额外开放范围 |
 | --- | --- |
-| `staffSite.enabled: true` | 员工登录和退出、本人菜单、服务期限和资源包、订阅选购、续期、本人订单及售后、模型管理、智能体广场和项目进展智能体选择 |
+| `staffSite.enabled: true` | 员工登录和退出、本人菜单、服务期限和资源包、订阅选购、续期、本人订单及售后、模型管理、智能体广场和项目助手的配置、建议与采纳 |
 | `staffSite.seller` | 读取本人店铺及原单范围，订阅商品草稿与上传、发布、整款选版与预览、复售、定价和上下架，销售订单、售后及退款复核 |
 | `staffSite.finance` | 读取本人店铺及原单范围，交易收退款查询与财务审核 |
 | `staffSite.passwordChange` | 员工修改密码 |

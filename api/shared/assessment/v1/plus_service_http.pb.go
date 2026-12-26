@@ -180,7 +180,7 @@ type SharedAssessmentManagePlusHTTPServer interface {
 	ListAppeals(context.Context, *AppealFilter) (*AppealAdminPage, error)
 	// ListBanks 查询本人获授权的题库
 	ListBanks(context.Context, *ListBanksRequest) (*BankPage, error)
-	// ListGradingAgents 查询允许用于评分的单位智能体
+	// ListGradingAgents 查询当前题库可选的评分绑定或指定绑定的可用版本
 	ListGradingAgents(context.Context, *AgentFilter) (*GraderOptionPage, error)
 	// ListManagedAssignments 管理测评安排
 	ListManagedAssignments(context.Context, *ManagedAssignmentFilter) (*AssignmentAdminPage, error)
@@ -2013,7 +2013,7 @@ type SharedAssessmentManagePlusHTTPClient interface {
 	ListAppeals(ctx context.Context, req *AppealFilter, opts ...http.CallOption) (rsp *AppealAdminPage, err error)
 	// ListBanks 查询本人获授权的题库
 	ListBanks(ctx context.Context, req *ListBanksRequest, opts ...http.CallOption) (rsp *BankPage, err error)
-	// ListGradingAgents 查询允许用于评分的单位智能体
+	// ListGradingAgents 查询当前题库可选的评分绑定或指定绑定的可用版本
 	ListGradingAgents(ctx context.Context, req *AgentFilter, opts ...http.CallOption) (rsp *GraderOptionPage, err error)
 	// ListManagedAssignments 管理测评安排
 	ListManagedAssignments(ctx context.Context, req *ManagedAssignmentFilter, opts ...http.CallOption) (rsp *AssignmentAdminPage, err error)
@@ -2813,7 +2813,7 @@ func (c *SharedAssessmentManagePlusHTTPClientImpl) ListBanks(ctx context.Context
 	return &out, nil
 }
 
-// ListGradingAgents 查询允许用于评分的单位智能体
+// ListGradingAgents 查询当前题库可选的评分绑定或指定绑定的可用版本
 func (c *SharedAssessmentManagePlusHTTPClientImpl) ListGradingAgents(ctx context.Context, in *AgentFilter, opts ...http.CallOption) (*GraderOptionPage, error) {
 	var out GraderOptionPage
 	pattern := "/api/shared/assessment/manage/grading/agent/list"

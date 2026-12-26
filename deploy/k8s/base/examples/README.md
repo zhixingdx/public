@@ -12,7 +12,7 @@ awk -F"'" '
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
-    if ($2 == "shared-ai-agents" && rpc[3] !~ /^(ListAgentGrants|UpsertAgentGrant|DebugAgent)$/) next
+    if ($2 == "shared-ai-agents" && rpc[3] !~ /^(ListAgentGrants|UpsertAgentGrant|DebugAgent|QueryAgentBindings|AgentBindingHistory|AgentBindingAssets|PreviewAgentBinding|SaveAgentBindingDraft|PublishAgentBinding|ManageAgentBinding|SetAgentBusinessEligibility)$/) next
     if ($2 !~ /^(base-subscription-overview|base-static-usage|shared-catalog-scope|shared-inventory-items)$/) policy = policy "-" rpc[3]
     print $2 "\t" $4 "\t" policy "\t" $6 "\t" $8
   }
@@ -27,12 +27,13 @@ awk -F"'" '
 | 服务概览 `base-subscription-overview` | 已登录员工可通过 [`CurrentTerm`](../../../../backend/base/subscription/README.md) 读取本单位期限，免操作权限校验。查看资源包另需 `ListResourcePacks`。 |
 | 订阅采购 `personal-subscription` | 买方选购、报价、下单、付款及售后按操作分配。续期复用采购流程。 |
 | 模型管理 `shared-ai-models` | 读取余额需 `MyCreditBalance`，翻译测试单独授予 `TranslateText`。按职责授予模型配置、凭据轮换、归档、恢复、发布、试用或平台资源消费明细。 |
-| 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。隔离试验要求单独授予 `shared-ai-agents-manage-DebugAgent`。上方命令只列出这三项。 |
-| 项目管理 `project-settings` | 使用 `ListProgressAgents` 查询进展起草可选智能体，实际起草仍核验项目业务权限。 |
+| 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。隔离试验要求单独授予 `shared-ai-agents-manage-DebugAgent`。业务绑定的查询、历史、候选、预检、存稿、发布、启停和单版资格均按方法分别授权。 |
+| 项目管理 `project-settings` | 使用 `ListAssistantBindings` 查询本单位当前操作的候选绑定和可固定的发布版，另授 `ReadTenantSetting` 读取设置、`UpdateTenantSetting` 修改配置。个人办理仍按当前项目资格核验。 |
 | 评测资产 `base-eval` | 单独授权 `ListAssets`、`GetAsset`、`ListSamples` 查询与 `SaveDraft`、`WriteSample` 编写。发布、激活、启用、停用与查阅标注分别为 `PublishAsset`、`ActivateAsset`、`EnableAsset`、`DisableAsset`、`ReadExpectation`。查看本人报告另授 `ReadReport`。 |
 | 评测实验 `shared-ai-eval` | 需同时部署 `base-eval` 与 `shared-ai`。授权 `ListPublished` 选版，`PrepareEvalBatch` 和 `DetailAgent` 预览。后者单列为 `shared-ai-eval-read-DetailAgent`，只绑定 `/api.shared.ai.SharedAiManage/DetailAgent`，不必授予智能体管理整组读取权限。允许执行时另授 `StartEvalBatch`、`GetEvalBatch`、`StopEvalBatch`。读取本人报告需 `ReadReport`。单独执行无需资产维护或读标注权。另按[评测授权](../../../../backend/shared/ai/docs/evaluation.md)配置目标、合成语料与费用上限。 |
 | 运行诊断 `shared-ai-runs` | 分别授予 `ListRuns`、`GetRun`、`ListSteps`、`GetEvidence`。菜单与智能体维护权独立。员工只能查当前单位治理范围内的摘要，证据每次读取均需来源授权。 |
 | 仅检索 `shared-ai-runs` | 独立分配 `PrepareKnowledgeTrial`、`StartKnowledgeTrial`、`GetKnowledgeTrial`。另需 `DebugAgent`，预览和查看报告需要 `DetailAgent`，取消需要 `CancelRun`。按[有限员工批次](../../../../backend/shared/ai/docs/knowledge-trials.md)和知识侧登记共同放行。 |
+| 真实智能体 `shared-ai-runs` | 独立授予 `PrepareAgentTrial`、`StartAgentTrial`、`GetAgentTrial`。预览和启动还需 `DebugAgent`、`DetailAgent`。真实智能体实验另需 `shared-ai-eval` 对应操作，普通检索和送模授权不覆盖真实智能体。见[调试与评测](../../../../docs/ai-agent-debug-evaluation.md)。 |
 | 检索后生成 `shared-ai-runs` | 单独授予 `PrepareGroundedTrial`、`StartGroundedTrial`、`GetGroundedTrial`。预览和启动需 `DebugAgent` 与 `DetailAgent`。仅对照本人已核准的资料。操作权限不等于允许外发，另见[送模授权](../../../../docs/ai-knowledge-generation.md)。 |
 | 仅真实模型 `shared-ai-runs` | 仅为选定单位和员工单独授予预览 `PrepareReadonlyTrial`、真实调用 `StartReadonlyTrial` 和查单 `GetReadonlyTrial`。沿用 `DebugAgent` 和 `CancelRun`，菜单、调试、模拟和查询权均不包含真实调用。启动时另校验当前白名单、获准部署及预算。 |
 | 隔离试验 `shared-ai-runs` | 准备、查询、比较分别授予 `PrepareTrial`、`GetTrial`、`CompareRuns`。开始、取消、提名、写回分别授予 `StartTrial`、`CancelRun`、`NominateSample`、`ApplyCandidate`。所有动作同时要求 `DebugAgent`。启动试验需同时授予准备和查询权限，取消、比较、提名、写回均需查询权限。从原运行分叉另需 `GetRun`、`ListSteps`，复用资料须获 `GetEvidence` 并按来源复核。指定智能体另需 `DetailAgent`，写回还需 `EditAgentDraft` 且受试版本未变。只改草稿，不自动发布。 |

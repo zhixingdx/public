@@ -12746,12 +12746,12 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x02 \x01(\tB \xbaH\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x12:\n" +
 	"\astaffID\x18\x03 \x01(\tB \xbaH\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12I\n" +
 	"\n" +
-	"operations\x18\x04 \x03(\tB)\xbaH&\x92\x01#\x10\x1d\x18\x01\"\x1dr\x1b \x01(?2\x15^[A-Za-z0-9_-]{1,63}$R\n" +
+	"operations\x18\x04 \x03(\tB)\xbaH&\x92\x01#\x10\x1e\x18\x01\"\x1dr\x1b \x01(?2\x15^[A-Za-z0-9_-]{1,63}$R\n" +
 	"operations\x123\n" +
 	"\x10expectedRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x16\n" +
 	"\x06revoke\x18\x06 \x01(\bR\x06revoke\x12W\n" +
 	"\x10scopedOperations\x18\a \x03(\v2!.api.shared.catalog.LocationGrantB\b\xbaH\x05\x92\x01\x02\x10\tR\x10scopedOperations\x12Y\n" +
-	"\x10historicalGrants\x18\b \x03(\v2#.api.shared.catalog.HistoricalGrantB\b\xbaH\x05\x92\x01\x02\x10\x12R\x10historicalGrants\"\x95\x01\n" +
+	"\x10historicalGrants\x18\b \x03(\v2#.api.shared.catalog.HistoricalGrantB\b\xbaH\x05\x92\x01\x02\x10\x13R\x10historicalGrants\"\x95\x01\n" +
 	"\x17ListMyShopScopesRequest\x121\n" +
 	"\x06shopID\x18\x01 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x06shopID\x12%\n" +
 	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12 \n" +
@@ -12800,12 +12800,12 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x12<\n" +
 	"\n" +
 	"locationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\n" +
-	"locationID\"\xb7\x04\n" +
+	"locationID\"\xc0\x04\n" +
 	"\x15OperatingScopeRequest\x128\n" +
 	"\btenantID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\btenantID\x123\n" +
 	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x126\n" +
-	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12\xb7\x01\n" +
-	"\toperation\x18\x04 \x01(\tB\x98\x01\xbaH\x94\x01r\x91\x01R\tpromotionR\tstockBindR\tstockReadR\vfulfillReadR\rpickupPrepareR\fpickupRedeemR\x0efulfillReceiveR\x0efulfillResolveR\fserviceStartR\rserviceSubmitR\ainvoiceR\toperation\x12P\n" +
+	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12\xc0\x01\n" +
+	"\toperation\x18\x04 \x01(\tB\xa1\x01\xbaH\x9d\x01r\x9a\x01R\tpromotionR\tstockBindR\tstockReadR\vfulfillReadR\rpickupPrepareR\fpickupRedeemR\x0efulfillReceiveR\x0efulfillResolveR\fserviceStartR\rserviceSubmitR\ainvoiceR\afinanceR\toperation\x12P\n" +
 	"\n" +
 	"candidates\x18\x05 \x03(\v2&.api.shared.catalog.OperatingCandidateB\b\xbaH\x05\x92\x01\x02\x10dR\n" +
 	"candidates\x12%\n" +

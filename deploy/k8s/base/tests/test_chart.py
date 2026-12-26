@@ -25,13 +25,13 @@ class BaseChartTest(unittest.TestCase):
     def test_commerce_ingress_matches_shared_dependencies(self):
         shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
         expected = {}
-        for service in ("catalog", "cart", "promotion", "aftersale", "invoice", "trade", "payment", "fulfillment", "inventory"):
+        for service in ("catalog", "cart", "promotion", "aftersale", "invoice", "finance", "trade", "payment", "fulfillment", "inventory"):
             for dep, port in shared[service]["dependencies"].items():
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)
         self.assertEqual(expected["platform-base-iam", 10006], {"shared-payment"})
         # 商品图片、支付与库存凭证分别按工作负载放行，沿用存储专用策略。
-        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment", "shared-inventory", "shared-invoice"})
+        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment", "shared-inventory", "shared-invoice", "shared-finance"})
         storage_clients = {"shared-" + name for name, spec in shared.items()
                            if "base-static" in spec.get("dependencies", {})}
         prior = {"from": [{"podSelector": {"matchLabels": {"app": "other"}}}], "ports": [{"port": 10012}]}

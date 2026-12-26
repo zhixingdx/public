@@ -256,6 +256,8 @@ message AgentDraftInput {
   repeated string ontologyDomainIDs = 19;
   // 对话开场白
   optional string openingMessage = 13 [(buf.validate.field).string = {max_len: 2000}];
+  // 按服务、动作和契约声明支持的业务用途
+  repeated string operations = 25;
   // 输入框占位提示
   optional string placeholder = 14 [(buf.validate.field).string = {max_len: 255}];
   // 自有供应商 ID
@@ -291,18 +293,30 @@ message AddAgentRequest {
 
   // 首个草稿完整 payload
   AgentDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 停止此版本业务执行
+  optional bool businessDisabled = 26;
+  // 业务资格变更修订
+  optional int64 eligibilityRevision = 27;
 }
 
 message AddAgentDraftRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   optional string sourceVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
   AgentDraftInput draft = 20;
+  // 停止此版本业务执行
+  optional bool businessDisabled = 26;
+  // 业务资格变更修订
+  optional int64 eligibilityRevision = 27;
 }
 
 message EditAgentDraftRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
   AgentDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 停止此版本业务执行
+  optional bool businessDisabled = 26;
+  // 业务资格变更修订
+  optional int64 eligibilityRevision = 27;
 }
 
 message PublishAgentDraftRequest {
@@ -320,6 +334,348 @@ message ActivateAgentVersionRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   // 操作开始时观察到的生效版本，防止并发覆盖。
   string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message AgentBindingDetailReply {
+  // ID
+  string id = 1;
+  // 绑定编码
+  string code = 2;
+  // 受托业务服务
+  string service = 3;
+  // 受托操作
+  string action = 4;
+  // 智能体归属单位
+  string assetTenantID = 5;
+  // 智能体
+  string agentID = 6;
+  // 发布指针每次变化递增
+  int64 releaseRevision = 8;
+  // 整个绑定每次启停递增
+  int64 accessRevision = 9;
+  // 当前草稿版本
+  optional string draftVersionID = 30;
+  // 当前核准版本
+  optional string publishedVersionID = 31;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 当前草稿版本
+  optional AgentBindingVersionDetailReply draftVersion = 20;
+  // 当前发布版本
+  optional AgentBindingVersionDetailReply publishedVersion = 21;
+
+  // 边
+}
+
+message AgentBindingMultiReply {
+  repeated AgentBindingDetailReply data = 1;
+}
+
+message AgentBindingRowsItem {
+  // ID
+  string id = 1;
+  // 绑定编码
+  string code = 2;
+  // 受托业务服务
+  string service = 3;
+  // 受托操作
+  string action = 4;
+  // 智能体归属单位
+  string assetTenantID = 5;
+  // 智能体
+  string agentID = 6;
+  // 发布指针每次变化递增
+  int64 releaseRevision = 8;
+  // 整个绑定每次启停递增
+  int64 accessRevision = 9;
+  // 当前草稿版本
+  optional string draftVersionID = 30;
+  // 当前核准版本
+  optional string publishedVersionID = 31;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 当前草稿版本
+  optional AgentBindingVersionRowsItem draftVersion = 20;
+  // 当前发布版本
+  optional AgentBindingVersionRowsItem publishedVersion = 21;
+
+  // 边
+}
+
+message AgentBindingRowsReply {
+  repeated AgentBindingRowsItem data = 1;
+}
+
+message AgentBindingListReply {
+  // 数据
+  repeated AgentBindingRowsItem data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAgentBindingRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAgentBindingRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AgentBindingDraftInput {
+  // [必填] 核准智能体发布版
+  string agentVersionID = 4 [(buf.validate.field).required = true];
+  // [必填] 许可的模型来源
+  repeated string allowedSources = 8 [(buf.validate.field).required = true];
+  // [必填] 操作契约修订
+  string contractVersion = 3 [(buf.validate.field).required = true];
+  // [必填] 智能体版本业务资格修订
+  int64 eligibilityRevision = 7 [(buf.validate.field).required = true];
+  // 官方授权，本单位留空
+  string grantID = 5;
+  // 官方授权修订
+  int64 grantRevision = 6;
+  // [必填] 冻结的执行依赖清单
+  string manifest = 9 [(buf.validate.field).required = true];
+  // 放行证明引用
+  string proofRef = 11;
+  // [必填] 执行目标摘要
+  string targetDigest = 10 [(buf.validate.field).required = true];
+  // [必填] 标题
+  string title = 219 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 511}
+  ];
+  // 证明有效截止时间，Unix 秒
+  int64 validUntil = 12;
+}
+
+message AddAgentBindingRequest {
+  // [必填] 绑定编码
+  string code = 2 [(buf.validate.field).required = true];
+  // [必填] 受托业务服务
+  string service = 3 [(buf.validate.field).required = true];
+  // [必填] 受托操作
+  string action = 4 [(buf.validate.field).required = true];
+  // [必填] 智能体归属单位
+  string assetTenantID = 5 [(buf.validate.field).required = true];
+  // [必填] 智能体
+  string agentID = 6 [(buf.validate.field).required = true];
+  // 发布指针每次变化递增
+  int64 releaseRevision = 8;
+  // 整个绑定每次启停递增
+  int64 accessRevision = 9;
+  // 开关
+  bool switch = 213;
+
+  // 首个草稿完整 payload
+  AgentBindingDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 紧急停用此版本
+  optional bool disabled = 13;
+  // 此版本每次启停递增
+  optional int64 securityRevision = 14;
+}
+
+message AddAgentBindingDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  optional string sourceVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
+  AgentBindingDraftInput draft = 20;
+  // 紧急停用此版本
+  optional bool disabled = 13;
+  // 此版本每次启停递增
+  optional int64 securityRevision = 14;
+}
+
+message EditAgentBindingDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+  AgentBindingDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 紧急停用此版本
+  optional bool disabled = 13;
+  // 此版本每次启停递增
+  optional int64 securityRevision = 14;
+}
+
+message PublishAgentBindingDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+}
+
+message DelAgentBindingDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+}
+
+message ActivateAgentBindingVersionRequest {
+  // 目标历史版本 ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 操作开始时观察到的生效版本，防止并发覆盖。
+  string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message AgentBindingVersionDetailReply {
+  // ID
+  string id = 1;
+  // 所属绑定
+  string agentBindingID = 2;
+  // 操作契约修订
+  string contractVersion = 3;
+  // 核准智能体发布版
+  string agentVersionID = 4;
+  // 官方授权，本单位留空
+  string grantID = 5;
+  // 官方授权修订
+  int64 grantRevision = 6;
+  // 智能体版本业务资格修订
+  int64 eligibilityRevision = 7;
+  // 许可的模型来源
+  repeated string allowedSources = 8;
+  // 冻结的执行依赖清单
+  string manifest = 9;
+  // 执行目标摘要
+  string targetDigest = 10;
+  // 放行证明引用
+  string proofRef = 11;
+  // 证明有效截止时间，Unix 秒
+  int64 validUntil = 12;
+  // 紧急停用此版本
+  bool disabled = 13;
+  // 此版本每次启停递增
+  int64 securityRevision = 14;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 标题
+  string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+
+  // 边
+}
+
+message AgentBindingVersionMultiReply {
+  repeated AgentBindingVersionDetailReply data = 1;
+}
+
+message AgentBindingVersionRowsItem {
+  // ID
+  string id = 1;
+  // 所属绑定
+  string agentBindingID = 2;
+  // 操作契约修订
+  string contractVersion = 3;
+  // 核准智能体发布版
+  string agentVersionID = 4;
+  // 官方授权，本单位留空
+  string grantID = 5;
+  // 官方授权修订
+  int64 grantRevision = 6;
+  // 智能体版本业务资格修订
+  int64 eligibilityRevision = 7;
+  // 许可的模型来源
+  repeated string allowedSources = 8;
+  // 执行目标摘要
+  string targetDigest = 10;
+  // 证明有效截止时间，Unix 秒
+  int64 validUntil = 12;
+  // 紧急停用此版本
+  bool disabled = 13;
+  // 此版本每次启停递增
+  int64 securityRevision = 14;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 标题
+  string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+
+  // 边
+}
+
+message AgentBindingVersionRowsReply {
+  repeated AgentBindingVersionRowsItem data = 1;
+}
+
+message AgentBindingVersionListReply {
+  // 数据
+  repeated AgentBindingVersionRowsItem data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAgentBindingVersionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAgentBindingVersionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message EditAgentBindingVersionMetadataRequest {
+  // Version ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 紧急停用此版本
+  optional bool disabled = 13;
+  // 此版本每次启停递增
+  optional int64 securityRevision = 14;
 }
 
 message AgentDigitalHumanDetailReply {
@@ -665,6 +1021,12 @@ message AgentVersionDetailReply {
   repeated string allowedSources = 23;
   // 必需的推理能力
   repeated string requiredFeatures = 24;
+  // 按服务、动作和契约声明支持的业务用途
+  repeated string operations = 25;
+  // 停止此版本业务执行
+  bool businessDisabled = 26;
+  // 业务资格变更修订
+  int64 eligibilityRevision = 27;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -736,6 +1098,12 @@ message AgentVersionRowsItem {
   repeated string allowedSources = 23;
   // 必需的推理能力
   repeated string requiredFeatures = 24;
+  // 按服务、动作和契约声明支持的业务用途
+  repeated string operations = 25;
+  // 停止此版本业务执行
+  bool businessDisabled = 26;
+  // 业务资格变更修订
+  int64 eligibilityRevision = 27;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -826,6 +1194,10 @@ message ListAgentVersionRequest {
   optional bool enableA2UI = 21;
   // 固定部署版本，空值在消费单位按用途解析
   optional string deploymentVersionID = 22;
+  // 停止此版本业务执行
+  optional bool businessDisabled = 26;
+  // 业务资格变更修订
+  optional int64 eligibilityRevision = 27;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -933,6 +1305,15 @@ message ListAgentVersionRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message EditAgentVersionMetadataRequest {
+  // Version ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 停止此版本业务执行
+  optional bool businessDisabled = 26;
+  // 业务资格变更修订
+  optional int64 eligibilityRevision = 27;
 }
 
 message AgentVoiceToneDetailReply {

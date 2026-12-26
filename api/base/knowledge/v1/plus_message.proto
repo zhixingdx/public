@@ -660,6 +660,8 @@ message KnowledgeTrialScope {
   bool eval = 9;
   string experimentID = 10 [(buf.validate.field).string.max_bytes = 15];
   string itemID = 11 [(buf.validate.field).string.max_bytes = 15];
+  // 真实 Agent 工具使用独立授权。调用参数来自模型，限定在合成专库。
+  bool agent = 12;
 }
 
 message KnowledgeTrialLimits {
@@ -705,7 +707,7 @@ message KnowledgeTrialReply {
   KnowledgeTrialUsage usage = 3;
   // 执行期失败仅交付消耗与固定原因，不携带部分命中。空串为已完整执行。
   string failure = 4;
-  // 仅本轮受限送模有候选时返回，用于实时复核，不能下载或复用为其他命令的许可。
+  // 受限送模有候选时返回。真实 Agent 完整零命中也颁发空清单回执，仅用于本轮复核。
   string egressProof = 5;
   // 仅评测返回，与最终排名一一对应。位置用节点内 Unicode 码点左闭右开区间。
   repeated EvalLocation locations = 6;
@@ -732,7 +734,8 @@ message CheckTrialEgressRequest {
   string stepID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string egressProof = 5 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
   // 按原排名递增。首个通过的序列固定本轮 S1 到 Sn 的材料。
-  repeated TrialEgressPart parts = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 5}];
+  // 仅真实 Agent 的零命中回执允许空序列，业务层核对原始清单。
+  repeated TrialEgressPart parts = 6 [(buf.validate.field).repeated.max_items = 5];
 }
 
 message CheckTrialEgressReply {

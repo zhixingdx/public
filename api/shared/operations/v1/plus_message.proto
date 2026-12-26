@@ -477,3 +477,48 @@ message TodoRetryRequest {
   string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   string kind = 2 [(buf.validate.field).string = {in:["announcement","activity"]}];
 }
+
+// 活动管理员只选择本单位单件评审的绑定，参与方不可读取配置。
+message AgentBindingRef {
+  string bindingID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string mode = 2 [(buf.validate.field).string = {in:["follow","pinned"]}];
+  string bindingVersionID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  int64 accessRevision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 securityRevision = 5 [(buf.validate.field).int64.gte = 0];
+}
+
+// 仅展示活动管理员选择所需的字段。服务端执行时单独解析资质与实际目标。
+message BindingChoice {
+  string bindingID = 1;
+  string bindingVersionID = 2;
+  string code = 3;
+  string title = 4;
+  int64 revision = 5;
+  bool current = 6;
+  int64 accessRevision = 7;
+  int64 securityRevision = 8;
+}
+message BindingChoices {
+  repeated BindingChoice data = 1;
+  string next = 2;
+}
+
+message ListEvaluationBindingsRequest {
+  string bindingID = 1 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string after = 2 [(buf.validate.field).string.max_bytes = 63];
+  int32 limit = 3 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+message PreviewEvaluationBindingRequest {
+  AgentBindingRef selection = 1 [(buf.validate.field).required = true];
+  // 已有参与时沿用本届固定版本，不重新选取今天的跟随目标。
+  string activityID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+}
+// 保存草稿时将本次预检结果原样写入 evaluationBinding，发布时重新解析并核对。
+message EvaluationBinding {
+  AgentBindingRef selection = 1;
+  AgentBindingRef resolved = 2;
+  string targetDigest = 3;
+  int64 revision = 4;
+  // 仅跟随模式预检时固定发布指针修订，防止切回原版后重用过期预检。
+  int64 releaseRevision = 5;
+}

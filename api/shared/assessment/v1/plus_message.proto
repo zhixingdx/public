@@ -161,9 +161,29 @@ message MediaRef {
   string alt = 5 [(buf.validate.field).string.max_bytes = 32768];
   string service = 6 [(buf.validate.field).string.max_bytes = 255];
 }
+// 评分规则只保存业务绑定引用。agent 模式必须明确跟随或固定版本。
+message AgentBindingRef {
+  string bindingID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string mode = 2 [(buf.validate.field).string = {in:["follow","pinned"]}];
+  string bindingVersionID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  int64 accessRevision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 securityRevision = 5 [(buf.validate.field).int64.gte = 0];
+}
+
+// 仅展示已获题库授权的员工选择所需的字段。服务端执行时单独解析资质与实际目标。
+message BindingChoice {
+  string bindingID = 1;
+  string bindingVersionID = 2;
+  string code = 3;
+  string title = 4;
+  int64 revision = 5;
+  bool current = 6;
+  int64 accessRevision = 7;
+  int64 securityRevision = 8;
+}
 message GraderSelection {
-  string mode = 1 [(buf.validate.field).string.max_bytes = 255];
-  string agentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string mode = 1 [(buf.validate.field).string = {in:["manual","inherit","agent"]}];
+  AgentBindingRef binding = 2;
 }
 message ProcessingRights {
   bool allowed = 1;
@@ -1759,39 +1779,15 @@ message ProgressView {
 
 //  限定管理员可见的模型绑定和用量摘要。
 message AgentFilter {
-  string bankID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string bankID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   string kind = 2 [(buf.validate.field).string.max_bytes = 255];
-  int32 page = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 10000
-  }];
-  int32 pageSize = 4 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 100
-  }];
-}
-message GraderOption {
-  string agentID = 1 [(buf.validate.field).string.max_bytes = 15];
-  string name = 2 [(buf.validate.field).string.max_bytes = 255];
-  repeated string supportedKinds = 3 [(buf.validate.field).repeated = {
-    max_items: 32
-    items: {
-      string: {max_bytes: 31}
-    }
-  }];
-  bool available = 4;
+  string after = 3 [(buf.validate.field).string.max_bytes = 63];
+  int32 limit = 4 [(buf.validate.field).int32 = {gte:0,lte:100}];
+  string bindingID = 5 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
 }
 message GraderOptionPage {
-  repeated GraderOption data = 1 [(buf.validate.field).repeated.max_items = 1000];
-  int32 page = 2 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 10000
-  }];
-  int32 pageSize = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 100
-  }];
-  int64 count = 4;
+  repeated BindingChoice data = 1;
+  string next = 2;
 }
 message PlanPreviewRequest {
   string assignmentID = 1 [(buf.validate.field).string = {
@@ -1820,6 +1816,8 @@ message BindingView {
   string agentVersionID = 8 [(buf.validate.field).string.max_bytes = 255];
   string configVersionID = 9 [(buf.validate.field).string.max_bytes = 255];
   string reasonCode = 10 [(buf.validate.field).string.max_bytes = 255];
+  AgentBindingRef binding = 11;
+  string targetDigest = 12;
 }
 message PlanView {
   string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -1859,6 +1857,7 @@ message RunSummary {
   string billingState = 7 [(buf.validate.field).string.max_bytes = 255];
   optional int64 costMicros = 8;
   string currency = 9 [(buf.validate.field).string.max_bytes = 255];
+  AgentBindingRef binding = 10;
 }
 message RunSummaryPage {
   repeated RunSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];

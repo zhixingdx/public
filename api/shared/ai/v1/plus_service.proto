@@ -5,6 +5,7 @@ import "google/api/annotations.proto";
 import "base/static/v1/plus_message.proto";
 import "google/protobuf/empty.proto";
 import "shared/ai/v1/bound_execution.proto";
+import "shared/ai/v1/agent_binding.proto";
 import "shared/ai/v1/plus_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
@@ -12,6 +13,87 @@ option java_multiple_files = true;
 option java_package = "api.shared.ai";
 
 service SharedAiManagePlus {
+  // 查询本渠道业务绑定与生效版本
+  rpc QueryAgentBindings(BindingQuery) returns (BindingRecords) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/list"
+      body: "*"
+    };
+  }
+  // 查看业务绑定版本历史
+  rpc AgentBindingHistory(BindingQuery) returns (BindingHistory) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/history"
+      body: "*"
+    };
+  }
+  // 查看指定用途的已发布助手和可用授权
+  rpc AgentBindingAssets(BindingQuery) returns (BindingAssets) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/assets"
+      body: "*"
+    };
+  }
+  // 创建或编辑业务绑定草稿
+  rpc SaveAgentBindingDraft(BindingDraft) returns (BindingRecord) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/draft"
+      body: "*"
+    };
+  }
+  // 预检绑定发布、历史激活与使用范围
+  rpc PreviewAgentBinding(BindingCommand) returns (BindingPreview) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/preview"
+      body: "*"
+    };
+  }
+  // 发布或激活已预检的业务绑定版本
+  rpc PublishAgentBinding(BindingCommand) returns (BindingRecord) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/publish"
+      body: "*"
+    };
+  }
+  // 控制业务绑定启停、版本停用、弃稿或退役
+  rpc ManageAgentBinding(BindingCommand) returns (BindingRecord) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/manage"
+      body: "*"
+    };
+  }
+  // 停用或重新核准本单位智能体版本的业务使用资格
+  rpc SetAgentBusinessEligibility(BusinessEligibility) returns (BindingAsset) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/binding/eligibility"
+      body: "*"
+    };
+  }
+  // 仅受信项目、测评与运营服务按当前消费单位查询用途候选
+  rpc ListAgentBindings(AgentBindingQuery) returns (BindingChoices);
+  // 仅受信项目、测评与运营服务按当前消费单位解析确切绑定版本
+  rpc ResolveAgentBindings(AgentBindingResolution) returns (BindingChoices);
+  // 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+  rpc PrepareAgentTrial(AgentTrialSpec) returns (AgentTrialPlan) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/agent/prepare"
+      body: "*"
+    };
+  }
+  // 明确确认后仅受理一次合成 Agent 试跑。
+  rpc StartAgentTrial(StartAgentTrialRequest) returns (AgentTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/agent/start"
+      body: "*"
+    };
+  }
+  // 复核本人真实 Agent 运行与对照证据，不恢复回答。
+  rpc GetAgentTrial(AgentTrialKey) returns (AgentTrialRun) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/run/agent/detail"
+      body: "*"
+    };
+  }
   // 预览本人有权执行的合成评测与最坏消耗。
   rpc PrepareEvalBatch(EvalSpec) returns (EvalPlan) {
     option (google.api.http) = {
@@ -206,9 +288,9 @@ service SharedAiManagePlus {
   rpc GetBoundExecution(GetBoundExecutionRequest) returns (GetBoundExecutionReply);
   // 仅内网，校验受限场景可用的单位智能体
   rpc CheckBoundAgent(BoundAgentKey) returns (BoundAgentState);
-  // 仅内网，使用本轮业务授权的文档片段完成问答
+  // 受托运行。项目及运营必须提供已固定的绑定、版本及目标摘要，工作室使用专用授权。
   rpc RunBoundAgent(BoundTurn) returns (BoundAnswer);
-  // 仅项目双向认证专口按原命令核对受托执行。无 HTTP 映射，不重新调用模型。
+  // 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
   rpc LookupRunByCommand(LookupRunByCommandRequest) returns (BoundRunEvidence);
   // 内网受信服务按租户与主体签发受限 AI 运行令牌
   rpc IssueAccessToken(IssueAccessTokenRequest) returns (AccessTokenReply);
@@ -276,8 +358,6 @@ service SharedAiManagePlus {
       body: "*"
     };
   }
-  // 仅受信 shared-project 内网按消费单位和渠道查询可用进展起草授权
-  rpc ListBoundAgents(ListBoundAgentsRequest) returns (ListBoundAgentsReply);
   // 分页查询本租户供应商摘要
   rpc ListProviders(ConsolePageRequest) returns (ResourcePage) {
     option (google.api.http) = {

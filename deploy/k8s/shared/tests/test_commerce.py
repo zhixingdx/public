@@ -1,5 +1,6 @@
 """用 Helm 核对交易证书、内网地址和实际入站范围。"""
 import json
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -40,6 +41,50 @@ def config(docs, name):
 
 
 class CommerceChartTest(unittest.TestCase):
+    def test_finance_routes_match_staff_contract(self):
+        docs = objects((*SERVICES, "invoice", "finance"),
+                       gateway={"managed": True, "manageHost": "manage.test", "portalHost": "member.test"})
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        active = {r["id"]: r["value"] for r in rules if r["enabled"] and r["id"].startswith("shared-finance")}
+        self.assertEqual(set(active), {"shared-finance-manage"})
+        route = active["shared-finance-manage"]
+        self.assertEqual(route["methods"], ["POST"])
+        self.assertEqual(route["hosts"], ["manage.test"])
+        self.assertEqual(route["upstream"]["nodes"][0]["port"], 11124)
+        for key in ("Staff-Id", "Service-Id", "Identity"):
+            self.assertIn("X-Md-Global-" + key, route["plugins"]["proxy-rewrite"]["headers"]["remove"])
+        root = CHART.parents[2]
+        proto = (root / "backend/api/shared/finance/v1/plus_service.proto").read_text()
+        paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
+        self.assertEqual(len(paths), 35)
+        self.assertCountEqual(route["uris"], paths)
+        self.assertNotIn("shared-finance", (CHART.parent / "web/staff-http.yaml").read_text())
+        self.assertNotIn("shared-finance", (root / "deploy/docker/member-web/nginx.conf.template").read_text())
+
+    def test_finance_is_staff_only_and_requires_five_independent_clients(self):
+        self.assertIn("财务依赖", render(("finance",)).stderr)
+        services = {s: {"enabled": True, "image": "example:test"} for s in (*SERVICES, "invoice", "finance")}
+        docs = objects(services=services)
+        cfg = config(docs, "finance")
+        self.assertEqual(cfg["manageAuth"]["type"], "iam")
+        self.assertNotIn("portalAuth", cfg)
+        self.assertFalse(cfg["manageAuth"].get("tenantID"))
+        ingress, = docs["NetworkPolicy", "shared-finance-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual([x["port"] for x in ingress["ports"]], [11124])
+        for target in (*SERVICES, "invoice"):
+            name = "shared-" + target
+            tls = cfg["extra"][target + "TLS"]
+            self.assertEqual(tls["serverNames"], {name: name})
+            self.assertEqual(tls["keyFile"], f"/run/service-secret/{target}-client.key")
+            self.assertTrue(config(docs, target)["server"]["grpc"]["mtls"]["clientCAFile"])
+            policy = docs["NetworkPolicy", name + "-commerce-ingress"]["spec"]["ingress"]
+            self.assertTrue(any(src.get("podSelector", {}).get("matchLabels", {}).get(APP) == "shared-finance"
+                                for rule in policy for src in rule.get("from", [])), target)
+        services["finance"]["config"] = {"extra": {"tradeTLS": {}}}
+        self.assertIn("tradeTLS", render(services=services).stderr)
+        services["finance"]["config"] = {"data": {"secret": "private"}}
+        self.assertIn("运行时 Secret", render(services=services).stderr)
+
     def test_invoice_clients_and_service_boundaries(self):
         self.assertIn("发票依赖交易", render(("invoice",)).stderr)
         services = {s: {"enabled": True, "image": "example:test"} for s in (*SERVICES, "invoice", "aftersale")}

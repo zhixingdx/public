@@ -255,6 +255,14 @@ Job 挂载配置到 `/rules/rules.json`，将 Admin Key 挂载到 `/credentials/
 
 [业务审计 Collector](audit-collector/README.md) 通过集群内 mTLS 接收 base-audit 事件，用持久队列投递完整审计事件，默认通过集群内 Service 写入 LGTM，也可选用天翼云 LTS。
 
+### 审计确认补投
+
+[Base](base/README.md) 和 [Shared](shared/README.md) 在各自的 `catalog.yaml` 中用 `auditConfirmations: true` 标记启用删除归档的服务。Chart 统一注入 `OIPIVOT_AUDIT_TEMPORAL_ADDRESS` 和 `OIPIVOT_AUDIT_TEMPORAL_NAMESPACE`，无需另配队列或定时规则。发布前确认每个源库的副本连接同一个 Temporal 命名空间，允许访问该服务的任务队列并查询和创建 Schedule。连接或计划校验失败会阻止服务启动。
+
+上线后按[异步任务规范](../../docs/async-tasks.md)核对各源库的 `-confirmations` 计划和对应队列的 Worker。同一源库的副本共享计划，平台和租户 IAM 分别核对。分钟级计划只触发有界批量补投，不为每条删除、恢复记录各建计划。
+
+新增归档源时同步更新两种部署。在仓库根运行 `python3 -B deploy/k8s/base/tests/test_audit_temporal.py`，使用 Helm、PyYAML 和 Docker Compose [渲染并核对部署范围](base/tests/test_audit_temporal.py)，无需连接集群。
+
 ## 搜索
 
 [OpenSearch 与 Dashboards](opensearch/README.md) 提供集群内搜索 API，并通过 APISIX 为 Dashboards 注册各环境的 HTTPS 域名。

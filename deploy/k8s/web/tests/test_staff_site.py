@@ -105,10 +105,16 @@ class StaffSiteTest(unittest.TestCase):
 
     def test_exact_methods_services_and_headers(self):
         rules, remove = plans(SELLER)
-        self.assertEqual(len(rules), 15)
+        self.assertEqual(len(rules), 16)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 123)
+        self.assertEqual(len(paths(rules)), 153)
+        starts = {f"/api/shared/ai/manage/run/{mode}/start" for mode in ("agent", "grounded")}
+        long_rules = [r["value"] for r in rules if starts.intersection(r.get("value", {}).get("uris", []))]
+        self.assertEqual(len(long_rules), 1)
+        self.assertCountEqual(long_rules[0]["uris"], starts)
+        self.assertEqual(long_rules[0]["methods"], ["POST"])
+        self.assertEqual(long_rules[0]["upstream"]["timeout"]["read"], 120)
         self.assertFalse(any(p.startswith("/api/shared/cart/") for p in paths(rules)))
         scopes = [p for r in rules for p in r.get("value", {}).get("uris", []) if p.endswith("/shop/scope/list")]
         self.assertEqual(scopes, ["/api/shared/catalog/manage/shop/scope/list"])
@@ -159,7 +165,7 @@ class StaffSiteTest(unittest.TestCase):
         full, cleanup = plans(SELLER)
         self.assertEqual(cleanup, remove)
         self.assertEqual([r["id"] for r in buyer], [r["id"] for r in full])
-        self.assertEqual(sum(r["enabled"] for r in buyer), 13)
+        self.assertEqual(sum(r["enabled"] for r in buyer), 14)
         shared = yaml.safe_load((K8S / "shared/http-routes.yaml").read_text())
         trade = "/api/shared/trade/manage/"
         subscription = {trade + p for p in shared["trade"]["manage"]["paths"] if p.startswith("subscription/")}
@@ -167,12 +173,23 @@ class StaffSiteTest(unittest.TestCase):
             "plaza/my/list", "plaza/my/detail", "conversation/my/list", "message/my/list",
             "run/my/detail", "run/list", "run/detail", "run/steps", "run/evidence",
             "run/readonly/prepare", "run/readonly/start", "run/readonly/detail",
+            "run/knowledge/prepare", "run/knowledge/start", "run/knowledge/detail",
+            "run/grounded/prepare", "run/grounded/start", "run/grounded/detail",
+            "run/agent/prepare", "run/agent/start", "run/agent/detail",
             "run/trial/prepare", "run/trial/start", "run/trial/detail", "run/trial/cancel",
             "run/trial/compare", "run/trial/nominate", "run/trial/apply",
             "eval/prepare", "eval/start", "eval/detail", "eval/stop",
+            "binding/list", "binding/history", "binding/assets", "binding/preview",
+            "binding/draft", "binding/publish", "binding/manage", "binding/eligibility",
             "agentPublication/*", "listAgentGrants", "upsertAgentGrant", "translation/translate",
         )}
-        personal.add("/api/shared/project/manage/project/listProgressAgents")
+        project = {"project/" + operation for operation in (
+            "readTenantSetting", "listAssistantBindings", "updateTenantSetting",
+            "capabilities", "listMyProjects", "detailMyProject", "createProject", "startProject",
+            "previewPlan", "draftProgress", "askProject", "createWorkItem", "createDeliverable", "recordProgress",
+        )}
+        self.assertTrue(project <= set(shared["project"]["manage"]["paths"]))
+        personal.update("/api/shared/project/manage/" + path for path in project)
         for name in ("credits/balance", "budget/list", "budget/set"):
             self.assertIn("/api/base/subscription/portal/" + name, paths(buyer))
         self.assertEqual({p for p in paths(buyer) if "/shared/" in p} - personal,
@@ -236,7 +253,7 @@ class StaffSiteTest(unittest.TestCase):
             host = "id-" + tenant.encode().hex() + "-t.example.com"
             rules, _ = plans(dict(STAFF, tenantID=tenant), "a" * 32, hosts=[host])
             ids = {r["id"] for r in rules}
-            self.assertEqual(len(ids), 15)
+            self.assertEqual(len(ids), 16)
             self.assertTrue(all(len(i) <= 32 for i in ids))
         for patch in ({"enabled": False}, {"tenantID": "0"}, {"tenantID": 123}, {"realm": "bad\nrealm"},
                       {"seller": "false"}, {"finance": 1}, {"routePrefix": "-aa"}, {"routePrefix": "a" * 10}):

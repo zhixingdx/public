@@ -41,6 +41,8 @@ const (
 	SharedOperationsManagePlus_IssueCheckinCode_FullMethodName              = "/api.shared.operations.SharedOperationsManagePlus/IssueCheckinCode"
 	SharedOperationsManagePlus_RecordCheckin_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/RecordCheckin"
 	SharedOperationsManagePlus_AssignEvaluators_FullMethodName              = "/api.shared.operations.SharedOperationsManagePlus/AssignEvaluators"
+	SharedOperationsManagePlus_ListEvaluationBindings_FullMethodName        = "/api.shared.operations.SharedOperationsManagePlus/ListEvaluationBindings"
+	SharedOperationsManagePlus_PreviewEvaluationBinding_FullMethodName      = "/api.shared.operations.SharedOperationsManagePlus/PreviewEvaluationBinding"
 	SharedOperationsManagePlus_EvaluateWithAI_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/EvaluateWithAI"
 	SharedOperationsManagePlus_ConfirmResult_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/ConfirmResult"
 	SharedOperationsManagePlus_PublishResult_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/PublishResult"
@@ -102,6 +104,10 @@ type SharedOperationsManagePlusClient interface {
 	RecordCheckin(ctx context.Context, in *CheckinRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
 	// 分配作品评委
 	AssignEvaluators(ctx context.Context, in *AssignRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 查询本单位单件作品评审绑定，可选指定绑定的历史发布版。
+	ListEvaluationBindings(ctx context.Context, in *ListEvaluationBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error)
+	// 预检活动将固定的评审目标。
+	PreviewEvaluationBinding(ctx context.Context, in *PreviewEvaluationBindingRequest, opts ...grpc.CallOption) (*EvaluationBinding, error)
 	// 执行作品的智能体辅助评分
 	EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*EvaluationView, error)
 	// 确认最终分数和评定结果
@@ -338,6 +344,26 @@ func (c *sharedOperationsManagePlusClient) AssignEvaluators(ctx context.Context,
 	return out, nil
 }
 
+func (c *sharedOperationsManagePlusClient) ListEvaluationBindings(ctx context.Context, in *ListEvaluationBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingChoices)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ListEvaluationBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) PreviewEvaluationBinding(ctx context.Context, in *PreviewEvaluationBindingRequest, opts ...grpc.CallOption) (*EvaluationBinding, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvaluationBinding)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_PreviewEvaluationBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedOperationsManagePlusClient) EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*EvaluationView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvaluationView)
@@ -514,6 +540,10 @@ type SharedOperationsManagePlusServer interface {
 	RecordCheckin(context.Context, *CheckinRequest) (*ActionReceipt, error)
 	// 分配作品评委
 	AssignEvaluators(context.Context, *AssignRequest) (*ActionReceipt, error)
+	// 查询本单位单件作品评审绑定，可选指定绑定的历史发布版。
+	ListEvaluationBindings(context.Context, *ListEvaluationBindingsRequest) (*BindingChoices, error)
+	// 预检活动将固定的评审目标。
+	PreviewEvaluationBinding(context.Context, *PreviewEvaluationBindingRequest) (*EvaluationBinding, error)
 	// 执行作品的智能体辅助评分
 	EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error)
 	// 确认最终分数和评定结果
@@ -609,6 +639,12 @@ func (UnimplementedSharedOperationsManagePlusServer) RecordCheckin(context.Conte
 }
 func (UnimplementedSharedOperationsManagePlusServer) AssignEvaluators(context.Context, *AssignRequest) (*ActionReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method AssignEvaluators not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ListEvaluationBindings(context.Context, *ListEvaluationBindingsRequest) (*BindingChoices, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEvaluationBindings not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) PreviewEvaluationBinding(context.Context, *PreviewEvaluationBindingRequest) (*EvaluationBinding, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewEvaluationBinding not implemented")
 }
 func (UnimplementedSharedOperationsManagePlusServer) EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error) {
 	return nil, status.Error(codes.Unimplemented, "method EvaluateWithAI not implemented")
@@ -1031,6 +1067,42 @@ func _SharedOperationsManagePlus_AssignEvaluators_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedOperationsManagePlus_ListEvaluationBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEvaluationBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ListEvaluationBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ListEvaluationBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ListEvaluationBindings(ctx, req.(*ListEvaluationBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_PreviewEvaluationBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewEvaluationBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).PreviewEvaluationBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_PreviewEvaluationBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).PreviewEvaluationBinding(ctx, req.(*PreviewEvaluationBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedOperationsManagePlus_EvaluateWithAI_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResourceKey)
 	if err := dec(in); err != nil {
@@ -1351,6 +1423,14 @@ var SharedOperationsManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AssignEvaluators",
 			Handler:    _SharedOperationsManagePlus_AssignEvaluators_Handler,
+		},
+		{
+			MethodName: "ListEvaluationBindings",
+			Handler:    _SharedOperationsManagePlus_ListEvaluationBindings_Handler,
+		},
+		{
+			MethodName: "PreviewEvaluationBinding",
+			Handler:    _SharedOperationsManagePlus_PreviewEvaluationBinding_Handler,
 		},
 		{
 			MethodName: "EvaluateWithAI",

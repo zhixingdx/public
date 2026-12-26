@@ -69,7 +69,7 @@ configs:
     content: |
       server:
         grpc:
-          mtls: {certFile: /trade-server/cert.pem, keyFile: /trade-server/key.pem, clientCAFile: /trade-server/ca.pem}
+          mtls: {certFile: /trade-server/cert.pem, keyFile: /trade-server/key.pem, clientCAFile: /trade-server/clients.pem}
   aftersale-client:
     content: |
       extra:
@@ -78,8 +78,41 @@ configs:
           keyFile: /trade-client/key.pem
           caFile: /trade-client/ca.pem
           serverNames: {shared-trade: shared-trade}
+  finance-clients:
+    content: |
+      extra:
+        paymentTLS:
+          certFile: /payment-client/cert.pem
+          keyFile: /payment-client/key.pem
+          caFile: /payment-client/payment-ca.pem
+          serverNames: {shared-payment: shared-payment}
+        catalogTLS:
+          certFile: /catalog-client/cert.pem
+          keyFile: /catalog-client/key.pem
+          caFile: /catalog-client/catalog-ca.pem
+          serverNames: {shared-catalog: shared-catalog}
+        tradeTLS:
+          certFile: /trade-client/cert.pem
+          keyFile: /trade-client/key.pem
+          caFile: /trade-client/trade-ca.pem
+          serverNames: {shared-trade: shared-trade}
+        invoiceTLS:
+          certFile: /invoice-client/cert.pem
+          keyFile: /invoice-client/key.pem
+          caFile: /invoice-client/invoice-ca.pem
+          serverNames: {shared-invoice: shared-invoice}
+        fulfillmentTLS:
+          certFile: /fulfillment-client/cert.pem
+          keyFile: /fulfillment-client/key.pem
+          caFile: /fulfillment-client/fulfillment-ca.pem
+          serverNames: {shared-fulfillment: shared-fulfillment}
   invoice-client:
     content: |
+      server:
+        grpc:
+          addr: "0.0.0.0:10123"
+          timeout: 10s
+          mtls: {certFile: /invoice-server/cert.pem, keyFile: /invoice-server/key.pem, clientCAFile: /invoice-server/clients.pem}
       extra:
         tradeTLS:
           certFile: /trade-client/cert.pem
@@ -186,6 +219,11 @@ configs:
             keyFile: /fulfillment/key.pem
             clientCAFile: /fulfillment/clients.pem
 
+# 审计确认独立连接，不会启动服务自身的业务 Worker。
+x-audit-temporal: &audit-temporal
+  OIPIVOT_AUDIT_TEMPORAL_ADDRESS: temporal:7233
+  OIPIVOT_AUDIT_TEMPORAL_NAMESPACE: default
+
 x-service: &service
   pull_policy: always
   platform: linux/amd64
@@ -198,7 +236,7 @@ x-service: &service
   labels: &runtime-labels
     com.oipivot.project: ${OIPIVOT_PROJECT:-oipivot-local}
     com.oipivot.tenant-validity: ${TENANT_VALIDITY_MODE:-local}
-  depends_on:
+  depends_on: &datastores
     mysql: {condition: service_healthy}
     redis: {condition: service_started}
 
@@ -233,9 +271,13 @@ services:
     <<: *service
     configs: [{source: oipivot-project, target: /etc/oipivot/user/zzz.project.yaml}]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-user:${OIPIVOT_TAG:-dev}
-    environment: &keys
+    environment: &audit-keys
+      <<: *audit-temporal
       OIPIVOT_FIELD_KEYS_FILE: /run/fields.json
       OIPIVOT_PASSWORD_KEYS_FILE: /run/password.pem
+    depends_on:
+      <<: *datastores
+      temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/base-user.storage.yaml:/etc/oipivot/user/zz.storage.yaml:ro
       - ./user-hydra.yaml:/etc/oipivot/user/zzz-hydra.yaml:ro
@@ -248,7 +290,11 @@ services:
     configs: [{source: oipivot-project, target: /etc/oipivot/tenant/zzz.project.yaml}]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-tenant:${OIPIVOT_TAG:-dev}
     environment:
+      <<: *audit-temporal
       OIPIVOT_FIELD_KEYS_FILE: /run/fields.json
+    depends_on:
+      <<: *datastores
+      temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/base-tenant.storage.yaml:/etc/oipivot/tenant/zz.storage.yaml:ro
       - ./manage-auth.yaml:/etc/oipivot/tenant/zzz-auth.yaml:ro
@@ -256,11 +302,13 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/tenant/fields.json:/run/fields.json:ro
   base-dataset:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/dataset/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/dataset/zzzz.validity.yaml}
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-dataset:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-subscription: {condition: service_started}
       mysql: {condition: service_healthy}
       redis: {condition: service_started}
@@ -272,6 +320,7 @@ services:
     <<: *service
     configs: [{source: oipivot-project, target: /etc/oipivot/iam/zzz.project.yaml}]
     depends_on:
+      temporal: {condition: service_healthy}
       mysql: {condition: service_healthy}
       redis: {condition: service_started}
       base-tenant: {condition: service_started}
@@ -279,7 +328,7 @@ services:
       base-safe: {condition: service_started}
       base-audit: {condition: service_started}
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-iam:${OIPIVOT_TAG:-dev}
-    environment: *keys
+    environment: *audit-keys
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/base-iam.storage.yaml:/etc/oipivot/iam/zz.storage.yaml:ro
       - ./tenant-validity/disabled.yaml:/etc/oipivot/iam/zzzz.validity.yaml:ro
@@ -305,7 +354,7 @@ services:
       platform-base-iam: {condition: service_started}
       base-safe: {condition: service_started}
     pull_policy: always
-    environment: *keys
+    environment: *audit-keys
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/base-iam.storage.yaml:/etc/oipivot/iam/zz.storage.yaml:ro
       - ./tenant-iam.yaml:/etc/oipivot/iam/zzz-safe.yaml:ro
@@ -324,7 +373,9 @@ services:
       temporal: {condition: service_healthy}
       object-bucket: {condition: service_completed_successfully}
       base-audit: {condition: service_started}
-    environment: {OIPIVOT_FIELD_KEYS_FILE: /run/fields.json}
+    environment:
+      <<: *audit-temporal
+      OIPIVOT_FIELD_KEYS_FILE: /run/fields.json
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/base-static.storage.yaml:/etc/oipivot/static/zz.storage.yaml:ro
       - ./manage-auth.yaml:/etc/oipivot/static/zzz-auth.yaml:ro
@@ -390,12 +441,14 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/im/config.yaml:/etc/oipivot/im/zz.local.yaml:ro
   base-notify:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/notify/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/notify/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-notify:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-subscription: {condition: service_started}
       base-audit: {condition: service_started}
     volumes:
@@ -415,6 +468,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/ontology/config.yaml:/etc/oipivot/ontology/zz.local.yaml:ro
   base-model:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/model/zzz.project.yaml}
       - {source: model-rpc, target: /etc/oipivot/model/zzz.model.yaml}
@@ -422,6 +476,7 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-model:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       mysql: {condition: service_healthy}
       redis: {condition: service_started}
       base-subscription: {condition: service_started}
@@ -454,6 +509,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/eval/config.yaml:/etc/oipivot/eval/zz.local.yaml:ro
   base-knowledge:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/knowledge/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/knowledge/zzzz.validity.yaml}
@@ -540,6 +596,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/workflow-server-tls:/workflow-tls:ro
   shared-ai:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/ai/zzz.project.yaml}
       - {source: model-ai, target: /etc/oipivot/ai/zzz.model.yaml}
@@ -565,6 +622,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-ai/config.yaml:/etc/oipivot/ai/zz.local.yaml:ro
   shared-approval:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/approval/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/approval/zzzz.validity.yaml}
@@ -645,6 +703,7 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-elearning/config.yaml:/etc/oipivot/elearning/zz.local.yaml:ro
   shared-studio:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/studio/zzz.project.yaml}
       - {source: knowledge-studio, target: /etc/oipivot/studio/zzz.knowledge.yaml}
@@ -652,6 +711,7 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-studio:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-audit: {condition: service_started}
       base-tenant: {condition: service_started}
       base-iam: {condition: service_started}
@@ -667,12 +727,14 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-studio/config.yaml:/etc/oipivot/studio/zz.local.yaml:ro
   shared-content:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/content/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/content/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-content:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
       platform-base-iam: {condition: service_started}
@@ -686,12 +748,14 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-content/config.yaml:/etc/oipivot/content/zz.local.yaml:ro
   shared-facility:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/facility/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/facility/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-facility:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
       base-safe: {condition: service_started}
@@ -700,12 +764,14 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-facility/config.yaml:/etc/oipivot/facility/zz.local.yaml:ro
   shared-frontend:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/frontend/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/frontend/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-frontend:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       shared-member: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
@@ -713,12 +779,14 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-frontend/config.yaml:/etc/oipivot/frontend/zz.local.yaml:ro
   shared-operations:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/operations/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/operations/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-operations:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
       base-static: {condition: service_started}
@@ -758,6 +826,7 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-member:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       redis: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
@@ -765,7 +834,7 @@ services:
       base-static: {condition: service_started}
       base-user: {condition: service_started}
       base-wechat: {condition: service_started}
-    environment: *keys
+    environment: *audit-keys
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/shared-member.storage.yaml:/etc/oipivot/member/zz.storage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/config.yaml:/etc/oipivot/member/zz.local.yaml:ro
@@ -932,6 +1001,34 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-aftersale/config.yaml:/etc/oipivot/aftersale/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-aftersale-tls:/trade-client:ro
+  shared-finance:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-finance:${OIPIVOT_TAG:-dev}
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/finance/zzz.project.yaml}
+      - {source: finance-clients, target: /etc/oipivot/finance/zzz.client.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/finance/zzzz.validity.yaml}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-static: {condition: service_started}
+      shared-catalog: {condition: service_started}
+      shared-trade: {condition: service_started}
+      shared-payment: {condition: service_started}
+      shared-fulfillment: {condition: service_started}
+      shared-invoice: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-finance/config.yaml:/etc/oipivot/finance/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/payment-finance-tls:/payment-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/finance-client-tls:/catalog-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-finance-tls:/trade-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/invoice-finance-tls:/invoice-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-finance-tls:/fulfillment-client:ro
   shared-invoice:
     <<: *service
     profiles: [extended]
@@ -954,6 +1051,7 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-invoice/config.yaml:/etc/oipivot/invoice/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-invoice-tls:/trade-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/invoice-server-tls:/invoice-server:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/invoice-client-tls:/catalog-client:ro
   shared-trade:
     <<: *service
@@ -1012,12 +1110,14 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-resource/config.yaml:/etc/oipivot/resource/zz.local.yaml:ro
   shared-task:
     <<: *service
+    environment: *audit-temporal
     configs:
       - {source: oipivot-project, target: /etc/oipivot/task/zzz.project.yaml}
       - {source: tenant-validity, target: /etc/oipivot/task/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-task:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
       base-tenant: {condition: service_started}

@@ -71,9 +71,10 @@ def prepare_trade_tls(root):
         "payment-server-tls": ("shared-payment", "DNS:shared-payment", "serverAuth"),
         "trade-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
     }, "Trade")
+    prepare_finance_client(directory, "payment", False)
 
 
-def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=None, invoice=None):
+def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=None, invoice=None, finance=None):
     """库存、履约、购物车和营销访问目录各自签发，不扩展支付的信任范围。"""
     directory = root / "commerce-tls"
     clients = [directory / "inventory-client-tls"]
@@ -88,7 +89,8 @@ def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=Non
         }, "Fulfillment Scope")
         clients.append(worker)
     # 未指定时独立联验沿用原选择，显式关闭只移出信任根，保留已签发的本机凭据。
-    for name, enabled, label in (("cart", cart, "Cart"), ("promotion", promotion, "Promotion"), ("invoice", invoice, "Invoice")):
+    for name, enabled, label in (("cart", cart, "Cart"), ("promotion", promotion, "Promotion"), ("invoice", invoice, "Invoice"),
+                                  ("finance", finance, "Finance Catalog")):
         client = directory / f"{name}-client-tls"
         if enabled or (enabled is None and client.exists()):
             prepare_identities(directory, {
@@ -114,13 +116,33 @@ def _add_workload_trust(directory, server, clients, server_ca_file):
             tmp.replace(path)
 
 
-def prepare_return_tls(root):
+def prepare_finance_client(directory, name, enabled):
+    """财务取数使用独立身份，只与指定来源交换信任根。"""
+    client = directory / f"{name}-finance-tls"
+    peers = []
+    if enabled or client.exists():
+        prepare_identities(directory, {
+            client.name: ("shared-finance", "URI:spiffe://oipivot.local/service/shared-finance", "clientAuth"),
+        }, "Finance " + name)
+        peers.append(client)
+    _add_workload_trust(directory, directory / f"{name}-server-tls", peers, f"{name}-ca.pem")
+
+
+def prepare_invoice_server(root, *, finance=False):
+    prepare_identities(root, {
+        "invoice-server-tls": ("shared-invoice", "DNS:shared-invoice", "serverAuth"),
+    }, "Invoice Server")
+    prepare_finance_client(root, "invoice", finance)
+
+
+def prepare_return_tls(root, *, finance=False):
     """售后与发票分开签发访问交易原单的专用身份。"""
     prepare_identities(root, {
         "trade-server-tls": ("shared-trade", "DNS:shared-trade", "serverAuth"),
         "trade-invoice-tls": ("shared-invoice", "URI:spiffe://oipivot.local/service/shared-invoice", "clientAuth"),
         "trade-aftersale-tls": ("shared-aftersale", "URI:spiffe://oipivot.local/service/shared-aftersale", "clientAuth"),
     }, "Trade Returns")
+    prepare_finance_client(root, "trade", finance)
 
 
 def prepare_checkout_tls(root, service):

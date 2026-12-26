@@ -21,6 +21,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiManagePlus_QueryAgentBindings_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/QueryAgentBindings"
+	SharedAiManagePlus_AgentBindingHistory_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/AgentBindingHistory"
+	SharedAiManagePlus_AgentBindingAssets_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/AgentBindingAssets"
+	SharedAiManagePlus_SaveAgentBindingDraft_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft"
+	SharedAiManagePlus_PreviewAgentBinding_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding"
+	SharedAiManagePlus_PublishAgentBinding_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/PublishAgentBinding"
+	SharedAiManagePlus_ManageAgentBinding_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/ManageAgentBinding"
+	SharedAiManagePlus_SetAgentBusinessEligibility_FullMethodName     = "/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility"
+	SharedAiManagePlus_ListAgentBindings_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/ListAgentBindings"
+	SharedAiManagePlus_ResolveAgentBindings_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/ResolveAgentBindings"
+	SharedAiManagePlus_PrepareAgentTrial_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/PrepareAgentTrial"
+	SharedAiManagePlus_StartAgentTrial_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/StartAgentTrial"
+	SharedAiManagePlus_GetAgentTrial_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/GetAgentTrial"
 	SharedAiManagePlus_PrepareEvalBatch_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
 	SharedAiManagePlus_StartEvalBatch_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/StartEvalBatch"
 	SharedAiManagePlus_GetEvalBatch_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/GetEvalBatch"
@@ -63,7 +76,6 @@ const (
 	SharedAiManagePlus_ListMyMessages_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/ListMyMessages"
 	SharedAiManagePlus_ListAgentGrants_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListAgentGrants"
 	SharedAiManagePlus_UpsertAgentGrant_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant"
-	SharedAiManagePlus_ListBoundAgents_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListBoundAgents"
 	SharedAiManagePlus_ListProviders_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/ListProviders"
 	SharedAiManagePlus_ListAgents_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/ListAgents"
 	SharedAiManagePlus_ListConfigShares_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/ListConfigShares"
@@ -132,6 +144,32 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 查询本渠道业务绑定与生效版本
+	QueryAgentBindings(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingRecords, error)
+	// 查看业务绑定版本历史
+	AgentBindingHistory(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingHistory, error)
+	// 查看指定用途的已发布助手和可用授权
+	AgentBindingAssets(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingAssets, error)
+	// 创建或编辑业务绑定草稿
+	SaveAgentBindingDraft(ctx context.Context, in *BindingDraft, opts ...grpc.CallOption) (*BindingRecord, error)
+	// 预检绑定发布、历史激活与使用范围
+	PreviewAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingPreview, error)
+	// 发布或激活已预检的业务绑定版本
+	PublishAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error)
+	// 控制业务绑定启停、版本停用、弃稿或退役
+	ManageAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error)
+	// 停用或重新核准本单位智能体版本的业务使用资格
+	SetAgentBusinessEligibility(ctx context.Context, in *BusinessEligibility, opts ...grpc.CallOption) (*BindingAsset, error)
+	// 仅受信项目、测评与运营服务按当前消费单位查询用途候选
+	ListAgentBindings(ctx context.Context, in *AgentBindingQuery, opts ...grpc.CallOption) (*BindingChoices, error)
+	// 仅受信项目、测评与运营服务按当前消费单位解析确切绑定版本
+	ResolveAgentBindings(ctx context.Context, in *AgentBindingResolution, opts ...grpc.CallOption) (*BindingChoices, error)
+	// 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+	PrepareAgentTrial(ctx context.Context, in *AgentTrialSpec, opts ...grpc.CallOption) (*AgentTrialPlan, error)
+	// 明确确认后仅受理一次合成 Agent 试跑。
+	StartAgentTrial(ctx context.Context, in *StartAgentTrialRequest, opts ...grpc.CallOption) (*AgentTrialRun, error)
+	// 复核本人真实 Agent 运行与对照证据，不恢复回答。
+	GetAgentTrial(ctx context.Context, in *AgentTrialKey, opts ...grpc.CallOption) (*AgentTrialRun, error)
 	// 预览本人有权执行的合成评测与最坏消耗。
 	PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error)
 	// 确认清单后按命令号受理，执行在后台推进。
@@ -198,9 +236,9 @@ type SharedAiManagePlusClient interface {
 	GetBoundExecution(ctx context.Context, in *GetBoundExecutionRequest, opts ...grpc.CallOption) (*GetBoundExecutionReply, error)
 	// 仅内网，校验受限场景可用的单位智能体
 	CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error)
-	// 仅内网，使用本轮业务授权的文档片段完成问答
+	// 受托运行。项目及运营必须提供已固定的绑定、版本及目标摘要，工作室使用专用授权。
 	RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error)
-	// 仅项目双向认证专口按原命令核对受托执行。无 HTTP 映射，不重新调用模型。
+	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
 	LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
@@ -222,8 +260,6 @@ type SharedAiManagePlusClient interface {
 	ListAgentGrants(ctx context.Context, in *ListAgentGrantsRequest, opts ...grpc.CallOption) (*ListAgentGrantsReply, error)
 	// 官方单位签发、变更或撤销特定消费单位的进展起草授权
 	UpsertAgentGrant(ctx context.Context, in *AgentGrantItem, opts ...grpc.CallOption) (*AgentGrantItem, error)
-	// 仅受信 shared-project 内网按消费单位和渠道查询可用进展起草授权
-	ListBoundAgents(ctx context.Context, in *ListBoundAgentsRequest, opts ...grpc.CallOption) (*ListBoundAgentsReply, error)
 	// 分页查询本租户供应商摘要
 	ListProviders(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error)
 	// 分页查询本租户智能体摘要
@@ -356,6 +392,136 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) QueryAgentBindings(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingRecords, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecords)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_QueryAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) AgentBindingHistory(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingHistory, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingHistory)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_AgentBindingHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) AgentBindingAssets(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingAssets, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingAssets)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_AgentBindingAssets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SaveAgentBindingDraft(ctx context.Context, in *BindingDraft, opts ...grpc.CallOption) (*BindingRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecord)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SaveAgentBindingDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PreviewAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingPreview)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PreviewAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PublishAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecord)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PublishAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ManageAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecord)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ManageAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetAgentBusinessEligibility(ctx context.Context, in *BusinessEligibility, opts ...grpc.CallOption) (*BindingAsset, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingAsset)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetAgentBusinessEligibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentBindings(ctx context.Context, in *AgentBindingQuery, opts ...grpc.CallOption) (*BindingChoices, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingChoices)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ResolveAgentBindings(ctx context.Context, in *AgentBindingResolution, opts ...grpc.CallOption) (*BindingChoices, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingChoices)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ResolveAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareAgentTrial(ctx context.Context, in *AgentTrialSpec, opts ...grpc.CallOption) (*AgentTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartAgentTrial(ctx context.Context, in *StartAgentTrialRequest, opts ...grpc.CallOption) (*AgentTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetAgentTrial(ctx context.Context, in *AgentTrialKey, opts ...grpc.CallOption) (*AgentTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error) {
@@ -772,16 +938,6 @@ func (c *sharedAiManagePlusClient) UpsertAgentGrant(ctx context.Context, in *Age
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AgentGrantItem)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_UpsertAgentGrant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedAiManagePlusClient) ListBoundAgents(ctx context.Context, in *ListBoundAgentsRequest, opts ...grpc.CallOption) (*ListBoundAgentsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListBoundAgentsReply)
-	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListBoundAgents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1412,6 +1568,32 @@ func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 查询本渠道业务绑定与生效版本
+	QueryAgentBindings(context.Context, *BindingQuery) (*BindingRecords, error)
+	// 查看业务绑定版本历史
+	AgentBindingHistory(context.Context, *BindingQuery) (*BindingHistory, error)
+	// 查看指定用途的已发布助手和可用授权
+	AgentBindingAssets(context.Context, *BindingQuery) (*BindingAssets, error)
+	// 创建或编辑业务绑定草稿
+	SaveAgentBindingDraft(context.Context, *BindingDraft) (*BindingRecord, error)
+	// 预检绑定发布、历史激活与使用范围
+	PreviewAgentBinding(context.Context, *BindingCommand) (*BindingPreview, error)
+	// 发布或激活已预检的业务绑定版本
+	PublishAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error)
+	// 控制业务绑定启停、版本停用、弃稿或退役
+	ManageAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error)
+	// 停用或重新核准本单位智能体版本的业务使用资格
+	SetAgentBusinessEligibility(context.Context, *BusinessEligibility) (*BindingAsset, error)
+	// 仅受信项目、测评与运营服务按当前消费单位查询用途候选
+	ListAgentBindings(context.Context, *AgentBindingQuery) (*BindingChoices, error)
+	// 仅受信项目、测评与运营服务按当前消费单位解析确切绑定版本
+	ResolveAgentBindings(context.Context, *AgentBindingResolution) (*BindingChoices, error)
+	// 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+	PrepareAgentTrial(context.Context, *AgentTrialSpec) (*AgentTrialPlan, error)
+	// 明确确认后仅受理一次合成 Agent 试跑。
+	StartAgentTrial(context.Context, *StartAgentTrialRequest) (*AgentTrialRun, error)
+	// 复核本人真实 Agent 运行与对照证据，不恢复回答。
+	GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error)
 	// 预览本人有权执行的合成评测与最坏消耗。
 	PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error)
 	// 确认清单后按命令号受理，执行在后台推进。
@@ -1478,9 +1660,9 @@ type SharedAiManagePlusServer interface {
 	GetBoundExecution(context.Context, *GetBoundExecutionRequest) (*GetBoundExecutionReply, error)
 	// 仅内网，校验受限场景可用的单位智能体
 	CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error)
-	// 仅内网，使用本轮业务授权的文档片段完成问答
+	// 受托运行。项目及运营必须提供已固定的绑定、版本及目标摘要，工作室使用专用授权。
 	RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error)
-	// 仅项目双向认证专口按原命令核对受托执行。无 HTTP 映射，不重新调用模型。
+	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
 	LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error)
@@ -1502,8 +1684,6 @@ type SharedAiManagePlusServer interface {
 	ListAgentGrants(context.Context, *ListAgentGrantsRequest) (*ListAgentGrantsReply, error)
 	// 官方单位签发、变更或撤销特定消费单位的进展起草授权
 	UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error)
-	// 仅受信 shared-project 内网按消费单位和渠道查询可用进展起草授权
-	ListBoundAgents(context.Context, *ListBoundAgentsRequest) (*ListBoundAgentsReply, error)
 	// 分页查询本租户供应商摘要
 	ListProviders(context.Context, *ConsolePageRequest) (*ResourcePage, error)
 	// 分页查询本租户智能体摘要
@@ -1638,6 +1818,45 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) QueryAgentBindings(context.Context, *BindingQuery) (*BindingRecords, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) AgentBindingHistory(context.Context, *BindingQuery) (*BindingHistory, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentBindingHistory not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) AgentBindingAssets(context.Context, *BindingQuery) (*BindingAssets, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentBindingAssets not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SaveAgentBindingDraft(context.Context, *BindingDraft) (*BindingRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveAgentBindingDraft not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PreviewAgentBinding(context.Context, *BindingCommand) (*BindingPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PublishAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ManageAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method ManageAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetAgentBusinessEligibility(context.Context, *BusinessEligibility) (*BindingAsset, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAgentBusinessEligibility not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentBindings(context.Context, *AgentBindingQuery) (*BindingChoices, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ResolveAgentBindings(context.Context, *AgentBindingResolution) (*BindingChoices, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareAgentTrial(context.Context, *AgentTrialSpec) (*AgentTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareAgentTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartAgentTrial(context.Context, *StartAgentTrialRequest) (*AgentTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartAgentTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAgentTrial not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error) {
 	return nil, status.Error(codes.Unimplemented, "method PrepareEvalBatch not implemented")
 }
@@ -1763,9 +1982,6 @@ func (UnimplementedSharedAiManagePlusServer) ListAgentGrants(context.Context, *L
 }
 func (UnimplementedSharedAiManagePlusServer) UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertAgentGrant not implemented")
-}
-func (UnimplementedSharedAiManagePlusServer) ListBoundAgents(context.Context, *ListBoundAgentsRequest) (*ListBoundAgentsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListBoundAgents not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) ListProviders(context.Context, *ConsolePageRequest) (*ResourcePage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListProviders not implemented")
@@ -1972,6 +2188,240 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAiManagePlus_QueryAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).QueryAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_QueryAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).QueryAgentBindings(ctx, req.(*BindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_AgentBindingHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).AgentBindingHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_AgentBindingHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).AgentBindingHistory(ctx, req.(*BindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_AgentBindingAssets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).AgentBindingAssets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_AgentBindingAssets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).AgentBindingAssets(ctx, req.(*BindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SaveAgentBindingDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingDraft)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SaveAgentBindingDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SaveAgentBindingDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SaveAgentBindingDraft(ctx, req.(*BindingDraft))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PreviewAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PreviewAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PreviewAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PreviewAgentBinding(ctx, req.(*BindingCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PublishAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PublishAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PublishAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PublishAgentBinding(ctx, req.(*BindingCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ManageAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ManageAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ManageAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ManageAgentBinding(ctx, req.(*BindingCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetAgentBusinessEligibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BusinessEligibility)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetAgentBusinessEligibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetAgentBusinessEligibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetAgentBusinessEligibility(ctx, req.(*BusinessEligibility))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentBindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentBindings(ctx, req.(*AgentBindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ResolveAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentBindingResolution)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ResolveAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ResolveAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ResolveAgentBindings(ctx, req.(*AgentBindingResolution))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareAgentTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareAgentTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareAgentTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareAgentTrial(ctx, req.(*AgentTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartAgentTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartAgentTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartAgentTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartAgentTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartAgentTrial(ctx, req.(*StartAgentTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetAgentTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetAgentTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetAgentTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetAgentTrial(ctx, req.(*AgentTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiManagePlus_PrepareEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2726,24 +3176,6 @@ func _SharedAiManagePlus_UpsertAgentGrant_Handler(srv interface{}, ctx context.C
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).UpsertAgentGrant(ctx, req.(*AgentGrantItem))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedAiManagePlus_ListBoundAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListBoundAgentsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedAiManagePlusServer).ListBoundAgents(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedAiManagePlus_ListBoundAgents_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManagePlusServer).ListBoundAgents(ctx, req.(*ListBoundAgentsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3872,6 +4304,58 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "QueryAgentBindings",
+			Handler:    _SharedAiManagePlus_QueryAgentBindings_Handler,
+		},
+		{
+			MethodName: "AgentBindingHistory",
+			Handler:    _SharedAiManagePlus_AgentBindingHistory_Handler,
+		},
+		{
+			MethodName: "AgentBindingAssets",
+			Handler:    _SharedAiManagePlus_AgentBindingAssets_Handler,
+		},
+		{
+			MethodName: "SaveAgentBindingDraft",
+			Handler:    _SharedAiManagePlus_SaveAgentBindingDraft_Handler,
+		},
+		{
+			MethodName: "PreviewAgentBinding",
+			Handler:    _SharedAiManagePlus_PreviewAgentBinding_Handler,
+		},
+		{
+			MethodName: "PublishAgentBinding",
+			Handler:    _SharedAiManagePlus_PublishAgentBinding_Handler,
+		},
+		{
+			MethodName: "ManageAgentBinding",
+			Handler:    _SharedAiManagePlus_ManageAgentBinding_Handler,
+		},
+		{
+			MethodName: "SetAgentBusinessEligibility",
+			Handler:    _SharedAiManagePlus_SetAgentBusinessEligibility_Handler,
+		},
+		{
+			MethodName: "ListAgentBindings",
+			Handler:    _SharedAiManagePlus_ListAgentBindings_Handler,
+		},
+		{
+			MethodName: "ResolveAgentBindings",
+			Handler:    _SharedAiManagePlus_ResolveAgentBindings_Handler,
+		},
+		{
+			MethodName: "PrepareAgentTrial",
+			Handler:    _SharedAiManagePlus_PrepareAgentTrial_Handler,
+		},
+		{
+			MethodName: "StartAgentTrial",
+			Handler:    _SharedAiManagePlus_StartAgentTrial_Handler,
+		},
+		{
+			MethodName: "GetAgentTrial",
+			Handler:    _SharedAiManagePlus_GetAgentTrial_Handler,
+		},
+		{
 			MethodName: "PrepareEvalBatch",
 			Handler:    _SharedAiManagePlus_PrepareEvalBatch_Handler,
 		},
@@ -4038,10 +4522,6 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertAgentGrant",
 			Handler:    _SharedAiManagePlus_UpsertAgentGrant_Handler,
-		},
-		{
-			MethodName: "ListBoundAgents",
-			Handler:    _SharedAiManagePlus_ListBoundAgents_Handler,
 		},
 		{
 			MethodName: "ListProviders",

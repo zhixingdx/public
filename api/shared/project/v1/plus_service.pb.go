@@ -25,7 +25,7 @@ var File_shared_project_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_project_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/project/v1/plus_service.proto\x12\x12api.shared.project\x1a\x1cgoogle/api/annotations.proto\x1a$shared/project/v1/plus_message.proto2\xa6]\n" +
+	"$shared/project/v1/plus_service.proto\x12\x12api.shared.project\x1a\x1cgoogle/api/annotations.proto\x1a$shared/project/v1/plus_message.proto2\xb3]\n" +
 	"\x17SharedProjectManagePlus\x12h\n" +
 	"\x12GetAgentRunOutcome\x12-.api.shared.project.GetAgentRunOutcomeRequest\x1a#.api.shared.project.AgentRunOutcome\x12\x91\x01\n" +
 	"\x0eListMyProjects\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.ProjectList\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/project/manage/project/listMyProjects\x12\x93\x01\n" +
@@ -35,8 +35,8 @@ const file_shared_project_v1_plus_service_proto_rawDesc = "" +
 	"\x0fDetailMyProject\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.ProjectView\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/project/manage/project/detailMyProject\x12\x99\x01\n" +
 	"\x12ResolveProjectDuty\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.ProjectView\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/project/manage/project/resolveProjectDuty\x12\x8d\x01\n" +
 	"\fCheckClosure\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.ProjectView\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/project/manage/project/checkClosure\x12\x8d\x01\n" +
-	"\fCapabilities\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.SettingView\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/project/manage/project/capabilities\x12\xa5\x01\n" +
-	"\x12ListProgressAgents\x12 .api.shared.project.ProjectQuery\x1a+.api.shared.project.ListProgressAgentsReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/project/manage/project/listProgressAgents\x12\x97\x01\n" +
+	"\fCapabilities\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.SettingView\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/project/manage/project/capabilities\x12\xb2\x01\n" +
+	"\x15ListAssistantBindings\x120.api.shared.project.ListAssistantBindingsRequest\x1a\".api.shared.project.BindingChoices\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/project/manage/project/listAssistantBindings\x12\x97\x01\n" +
 	"\x11ReadTenantSetting\x12 .api.shared.project.ProjectQuery\x1a\x1f.api.shared.project.SettingView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/project/manage/project/readTenantSetting\x12\x9e\x01\n" +
 	"\x13UpdateTenantSetting\x12\".api.shared.project.ProjectCommand\x1a .api.shared.project.ActionResult\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/project/manage/project/updateTenantSetting\x12\x9c\x01\n" +
 	"\x12AppointReplacement\x12\".api.shared.project.ProjectCommand\x1a .api.shared.project.ActionResult\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/project/manage/project/appointReplacement\x12\x9a\x01\n" +
@@ -113,18 +113,19 @@ const file_shared_project_v1_plus_service_proto_rawDesc = "" +
 	"\x12api.shared.projectP\x01Z9github.com/zhixingdx/public/api/shared/project/v1;projectb\x06proto3"
 
 var file_shared_project_v1_plus_service_proto_goTypes = []any{
-	(*GetAgentRunOutcomeRequest)(nil), // 0: api.shared.project.GetAgentRunOutcomeRequest
-	(*ProjectQuery)(nil),              // 1: api.shared.project.ProjectQuery
-	(*ProjectCommand)(nil),            // 2: api.shared.project.ProjectCommand
-	(*AgentRunOutcome)(nil),           // 3: api.shared.project.AgentRunOutcome
-	(*ProjectList)(nil),               // 4: api.shared.project.ProjectList
-	(*ProjectView)(nil),               // 5: api.shared.project.ProjectView
-	(*SettingView)(nil),               // 6: api.shared.project.SettingView
-	(*ListProgressAgentsReply)(nil),   // 7: api.shared.project.ListProgressAgentsReply
-	(*ActionResult)(nil),              // 8: api.shared.project.ActionResult
-	(*FileTicket)(nil),                // 9: api.shared.project.FileTicket
-	(*CommentList)(nil),               // 10: api.shared.project.CommentList
-	(*Suggestion)(nil),                // 11: api.shared.project.Suggestion
+	(*GetAgentRunOutcomeRequest)(nil),    // 0: api.shared.project.GetAgentRunOutcomeRequest
+	(*ProjectQuery)(nil),                 // 1: api.shared.project.ProjectQuery
+	(*ListAssistantBindingsRequest)(nil), // 2: api.shared.project.ListAssistantBindingsRequest
+	(*ProjectCommand)(nil),               // 3: api.shared.project.ProjectCommand
+	(*AgentRunOutcome)(nil),              // 4: api.shared.project.AgentRunOutcome
+	(*ProjectList)(nil),                  // 5: api.shared.project.ProjectList
+	(*ProjectView)(nil),                  // 6: api.shared.project.ProjectView
+	(*SettingView)(nil),                  // 7: api.shared.project.SettingView
+	(*BindingChoices)(nil),               // 8: api.shared.project.BindingChoices
+	(*ActionResult)(nil),                 // 9: api.shared.project.ActionResult
+	(*FileTicket)(nil),                   // 10: api.shared.project.FileTicket
+	(*CommentList)(nil),                  // 11: api.shared.project.CommentList
+	(*Suggestion)(nil),                   // 12: api.shared.project.Suggestion
 }
 var file_shared_project_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.project.SharedProjectManagePlus.GetAgentRunOutcome:input_type -> api.shared.project.GetAgentRunOutcomeRequest
@@ -136,155 +137,155 @@ var file_shared_project_v1_plus_service_proto_depIdxs = []int32{
 	1,  // 6: api.shared.project.SharedProjectManagePlus.ResolveProjectDuty:input_type -> api.shared.project.ProjectQuery
 	1,  // 7: api.shared.project.SharedProjectManagePlus.CheckClosure:input_type -> api.shared.project.ProjectQuery
 	1,  // 8: api.shared.project.SharedProjectManagePlus.Capabilities:input_type -> api.shared.project.ProjectQuery
-	1,  // 9: api.shared.project.SharedProjectManagePlus.ListProgressAgents:input_type -> api.shared.project.ProjectQuery
+	2,  // 9: api.shared.project.SharedProjectManagePlus.ListAssistantBindings:input_type -> api.shared.project.ListAssistantBindingsRequest
 	1,  // 10: api.shared.project.SharedProjectManagePlus.ReadTenantSetting:input_type -> api.shared.project.ProjectQuery
-	2,  // 11: api.shared.project.SharedProjectManagePlus.UpdateTenantSetting:input_type -> api.shared.project.ProjectCommand
-	2,  // 12: api.shared.project.SharedProjectManagePlus.AppointReplacement:input_type -> api.shared.project.ProjectCommand
-	2,  // 13: api.shared.project.SharedProjectManagePlus.RetryTodoDelivery:input_type -> api.shared.project.ProjectCommand
-	2,  // 14: api.shared.project.SharedProjectManagePlus.CreateProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 15: api.shared.project.SharedProjectManagePlus.CreateJointProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 16: api.shared.project.SharedProjectManagePlus.InvitePartner:input_type -> api.shared.project.ProjectCommand
-	2,  // 17: api.shared.project.SharedProjectManagePlus.DecidePartner:input_type -> api.shared.project.ProjectCommand
-	2,  // 18: api.shared.project.SharedProjectManagePlus.RevokePartner:input_type -> api.shared.project.ProjectCommand
-	2,  // 19: api.shared.project.SharedProjectManagePlus.ShareObject:input_type -> api.shared.project.ProjectCommand
-	2,  // 20: api.shared.project.SharedProjectManagePlus.PrepareRelease:input_type -> api.shared.project.ProjectCommand
-	2,  // 21: api.shared.project.SharedProjectManagePlus.SubmitRelease:input_type -> api.shared.project.ProjectCommand
-	2,  // 22: api.shared.project.SharedProjectManagePlus.RefreshRelease:input_type -> api.shared.project.ProjectCommand
-	2,  // 23: api.shared.project.SharedProjectManagePlus.WithdrawRelease:input_type -> api.shared.project.ProjectCommand
-	2,  // 24: api.shared.project.SharedProjectManagePlus.OfferRelease:input_type -> api.shared.project.ProjectCommand
-	2,  // 25: api.shared.project.SharedProjectManagePlus.CancelOffer:input_type -> api.shared.project.ProjectCommand
-	2,  // 26: api.shared.project.SharedProjectManagePlus.UpdateProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 27: api.shared.project.SharedProjectManagePlus.StartProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 28: api.shared.project.SharedProjectManagePlus.PauseProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 29: api.shared.project.SharedProjectManagePlus.ResumeProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 30: api.shared.project.SharedProjectManagePlus.CloseProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 31: api.shared.project.SharedProjectManagePlus.TerminateProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 32: api.shared.project.SharedProjectManagePlus.ReopenProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 33: api.shared.project.SharedProjectManagePlus.ArchiveProject:input_type -> api.shared.project.ProjectCommand
-	2,  // 34: api.shared.project.SharedProjectManagePlus.InviteParticipant:input_type -> api.shared.project.ProjectCommand
-	2,  // 35: api.shared.project.SharedProjectManagePlus.ApplyToJoin:input_type -> api.shared.project.ProjectCommand
-	2,  // 36: api.shared.project.SharedProjectManagePlus.AcceptInvitation:input_type -> api.shared.project.ProjectCommand
-	2,  // 37: api.shared.project.SharedProjectManagePlus.DeclineInvitation:input_type -> api.shared.project.ProjectCommand
-	2,  // 38: api.shared.project.SharedProjectManagePlus.CancelInvitation:input_type -> api.shared.project.ProjectCommand
-	2,  // 39: api.shared.project.SharedProjectManagePlus.ChangeRole:input_type -> api.shared.project.ProjectCommand
-	2,  // 40: api.shared.project.SharedProjectManagePlus.RevokeParticipant:input_type -> api.shared.project.ProjectCommand
-	2,  // 41: api.shared.project.SharedProjectManagePlus.TransferOwner:input_type -> api.shared.project.ProjectCommand
-	2,  // 42: api.shared.project.SharedProjectManagePlus.CreateWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 43: api.shared.project.SharedProjectManagePlus.AssignWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 44: api.shared.project.SharedProjectManagePlus.StartWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 45: api.shared.project.SharedProjectManagePlus.BlockWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 46: api.shared.project.SharedProjectManagePlus.CompleteWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 47: api.shared.project.SharedProjectManagePlus.CancelWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 48: api.shared.project.SharedProjectManagePlus.ReopenWorkItem:input_type -> api.shared.project.ProjectCommand
-	2,  // 49: api.shared.project.SharedProjectManagePlus.BindDependency:input_type -> api.shared.project.ProjectCommand
-	2,  // 50: api.shared.project.SharedProjectManagePlus.UnbindDependency:input_type -> api.shared.project.ProjectCommand
-	2,  // 51: api.shared.project.SharedProjectManagePlus.CreatePhase:input_type -> api.shared.project.ProjectCommand
-	2,  // 52: api.shared.project.SharedProjectManagePlus.StartPhase:input_type -> api.shared.project.ProjectCommand
-	2,  // 53: api.shared.project.SharedProjectManagePlus.FinishPhase:input_type -> api.shared.project.ProjectCommand
-	2,  // 54: api.shared.project.SharedProjectManagePlus.PlanMilestone:input_type -> api.shared.project.ProjectCommand
-	2,  // 55: api.shared.project.SharedProjectManagePlus.RecordMilestone:input_type -> api.shared.project.ProjectCommand
-	2,  // 56: api.shared.project.SharedProjectManagePlus.CancelMilestone:input_type -> api.shared.project.ProjectCommand
-	2,  // 57: api.shared.project.SharedProjectManagePlus.CreateDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 58: api.shared.project.SharedProjectManagePlus.UpdateDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 59: api.shared.project.SharedProjectManagePlus.LinkTaskToDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 60: api.shared.project.SharedProjectManagePlus.SubmitDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 61: api.shared.project.SharedProjectManagePlus.WithdrawSubmission:input_type -> api.shared.project.ProjectCommand
-	2,  // 62: api.shared.project.SharedProjectManagePlus.DecideDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 63: api.shared.project.SharedProjectManagePlus.ConfirmSelfManagedDelivery:input_type -> api.shared.project.ProjectCommand
-	2,  // 64: api.shared.project.SharedProjectManagePlus.ReopenDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 65: api.shared.project.SharedProjectManagePlus.CancelDeliverable:input_type -> api.shared.project.ProjectCommand
-	2,  // 66: api.shared.project.SharedProjectManagePlus.RecordHandover:input_type -> api.shared.project.ProjectCommand
-	2,  // 67: api.shared.project.SharedProjectManagePlus.ReportConcern:input_type -> api.shared.project.ProjectCommand
-	2,  // 68: api.shared.project.SharedProjectManagePlus.UpdateConcern:input_type -> api.shared.project.ProjectCommand
-	2,  // 69: api.shared.project.SharedProjectManagePlus.RecordProgress:input_type -> api.shared.project.ProjectCommand
-	2,  // 70: api.shared.project.SharedProjectManagePlus.AttachFile:input_type -> api.shared.project.ProjectCommand
-	2,  // 71: api.shared.project.SharedProjectManagePlus.EnableDiscussion:input_type -> api.shared.project.ProjectCommand
-	2,  // 72: api.shared.project.SharedProjectManagePlus.PostComment:input_type -> api.shared.project.ProjectCommand
+	3,  // 11: api.shared.project.SharedProjectManagePlus.UpdateTenantSetting:input_type -> api.shared.project.ProjectCommand
+	3,  // 12: api.shared.project.SharedProjectManagePlus.AppointReplacement:input_type -> api.shared.project.ProjectCommand
+	3,  // 13: api.shared.project.SharedProjectManagePlus.RetryTodoDelivery:input_type -> api.shared.project.ProjectCommand
+	3,  // 14: api.shared.project.SharedProjectManagePlus.CreateProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 15: api.shared.project.SharedProjectManagePlus.CreateJointProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 16: api.shared.project.SharedProjectManagePlus.InvitePartner:input_type -> api.shared.project.ProjectCommand
+	3,  // 17: api.shared.project.SharedProjectManagePlus.DecidePartner:input_type -> api.shared.project.ProjectCommand
+	3,  // 18: api.shared.project.SharedProjectManagePlus.RevokePartner:input_type -> api.shared.project.ProjectCommand
+	3,  // 19: api.shared.project.SharedProjectManagePlus.ShareObject:input_type -> api.shared.project.ProjectCommand
+	3,  // 20: api.shared.project.SharedProjectManagePlus.PrepareRelease:input_type -> api.shared.project.ProjectCommand
+	3,  // 21: api.shared.project.SharedProjectManagePlus.SubmitRelease:input_type -> api.shared.project.ProjectCommand
+	3,  // 22: api.shared.project.SharedProjectManagePlus.RefreshRelease:input_type -> api.shared.project.ProjectCommand
+	3,  // 23: api.shared.project.SharedProjectManagePlus.WithdrawRelease:input_type -> api.shared.project.ProjectCommand
+	3,  // 24: api.shared.project.SharedProjectManagePlus.OfferRelease:input_type -> api.shared.project.ProjectCommand
+	3,  // 25: api.shared.project.SharedProjectManagePlus.CancelOffer:input_type -> api.shared.project.ProjectCommand
+	3,  // 26: api.shared.project.SharedProjectManagePlus.UpdateProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 27: api.shared.project.SharedProjectManagePlus.StartProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 28: api.shared.project.SharedProjectManagePlus.PauseProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 29: api.shared.project.SharedProjectManagePlus.ResumeProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 30: api.shared.project.SharedProjectManagePlus.CloseProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 31: api.shared.project.SharedProjectManagePlus.TerminateProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 32: api.shared.project.SharedProjectManagePlus.ReopenProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 33: api.shared.project.SharedProjectManagePlus.ArchiveProject:input_type -> api.shared.project.ProjectCommand
+	3,  // 34: api.shared.project.SharedProjectManagePlus.InviteParticipant:input_type -> api.shared.project.ProjectCommand
+	3,  // 35: api.shared.project.SharedProjectManagePlus.ApplyToJoin:input_type -> api.shared.project.ProjectCommand
+	3,  // 36: api.shared.project.SharedProjectManagePlus.AcceptInvitation:input_type -> api.shared.project.ProjectCommand
+	3,  // 37: api.shared.project.SharedProjectManagePlus.DeclineInvitation:input_type -> api.shared.project.ProjectCommand
+	3,  // 38: api.shared.project.SharedProjectManagePlus.CancelInvitation:input_type -> api.shared.project.ProjectCommand
+	3,  // 39: api.shared.project.SharedProjectManagePlus.ChangeRole:input_type -> api.shared.project.ProjectCommand
+	3,  // 40: api.shared.project.SharedProjectManagePlus.RevokeParticipant:input_type -> api.shared.project.ProjectCommand
+	3,  // 41: api.shared.project.SharedProjectManagePlus.TransferOwner:input_type -> api.shared.project.ProjectCommand
+	3,  // 42: api.shared.project.SharedProjectManagePlus.CreateWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 43: api.shared.project.SharedProjectManagePlus.AssignWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 44: api.shared.project.SharedProjectManagePlus.StartWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 45: api.shared.project.SharedProjectManagePlus.BlockWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 46: api.shared.project.SharedProjectManagePlus.CompleteWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 47: api.shared.project.SharedProjectManagePlus.CancelWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 48: api.shared.project.SharedProjectManagePlus.ReopenWorkItem:input_type -> api.shared.project.ProjectCommand
+	3,  // 49: api.shared.project.SharedProjectManagePlus.BindDependency:input_type -> api.shared.project.ProjectCommand
+	3,  // 50: api.shared.project.SharedProjectManagePlus.UnbindDependency:input_type -> api.shared.project.ProjectCommand
+	3,  // 51: api.shared.project.SharedProjectManagePlus.CreatePhase:input_type -> api.shared.project.ProjectCommand
+	3,  // 52: api.shared.project.SharedProjectManagePlus.StartPhase:input_type -> api.shared.project.ProjectCommand
+	3,  // 53: api.shared.project.SharedProjectManagePlus.FinishPhase:input_type -> api.shared.project.ProjectCommand
+	3,  // 54: api.shared.project.SharedProjectManagePlus.PlanMilestone:input_type -> api.shared.project.ProjectCommand
+	3,  // 55: api.shared.project.SharedProjectManagePlus.RecordMilestone:input_type -> api.shared.project.ProjectCommand
+	3,  // 56: api.shared.project.SharedProjectManagePlus.CancelMilestone:input_type -> api.shared.project.ProjectCommand
+	3,  // 57: api.shared.project.SharedProjectManagePlus.CreateDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 58: api.shared.project.SharedProjectManagePlus.UpdateDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 59: api.shared.project.SharedProjectManagePlus.LinkTaskToDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 60: api.shared.project.SharedProjectManagePlus.SubmitDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 61: api.shared.project.SharedProjectManagePlus.WithdrawSubmission:input_type -> api.shared.project.ProjectCommand
+	3,  // 62: api.shared.project.SharedProjectManagePlus.DecideDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 63: api.shared.project.SharedProjectManagePlus.ConfirmSelfManagedDelivery:input_type -> api.shared.project.ProjectCommand
+	3,  // 64: api.shared.project.SharedProjectManagePlus.ReopenDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 65: api.shared.project.SharedProjectManagePlus.CancelDeliverable:input_type -> api.shared.project.ProjectCommand
+	3,  // 66: api.shared.project.SharedProjectManagePlus.RecordHandover:input_type -> api.shared.project.ProjectCommand
+	3,  // 67: api.shared.project.SharedProjectManagePlus.ReportConcern:input_type -> api.shared.project.ProjectCommand
+	3,  // 68: api.shared.project.SharedProjectManagePlus.UpdateConcern:input_type -> api.shared.project.ProjectCommand
+	3,  // 69: api.shared.project.SharedProjectManagePlus.RecordProgress:input_type -> api.shared.project.ProjectCommand
+	3,  // 70: api.shared.project.SharedProjectManagePlus.AttachFile:input_type -> api.shared.project.ProjectCommand
+	3,  // 71: api.shared.project.SharedProjectManagePlus.EnableDiscussion:input_type -> api.shared.project.ProjectCommand
+	3,  // 72: api.shared.project.SharedProjectManagePlus.PostComment:input_type -> api.shared.project.ProjectCommand
 	1,  // 73: api.shared.project.SharedProjectManagePlus.DownloadAttachment:input_type -> api.shared.project.ProjectQuery
 	1,  // 74: api.shared.project.SharedProjectManagePlus.UploadTicket:input_type -> api.shared.project.ProjectQuery
 	1,  // 75: api.shared.project.SharedProjectManagePlus.ListComments:input_type -> api.shared.project.ProjectQuery
 	1,  // 76: api.shared.project.SharedProjectManagePlus.PreviewPlan:input_type -> api.shared.project.ProjectQuery
 	1,  // 77: api.shared.project.SharedProjectManagePlus.DraftProgress:input_type -> api.shared.project.ProjectQuery
 	1,  // 78: api.shared.project.SharedProjectManagePlus.AskProject:input_type -> api.shared.project.ProjectQuery
-	3,  // 79: api.shared.project.SharedProjectManagePlus.GetAgentRunOutcome:output_type -> api.shared.project.AgentRunOutcome
-	4,  // 80: api.shared.project.SharedProjectManagePlus.ListMyProjects:output_type -> api.shared.project.ProjectList
-	4,  // 81: api.shared.project.SharedProjectManagePlus.ListInvitations:output_type -> api.shared.project.ProjectList
-	4,  // 82: api.shared.project.SharedProjectManagePlus.ListPublishedReleases:output_type -> api.shared.project.ProjectList
-	4,  // 83: api.shared.project.SharedProjectManagePlus.ListGovernance:output_type -> api.shared.project.ProjectList
-	5,  // 84: api.shared.project.SharedProjectManagePlus.DetailMyProject:output_type -> api.shared.project.ProjectView
-	5,  // 85: api.shared.project.SharedProjectManagePlus.ResolveProjectDuty:output_type -> api.shared.project.ProjectView
-	5,  // 86: api.shared.project.SharedProjectManagePlus.CheckClosure:output_type -> api.shared.project.ProjectView
-	6,  // 87: api.shared.project.SharedProjectManagePlus.Capabilities:output_type -> api.shared.project.SettingView
-	7,  // 88: api.shared.project.SharedProjectManagePlus.ListProgressAgents:output_type -> api.shared.project.ListProgressAgentsReply
-	6,  // 89: api.shared.project.SharedProjectManagePlus.ReadTenantSetting:output_type -> api.shared.project.SettingView
-	8,  // 90: api.shared.project.SharedProjectManagePlus.UpdateTenantSetting:output_type -> api.shared.project.ActionResult
-	8,  // 91: api.shared.project.SharedProjectManagePlus.AppointReplacement:output_type -> api.shared.project.ActionResult
-	8,  // 92: api.shared.project.SharedProjectManagePlus.RetryTodoDelivery:output_type -> api.shared.project.ActionResult
-	8,  // 93: api.shared.project.SharedProjectManagePlus.CreateProject:output_type -> api.shared.project.ActionResult
-	8,  // 94: api.shared.project.SharedProjectManagePlus.CreateJointProject:output_type -> api.shared.project.ActionResult
-	8,  // 95: api.shared.project.SharedProjectManagePlus.InvitePartner:output_type -> api.shared.project.ActionResult
-	8,  // 96: api.shared.project.SharedProjectManagePlus.DecidePartner:output_type -> api.shared.project.ActionResult
-	8,  // 97: api.shared.project.SharedProjectManagePlus.RevokePartner:output_type -> api.shared.project.ActionResult
-	8,  // 98: api.shared.project.SharedProjectManagePlus.ShareObject:output_type -> api.shared.project.ActionResult
-	8,  // 99: api.shared.project.SharedProjectManagePlus.PrepareRelease:output_type -> api.shared.project.ActionResult
-	8,  // 100: api.shared.project.SharedProjectManagePlus.SubmitRelease:output_type -> api.shared.project.ActionResult
-	8,  // 101: api.shared.project.SharedProjectManagePlus.RefreshRelease:output_type -> api.shared.project.ActionResult
-	8,  // 102: api.shared.project.SharedProjectManagePlus.WithdrawRelease:output_type -> api.shared.project.ActionResult
-	8,  // 103: api.shared.project.SharedProjectManagePlus.OfferRelease:output_type -> api.shared.project.ActionResult
-	8,  // 104: api.shared.project.SharedProjectManagePlus.CancelOffer:output_type -> api.shared.project.ActionResult
-	8,  // 105: api.shared.project.SharedProjectManagePlus.UpdateProject:output_type -> api.shared.project.ActionResult
-	8,  // 106: api.shared.project.SharedProjectManagePlus.StartProject:output_type -> api.shared.project.ActionResult
-	8,  // 107: api.shared.project.SharedProjectManagePlus.PauseProject:output_type -> api.shared.project.ActionResult
-	8,  // 108: api.shared.project.SharedProjectManagePlus.ResumeProject:output_type -> api.shared.project.ActionResult
-	8,  // 109: api.shared.project.SharedProjectManagePlus.CloseProject:output_type -> api.shared.project.ActionResult
-	8,  // 110: api.shared.project.SharedProjectManagePlus.TerminateProject:output_type -> api.shared.project.ActionResult
-	8,  // 111: api.shared.project.SharedProjectManagePlus.ReopenProject:output_type -> api.shared.project.ActionResult
-	8,  // 112: api.shared.project.SharedProjectManagePlus.ArchiveProject:output_type -> api.shared.project.ActionResult
-	8,  // 113: api.shared.project.SharedProjectManagePlus.InviteParticipant:output_type -> api.shared.project.ActionResult
-	8,  // 114: api.shared.project.SharedProjectManagePlus.ApplyToJoin:output_type -> api.shared.project.ActionResult
-	8,  // 115: api.shared.project.SharedProjectManagePlus.AcceptInvitation:output_type -> api.shared.project.ActionResult
-	8,  // 116: api.shared.project.SharedProjectManagePlus.DeclineInvitation:output_type -> api.shared.project.ActionResult
-	8,  // 117: api.shared.project.SharedProjectManagePlus.CancelInvitation:output_type -> api.shared.project.ActionResult
-	8,  // 118: api.shared.project.SharedProjectManagePlus.ChangeRole:output_type -> api.shared.project.ActionResult
-	8,  // 119: api.shared.project.SharedProjectManagePlus.RevokeParticipant:output_type -> api.shared.project.ActionResult
-	8,  // 120: api.shared.project.SharedProjectManagePlus.TransferOwner:output_type -> api.shared.project.ActionResult
-	8,  // 121: api.shared.project.SharedProjectManagePlus.CreateWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 122: api.shared.project.SharedProjectManagePlus.AssignWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 123: api.shared.project.SharedProjectManagePlus.StartWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 124: api.shared.project.SharedProjectManagePlus.BlockWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 125: api.shared.project.SharedProjectManagePlus.CompleteWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 126: api.shared.project.SharedProjectManagePlus.CancelWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 127: api.shared.project.SharedProjectManagePlus.ReopenWorkItem:output_type -> api.shared.project.ActionResult
-	8,  // 128: api.shared.project.SharedProjectManagePlus.BindDependency:output_type -> api.shared.project.ActionResult
-	8,  // 129: api.shared.project.SharedProjectManagePlus.UnbindDependency:output_type -> api.shared.project.ActionResult
-	8,  // 130: api.shared.project.SharedProjectManagePlus.CreatePhase:output_type -> api.shared.project.ActionResult
-	8,  // 131: api.shared.project.SharedProjectManagePlus.StartPhase:output_type -> api.shared.project.ActionResult
-	8,  // 132: api.shared.project.SharedProjectManagePlus.FinishPhase:output_type -> api.shared.project.ActionResult
-	8,  // 133: api.shared.project.SharedProjectManagePlus.PlanMilestone:output_type -> api.shared.project.ActionResult
-	8,  // 134: api.shared.project.SharedProjectManagePlus.RecordMilestone:output_type -> api.shared.project.ActionResult
-	8,  // 135: api.shared.project.SharedProjectManagePlus.CancelMilestone:output_type -> api.shared.project.ActionResult
-	8,  // 136: api.shared.project.SharedProjectManagePlus.CreateDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 137: api.shared.project.SharedProjectManagePlus.UpdateDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 138: api.shared.project.SharedProjectManagePlus.LinkTaskToDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 139: api.shared.project.SharedProjectManagePlus.SubmitDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 140: api.shared.project.SharedProjectManagePlus.WithdrawSubmission:output_type -> api.shared.project.ActionResult
-	8,  // 141: api.shared.project.SharedProjectManagePlus.DecideDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 142: api.shared.project.SharedProjectManagePlus.ConfirmSelfManagedDelivery:output_type -> api.shared.project.ActionResult
-	8,  // 143: api.shared.project.SharedProjectManagePlus.ReopenDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 144: api.shared.project.SharedProjectManagePlus.CancelDeliverable:output_type -> api.shared.project.ActionResult
-	8,  // 145: api.shared.project.SharedProjectManagePlus.RecordHandover:output_type -> api.shared.project.ActionResult
-	8,  // 146: api.shared.project.SharedProjectManagePlus.ReportConcern:output_type -> api.shared.project.ActionResult
-	8,  // 147: api.shared.project.SharedProjectManagePlus.UpdateConcern:output_type -> api.shared.project.ActionResult
-	8,  // 148: api.shared.project.SharedProjectManagePlus.RecordProgress:output_type -> api.shared.project.ActionResult
-	8,  // 149: api.shared.project.SharedProjectManagePlus.AttachFile:output_type -> api.shared.project.ActionResult
-	8,  // 150: api.shared.project.SharedProjectManagePlus.EnableDiscussion:output_type -> api.shared.project.ActionResult
-	8,  // 151: api.shared.project.SharedProjectManagePlus.PostComment:output_type -> api.shared.project.ActionResult
-	9,  // 152: api.shared.project.SharedProjectManagePlus.DownloadAttachment:output_type -> api.shared.project.FileTicket
-	9,  // 153: api.shared.project.SharedProjectManagePlus.UploadTicket:output_type -> api.shared.project.FileTicket
-	10, // 154: api.shared.project.SharedProjectManagePlus.ListComments:output_type -> api.shared.project.CommentList
-	11, // 155: api.shared.project.SharedProjectManagePlus.PreviewPlan:output_type -> api.shared.project.Suggestion
-	11, // 156: api.shared.project.SharedProjectManagePlus.DraftProgress:output_type -> api.shared.project.Suggestion
-	11, // 157: api.shared.project.SharedProjectManagePlus.AskProject:output_type -> api.shared.project.Suggestion
+	4,  // 79: api.shared.project.SharedProjectManagePlus.GetAgentRunOutcome:output_type -> api.shared.project.AgentRunOutcome
+	5,  // 80: api.shared.project.SharedProjectManagePlus.ListMyProjects:output_type -> api.shared.project.ProjectList
+	5,  // 81: api.shared.project.SharedProjectManagePlus.ListInvitations:output_type -> api.shared.project.ProjectList
+	5,  // 82: api.shared.project.SharedProjectManagePlus.ListPublishedReleases:output_type -> api.shared.project.ProjectList
+	5,  // 83: api.shared.project.SharedProjectManagePlus.ListGovernance:output_type -> api.shared.project.ProjectList
+	6,  // 84: api.shared.project.SharedProjectManagePlus.DetailMyProject:output_type -> api.shared.project.ProjectView
+	6,  // 85: api.shared.project.SharedProjectManagePlus.ResolveProjectDuty:output_type -> api.shared.project.ProjectView
+	6,  // 86: api.shared.project.SharedProjectManagePlus.CheckClosure:output_type -> api.shared.project.ProjectView
+	7,  // 87: api.shared.project.SharedProjectManagePlus.Capabilities:output_type -> api.shared.project.SettingView
+	8,  // 88: api.shared.project.SharedProjectManagePlus.ListAssistantBindings:output_type -> api.shared.project.BindingChoices
+	7,  // 89: api.shared.project.SharedProjectManagePlus.ReadTenantSetting:output_type -> api.shared.project.SettingView
+	9,  // 90: api.shared.project.SharedProjectManagePlus.UpdateTenantSetting:output_type -> api.shared.project.ActionResult
+	9,  // 91: api.shared.project.SharedProjectManagePlus.AppointReplacement:output_type -> api.shared.project.ActionResult
+	9,  // 92: api.shared.project.SharedProjectManagePlus.RetryTodoDelivery:output_type -> api.shared.project.ActionResult
+	9,  // 93: api.shared.project.SharedProjectManagePlus.CreateProject:output_type -> api.shared.project.ActionResult
+	9,  // 94: api.shared.project.SharedProjectManagePlus.CreateJointProject:output_type -> api.shared.project.ActionResult
+	9,  // 95: api.shared.project.SharedProjectManagePlus.InvitePartner:output_type -> api.shared.project.ActionResult
+	9,  // 96: api.shared.project.SharedProjectManagePlus.DecidePartner:output_type -> api.shared.project.ActionResult
+	9,  // 97: api.shared.project.SharedProjectManagePlus.RevokePartner:output_type -> api.shared.project.ActionResult
+	9,  // 98: api.shared.project.SharedProjectManagePlus.ShareObject:output_type -> api.shared.project.ActionResult
+	9,  // 99: api.shared.project.SharedProjectManagePlus.PrepareRelease:output_type -> api.shared.project.ActionResult
+	9,  // 100: api.shared.project.SharedProjectManagePlus.SubmitRelease:output_type -> api.shared.project.ActionResult
+	9,  // 101: api.shared.project.SharedProjectManagePlus.RefreshRelease:output_type -> api.shared.project.ActionResult
+	9,  // 102: api.shared.project.SharedProjectManagePlus.WithdrawRelease:output_type -> api.shared.project.ActionResult
+	9,  // 103: api.shared.project.SharedProjectManagePlus.OfferRelease:output_type -> api.shared.project.ActionResult
+	9,  // 104: api.shared.project.SharedProjectManagePlus.CancelOffer:output_type -> api.shared.project.ActionResult
+	9,  // 105: api.shared.project.SharedProjectManagePlus.UpdateProject:output_type -> api.shared.project.ActionResult
+	9,  // 106: api.shared.project.SharedProjectManagePlus.StartProject:output_type -> api.shared.project.ActionResult
+	9,  // 107: api.shared.project.SharedProjectManagePlus.PauseProject:output_type -> api.shared.project.ActionResult
+	9,  // 108: api.shared.project.SharedProjectManagePlus.ResumeProject:output_type -> api.shared.project.ActionResult
+	9,  // 109: api.shared.project.SharedProjectManagePlus.CloseProject:output_type -> api.shared.project.ActionResult
+	9,  // 110: api.shared.project.SharedProjectManagePlus.TerminateProject:output_type -> api.shared.project.ActionResult
+	9,  // 111: api.shared.project.SharedProjectManagePlus.ReopenProject:output_type -> api.shared.project.ActionResult
+	9,  // 112: api.shared.project.SharedProjectManagePlus.ArchiveProject:output_type -> api.shared.project.ActionResult
+	9,  // 113: api.shared.project.SharedProjectManagePlus.InviteParticipant:output_type -> api.shared.project.ActionResult
+	9,  // 114: api.shared.project.SharedProjectManagePlus.ApplyToJoin:output_type -> api.shared.project.ActionResult
+	9,  // 115: api.shared.project.SharedProjectManagePlus.AcceptInvitation:output_type -> api.shared.project.ActionResult
+	9,  // 116: api.shared.project.SharedProjectManagePlus.DeclineInvitation:output_type -> api.shared.project.ActionResult
+	9,  // 117: api.shared.project.SharedProjectManagePlus.CancelInvitation:output_type -> api.shared.project.ActionResult
+	9,  // 118: api.shared.project.SharedProjectManagePlus.ChangeRole:output_type -> api.shared.project.ActionResult
+	9,  // 119: api.shared.project.SharedProjectManagePlus.RevokeParticipant:output_type -> api.shared.project.ActionResult
+	9,  // 120: api.shared.project.SharedProjectManagePlus.TransferOwner:output_type -> api.shared.project.ActionResult
+	9,  // 121: api.shared.project.SharedProjectManagePlus.CreateWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 122: api.shared.project.SharedProjectManagePlus.AssignWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 123: api.shared.project.SharedProjectManagePlus.StartWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 124: api.shared.project.SharedProjectManagePlus.BlockWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 125: api.shared.project.SharedProjectManagePlus.CompleteWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 126: api.shared.project.SharedProjectManagePlus.CancelWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 127: api.shared.project.SharedProjectManagePlus.ReopenWorkItem:output_type -> api.shared.project.ActionResult
+	9,  // 128: api.shared.project.SharedProjectManagePlus.BindDependency:output_type -> api.shared.project.ActionResult
+	9,  // 129: api.shared.project.SharedProjectManagePlus.UnbindDependency:output_type -> api.shared.project.ActionResult
+	9,  // 130: api.shared.project.SharedProjectManagePlus.CreatePhase:output_type -> api.shared.project.ActionResult
+	9,  // 131: api.shared.project.SharedProjectManagePlus.StartPhase:output_type -> api.shared.project.ActionResult
+	9,  // 132: api.shared.project.SharedProjectManagePlus.FinishPhase:output_type -> api.shared.project.ActionResult
+	9,  // 133: api.shared.project.SharedProjectManagePlus.PlanMilestone:output_type -> api.shared.project.ActionResult
+	9,  // 134: api.shared.project.SharedProjectManagePlus.RecordMilestone:output_type -> api.shared.project.ActionResult
+	9,  // 135: api.shared.project.SharedProjectManagePlus.CancelMilestone:output_type -> api.shared.project.ActionResult
+	9,  // 136: api.shared.project.SharedProjectManagePlus.CreateDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 137: api.shared.project.SharedProjectManagePlus.UpdateDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 138: api.shared.project.SharedProjectManagePlus.LinkTaskToDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 139: api.shared.project.SharedProjectManagePlus.SubmitDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 140: api.shared.project.SharedProjectManagePlus.WithdrawSubmission:output_type -> api.shared.project.ActionResult
+	9,  // 141: api.shared.project.SharedProjectManagePlus.DecideDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 142: api.shared.project.SharedProjectManagePlus.ConfirmSelfManagedDelivery:output_type -> api.shared.project.ActionResult
+	9,  // 143: api.shared.project.SharedProjectManagePlus.ReopenDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 144: api.shared.project.SharedProjectManagePlus.CancelDeliverable:output_type -> api.shared.project.ActionResult
+	9,  // 145: api.shared.project.SharedProjectManagePlus.RecordHandover:output_type -> api.shared.project.ActionResult
+	9,  // 146: api.shared.project.SharedProjectManagePlus.ReportConcern:output_type -> api.shared.project.ActionResult
+	9,  // 147: api.shared.project.SharedProjectManagePlus.UpdateConcern:output_type -> api.shared.project.ActionResult
+	9,  // 148: api.shared.project.SharedProjectManagePlus.RecordProgress:output_type -> api.shared.project.ActionResult
+	9,  // 149: api.shared.project.SharedProjectManagePlus.AttachFile:output_type -> api.shared.project.ActionResult
+	9,  // 150: api.shared.project.SharedProjectManagePlus.EnableDiscussion:output_type -> api.shared.project.ActionResult
+	9,  // 151: api.shared.project.SharedProjectManagePlus.PostComment:output_type -> api.shared.project.ActionResult
+	10, // 152: api.shared.project.SharedProjectManagePlus.DownloadAttachment:output_type -> api.shared.project.FileTicket
+	10, // 153: api.shared.project.SharedProjectManagePlus.UploadTicket:output_type -> api.shared.project.FileTicket
+	11, // 154: api.shared.project.SharedProjectManagePlus.ListComments:output_type -> api.shared.project.CommentList
+	12, // 155: api.shared.project.SharedProjectManagePlus.PreviewPlan:output_type -> api.shared.project.Suggestion
+	12, // 156: api.shared.project.SharedProjectManagePlus.DraftProgress:output_type -> api.shared.project.Suggestion
+	12, // 157: api.shared.project.SharedProjectManagePlus.AskProject:output_type -> api.shared.project.Suggestion
 	79, // [79:158] is the sub-list for method output_type
 	0,  // [0:79] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name

@@ -108,7 +108,7 @@ class MemberSiteTest(unittest.TestCase):
                             observed[target, port["port"]] = set(expression["values"])
                 clients = set(CORE) if enabled else set()
                 if commerce:
-                    clients.update(("catalog", "cart", "promotion", "aftersale", "invoice", "trade", "payment", "fulfillment", "inventory"))
+                    clients.update(("catalog", "cart", "promotion", "aftersale", "invoice", "finance", "trade", "payment", "fulfillment", "inventory"))
                 # 知识服务的直接依赖与成员站和商业入口合并，保留各自的来源名单。
                 clients.update(source.removeprefix("shared-") for source in values["services"]["knowledge"]["sharedClients"])
                 storage_clients = {"shared-" + name for name, spec in SHARED.items()

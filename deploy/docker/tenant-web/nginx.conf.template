@@ -31,7 +31,7 @@ map $uri $upstream_host {
 }
 # 内容门户沿用 Accept-Language 选择发布语言，宿主显式语言仍由服务优先处理。
 map $uri $content_accept_language {
-    ~^/api/shared/(?:aftersale|invoice|cart|promotion|catalog|fulfillment|inventory|trade)/manage/ $http_accept_language;
+    ~^/api/shared/(?:aftersale|invoice|cart|promotion|catalog|fulfillment|finance|inventory|trade)/manage/ $http_accept_language;
     default "";
     ~^/api/shared/content/portal/ $http_accept_language;
     ~^/api/shared/operations/(?:manage|portal)/announcement/accessible/ $http_accept_language;
@@ -45,7 +45,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|finance|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|eval|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -57,7 +57,7 @@ map $arg_name $profile_realm {
 map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|finance|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
@@ -456,6 +456,11 @@ server {
     location ~ ^/api/shared/fulfillment/manage/(?:work/(?:detail|list|shops|start|submit)|pickup/(?:begin|prepare|preview|rebatch|redeem|resolve)|return/(?:arrival|list|visit))$ {
         limit_except POST { deny all; }
         set $service shared-fulfillment:11118;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/shared/finance/manage/plus/(?:checkSource|closePeriod|confirmBankImport|exportReport|getBankOriginal|getExport|getExportAccess|getPeriod|getReport|listAuthorities|listBankAccounts|listBankImports|listBankLines|listCorrections|listDifferences|listEntries|listExports|listFeeds|listMatches|listMyScopes|listRemittances|manageBankAccount|matchPayout|prepareBankUpload|previewBankImport|previewPeriod|requestMatchReversal|reviewDifference|reviewMatchReversal|reviewPeriod|setAuthority|startFeed|suggestMatches|syncFeed|trackDifference)$ {
+        limit_except POST { deny all; }
+        set $service shared-finance:11124;
         proxy_pass http://$service;
     }
     location ~ ^/api/shared/inventory/manage/(?:adjustment/(?:count|damage|detail|export|getPolicy|list|review|setPolicy)|balance/(?:checkDay|list|previewSafety|setSafety)|evidence/(?:prepare|preview)|grant/(?:list|locations|save)|item/(?:list|save)|location/(?:create|list|save)|movement/list|receipt/(?:inspect|inspections|list|receive)|reservation/list|return/(?:detail|inspect|list)|shop/availability|supply/(?:list|options|save))$ {

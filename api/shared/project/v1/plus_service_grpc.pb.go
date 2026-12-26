@@ -28,7 +28,7 @@ const (
 	SharedProjectManagePlus_ResolveProjectDuty_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/ResolveProjectDuty"
 	SharedProjectManagePlus_CheckClosure_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/CheckClosure"
 	SharedProjectManagePlus_Capabilities_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/Capabilities"
-	SharedProjectManagePlus_ListProgressAgents_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/ListProgressAgents"
+	SharedProjectManagePlus_ListAssistantBindings_FullMethodName      = "/api.shared.project.SharedProjectManagePlus/ListAssistantBindings"
 	SharedProjectManagePlus_ReadTenantSetting_FullMethodName          = "/api.shared.project.SharedProjectManagePlus/ReadTenantSetting"
 	SharedProjectManagePlus_UpdateTenantSetting_FullMethodName        = "/api.shared.project.SharedProjectManagePlus/UpdateTenantSetting"
 	SharedProjectManagePlus_AppointReplacement_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/AppointReplacement"
@@ -122,8 +122,8 @@ type SharedProjectManagePlusClient interface {
 	CheckClosure(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ProjectView, error)
 	// [免权限] 获取当前可用能力
 	Capabilities(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
-	// 查询本单位与当前渠道获准的官方进展起草智能体
-	ListProgressAgents(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ListProgressAgentsReply, error)
+	// 查询本单位和当前渠道可选的项目助手绑定
+	ListAssistantBindings(ctx context.Context, in *ListAssistantBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
 	// 更新本单位项目设置
@@ -362,10 +362,10 @@ func (c *sharedProjectManagePlusClient) Capabilities(ctx context.Context, in *Pr
 	return out, nil
 }
 
-func (c *sharedProjectManagePlusClient) ListProgressAgents(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ListProgressAgentsReply, error) {
+func (c *sharedProjectManagePlusClient) ListAssistantBindings(ctx context.Context, in *ListAssistantBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListProgressAgentsReply)
-	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ListProgressAgents_FullMethodName, in, out, cOpts...)
+	out := new(BindingChoices)
+	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ListAssistantBindings_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1084,8 +1084,8 @@ type SharedProjectManagePlusServer interface {
 	CheckClosure(context.Context, *ProjectQuery) (*ProjectView, error)
 	// [免权限] 获取当前可用能力
 	Capabilities(context.Context, *ProjectQuery) (*SettingView, error)
-	// 查询本单位与当前渠道获准的官方进展起草智能体
-	ListProgressAgents(context.Context, *ProjectQuery) (*ListProgressAgentsReply, error)
+	// 查询本单位和当前渠道可选的项目助手绑定
+	ListAssistantBindings(context.Context, *ListAssistantBindingsRequest) (*BindingChoices, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error)
 	// 更新本单位项目设置
@@ -1261,8 +1261,8 @@ func (UnimplementedSharedProjectManagePlusServer) CheckClosure(context.Context, 
 func (UnimplementedSharedProjectManagePlusServer) Capabilities(context.Context, *ProjectQuery) (*SettingView, error) {
 	return nil, status.Error(codes.Unimplemented, "method Capabilities not implemented")
 }
-func (UnimplementedSharedProjectManagePlusServer) ListProgressAgents(context.Context, *ProjectQuery) (*ListProgressAgentsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListProgressAgents not implemented")
+func (UnimplementedSharedProjectManagePlusServer) ListAssistantBindings(context.Context, *ListAssistantBindingsRequest) (*BindingChoices, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAssistantBindings not implemented")
 }
 func (UnimplementedSharedProjectManagePlusServer) ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadTenantSetting not implemented")
@@ -1655,20 +1655,20 @@ func _SharedProjectManagePlus_Capabilities_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedProjectManagePlus_ListProgressAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ProjectQuery)
+func _SharedProjectManagePlus_ListAssistantBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAssistantBindingsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedProjectManagePlusServer).ListProgressAgents(ctx, in)
+		return srv.(SharedProjectManagePlusServer).ListAssistantBindings(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedProjectManagePlus_ListProgressAgents_FullMethodName,
+		FullMethod: SharedProjectManagePlus_ListAssistantBindings_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedProjectManagePlusServer).ListProgressAgents(ctx, req.(*ProjectQuery))
+		return srv.(SharedProjectManagePlusServer).ListAssistantBindings(ctx, req.(*ListAssistantBindingsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2959,8 +2959,8 @@ var SharedProjectManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedProjectManagePlus_Capabilities_Handler,
 		},
 		{
-			MethodName: "ListProgressAgents",
-			Handler:    _SharedProjectManagePlus_ListProgressAgents_Handler,
+			MethodName: "ListAssistantBindings",
+			Handler:    _SharedProjectManagePlus_ListAssistantBindings_Handler,
 		},
 		{
 			MethodName: "ReadTenantSetting",
