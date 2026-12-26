@@ -18,42 +18,66 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedInvoiceManagePlusApplyPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ApplyPurchaseInvoice"
+const OperationSharedInvoiceManagePlusBeginSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/BeginSalesInvoice"
 const OperationSharedInvoiceManagePlusCheckSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/CheckSalesInvoice"
+const OperationSharedInvoiceManagePlusCorrectPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/CorrectPurchaseInvoice"
+const OperationSharedInvoiceManagePlusGetDocumentPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/GetDocumentPurchaseInvoice"
+const OperationSharedInvoiceManagePlusGetDocumentSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/GetDocumentSalesInvoice"
 const OperationSharedInvoiceManagePlusGetPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/GetPurchaseInvoice"
 const OperationSharedInvoiceManagePlusGetSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/GetSalesInvoice"
 const OperationSharedInvoiceManagePlusInitiateSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/InitiateSalesInvoice"
+const OperationSharedInvoiceManagePlusInspectSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/InspectSalesInvoice"
+const OperationSharedInvoiceManagePlusListDocumentsPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListDocumentsPurchaseInvoice"
+const OperationSharedInvoiceManagePlusListDocumentsSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListDocumentsSalesInvoice"
 const OperationSharedInvoiceManagePlusListGrantsSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListGrantsSalesInvoice"
 const OperationSharedInvoiceManagePlusListIssuersSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListIssuersSalesInvoice"
 const OperationSharedInvoiceManagePlusListPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListPurchaseInvoice"
 const OperationSharedInvoiceManagePlusListSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListSalesInvoice"
 const OperationSharedInvoiceManagePlusListTaxSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListTaxSalesInvoice"
 const OperationSharedInvoiceManagePlusListTitlesPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ListTitlesPurchaseInvoice"
+const OperationSharedInvoiceManagePlusPrepareSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/PrepareSalesInvoice"
 const OperationSharedInvoiceManagePlusPreviewPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/PreviewPurchaseInvoice"
 const OperationSharedInvoiceManagePlusPreviewSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/PreviewSalesInvoice"
 const OperationSharedInvoiceManagePlusRejectSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/RejectSalesInvoice"
+const OperationSharedInvoiceManagePlusReportSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ReportSalesInvoice"
+const OperationSharedInvoiceManagePlusReviewSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/ReviewSalesInvoice"
 const OperationSharedInvoiceManagePlusSaveGrantSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/SaveGrantSalesInvoice"
 const OperationSharedInvoiceManagePlusSaveTaxSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/SaveTaxSalesInvoice"
 const OperationSharedInvoiceManagePlusSaveTitlePurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/SaveTitlePurchaseInvoice"
+const OperationSharedInvoiceManagePlusTerminateSalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/TerminateSalesInvoice"
+const OperationSharedInvoiceManagePlusVerifySalesInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/VerifySalesInvoice"
 const OperationSharedInvoiceManagePlusWithdrawPurchaseInvoice = "/api.shared.invoice.SharedInvoiceManagePlus/WithdrawPurchaseInvoice"
 
 type SharedInvoiceManagePlusHTTPServer interface {
 	ApplyPurchaseInvoice(context.Context, *Application) (*FilingDetail, error)
+	BeginSalesInvoice(context.Context, *Handoff) (*FilingDetail, error)
 	CheckSalesInvoice(context.Context, *Change) (*FilingDetail, error)
+	CorrectPurchaseInvoice(context.Context, *Correction) (*FilingDetail, error)
+	GetDocumentPurchaseInvoice(context.Context, *DocumentKey) (*DocumentDetail, error)
+	GetDocumentSalesInvoice(context.Context, *DocumentKey) (*DocumentDetail, error)
 	GetPurchaseInvoice(context.Context, *FilingKey) (*FilingDetail, error)
 	GetSalesInvoice(context.Context, *FilingKey) (*FilingDetail, error)
 	InitiateSalesInvoice(context.Context, *Application) (*FilingDetail, error)
+	InspectSalesInvoice(context.Context, *RoundKey) (*RoundDetail, error)
+	ListDocumentsPurchaseInvoice(context.Context, *DocumentQuery) (*DocumentPage, error)
+	ListDocumentsSalesInvoice(context.Context, *DocumentQuery) (*DocumentPage, error)
 	ListGrantsSalesInvoice(context.Context, *ProfileQuery) (*ProfilePage, error)
 	ListIssuersSalesInvoice(context.Context, *ScopeQuery) (*ScopePage, error)
 	ListPurchaseInvoice(context.Context, *FilingFilter) (*FilingPage, error)
 	ListSalesInvoice(context.Context, *FilingFilter) (*FilingPage, error)
 	ListTaxSalesInvoice(context.Context, *ProfileQuery) (*ProfilePage, error)
 	ListTitlesPurchaseInvoice(context.Context, *ProfileQuery) (*ProfilePage, error)
+	PrepareSalesInvoice(context.Context, *Preparation) (*FilingDetail, error)
 	PreviewPurchaseInvoice(context.Context, *PreviewRequest) (*Eligibility, error)
 	PreviewSalesInvoice(context.Context, *PreviewRequest) (*Eligibility, error)
 	RejectSalesInvoice(context.Context, *Change) (*FilingDetail, error)
+	ReportSalesInvoice(context.Context, *Registration) (*FilingDetail, error)
+	ReviewSalesInvoice(context.Context, *Review) (*FilingDetail, error)
 	SaveGrantSalesInvoice(context.Context, *GrantChange) (*ProfileView, error)
 	SaveTaxSalesInvoice(context.Context, *TaxChange) (*ProfileView, error)
 	SaveTitlePurchaseInvoice(context.Context, *TitleChange) (*ProfileView, error)
+	TerminateSalesInvoice(context.Context, *Termination) (*FilingDetail, error)
+	VerifySalesInvoice(context.Context, *Verification) (*FilingDetail, error)
 	WithdrawPurchaseInvoice(context.Context, *Change) (*FilingDetail, error)
 }
 
@@ -77,6 +101,18 @@ func RegisterSharedInvoiceManagePlusHTTPServer(s *http.Server, srv SharedInvoice
 	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/check", _SharedInvoiceManagePlus_CheckSalesInvoice0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/saveGrant", _SharedInvoiceManagePlus_SaveGrantSalesInvoice0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/listGrants", _SharedInvoiceManagePlus_ListGrantsSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/prepare", _SharedInvoiceManagePlus_PrepareSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/review", _SharedInvoiceManagePlus_ReviewSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/begin", _SharedInvoiceManagePlus_BeginSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/report", _SharedInvoiceManagePlus_ReportSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/verify", _SharedInvoiceManagePlus_VerifySalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/terminate", _SharedInvoiceManagePlus_TerminateSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/inspect", _SharedInvoiceManagePlus_InspectSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/purchase/correct", _SharedInvoiceManagePlus_CorrectPurchaseInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/purchase/listDocuments", _SharedInvoiceManagePlus_ListDocumentsPurchaseInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/listDocuments", _SharedInvoiceManagePlus_ListDocumentsSalesInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/purchase/document", _SharedInvoiceManagePlus_GetDocumentPurchaseInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/manage/plus/sales/document", _SharedInvoiceManagePlus_GetDocumentSalesInvoice0_HTTP_Handler(srv))
 }
 
 func _SharedInvoiceManagePlus_PreviewPurchaseInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
@@ -421,24 +457,264 @@ func _SharedInvoiceManagePlus_ListGrantsSalesInvoice0_HTTP_Handler(srv SharedInv
 	}
 }
 
+func _SharedInvoiceManagePlus_PrepareSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Preparation
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusPrepareSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareSalesInvoice(ctx, req.(*Preparation))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_ReviewSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Review
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusReviewSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReviewSalesInvoice(ctx, req.(*Review))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_BeginSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Handoff
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusBeginSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BeginSalesInvoice(ctx, req.(*Handoff))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_ReportSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Registration
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusReportSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReportSalesInvoice(ctx, req.(*Registration))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_VerifySalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Verification
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusVerifySalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.VerifySalesInvoice(ctx, req.(*Verification))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_TerminateSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Termination
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusTerminateSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.TerminateSalesInvoice(ctx, req.(*Termination))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_InspectSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RoundKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusInspectSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.InspectSalesInvoice(ctx, req.(*RoundKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoundDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_CorrectPurchaseInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Correction
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusCorrectPurchaseInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CorrectPurchaseInvoice(ctx, req.(*Correction))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_ListDocumentsPurchaseInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DocumentQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusListDocumentsPurchaseInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDocumentsPurchaseInvoice(ctx, req.(*DocumentQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocumentPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_ListDocumentsSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DocumentQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusListDocumentsSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDocumentsSalesInvoice(ctx, req.(*DocumentQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocumentPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_GetDocumentPurchaseInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DocumentKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusGetDocumentPurchaseInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDocumentPurchaseInvoice(ctx, req.(*DocumentKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocumentDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoiceManagePlus_GetDocumentSalesInvoice0_HTTP_Handler(srv SharedInvoiceManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DocumentKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoiceManagePlusGetDocumentSalesInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDocumentSalesInvoice(ctx, req.(*DocumentKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocumentDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedInvoiceManagePlusHTTPClient interface {
 	ApplyPurchaseInvoice(ctx context.Context, req *Application, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	BeginSalesInvoice(ctx context.Context, req *Handoff, opts ...http.CallOption) (rsp *FilingDetail, err error)
 	CheckSalesInvoice(ctx context.Context, req *Change, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	CorrectPurchaseInvoice(ctx context.Context, req *Correction, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	GetDocumentPurchaseInvoice(ctx context.Context, req *DocumentKey, opts ...http.CallOption) (rsp *DocumentDetail, err error)
+	GetDocumentSalesInvoice(ctx context.Context, req *DocumentKey, opts ...http.CallOption) (rsp *DocumentDetail, err error)
 	GetPurchaseInvoice(ctx context.Context, req *FilingKey, opts ...http.CallOption) (rsp *FilingDetail, err error)
 	GetSalesInvoice(ctx context.Context, req *FilingKey, opts ...http.CallOption) (rsp *FilingDetail, err error)
 	InitiateSalesInvoice(ctx context.Context, req *Application, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	InspectSalesInvoice(ctx context.Context, req *RoundKey, opts ...http.CallOption) (rsp *RoundDetail, err error)
+	ListDocumentsPurchaseInvoice(ctx context.Context, req *DocumentQuery, opts ...http.CallOption) (rsp *DocumentPage, err error)
+	ListDocumentsSalesInvoice(ctx context.Context, req *DocumentQuery, opts ...http.CallOption) (rsp *DocumentPage, err error)
 	ListGrantsSalesInvoice(ctx context.Context, req *ProfileQuery, opts ...http.CallOption) (rsp *ProfilePage, err error)
 	ListIssuersSalesInvoice(ctx context.Context, req *ScopeQuery, opts ...http.CallOption) (rsp *ScopePage, err error)
 	ListPurchaseInvoice(ctx context.Context, req *FilingFilter, opts ...http.CallOption) (rsp *FilingPage, err error)
 	ListSalesInvoice(ctx context.Context, req *FilingFilter, opts ...http.CallOption) (rsp *FilingPage, err error)
 	ListTaxSalesInvoice(ctx context.Context, req *ProfileQuery, opts ...http.CallOption) (rsp *ProfilePage, err error)
 	ListTitlesPurchaseInvoice(ctx context.Context, req *ProfileQuery, opts ...http.CallOption) (rsp *ProfilePage, err error)
+	PrepareSalesInvoice(ctx context.Context, req *Preparation, opts ...http.CallOption) (rsp *FilingDetail, err error)
 	PreviewPurchaseInvoice(ctx context.Context, req *PreviewRequest, opts ...http.CallOption) (rsp *Eligibility, err error)
 	PreviewSalesInvoice(ctx context.Context, req *PreviewRequest, opts ...http.CallOption) (rsp *Eligibility, err error)
 	RejectSalesInvoice(ctx context.Context, req *Change, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	ReportSalesInvoice(ctx context.Context, req *Registration, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	ReviewSalesInvoice(ctx context.Context, req *Review, opts ...http.CallOption) (rsp *FilingDetail, err error)
 	SaveGrantSalesInvoice(ctx context.Context, req *GrantChange, opts ...http.CallOption) (rsp *ProfileView, err error)
 	SaveTaxSalesInvoice(ctx context.Context, req *TaxChange, opts ...http.CallOption) (rsp *ProfileView, err error)
 	SaveTitlePurchaseInvoice(ctx context.Context, req *TitleChange, opts ...http.CallOption) (rsp *ProfileView, err error)
+	TerminateSalesInvoice(ctx context.Context, req *Termination, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	VerifySalesInvoice(ctx context.Context, req *Verification, opts ...http.CallOption) (rsp *FilingDetail, err error)
 	WithdrawPurchaseInvoice(ctx context.Context, req *Change, opts ...http.CallOption) (rsp *FilingDetail, err error)
 }
 
@@ -467,6 +743,23 @@ func (c *SharedInvoiceManagePlusHTTPClientImpl) ApplyPurchaseInvoice(ctx context
 	return &out, nil
 }
 
+func (c *SharedInvoiceManagePlusHTTPClientImpl) BeginSalesInvoice(ctx context.Context, in *Handoff, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/begin"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusBeginSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SharedInvoiceManagePlusHTTPClientImpl) CheckSalesInvoice(ctx context.Context, in *Change, opts ...http.CallOption) (*FilingDetail, error) {
 	var out FilingDetail
 	pattern := "/api/shared/invoice/manage/plus/sales/check"
@@ -475,6 +768,57 @@ func (c *SharedInvoiceManagePlusHTTPClientImpl) CheckSalesInvoice(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedInvoiceManagePlusCheckSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) CorrectPurchaseInvoice(ctx context.Context, in *Correction, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/purchase/correct"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusCorrectPurchaseInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) GetDocumentPurchaseInvoice(ctx context.Context, in *DocumentKey, opts ...http.CallOption) (*DocumentDetail, error) {
+	var out DocumentDetail
+	pattern := "/api/shared/invoice/manage/plus/purchase/document"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusGetDocumentPurchaseInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) GetDocumentSalesInvoice(ctx context.Context, in *DocumentKey, opts ...http.CallOption) (*DocumentDetail, error) {
+	var out DocumentDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/document"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusGetDocumentSalesInvoice),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -526,6 +870,57 @@ func (c *SharedInvoiceManagePlusHTTPClientImpl) InitiateSalesInvoice(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedInvoiceManagePlusInitiateSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) InspectSalesInvoice(ctx context.Context, in *RoundKey, opts ...http.CallOption) (*RoundDetail, error) {
+	var out RoundDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/inspect"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusInspectSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) ListDocumentsPurchaseInvoice(ctx context.Context, in *DocumentQuery, opts ...http.CallOption) (*DocumentPage, error) {
+	var out DocumentPage
+	pattern := "/api/shared/invoice/manage/plus/purchase/listDocuments"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusListDocumentsPurchaseInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) ListDocumentsSalesInvoice(ctx context.Context, in *DocumentQuery, opts ...http.CallOption) (*DocumentPage, error) {
+	var out DocumentPage
+	pattern := "/api/shared/invoice/manage/plus/sales/listDocuments"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusListDocumentsSalesInvoice),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -637,6 +1032,23 @@ func (c *SharedInvoiceManagePlusHTTPClientImpl) ListTitlesPurchaseInvoice(ctx co
 	return &out, nil
 }
 
+func (c *SharedInvoiceManagePlusHTTPClientImpl) PrepareSalesInvoice(ctx context.Context, in *Preparation, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusPrepareSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SharedInvoiceManagePlusHTTPClientImpl) PreviewPurchaseInvoice(ctx context.Context, in *PreviewRequest, opts ...http.CallOption) (*Eligibility, error) {
 	var out Eligibility
 	pattern := "/api/shared/invoice/manage/plus/purchase/preview"
@@ -688,6 +1100,40 @@ func (c *SharedInvoiceManagePlusHTTPClientImpl) RejectSalesInvoice(ctx context.C
 	return &out, nil
 }
 
+func (c *SharedInvoiceManagePlusHTTPClientImpl) ReportSalesInvoice(ctx context.Context, in *Registration, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/report"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusReportSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) ReviewSalesInvoice(ctx context.Context, in *Review, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/review"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusReviewSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SharedInvoiceManagePlusHTTPClientImpl) SaveGrantSalesInvoice(ctx context.Context, in *GrantChange, opts ...http.CallOption) (*ProfileView, error) {
 	var out ProfileView
 	pattern := "/api/shared/invoice/manage/plus/sales/saveGrant"
@@ -730,6 +1176,40 @@ func (c *SharedInvoiceManagePlusHTTPClientImpl) SaveTitlePurchaseInvoice(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedInvoiceManagePlusSaveTitlePurchaseInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) TerminateSalesInvoice(ctx context.Context, in *Termination, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/terminate"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusTerminateSalesInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoiceManagePlusHTTPClientImpl) VerifySalesInvoice(ctx context.Context, in *Verification, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/manage/plus/sales/verify"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoiceManagePlusVerifySalesInvoice),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

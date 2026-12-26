@@ -31,4 +31,13 @@ service SharedInvoicePortalPlus {
   rpc WithdrawMyInvoice(Change) returns (FilingDetail) {
     option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/withdraw" body: "*"};
   }
+  rpc CorrectMyInvoice(Correction) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/correct" body: "*"};
+  }
+  rpc ListDocumentsMyInvoice(DocumentQuery) returns (DocumentPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/listDocuments" body: "*"};
+  }
+  rpc GetDocumentMyInvoice(DocumentKey) returns (DocumentDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/document" body: "*"};
+  }
 }

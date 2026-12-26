@@ -18,7 +18,10 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedInvoicePortalPlusApplyMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/ApplyMyInvoice"
+const OperationSharedInvoicePortalPlusCorrectMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/CorrectMyInvoice"
+const OperationSharedInvoicePortalPlusGetDocumentMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/GetDocumentMyInvoice"
 const OperationSharedInvoicePortalPlusGetMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/GetMyInvoice"
+const OperationSharedInvoicePortalPlusListDocumentsMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/ListDocumentsMyInvoice"
 const OperationSharedInvoicePortalPlusListMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/ListMyInvoice"
 const OperationSharedInvoicePortalPlusListTitlesMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/ListTitlesMyInvoice"
 const OperationSharedInvoicePortalPlusPreviewMyInvoice = "/api.shared.invoice.SharedInvoicePortalPlus/PreviewMyInvoice"
@@ -27,7 +30,10 @@ const OperationSharedInvoicePortalPlusWithdrawMyInvoice = "/api.shared.invoice.S
 
 type SharedInvoicePortalPlusHTTPServer interface {
 	ApplyMyInvoice(context.Context, *Application) (*FilingDetail, error)
+	CorrectMyInvoice(context.Context, *Correction) (*FilingDetail, error)
+	GetDocumentMyInvoice(context.Context, *DocumentKey) (*DocumentDetail, error)
 	GetMyInvoice(context.Context, *FilingKey) (*FilingDetail, error)
+	ListDocumentsMyInvoice(context.Context, *DocumentQuery) (*DocumentPage, error)
 	ListMyInvoice(context.Context, *FilingFilter) (*FilingPage, error)
 	ListTitlesMyInvoice(context.Context, *ProfileQuery) (*ProfilePage, error)
 	PreviewMyInvoice(context.Context, *PreviewRequest) (*Eligibility, error)
@@ -44,6 +50,9 @@ func RegisterSharedInvoicePortalPlusHTTPServer(s *http.Server, srv SharedInvoice
 	r.Handle("POST", "/api/shared/invoice/portal/plus/member/get", _SharedInvoicePortalPlus_GetMyInvoice0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/invoice/portal/plus/member/list", _SharedInvoicePortalPlus_ListMyInvoice0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/invoice/portal/plus/member/withdraw", _SharedInvoicePortalPlus_WithdrawMyInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/portal/plus/member/correct", _SharedInvoicePortalPlus_CorrectMyInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/portal/plus/member/listDocuments", _SharedInvoicePortalPlus_ListDocumentsMyInvoice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/invoice/portal/plus/member/document", _SharedInvoicePortalPlus_GetDocumentMyInvoice0_HTTP_Handler(srv))
 }
 
 func _SharedInvoicePortalPlus_PreviewMyInvoice0_HTTP_Handler(srv SharedInvoicePortalPlusHTTPServer) func(ctx http.Context) error {
@@ -179,9 +188,69 @@ func _SharedInvoicePortalPlus_WithdrawMyInvoice0_HTTP_Handler(srv SharedInvoiceP
 	}
 }
 
+func _SharedInvoicePortalPlus_CorrectMyInvoice0_HTTP_Handler(srv SharedInvoicePortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Correction
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoicePortalPlusCorrectMyInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CorrectMyInvoice(ctx, req.(*Correction))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilingDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoicePortalPlus_ListDocumentsMyInvoice0_HTTP_Handler(srv SharedInvoicePortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DocumentQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoicePortalPlusListDocumentsMyInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDocumentsMyInvoice(ctx, req.(*DocumentQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocumentPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedInvoicePortalPlus_GetDocumentMyInvoice0_HTTP_Handler(srv SharedInvoicePortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DocumentKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedInvoicePortalPlusGetDocumentMyInvoice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDocumentMyInvoice(ctx, req.(*DocumentKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocumentDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedInvoicePortalPlusHTTPClient interface {
 	ApplyMyInvoice(ctx context.Context, req *Application, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	CorrectMyInvoice(ctx context.Context, req *Correction, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	GetDocumentMyInvoice(ctx context.Context, req *DocumentKey, opts ...http.CallOption) (rsp *DocumentDetail, err error)
 	GetMyInvoice(ctx context.Context, req *FilingKey, opts ...http.CallOption) (rsp *FilingDetail, err error)
+	ListDocumentsMyInvoice(ctx context.Context, req *DocumentQuery, opts ...http.CallOption) (rsp *DocumentPage, err error)
 	ListMyInvoice(ctx context.Context, req *FilingFilter, opts ...http.CallOption) (rsp *FilingPage, err error)
 	ListTitlesMyInvoice(ctx context.Context, req *ProfileQuery, opts ...http.CallOption) (rsp *ProfilePage, err error)
 	PreviewMyInvoice(ctx context.Context, req *PreviewRequest, opts ...http.CallOption) (rsp *Eligibility, err error)
@@ -214,6 +283,40 @@ func (c *SharedInvoicePortalPlusHTTPClientImpl) ApplyMyInvoice(ctx context.Conte
 	return &out, nil
 }
 
+func (c *SharedInvoicePortalPlusHTTPClientImpl) CorrectMyInvoice(ctx context.Context, in *Correction, opts ...http.CallOption) (*FilingDetail, error) {
+	var out FilingDetail
+	pattern := "/api/shared/invoice/portal/plus/member/correct"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoicePortalPlusCorrectMyInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoicePortalPlusHTTPClientImpl) GetDocumentMyInvoice(ctx context.Context, in *DocumentKey, opts ...http.CallOption) (*DocumentDetail, error) {
+	var out DocumentDetail
+	pattern := "/api/shared/invoice/portal/plus/member/document"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoicePortalPlusGetDocumentMyInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SharedInvoicePortalPlusHTTPClientImpl) GetMyInvoice(ctx context.Context, in *FilingKey, opts ...http.CallOption) (*FilingDetail, error) {
 	var out FilingDetail
 	pattern := "/api/shared/invoice/portal/plus/member/get"
@@ -222,6 +325,23 @@ func (c *SharedInvoicePortalPlusHTTPClientImpl) GetMyInvoice(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedInvoicePortalPlusGetMyInvoice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedInvoicePortalPlusHTTPClientImpl) ListDocumentsMyInvoice(ctx context.Context, in *DocumentQuery, opts ...http.CallOption) (*DocumentPage, error) {
+	var out DocumentPage
+	pattern := "/api/shared/invoice/portal/plus/member/listDocuments"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedInvoicePortalPlusListDocumentsMyInvoice),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

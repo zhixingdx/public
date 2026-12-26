@@ -64,4 +64,40 @@ service SharedInvoiceManagePlus {
   rpc ListGrantsSalesInvoice(ProfileQuery) returns (ProfilePage) {
     option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/listGrants" body: "*"};
   }
+  rpc PrepareSalesInvoice(Preparation) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/prepare" body: "*"};
+  }
+  rpc ReviewSalesInvoice(Review) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/review" body: "*"};
+  }
+  rpc BeginSalesInvoice(Handoff) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/begin" body: "*"};
+  }
+  rpc ReportSalesInvoice(Registration) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/report" body: "*"};
+  }
+  rpc VerifySalesInvoice(Verification) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/verify" body: "*"};
+  }
+  rpc TerminateSalesInvoice(Termination) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/terminate" body: "*"};
+  }
+  rpc InspectSalesInvoice(RoundKey) returns (RoundDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/inspect" body: "*"};
+  }
+  rpc CorrectPurchaseInvoice(Correction) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/correct" body: "*"};
+  }
+  rpc ListDocumentsPurchaseInvoice(DocumentQuery) returns (DocumentPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/listDocuments" body: "*"};
+  }
+  rpc ListDocumentsSalesInvoice(DocumentQuery) returns (DocumentPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/listDocuments" body: "*"};
+  }
+  rpc GetDocumentPurchaseInvoice(DocumentKey) returns (DocumentDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/document" body: "*"};
+  }
+  rpc GetDocumentSalesInvoice(DocumentKey) returns (DocumentDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/document" body: "*"};
+  }
 }
