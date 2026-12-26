@@ -2152,6 +2152,16 @@ message ReviewFact {
   int64 dueAt = 7;
 }
 // 只含合成题面的有序选材和已解析的首答，不传递执行身份、模型和预期。
+// 数值量表只展示题面公开的可评分维度，不返回待验分值或专家参考分。
+message ScoreRow {
+  string key = 1;
+  int64 max = 2;
+  repeated int64 levels = 3;
+  string description = 4;
+  int64 min = 5;
+  // 运营以百分之一分保存，整数评分项仅收 100 的整数倍。
+  bool whole = 6;
+}
 message ReviewMaterialView {
   string goal = 1;
   string criteria = 2;
@@ -2161,6 +2171,9 @@ message ReviewMaterialView {
   string question = 6;
   string contract = 7;
   string audience = 8;
+  // 评分用途仅封存合成题面与公开量表，禁止填写 text、sources 或其他回答字段。
+  string scoreInput = 9;
+  repeated ScoreRow scoreRows = 10;
 }
 message StartEvalBatchRequest {
   string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32768}];
@@ -2611,7 +2624,7 @@ message RunEvidenceItem {
   string alias = 6;
 }
 
-// 仅 shared-project 的内部批量核账。只认原受理租户、渠道和员工，且限 draftProgress/v1。
+// 仅 shared-project 的内部批量核账。仅限本单位员工进展及本单位员工、成员问答，分别按同一渠道与用途核对。
 // origin 与 target 均从来源原单构造。target 必须固定版本并包含目标摘要，不重新解析当前发布指针。
 message ProjectChargeRef {
   LookupRunByCommandRequest origin = 1 [(buf.validate.field).required = true];
@@ -2632,17 +2645,23 @@ message ProjectChargesReply {
 message ProjectCharge {
   string commandID = 1;
   string aiRunID = 2;
-  string callID = 3;
-  string source = 4;
+  // 缺少可信关联时只回 commandID。其余须按执行顺序返回全部模型步骤，与运行计数完全相符。
+  int32 calls = 3;
+  repeated ProjectChargeStep steps = 4;
+}
+message ProjectChargeStep {
+  string step = 1;
+  string callID = 2;
+  string source = 3;
   // COMMITTED、PENDING、RELEASED、REJECTED、PLATFORM_COVERED、ZERO、EXTERNAL、UNKNOWN。
-  // 无法核实的命令只回原 commandID 与 UNKNOWN。ZERO 限获准零价，EXTERNAL 限租户自配。
-  string state = 5;
+  // 无法核实的模型步骤只回 step、callID、source 与 UNKNOWN。ZERO 限获准零价，EXTERNAL 限租户自配。
+  string state = 4;
   // COMMITTED 才可填实扣。未取得有效冲正时省略 reversedMicros，不可按零计算净额。
-  optional int64 chargedMicros = 6;
-  optional int64 reversedMicros = 7;
+  optional int64 chargedMicros = 5;
+  optional int64 reversedMicros = 6;
   // 仅 PENDING 且已核实上限时填入。缺少任一上限时汇总不提供总上界。
-  optional int64 pendingMicros = 8;
+  optional int64 pendingMicros = 7;
   // 未决为 1 至 3，终态为 4，每笔有效冲正累加 1。实扣已证但冲正缺证时修订为 0 并省略冲正额。
-  int64 revision = 9;
-  int64 observedAt = 10;
+  int64 revision = 8;
+  int64 observedAt = 9;
 }

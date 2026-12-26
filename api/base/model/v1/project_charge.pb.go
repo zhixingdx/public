@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 仅从 shared-ai 的正式进展运行和冻结模型步骤构造。调用号、操作号、步骤和原身份都必须匹配。
+// 仅从 shared-ai 的正式进展、问答运行及其全部模型步骤构造。每个原单在同一批内核对。调用号、操作号、步骤和原身份都必须匹配。
 type ProjectChargeRef struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Key                 *CallKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`

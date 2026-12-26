@@ -12,6 +12,8 @@ option java_package = "api.shared.project";
 service SharedProjectManagePlus {
   // 仅经双向认证的内部 gRPC 向 shared-ai 提供当前受权的处置状态。
   rpc GetAgentRunOutcome(GetAgentRunOutcomeRequest) returns (AgentRunOutcome);
+  // 仅经双向认证的内部 gRPC 按预登记范围复核本人问答权限。没有外部 HTTP 映射。
+  rpc ReadProjectTrial(ReadProjectTrialRequest) returns (ReadProjectTrialReply);
   // [免权限] 查询我加入的项目
   rpc ListMyProjects(ProjectQuery) returns (ProjectList) {
     option (google.api.http) = {

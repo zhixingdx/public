@@ -29,6 +29,7 @@ const (
 	SharedCatalogManagePlus_ListTradeShopGrants_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListTradeShopGrants"
 	SharedCatalogManagePlus_CheckShopFinance_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/CheckShopFinance"
 	SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/ResolveCollectionSeller"
+	SharedCatalogManagePlus_ConfirmShopDrain_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ConfirmShopDrain"
 	SharedCatalogManagePlus_ResolveOperatingScope_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOperatingScope"
 	SharedCatalogManagePlus_InspectPromotionTargets_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/InspectPromotionTargets"
 	SharedCatalogManagePlus_CheckCouponVisibility_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/CheckCouponVisibility"
@@ -99,6 +100,8 @@ type SharedCatalogManagePlusClient interface {
 	CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error)
 	// 仅限内网 shared-trade 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error)
+	// 仅交易服务可登记已停接单店铺的收尾结果。
+	ConfirmShopDrain(ctx context.Context, in *ConfirmShopDrainRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
 	ResolveOperatingScope(ctx context.Context, in *OperatingScopeRequest, opts ...grpc.CallOption) (*OperatingScopeReply, error)
 	// 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
@@ -285,6 +288,16 @@ func (c *sharedCatalogManagePlusClient) ResolveCollectionSeller(ctx context.Cont
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CollectionSellerReply)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResolveCollectionSeller_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ConfirmShopDrain(ctx context.Context, in *ConfirmShopDrainRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ConfirmShopDrain_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -773,6 +786,8 @@ type SharedCatalogManagePlusServer interface {
 	CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error)
 	// 仅限内网 shared-trade 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error)
+	// 仅交易服务可登记已停接单店铺的收尾结果。
+	ConfirmShopDrain(context.Context, *ConfirmShopDrainRequest) (*CommandResult, error)
 	// 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
 	ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error)
 	// 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
@@ -901,6 +916,9 @@ func (UnimplementedSharedCatalogManagePlusServer) CheckShopFinance(context.Conte
 }
 func (UnimplementedSharedCatalogManagePlusServer) ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveCollectionSeller not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ConfirmShopDrain(context.Context, *ConfirmShopDrainRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmShopDrain not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveOperatingScope not implemented")
@@ -1220,6 +1238,24 @@ func _SharedCatalogManagePlus_ResolveCollectionSeller_Handler(srv interface{}, c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).ResolveCollectionSeller(ctx, req.(*CollectionSellerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ConfirmShopDrain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmShopDrainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ConfirmShopDrain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ConfirmShopDrain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ConfirmShopDrain(ctx, req.(*ConfirmShopDrainRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2094,6 +2130,10 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveCollectionSeller",
 			Handler:    _SharedCatalogManagePlus_ResolveCollectionSeller_Handler,
+		},
+		{
+			MethodName: "ConfirmShopDrain",
+			Handler:    _SharedCatalogManagePlus_ConfirmShopDrain_Handler,
 		},
 		{
 			MethodName: "ResolveOperatingScope",

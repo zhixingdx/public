@@ -230,6 +230,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual({p for p in paths(seller) if p.startswith(catalog)}, {catalog + p for p in seller_catalog})
         self.assertTrue(seller_catalog <= set(shared["catalog"]["manage"]["paths"]))
         self.assertNotIn(trade + "seller/gate/set", paths(seller))
+        self.assertNotIn(trade + "seller/gate/checkDrain", paths(seller))
         self.assertFalse(any("/payment/portal/" in p for p in paths(seller)))
         self.assertEqual(paths(finance) - paths(buyer), {catalog + "shop/scope/list"} | {
             trade + "finance/" + p for p in ("payments/list", "refunds/list", "refunds/review")

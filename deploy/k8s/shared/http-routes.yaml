@@ -45,6 +45,7 @@ trade:
       - seller/collection/detail
       - seller/collection/set
       - seller/collection/submit
+      - seller/gate/checkDrain
       - seller/gate/detail
       - seller/gate/set
       - seller/issue/detail
@@ -1127,6 +1128,7 @@ assessment:
       - governance/draft/clean
       - grade/finalize
       - grading/agent/list
+      - grading/aiRun/effects
       - grading/aiRun/list
       - grading/plan/detail
       - grading/plan/preview
@@ -1486,6 +1488,8 @@ operations:
       - activityCheckin/queryOne
       - activityCheckin/record
       - activityEvaluation/ai
+      - activityEvaluation/effects
+      - activityEvaluation/previewAI
       - activityEvaluation/assign
       - activityEvaluation/count
       - activityEvaluation/detail

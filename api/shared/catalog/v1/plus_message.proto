@@ -1186,6 +1186,16 @@ message CollectionSellerReply {
   // 仅按销方核实有效资格时提供凭证引用和此次目录查询的数据库时间（Unix 秒）。
   string evidenceID = 9;
   int64 verifiedAt = 10;
+  // 仅查店返回。交易在读到停止新单后才能核清旧单。
+  int64 shopRevision = 11;
+}
+
+message ConfirmShopDrainRequest {
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string shopID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string commandID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 5 [(buf.validate.field).int64.gt = 0];
 }
 
 // 一个卖方店点的实物供货核验。行号唯一，同一销售规格可出现在多行。
@@ -1203,6 +1213,8 @@ message StockSupplyRequest {
   string shopID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string locationID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   repeated StockSupplyLine lines = 5 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  // 仅供原单同品补发。库存按实际出库、原款和货主核验，目录核对原绑定和原发布版。
+  string originalBindingID = 6 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
 }
 
 // 计量修订只描述库存品单位的含义。限购按同规格合计，由交易调用目录核价。

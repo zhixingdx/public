@@ -299,7 +299,7 @@ service SharedAiManagePlus {
   rpc RunBoundAgent(BoundTurn) returns (BoundAnswer);
   // 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
   rpc LookupRunByCommand(LookupRunByCommandRequest) returns (BoundRunEvidence);
-  // 仅项目服务通过双向认证专口按受理命令批量核对项目进展费用。无 HTTP，不授予执行或个人详情权限。
+  // 仅项目服务通过双向认证专口按受理命令批量核对进展、问答费用。无 HTTP，不授予执行或个人详情权限。
   rpc BatchProjectCharges(ProjectChargesRequest) returns (ProjectChargesReply);
   // 内网受信服务按租户与主体签发受限 AI 运行令牌
   rpc IssueAccessToken(IssueAccessTokenRequest) returns (AccessTokenReply);

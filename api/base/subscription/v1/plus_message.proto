@@ -621,6 +621,7 @@ message CreditChargeRef {
   string reservationID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   string requestDigest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
   string actorID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string actorType = 5 [(buf.validate.field).string = {in:["staff","member"]}];
 }
 message CreditChargesReply {
   repeated CreditCharge data = 1;

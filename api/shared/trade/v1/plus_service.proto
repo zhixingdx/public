@@ -181,6 +181,10 @@ service SharedTradeManagePlus {
   rpc GetShopGate(GetShopGateRequest) returns (ShopGateView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/gate/detail" body: "*"};
   }
+  // 核实旧单收尾，登记销方变更依据
+  rpc CheckShopDrain(CheckShopDrainRequest) returns (ShopDrainView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/gate/checkDrain" body: "*"};
+  }
   // 变更整店交易开关
   rpc SetShopGate(SetShopGateRequest) returns (ShopGateView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/gate/set" body: "*"};

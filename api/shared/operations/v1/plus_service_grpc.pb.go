@@ -43,6 +43,8 @@ const (
 	SharedOperationsManagePlus_AssignEvaluators_FullMethodName              = "/api.shared.operations.SharedOperationsManagePlus/AssignEvaluators"
 	SharedOperationsManagePlus_ListEvaluationBindings_FullMethodName        = "/api.shared.operations.SharedOperationsManagePlus/ListEvaluationBindings"
 	SharedOperationsManagePlus_PreviewEvaluationBinding_FullMethodName      = "/api.shared.operations.SharedOperationsManagePlus/PreviewEvaluationBinding"
+	SharedOperationsManagePlus_PreviewAIReview_FullMethodName               = "/api.shared.operations.SharedOperationsManagePlus/PreviewAIReview"
+	SharedOperationsManagePlus_ReadEvaluationEffects_FullMethodName         = "/api.shared.operations.SharedOperationsManagePlus/ReadEvaluationEffects"
 	SharedOperationsManagePlus_EvaluateWithAI_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/EvaluateWithAI"
 	SharedOperationsManagePlus_ConfirmResult_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/ConfirmResult"
 	SharedOperationsManagePlus_PublishResult_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/PublishResult"
@@ -108,8 +110,12 @@ type SharedOperationsManagePlusClient interface {
 	ListEvaluationBindings(ctx context.Context, in *ListEvaluationBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error)
 	// 预检活动将固定的评审目标。
 	PreviewEvaluationBinding(ctx context.Context, in *PreviewEvaluationBindingRequest, opts ...grpc.CallOption) (*EvaluationBinding, error)
+	// 查看裁剪后的待送模作品，未核准的内容不得派发。
+	PreviewAIReview(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ReviewSource, error)
+	// 读取本单位活动已发布作品的智能评审效果。
+	ReadEvaluationEffects(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ScoreEffects, error)
 	// 执行作品的智能体辅助评分
-	EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*EvaluationView, error)
+	EvaluateWithAI(ctx context.Context, in *ReviewRequest, opts ...grpc.CallOption) (*EvaluationView, error)
 	// 确认最终分数和评定结果
 	ConfirmResult(ctx context.Context, in *ResultRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
 	// 发布已确认的作品结果
@@ -364,7 +370,27 @@ func (c *sharedOperationsManagePlusClient) PreviewEvaluationBinding(ctx context.
 	return out, nil
 }
 
-func (c *sharedOperationsManagePlusClient) EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*EvaluationView, error) {
+func (c *sharedOperationsManagePlusClient) PreviewAIReview(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ReviewSource, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewSource)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_PreviewAIReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ReadEvaluationEffects(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ScoreEffects, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ScoreEffects)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReadEvaluationEffects_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) EvaluateWithAI(ctx context.Context, in *ReviewRequest, opts ...grpc.CallOption) (*EvaluationView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvaluationView)
 	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_EvaluateWithAI_FullMethodName, in, out, cOpts...)
@@ -544,8 +570,12 @@ type SharedOperationsManagePlusServer interface {
 	ListEvaluationBindings(context.Context, *ListEvaluationBindingsRequest) (*BindingChoices, error)
 	// 预检活动将固定的评审目标。
 	PreviewEvaluationBinding(context.Context, *PreviewEvaluationBindingRequest) (*EvaluationBinding, error)
+	// 查看裁剪后的待送模作品，未核准的内容不得派发。
+	PreviewAIReview(context.Context, *ResourceKey) (*ReviewSource, error)
+	// 读取本单位活动已发布作品的智能评审效果。
+	ReadEvaluationEffects(context.Context, *ResourceKey) (*ScoreEffects, error)
 	// 执行作品的智能体辅助评分
-	EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error)
+	EvaluateWithAI(context.Context, *ReviewRequest) (*EvaluationView, error)
 	// 确认最终分数和评定结果
 	ConfirmResult(context.Context, *ResultRequest) (*ActionReceipt, error)
 	// 发布已确认的作品结果
@@ -646,7 +676,13 @@ func (UnimplementedSharedOperationsManagePlusServer) ListEvaluationBindings(cont
 func (UnimplementedSharedOperationsManagePlusServer) PreviewEvaluationBinding(context.Context, *PreviewEvaluationBindingRequest) (*EvaluationBinding, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewEvaluationBinding not implemented")
 }
-func (UnimplementedSharedOperationsManagePlusServer) EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error) {
+func (UnimplementedSharedOperationsManagePlusServer) PreviewAIReview(context.Context, *ResourceKey) (*ReviewSource, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewAIReview not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ReadEvaluationEffects(context.Context, *ResourceKey) (*ScoreEffects, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadEvaluationEffects not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) EvaluateWithAI(context.Context, *ReviewRequest) (*EvaluationView, error) {
 	return nil, status.Error(codes.Unimplemented, "method EvaluateWithAI not implemented")
 }
 func (UnimplementedSharedOperationsManagePlusServer) ConfirmResult(context.Context, *ResultRequest) (*ActionReceipt, error) {
@@ -1103,8 +1139,44 @@ func _SharedOperationsManagePlus_PreviewEvaluationBinding_Handler(srv interface{
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedOperationsManagePlus_EvaluateWithAI_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SharedOperationsManagePlus_PreviewAIReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).PreviewAIReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_PreviewAIReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).PreviewAIReview(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ReadEvaluationEffects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ReadEvaluationEffects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ReadEvaluationEffects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ReadEvaluationEffects(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_EvaluateWithAI_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1116,7 +1188,7 @@ func _SharedOperationsManagePlus_EvaluateWithAI_Handler(srv interface{}, ctx con
 		FullMethod: SharedOperationsManagePlus_EvaluateWithAI_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsManagePlusServer).EvaluateWithAI(ctx, req.(*ResourceKey))
+		return srv.(SharedOperationsManagePlusServer).EvaluateWithAI(ctx, req.(*ReviewRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1431,6 +1503,14 @@ var SharedOperationsManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PreviewEvaluationBinding",
 			Handler:    _SharedOperationsManagePlus_PreviewEvaluationBinding_Handler,
+		},
+		{
+			MethodName: "PreviewAIReview",
+			Handler:    _SharedOperationsManagePlus_PreviewAIReview_Handler,
+		},
+		{
+			MethodName: "ReadEvaluationEffects",
+			Handler:    _SharedOperationsManagePlus_ReadEvaluationEffects_Handler,
 		},
 		{
 			MethodName: "EvaluateWithAI",

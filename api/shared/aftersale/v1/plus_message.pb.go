@@ -1793,7 +1793,9 @@ type ResolutionView struct {
 	ExpensePaid       int64                  `protobuf:"varint,25,opt,name=expensePaid,proto3" json:"expensePaid,omitempty"`
 	ExpenseStatus     string                 `protobuf:"bytes,26,opt,name=expenseStatus,proto3" json:"expenseStatus,omitempty"`
 	// 仅销售侧。原路退款与商户另付按该处置编号核对，不使用整张售后单号。
-	DecisionID    string `protobuf:"bytes,27,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	DecisionID string `protobuf:"bytes,27,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	// 商户独立承担已出未交的短损。库存仍以原仓记录为准。
+	MerchantLoss  bool `protobuf:"varint,28,opt,name=merchantLoss,proto3" json:"merchantLoss,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2017,6 +2019,13 @@ func (x *ResolutionView) GetDecisionID() string {
 	return ""
 }
 
+func (x *ResolutionView) GetMerchantLoss() bool {
+	if x != nil {
+		return x.MerchantLoss
+	}
+	return false
+}
+
 var File_shared_aftersale_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
@@ -2199,7 +2208,7 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\trouteKind\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x10R\trouteKind\x12/\n" +
 	"\vrouteAmount\x18\f \x01(\x03B\r\xbaH\n" +
 	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\vrouteAmount\x125\n" +
-	"\bpayeeRef\x18\r \x01(\tB\x19\xbaH\x16r\x14(?2\x10^[a-zA-Z0-9_-]*$R\bpayeeRef\"\xdc\a\n" +
+	"\bpayeeRef\x18\r \x01(\tB\x19\xbaH\x16r\x14(?2\x10^[a-zA-Z0-9_-]*$R\bpayeeRef\"\x80\b\n" +
 	"\x0eResolutionView\x12\"\n" +
 	"\fresolutionID\x18\x01 \x01(\tR\fresolutionID\x12\"\n" +
 	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x126\n" +
@@ -2230,7 +2239,8 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\rexpenseStatus\x18\x1a \x01(\tR\rexpenseStatus\x12\x1e\n" +
 	"\n" +
 	"decisionID\x18\x1b \x01(\tR\n" +
-	"decisionIDBW\n" +
+	"decisionID\x12\"\n" +
+	"\fmerchantLoss\x18\x1c \x01(\bR\fmerchantLossBW\n" +
 	"\x14api.shared.aftersaleP\x01Z=github.com/zhixingdx/public/api/shared/aftersale/v1;aftersaleb\x06proto3"
 
 var (

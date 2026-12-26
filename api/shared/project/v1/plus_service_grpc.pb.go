@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedProjectManagePlus_GetAgentRunOutcome_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/GetAgentRunOutcome"
+	SharedProjectManagePlus_ReadProjectTrial_FullMethodName           = "/api.shared.project.SharedProjectManagePlus/ReadProjectTrial"
 	SharedProjectManagePlus_ListMyProjects_FullMethodName             = "/api.shared.project.SharedProjectManagePlus/ListMyProjects"
 	SharedProjectManagePlus_ListInvitations_FullMethodName            = "/api.shared.project.SharedProjectManagePlus/ListInvitations"
 	SharedProjectManagePlus_ListPublishedReleases_FullMethodName      = "/api.shared.project.SharedProjectManagePlus/ListPublishedReleases"
@@ -109,6 +110,8 @@ const (
 type SharedProjectManagePlusClient interface {
 	// 仅经双向认证的内部 gRPC 向 shared-ai 提供当前受权的处置状态。
 	GetAgentRunOutcome(ctx context.Context, in *GetAgentRunOutcomeRequest, opts ...grpc.CallOption) (*AgentRunOutcome, error)
+	// 仅经双向认证的内部 gRPC 按预登记范围复核本人问答权限。没有外部 HTTP 映射。
+	ReadProjectTrial(ctx context.Context, in *ReadProjectTrialRequest, opts ...grpc.CallOption) (*ReadProjectTrialReply, error)
 	// [免权限] 查询我加入的项目
 	ListMyProjects(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ProjectList, error)
 	// [免权限] 查询我的邀请与申请
@@ -285,6 +288,16 @@ func (c *sharedProjectManagePlusClient) GetAgentRunOutcome(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AgentRunOutcome)
 	err := c.cc.Invoke(ctx, SharedProjectManagePlus_GetAgentRunOutcome_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedProjectManagePlusClient) ReadProjectTrial(ctx context.Context, in *ReadProjectTrialRequest, opts ...grpc.CallOption) (*ReadProjectTrialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadProjectTrialReply)
+	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ReadProjectTrial_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1107,6 +1120,8 @@ func (c *sharedProjectManagePlusClient) SubmitAnswerFeedback(ctx context.Context
 type SharedProjectManagePlusServer interface {
 	// 仅经双向认证的内部 gRPC 向 shared-ai 提供当前受权的处置状态。
 	GetAgentRunOutcome(context.Context, *GetAgentRunOutcomeRequest) (*AgentRunOutcome, error)
+	// 仅经双向认证的内部 gRPC 按预登记范围复核本人问答权限。没有外部 HTTP 映射。
+	ReadProjectTrial(context.Context, *ReadProjectTrialRequest) (*ReadProjectTrialReply, error)
 	// [免权限] 查询我加入的项目
 	ListMyProjects(context.Context, *ProjectQuery) (*ProjectList, error)
 	// [免权限] 查询我的邀请与申请
@@ -1281,6 +1296,9 @@ type UnimplementedSharedProjectManagePlusServer struct{}
 
 func (UnimplementedSharedProjectManagePlusServer) GetAgentRunOutcome(context.Context, *GetAgentRunOutcomeRequest) (*AgentRunOutcome, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAgentRunOutcome not implemented")
+}
+func (UnimplementedSharedProjectManagePlusServer) ReadProjectTrial(context.Context, *ReadProjectTrialRequest) (*ReadProjectTrialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadProjectTrial not implemented")
 }
 func (UnimplementedSharedProjectManagePlusServer) ListMyProjects(context.Context, *ProjectQuery) (*ProjectList, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyProjects not implemented")
@@ -1561,6 +1579,24 @@ func _SharedProjectManagePlus_GetAgentRunOutcome_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedProjectManagePlusServer).GetAgentRunOutcome(ctx, req.(*GetAgentRunOutcomeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedProjectManagePlus_ReadProjectTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadProjectTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedProjectManagePlusServer).ReadProjectTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedProjectManagePlus_ReadProjectTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedProjectManagePlusServer).ReadProjectTrial(ctx, req.(*ReadProjectTrialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3033,6 +3069,10 @@ var SharedProjectManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAgentRunOutcome",
 			Handler:    _SharedProjectManagePlus_GetAgentRunOutcome_Handler,
+		},
+		{
+			MethodName: "ReadProjectTrial",
+			Handler:    _SharedProjectManagePlus_ReadProjectTrial_Handler,
 		},
 		{
 			MethodName: "ListMyProjects",

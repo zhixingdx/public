@@ -99,7 +99,7 @@ type BaseModelPortalPlusClient interface {
 	StreamGenerate(ctx context.Context, in *GenerateRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GenerateEvent], error)
 	// 回查执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	GetCall(ctx context.Context, in *CallKey, opts ...grpc.CallOption) (*Receipt, error)
-	// 按正式项目进展原单复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
+	// 按正式项目进展或问答的全部模型步骤复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
 	ProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error)
 	// 申请取消执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	CancelCall(ctx context.Context, in *CallKey, opts ...grpc.CallOption) (*Receipt, error)
@@ -434,7 +434,7 @@ type BaseModelPortalPlusServer interface {
 	StreamGenerate(*GenerateRequest, grpc.ServerStreamingServer[GenerateEvent]) error
 	// 回查执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	GetCall(context.Context, *CallKey) (*Receipt, error)
-	// 按正式项目进展原单复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
+	// 按正式项目进展或问答的全部模型步骤复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
 	ProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error)
 	// 申请取消执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	CancelCall(context.Context, *CallKey) (*Receipt, error)

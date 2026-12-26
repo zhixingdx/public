@@ -5107,6 +5107,7 @@ type CreditChargeRef struct {
 	ReservationID string                 `protobuf:"bytes,2,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
 	RequestDigest string                 `protobuf:"bytes,3,opt,name=requestDigest,proto3" json:"requestDigest,omitempty"`
 	ActorID       string                 `protobuf:"bytes,4,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	ActorType     string                 `protobuf:"bytes,5,opt,name=actorType,proto3" json:"actorType,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5165,6 +5166,13 @@ func (x *CreditChargeRef) GetRequestDigest() string {
 func (x *CreditChargeRef) GetActorID() string {
 	if x != nil {
 		return x.ActorID
+	}
+	return ""
+}
+
+func (x *CreditChargeRef) GetActorType() string {
+	if x != nil {
+		return x.ActorType
 	}
 	return ""
 }
@@ -6173,12 +6181,13 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aproject\x123\n" +
 	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12F\n" +
 	"\x04data\x18\x03 \x03(\v2&.api.base.subscription.CreditChargeRefB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xc7\x01\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xfb\x01\n" +
 	"\x0fCreditChargeRef\x12!\n" +
 	"\x06callID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x06callID\x12/\n" +
 	"\rreservationID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\rreservationID\x12;\n" +
 	"\rrequestDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\rrequestDigest\x12#\n" +
-	"\aactorID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aactorID\"M\n" +
+	"\aactorID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aactorID\x122\n" +
+	"\tactorType\x18\x05 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\tactorType\"M\n" +
 	"\x12CreditChargesReply\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.base.subscription.CreditChargeR\x04data\"\xee\x01\n" +
 	"\fCreditCharge\x12\x16\n" +

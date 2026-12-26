@@ -2579,6 +2579,184 @@ func (x *AnswerFeedback) GetReplayed() bool {
 	return false
 }
 
+// key 仅用于匹配服务端预登记的试跑，不接受模型提供的项目号、资料号或检索条件。
+type ReadProjectTrialRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	TenantID        string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm           string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	StaffID         string                 `protobuf:"bytes,3,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Key             string                 `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
+	RecipientDigest string                 `protobuf:"bytes,5,opt,name=recipientDigest,proto3" json:"recipientDigest,omitempty"`
+	Question        string                 `protobuf:"bytes,6,opt,name=question,proto3" json:"question,omitempty"`
+	Path            string                 `protobuf:"bytes,7,opt,name=path,proto3" json:"path,omitempty"`
+	Read            bool                   `protobuf:"varint,8,opt,name=read,proto3" json:"read,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ReadProjectTrialRequest) Reset() {
+	*x = ReadProjectTrialRequest{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadProjectTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadProjectTrialRequest) ProtoMessage() {}
+
+func (x *ReadProjectTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadProjectTrialRequest.ProtoReflect.Descriptor instead.
+func (*ReadProjectTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ReadProjectTrialRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetRecipientDigest() string {
+	if x != nil {
+		return x.RecipientDigest
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialRequest) GetRead() bool {
+	if x != nil {
+		return x.Read
+	}
+	return false
+}
+
+type ReadProjectTrialReply struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Digest    string                 `protobuf:"bytes,1,opt,name=digest,proto3" json:"digest,omitempty"`
+	Objects   int32                  `protobuf:"varint,2,opt,name=objects,proto3" json:"objects,omitempty"`
+	Bytes     int32                  `protobuf:"varint,3,opt,name=bytes,proto3" json:"bytes,omitempty"`
+	ExpiresAt int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	// 只有实际取数时才提供通过权限检查的项目问答规范输入。预检不返回任何资料正文。
+	Input         string `protobuf:"bytes,5,opt,name=input,proto3" json:"input,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadProjectTrialReply) Reset() {
+	*x = ReadProjectTrialReply{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadProjectTrialReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadProjectTrialReply) ProtoMessage() {}
+
+func (x *ReadProjectTrialReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadProjectTrialReply.ProtoReflect.Descriptor instead.
+func (*ReadProjectTrialReply) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ReadProjectTrialReply) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *ReadProjectTrialReply) GetObjects() int32 {
+	if x != nil {
+		return x.Objects
+	}
+	return 0
+}
+
+func (x *ReadProjectTrialReply) GetBytes() int32 {
+	if x != nil {
+		return x.Bytes
+	}
+	return 0
+}
+
+func (x *ReadProjectTrialReply) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *ReadProjectTrialReply) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
 // 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。
 type GetAgentRunOutcomeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2597,7 +2775,7 @@ type GetAgentRunOutcomeRequest struct {
 
 func (x *GetAgentRunOutcomeRequest) Reset() {
 	*x = GetAgentRunOutcomeRequest{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2609,7 +2787,7 @@ func (x *GetAgentRunOutcomeRequest) String() string {
 func (*GetAgentRunOutcomeRequest) ProtoMessage() {}
 
 func (x *GetAgentRunOutcomeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2622,7 +2800,7 @@ func (x *GetAgentRunOutcomeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentRunOutcomeRequest.ProtoReflect.Descriptor instead.
 func (*GetAgentRunOutcomeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetAgentRunOutcomeRequest) GetTenantID() string {
@@ -2702,7 +2880,7 @@ type AgentRunOutcome struct {
 
 func (x *AgentRunOutcome) Reset() {
 	*x = AgentRunOutcome{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2714,7 +2892,7 @@ func (x *AgentRunOutcome) String() string {
 func (*AgentRunOutcome) ProtoMessage() {}
 
 func (x *AgentRunOutcome) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2727,7 +2905,7 @@ func (x *AgentRunOutcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRunOutcome.ProtoReflect.Descriptor instead.
 func (*AgentRunOutcome) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AgentRunOutcome) GetProjectRunID() string {
@@ -2782,7 +2960,7 @@ type ProgressEffectsRequest struct {
 
 func (x *ProgressEffectsRequest) Reset() {
 	*x = ProgressEffectsRequest{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2794,7 +2972,7 @@ func (x *ProgressEffectsRequest) String() string {
 func (*ProgressEffectsRequest) ProtoMessage() {}
 
 func (x *ProgressEffectsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2807,7 +2985,7 @@ func (x *ProgressEffectsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProgressEffectsRequest.ProtoReflect.Descriptor instead.
 func (*ProgressEffectsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ProgressEffectsRequest) GetDay() string {
@@ -2831,7 +3009,7 @@ type ProgressEffects struct {
 
 func (x *ProgressEffects) Reset() {
 	*x = ProgressEffects{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2843,7 +3021,7 @@ func (x *ProgressEffects) String() string {
 func (*ProgressEffects) ProtoMessage() {}
 
 func (x *ProgressEffects) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2856,7 +3034,7 @@ func (x *ProgressEffects) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProgressEffects.ProtoReflect.Descriptor instead.
 func (*ProgressEffects) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ProgressEffects) GetDay() string {
@@ -2919,7 +3097,7 @@ type ProgressGroup struct {
 
 func (x *ProgressGroup) Reset() {
 	*x = ProgressGroup{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2931,7 +3109,7 @@ func (x *ProgressGroup) String() string {
 func (*ProgressGroup) ProtoMessage() {}
 
 func (x *ProgressGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2944,7 +3122,7 @@ func (x *ProgressGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProgressGroup.ProtoReflect.Descriptor instead.
 func (*ProgressGroup) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ProgressGroup) GetBindingVersionID() string {
@@ -3079,7 +3257,7 @@ type AnswerEffects struct {
 
 func (x *AnswerEffects) Reset() {
 	*x = AnswerEffects{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[24]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3091,7 +3269,7 @@ func (x *AnswerEffects) String() string {
 func (*AnswerEffects) ProtoMessage() {}
 
 func (x *AnswerEffects) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[24]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3104,7 +3282,7 @@ func (x *AnswerEffects) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerEffects.ProtoReflect.Descriptor instead.
 func (*AnswerEffects) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AnswerEffects) GetDay() string {
@@ -3171,7 +3349,7 @@ type AnswerGroup struct {
 
 func (x *AnswerGroup) Reset() {
 	*x = AnswerGroup{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[25]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3183,7 +3361,7 @@ func (x *AnswerGroup) String() string {
 func (*AnswerGroup) ProtoMessage() {}
 
 func (x *AnswerGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[25]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3196,7 +3374,7 @@ func (x *AnswerGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerGroup.ProtoReflect.Descriptor instead.
 func (*AnswerGroup) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AnswerGroup) GetAudience() string {
@@ -3341,10 +3519,11 @@ func (x *AnswerGroup) GetCosts() *ProgressCosts {
 
 type ProgressCosts struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 仅完整结算、获准零价、自配免点、拒绝预占、释放或平台承担记为已核实。
+	// 每笔原单只计一次，未知优先于未决，所有步骤均核实才记为已核实。
 	Verified int32 `protobuf:"varint,1,opt,name=verified,proto3" json:"verified,omitempty"`
 	Unknown  int32 `protobuf:"varint,2,opt,name=unknown,proto3" json:"unknown,omitempty"`
 	Pending  int32 `protobuf:"varint,3,opt,name=pending,proto3" json:"pending,omitempty"`
+	// 以下各类计实际模型步骤数。多步原单可以对应多次独立结算。
 	External int32 `protobuf:"varint,4,opt,name=external,proto3" json:"external,omitempty"`
 	Free     int32 `protobuf:"varint,5,opt,name=free,proto3" json:"free,omitempty"`
 	Released int32 `protobuf:"varint,6,opt,name=released,proto3" json:"released,omitempty"`
@@ -3358,13 +3537,20 @@ type ProgressCosts struct {
 	PendingMicros  *int64 `protobuf:"varint,11,opt,name=pendingMicros,proto3,oneof" json:"pendingMicros,omitempty"`
 	FirstCheckedAt int64  `protobuf:"varint,12,opt,name=firstCheckedAt,proto3" json:"firstCheckedAt,omitempty"`
 	LastCheckedAt  int64  `protobuf:"varint,13,opt,name=lastCheckedAt,proto3" json:"lastCheckedAt,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 仅统计可还原完整链路的实际模型步骤。四个步骤字段与原单笔数分开。
+	Steps         int32 `protobuf:"varint,14,opt,name=steps,proto3" json:"steps,omitempty"`
+	VerifiedSteps int32 `protobuf:"varint,15,opt,name=verifiedSteps,proto3" json:"verifiedSteps,omitempty"`
+	PendingSteps  int32 `protobuf:"varint,16,opt,name=pendingSteps,proto3" json:"pendingSteps,omitempty"`
+	UnknownSteps  int32 `protobuf:"varint,17,opt,name=unknownSteps,proto3" json:"unknownSteps,omitempty"`
+	// 未能还原完整步骤的原单数，计入 unknown，不据此推测实际步数。
+	Unlinked      int32 `protobuf:"varint,18,opt,name=unlinked,proto3" json:"unlinked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ProgressCosts) Reset() {
 	*x = ProgressCosts{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[26]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3376,7 +3562,7 @@ func (x *ProgressCosts) String() string {
 func (*ProgressCosts) ProtoMessage() {}
 
 func (x *ProgressCosts) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[26]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3389,7 +3575,7 @@ func (x *ProgressCosts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProgressCosts.ProtoReflect.Descriptor instead.
 func (*ProgressCosts) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ProgressCosts) GetVerified() int32 {
@@ -3479,6 +3665,41 @@ func (x *ProgressCosts) GetFirstCheckedAt() int64 {
 func (x *ProgressCosts) GetLastCheckedAt() int64 {
 	if x != nil {
 		return x.LastCheckedAt
+	}
+	return 0
+}
+
+func (x *ProgressCosts) GetSteps() int32 {
+	if x != nil {
+		return x.Steps
+	}
+	return 0
+}
+
+func (x *ProgressCosts) GetVerifiedSteps() int32 {
+	if x != nil {
+		return x.VerifiedSteps
+	}
+	return 0
+}
+
+func (x *ProgressCosts) GetPendingSteps() int32 {
+	if x != nil {
+		return x.PendingSteps
+	}
+	return 0
+}
+
+func (x *ProgressCosts) GetUnknownSteps() int32 {
+	if x != nil {
+		return x.UnknownSteps
+	}
+	return 0
+}
+
+func (x *ProgressCosts) GetUnlinked() int32 {
+	if x != nil {
+		return x.Unlinked
 	}
 	return 0
 }
@@ -3780,7 +4001,23 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"resolution\x18\x02 \x01(\tR\n" +
 	"resolution\x12\x1a\n" +
-	"\breplayed\x18\x03 \x01(\bR\breplayed\"\xc4\x03\n" +
+	"\breplayed\x18\x03 \x01(\bR\breplayed\"\xfd\x02\n" +
+	"\x17ReadProjectTrialRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x1f\n" +
+	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x126\n" +
+	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x12.\n" +
+	"\x03key\x18\x04 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,32}$R\x03key\x12?\n" +
+	"\x0frecipientDigest\x18\x05 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x0frecipientDigest\x12&\n" +
+	"\bquestion\x18\x06 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xc0>R\bquestion\x125\n" +
+	"\x04path\x18\a \x01(\tB!\xbaH\x1er\x1cR\x06manualR\rdeterministicR\x03adkR\x04path\x12\x12\n" +
+	"\x04read\x18\b \x01(\bR\x04read\"\x93\x01\n" +
+	"\x15ReadProjectTrialReply\x12\x16\n" +
+	"\x06digest\x18\x01 \x01(\tR\x06digest\x12\x18\n" +
+	"\aobjects\x18\x02 \x01(\x05R\aobjects\x12\x14\n" +
+	"\x05bytes\x18\x03 \x01(\x05R\x05bytes\x12\x1c\n" +
+	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\x12\x14\n" +
+	"\x05input\x18\x05 \x01(\tR\x05input\"\xc4\x03\n" +
 	"\x19GetAgentRunOutcomeRequest\x12%\n" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x1f\n" +
 	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x12E\n" +
@@ -3865,7 +4102,7 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\x14authorizationChanged\x18\x11 \x01(\x05R\x14authorizationChanged\x12&\n" +
 	"\x0ebindingChanged\x18\x12 \x01(\x05R\x0ebindingChanged\x12$\n" +
 	"\rinvalidOutput\x18\x13 \x01(\x05R\rinvalidOutput\x127\n" +
-	"\x05costs\x18\x14 \x01(\v2!.api.shared.project.ProgressCostsR\x05costs\"\xe9\x03\n" +
+	"\x05costs\x18\x14 \x01(\v2!.api.shared.project.ProgressCostsR\x05costs\"\x89\x05\n" +
 	"\rProgressCosts\x12\x1a\n" +
 	"\bverified\x18\x01 \x01(\x05R\bverified\x12\x18\n" +
 	"\aunknown\x18\x02 \x01(\x05R\aunknown\x12\x18\n" +
@@ -3880,7 +4117,12 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\x03H\x01R\x0ereversedMicros\x88\x01\x01\x12)\n" +
 	"\rpendingMicros\x18\v \x01(\x03H\x02R\rpendingMicros\x88\x01\x01\x12&\n" +
 	"\x0efirstCheckedAt\x18\f \x01(\x03R\x0efirstCheckedAt\x12$\n" +
-	"\rlastCheckedAt\x18\r \x01(\x03R\rlastCheckedAtB\x10\n" +
+	"\rlastCheckedAt\x18\r \x01(\x03R\rlastCheckedAt\x12\x14\n" +
+	"\x05steps\x18\x0e \x01(\x05R\x05steps\x12$\n" +
+	"\rverifiedSteps\x18\x0f \x01(\x05R\rverifiedSteps\x12\"\n" +
+	"\fpendingSteps\x18\x10 \x01(\x05R\fpendingSteps\x12\"\n" +
+	"\funknownSteps\x18\x11 \x01(\x05R\funknownSteps\x12\x1a\n" +
+	"\bunlinked\x18\x12 \x01(\x05R\bunlinkedB\x10\n" +
 	"\x0e_chargedMicrosB\x11\n" +
 	"\x0f_reversedMicrosB\x10\n" +
 	"\x0e_pendingMicrosBQ\n" +
@@ -3898,7 +4140,7 @@ func file_shared_project_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_project_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_shared_project_v1_plus_message_proto_goTypes = []any{
 	(*Account)(nil),                      // 0: api.shared.project.Account
 	(*ProjectQuery)(nil),                 // 1: api.shared.project.ProjectQuery
@@ -3919,15 +4161,17 @@ var file_shared_project_v1_plus_message_proto_goTypes = []any{
 	(*Suggestion)(nil),                   // 16: api.shared.project.Suggestion
 	(*AnswerFeedbackRequest)(nil),        // 17: api.shared.project.AnswerFeedbackRequest
 	(*AnswerFeedback)(nil),               // 18: api.shared.project.AnswerFeedback
-	(*GetAgentRunOutcomeRequest)(nil),    // 19: api.shared.project.GetAgentRunOutcomeRequest
-	(*AgentRunOutcome)(nil),              // 20: api.shared.project.AgentRunOutcome
-	(*ProgressEffectsRequest)(nil),       // 21: api.shared.project.ProgressEffectsRequest
-	(*ProgressEffects)(nil),              // 22: api.shared.project.ProgressEffects
-	(*ProgressGroup)(nil),                // 23: api.shared.project.ProgressGroup
-	(*AnswerEffects)(nil),                // 24: api.shared.project.AnswerEffects
-	(*AnswerGroup)(nil),                  // 25: api.shared.project.AnswerGroup
-	(*ProgressCosts)(nil),                // 26: api.shared.project.ProgressCosts
-	nil,                                  // 27: api.shared.project.FileTicket.HeadersEntry
+	(*ReadProjectTrialRequest)(nil),      // 19: api.shared.project.ReadProjectTrialRequest
+	(*ReadProjectTrialReply)(nil),        // 20: api.shared.project.ReadProjectTrialReply
+	(*GetAgentRunOutcomeRequest)(nil),    // 21: api.shared.project.GetAgentRunOutcomeRequest
+	(*AgentRunOutcome)(nil),              // 22: api.shared.project.AgentRunOutcome
+	(*ProgressEffectsRequest)(nil),       // 23: api.shared.project.ProgressEffectsRequest
+	(*ProgressEffects)(nil),              // 24: api.shared.project.ProgressEffects
+	(*ProgressGroup)(nil),                // 25: api.shared.project.ProgressGroup
+	(*AnswerEffects)(nil),                // 26: api.shared.project.AnswerEffects
+	(*AnswerGroup)(nil),                  // 27: api.shared.project.AnswerGroup
+	(*ProgressCosts)(nil),                // 28: api.shared.project.ProgressCosts
+	nil,                                  // 29: api.shared.project.FileTicket.HeadersEntry
 }
 var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
 	3,  // 0: api.shared.project.BindingChoices.data:type_name -> api.shared.project.BindingChoice
@@ -3960,13 +4204,13 @@ var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
 	10, // 27: api.shared.project.ProjectView.deliveries:type_name -> api.shared.project.ProjectItem
 	11, // 28: api.shared.project.ProjectList.data:type_name -> api.shared.project.ProjectView
 	10, // 29: api.shared.project.ProjectList.items:type_name -> api.shared.project.ProjectItem
-	27, // 30: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
+	29, // 30: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
 	10, // 31: api.shared.project.CommentList.data:type_name -> api.shared.project.ProjectItem
 	10, // 32: api.shared.project.Suggestion.data:type_name -> api.shared.project.ProjectItem
-	23, // 33: api.shared.project.ProgressEffects.groups:type_name -> api.shared.project.ProgressGroup
-	26, // 34: api.shared.project.ProgressGroup.costs:type_name -> api.shared.project.ProgressCosts
-	25, // 35: api.shared.project.AnswerEffects.groups:type_name -> api.shared.project.AnswerGroup
-	26, // 36: api.shared.project.AnswerGroup.costs:type_name -> api.shared.project.ProgressCosts
+	25, // 33: api.shared.project.ProgressEffects.groups:type_name -> api.shared.project.ProgressGroup
+	28, // 34: api.shared.project.ProgressGroup.costs:type_name -> api.shared.project.ProgressCosts
+	27, // 35: api.shared.project.AnswerEffects.groups:type_name -> api.shared.project.AnswerGroup
+	28, // 36: api.shared.project.AnswerGroup.costs:type_name -> api.shared.project.ProgressCosts
 	37, // [37:37] is the sub-list for method output_type
 	37, // [37:37] is the sub-list for method input_type
 	37, // [37:37] is the sub-list for extension type_name
@@ -3979,14 +4223,14 @@ func file_shared_project_v1_plus_message_proto_init() {
 	if File_shared_project_v1_plus_message_proto != nil {
 		return
 	}
-	file_shared_project_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
+	file_shared_project_v1_plus_message_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_project_v1_plus_message_proto_rawDesc), len(file_shared_project_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

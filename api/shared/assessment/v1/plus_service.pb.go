@@ -25,7 +25,7 @@ var File_shared_assessment_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_assessment_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"'shared/assessment/v1/plus_service.proto\x12\x15api.shared.assessment\x1a\x1cgoogle/api/annotations.proto\x1a'shared/assessment/v1/plus_message.proto2\xbam\n" +
+	"'shared/assessment/v1/plus_service.proto\x12\x15api.shared.assessment\x1a\x1cgoogle/api/annotations.proto\x1a'shared/assessment/v1/plus_message.proto2\xdcn\n" +
 	"\x1aSharedAssessmentManagePlus\x12\x8d\x01\n" +
 	"\n" +
 	"CreateBank\x12(.api.shared.assessment.CreateBankRequest\x1a\x1f.api.shared.assessment.BankView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/assessment/manage/bank/create\x12\x89\x01\n" +
@@ -117,7 +117,8 @@ const file_shared_assessment_v1_plus_service_proto_rawDesc = "" +
 	"\x11ListGradingAgents\x12\".api.shared.assessment.AgentFilter\x1a'.api.shared.assessment.GraderOptionPage\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/assessment/manage/grading/agent/list\x12\xa2\x01\n" +
 	"\x12PreviewGradingPlan\x12).api.shared.assessment.PlanPreviewRequest\x1a\".api.shared.assessment.PlanPreview\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/assessment/manage/grading/plan/preview\x12\x8f\x01\n" +
 	"\x0eGetGradingPlan\x12\x1e.api.shared.assessment.PlanKey\x1a\x1f.api.shared.assessment.PlanView\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/assessment/manage/grading/plan/detail\x12\x97\x01\n" +
-	"\x0fListAIGradeRuns\x12 .api.shared.assessment.RunFilter\x1a%.api.shared.assessment.RunSummaryPage\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/assessment/manage/grading/aiRun/listBZ\n" +
+	"\x0fListAIGradeRuns\x12 .api.shared.assessment.RunFilter\x1a%.api.shared.assessment.RunSummaryPage\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/assessment/manage/grading/aiRun/list\x12\x9f\x01\n" +
+	"\x12ReadGradingEffects\x12$.api.shared.assessment.AssignmentKey\x1a#.api.shared.assessment.ScoreEffects\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/assessment/manage/grading/aiRun/effectsBZ\n" +
 	"\x15api.shared.assessmentP\x01Z?github.com/zhixingdx/public/api/shared/assessment/v1;assessmentb\x06proto3"
 
 var file_shared_assessment_v1_plus_service_proto_goTypes = []any{
@@ -243,6 +244,7 @@ var file_shared_assessment_v1_plus_service_proto_goTypes = []any{
 	(*PlanPreview)(nil),                // 119: api.shared.assessment.PlanPreview
 	(*PlanView)(nil),                   // 120: api.shared.assessment.PlanView
 	(*RunSummaryPage)(nil),             // 121: api.shared.assessment.RunSummaryPage
+	(*ScoreEffects)(nil),               // 122: api.shared.assessment.ScoreEffects
 }
 var file_shared_assessment_v1_plus_service_proto_depIdxs = []int32{
 	0,   // 0: api.shared.assessment.SharedAssessmentManagePlus.CreateBank:input_type -> api.shared.assessment.CreateBankRequest
@@ -334,97 +336,99 @@ var file_shared_assessment_v1_plus_service_proto_depIdxs = []int32{
 	63,  // 86: api.shared.assessment.SharedAssessmentManagePlus.PreviewGradingPlan:input_type -> api.shared.assessment.PlanPreviewRequest
 	64,  // 87: api.shared.assessment.SharedAssessmentManagePlus.GetGradingPlan:input_type -> api.shared.assessment.PlanKey
 	65,  // 88: api.shared.assessment.SharedAssessmentManagePlus.ListAIGradeRuns:input_type -> api.shared.assessment.RunFilter
-	66,  // 89: api.shared.assessment.SharedAssessmentManagePlus.CreateBank:output_type -> api.shared.assessment.BankView
-	67,  // 90: api.shared.assessment.SharedAssessmentManagePlus.ListBanks:output_type -> api.shared.assessment.BankPage
-	66,  // 91: api.shared.assessment.SharedAssessmentManagePlus.ChangeBank:output_type -> api.shared.assessment.BankView
-	68,  // 92: api.shared.assessment.SharedAssessmentManagePlus.SetBankGrant:output_type -> api.shared.assessment.AccessAck
-	69,  // 93: api.shared.assessment.SharedAssessmentManagePlus.SearchComposableQuestions:output_type -> api.shared.assessment.CatalogPage
-	70,  // 94: api.shared.assessment.SharedAssessmentManagePlus.CleanOrphanDraft:output_type -> api.shared.assessment.Ack
-	71,  // 95: api.shared.assessment.SharedAssessmentManagePlus.GetQuestionSecret:output_type -> api.shared.assessment.SecretView
-	72,  // 96: api.shared.assessment.SharedAssessmentManagePlus.DeriveQuestionDraft:output_type -> api.shared.assessment.QuestionDraftView
-	73,  // 97: api.shared.assessment.SharedAssessmentManagePlus.BuildPaperDraft:output_type -> api.shared.assessment.BuildReply
-	74,  // 98: api.shared.assessment.SharedAssessmentManagePlus.ValidatePaper:output_type -> api.shared.assessment.ValidationReply
-	72,  // 99: api.shared.assessment.SharedAssessmentManagePlus.SaveQuestionDraft:output_type -> api.shared.assessment.QuestionDraftView
-	70,  // 100: api.shared.assessment.SharedAssessmentManagePlus.DiscardQuestionDraft:output_type -> api.shared.assessment.Ack
-	75,  // 101: api.shared.assessment.SharedAssessmentManagePlus.ListQuestionVersions:output_type -> api.shared.assessment.VersionPage
-	76,  // 102: api.shared.assessment.SharedAssessmentManagePlus.GetQuestionVersion:output_type -> api.shared.assessment.QuestionVersionView
-	68,  // 103: api.shared.assessment.SharedAssessmentManagePlus.RestrictQuestion:output_type -> api.shared.assessment.AccessAck
-	69,  // 104: api.shared.assessment.SharedAssessmentManagePlus.ListManagedQuestions:output_type -> api.shared.assessment.CatalogPage
-	77,  // 105: api.shared.assessment.SharedAssessmentManagePlus.SaveRubricDraft:output_type -> api.shared.assessment.RubricDraftView
-	70,  // 106: api.shared.assessment.SharedAssessmentManagePlus.DiscardRubricDraft:output_type -> api.shared.assessment.Ack
-	75,  // 107: api.shared.assessment.SharedAssessmentManagePlus.ListRubricVersions:output_type -> api.shared.assessment.VersionPage
-	78,  // 108: api.shared.assessment.SharedAssessmentManagePlus.GetRubricVersion:output_type -> api.shared.assessment.RubricVersionView
-	68,  // 109: api.shared.assessment.SharedAssessmentManagePlus.RestrictRubric:output_type -> api.shared.assessment.AccessAck
-	69,  // 110: api.shared.assessment.SharedAssessmentManagePlus.ListManagedRubrics:output_type -> api.shared.assessment.CatalogPage
-	79,  // 111: api.shared.assessment.SharedAssessmentManagePlus.SavePaperDraft:output_type -> api.shared.assessment.PaperDraftView
-	70,  // 112: api.shared.assessment.SharedAssessmentManagePlus.DiscardPaperDraft:output_type -> api.shared.assessment.Ack
-	75,  // 113: api.shared.assessment.SharedAssessmentManagePlus.ListPaperVersions:output_type -> api.shared.assessment.VersionPage
-	80,  // 114: api.shared.assessment.SharedAssessmentManagePlus.GetPaperVersion:output_type -> api.shared.assessment.PaperVersionView
-	68,  // 115: api.shared.assessment.SharedAssessmentManagePlus.RestrictPaper:output_type -> api.shared.assessment.AccessAck
-	69,  // 116: api.shared.assessment.SharedAssessmentManagePlus.ListManagedPapers:output_type -> api.shared.assessment.CatalogPage
-	81,  // 117: api.shared.assessment.SharedAssessmentManagePlus.SubmitQuestionPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 118: api.shared.assessment.SharedAssessmentManagePlus.GetQuestionPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 119: api.shared.assessment.SharedAssessmentManagePlus.WithdrawQuestionPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 120: api.shared.assessment.SharedAssessmentManagePlus.SubmitRubricPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 121: api.shared.assessment.SharedAssessmentManagePlus.GetRubricPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 122: api.shared.assessment.SharedAssessmentManagePlus.WithdrawRubricPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 123: api.shared.assessment.SharedAssessmentManagePlus.SubmitPaperPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 124: api.shared.assessment.SharedAssessmentManagePlus.GetPaperPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 125: api.shared.assessment.SharedAssessmentManagePlus.WithdrawPaperPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 126: api.shared.assessment.SharedAssessmentManagePlus.SubmitAssignmentPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 127: api.shared.assessment.SharedAssessmentManagePlus.GetAssignmentPublication:output_type -> api.shared.assessment.PublicationReceipt
-	81,  // 128: api.shared.assessment.SharedAssessmentManagePlus.WithdrawAssignmentPublication:output_type -> api.shared.assessment.PublicationReceipt
-	82,  // 129: api.shared.assessment.SharedAssessmentManagePlus.SaveAssignment:output_type -> api.shared.assessment.AssignmentAdminView
-	83,  // 130: api.shared.assessment.SharedAssessmentManagePlus.ListManagedAssignments:output_type -> api.shared.assessment.AssignmentAdminPage
-	82,  // 131: api.shared.assessment.SharedAssessmentManagePlus.GetManagedAssignment:output_type -> api.shared.assessment.AssignmentAdminView
-	84,  // 132: api.shared.assessment.SharedAssessmentManagePlus.BeginRosterBatch:output_type -> api.shared.assessment.BatchAck
-	84,  // 133: api.shared.assessment.SharedAssessmentManagePlus.AppendRosterBatch:output_type -> api.shared.assessment.BatchAck
-	85,  // 134: api.shared.assessment.SharedAssessmentManagePlus.SealRosterBatch:output_type -> api.shared.assessment.RosterSnapshot
-	82,  // 135: api.shared.assessment.SharedAssessmentManagePlus.ChangeAssignment:output_type -> api.shared.assessment.AssignmentAdminView
-	86,  // 136: api.shared.assessment.SharedAssessmentManagePlus.AdjustCandidate:output_type -> api.shared.assessment.CandidateAck
-	87,  // 137: api.shared.assessment.SharedAssessmentManagePlus.GetRosterBatch:output_type -> api.shared.assessment.RosterPage
-	88,  // 138: api.shared.assessment.SharedAssessmentManagePlus.ListParticipants:output_type -> api.shared.assessment.ParticipantPage
-	89,  // 139: api.shared.assessment.SharedAssessmentManagePlus.GetParticipantSubmission:output_type -> api.shared.assessment.SubmissionAdminView
-	90,  // 140: api.shared.assessment.SharedAssessmentManagePlus.ListManagedResults:output_type -> api.shared.assessment.ResultAdminPage
-	91,  // 141: api.shared.assessment.SharedAssessmentManagePlus.DownloadResults:output_type -> api.shared.assessment.ExportFile
-	92,  // 142: api.shared.assessment.SharedAssessmentManagePlus.ExportResults:output_type -> api.shared.assessment.ExportReceipt
-	93,  // 143: api.shared.assessment.SharedAssessmentManagePlus.StartMyAttempt:output_type -> api.shared.assessment.AttemptView
-	93,  // 144: api.shared.assessment.SharedAssessmentManagePlus.GetMyAttempt:output_type -> api.shared.assessment.AttemptView
-	94,  // 145: api.shared.assessment.SharedAssessmentManagePlus.SaveMyAnswers:output_type -> api.shared.assessment.SaveAck
-	95,  // 146: api.shared.assessment.SharedAssessmentManagePlus.SubmitMyAttempt:output_type -> api.shared.assessment.SubmissionReceipt
-	96,  // 147: api.shared.assessment.SharedAssessmentManagePlus.ListMyAttempts:output_type -> api.shared.assessment.AttemptPage
-	95,  // 148: api.shared.assessment.SharedAssessmentManagePlus.GetMyReceipt:output_type -> api.shared.assessment.SubmissionReceipt
-	97,  // 149: api.shared.assessment.SharedAssessmentManagePlus.GetMyResult:output_type -> api.shared.assessment.ReleasedView
-	98,  // 150: api.shared.assessment.SharedAssessmentManagePlus.RequestMyReview:output_type -> api.shared.assessment.AppealView
-	98,  // 151: api.shared.assessment.SharedAssessmentManagePlus.GetMyAppeal:output_type -> api.shared.assessment.AppealView
-	99,  // 152: api.shared.assessment.SharedAssessmentManagePlus.ListMyMistakes:output_type -> api.shared.assessment.MistakePage
-	100, // 153: api.shared.assessment.SharedAssessmentManagePlus.GetMyMistake:output_type -> api.shared.assessment.MistakeView
-	70,  // 154: api.shared.assessment.SharedAssessmentManagePlus.SetMyMistakeHidden:output_type -> api.shared.assessment.Ack
-	93,  // 155: api.shared.assessment.SharedAssessmentManagePlus.StartMyPractice:output_type -> api.shared.assessment.AttemptView
-	101, // 156: api.shared.assessment.SharedAssessmentManagePlus.SignMyMedia:output_type -> api.shared.assessment.MediaTicket
-	102, // 157: api.shared.assessment.SharedAssessmentManagePlus.AssignReview:output_type -> api.shared.assessment.TaskAck
-	103, // 158: api.shared.assessment.SharedAssessmentManagePlus.ListReviewTasks:output_type -> api.shared.assessment.TaskPage
-	104, // 159: api.shared.assessment.SharedAssessmentManagePlus.GetReviewTask:output_type -> api.shared.assessment.BlindReviewView
-	105, // 160: api.shared.assessment.SharedAssessmentManagePlus.RecordDecision:output_type -> api.shared.assessment.DecisionAck
-	106, // 161: api.shared.assessment.SharedAssessmentManagePlus.FinalizeGrade:output_type -> api.shared.assessment.ResultAdminView
-	107, // 162: api.shared.assessment.SharedAssessmentManagePlus.ReleaseResults:output_type -> api.shared.assessment.ReleaseBatchReply
-	108, // 163: api.shared.assessment.SharedAssessmentManagePlus.ListAppeals:output_type -> api.shared.assessment.AppealAdminPage
-	109, // 164: api.shared.assessment.SharedAssessmentManagePlus.ResolveAppeal:output_type -> api.shared.assessment.AppealAdminView
-	110, // 165: api.shared.assessment.SharedAssessmentManagePlus.PreviewRegrade:output_type -> api.shared.assessment.ImpactView
-	111, // 166: api.shared.assessment.SharedAssessmentManagePlus.ApplyRegrade:output_type -> api.shared.assessment.RegradeAck
-	112, // 167: api.shared.assessment.SharedAssessmentManagePlus.GetRegradeProgress:output_type -> api.shared.assessment.ProgressView
-	113, // 168: api.shared.assessment.SharedAssessmentManagePlus.BindAssignment:output_type -> api.shared.assessment.SourceView
-	84,  // 169: api.shared.assessment.SharedAssessmentManagePlus.SyncEligibility:output_type -> api.shared.assessment.BatchAck
-	114, // 170: api.shared.assessment.SharedAssessmentManagePlus.GetEffectiveResult:output_type -> api.shared.assessment.EffectiveView
-	115, // 171: api.shared.assessment.SharedAssessmentManagePlus.ListResultChanges:output_type -> api.shared.assessment.ResultChangePage
-	116, // 172: api.shared.assessment.SharedAssessmentManagePlus.CheckEligibility:output_type -> api.shared.assessment.EligibilityReply
-	117, // 173: api.shared.assessment.SharedAssessmentManagePlus.ResultChanged:output_type -> api.shared.assessment.DeliveryAck
-	118, // 174: api.shared.assessment.SharedAssessmentManagePlus.ListGradingAgents:output_type -> api.shared.assessment.GraderOptionPage
-	119, // 175: api.shared.assessment.SharedAssessmentManagePlus.PreviewGradingPlan:output_type -> api.shared.assessment.PlanPreview
-	120, // 176: api.shared.assessment.SharedAssessmentManagePlus.GetGradingPlan:output_type -> api.shared.assessment.PlanView
-	121, // 177: api.shared.assessment.SharedAssessmentManagePlus.ListAIGradeRuns:output_type -> api.shared.assessment.RunSummaryPage
-	89,  // [89:178] is the sub-list for method output_type
-	0,   // [0:89] is the sub-list for method input_type
+	21,  // 89: api.shared.assessment.SharedAssessmentManagePlus.ReadGradingEffects:input_type -> api.shared.assessment.AssignmentKey
+	66,  // 90: api.shared.assessment.SharedAssessmentManagePlus.CreateBank:output_type -> api.shared.assessment.BankView
+	67,  // 91: api.shared.assessment.SharedAssessmentManagePlus.ListBanks:output_type -> api.shared.assessment.BankPage
+	66,  // 92: api.shared.assessment.SharedAssessmentManagePlus.ChangeBank:output_type -> api.shared.assessment.BankView
+	68,  // 93: api.shared.assessment.SharedAssessmentManagePlus.SetBankGrant:output_type -> api.shared.assessment.AccessAck
+	69,  // 94: api.shared.assessment.SharedAssessmentManagePlus.SearchComposableQuestions:output_type -> api.shared.assessment.CatalogPage
+	70,  // 95: api.shared.assessment.SharedAssessmentManagePlus.CleanOrphanDraft:output_type -> api.shared.assessment.Ack
+	71,  // 96: api.shared.assessment.SharedAssessmentManagePlus.GetQuestionSecret:output_type -> api.shared.assessment.SecretView
+	72,  // 97: api.shared.assessment.SharedAssessmentManagePlus.DeriveQuestionDraft:output_type -> api.shared.assessment.QuestionDraftView
+	73,  // 98: api.shared.assessment.SharedAssessmentManagePlus.BuildPaperDraft:output_type -> api.shared.assessment.BuildReply
+	74,  // 99: api.shared.assessment.SharedAssessmentManagePlus.ValidatePaper:output_type -> api.shared.assessment.ValidationReply
+	72,  // 100: api.shared.assessment.SharedAssessmentManagePlus.SaveQuestionDraft:output_type -> api.shared.assessment.QuestionDraftView
+	70,  // 101: api.shared.assessment.SharedAssessmentManagePlus.DiscardQuestionDraft:output_type -> api.shared.assessment.Ack
+	75,  // 102: api.shared.assessment.SharedAssessmentManagePlus.ListQuestionVersions:output_type -> api.shared.assessment.VersionPage
+	76,  // 103: api.shared.assessment.SharedAssessmentManagePlus.GetQuestionVersion:output_type -> api.shared.assessment.QuestionVersionView
+	68,  // 104: api.shared.assessment.SharedAssessmentManagePlus.RestrictQuestion:output_type -> api.shared.assessment.AccessAck
+	69,  // 105: api.shared.assessment.SharedAssessmentManagePlus.ListManagedQuestions:output_type -> api.shared.assessment.CatalogPage
+	77,  // 106: api.shared.assessment.SharedAssessmentManagePlus.SaveRubricDraft:output_type -> api.shared.assessment.RubricDraftView
+	70,  // 107: api.shared.assessment.SharedAssessmentManagePlus.DiscardRubricDraft:output_type -> api.shared.assessment.Ack
+	75,  // 108: api.shared.assessment.SharedAssessmentManagePlus.ListRubricVersions:output_type -> api.shared.assessment.VersionPage
+	78,  // 109: api.shared.assessment.SharedAssessmentManagePlus.GetRubricVersion:output_type -> api.shared.assessment.RubricVersionView
+	68,  // 110: api.shared.assessment.SharedAssessmentManagePlus.RestrictRubric:output_type -> api.shared.assessment.AccessAck
+	69,  // 111: api.shared.assessment.SharedAssessmentManagePlus.ListManagedRubrics:output_type -> api.shared.assessment.CatalogPage
+	79,  // 112: api.shared.assessment.SharedAssessmentManagePlus.SavePaperDraft:output_type -> api.shared.assessment.PaperDraftView
+	70,  // 113: api.shared.assessment.SharedAssessmentManagePlus.DiscardPaperDraft:output_type -> api.shared.assessment.Ack
+	75,  // 114: api.shared.assessment.SharedAssessmentManagePlus.ListPaperVersions:output_type -> api.shared.assessment.VersionPage
+	80,  // 115: api.shared.assessment.SharedAssessmentManagePlus.GetPaperVersion:output_type -> api.shared.assessment.PaperVersionView
+	68,  // 116: api.shared.assessment.SharedAssessmentManagePlus.RestrictPaper:output_type -> api.shared.assessment.AccessAck
+	69,  // 117: api.shared.assessment.SharedAssessmentManagePlus.ListManagedPapers:output_type -> api.shared.assessment.CatalogPage
+	81,  // 118: api.shared.assessment.SharedAssessmentManagePlus.SubmitQuestionPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 119: api.shared.assessment.SharedAssessmentManagePlus.GetQuestionPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 120: api.shared.assessment.SharedAssessmentManagePlus.WithdrawQuestionPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 121: api.shared.assessment.SharedAssessmentManagePlus.SubmitRubricPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 122: api.shared.assessment.SharedAssessmentManagePlus.GetRubricPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 123: api.shared.assessment.SharedAssessmentManagePlus.WithdrawRubricPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 124: api.shared.assessment.SharedAssessmentManagePlus.SubmitPaperPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 125: api.shared.assessment.SharedAssessmentManagePlus.GetPaperPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 126: api.shared.assessment.SharedAssessmentManagePlus.WithdrawPaperPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 127: api.shared.assessment.SharedAssessmentManagePlus.SubmitAssignmentPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 128: api.shared.assessment.SharedAssessmentManagePlus.GetAssignmentPublication:output_type -> api.shared.assessment.PublicationReceipt
+	81,  // 129: api.shared.assessment.SharedAssessmentManagePlus.WithdrawAssignmentPublication:output_type -> api.shared.assessment.PublicationReceipt
+	82,  // 130: api.shared.assessment.SharedAssessmentManagePlus.SaveAssignment:output_type -> api.shared.assessment.AssignmentAdminView
+	83,  // 131: api.shared.assessment.SharedAssessmentManagePlus.ListManagedAssignments:output_type -> api.shared.assessment.AssignmentAdminPage
+	82,  // 132: api.shared.assessment.SharedAssessmentManagePlus.GetManagedAssignment:output_type -> api.shared.assessment.AssignmentAdminView
+	84,  // 133: api.shared.assessment.SharedAssessmentManagePlus.BeginRosterBatch:output_type -> api.shared.assessment.BatchAck
+	84,  // 134: api.shared.assessment.SharedAssessmentManagePlus.AppendRosterBatch:output_type -> api.shared.assessment.BatchAck
+	85,  // 135: api.shared.assessment.SharedAssessmentManagePlus.SealRosterBatch:output_type -> api.shared.assessment.RosterSnapshot
+	82,  // 136: api.shared.assessment.SharedAssessmentManagePlus.ChangeAssignment:output_type -> api.shared.assessment.AssignmentAdminView
+	86,  // 137: api.shared.assessment.SharedAssessmentManagePlus.AdjustCandidate:output_type -> api.shared.assessment.CandidateAck
+	87,  // 138: api.shared.assessment.SharedAssessmentManagePlus.GetRosterBatch:output_type -> api.shared.assessment.RosterPage
+	88,  // 139: api.shared.assessment.SharedAssessmentManagePlus.ListParticipants:output_type -> api.shared.assessment.ParticipantPage
+	89,  // 140: api.shared.assessment.SharedAssessmentManagePlus.GetParticipantSubmission:output_type -> api.shared.assessment.SubmissionAdminView
+	90,  // 141: api.shared.assessment.SharedAssessmentManagePlus.ListManagedResults:output_type -> api.shared.assessment.ResultAdminPage
+	91,  // 142: api.shared.assessment.SharedAssessmentManagePlus.DownloadResults:output_type -> api.shared.assessment.ExportFile
+	92,  // 143: api.shared.assessment.SharedAssessmentManagePlus.ExportResults:output_type -> api.shared.assessment.ExportReceipt
+	93,  // 144: api.shared.assessment.SharedAssessmentManagePlus.StartMyAttempt:output_type -> api.shared.assessment.AttemptView
+	93,  // 145: api.shared.assessment.SharedAssessmentManagePlus.GetMyAttempt:output_type -> api.shared.assessment.AttemptView
+	94,  // 146: api.shared.assessment.SharedAssessmentManagePlus.SaveMyAnswers:output_type -> api.shared.assessment.SaveAck
+	95,  // 147: api.shared.assessment.SharedAssessmentManagePlus.SubmitMyAttempt:output_type -> api.shared.assessment.SubmissionReceipt
+	96,  // 148: api.shared.assessment.SharedAssessmentManagePlus.ListMyAttempts:output_type -> api.shared.assessment.AttemptPage
+	95,  // 149: api.shared.assessment.SharedAssessmentManagePlus.GetMyReceipt:output_type -> api.shared.assessment.SubmissionReceipt
+	97,  // 150: api.shared.assessment.SharedAssessmentManagePlus.GetMyResult:output_type -> api.shared.assessment.ReleasedView
+	98,  // 151: api.shared.assessment.SharedAssessmentManagePlus.RequestMyReview:output_type -> api.shared.assessment.AppealView
+	98,  // 152: api.shared.assessment.SharedAssessmentManagePlus.GetMyAppeal:output_type -> api.shared.assessment.AppealView
+	99,  // 153: api.shared.assessment.SharedAssessmentManagePlus.ListMyMistakes:output_type -> api.shared.assessment.MistakePage
+	100, // 154: api.shared.assessment.SharedAssessmentManagePlus.GetMyMistake:output_type -> api.shared.assessment.MistakeView
+	70,  // 155: api.shared.assessment.SharedAssessmentManagePlus.SetMyMistakeHidden:output_type -> api.shared.assessment.Ack
+	93,  // 156: api.shared.assessment.SharedAssessmentManagePlus.StartMyPractice:output_type -> api.shared.assessment.AttemptView
+	101, // 157: api.shared.assessment.SharedAssessmentManagePlus.SignMyMedia:output_type -> api.shared.assessment.MediaTicket
+	102, // 158: api.shared.assessment.SharedAssessmentManagePlus.AssignReview:output_type -> api.shared.assessment.TaskAck
+	103, // 159: api.shared.assessment.SharedAssessmentManagePlus.ListReviewTasks:output_type -> api.shared.assessment.TaskPage
+	104, // 160: api.shared.assessment.SharedAssessmentManagePlus.GetReviewTask:output_type -> api.shared.assessment.BlindReviewView
+	105, // 161: api.shared.assessment.SharedAssessmentManagePlus.RecordDecision:output_type -> api.shared.assessment.DecisionAck
+	106, // 162: api.shared.assessment.SharedAssessmentManagePlus.FinalizeGrade:output_type -> api.shared.assessment.ResultAdminView
+	107, // 163: api.shared.assessment.SharedAssessmentManagePlus.ReleaseResults:output_type -> api.shared.assessment.ReleaseBatchReply
+	108, // 164: api.shared.assessment.SharedAssessmentManagePlus.ListAppeals:output_type -> api.shared.assessment.AppealAdminPage
+	109, // 165: api.shared.assessment.SharedAssessmentManagePlus.ResolveAppeal:output_type -> api.shared.assessment.AppealAdminView
+	110, // 166: api.shared.assessment.SharedAssessmentManagePlus.PreviewRegrade:output_type -> api.shared.assessment.ImpactView
+	111, // 167: api.shared.assessment.SharedAssessmentManagePlus.ApplyRegrade:output_type -> api.shared.assessment.RegradeAck
+	112, // 168: api.shared.assessment.SharedAssessmentManagePlus.GetRegradeProgress:output_type -> api.shared.assessment.ProgressView
+	113, // 169: api.shared.assessment.SharedAssessmentManagePlus.BindAssignment:output_type -> api.shared.assessment.SourceView
+	84,  // 170: api.shared.assessment.SharedAssessmentManagePlus.SyncEligibility:output_type -> api.shared.assessment.BatchAck
+	114, // 171: api.shared.assessment.SharedAssessmentManagePlus.GetEffectiveResult:output_type -> api.shared.assessment.EffectiveView
+	115, // 172: api.shared.assessment.SharedAssessmentManagePlus.ListResultChanges:output_type -> api.shared.assessment.ResultChangePage
+	116, // 173: api.shared.assessment.SharedAssessmentManagePlus.CheckEligibility:output_type -> api.shared.assessment.EligibilityReply
+	117, // 174: api.shared.assessment.SharedAssessmentManagePlus.ResultChanged:output_type -> api.shared.assessment.DeliveryAck
+	118, // 175: api.shared.assessment.SharedAssessmentManagePlus.ListGradingAgents:output_type -> api.shared.assessment.GraderOptionPage
+	119, // 176: api.shared.assessment.SharedAssessmentManagePlus.PreviewGradingPlan:output_type -> api.shared.assessment.PlanPreview
+	120, // 177: api.shared.assessment.SharedAssessmentManagePlus.GetGradingPlan:output_type -> api.shared.assessment.PlanView
+	121, // 178: api.shared.assessment.SharedAssessmentManagePlus.ListAIGradeRuns:output_type -> api.shared.assessment.RunSummaryPage
+	122, // 179: api.shared.assessment.SharedAssessmentManagePlus.ReadGradingEffects:output_type -> api.shared.assessment.ScoreEffects
+	90,  // [90:180] is the sub-list for method output_type
+	0,   // [0:90] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

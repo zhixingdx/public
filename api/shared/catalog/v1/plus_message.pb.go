@@ -10279,8 +10279,10 @@ type CollectionSellerReply struct {
 	// 店铺已启用且未临时打烊，独立于销方核准状态。
 	ShopEnabled bool `protobuf:"varint,8,opt,name=shopEnabled,proto3" json:"shopEnabled,omitempty"`
 	// 仅按销方核实有效资格时提供凭证引用和此次目录查询的数据库时间（Unix 秒）。
-	EvidenceID    string `protobuf:"bytes,9,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
-	VerifiedAt    int64  `protobuf:"varint,10,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
+	EvidenceID string `protobuf:"bytes,9,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
+	VerifiedAt int64  `protobuf:"varint,10,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
+	// 仅查店返回。交易在读到停止新单后才能核清旧单。
+	ShopRevision  int64 `protobuf:"varint,11,opt,name=shopRevision,proto3" json:"shopRevision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -10385,6 +10387,89 @@ func (x *CollectionSellerReply) GetVerifiedAt() int64 {
 	return 0
 }
 
+func (x *CollectionSellerReply) GetShopRevision() int64 {
+	if x != nil {
+		return x.ShopRevision
+	}
+	return 0
+}
+
+type ConfirmShopDrainRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Realm            string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID           string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	StaffID          string                 `protobuf:"bytes,3,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	CommandID        string                 `protobuf:"bytes,4,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,5,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ConfirmShopDrainRequest) Reset() {
+	*x = ConfirmShopDrainRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[114]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmShopDrainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmShopDrainRequest) ProtoMessage() {}
+
+func (x *ConfirmShopDrainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[114]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmShopDrainRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmShopDrainRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{114}
+}
+
+func (x *ConfirmShopDrainRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ConfirmShopDrainRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ConfirmShopDrainRequest) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *ConfirmShopDrainRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ConfirmShopDrainRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
 // 一个卖方店点的实物供货核验。行号唯一，同一销售规格可出现在多行。
 type StockSupplyLine struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -10398,7 +10483,7 @@ type StockSupplyLine struct {
 
 func (x *StockSupplyLine) Reset() {
 	*x = StockSupplyLine{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[114]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10410,7 +10495,7 @@ func (x *StockSupplyLine) String() string {
 func (*StockSupplyLine) ProtoMessage() {}
 
 func (x *StockSupplyLine) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[114]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10423,7 +10508,7 @@ func (x *StockSupplyLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockSupplyLine.ProtoReflect.Descriptor instead.
 func (*StockSupplyLine) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{114}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *StockSupplyLine) GetLineID() string {
@@ -10456,19 +10541,21 @@ func (x *StockSupplyLine) GetSkuID() string {
 
 // 仅供库存服务按卖方租户验证目录快照，不传员工、买家和价格。
 type StockSupplyRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
-	ShopID        string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	LocationID    string                 `protobuf:"bytes,4,opt,name=locationID,proto3" json:"locationID,omitempty"`
-	Lines         []*StockSupplyLine     `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	TenantID   string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm      string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID     string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	LocationID string                 `protobuf:"bytes,4,opt,name=locationID,proto3" json:"locationID,omitempty"`
+	Lines      []*StockSupplyLine     `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
+	// 仅供原单同品补发。库存按实际出库、原款和货主核验，目录核对原绑定和原发布版。
+	OriginalBindingID string `protobuf:"bytes,6,opt,name=originalBindingID,proto3" json:"originalBindingID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *StockSupplyRequest) Reset() {
 	*x = StockSupplyRequest{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[115]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10480,7 +10567,7 @@ func (x *StockSupplyRequest) String() string {
 func (*StockSupplyRequest) ProtoMessage() {}
 
 func (x *StockSupplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[115]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10493,7 +10580,7 @@ func (x *StockSupplyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockSupplyRequest.ProtoReflect.Descriptor instead.
 func (*StockSupplyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{115}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *StockSupplyRequest) GetTenantID() string {
@@ -10531,6 +10618,13 @@ func (x *StockSupplyRequest) GetLines() []*StockSupplyLine {
 	return nil
 }
 
+func (x *StockSupplyRequest) GetOriginalBindingID() string {
+	if x != nil {
+		return x.OriginalBindingID
+	}
+	return ""
+}
+
 // 计量修订只描述库存品单位的含义。限购按同规格合计，由交易调用目录核价。
 type StockSupplyItem struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -10552,7 +10646,7 @@ type StockSupplyItem struct {
 
 func (x *StockSupplyItem) Reset() {
 	*x = StockSupplyItem{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[116]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10564,7 +10658,7 @@ func (x *StockSupplyItem) String() string {
 func (*StockSupplyItem) ProtoMessage() {}
 
 func (x *StockSupplyItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[116]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10577,7 +10671,7 @@ func (x *StockSupplyItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockSupplyItem.ProtoReflect.Descriptor instead.
 func (*StockSupplyItem) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{116}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *StockSupplyItem) GetLineID() string {
@@ -10681,7 +10775,7 @@ type StockSupplyReply struct {
 
 func (x *StockSupplyReply) Reset() {
 	*x = StockSupplyReply{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[117]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10693,7 +10787,7 @@ func (x *StockSupplyReply) String() string {
 func (*StockSupplyReply) ProtoMessage() {}
 
 func (x *StockSupplyReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[117]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10706,7 +10800,7 @@ func (x *StockSupplyReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StockSupplyReply.ProtoReflect.Descriptor instead.
 func (*StockSupplyReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{117}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *StockSupplyReply) GetTenantID() string {
@@ -10834,7 +10928,7 @@ type PromotionShopCommandRequest struct {
 
 func (x *PromotionShopCommandRequest) Reset() {
 	*x = PromotionShopCommandRequest{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[118]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10846,7 +10940,7 @@ func (x *PromotionShopCommandRequest) String() string {
 func (*PromotionShopCommandRequest) ProtoMessage() {}
 
 func (x *PromotionShopCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[118]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10859,7 +10953,7 @@ func (x *PromotionShopCommandRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionShopCommandRequest.ProtoReflect.Descriptor instead.
 func (*PromotionShopCommandRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{118}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *PromotionShopCommandRequest) GetRealm() string {
@@ -11001,7 +11095,7 @@ type PromotionHandoverView struct {
 
 func (x *PromotionHandoverView) Reset() {
 	*x = PromotionHandoverView{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[119]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11013,7 +11107,7 @@ func (x *PromotionHandoverView) String() string {
 func (*PromotionHandoverView) ProtoMessage() {}
 
 func (x *PromotionHandoverView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[119]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11026,7 +11120,7 @@ func (x *PromotionHandoverView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionHandoverView.ProtoReflect.Descriptor instead.
 func (*PromotionHandoverView) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{119}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *PromotionHandoverView) GetHandoverID() string {
@@ -11135,7 +11229,7 @@ type PromotionScope struct {
 
 func (x *PromotionScope) Reset() {
 	*x = PromotionScope{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[120]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11147,7 +11241,7 @@ func (x *PromotionScope) String() string {
 func (*PromotionScope) ProtoMessage() {}
 
 func (x *PromotionScope) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[120]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11160,7 +11254,7 @@ func (x *PromotionScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionScope.ProtoReflect.Descriptor instead.
 func (*PromotionScope) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{120}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *PromotionScope) GetShopID() string {
@@ -11277,7 +11371,7 @@ type InspectPromotionTargetsRequest struct {
 
 func (x *InspectPromotionTargetsRequest) Reset() {
 	*x = InspectPromotionTargetsRequest{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[121]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11289,7 +11383,7 @@ func (x *InspectPromotionTargetsRequest) String() string {
 func (*InspectPromotionTargetsRequest) ProtoMessage() {}
 
 func (x *InspectPromotionTargetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[121]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11302,7 +11396,7 @@ func (x *InspectPromotionTargetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectPromotionTargetsRequest.ProtoReflect.Descriptor instead.
 func (*InspectPromotionTargetsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{121}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *InspectPromotionTargetsRequest) GetRealm() string {
@@ -11400,7 +11494,7 @@ type InspectPromotionTargetsReply struct {
 
 func (x *InspectPromotionTargetsReply) Reset() {
 	*x = InspectPromotionTargetsReply{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[122]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11412,7 +11506,7 @@ func (x *InspectPromotionTargetsReply) String() string {
 func (*InspectPromotionTargetsReply) ProtoMessage() {}
 
 func (x *InspectPromotionTargetsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[122]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11425,7 +11519,7 @@ func (x *InspectPromotionTargetsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectPromotionTargetsReply.ProtoReflect.Descriptor instead.
 func (*InspectPromotionTargetsReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{122}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *InspectPromotionTargetsReply) GetTenantID() string {
@@ -11510,7 +11604,7 @@ type PromotionListing struct {
 
 func (x *PromotionListing) Reset() {
 	*x = PromotionListing{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[123]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11522,7 +11616,7 @@ func (x *PromotionListing) String() string {
 func (*PromotionListing) ProtoMessage() {}
 
 func (x *PromotionListing) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[123]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11535,7 +11629,7 @@ func (x *PromotionListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionListing.ProtoReflect.Descriptor instead.
 func (*PromotionListing) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{123}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *PromotionListing) GetProductID() string {
@@ -11576,7 +11670,7 @@ type PromotionLocation struct {
 
 func (x *PromotionLocation) Reset() {
 	*x = PromotionLocation{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[124]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11588,7 +11682,7 @@ func (x *PromotionLocation) String() string {
 func (*PromotionLocation) ProtoMessage() {}
 
 func (x *PromotionLocation) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[124]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11601,7 +11695,7 @@ func (x *PromotionLocation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionLocation.ProtoReflect.Descriptor instead.
 func (*PromotionLocation) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{124}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *PromotionLocation) GetLocationID() string {
@@ -11632,7 +11726,7 @@ type CouponVisibilityRequest struct {
 
 func (x *CouponVisibilityRequest) Reset() {
 	*x = CouponVisibilityRequest{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[125]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11644,7 +11738,7 @@ func (x *CouponVisibilityRequest) String() string {
 func (*CouponVisibilityRequest) ProtoMessage() {}
 
 func (x *CouponVisibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[125]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11657,7 +11751,7 @@ func (x *CouponVisibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CouponVisibilityRequest.ProtoReflect.Descriptor instead.
 func (*CouponVisibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{125}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *CouponVisibilityRequest) GetRealm() string {
@@ -11707,7 +11801,7 @@ type CouponVisibilityScope struct {
 
 func (x *CouponVisibilityScope) Reset() {
 	*x = CouponVisibilityScope{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[126]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11719,7 +11813,7 @@ func (x *CouponVisibilityScope) String() string {
 func (*CouponVisibilityScope) ProtoMessage() {}
 
 func (x *CouponVisibilityScope) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[126]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11732,7 +11826,7 @@ func (x *CouponVisibilityScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CouponVisibilityScope.ProtoReflect.Descriptor instead.
 func (*CouponVisibilityScope) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{126}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *CouponVisibilityScope) GetDeliveryMethod() string {
@@ -11776,7 +11870,7 @@ type CouponVisibilityReply struct {
 
 func (x *CouponVisibilityReply) Reset() {
 	*x = CouponVisibilityReply{}
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[127]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11788,7 +11882,7 @@ func (x *CouponVisibilityReply) String() string {
 func (*CouponVisibilityReply) ProtoMessage() {}
 
 func (x *CouponVisibilityReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[127]
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11801,7 +11895,7 @@ func (x *CouponVisibilityReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CouponVisibilityReply.ProtoReflect.Descriptor instead.
 func (*CouponVisibilityReply) Descriptor() ([]byte, []int) {
-	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{127}
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *CouponVisibilityReply) GetTenantID() string {
@@ -12907,7 +13001,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x121\n" +
 	"\x06shopID\x18\x02 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x06shopID\x12?\n" +
 	"\rsellerPartyID\x18\x03 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID:~\xbaH{\x1ay\n" +
-	"\x18collection_seller_target\x12*店铺与销方必须且只能指定一项\x1a1(this.shopID != '') != (this.sellerPartyID != '')\"\x9b\x03\n" +
+	"\x18collection_seller_target\x12*店铺与销方必须且只能指定一项\x1a1(this.shopID != '') != (this.sellerPartyID != '')\"\xbf\x03\n" +
 	"\x15CollectionSellerReply\x12$\n" +
 	"\rsellerPartyID\x18\x01 \x01(\tR\rsellerPartyID\x12\x1e\n" +
 	"\n" +
@@ -12925,12 +13019,19 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"verifiedAt\x18\n" +
 	" \x01(\x03R\n" +
-	"verifiedAt\"\xf9\x01\n" +
+	"verifiedAt\x12\"\n" +
+	"\fshopRevision\x18\v \x01(\x03R\fshopRevision\"\xa4\x02\n" +
+	"\x17ConfirmShopDrainRequest\x123\n" +
+	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x124\n" +
+	"\x06shopID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x126\n" +
+	"\astaffID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\astaffID\x121\n" +
+	"\tcommandID\x18\x04 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x123\n" +
+	"\x10expectedRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\"\xf9\x01\n" +
 	"\x0fStockSupplyLine\x12,\n" +
 	"\x06lineID\x18\x01 \x01(\tB\x14\xbaH\x11r\x0f2\r^[!-~]{1,64}$R\x06lineID\x12:\n" +
 	"\tlistingID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\tlistingID\x12H\n" +
 	"\x10productVersionID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x10productVersionID\x122\n" +
-	"\x05skuID\x18\x04 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x05skuID\"\xbe\x02\n" +
+	"\x05skuID\x18\x04 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x05skuID\"\x8a\x03\n" +
 	"\x12StockSupplyRequest\x128\n" +
 	"\btenantID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\btenantID\x123\n" +
 	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x124\n" +
@@ -12939,7 +13040,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"locationID\x18\x04 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\n" +
 	"locationID\x12E\n" +
 	"\x05lines\x18\x05 \x03(\v2#.api.shared.catalog.StockSupplyLineB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05lines\"\xf7\x02\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05lines\x12J\n" +
+	"\x11originalBindingID\x18\x06 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\x11originalBindingID\"\xf7\x02\n" +
 	"\x0fStockSupplyItem\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x1c\n" +
 	"\tlistingID\x18\x02 \x01(\tR\tlistingID\x12*\n" +
@@ -13112,7 +13214,7 @@ func file_shared_catalog_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_catalog_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 129)
+var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 130)
 var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*Spec)(nil),             // 0: api.shared.catalog.Spec
 	(*ProductAttribute)(nil), // 1: api.shared.catalog.ProductAttribute
@@ -13228,21 +13330,22 @@ var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
 	(*OperatingScopeReply)(nil),                  // 111: api.shared.catalog.OperatingScopeReply
 	(*CollectionSellerRequest)(nil),              // 112: api.shared.catalog.CollectionSellerRequest
 	(*CollectionSellerReply)(nil),                // 113: api.shared.catalog.CollectionSellerReply
-	(*StockSupplyLine)(nil),                      // 114: api.shared.catalog.StockSupplyLine
-	(*StockSupplyRequest)(nil),                   // 115: api.shared.catalog.StockSupplyRequest
-	(*StockSupplyItem)(nil),                      // 116: api.shared.catalog.StockSupplyItem
-	(*StockSupplyReply)(nil),                     // 117: api.shared.catalog.StockSupplyReply
-	(*PromotionShopCommandRequest)(nil),          // 118: api.shared.catalog.PromotionShopCommandRequest
-	(*PromotionHandoverView)(nil),                // 119: api.shared.catalog.PromotionHandoverView
-	(*PromotionScope)(nil),                       // 120: api.shared.catalog.PromotionScope
-	(*InspectPromotionTargetsRequest)(nil),       // 121: api.shared.catalog.InspectPromotionTargetsRequest
-	(*InspectPromotionTargetsReply)(nil),         // 122: api.shared.catalog.InspectPromotionTargetsReply
-	(*PromotionListing)(nil),                     // 123: api.shared.catalog.PromotionListing
-	(*PromotionLocation)(nil),                    // 124: api.shared.catalog.PromotionLocation
-	(*CouponVisibilityRequest)(nil),              // 125: api.shared.catalog.CouponVisibilityRequest
-	(*CouponVisibilityScope)(nil),                // 126: api.shared.catalog.CouponVisibilityScope
-	(*CouponVisibilityReply)(nil),                // 127: api.shared.catalog.CouponVisibilityReply
-	nil,                                          // 128: api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	(*ConfirmShopDrainRequest)(nil),              // 114: api.shared.catalog.ConfirmShopDrainRequest
+	(*StockSupplyLine)(nil),                      // 115: api.shared.catalog.StockSupplyLine
+	(*StockSupplyRequest)(nil),                   // 116: api.shared.catalog.StockSupplyRequest
+	(*StockSupplyItem)(nil),                      // 117: api.shared.catalog.StockSupplyItem
+	(*StockSupplyReply)(nil),                     // 118: api.shared.catalog.StockSupplyReply
+	(*PromotionShopCommandRequest)(nil),          // 119: api.shared.catalog.PromotionShopCommandRequest
+	(*PromotionHandoverView)(nil),                // 120: api.shared.catalog.PromotionHandoverView
+	(*PromotionScope)(nil),                       // 121: api.shared.catalog.PromotionScope
+	(*InspectPromotionTargetsRequest)(nil),       // 122: api.shared.catalog.InspectPromotionTargetsRequest
+	(*InspectPromotionTargetsReply)(nil),         // 123: api.shared.catalog.InspectPromotionTargetsReply
+	(*PromotionListing)(nil),                     // 124: api.shared.catalog.PromotionListing
+	(*PromotionLocation)(nil),                    // 125: api.shared.catalog.PromotionLocation
+	(*CouponVisibilityRequest)(nil),              // 126: api.shared.catalog.CouponVisibilityRequest
+	(*CouponVisibilityScope)(nil),                // 127: api.shared.catalog.CouponVisibilityScope
+	(*CouponVisibilityReply)(nil),                // 128: api.shared.catalog.CouponVisibilityReply
+	nil,                                          // 129: api.shared.catalog.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	0,   // 0: api.shared.catalog.SKUInput.specs:type_name -> api.shared.catalog.Spec
@@ -13291,7 +13394,7 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	78,  // 43: api.shared.catalog.InspectSelectionsReply.items:type_name -> api.shared.catalog.InspectedSelection
 	42,  // 44: api.shared.catalog.InspectedSelection.current:type_name -> api.shared.catalog.Offer
 	41,  // 45: api.shared.catalog.ResolveOffersRequest.items:type_name -> api.shared.catalog.OfferItem
-	128, // 46: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	129, // 46: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
 	82,  // 47: api.shared.catalog.SubscriptionPlanPage.data:type_name -> api.shared.catalog.SubscriptionPlan
 	60,  // 48: api.shared.catalog.SaveSubscriptionDraftRequest.draft:type_name -> api.shared.catalog.SaveProductDraftRequest
 	46,  // 49: api.shared.catalog.SubscriptionOffer.item:type_name -> api.shared.catalog.ResolvedOffer
@@ -13316,17 +13419,17 @@ var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	108, // 68: api.shared.catalog.OperatingScopeReply.data:type_name -> api.shared.catalog.OperatingScope
 	107, // 69: api.shared.catalog.OperatingScopeReply.listings:type_name -> api.shared.catalog.OperatingStockListing
 	109, // 70: api.shared.catalog.OperatingScopeReply.fulfillmentScopes:type_name -> api.shared.catalog.FulfillmentScope
-	120, // 71: api.shared.catalog.OperatingScopeReply.promotionScopes:type_name -> api.shared.catalog.PromotionScope
+	121, // 71: api.shared.catalog.OperatingScopeReply.promotionScopes:type_name -> api.shared.catalog.PromotionScope
 	110, // 72: api.shared.catalog.OperatingScopeReply.sellerScopes:type_name -> api.shared.catalog.SellerOperatingScope
-	114, // 73: api.shared.catalog.StockSupplyRequest.lines:type_name -> api.shared.catalog.StockSupplyLine
-	116, // 74: api.shared.catalog.StockSupplyReply.lines:type_name -> api.shared.catalog.StockSupplyItem
+	115, // 73: api.shared.catalog.StockSupplyRequest.lines:type_name -> api.shared.catalog.StockSupplyLine
+	117, // 74: api.shared.catalog.StockSupplyReply.lines:type_name -> api.shared.catalog.StockSupplyItem
 	14,  // 75: api.shared.catalog.PromotionScope.seller:type_name -> api.shared.catalog.ShopSellerView
 	14,  // 76: api.shared.catalog.PromotionScope.lastSeller:type_name -> api.shared.catalog.ShopSellerView
-	120, // 77: api.shared.catalog.InspectPromotionTargetsReply.shops:type_name -> api.shared.catalog.PromotionScope
-	119, // 78: api.shared.catalog.InspectPromotionTargetsReply.handover:type_name -> api.shared.catalog.PromotionHandoverView
-	123, // 79: api.shared.catalog.InspectPromotionTargetsReply.listings:type_name -> api.shared.catalog.PromotionListing
-	124, // 80: api.shared.catalog.InspectPromotionTargetsReply.locations:type_name -> api.shared.catalog.PromotionLocation
-	126, // 81: api.shared.catalog.CouponVisibilityRequest.scopes:type_name -> api.shared.catalog.CouponVisibilityScope
+	121, // 77: api.shared.catalog.InspectPromotionTargetsReply.shops:type_name -> api.shared.catalog.PromotionScope
+	120, // 78: api.shared.catalog.InspectPromotionTargetsReply.handover:type_name -> api.shared.catalog.PromotionHandoverView
+	124, // 79: api.shared.catalog.InspectPromotionTargetsReply.listings:type_name -> api.shared.catalog.PromotionListing
+	125, // 80: api.shared.catalog.InspectPromotionTargetsReply.locations:type_name -> api.shared.catalog.PromotionLocation
+	127, // 81: api.shared.catalog.CouponVisibilityRequest.scopes:type_name -> api.shared.catalog.CouponVisibilityScope
 	82,  // [82:82] is the sub-list for method output_type
 	82,  // [82:82] is the sub-list for method input_type
 	82,  // [82:82] is the sub-list for extension type_name
@@ -13347,7 +13450,7 @@ func file_shared_catalog_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_catalog_v1_plus_message_proto_rawDesc), len(file_shared_catalog_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   129,
+			NumMessages:   130,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -266,10 +266,25 @@ message EvaluationPage {
   repeated EvaluationView data = 1;
   int32 count = 2;
 }
+// 员工核对本次实际送模的裁剪材料，摘要绑定身份、作品与评审规则。
+message ReviewSource {
+  google.protobuf.Struct material = 1;
+  string digest = 2;
+}
+message ReviewRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string digest = 2 [(buf.validate.field).string = {len_bytes:64}];
+  bool anonymousConfirmed = 3 [(buf.validate.field).bool.const = true];
+}
 message ResultRequest {
   string submissionID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   string result = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:2048}];
   optional int64 scoreHundredths = 3 [(buf.validate.field).int64.gte = 0];
+  // 引用 AI 意见时，确认人必须独立逐项给分。纯人工确认时四项均不传。
+  string aiEvaluationID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string adoption = 5 [(buf.validate.field).string = {in:["","accepted","modified","rejected"]}];
+  string changeReason = 6 [(buf.validate.field).string = {in:["","rubric","evidence","bias","other"]}];
+  google.protobuf.Struct reviewScores = 7;
 }
 message ReceiptRequest {
   string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
@@ -521,4 +536,19 @@ message EvaluationBinding {
   int64 revision = 4;
   // 仅跟随模式预检时固定发布指针修订，防止切回原版后重用过期预检。
   int64 releaseRevision = 5;
+}
+
+// ScoreEffects 按当前已发布结果归集，分项偏差只比较明确给出人工决定的建议。
+message ScoreEffects {
+  bool hidden = 1;
+  int32 cases = 2;
+  int32 suggestions = 3;
+  int32 accepted = 4;
+  int32 modified = 5;
+  int32 rejected = 6;
+  int32 undecided = 7;
+  int32 compared = 8;
+  int32 higher = 9;
+  int32 lower = 10;
+  int32 sameTotalChanged = 11;
 }

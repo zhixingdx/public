@@ -24,6 +24,7 @@ const OperationSharedTradeManagePlusApproveSubscriptionException = "/api.shared.
 const OperationSharedTradeManagePlusCancelOrder = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
 const OperationSharedTradeManagePlusCancelPurchaseOrder = "/api.shared.trade.SharedTradeManagePlus/CancelPurchaseOrder"
 const OperationSharedTradeManagePlusCancelSubscriptionOrder = "/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder"
+const OperationSharedTradeManagePlusCheckShopDrain = "/api.shared.trade.SharedTradeManagePlus/CheckShopDrain"
 const OperationSharedTradeManagePlusClosePaymentAttempt = "/api.shared.trade.SharedTradeManagePlus/ClosePaymentAttempt"
 const OperationSharedTradeManagePlusCloseSubscriptionPaymentAttempt = "/api.shared.trade.SharedTradeManagePlus/CloseSubscriptionPaymentAttempt"
 const OperationSharedTradeManagePlusConfirmPayeeChange = "/api.shared.trade.SharedTradeManagePlus/ConfirmPayeeChange"
@@ -105,6 +106,8 @@ type SharedTradeManagePlusHTTPServer interface {
 	CancelPurchaseOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// CancelSubscriptionOrder 取消本人订阅订单
 	CancelSubscriptionOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
+	// CheckShopDrain 核实旧单收尾，登记销方变更依据
+	CheckShopDrain(context.Context, *CheckShopDrainRequest) (*ShopDrainView, error)
 	// ClosePaymentAttempt 关闭原付款尝试以便重新选择，保留待付订单
 	ClosePaymentAttempt(context.Context, *ResumePaymentRequest) (*OrderView, error)
 	// CloseSubscriptionPaymentAttempt 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
@@ -279,6 +282,7 @@ func RegisterSharedTradeManagePlusHTTPServer(s *http.Server, srv SharedTradeMana
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/set", _SharedTradeManagePlus_SetShopCollection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/submit", _SharedTradeManagePlus_SubmitMerchantUse0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/gate/detail", _SharedTradeManagePlus_GetShopGate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/gate/checkDrain", _SharedTradeManagePlus_CheckShopDrain0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/gate/set", _SharedTradeManagePlus_SetShopGate0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/order/list", _SharedTradeManagePlus_ListSalesOrders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/order/detail", _SharedTradeManagePlus_GetSalesOrder0_HTTP_Handler(srv))
@@ -1002,6 +1006,25 @@ func _SharedTradeManagePlus_GetShopGate0_HTTP_Handler(srv SharedTradeManagePlusH
 	}
 }
 
+func _SharedTradeManagePlus_CheckShopDrain0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CheckShopDrainRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusCheckShopDrain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CheckShopDrain(ctx, req.(*CheckShopDrainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopDrainView)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedTradeManagePlus_SetShopGate0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in SetShopGateRequest
@@ -1718,6 +1741,8 @@ type SharedTradeManagePlusHTTPClient interface {
 	CancelPurchaseOrder(ctx context.Context, req *CancelOrderRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// CancelSubscriptionOrder 取消本人订阅订单
 	CancelSubscriptionOrder(ctx context.Context, req *CancelOrderRequest, opts ...http.CallOption) (rsp *OrderView, err error)
+	// CheckShopDrain 核实旧单收尾，登记销方变更依据
+	CheckShopDrain(ctx context.Context, req *CheckShopDrainRequest, opts ...http.CallOption) (rsp *ShopDrainView, err error)
 	// ClosePaymentAttempt 关闭原付款尝试以便重新选择，保留待付订单
 	ClosePaymentAttempt(ctx context.Context, req *ResumePaymentRequest, opts ...http.CallOption) (rsp *OrderView, err error)
 	// CloseSubscriptionPaymentAttempt 本单位订阅关闭原付款尝试以便重新选择，保留待付订单
@@ -1961,6 +1986,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) CancelSubscriptionOrder(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusCancelSubscriptionOrder),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CheckShopDrain 核实旧单收尾，登记销方变更依据
+func (c *SharedTradeManagePlusHTTPClientImpl) CheckShopDrain(ctx context.Context, in *CheckShopDrainRequest, opts ...http.CallOption) (*ShopDrainView, error) {
+	var out ShopDrainView
+	pattern := "/api/shared/trade/manage/seller/gate/checkDrain"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusCheckShopDrain),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

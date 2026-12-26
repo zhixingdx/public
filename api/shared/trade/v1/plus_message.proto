@@ -266,6 +266,19 @@ message GetShopGateRequest {
   string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
+message CheckShopDrainRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
+}
+
+message ShopDrainView {
+  string shopID = 1;
+  // close_first 先暂停新单，pending 仍有待收尾事项，ready 已登记本次店铺修订。
+  string state = 2;
+  int64 shopRevision = 3;
+}
+
 message SetShopGateRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
@@ -1084,6 +1097,8 @@ message ReturnPositionView {
   int64 expensePaid = 26;
   string expenseStatus = 27;
   bool exhaustsPrincipal = 28;
+  // 已核实未交的原件收回。仅回传本轮独立核定的命令摘要。
+  string recallReviewKey = 29;
 }
 message ReturnChangesRequest {
   string project = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
@@ -1127,6 +1142,7 @@ message ReturnApproval {
   string exceptionReviewer = 11;
   string agreementRef = 12;
   string proofRef = 13;
+  // 原处置类型，或已出库未交的后续独立核定 merchant_loss、receipt_review。后者的 agreementRef 绑定原执行号。
   string purpose = 14;
   string retainedProof = 15;
   string retainedSummary = 16;

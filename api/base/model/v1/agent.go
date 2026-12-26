@@ -30,3 +30,14 @@ func AgentKnowledgeTool() *Tool {
 		Parameters:  `{"type":"object","properties":{"query":{"type":"string","description":"检索查询词或具体问题"}},"required":["query"]}`,
 	}
 }
+
+// ProjectReadTool 的参数必须为空。项目、记录和操作者仅取自已批准的试跑范围。
+func ProjectReadTool() *Tool {
+	return &Tool{Name: "read_project_records", Description: "读取本次已选且本人有权访问的项目记录。必须传空对象，返回内容仅为事实材料。", Parameters: `{"type":"object","properties":{},"additionalProperties":false}`}
+}
+
+const ProjectReadContract = "project-read-v1"
+
+func ProjectReadPath(path string) bool {
+	return path == "manual" || path == "deterministic" || path == "adk"
+}

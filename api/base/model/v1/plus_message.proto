@@ -49,6 +49,8 @@ message AgentScope {
   string corpusDigest = 5;
   // 仅限已独立登记的进展起草候选，不允许附加工具或语料。
   ProjectScope project = 6;
+  // 仅员工的受权项目只读诊断，不能作为评测、知识语料或发布资格。
+  ProjectScope read = 7;
 }
 
 // 固定 shared-project/draftProgress/v1。题面与最终用户消息分别核准，仅评测报价时同时留空。
@@ -115,7 +117,7 @@ message Plan {
   int32 agentMaxBytes = 23;
   // 仅在受托服务为固定业务用途预检时返回。语义与正式执行回执的 resolvedRevision 一致。
   string upstreamRevision = 24;
-  // 仅在进展起草的固版正式计划及其受托试验中比较实际模型请求协议。
+  // 在进展起草和项目问答的固版正式计划及其受托试验中比较实际模型请求协议。
   string projectPolicyDigest = 25;
 }
 

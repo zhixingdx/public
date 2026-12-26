@@ -108,6 +108,7 @@ const (
 	SharedAssessmentManagePlus_PreviewGradingPlan_FullMethodName            = "/api.shared.assessment.SharedAssessmentManagePlus/PreviewGradingPlan"
 	SharedAssessmentManagePlus_GetGradingPlan_FullMethodName                = "/api.shared.assessment.SharedAssessmentManagePlus/GetGradingPlan"
 	SharedAssessmentManagePlus_ListAIGradeRuns_FullMethodName               = "/api.shared.assessment.SharedAssessmentManagePlus/ListAIGradeRuns"
+	SharedAssessmentManagePlus_ReadGradingEffects_FullMethodName            = "/api.shared.assessment.SharedAssessmentManagePlus/ReadGradingEffects"
 )
 
 // SharedAssessmentManagePlusClient is the client API for SharedAssessmentManagePlus service.
@@ -292,6 +293,8 @@ type SharedAssessmentManagePlusClient interface {
 	GetGradingPlan(ctx context.Context, in *PlanKey, opts ...grpc.CallOption) (*PlanView, error)
 	// 查询不含模型正文的执行摘要
 	ListAIGradeRuns(ctx context.Context, in *RunFilter, opts ...grpc.CallOption) (*RunSummaryPage, error)
+	// 读取本单位场次当前生效判分的智能辅助效果。
+	ReadGradingEffects(ctx context.Context, in *AssignmentKey, opts ...grpc.CallOption) (*ScoreEffects, error)
 }
 
 type sharedAssessmentManagePlusClient struct {
@@ -1192,6 +1195,16 @@ func (c *sharedAssessmentManagePlusClient) ListAIGradeRuns(ctx context.Context, 
 	return out, nil
 }
 
+func (c *sharedAssessmentManagePlusClient) ReadGradingEffects(ctx context.Context, in *AssignmentKey, opts ...grpc.CallOption) (*ScoreEffects, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ScoreEffects)
+	err := c.cc.Invoke(ctx, SharedAssessmentManagePlus_ReadGradingEffects_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedAssessmentManagePlusServer is the server API for SharedAssessmentManagePlus service.
 // All implementations must embed UnimplementedSharedAssessmentManagePlusServer
 // for forward compatibility.
@@ -1374,6 +1387,8 @@ type SharedAssessmentManagePlusServer interface {
 	GetGradingPlan(context.Context, *PlanKey) (*PlanView, error)
 	// 查询不含模型正文的执行摘要
 	ListAIGradeRuns(context.Context, *RunFilter) (*RunSummaryPage, error)
+	// 读取本单位场次当前生效判分的智能辅助效果。
+	ReadGradingEffects(context.Context, *AssignmentKey) (*ScoreEffects, error)
 	mustEmbedUnimplementedSharedAssessmentManagePlusServer()
 }
 
@@ -1650,6 +1665,9 @@ func (UnimplementedSharedAssessmentManagePlusServer) GetGradingPlan(context.Cont
 }
 func (UnimplementedSharedAssessmentManagePlusServer) ListAIGradeRuns(context.Context, *RunFilter) (*RunSummaryPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAIGradeRuns not implemented")
+}
+func (UnimplementedSharedAssessmentManagePlusServer) ReadGradingEffects(context.Context, *AssignmentKey) (*ScoreEffects, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadGradingEffects not implemented")
 }
 func (UnimplementedSharedAssessmentManagePlusServer) mustEmbedUnimplementedSharedAssessmentManagePlusServer() {
 }
@@ -3275,6 +3293,24 @@ func _SharedAssessmentManagePlus_ListAIGradeRuns_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedAssessmentManagePlus_ReadGradingEffects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssignmentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAssessmentManagePlusServer).ReadGradingEffects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAssessmentManagePlus_ReadGradingEffects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAssessmentManagePlusServer).ReadGradingEffects(ctx, req.(*AssignmentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedAssessmentManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedAssessmentManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3637,6 +3673,10 @@ var SharedAssessmentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAIGradeRuns",
 			Handler:    _SharedAssessmentManagePlus_ListAIGradeRuns_Handler,
+		},
+		{
+			MethodName: "ReadGradingEffects",
+			Handler:    _SharedAssessmentManagePlus_ReadGradingEffects_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

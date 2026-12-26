@@ -68,14 +68,14 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
 | fulfillment | 员工 Manage 11118，内网 gRPC 10118 默认仅放行交易，独立授权后财务可只读取数。工作台核验目录经营权，官方店订阅交付另需订阅商业入口 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
-| operations | 员工 Manage 11103（228 条业务路径），成员 Portal 12103（35 条业务路径），内网探测 10103。活动评审绑定的查询和预检仅开放员工 Manage。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；按下方联动部署核对审批、AI、统计、对象存储与可选任务投递 |
+| operations | 员工 Manage 11103（230 条业务路径），成员 Portal 12103（35 条业务路径），内网探测 10103。活动评审绑定查询、送评材料预览和已发布结果汇总仅开放员工 Manage。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；按下方联动部署核对审批、AI、统计、对象存储与可选任务投递 |
 | calendar | 须指定支持双入口的 services.calendar.image。员工个人日历与单位排程走 Manage 11109，成员本人日历走 Portal 12109，来源服务走内网 gRPC 10109。先开通[员工权限](../../../backend/shared/calendar/configs/examples/iam-rbac.yaml.example)，核对成员与单位服务地址。旧镜像的 Portal 曾承接员工请求，升级和回退均须成组切换镜像与路由 |
 | resource | 员工访问 Manage。成员资料读取通过受信业务网关和内网 gRPC |
 | content | 按 Manage 与 Portal 前缀分别转发。员工和成员按本次核验的租户账号点赞收藏，评论沿用独立的账号认证 |
 | facility | 员工台账走 Manage。设备配对、心跳、终端凭据和终端业务走内网同一监听器 |
 | ai | 员工配置与个人业务走 Manage。成员 Portal 仅提供清单开放的广场、上架项对话和本人历史 |
 | frontend | 员工编辑、发布和读取配置走 Manage。成员按域名、站点租户和当前身份读取发布内容，核对 `extra.domains` |
-| assessment | 设置 `services.assessment.image` 和 `enabled`。`shared-assessment-runtime` 需含 `config.yaml`、`fields.json`。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。员工与成员分别暴露 91 和 16 条业务路径，10209 只在内网开放。核对[审批、元数据与 AI 许可](../../../backend/shared/assessment/README.md) |
+| assessment | 设置 `services.assessment.image` 和 `enabled`。`shared-assessment-runtime` 需含 `config.yaml`、`fields.json`。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。员工与成员分别暴露 92 和 16 条业务路径，10209 只在内网开放。核对[审批、元数据与 AI 许可](../../../backend/shared/assessment/README.md) |
 | elearning | 员工与成员各走本端清单，运行时 Secret 提供各副本一致的 `extra.ticketKey`。另核对审批流程、媒体和行业回调 |
 | project | 员工 Manage 11115，成员 Portal 12115，10115 用于内网探测和 AI 原单核验。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；使用独立 `shared-project-runtime` 和项目库，按下方示例核对入口和授权 |
 | studio | 员工与成员各走本端清单，核对审批流程所有者、私有文件、AI 和知识库依赖 |

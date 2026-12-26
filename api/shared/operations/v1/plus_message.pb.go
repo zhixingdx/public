@@ -2330,18 +2330,136 @@ func (x *EvaluationPage) GetCount() int32 {
 	return 0
 }
 
+// 员工核对本次实际送模的裁剪材料，摘要绑定身份、作品与评审规则。
+type ReviewSource struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Material      *structpb.Struct       `protobuf:"bytes,1,opt,name=material,proto3" json:"material,omitempty"`
+	Digest        string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReviewSource) Reset() {
+	*x = ReviewSource{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewSource) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewSource) ProtoMessage() {}
+
+func (x *ReviewSource) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewSource.ProtoReflect.Descriptor instead.
+func (*ReviewSource) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ReviewSource) GetMaterial() *structpb.Struct {
+	if x != nil {
+		return x.Material
+	}
+	return nil
+}
+
+func (x *ReviewSource) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+type ReviewRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Digest             string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
+	AnonymousConfirmed bool                   `protobuf:"varint,3,opt,name=anonymousConfirmed,proto3" json:"anonymousConfirmed,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ReviewRequest) Reset() {
+	*x = ReviewRequest{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewRequest) ProtoMessage() {}
+
+func (x *ReviewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewRequest.ProtoReflect.Descriptor instead.
+func (*ReviewRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ReviewRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReviewRequest) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *ReviewRequest) GetAnonymousConfirmed() bool {
+	if x != nil {
+		return x.AnonymousConfirmed
+	}
+	return false
+}
+
 type ResultRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	SubmissionID    string                 `protobuf:"bytes,1,opt,name=submissionID,proto3" json:"submissionID,omitempty"`
 	Result          string                 `protobuf:"bytes,2,opt,name=result,proto3" json:"result,omitempty"`
 	ScoreHundredths *int64                 `protobuf:"varint,3,opt,name=scoreHundredths,proto3,oneof" json:"scoreHundredths,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 引用 AI 意见时，确认人必须独立逐项给分。纯人工确认时四项均不传。
+	AiEvaluationID string           `protobuf:"bytes,4,opt,name=aiEvaluationID,proto3" json:"aiEvaluationID,omitempty"`
+	Adoption       string           `protobuf:"bytes,5,opt,name=adoption,proto3" json:"adoption,omitempty"`
+	ChangeReason   string           `protobuf:"bytes,6,opt,name=changeReason,proto3" json:"changeReason,omitempty"`
+	ReviewScores   *structpb.Struct `protobuf:"bytes,7,opt,name=reviewScores,proto3" json:"reviewScores,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ResultRequest) Reset() {
 	*x = ResultRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[29]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2353,7 +2471,7 @@ func (x *ResultRequest) String() string {
 func (*ResultRequest) ProtoMessage() {}
 
 func (x *ResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[29]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2366,7 +2484,7 @@ func (x *ResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultRequest.ProtoReflect.Descriptor instead.
 func (*ResultRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ResultRequest) GetSubmissionID() string {
@@ -2390,6 +2508,34 @@ func (x *ResultRequest) GetScoreHundredths() int64 {
 	return 0
 }
 
+func (x *ResultRequest) GetAiEvaluationID() string {
+	if x != nil {
+		return x.AiEvaluationID
+	}
+	return ""
+}
+
+func (x *ResultRequest) GetAdoption() string {
+	if x != nil {
+		return x.Adoption
+	}
+	return ""
+}
+
+func (x *ResultRequest) GetChangeReason() string {
+	if x != nil {
+		return x.ChangeReason
+	}
+	return ""
+}
+
+func (x *ResultRequest) GetReviewScores() *structpb.Struct {
+	if x != nil {
+		return x.ReviewScores
+	}
+	return nil
+}
+
 type ReceiptRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2402,7 +2548,7 @@ type ReceiptRequest struct {
 
 func (x *ReceiptRequest) Reset() {
 	*x = ReceiptRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[30]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2414,7 +2560,7 @@ func (x *ReceiptRequest) String() string {
 func (*ReceiptRequest) ProtoMessage() {}
 
 func (x *ReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[30]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2427,7 +2573,7 @@ func (x *ReceiptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReceiptRequest.ProtoReflect.Descriptor instead.
 func (*ReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ReceiptRequest) GetId() string {
@@ -2470,7 +2616,7 @@ type ReceiptView struct {
 
 func (x *ReceiptView) Reset() {
 	*x = ReceiptView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[31]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2482,7 +2628,7 @@ func (x *ReceiptView) String() string {
 func (*ReceiptView) ProtoMessage() {}
 
 func (x *ReceiptView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[31]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2495,7 +2641,7 @@ func (x *ReceiptView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReceiptView.ProtoReflect.Descriptor instead.
 func (*ReceiptView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ReceiptView) GetFirstReadAt() int64 {
@@ -2536,7 +2682,7 @@ type ManagedActivitySearch struct {
 
 func (x *ManagedActivitySearch) Reset() {
 	*x = ManagedActivitySearch{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[32]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2548,7 +2694,7 @@ func (x *ManagedActivitySearch) String() string {
 func (*ManagedActivitySearch) ProtoMessage() {}
 
 func (x *ManagedActivitySearch) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[32]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2561,7 +2707,7 @@ func (x *ManagedActivitySearch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedActivitySearch.ProtoReflect.Descriptor instead.
 func (*ManagedActivitySearch) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ManagedActivitySearch) GetFilter() *ListActivityRequest {
@@ -2591,7 +2737,7 @@ type ReceivedInterestPage struct {
 
 func (x *ReceivedInterestPage) Reset() {
 	*x = ReceivedInterestPage{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[33]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2603,7 +2749,7 @@ func (x *ReceivedInterestPage) String() string {
 func (*ReceivedInterestPage) ProtoMessage() {}
 
 func (x *ReceivedInterestPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[33]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2616,7 +2762,7 @@ func (x *ReceivedInterestPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReceivedInterestPage.ProtoReflect.Descriptor instead.
 func (*ReceivedInterestPage) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ReceivedInterestPage) GetId() string {
@@ -2659,7 +2805,7 @@ type AudienceReportRequest struct {
 
 func (x *AudienceReportRequest) Reset() {
 	*x = AudienceReportRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[34]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2671,7 +2817,7 @@ func (x *AudienceReportRequest) String() string {
 func (*AudienceReportRequest) ProtoMessage() {}
 
 func (x *AudienceReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[34]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2684,7 +2830,7 @@ func (x *AudienceReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudienceReportRequest.ProtoReflect.Descriptor instead.
 func (*AudienceReportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *AudienceReportRequest) GetId() string {
@@ -2726,7 +2872,7 @@ type RecipientRef struct {
 
 func (x *RecipientRef) Reset() {
 	*x = RecipientRef{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[35]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2738,7 +2884,7 @@ func (x *RecipientRef) String() string {
 func (*RecipientRef) ProtoMessage() {}
 
 func (x *RecipientRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[35]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2751,7 +2897,7 @@ func (x *RecipientRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipientRef.ProtoReflect.Descriptor instead.
 func (*RecipientRef) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RecipientRef) GetTenantID() string {
@@ -2793,7 +2939,7 @@ type AudienceReport struct {
 
 func (x *AudienceReport) Reset() {
 	*x = AudienceReport{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[36]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2805,7 +2951,7 @@ func (x *AudienceReport) String() string {
 func (*AudienceReport) ProtoMessage() {}
 
 func (x *AudienceReport) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[36]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2818,7 +2964,7 @@ func (x *AudienceReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudienceReport.ProtoReflect.Descriptor instead.
 func (*AudienceReport) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *AudienceReport) GetExpected() int32 {
@@ -2905,7 +3051,7 @@ type CollectionReport struct {
 
 func (x *CollectionReport) Reset() {
 	*x = CollectionReport{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[37]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2917,7 +3063,7 @@ func (x *CollectionReport) String() string {
 func (*CollectionReport) ProtoMessage() {}
 
 func (x *CollectionReport) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[37]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2930,7 +3076,7 @@ func (x *CollectionReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CollectionReport.ProtoReflect.Descriptor instead.
 func (*CollectionReport) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *CollectionReport) GetTotal() int32 {
@@ -2987,7 +3133,7 @@ type FieldAggregate struct {
 
 func (x *FieldAggregate) Reset() {
 	*x = FieldAggregate{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[38]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2999,7 +3145,7 @@ func (x *FieldAggregate) String() string {
 func (*FieldAggregate) ProtoMessage() {}
 
 func (x *FieldAggregate) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[38]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3012,7 +3158,7 @@ func (x *FieldAggregate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FieldAggregate.ProtoReflect.Descriptor instead.
 func (*FieldAggregate) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *FieldAggregate) GetField() string {
@@ -3052,7 +3198,7 @@ type SchemaUsage struct {
 
 func (x *SchemaUsage) Reset() {
 	*x = SchemaUsage{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[39]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3064,7 +3210,7 @@ func (x *SchemaUsage) String() string {
 func (*SchemaUsage) ProtoMessage() {}
 
 func (x *SchemaUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[39]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3077,7 +3223,7 @@ func (x *SchemaUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaUsage.ProtoReflect.Descriptor instead.
 func (*SchemaUsage) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SchemaUsage) GetCounts() map[string]int32 {
@@ -3097,7 +3243,7 @@ type OpportunityKey struct {
 
 func (x *OpportunityKey) Reset() {
 	*x = OpportunityKey{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[40]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3109,7 +3255,7 @@ func (x *OpportunityKey) String() string {
 func (*OpportunityKey) ProtoMessage() {}
 
 func (x *OpportunityKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[40]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3122,7 +3268,7 @@ func (x *OpportunityKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpportunityKey.ProtoReflect.Descriptor instead.
 func (*OpportunityKey) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *OpportunityKey) GetId() string {
@@ -3155,7 +3301,7 @@ type OpportunityPublishRequest struct {
 
 func (x *OpportunityPublishRequest) Reset() {
 	*x = OpportunityPublishRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[41]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3167,7 +3313,7 @@ func (x *OpportunityPublishRequest) String() string {
 func (*OpportunityPublishRequest) ProtoMessage() {}
 
 func (x *OpportunityPublishRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[41]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3180,7 +3326,7 @@ func (x *OpportunityPublishRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpportunityPublishRequest.ProtoReflect.Descriptor instead.
 func (*OpportunityPublishRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OpportunityPublishRequest) GetId() string {
@@ -3257,7 +3403,7 @@ type OpportunityProgress struct {
 
 func (x *OpportunityProgress) Reset() {
 	*x = OpportunityProgress{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3269,7 +3415,7 @@ func (x *OpportunityProgress) String() string {
 func (*OpportunityProgress) ProtoMessage() {}
 
 func (x *OpportunityProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3282,7 +3428,7 @@ func (x *OpportunityProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpportunityProgress.ProtoReflect.Descriptor instead.
 func (*OpportunityProgress) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *OpportunityProgress) GetId() string {
@@ -3383,7 +3529,7 @@ type OpportunityView struct {
 
 func (x *OpportunityView) Reset() {
 	*x = OpportunityView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3395,7 +3541,7 @@ func (x *OpportunityView) String() string {
 func (*OpportunityView) ProtoMessage() {}
 
 func (x *OpportunityView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3408,7 +3554,7 @@ func (x *OpportunityView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpportunityView.ProtoReflect.Descriptor instead.
 func (*OpportunityView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *OpportunityView) GetId() string {
@@ -3612,7 +3758,7 @@ type OpportunityFeed struct {
 
 func (x *OpportunityFeed) Reset() {
 	*x = OpportunityFeed{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3624,7 +3770,7 @@ func (x *OpportunityFeed) String() string {
 func (*OpportunityFeed) ProtoMessage() {}
 
 func (x *OpportunityFeed) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3637,7 +3783,7 @@ func (x *OpportunityFeed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpportunityFeed.ProtoReflect.Descriptor instead.
 func (*OpportunityFeed) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *OpportunityFeed) GetData() []*OpportunityView {
@@ -3679,7 +3825,7 @@ type InterestRequest struct {
 
 func (x *InterestRequest) Reset() {
 	*x = InterestRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3691,7 +3837,7 @@ func (x *InterestRequest) String() string {
 func (*InterestRequest) ProtoMessage() {}
 
 func (x *InterestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3704,7 +3850,7 @@ func (x *InterestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InterestRequest.ProtoReflect.Descriptor instead.
 func (*InterestRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *InterestRequest) GetId() string {
@@ -3744,7 +3890,7 @@ type InterestView struct {
 
 func (x *InterestView) Reset() {
 	*x = InterestView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3756,7 +3902,7 @@ func (x *InterestView) String() string {
 func (*InterestView) ProtoMessage() {}
 
 func (x *InterestView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3769,7 +3915,7 @@ func (x *InterestView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InterestView.ProtoReflect.Descriptor instead.
 func (*InterestView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *InterestView) GetId() string {
@@ -3838,7 +3984,7 @@ type InterestPage struct {
 
 func (x *InterestPage) Reset() {
 	*x = InterestPage{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3850,7 +3996,7 @@ func (x *InterestPage) String() string {
 func (*InterestPage) ProtoMessage() {}
 
 func (x *InterestPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3863,7 +4009,7 @@ func (x *InterestPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InterestPage.ProtoReflect.Descriptor instead.
 func (*InterestPage) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *InterestPage) GetData() []*InterestView {
@@ -3903,7 +4049,7 @@ type OpportunitySaveRequest struct {
 
 func (x *OpportunitySaveRequest) Reset() {
 	*x = OpportunitySaveRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3915,7 +4061,7 @@ func (x *OpportunitySaveRequest) String() string {
 func (*OpportunitySaveRequest) ProtoMessage() {}
 
 func (x *OpportunitySaveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3928,7 +4074,7 @@ func (x *OpportunitySaveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpportunitySaveRequest.ProtoReflect.Descriptor instead.
 func (*OpportunitySaveRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *OpportunitySaveRequest) GetId() string {
@@ -4047,7 +4193,7 @@ type MetadataKey struct {
 
 func (x *MetadataKey) Reset() {
 	*x = MetadataKey{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4059,7 +4205,7 @@ func (x *MetadataKey) String() string {
 func (*MetadataKey) ProtoMessage() {}
 
 func (x *MetadataKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4072,7 +4218,7 @@ func (x *MetadataKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataKey.ProtoReflect.Descriptor instead.
 func (*MetadataKey) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *MetadataKey) GetId() string {
@@ -4101,7 +4247,7 @@ type MetadataChange struct {
 
 func (x *MetadataChange) Reset() {
 	*x = MetadataChange{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[50]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4113,7 +4259,7 @@ func (x *MetadataChange) String() string {
 func (*MetadataChange) ProtoMessage() {}
 
 func (x *MetadataChange) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[50]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4126,7 +4272,7 @@ func (x *MetadataChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataChange.ProtoReflect.Descriptor instead.
 func (*MetadataChange) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *MetadataChange) GetId() string {
@@ -4160,7 +4306,7 @@ type MetadataFilter struct {
 
 func (x *MetadataFilter) Reset() {
 	*x = MetadataFilter{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[51]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4172,7 +4318,7 @@ func (x *MetadataFilter) String() string {
 func (*MetadataFilter) ProtoMessage() {}
 
 func (x *MetadataFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[51]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4185,7 +4331,7 @@ func (x *MetadataFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataFilter.ProtoReflect.Descriptor instead.
 func (*MetadataFilter) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *MetadataFilter) GetCandidates() []string {
@@ -4211,7 +4357,7 @@ type MatchingResources struct {
 
 func (x *MatchingResources) Reset() {
 	*x = MatchingResources{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4223,7 +4369,7 @@ func (x *MatchingResources) String() string {
 func (*MatchingResources) ProtoMessage() {}
 
 func (x *MatchingResources) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4236,7 +4382,7 @@ func (x *MatchingResources) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MatchingResources.ProtoReflect.Descriptor instead.
 func (*MatchingResources) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MatchingResources) GetIds() []string {
@@ -4257,7 +4403,7 @@ type TodoRetryRequest struct {
 
 func (x *TodoRetryRequest) Reset() {
 	*x = TodoRetryRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[53]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4269,7 +4415,7 @@ func (x *TodoRetryRequest) String() string {
 func (*TodoRetryRequest) ProtoMessage() {}
 
 func (x *TodoRetryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[53]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4282,7 +4428,7 @@ func (x *TodoRetryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TodoRetryRequest.ProtoReflect.Descriptor instead.
 func (*TodoRetryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *TodoRetryRequest) GetId() string {
@@ -4313,7 +4459,7 @@ type AgentBindingRef struct {
 
 func (x *AgentBindingRef) Reset() {
 	*x = AgentBindingRef{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4325,7 +4471,7 @@ func (x *AgentBindingRef) String() string {
 func (*AgentBindingRef) ProtoMessage() {}
 
 func (x *AgentBindingRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4338,7 +4484,7 @@ func (x *AgentBindingRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentBindingRef.ProtoReflect.Descriptor instead.
 func (*AgentBindingRef) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *AgentBindingRef) GetBindingID() string {
@@ -4393,7 +4539,7 @@ type BindingChoice struct {
 
 func (x *BindingChoice) Reset() {
 	*x = BindingChoice{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4405,7 +4551,7 @@ func (x *BindingChoice) String() string {
 func (*BindingChoice) ProtoMessage() {}
 
 func (x *BindingChoice) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4418,7 +4564,7 @@ func (x *BindingChoice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingChoice.ProtoReflect.Descriptor instead.
 func (*BindingChoice) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *BindingChoice) GetBindingID() string {
@@ -4487,7 +4633,7 @@ type BindingChoices struct {
 
 func (x *BindingChoices) Reset() {
 	*x = BindingChoices{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[56]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4499,7 +4645,7 @@ func (x *BindingChoices) String() string {
 func (*BindingChoices) ProtoMessage() {}
 
 func (x *BindingChoices) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[56]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4512,7 +4658,7 @@ func (x *BindingChoices) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingChoices.ProtoReflect.Descriptor instead.
 func (*BindingChoices) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *BindingChoices) GetData() []*BindingChoice {
@@ -4540,7 +4686,7 @@ type ListEvaluationBindingsRequest struct {
 
 func (x *ListEvaluationBindingsRequest) Reset() {
 	*x = ListEvaluationBindingsRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[57]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4552,7 +4698,7 @@ func (x *ListEvaluationBindingsRequest) String() string {
 func (*ListEvaluationBindingsRequest) ProtoMessage() {}
 
 func (x *ListEvaluationBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[57]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4565,7 +4711,7 @@ func (x *ListEvaluationBindingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEvaluationBindingsRequest.ProtoReflect.Descriptor instead.
 func (*ListEvaluationBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ListEvaluationBindingsRequest) GetBindingID() string {
@@ -4600,7 +4746,7 @@ type PreviewEvaluationBindingRequest struct {
 
 func (x *PreviewEvaluationBindingRequest) Reset() {
 	*x = PreviewEvaluationBindingRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4612,7 +4758,7 @@ func (x *PreviewEvaluationBindingRequest) String() string {
 func (*PreviewEvaluationBindingRequest) ProtoMessage() {}
 
 func (x *PreviewEvaluationBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4625,7 +4771,7 @@ func (x *PreviewEvaluationBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEvaluationBindingRequest.ProtoReflect.Descriptor instead.
 func (*PreviewEvaluationBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PreviewEvaluationBindingRequest) GetSelection() *AgentBindingRef {
@@ -4657,7 +4803,7 @@ type EvaluationBinding struct {
 
 func (x *EvaluationBinding) Reset() {
 	*x = EvaluationBinding{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4669,7 +4815,7 @@ func (x *EvaluationBinding) String() string {
 func (*EvaluationBinding) ProtoMessage() {}
 
 func (x *EvaluationBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4682,7 +4828,7 @@ func (x *EvaluationBinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluationBinding.ProtoReflect.Descriptor instead.
 func (*EvaluationBinding) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *EvaluationBinding) GetSelection() *AgentBindingRef {
@@ -4716,6 +4862,131 @@ func (x *EvaluationBinding) GetRevision() int64 {
 func (x *EvaluationBinding) GetReleaseRevision() int64 {
 	if x != nil {
 		return x.ReleaseRevision
+	}
+	return 0
+}
+
+// ScoreEffects 按当前已发布结果归集，分项偏差只比较明确给出人工决定的建议。
+type ScoreEffects struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Hidden           bool                   `protobuf:"varint,1,opt,name=hidden,proto3" json:"hidden,omitempty"`
+	Cases            int32                  `protobuf:"varint,2,opt,name=cases,proto3" json:"cases,omitempty"`
+	Suggestions      int32                  `protobuf:"varint,3,opt,name=suggestions,proto3" json:"suggestions,omitempty"`
+	Accepted         int32                  `protobuf:"varint,4,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	Modified         int32                  `protobuf:"varint,5,opt,name=modified,proto3" json:"modified,omitempty"`
+	Rejected         int32                  `protobuf:"varint,6,opt,name=rejected,proto3" json:"rejected,omitempty"`
+	Undecided        int32                  `protobuf:"varint,7,opt,name=undecided,proto3" json:"undecided,omitempty"`
+	Compared         int32                  `protobuf:"varint,8,opt,name=compared,proto3" json:"compared,omitempty"`
+	Higher           int32                  `protobuf:"varint,9,opt,name=higher,proto3" json:"higher,omitempty"`
+	Lower            int32                  `protobuf:"varint,10,opt,name=lower,proto3" json:"lower,omitempty"`
+	SameTotalChanged int32                  `protobuf:"varint,11,opt,name=sameTotalChanged,proto3" json:"sameTotalChanged,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ScoreEffects) Reset() {
+	*x = ScoreEffects{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScoreEffects) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScoreEffects) ProtoMessage() {}
+
+func (x *ScoreEffects) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScoreEffects.ProtoReflect.Descriptor instead.
+func (*ScoreEffects) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *ScoreEffects) GetHidden() bool {
+	if x != nil {
+		return x.Hidden
+	}
+	return false
+}
+
+func (x *ScoreEffects) GetCases() int32 {
+	if x != nil {
+		return x.Cases
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetSuggestions() int32 {
+	if x != nil {
+		return x.Suggestions
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetAccepted() int32 {
+	if x != nil {
+		return x.Accepted
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetModified() int32 {
+	if x != nil {
+		return x.Modified
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetRejected() int32 {
+	if x != nil {
+		return x.Rejected
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetUndecided() int32 {
+	if x != nil {
+		return x.Undecided
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetCompared() int32 {
+	if x != nil {
+		return x.Compared
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetHigher() int32 {
+	if x != nil {
+		return x.Higher
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetLower() int32 {
+	if x != nil {
+		return x.Lower
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetSameTotalChanged() int32 {
+	if x != nil {
+		return x.SameTotalChanged
 	}
 	return 0
 }
@@ -4954,12 +5225,23 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\finstructions\x18\v \x01(\tR\finstructions\"a\n" +
 	"\x0eEvaluationPage\x129\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.shared.operations.EvaluationViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x05R\x05count\"\xae\x01\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\"[\n" +
+	"\fReviewSource\x123\n" +
+	"\bmaterial\x18\x01 \x01(\v2\x17.google.protobuf.StructR\bmaterial\x12\x16\n" +
+	"\x06digest\x18\x02 \x01(\tR\x06digest\"\x85\x01\n" +
+	"\rReviewRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12 \n" +
+	"\x06digest\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xa0\x01@R\x06digest\x127\n" +
+	"\x12anonymousConfirmed\x18\x03 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x12anonymousConfirmed\"\xab\x03\n" +
 	"\rResultRequest\x12-\n" +
 	"\fsubmissionID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fsubmissionID\x12\"\n" +
 	"\x06result\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\x80\x10R\x06result\x126\n" +
-	"\x0fscoreHundredths\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x00R\x0fscoreHundredths\x88\x01\x01B\x12\n" +
+	"\x0fscoreHundredths\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x00R\x0fscoreHundredths\x88\x01\x01\x12/\n" +
+	"\x0eaiEvaluationID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0eaiEvaluationID\x12A\n" +
+	"\badoption\x18\x05 \x01(\tB%\xbaH\"r R\x00R\bacceptedR\bmodifiedR\brejectedR\badoption\x12J\n" +
+	"\fchangeReason\x18\x06 \x01(\tB&\xbaH#r!R\x00R\x06rubricR\bevidenceR\x04biasR\x05otherR\fchangeReason\x12;\n" +
+	"\freviewScores\x18\a \x01(\v2\x17.google.protobuf.StructR\freviewScoresB\x12\n" +
 	"\x10_scoreHundredths\"\xbf\x01\n" +
 	"\x0eReceiptRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12'\n" +
@@ -5201,7 +5483,20 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\bresolved\x18\x02 \x01(\v2&.api.shared.operations.AgentBindingRefR\bresolved\x12\"\n" +
 	"\ftargetDigest\x18\x03 \x01(\tR\ftargetDigest\x12\x1a\n" +
 	"\brevision\x18\x04 \x01(\x03R\brevision\x12(\n" +
-	"\x0freleaseRevision\x18\x05 \x01(\x03R\x0freleaseRevisionBZ\n" +
+	"\x0freleaseRevision\x18\x05 \x01(\x03R\x0freleaseRevision\"\xc6\x02\n" +
+	"\fScoreEffects\x12\x16\n" +
+	"\x06hidden\x18\x01 \x01(\bR\x06hidden\x12\x14\n" +
+	"\x05cases\x18\x02 \x01(\x05R\x05cases\x12 \n" +
+	"\vsuggestions\x18\x03 \x01(\x05R\vsuggestions\x12\x1a\n" +
+	"\baccepted\x18\x04 \x01(\x05R\baccepted\x12\x1a\n" +
+	"\bmodified\x18\x05 \x01(\x05R\bmodified\x12\x1a\n" +
+	"\brejected\x18\x06 \x01(\x05R\brejected\x12\x1c\n" +
+	"\tundecided\x18\a \x01(\x05R\tundecided\x12\x1a\n" +
+	"\bcompared\x18\b \x01(\x05R\bcompared\x12\x16\n" +
+	"\x06higher\x18\t \x01(\x05R\x06higher\x12\x14\n" +
+	"\x05lower\x18\n" +
+	" \x01(\x05R\x05lower\x12*\n" +
+	"\x10sameTotalChanged\x18\v \x01(\x05R\x10sameTotalChangedBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var (
@@ -5216,7 +5511,7 @@ func file_shared_operations_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
+var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 73)
 var file_shared_operations_v1_plus_message_proto_goTypes = []any{
 	(*CollectionNameRequest)(nil),           // 0: api.shared.operations.CollectionNameRequest
 	(*EntryPage)(nil),                       // 1: api.shared.operations.EntryPage
@@ -5247,108 +5542,113 @@ var file_shared_operations_v1_plus_message_proto_goTypes = []any{
 	(*ScoreRequest)(nil),                    // 26: api.shared.operations.ScoreRequest
 	(*EvaluationView)(nil),                  // 27: api.shared.operations.EvaluationView
 	(*EvaluationPage)(nil),                  // 28: api.shared.operations.EvaluationPage
-	(*ResultRequest)(nil),                   // 29: api.shared.operations.ResultRequest
-	(*ReceiptRequest)(nil),                  // 30: api.shared.operations.ReceiptRequest
-	(*ReceiptView)(nil),                     // 31: api.shared.operations.ReceiptView
-	(*ManagedActivitySearch)(nil),           // 32: api.shared.operations.ManagedActivitySearch
-	(*ReceivedInterestPage)(nil),            // 33: api.shared.operations.ReceivedInterestPage
-	(*AudienceReportRequest)(nil),           // 34: api.shared.operations.AudienceReportRequest
-	(*RecipientRef)(nil),                    // 35: api.shared.operations.RecipientRef
-	(*AudienceReport)(nil),                  // 36: api.shared.operations.AudienceReport
-	(*CollectionReport)(nil),                // 37: api.shared.operations.CollectionReport
-	(*FieldAggregate)(nil),                  // 38: api.shared.operations.FieldAggregate
-	(*SchemaUsage)(nil),                     // 39: api.shared.operations.SchemaUsage
-	(*OpportunityKey)(nil),                  // 40: api.shared.operations.OpportunityKey
-	(*OpportunityPublishRequest)(nil),       // 41: api.shared.operations.OpportunityPublishRequest
-	(*OpportunityProgress)(nil),             // 42: api.shared.operations.OpportunityProgress
-	(*OpportunityView)(nil),                 // 43: api.shared.operations.OpportunityView
-	(*OpportunityFeed)(nil),                 // 44: api.shared.operations.OpportunityFeed
-	(*InterestRequest)(nil),                 // 45: api.shared.operations.InterestRequest
-	(*InterestView)(nil),                    // 46: api.shared.operations.InterestView
-	(*InterestPage)(nil),                    // 47: api.shared.operations.InterestPage
-	(*OpportunitySaveRequest)(nil),          // 48: api.shared.operations.OpportunitySaveRequest
-	(*MetadataKey)(nil),                     // 49: api.shared.operations.MetadataKey
-	(*MetadataChange)(nil),                  // 50: api.shared.operations.MetadataChange
-	(*MetadataFilter)(nil),                  // 51: api.shared.operations.MetadataFilter
-	(*MatchingResources)(nil),               // 52: api.shared.operations.MatchingResources
-	(*TodoRetryRequest)(nil),                // 53: api.shared.operations.TodoRetryRequest
-	(*AgentBindingRef)(nil),                 // 54: api.shared.operations.AgentBindingRef
-	(*BindingChoice)(nil),                   // 55: api.shared.operations.BindingChoice
-	(*BindingChoices)(nil),                  // 56: api.shared.operations.BindingChoices
-	(*ListEvaluationBindingsRequest)(nil),   // 57: api.shared.operations.ListEvaluationBindingsRequest
-	(*PreviewEvaluationBindingRequest)(nil), // 58: api.shared.operations.PreviewEvaluationBindingRequest
-	(*EvaluationBinding)(nil),               // 59: api.shared.operations.EvaluationBinding
-	nil,                                     // 60: api.shared.operations.CollectionReport.ByDayEntry
-	nil,                                     // 61: api.shared.operations.FieldAggregate.DistributionEntry
-	nil,                                     // 62: api.shared.operations.SchemaUsage.CountsEntry
-	nil,                                     // 63: api.shared.operations.OpportunityView.CountsEntry
-	nil,                                     // 64: api.shared.operations.OpportunityView.TitleI18nEntry
-	nil,                                     // 65: api.shared.operations.OpportunityView.ContentI18nEntry
-	nil,                                     // 66: api.shared.operations.OpportunityView.CoverI18nEntry
-	nil,                                     // 67: api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
-	nil,                                     // 68: api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
-	nil,                                     // 69: api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
-	(*structpb.Struct)(nil),                 // 70: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),               // 71: api.apicommon.FileAttachment
-	(*ListActivityRequest)(nil),             // 72: api.shared.operations.ListActivityRequest
-	(*v1.ResourceMetadataSpace)(nil),        // 73: api.apicommon.ResourceMetadataSpace
-	(*v1.ResourceMetadataExpression)(nil),   // 74: api.apicommon.ResourceMetadataExpression
+	(*ReviewSource)(nil),                    // 29: api.shared.operations.ReviewSource
+	(*ReviewRequest)(nil),                   // 30: api.shared.operations.ReviewRequest
+	(*ResultRequest)(nil),                   // 31: api.shared.operations.ResultRequest
+	(*ReceiptRequest)(nil),                  // 32: api.shared.operations.ReceiptRequest
+	(*ReceiptView)(nil),                     // 33: api.shared.operations.ReceiptView
+	(*ManagedActivitySearch)(nil),           // 34: api.shared.operations.ManagedActivitySearch
+	(*ReceivedInterestPage)(nil),            // 35: api.shared.operations.ReceivedInterestPage
+	(*AudienceReportRequest)(nil),           // 36: api.shared.operations.AudienceReportRequest
+	(*RecipientRef)(nil),                    // 37: api.shared.operations.RecipientRef
+	(*AudienceReport)(nil),                  // 38: api.shared.operations.AudienceReport
+	(*CollectionReport)(nil),                // 39: api.shared.operations.CollectionReport
+	(*FieldAggregate)(nil),                  // 40: api.shared.operations.FieldAggregate
+	(*SchemaUsage)(nil),                     // 41: api.shared.operations.SchemaUsage
+	(*OpportunityKey)(nil),                  // 42: api.shared.operations.OpportunityKey
+	(*OpportunityPublishRequest)(nil),       // 43: api.shared.operations.OpportunityPublishRequest
+	(*OpportunityProgress)(nil),             // 44: api.shared.operations.OpportunityProgress
+	(*OpportunityView)(nil),                 // 45: api.shared.operations.OpportunityView
+	(*OpportunityFeed)(nil),                 // 46: api.shared.operations.OpportunityFeed
+	(*InterestRequest)(nil),                 // 47: api.shared.operations.InterestRequest
+	(*InterestView)(nil),                    // 48: api.shared.operations.InterestView
+	(*InterestPage)(nil),                    // 49: api.shared.operations.InterestPage
+	(*OpportunitySaveRequest)(nil),          // 50: api.shared.operations.OpportunitySaveRequest
+	(*MetadataKey)(nil),                     // 51: api.shared.operations.MetadataKey
+	(*MetadataChange)(nil),                  // 52: api.shared.operations.MetadataChange
+	(*MetadataFilter)(nil),                  // 53: api.shared.operations.MetadataFilter
+	(*MatchingResources)(nil),               // 54: api.shared.operations.MatchingResources
+	(*TodoRetryRequest)(nil),                // 55: api.shared.operations.TodoRetryRequest
+	(*AgentBindingRef)(nil),                 // 56: api.shared.operations.AgentBindingRef
+	(*BindingChoice)(nil),                   // 57: api.shared.operations.BindingChoice
+	(*BindingChoices)(nil),                  // 58: api.shared.operations.BindingChoices
+	(*ListEvaluationBindingsRequest)(nil),   // 59: api.shared.operations.ListEvaluationBindingsRequest
+	(*PreviewEvaluationBindingRequest)(nil), // 60: api.shared.operations.PreviewEvaluationBindingRequest
+	(*EvaluationBinding)(nil),               // 61: api.shared.operations.EvaluationBinding
+	(*ScoreEffects)(nil),                    // 62: api.shared.operations.ScoreEffects
+	nil,                                     // 63: api.shared.operations.CollectionReport.ByDayEntry
+	nil,                                     // 64: api.shared.operations.FieldAggregate.DistributionEntry
+	nil,                                     // 65: api.shared.operations.SchemaUsage.CountsEntry
+	nil,                                     // 66: api.shared.operations.OpportunityView.CountsEntry
+	nil,                                     // 67: api.shared.operations.OpportunityView.TitleI18nEntry
+	nil,                                     // 68: api.shared.operations.OpportunityView.ContentI18nEntry
+	nil,                                     // 69: api.shared.operations.OpportunityView.CoverI18nEntry
+	nil,                                     // 70: api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
+	nil,                                     // 71: api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
+	nil,                                     // 72: api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
+	(*structpb.Struct)(nil),                 // 73: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),               // 74: api.apicommon.FileAttachment
+	(*ListActivityRequest)(nil),             // 75: api.shared.operations.ListActivityRequest
+	(*v1.ResourceMetadataSpace)(nil),        // 76: api.apicommon.ResourceMetadataSpace
+	(*v1.ResourceMetadataExpression)(nil),   // 77: api.apicommon.ResourceMetadataExpression
 }
 var file_shared_operations_v1_plus_message_proto_depIdxs = []int32{
-	70, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
-	70, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
-	70, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
-	71, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
-	70, // 4: api.shared.operations.AnnouncementView.feedbackSchema:type_name -> google.protobuf.Struct
-	31, // 5: api.shared.operations.AnnouncementView.receipt:type_name -> api.shared.operations.ReceiptView
+	73, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
+	73, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
+	73, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
+	74, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
+	73, // 4: api.shared.operations.AnnouncementView.feedbackSchema:type_name -> google.protobuf.Struct
+	33, // 5: api.shared.operations.AnnouncementView.receipt:type_name -> api.shared.operations.ReceiptView
 	7,  // 6: api.shared.operations.AnnouncementFeed.data:type_name -> api.shared.operations.AnnouncementView
-	71, // 7: api.shared.operations.ActivityView.attachments:type_name -> api.apicommon.FileAttachment
-	70, // 8: api.shared.operations.ActivityView.registrationSchema:type_name -> google.protobuf.Struct
-	70, // 9: api.shared.operations.ActivityView.submissionSchema:type_name -> google.protobuf.Struct
+	74, // 7: api.shared.operations.ActivityView.attachments:type_name -> api.apicommon.FileAttachment
+	73, // 8: api.shared.operations.ActivityView.registrationSchema:type_name -> google.protobuf.Struct
+	73, // 9: api.shared.operations.ActivityView.submissionSchema:type_name -> google.protobuf.Struct
 	9,  // 10: api.shared.operations.ActivityFeed.data:type_name -> api.shared.operations.ActivityView
-	70, // 11: api.shared.operations.WorkRequest.content:type_name -> google.protobuf.Struct
-	70, // 12: api.shared.operations.WorkView.content:type_name -> google.protobuf.Struct
-	70, // 13: api.shared.operations.WorkView.schema:type_name -> google.protobuf.Struct
+	73, // 11: api.shared.operations.WorkRequest.content:type_name -> google.protobuf.Struct
+	73, // 12: api.shared.operations.WorkView.content:type_name -> google.protobuf.Struct
+	73, // 13: api.shared.operations.WorkView.schema:type_name -> google.protobuf.Struct
 	22, // 14: api.shared.operations.PublishedResultPage.data:type_name -> api.shared.operations.PublishedResult
 	20, // 15: api.shared.operations.WorkPage.data:type_name -> api.shared.operations.WorkView
-	70, // 16: api.shared.operations.ScoreRequest.content:type_name -> google.protobuf.Struct
+	73, // 16: api.shared.operations.ScoreRequest.content:type_name -> google.protobuf.Struct
 	20, // 17: api.shared.operations.EvaluationView.work:type_name -> api.shared.operations.WorkView
-	70, // 18: api.shared.operations.EvaluationView.schema:type_name -> google.protobuf.Struct
-	70, // 19: api.shared.operations.EvaluationView.content:type_name -> google.protobuf.Struct
+	73, // 18: api.shared.operations.EvaluationView.schema:type_name -> google.protobuf.Struct
+	73, // 19: api.shared.operations.EvaluationView.content:type_name -> google.protobuf.Struct
 	27, // 20: api.shared.operations.EvaluationPage.data:type_name -> api.shared.operations.EvaluationView
-	70, // 21: api.shared.operations.ReceiptRequest.content:type_name -> google.protobuf.Struct
-	70, // 22: api.shared.operations.ReceiptView.content:type_name -> google.protobuf.Struct
-	72, // 23: api.shared.operations.ManagedActivitySearch.filter:type_name -> api.shared.operations.ListActivityRequest
-	35, // 24: api.shared.operations.AudienceReport.missing:type_name -> api.shared.operations.RecipientRef
-	60, // 25: api.shared.operations.CollectionReport.byDay:type_name -> api.shared.operations.CollectionReport.ByDayEntry
-	38, // 26: api.shared.operations.CollectionReport.fields:type_name -> api.shared.operations.FieldAggregate
-	61, // 27: api.shared.operations.FieldAggregate.distribution:type_name -> api.shared.operations.FieldAggregate.DistributionEntry
-	62, // 28: api.shared.operations.SchemaUsage.counts:type_name -> api.shared.operations.SchemaUsage.CountsEntry
-	71, // 29: api.shared.operations.OpportunityView.attachments:type_name -> api.apicommon.FileAttachment
-	70, // 30: api.shared.operations.OpportunityView.interestSchema:type_name -> google.protobuf.Struct
-	63, // 31: api.shared.operations.OpportunityView.counts:type_name -> api.shared.operations.OpportunityView.CountsEntry
-	64, // 32: api.shared.operations.OpportunityView.titleI18n:type_name -> api.shared.operations.OpportunityView.TitleI18nEntry
-	65, // 33: api.shared.operations.OpportunityView.contentI18n:type_name -> api.shared.operations.OpportunityView.ContentI18nEntry
-	66, // 34: api.shared.operations.OpportunityView.coverI18n:type_name -> api.shared.operations.OpportunityView.CoverI18nEntry
-	43, // 35: api.shared.operations.OpportunityFeed.data:type_name -> api.shared.operations.OpportunityView
-	70, // 36: api.shared.operations.InterestRequest.content:type_name -> google.protobuf.Struct
-	70, // 37: api.shared.operations.InterestView.content:type_name -> google.protobuf.Struct
-	46, // 38: api.shared.operations.InterestPage.data:type_name -> api.shared.operations.InterestView
-	71, // 39: api.shared.operations.OpportunitySaveRequest.attachments:type_name -> api.apicommon.FileAttachment
-	67, // 40: api.shared.operations.OpportunitySaveRequest.titleI18n:type_name -> api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
-	68, // 41: api.shared.operations.OpportunitySaveRequest.contentI18n:type_name -> api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
-	69, // 42: api.shared.operations.OpportunitySaveRequest.coverI18n:type_name -> api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
-	73, // 43: api.shared.operations.MetadataChange.metadata:type_name -> api.apicommon.ResourceMetadataSpace
-	74, // 44: api.shared.operations.MetadataFilter.expression:type_name -> api.apicommon.ResourceMetadataExpression
-	55, // 45: api.shared.operations.BindingChoices.data:type_name -> api.shared.operations.BindingChoice
-	54, // 46: api.shared.operations.PreviewEvaluationBindingRequest.selection:type_name -> api.shared.operations.AgentBindingRef
-	54, // 47: api.shared.operations.EvaluationBinding.selection:type_name -> api.shared.operations.AgentBindingRef
-	54, // 48: api.shared.operations.EvaluationBinding.resolved:type_name -> api.shared.operations.AgentBindingRef
-	49, // [49:49] is the sub-list for method output_type
-	49, // [49:49] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	73, // 21: api.shared.operations.ReviewSource.material:type_name -> google.protobuf.Struct
+	73, // 22: api.shared.operations.ResultRequest.reviewScores:type_name -> google.protobuf.Struct
+	73, // 23: api.shared.operations.ReceiptRequest.content:type_name -> google.protobuf.Struct
+	73, // 24: api.shared.operations.ReceiptView.content:type_name -> google.protobuf.Struct
+	75, // 25: api.shared.operations.ManagedActivitySearch.filter:type_name -> api.shared.operations.ListActivityRequest
+	37, // 26: api.shared.operations.AudienceReport.missing:type_name -> api.shared.operations.RecipientRef
+	63, // 27: api.shared.operations.CollectionReport.byDay:type_name -> api.shared.operations.CollectionReport.ByDayEntry
+	40, // 28: api.shared.operations.CollectionReport.fields:type_name -> api.shared.operations.FieldAggregate
+	64, // 29: api.shared.operations.FieldAggregate.distribution:type_name -> api.shared.operations.FieldAggregate.DistributionEntry
+	65, // 30: api.shared.operations.SchemaUsage.counts:type_name -> api.shared.operations.SchemaUsage.CountsEntry
+	74, // 31: api.shared.operations.OpportunityView.attachments:type_name -> api.apicommon.FileAttachment
+	73, // 32: api.shared.operations.OpportunityView.interestSchema:type_name -> google.protobuf.Struct
+	66, // 33: api.shared.operations.OpportunityView.counts:type_name -> api.shared.operations.OpportunityView.CountsEntry
+	67, // 34: api.shared.operations.OpportunityView.titleI18n:type_name -> api.shared.operations.OpportunityView.TitleI18nEntry
+	68, // 35: api.shared.operations.OpportunityView.contentI18n:type_name -> api.shared.operations.OpportunityView.ContentI18nEntry
+	69, // 36: api.shared.operations.OpportunityView.coverI18n:type_name -> api.shared.operations.OpportunityView.CoverI18nEntry
+	45, // 37: api.shared.operations.OpportunityFeed.data:type_name -> api.shared.operations.OpportunityView
+	73, // 38: api.shared.operations.InterestRequest.content:type_name -> google.protobuf.Struct
+	73, // 39: api.shared.operations.InterestView.content:type_name -> google.protobuf.Struct
+	48, // 40: api.shared.operations.InterestPage.data:type_name -> api.shared.operations.InterestView
+	74, // 41: api.shared.operations.OpportunitySaveRequest.attachments:type_name -> api.apicommon.FileAttachment
+	70, // 42: api.shared.operations.OpportunitySaveRequest.titleI18n:type_name -> api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
+	71, // 43: api.shared.operations.OpportunitySaveRequest.contentI18n:type_name -> api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
+	72, // 44: api.shared.operations.OpportunitySaveRequest.coverI18n:type_name -> api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
+	76, // 45: api.shared.operations.MetadataChange.metadata:type_name -> api.apicommon.ResourceMetadataSpace
+	77, // 46: api.shared.operations.MetadataFilter.expression:type_name -> api.apicommon.ResourceMetadataExpression
+	57, // 47: api.shared.operations.BindingChoices.data:type_name -> api.shared.operations.BindingChoice
+	56, // 48: api.shared.operations.PreviewEvaluationBindingRequest.selection:type_name -> api.shared.operations.AgentBindingRef
+	56, // 49: api.shared.operations.EvaluationBinding.selection:type_name -> api.shared.operations.AgentBindingRef
+	56, // 50: api.shared.operations.EvaluationBinding.resolved:type_name -> api.shared.operations.AgentBindingRef
+	51, // [51:51] is the sub-list for method output_type
+	51, // [51:51] is the sub-list for method input_type
+	51, // [51:51] is the sub-list for extension type_name
+	51, // [51:51] is the sub-list for extension extendee
+	0,  // [0:51] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_plus_message_proto_init() }
@@ -5361,15 +5661,15 @@ func file_shared_operations_v1_plus_message_proto_init() {
 	file_shared_operations_v1_plus_message_proto_msgTypes[15].OneofWrappers = []any{}
 	file_shared_operations_v1_plus_message_proto_msgTypes[20].OneofWrappers = []any{}
 	file_shared_operations_v1_plus_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_shared_operations_v1_plus_message_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_operations_v1_plus_message_proto_msgTypes[50].OneofWrappers = []any{}
+	file_shared_operations_v1_plus_message_proto_msgTypes[31].OneofWrappers = []any{}
+	file_shared_operations_v1_plus_message_proto_msgTypes[52].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_plus_message_proto_rawDesc), len(file_shared_operations_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   70,
+			NumMessages:   73,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

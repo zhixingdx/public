@@ -306,6 +306,26 @@ message AnswerFeedback {
   bool replayed = 3;
 }
 
+// key 仅用于匹配服务端预登记的试跑，不接受模型提供的项目号、资料号或检索条件。
+message ReadProjectTrialRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string staffID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string key = 4 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,32}$"}];
+  string recipientDigest = 5 [(buf.validate.field).string = {pattern:"^[0-9a-f]{64}$"}];
+  string question = 6 [(buf.validate.field).string = {min_bytes:1,max_bytes:8000}];
+  string path = 7 [(buf.validate.field).string = {in:["manual","deterministic","adk"]}];
+  bool read = 8;
+}
+message ReadProjectTrialReply {
+  string digest = 1;
+  int32 objects = 2;
+  int32 bytes = 3;
+  int64 expiresAt = 4;
+  // 只有实际取数时才提供通过权限检查的项目问答规范输入。预检不返回任何资料正文。
+  string input = 5;
+}
+
 // 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。
 message GetAgentRunOutcomeRequest {
   string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
@@ -391,10 +411,11 @@ message AnswerGroup {
   ProgressCosts costs = 20;
 }
 message ProgressCosts {
-  // 仅完整结算、获准零价、自配免点、拒绝预占、释放或平台承担记为已核实。
+  // 每笔原单只计一次，未知优先于未决，所有步骤均核实才记为已核实。
   int32 verified = 1;
   int32 unknown = 2;
   int32 pending = 3;
+  // 以下各类计实际模型步骤数。多步原单可以对应多次独立结算。
   int32 external = 4;
   int32 free = 5;
   int32 released = 6;
@@ -408,4 +429,11 @@ message ProgressCosts {
   optional int64 pendingMicros = 11;
   int64 firstCheckedAt = 12;
   int64 lastCheckedAt = 13;
+  // 仅统计可还原完整链路的实际模型步骤。四个步骤字段与原单笔数分开。
+  int32 steps = 14;
+  int32 verifiedSteps = 15;
+  int32 pendingSteps = 16;
+  int32 unknownSteps = 17;
+  // 未能还原完整步骤的原单数，计入 unknown，不据此推测实际步数。
+  int32 unlinked = 18;
 }

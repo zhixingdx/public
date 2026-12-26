@@ -71,6 +71,7 @@ const OperationSharedAssessmentManagePlusListReviewTasks = "/api.shared.assessme
 const OperationSharedAssessmentManagePlusListRubricVersions = "/api.shared.assessment.SharedAssessmentManagePlus/ListRubricVersions"
 const OperationSharedAssessmentManagePlusPreviewGradingPlan = "/api.shared.assessment.SharedAssessmentManagePlus/PreviewGradingPlan"
 const OperationSharedAssessmentManagePlusPreviewRegrade = "/api.shared.assessment.SharedAssessmentManagePlus/PreviewRegrade"
+const OperationSharedAssessmentManagePlusReadGradingEffects = "/api.shared.assessment.SharedAssessmentManagePlus/ReadGradingEffects"
 const OperationSharedAssessmentManagePlusRecordDecision = "/api.shared.assessment.SharedAssessmentManagePlus/RecordDecision"
 const OperationSharedAssessmentManagePlusReleaseResults = "/api.shared.assessment.SharedAssessmentManagePlus/ReleaseResults"
 const OperationSharedAssessmentManagePlusRequestMyReview = "/api.shared.assessment.SharedAssessmentManagePlus/RequestMyReview"
@@ -210,6 +211,8 @@ type SharedAssessmentManagePlusHTTPServer interface {
 	PreviewGradingPlan(context.Context, *PlanPreviewRequest) (*PlanPreview, error)
 	// PreviewRegrade 预演更正范围并冻结目标
 	PreviewRegrade(context.Context, *PreviewRegradeRequest) (*ImpactView, error)
+	// ReadGradingEffects 读取本单位场次当前生效判分的智能辅助效果。
+	ReadGradingEffects(context.Context, *AssignmentKey) (*ScoreEffects, error)
 	// RecordDecision 记录分项评分决定与采纳依据
 	RecordDecision(context.Context, *DecisionInput) (*DecisionAck, error)
 	// ReleaseResults 公布成绩及更正修订
@@ -355,6 +358,7 @@ func RegisterSharedAssessmentManagePlusHTTPServer(s *http.Server, srv SharedAsse
 	r.Handle("POST", "/api/shared/assessment/manage/grading/plan/preview", _SharedAssessmentManagePlus_PreviewGradingPlan0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/assessment/manage/grading/plan/detail", _SharedAssessmentManagePlus_GetGradingPlan0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/assessment/manage/grading/aiRun/list", _SharedAssessmentManagePlus_ListAIGradeRuns0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/assessment/manage/grading/aiRun/effects", _SharedAssessmentManagePlus_ReadGradingEffects0_HTTP_Handler(srv))
 }
 
 func _SharedAssessmentManagePlus_CreateBank0_HTTP_Handler(srv SharedAssessmentManagePlusHTTPServer) func(ctx http.Context) error {
@@ -1934,6 +1938,25 @@ func _SharedAssessmentManagePlus_ListAIGradeRuns0_HTTP_Handler(srv SharedAssessm
 	}
 }
 
+func _SharedAssessmentManagePlus_ReadGradingEffects0_HTTP_Handler(srv SharedAssessmentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssignmentKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAssessmentManagePlusReadGradingEffects)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadGradingEffects(ctx, req.(*AssignmentKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ScoreEffects)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedAssessmentManagePlusHTTPClient interface {
 	// AdjustCandidate 调整个人补额或时长
 	AdjustCandidate(ctx context.Context, req *AdjustCandidateRequest, opts ...http.CallOption) (rsp *CandidateAck, err error)
@@ -2043,6 +2066,8 @@ type SharedAssessmentManagePlusHTTPClient interface {
 	PreviewGradingPlan(ctx context.Context, req *PlanPreviewRequest, opts ...http.CallOption) (rsp *PlanPreview, err error)
 	// PreviewRegrade 预演更正范围并冻结目标
 	PreviewRegrade(ctx context.Context, req *PreviewRegradeRequest, opts ...http.CallOption) (rsp *ImpactView, err error)
+	// ReadGradingEffects 读取本单位场次当前生效判分的智能辅助效果。
+	ReadGradingEffects(ctx context.Context, req *AssignmentKey, opts ...http.CallOption) (rsp *ScoreEffects, err error)
 	// RecordDecision 记录分项评分决定与采纳依据
 	RecordDecision(ctx context.Context, req *DecisionInput, opts ...http.CallOption) (rsp *DecisionAck, err error)
 	// ReleaseResults 公布成绩及更正修订
@@ -3074,6 +3099,24 @@ func (c *SharedAssessmentManagePlusHTTPClientImpl) PreviewRegrade(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAssessmentManagePlusPreviewRegrade),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReadGradingEffects 读取本单位场次当前生效判分的智能辅助效果。
+func (c *SharedAssessmentManagePlusHTTPClientImpl) ReadGradingEffects(ctx context.Context, in *AssignmentKey, opts ...http.CallOption) (*ScoreEffects, error) {
+	var out ScoreEffects
+	pattern := "/api/shared/assessment/manage/grading/aiRun/effects"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAssessmentManagePlusReadGradingEffects),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

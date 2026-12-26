@@ -1962,3 +1962,18 @@ message DeliveryAck {
   string eventID = 1 [(buf.validate.field).string.max_bytes = 255];
   bool accepted = 2;
 }
+
+// ScoreEffects 按当前已发布结果归集，分项偏差只比较明确给出人工决定的建议。
+message ScoreEffects {
+  bool hidden = 1;
+  int32 cases = 2;
+  int32 suggestions = 3;
+  int32 accepted = 4;
+  int32 modified = 5;
+  int32 rejected = 6;
+  int32 undecided = 7;
+  int32 compared = 8;
+  int32 higher = 9;
+  int32 lower = 10;
+  int32 sameTotalChanged = 11;
+}

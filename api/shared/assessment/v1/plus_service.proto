@@ -601,4 +601,11 @@ service SharedAssessmentManagePlus {
       body: "*"
     };
   }
+  // 读取本单位场次当前生效判分的智能辅助效果。
+  rpc ReadGradingEffects(AssignmentKey) returns (ScoreEffects) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/grading/aiRun/effects"
+      body: "*"
+    };
+  }
 }

@@ -36,6 +36,17 @@ message AgentGold {
   repeated ReviewClaim claims = 5 [(buf.validate.field).repeated.max_items = 32];
   // 问答独立标注，不复用检索缺证、进展必引或通用处置。
   QAGold qa = 6;
+  ScoreGold score = 7;
+}
+// 只记录本题关键维度，不得随题面下发，参考分由独立盲评给出。
+message ScoreGold {
+  string contract = 1 [(buf.validate.field).string = {in:["assessment-grading-v1","operations-evaluation-v1"]}];
+  repeated string critical = 2 [(buf.validate.field).repeated = {min_items:1,max_items:256,unique:true,items:{string:{pattern:"^[a-zA-Z_][a-zA-Z_0-9.-]{0,62}$"}}}];
+}
+// 按公开量规的键升序完整列出。测评为题设单位，运营为百分之一分。零分须显式提交。
+message ScoreValue {
+  string key = 1 [(buf.validate.field).string = {pattern:"^[a-zA-Z_][a-zA-Z_0-9.-]{0,62}$"}];
+  optional int64 units = 2 [(buf.validate.field).required = true, (buf.validate.field).int64 = {gte:0,lte:1000000000}];
 }
 // 可答程度与可接受的答复方式由制题人分别指定。全文只由题库和判分侧读取。
 message QAGold {
@@ -118,7 +129,9 @@ message EvaluatorSpec {
 // 全部评阅人使用同一份公开量表，字段和状态均为固定词表。
 message ReviewRubric {
   string instructions = 1 [(buf.validate.field).string.max_bytes = 2048];
-  repeated ReviewField fields = 2 [(buf.validate.field).repeated = {min_items:1,max_items:32}];
+  repeated ReviewField fields = 2 [(buf.validate.field).repeated.max_items = 32];
+  // 独立评分从公开题面读取分项与合法档位，不可同时配置项目词表。
+  string scoreContract = 3 [(buf.validate.field).string.max_bytes = 32];
 }
 message ReviewField {
   string key = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -128,11 +141,12 @@ message ReviewField {
 // 一次独立答卷，不包含候选信息、自由文本或预期。
 message ReviewMarks {
   repeated ReviewAssertion assertions = 1 [(buf.validate.field).repeated.max_items = 64];
-  repeated string checkedSources = 2 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
+  repeated string checkedSources = 2 [(buf.validate.field).repeated = {max_items:20,unique:true}];
   // direct、minor、rewrite、unusable。
   string usability = 3;
   // 问答独立观察。纯澄清与缺证可以没有事实断言。
   QAReview qa = 4;
+  repeated ScoreValue scores = 5 [(buf.validate.field).repeated.max_items = 256];
 }
 message QAReview {
   string observed = 1 [(buf.validate.field).string = {in:["answer","partial","insufficient","clarify"]}];
@@ -390,6 +404,8 @@ message AgentObservation {
   string materialDigest = 15 [(buf.validate.field).string.max_bytes = 64];
   int64 materialUntil = 16;
   int32 answerRunes = 17;
+  // 仅提交通过量规与正式结构校验的完整分项。评阅人不接触此字段。
+  repeated ScoreValue scores = 18 [(buf.validate.field).repeated.max_items = 256];
 }
 // 已取得原单号的模型受理。pending 时 used 必须为零，持久化为空。
 message CallObservation {

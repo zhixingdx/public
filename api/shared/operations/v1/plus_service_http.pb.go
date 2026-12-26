@@ -34,6 +34,7 @@ const OperationSharedOperationsManagePlusGetSchemaUsage = "/api.shared.operation
 const OperationSharedOperationsManagePlusIssueCheckinCode = "/api.shared.operations.SharedOperationsManagePlus/IssueCheckinCode"
 const OperationSharedOperationsManagePlusListEvaluationBindings = "/api.shared.operations.SharedOperationsManagePlus/ListEvaluationBindings"
 const OperationSharedOperationsManagePlusListManagedOpportunities = "/api.shared.operations.SharedOperationsManagePlus/ListManagedOpportunities"
+const OperationSharedOperationsManagePlusPreviewAIReview = "/api.shared.operations.SharedOperationsManagePlus/PreviewAIReview"
 const OperationSharedOperationsManagePlusPreviewEvaluationBinding = "/api.shared.operations.SharedOperationsManagePlus/PreviewEvaluationBinding"
 const OperationSharedOperationsManagePlusProcessInterest = "/api.shared.operations.SharedOperationsManagePlus/ProcessInterest"
 const OperationSharedOperationsManagePlusPublishManagedOpportunity = "/api.shared.operations.SharedOperationsManagePlus/PublishManagedOpportunity"
@@ -41,6 +42,7 @@ const OperationSharedOperationsManagePlusPublishMyOpportunity = "/api.shared.ope
 const OperationSharedOperationsManagePlusPublishResult = "/api.shared.operations.SharedOperationsManagePlus/PublishResult"
 const OperationSharedOperationsManagePlusQueryActivityIDsByMetadata = "/api.shared.operations.SharedOperationsManagePlus/QueryActivityIDsByMetadata"
 const OperationSharedOperationsManagePlusQueryOpportunityIDsByMetadata = "/api.shared.operations.SharedOperationsManagePlus/QueryOpportunityIDsByMetadata"
+const OperationSharedOperationsManagePlusReadEvaluationEffects = "/api.shared.operations.SharedOperationsManagePlus/ReadEvaluationEffects"
 const OperationSharedOperationsManagePlusRecordCheckin = "/api.shared.operations.SharedOperationsManagePlus/RecordCheckin"
 const OperationSharedOperationsManagePlusReplaceActivityMetadata = "/api.shared.operations.SharedOperationsManagePlus/ReplaceActivityMetadata"
 const OperationSharedOperationsManagePlusReplaceOpportunityMetadata = "/api.shared.operations.SharedOperationsManagePlus/ReplaceOpportunityMetadata"
@@ -69,7 +71,7 @@ type SharedOperationsManagePlusHTTPServer interface {
 	// DetailManagedOpportunity 查看本单位合作详情
 	DetailManagedOpportunity(context.Context, *ResourceKey) (*OpportunityView, error)
 	// EvaluateWithAI 执行作品的智能体辅助评分
-	EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error)
+	EvaluateWithAI(context.Context, *ReviewRequest) (*EvaluationView, error)
 	// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
 	FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error)
 	// GetActivityMetadata 获取活动主体元数据
@@ -86,6 +88,8 @@ type SharedOperationsManagePlusHTTPServer interface {
 	ListEvaluationBindings(context.Context, *ListEvaluationBindingsRequest) (*BindingChoices, error)
 	// ListManagedOpportunities 管理本单位合作机会
 	ListManagedOpportunities(context.Context, *EntryPage) (*OpportunityFeed, error)
+	// PreviewAIReview 查看裁剪后的待送模作品，未核准的内容不得派发。
+	PreviewAIReview(context.Context, *ResourceKey) (*ReviewSource, error)
 	// PreviewEvaluationBinding 预检活动将固定的评审目标。
 	PreviewEvaluationBinding(context.Context, *PreviewEvaluationBindingRequest) (*EvaluationBinding, error)
 	// ProcessInterest [免权限] 处理本人负责机会的合作意向
@@ -100,6 +104,8 @@ type SharedOperationsManagePlusHTTPServer interface {
 	QueryActivityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error)
 	// QueryOpportunityIDsByMetadata 检索合作机会主体元数据
 	QueryOpportunityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error)
+	// ReadEvaluationEffects 读取本单位活动已发布作品的智能评审效果。
+	ReadEvaluationEffects(context.Context, *ResourceKey) (*ScoreEffects, error)
 	// RecordCheckin 为已通过的参与者代签
 	RecordCheckin(context.Context, *CheckinRequest) (*ActionReceipt, error)
 	// ReplaceActivityMetadata 替换活动主体元数据
@@ -152,6 +158,8 @@ func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOper
 	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/assign", _SharedOperationsManagePlus_AssignEvaluators0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activity/listEvaluationBindings", _SharedOperationsManagePlus_ListEvaluationBindings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activity/previewEvaluationBinding", _SharedOperationsManagePlus_PreviewEvaluationBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/previewAI", _SharedOperationsManagePlus_PreviewAIReview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/effects", _SharedOperationsManagePlus_ReadEvaluationEffects0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/ai", _SharedOperationsManagePlus_EvaluateWithAI0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySubmission/confirm", _SharedOperationsManagePlus_ConfirmResult0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySubmission/publish", _SharedOperationsManagePlus_PublishResult0_HTTP_Handler(srv))
@@ -585,15 +593,53 @@ func _SharedOperationsManagePlus_PreviewEvaluationBinding0_HTTP_Handler(srv Shar
 	}
 }
 
-func _SharedOperationsManagePlus_EvaluateWithAI0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsManagePlus_PreviewAIReview0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusPreviewAIReview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewAIReview(ctx, req.(*ResourceKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReviewSource)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManagePlus_ReadEvaluationEffects0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResourceKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusReadEvaluationEffects)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadEvaluationEffects(ctx, req.(*ResourceKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ScoreEffects)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManagePlus_EvaluateWithAI0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
 		http.SetOperation(ctx, OperationSharedOperationsManagePlusEvaluateWithAI)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EvaluateWithAI(ctx, req.(*ResourceKey))
+			return srv.EvaluateWithAI(ctx, req.(*ReviewRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -846,7 +892,7 @@ type SharedOperationsManagePlusHTTPClient interface {
 	// DetailManagedOpportunity 查看本单位合作详情
 	DetailManagedOpportunity(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *OpportunityView, err error)
 	// EvaluateWithAI 执行作品的智能体辅助评分
-	EvaluateWithAI(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *EvaluationView, err error)
+	EvaluateWithAI(ctx context.Context, req *ReviewRequest, opts ...http.CallOption) (rsp *EvaluationView, err error)
 	// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
 	FormUploadCredential(ctx context.Context, req *FormUploadRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 	// GetActivityMetadata 获取活动主体元数据
@@ -863,6 +909,8 @@ type SharedOperationsManagePlusHTTPClient interface {
 	ListEvaluationBindings(ctx context.Context, req *ListEvaluationBindingsRequest, opts ...http.CallOption) (rsp *BindingChoices, err error)
 	// ListManagedOpportunities 管理本单位合作机会
 	ListManagedOpportunities(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *OpportunityFeed, err error)
+	// PreviewAIReview 查看裁剪后的待送模作品，未核准的内容不得派发。
+	PreviewAIReview(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *ReviewSource, err error)
 	// PreviewEvaluationBinding 预检活动将固定的评审目标。
 	PreviewEvaluationBinding(ctx context.Context, req *PreviewEvaluationBindingRequest, opts ...http.CallOption) (rsp *EvaluationBinding, err error)
 	// ProcessInterest [免权限] 处理本人负责机会的合作意向
@@ -877,6 +925,8 @@ type SharedOperationsManagePlusHTTPClient interface {
 	QueryActivityIDsByMetadata(ctx context.Context, req *MetadataFilter, opts ...http.CallOption) (rsp *MatchingResources, err error)
 	// QueryOpportunityIDsByMetadata 检索合作机会主体元数据
 	QueryOpportunityIDsByMetadata(ctx context.Context, req *MetadataFilter, opts ...http.CallOption) (rsp *MatchingResources, err error)
+	// ReadEvaluationEffects 读取本单位活动已发布作品的智能评审效果。
+	ReadEvaluationEffects(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *ScoreEffects, err error)
 	// RecordCheckin 为已通过的参与者代签
 	RecordCheckin(ctx context.Context, req *CheckinRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
 	// ReplaceActivityMetadata 替换活动主体元数据
@@ -1022,7 +1072,7 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) DetailManagedOpportunity(ctx 
 }
 
 // EvaluateWithAI 执行作品的智能体辅助评分
-func (c *SharedOperationsManagePlusHTTPClientImpl) EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*EvaluationView, error) {
+func (c *SharedOperationsManagePlusHTTPClientImpl) EvaluateWithAI(ctx context.Context, in *ReviewRequest, opts ...http.CallOption) (*EvaluationView, error) {
 	var out EvaluationView
 	pattern := "/api/shared/operations/manage/activityEvaluation/ai"
 	path := http.BuildPath(pattern, in)
@@ -1183,6 +1233,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) ListManagedOpportunities(ctx 
 	return &out, nil
 }
 
+// PreviewAIReview 查看裁剪后的待送模作品，未核准的内容不得派发。
+func (c *SharedOperationsManagePlusHTTPClientImpl) PreviewAIReview(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*ReviewSource, error) {
+	var out ReviewSource
+	pattern := "/api/shared/operations/manage/activityEvaluation/previewAI"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusPreviewAIReview),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PreviewEvaluationBinding 预检活动将固定的评审目标。
 func (c *SharedOperationsManagePlusHTTPClientImpl) PreviewEvaluationBinding(ctx context.Context, in *PreviewEvaluationBindingRequest, opts ...http.CallOption) (*EvaluationBinding, error) {
 	var out EvaluationBinding
@@ -1300,6 +1368,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) QueryOpportunityIDsByMetadata
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManagePlusQueryOpportunityIDsByMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReadEvaluationEffects 读取本单位活动已发布作品的智能评审效果。
+func (c *SharedOperationsManagePlusHTTPClientImpl) ReadEvaluationEffects(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*ScoreEffects, error) {
+	var out ScoreEffects
+	pattern := "/api/shared/operations/manage/activityEvaluation/effects"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusReadEvaluationEffects),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -344,13 +344,14 @@ class SharedChartTest(unittest.TestCase):
         api = root / "backend/api/shared/operations/v1"
         menu = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         for rpc, action in (("ListEvaluationBindings", "read"), ("PreviewEvaluationBinding", "read"),
+                            ("ReadEvaluationEffects", "read"), ("PreviewAIReview", "manage"),
                             ("EvaluateWithAI", "manage")):
             prefix = "/api.shared.operations.SharedOperationsManagePlus/" + rpc
             assignments = re.findall(r"\('([^']+)', '([^']+)', '" + re.escape(prefix) + "'", menu)
             self.assertEqual(assignments, [("shared-operations-admin", action)])
         paths = {path for src in api.glob("*service.proto") for path in
                  re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
-        for role, port, count in (("manage", 11103, 228), ("portal", 12103, 35)):
+        for role, port, count in (("manage", 11103, 230), ("portal", 12103, 35)):
             route = by_id["shared-operations-" + role]["value"]
             prefix = "/api/shared/operations/" + role + "/"
             expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}
@@ -452,7 +453,7 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 73),
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 74),
                                                  ("portal", "_portal", "member.test", 12117, 16)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
@@ -778,9 +779,13 @@ class SharedChartTest(unittest.TestCase):
         rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
         by_id = {rule["id"]: rule for rule in rules}
         api = CHART.parents[2] / "backend/api/shared/assessment/v1"
+        menu = (CHART.parents[2] / "deploy/docker/tenant-web/menus.sql").read_text()
+        action = "/api.shared.assessment.SharedAssessmentManagePlus/ReadGradingEffects"
+        assignments = re.findall(r"\('([^']+)', '([^']+)', '" + re.escape(action) + "'", menu)
+        self.assertEqual(assignments, [("shared-assessment", "read")])
         paths = {path for src in api.glob("*service.proto") for path in
                  re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
-        for role, port, count in (("manage", 11209, 91), ("portal", 12209, 16)):
+        for role, port, count in (("manage", 11209, 92), ("portal", 12209, 16)):
             route = by_id["shared-assessment-" + role]["value"]
             prefix = "/api/shared/assessment/" + role + "/"
             expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}

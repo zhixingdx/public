@@ -14507,6 +14507,131 @@ func (x *DeliveryAck) GetAccepted() bool {
 	return false
 }
 
+// ScoreEffects 按当前已发布结果归集，分项偏差只比较明确给出人工决定的建议。
+type ScoreEffects struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Hidden           bool                   `protobuf:"varint,1,opt,name=hidden,proto3" json:"hidden,omitempty"`
+	Cases            int32                  `protobuf:"varint,2,opt,name=cases,proto3" json:"cases,omitempty"`
+	Suggestions      int32                  `protobuf:"varint,3,opt,name=suggestions,proto3" json:"suggestions,omitempty"`
+	Accepted         int32                  `protobuf:"varint,4,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	Modified         int32                  `protobuf:"varint,5,opt,name=modified,proto3" json:"modified,omitempty"`
+	Rejected         int32                  `protobuf:"varint,6,opt,name=rejected,proto3" json:"rejected,omitempty"`
+	Undecided        int32                  `protobuf:"varint,7,opt,name=undecided,proto3" json:"undecided,omitempty"`
+	Compared         int32                  `protobuf:"varint,8,opt,name=compared,proto3" json:"compared,omitempty"`
+	Higher           int32                  `protobuf:"varint,9,opt,name=higher,proto3" json:"higher,omitempty"`
+	Lower            int32                  `protobuf:"varint,10,opt,name=lower,proto3" json:"lower,omitempty"`
+	SameTotalChanged int32                  `protobuf:"varint,11,opt,name=sameTotalChanged,proto3" json:"sameTotalChanged,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ScoreEffects) Reset() {
+	*x = ScoreEffects{}
+	mi := &file_shared_assessment_v1_plus_message_proto_msgTypes[197]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScoreEffects) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScoreEffects) ProtoMessage() {}
+
+func (x *ScoreEffects) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_plus_message_proto_msgTypes[197]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScoreEffects.ProtoReflect.Descriptor instead.
+func (*ScoreEffects) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_plus_message_proto_rawDescGZIP(), []int{197}
+}
+
+func (x *ScoreEffects) GetHidden() bool {
+	if x != nil {
+		return x.Hidden
+	}
+	return false
+}
+
+func (x *ScoreEffects) GetCases() int32 {
+	if x != nil {
+		return x.Cases
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetSuggestions() int32 {
+	if x != nil {
+		return x.Suggestions
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetAccepted() int32 {
+	if x != nil {
+		return x.Accepted
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetModified() int32 {
+	if x != nil {
+		return x.Modified
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetRejected() int32 {
+	if x != nil {
+		return x.Rejected
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetUndecided() int32 {
+	if x != nil {
+		return x.Undecided
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetCompared() int32 {
+	if x != nil {
+		return x.Compared
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetHigher() int32 {
+	if x != nil {
+		return x.Higher
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetLower() int32 {
+	if x != nil {
+		return x.Lower
+	}
+	return 0
+}
+
+func (x *ScoreEffects) GetSameTotalChanged() int32 {
+	if x != nil {
+		return x.SameTotalChanged
+	}
+	return 0
+}
+
 var File_shared_assessment_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_assessment_v1_plus_message_proto_rawDesc = "" +
@@ -15878,7 +16003,20 @@ const file_shared_assessment_v1_plus_message_proto_rawDesc = "" +
 	"\x05state\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\"M\n" +
 	"\vDeliveryAck\x12\"\n" +
 	"\aeventID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\aeventID\x12\x1a\n" +
-	"\baccepted\x18\x02 \x01(\bR\bacceptedBZ\n" +
+	"\baccepted\x18\x02 \x01(\bR\baccepted\"\xc6\x02\n" +
+	"\fScoreEffects\x12\x16\n" +
+	"\x06hidden\x18\x01 \x01(\bR\x06hidden\x12\x14\n" +
+	"\x05cases\x18\x02 \x01(\x05R\x05cases\x12 \n" +
+	"\vsuggestions\x18\x03 \x01(\x05R\vsuggestions\x12\x1a\n" +
+	"\baccepted\x18\x04 \x01(\x05R\baccepted\x12\x1a\n" +
+	"\bmodified\x18\x05 \x01(\x05R\bmodified\x12\x1a\n" +
+	"\brejected\x18\x06 \x01(\x05R\brejected\x12\x1c\n" +
+	"\tundecided\x18\a \x01(\x05R\tundecided\x12\x1a\n" +
+	"\bcompared\x18\b \x01(\x05R\bcompared\x12\x16\n" +
+	"\x06higher\x18\t \x01(\x05R\x06higher\x12\x14\n" +
+	"\x05lower\x18\n" +
+	" \x01(\x05R\x05lower\x12*\n" +
+	"\x10sameTotalChanged\x18\v \x01(\x05R\x10sameTotalChangedBZ\n" +
 	"\x15api.shared.assessmentP\x01Z?github.com/zhixingdx/public/api/shared/assessment/v1;assessmentb\x06proto3"
 
 var (
@@ -15893,7 +16031,7 @@ func file_shared_assessment_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_assessment_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_assessment_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 197)
+var file_shared_assessment_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 198)
 var file_shared_assessment_v1_plus_message_proto_goTypes = []any{
 	(*CandidateRef)(nil),                  // 0: api.shared.assessment.CandidateRef
 	(*Audience)(nil),                      // 1: api.shared.assessment.Audience
@@ -16092,10 +16230,11 @@ var file_shared_assessment_v1_plus_message_proto_goTypes = []any{
 	(*EligibilityReply)(nil),              // 194: api.shared.assessment.EligibilityReply
 	(*ResultEvent)(nil),                   // 195: api.shared.assessment.ResultEvent
 	(*DeliveryAck)(nil),                   // 196: api.shared.assessment.DeliveryAck
-	(*v1.ResourceMetadataSpace)(nil),      // 197: api.apicommon.ResourceMetadataSpace
-	(*v1.ResourceMetadataExpression)(nil), // 198: api.apicommon.ResourceMetadataExpression
-	(*v1.ResourceMetadata)(nil),           // 199: api.apicommon.ResourceMetadata
-	(*v1.BizCall)(nil),                    // 200: api.apicommon.BizCall
+	(*ScoreEffects)(nil),                  // 197: api.shared.assessment.ScoreEffects
+	(*v1.ResourceMetadataSpace)(nil),      // 198: api.apicommon.ResourceMetadataSpace
+	(*v1.ResourceMetadataExpression)(nil), // 199: api.apicommon.ResourceMetadataExpression
+	(*v1.ResourceMetadata)(nil),           // 200: api.apicommon.ResourceMetadata
+	(*v1.BizCall)(nil),                    // 201: api.apicommon.BizCall
 }
 var file_shared_assessment_v1_plus_message_proto_depIdxs = []int32{
 	8,   // 0: api.shared.assessment.BankPage.data:type_name -> api.shared.assessment.BankView
@@ -16113,7 +16252,7 @@ var file_shared_assessment_v1_plus_message_proto_depIdxs = []int32{
 	24,  // 12: api.shared.assessment.SecretSpec.manualCriteria:type_name -> api.shared.assessment.ManualCriteria
 	25,  // 13: api.shared.assessment.SecretChange.spec:type_name -> api.shared.assessment.SecretSpec
 	25,  // 14: api.shared.assessment.SecretView.spec:type_name -> api.shared.assessment.SecretSpec
-	197, // 15: api.shared.assessment.MetadataPatch.spaces:type_name -> api.apicommon.ResourceMetadataSpace
+	198, // 15: api.shared.assessment.MetadataPatch.spaces:type_name -> api.apicommon.ResourceMetadataSpace
 	19,  // 16: api.shared.assessment.QuestionBody.rightsSpec:type_name -> api.shared.assessment.RightsSpec
 	20,  // 17: api.shared.assessment.QuestionBody.nodes:type_name -> api.shared.assessment.NodeInput
 	29,  // 18: api.shared.assessment.QuestionBody.metadataPatch:type_name -> api.shared.assessment.MetadataPatch
@@ -16128,8 +16267,8 @@ var file_shared_assessment_v1_plus_message_proto_depIdxs = []int32{
 	37,  // 27: api.shared.assessment.Slot.leafUnits:type_name -> api.shared.assessment.LeafUnits
 	38,  // 28: api.shared.assessment.Slot.graderOverrides:type_name -> api.shared.assessment.GraderOverride
 	39,  // 29: api.shared.assessment.Section.items:type_name -> api.shared.assessment.Slot
-	198, // 30: api.shared.assessment.DrawConstraint.metadata:type_name -> api.apicommon.ResourceMetadataExpression
-	198, // 31: api.shared.assessment.Coverage.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	199, // 30: api.shared.assessment.DrawConstraint.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	199, // 31: api.shared.assessment.Coverage.metadata:type_name -> api.apicommon.ResourceMetadataExpression
 	42,  // 32: api.shared.assessment.Blueprint.rules:type_name -> api.shared.assessment.DrawConstraint
 	43,  // 33: api.shared.assessment.Blueprint.coverage:type_name -> api.shared.assessment.Coverage
 	44,  // 34: api.shared.assessment.AssemblySpec.blueprint:type_name -> api.shared.assessment.Blueprint
@@ -16166,12 +16305,12 @@ var file_shared_assessment_v1_plus_message_proto_depIdxs = []int32{
 	35,  // 65: api.shared.assessment.RubricVersionView.body:type_name -> api.shared.assessment.RubricBody
 	71,  // 66: api.shared.assessment.RestrictionRequest.guard:type_name -> api.shared.assessment.ResourceGuard
 	1,   // 67: api.shared.assessment.RestrictionRequest.audience:type_name -> api.shared.assessment.Audience
-	198, // 68: api.shared.assessment.CatalogFilter.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	199, // 68: api.shared.assessment.CatalogFilter.metadata:type_name -> api.apicommon.ResourceMetadataExpression
 	66,  // 69: api.shared.assessment.CatalogItem.info:type_name -> api.shared.assessment.VersionSummary
-	199, // 70: api.shared.assessment.CatalogItem.metadata:type_name -> api.apicommon.ResourceMetadata
+	200, // 70: api.shared.assessment.CatalogItem.metadata:type_name -> api.apicommon.ResourceMetadata
 	1,   // 71: api.shared.assessment.CatalogItem.audience:type_name -> api.shared.assessment.Audience
 	74,  // 72: api.shared.assessment.CatalogPage.data:type_name -> api.shared.assessment.CatalogItem
-	200, // 73: api.shared.assessment.SourceKey.bizCall:type_name -> api.apicommon.BizCall
+	201, // 73: api.shared.assessment.SourceKey.bizCall:type_name -> api.apicommon.BizCall
 	76,  // 74: api.shared.assessment.SourcePolicy.key:type_name -> api.shared.assessment.SourceKey
 	1,   // 75: api.shared.assessment.PublicationInput.desiredAudience:type_name -> api.shared.assessment.Audience
 	77,  // 76: api.shared.assessment.PublicationInput.source:type_name -> api.shared.assessment.SourcePolicy
@@ -16298,7 +16437,7 @@ func file_shared_assessment_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_assessment_v1_plus_message_proto_rawDesc), len(file_shared_assessment_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   197,
+			NumMessages:   198,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

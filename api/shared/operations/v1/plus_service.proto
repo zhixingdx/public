@@ -171,8 +171,22 @@ service SharedOperationsManagePlus {
     };
   }
 
+  // 查看裁剪后的待送模作品，未核准的内容不得派发。
+  rpc PreviewAIReview(ResourceKey) returns (ReviewSource) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/previewAI"
+      body: "*"
+    };
+  }
+  // 读取本单位活动已发布作品的智能评审效果。
+  rpc ReadEvaluationEffects(ResourceKey) returns (ScoreEffects) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/effects"
+      body: "*"
+    };
+  }
   // 执行作品的智能体辅助评分
-  rpc EvaluateWithAI(ResourceKey) returns (EvaluationView) {
+  rpc EvaluateWithAI(ReviewRequest) returns (EvaluationView) {
     option (google.api.http) = {
       post: "/api/shared/operations/manage/activityEvaluation/ai"
       body: "*"

@@ -244,7 +244,7 @@ type SharedAiManagePlusClient interface {
 	RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error)
 	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
 	LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error)
-	// 仅项目服务通过双向认证专口按受理命令批量核对项目进展费用。无 HTTP，不授予执行或个人详情权限。
+	// 仅项目服务通过双向认证专口按受理命令批量核对进展、问答费用。无 HTTP，不授予执行或个人详情权限。
 	BatchProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
@@ -1692,7 +1692,7 @@ type SharedAiManagePlusServer interface {
 	RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error)
 	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
 	LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error)
-	// 仅项目服务通过双向认证专口按受理命令批量核对项目进展费用。无 HTTP，不授予执行或个人详情权限。
+	// 仅项目服务通过双向认证专口按受理命令批量核对进展、问答费用。无 HTTP，不授予执行或个人详情权限。
 	BatchProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error)

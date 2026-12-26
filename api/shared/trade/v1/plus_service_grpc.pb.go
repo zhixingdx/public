@@ -74,6 +74,7 @@ const (
 	SharedTradeManagePlus_SetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
 	SharedTradeManagePlus_SubmitMerchantUse_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SubmitMerchantUse"
 	SharedTradeManagePlus_GetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
+	SharedTradeManagePlus_CheckShopDrain_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/CheckShopDrain"
 	SharedTradeManagePlus_SetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
 	SharedTradeManagePlus_ListSalesOrders_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
 	SharedTradeManagePlus_GetSalesOrder_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
@@ -212,6 +213,8 @@ type SharedTradeManagePlusClient interface {
 	SubmitMerchantUse(ctx context.Context, in *SubmitMerchantUseRequest, opts ...grpc.CallOption) (*ShopCollectionView, error)
 	// 查看店铺交易开关
 	GetShopGate(ctx context.Context, in *GetShopGateRequest, opts ...grpc.CallOption) (*ShopGateView, error)
+	// 核实旧单收尾，登记销方变更依据
+	CheckShopDrain(ctx context.Context, in *CheckShopDrainRequest, opts ...grpc.CallOption) (*ShopDrainView, error)
 	// 变更整店交易开关
 	SetShopGate(ctx context.Context, in *SetShopGateRequest, opts ...grpc.CallOption) (*ShopGateView, error)
 	// 查询本店销售订单
@@ -836,6 +839,16 @@ func (c *sharedTradeManagePlusClient) GetShopGate(ctx context.Context, in *GetSh
 	return out, nil
 }
 
+func (c *sharedTradeManagePlusClient) CheckShopDrain(ctx context.Context, in *CheckShopDrainRequest, opts ...grpc.CallOption) (*ShopDrainView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopDrainView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_CheckShopDrain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedTradeManagePlusClient) SetShopGate(ctx context.Context, in *SetShopGateRequest, opts ...grpc.CallOption) (*ShopGateView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ShopGateView)
@@ -1305,6 +1318,8 @@ type SharedTradeManagePlusServer interface {
 	SubmitMerchantUse(context.Context, *SubmitMerchantUseRequest) (*ShopCollectionView, error)
 	// 查看店铺交易开关
 	GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error)
+	// 核实旧单收尾，登记销方变更依据
+	CheckShopDrain(context.Context, *CheckShopDrainRequest) (*ShopDrainView, error)
 	// 变更整店交易开关
 	SetShopGate(context.Context, *SetShopGateRequest) (*ShopGateView, error)
 	// 查询本店销售订单
@@ -1550,6 +1565,9 @@ func (UnimplementedSharedTradeManagePlusServer) SubmitMerchantUse(context.Contex
 }
 func (UnimplementedSharedTradeManagePlusServer) GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetShopGate not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) CheckShopDrain(context.Context, *CheckShopDrainRequest) (*ShopDrainView, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckShopDrain not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) SetShopGate(context.Context, *SetShopGateRequest) (*ShopGateView, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetShopGate not implemented")
@@ -2655,6 +2673,24 @@ func _SharedTradeManagePlus_GetShopGate_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTradeManagePlus_CheckShopDrain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckShopDrainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).CheckShopDrain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_CheckShopDrain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).CheckShopDrain(ctx, req.(*CheckShopDrainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedTradeManagePlus_SetShopGate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetShopGateRequest)
 	if err := dec(in); err != nil {
@@ -3543,6 +3579,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetShopGate",
 			Handler:    _SharedTradeManagePlus_GetShopGate_Handler,
+		},
+		{
+			MethodName: "CheckShopDrain",
+			Handler:    _SharedTradeManagePlus_CheckShopDrain_Handler,
 		},
 		{
 			MethodName: "SetShopGate",

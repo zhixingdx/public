@@ -276,7 +276,9 @@ type AgentScope struct {
 	QuestionDigest string                 `protobuf:"bytes,4,opt,name=questionDigest,proto3" json:"questionDigest,omitempty"`
 	CorpusDigest   string                 `protobuf:"bytes,5,opt,name=corpusDigest,proto3" json:"corpusDigest,omitempty"`
 	// 仅限已独立登记的进展起草候选，不允许附加工具或语料。
-	Project       *ProjectScope `protobuf:"bytes,6,opt,name=project,proto3" json:"project,omitempty"`
+	Project *ProjectScope `protobuf:"bytes,6,opt,name=project,proto3" json:"project,omitempty"`
+	// 仅员工的受权项目只读诊断，不能作为评测、知识语料或发布资格。
+	Read          *ProjectScope `protobuf:"bytes,7,opt,name=read,proto3" json:"read,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -349,6 +351,13 @@ func (x *AgentScope) GetCorpusDigest() string {
 func (x *AgentScope) GetProject() *ProjectScope {
 	if x != nil {
 		return x.Project
+	}
+	return nil
+}
+
+func (x *AgentScope) GetRead() *ProjectScope {
+	if x != nil {
+		return x.Read
 	}
 	return nil
 }
@@ -669,7 +678,7 @@ type Plan struct {
 	AgentMaxBytes int32 `protobuf:"varint,23,opt,name=agentMaxBytes,proto3" json:"agentMaxBytes,omitempty"`
 	// 仅在受托服务为固定业务用途预检时返回。语义与正式执行回执的 resolvedRevision 一致。
 	UpstreamRevision string `protobuf:"bytes,24,opt,name=upstreamRevision,proto3" json:"upstreamRevision,omitempty"`
-	// 仅在进展起草的固版正式计划及其受托试验中比较实际模型请求协议。
+	// 在进展起草和项目问答的固版正式计划及其受托试验中比较实际模型请求协议。
 	ProjectPolicyDigest string `protobuf:"bytes,25,opt,name=projectPolicyDigest,proto3" json:"projectPolicyDigest,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
@@ -3950,7 +3959,7 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\rreadonlyTrial\x18\b \x01(\bR\rreadonlyTrial\x129\n" +
 	"\bgrounded\x18\t \x01(\v2\x1d.api.base.model.GroundedScopeR\bgrounded\x120\n" +
 	"\x05agent\x18\n" +
-	" \x01(\v2\x1a.api.base.model.AgentScopeR\x05agent\"\x84\x02\n" +
+	" \x01(\v2\x1a.api.base.model.AgentScopeR\x05agent\"\xb6\x02\n" +
 	"\n" +
 	"AgentScope\x12&\n" +
 	"\x0eagentVersionID\x18\x01 \x01(\tR\x0eagentVersionID\x12&\n" +
@@ -3958,7 +3967,8 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\fsampleDigest\x18\x03 \x01(\tR\fsampleDigest\x12&\n" +
 	"\x0equestionDigest\x18\x04 \x01(\tR\x0equestionDigest\x12\"\n" +
 	"\fcorpusDigest\x18\x05 \x01(\tR\fcorpusDigest\x126\n" +
-	"\aproject\x18\x06 \x01(\v2\x1c.api.base.model.ProjectScopeR\aproject\"\xcc\x01\n" +
+	"\aproject\x18\x06 \x01(\v2\x1c.api.base.model.ProjectScopeR\aproject\x120\n" +
+	"\x04read\x18\a \x01(\v2\x1c.api.base.model.ProjectScopeR\x04read\"\xcc\x01\n" +
 	"\fProjectScope\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1a\n" +
 	"\baudience\x18\x06 \x01(\tR\baudience\x12$\n" +
@@ -4382,46 +4392,47 @@ var file_base_model_v1_plus_message_proto_depIdxs = []int32{
 	4,  // 0: api.base.model.Selection.grounded:type_name -> api.base.model.GroundedScope
 	2,  // 1: api.base.model.Selection.agent:type_name -> api.base.model.AgentScope
 	3,  // 2: api.base.model.AgentScope.project:type_name -> api.base.model.ProjectScope
-	0,  // 3: api.base.model.ResolveRequest.context:type_name -> api.base.model.InvocationContext
-	1,  // 4: api.base.model.ResolveRequest.selection:type_name -> api.base.model.Selection
-	0,  // 5: api.base.model.CheckRequest.context:type_name -> api.base.model.InvocationContext
-	1,  // 6: api.base.model.CheckRequest.selection:type_name -> api.base.model.Selection
-	7,  // 7: api.base.model.AvailableReply.data:type_name -> api.base.model.Plan
-	11, // 8: api.base.model.Message.parts:type_name -> api.base.model.MessagePart
-	9,  // 9: api.base.model.Message.toolCalls:type_name -> api.base.model.ToolCall
-	15, // 10: api.base.model.ReadonlyTrialProof.grounded:type_name -> api.base.model.GroundedProof
-	14, // 11: api.base.model.ReadonlyTrialProof.agent:type_name -> api.base.model.AgentProof
-	0,  // 12: api.base.model.GenerateRequest.context:type_name -> api.base.model.InvocationContext
-	1,  // 13: api.base.model.GenerateRequest.selection:type_name -> api.base.model.Selection
-	12, // 14: api.base.model.GenerateRequest.messages:type_name -> api.base.model.Message
-	10, // 15: api.base.model.GenerateRequest.tools:type_name -> api.base.model.Tool
-	13, // 16: api.base.model.GenerateRequest.trial:type_name -> api.base.model.ReadonlyTrialProof
-	0,  // 17: api.base.model.CallKey.context:type_name -> api.base.model.InvocationContext
-	9,  // 18: api.base.model.GenerateReply.toolCalls:type_name -> api.base.model.ToolCall
-	18, // 19: api.base.model.GenerateReply.receipt:type_name -> api.base.model.Receipt
-	9,  // 20: api.base.model.GenerateEvent.toolCall:type_name -> api.base.model.ToolCall
-	18, // 21: api.base.model.GenerateEvent.receipt:type_name -> api.base.model.Receipt
-	21, // 22: api.base.model.RouteRule.limits:type_name -> api.base.model.Limits
-	21, // 23: api.base.model.ResourceSpec.limits:type_name -> api.base.model.Limits
-	22, // 24: api.base.model.ResourceSpec.rules:type_name -> api.base.model.RouteRule
-	23, // 25: api.base.model.ResourceSpec.schedule:type_name -> api.base.model.RatePeriod
-	24, // 26: api.base.model.ResourceView.spec:type_name -> api.base.model.ResourceSpec
-	26, // 27: api.base.model.ResourcePage.data:type_name -> api.base.model.ResourceView
-	24, // 28: api.base.model.SaveDraftRequest.spec:type_name -> api.base.model.ResourceSpec
-	7,  // 29: api.base.model.OptionReply.data:type_name -> api.base.model.Plan
-	35, // 30: api.base.model.OptionReply.endpoints:type_name -> api.base.model.EndpointOption
-	26, // 31: api.base.model.OptionReply.models:type_name -> api.base.model.ResourceView
-	43, // 32: api.base.model.OptionReply.purposes:type_name -> api.base.model.Purpose
-	18, // 33: api.base.model.ProbeReply.receipt:type_name -> api.base.model.Receipt
-	18, // 34: api.base.model.CallDetail.receipt:type_name -> api.base.model.Receipt
-	40, // 35: api.base.model.CallDetail.items:type_name -> api.base.model.UsageItem
-	41, // 36: api.base.model.UsagePage.data:type_name -> api.base.model.CallDetail
-	7,  // 37: api.base.model.Purpose.plan:type_name -> api.base.model.Plan
-	38, // [38:38] is the sub-list for method output_type
-	38, // [38:38] is the sub-list for method input_type
-	38, // [38:38] is the sub-list for extension type_name
-	38, // [38:38] is the sub-list for extension extendee
-	0,  // [0:38] is the sub-list for field type_name
+	3,  // 3: api.base.model.AgentScope.read:type_name -> api.base.model.ProjectScope
+	0,  // 4: api.base.model.ResolveRequest.context:type_name -> api.base.model.InvocationContext
+	1,  // 5: api.base.model.ResolveRequest.selection:type_name -> api.base.model.Selection
+	0,  // 6: api.base.model.CheckRequest.context:type_name -> api.base.model.InvocationContext
+	1,  // 7: api.base.model.CheckRequest.selection:type_name -> api.base.model.Selection
+	7,  // 8: api.base.model.AvailableReply.data:type_name -> api.base.model.Plan
+	11, // 9: api.base.model.Message.parts:type_name -> api.base.model.MessagePart
+	9,  // 10: api.base.model.Message.toolCalls:type_name -> api.base.model.ToolCall
+	15, // 11: api.base.model.ReadonlyTrialProof.grounded:type_name -> api.base.model.GroundedProof
+	14, // 12: api.base.model.ReadonlyTrialProof.agent:type_name -> api.base.model.AgentProof
+	0,  // 13: api.base.model.GenerateRequest.context:type_name -> api.base.model.InvocationContext
+	1,  // 14: api.base.model.GenerateRequest.selection:type_name -> api.base.model.Selection
+	12, // 15: api.base.model.GenerateRequest.messages:type_name -> api.base.model.Message
+	10, // 16: api.base.model.GenerateRequest.tools:type_name -> api.base.model.Tool
+	13, // 17: api.base.model.GenerateRequest.trial:type_name -> api.base.model.ReadonlyTrialProof
+	0,  // 18: api.base.model.CallKey.context:type_name -> api.base.model.InvocationContext
+	9,  // 19: api.base.model.GenerateReply.toolCalls:type_name -> api.base.model.ToolCall
+	18, // 20: api.base.model.GenerateReply.receipt:type_name -> api.base.model.Receipt
+	9,  // 21: api.base.model.GenerateEvent.toolCall:type_name -> api.base.model.ToolCall
+	18, // 22: api.base.model.GenerateEvent.receipt:type_name -> api.base.model.Receipt
+	21, // 23: api.base.model.RouteRule.limits:type_name -> api.base.model.Limits
+	21, // 24: api.base.model.ResourceSpec.limits:type_name -> api.base.model.Limits
+	22, // 25: api.base.model.ResourceSpec.rules:type_name -> api.base.model.RouteRule
+	23, // 26: api.base.model.ResourceSpec.schedule:type_name -> api.base.model.RatePeriod
+	24, // 27: api.base.model.ResourceView.spec:type_name -> api.base.model.ResourceSpec
+	26, // 28: api.base.model.ResourcePage.data:type_name -> api.base.model.ResourceView
+	24, // 29: api.base.model.SaveDraftRequest.spec:type_name -> api.base.model.ResourceSpec
+	7,  // 30: api.base.model.OptionReply.data:type_name -> api.base.model.Plan
+	35, // 31: api.base.model.OptionReply.endpoints:type_name -> api.base.model.EndpointOption
+	26, // 32: api.base.model.OptionReply.models:type_name -> api.base.model.ResourceView
+	43, // 33: api.base.model.OptionReply.purposes:type_name -> api.base.model.Purpose
+	18, // 34: api.base.model.ProbeReply.receipt:type_name -> api.base.model.Receipt
+	18, // 35: api.base.model.CallDetail.receipt:type_name -> api.base.model.Receipt
+	40, // 36: api.base.model.CallDetail.items:type_name -> api.base.model.UsageItem
+	41, // 37: api.base.model.UsagePage.data:type_name -> api.base.model.CallDetail
+	7,  // 38: api.base.model.Purpose.plan:type_name -> api.base.model.Plan
+	39, // [39:39] is the sub-list for method output_type
+	39, // [39:39] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_base_model_v1_plus_message_proto_init() }

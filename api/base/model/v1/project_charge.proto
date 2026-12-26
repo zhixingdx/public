@@ -9,7 +9,7 @@ option java_package = "api.base.model";
 import "base/model/v1/plus_message.proto";
 import "buf/validate/validate.proto";
 
-// 仅从 shared-ai 的正式进展运行和冻结模型步骤构造。调用号、操作号、步骤和原身份都必须匹配。
+// 仅从 shared-ai 的正式进展、问答运行及其全部模型步骤构造。每个原单在同一批内核对。调用号、操作号、步骤和原身份都必须匹配。
 message ProjectChargeRef {
   CallKey key = 1 [(buf.validate.field).required = true];
   string source = 2 [(buf.validate.field).string = {in:["PLATFORM","TENANT"]}];

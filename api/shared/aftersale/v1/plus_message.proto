@@ -211,4 +211,6 @@ message ResolutionView {
   string expenseStatus = 26;
   // 仅销售侧。原路退款与商户另付按该处置编号核对，不使用整张售后单号。
   string decisionID = 27;
+  // 商户独立承担已出未交的短损。库存仍以原仓记录为准。
+  bool merchantLoss = 28;
 }

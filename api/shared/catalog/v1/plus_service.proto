@@ -41,6 +41,8 @@ service SharedCatalogManagePlus {
   rpc CheckShopFinance(ShopFinanceRequest) returns (ShopFinanceReply);
   // 仅限内网 shared-trade 以工作负载身份查询收款对应的销方，不传员工或买方身份
   rpc ResolveCollectionSeller(CollectionSellerRequest) returns (CollectionSellerReply);
+  // 仅交易服务可登记已停接单店铺的收尾结果。
+  rpc ConfirmShopDrain(ConfirmShopDrainRequest) returns (CommandResult);
   // 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
   rpc ResolveOperatingScope(OperatingScopeRequest) returns (OperatingScopeReply);
   // 仅限 shared-promotion 核对店铺、销方与授权选品，不返回价格或买方信息
