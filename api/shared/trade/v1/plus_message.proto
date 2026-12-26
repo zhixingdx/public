@@ -169,8 +169,9 @@ message DecideExtensionRequest {
 
 message ServiceBatchesRequest {
   string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
-  string afterBatchID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gte = 0];
+  string afterBatchID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
+  string remedyID = 4 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
 }
 
 message ServiceRange {
@@ -187,6 +188,9 @@ message DeliveryRequest {
   int64 batchRevision = 4 [(buf.validate.field).int64.gt = 0];
   string proofRecordID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   repeated ServiceRange ranges = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  string remedyID = 7 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
+  int64 retainedAmount = 8;
+  int64 workRevision = 9;
 }
 
 // 交付页只展示代次和可办理状态。明码仅在新签发的同步响应中返回。
@@ -206,6 +210,7 @@ message PickupPassRequest {
   int64 batchRevision = 4 [(buf.validate.field).int64.gt = 0];
   int64 expectedGeneration = 5 [(buf.validate.field).int64.gte = 0];
   bool bearerConfirmed = 6;
+  string remedyID = 7 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];
 }
 
 message PickupPassReply {
@@ -951,6 +956,13 @@ message ReturnPreview {
   repeated ReturnShare shares = 7;
   int64 checkedAt = 8;
   int64 buyerEpoch = 9;
+  repeated Redelivery redeliveries = 10;
+  repeated ReturnBalance balances = 11;
+}
+message ReturnBalance {
+  ServiceRange units = 1;
+  int64 remaining = 2;
+  bool reversed = 3;
 }
 
 // 同一次售后办理可覆盖多个互斥区间。金额均为分。分组号由售后生成，绑定唯一原申请。
@@ -989,10 +1001,61 @@ message ReturnPositionView {
   string freezeID = 9;
   string releaseID = 10;
   int64 workRevision = 11;
+  string reverseID = 12;
+  string remedyID = 13;
+  int64 paidBack = 14;
+  bool saleReversed = 15;
+  int64 completedAt = 16;
+  string executionKey = 17;
+  string inspectionID = 18;
+  int64 inspectionRevision = 19;
+  int64 retainedAmount = 20;
+  int64 remedyAcceptedAt = 21;
+  string routeKey = 22;
+  int64 externalPaid = 23;
+  string externalStatus = 24;
+  int64 expenseAmount = 25;
+  int64 expensePaid = 26;
+  string expenseStatus = 27;
 }
 message ReturnProgress {
   string sellerTenantID = 1;
   string orderID = 2;
   string claimID = 3;
   repeated ReturnPositionView positions = 4;
+}
+
+// 处置审批依据按原销售单位和方案修订固化，售后传递核实引用，交易从原单取金额和履约范围。
+message ReturnApproval {
+  ReturnOrigin origin = 1;
+  string claimID = 2;
+  string resolutionID = 3;
+  string commandID = 4;
+  string positionID = 5;
+  int64 positionRevision = 6;
+  int64 planRevision = 7;
+  string fingerprint = 8;
+  string businessReviewer = 9;
+  string recordedBy = 10;
+  string exceptionReviewer = 11;
+  string agreementRef = 12;
+  string proofRef = 13;
+  string purpose = 14;
+  string retainedProof = 15;
+  string retainedSummary = 16;
+  int64 retainedPerformedAt = 17;
+  string buyerConfirmationID = 18;
+  // 明确未出款后的复审、商户另退原款或额外费用核验。引用原处置，不改变原审核。
+  string routeKind = 19;
+  int64 routeAmount = 20;
+  string payeeRef = 21;
+}
+
+
+// 再次受理时以实际最新补救交付计时，金额和件序仍归原销售行。
+message Redelivery {
+  ServiceRange units = 1;
+  string batchID = 2;
+  int64 acceptedAt = 3;
+  string priorBatchID = 4;
 }

@@ -25,6 +25,7 @@ const OperationSharedAftersaleManagePlusAppealPurchaseCase = "/api.shared.afters
 const OperationSharedAftersaleManagePlusApproveExceptionSalesCase = "/api.shared.aftersale.SharedAftersaleManagePlus/ApproveExceptionSalesCase"
 const OperationSharedAftersaleManagePlusConfirmIntakePurchaseCase = "/api.shared.aftersale.SharedAftersaleManagePlus/ConfirmIntakePurchaseCase"
 const OperationSharedAftersaleManagePlusDisagreePurchaseCase = "/api.shared.aftersale.SharedAftersaleManagePlus/DisagreePurchaseCase"
+const OperationSharedAftersaleManagePlusExecuteSalesCase = "/api.shared.aftersale.SharedAftersaleManagePlus/ExecuteSalesCase"
 const OperationSharedAftersaleManagePlusGetPurchaseCase = "/api.shared.aftersale.SharedAftersaleManagePlus/GetPurchaseCase"
 const OperationSharedAftersaleManagePlusGetSalesCase = "/api.shared.aftersale.SharedAftersaleManagePlus/GetSalesCase"
 const OperationSharedAftersaleManagePlusListPurchaseCases = "/api.shared.aftersale.SharedAftersaleManagePlus/ListPurchaseCases"
@@ -48,6 +49,7 @@ type SharedAftersaleManagePlusHTTPServer interface {
 	ApproveExceptionSalesCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
 	ConfirmIntakePurchaseCase(context.Context, *ChangeRequest) (*ClaimDetail, error)
 	DisagreePurchaseCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
+	ExecuteSalesCase(context.Context, *ResolutionRequest) (*ClaimDetail, error)
 	GetPurchaseCase(context.Context, *CaseKey) (*ClaimDetail, error)
 	GetSalesCase(context.Context, *CaseKey) (*ClaimDetail, error)
 	ListPurchaseCases(context.Context, *CaseFilter) (*ClaimPage, error)
@@ -65,6 +67,7 @@ type SharedAftersaleManagePlusHTTPServer interface {
 
 func RegisterSharedAftersaleManagePlusHTTPServer(s *http.Server, srv SharedAftersaleManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/aftersale/manage/plus/sales/execute", _SharedAftersaleManagePlus_ExecuteSalesCase0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/aftersale/manage/plus/sales/propose", _SharedAftersaleManagePlus_ProposeSalesCase0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/aftersale/manage/plus/sales/approveException", _SharedAftersaleManagePlus_ApproveExceptionSalesCase0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/aftersale/manage/plus/purchase/agree", _SharedAftersaleManagePlus_AgreePurchaseCase0_HTTP_Handler(srv))
@@ -86,6 +89,25 @@ func RegisterSharedAftersaleManagePlusHTTPServer(s *http.Server, srv SharedAfter
 	r.Handle("POST", "/api/shared/aftersale/manage/plus/sales/addEvidence", _SharedAftersaleManagePlus_AddEvidenceSalesCase0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/aftersale/manage/plus/sales/addNote", _SharedAftersaleManagePlus_AddNoteSalesCase0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/aftersale/manage/plus/sales/requestEvidence", _SharedAftersaleManagePlus_RequestEvidenceSalesCase0_HTTP_Handler(srv))
+}
+
+func _SharedAftersaleManagePlus_ExecuteSalesCase0_HTTP_Handler(srv SharedAftersaleManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResolutionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAftersaleManagePlusExecuteSalesCase)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ExecuteSalesCase(ctx, req.(*ResolutionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ClaimDetail)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedAftersaleManagePlus_ProposeSalesCase0_HTTP_Handler(srv SharedAftersaleManagePlusHTTPServer) func(ctx http.Context) error {
@@ -496,6 +518,7 @@ type SharedAftersaleManagePlusHTTPClient interface {
 	ApproveExceptionSalesCase(ctx context.Context, req *ResolutionRequest, opts ...http.CallOption) (rsp *ClaimDetail, err error)
 	ConfirmIntakePurchaseCase(ctx context.Context, req *ChangeRequest, opts ...http.CallOption) (rsp *ClaimDetail, err error)
 	DisagreePurchaseCase(ctx context.Context, req *ResolutionRequest, opts ...http.CallOption) (rsp *ClaimDetail, err error)
+	ExecuteSalesCase(ctx context.Context, req *ResolutionRequest, opts ...http.CallOption) (rsp *ClaimDetail, err error)
 	GetPurchaseCase(ctx context.Context, req *CaseKey, opts ...http.CallOption) (rsp *ClaimDetail, err error)
 	GetSalesCase(ctx context.Context, req *CaseKey, opts ...http.CallOption) (rsp *ClaimDetail, err error)
 	ListPurchaseCases(ctx context.Context, req *CaseFilter, opts ...http.CallOption) (rsp *ClaimPage, err error)
@@ -646,6 +669,23 @@ func (c *SharedAftersaleManagePlusHTTPClientImpl) DisagreePurchaseCase(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAftersaleManagePlusDisagreePurchaseCase),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SharedAftersaleManagePlusHTTPClientImpl) ExecuteSalesCase(ctx context.Context, in *ResolutionRequest, opts ...http.CallOption) (*ClaimDetail, error) {
+	var out ClaimDetail
+	pattern := "/api/shared/aftersale/manage/plus/sales/execute"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAftersaleManagePlusExecuteSalesCase),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

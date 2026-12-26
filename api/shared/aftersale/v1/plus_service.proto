@@ -10,6 +10,9 @@ import "google/api/annotations.proto";
 import "shared/aftersale/v1/plus_message.proto";
 
 service SharedAftersaleManagePlus {
+  rpc ExecuteSalesCase(ResolutionRequest) returns (ClaimDetail) {
+    option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/execute" body: "*"};
+  }
   rpc ProposeSalesCase(ProposeRequest) returns (ClaimDetail) {
     option (google.api.http) = {post: "/api/shared/aftersale/manage/plus/sales/propose" body: "*"};
   }

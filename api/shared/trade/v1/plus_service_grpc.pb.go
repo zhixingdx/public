@@ -21,6 +21,8 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedTradeManagePlus_ResolveReturnScope_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ResolveReturnScope"
+	SharedTradeManagePlus_AuthorizeReverse_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/AuthorizeReverse"
+	SharedTradeManagePlus_ApproveReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ApproveReturn"
 	SharedTradeManagePlus_HoldReturn_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/HoldReturn"
 	SharedTradeManagePlus_ReleaseReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ReleaseReturn"
 	SharedTradeManagePlus_GetReturnProgress_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetReturnProgress"
@@ -95,6 +97,8 @@ const (
 type SharedTradeManagePlusClient interface {
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
 	ResolveReturnScope(ctx context.Context, in *ReturnScopeRequest, opts ...grpc.CallOption) (*ReturnScope, error)
+	AuthorizeReverse(ctx context.Context, in *ReturnApproval, opts ...grpc.CallOption) (*ReturnProgress, error)
+	ApproveReturn(ctx context.Context, in *ReturnApproval, opts ...grpc.CallOption) (*ReturnProgress, error)
 	HoldReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error)
 	ReleaseReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error)
 	GetReturnProgress(ctx context.Context, in *ReturnLookup, opts ...grpc.CallOption) (*ReturnProgress, error)
@@ -237,6 +241,26 @@ func (c *sharedTradeManagePlusClient) ResolveReturnScope(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ReturnScope)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ResolveReturnScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) AuthorizeReverse(ctx context.Context, in *ReturnApproval, opts ...grpc.CallOption) (*ReturnProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnProgress)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_AuthorizeReverse_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ApproveReturn(ctx context.Context, in *ReturnApproval, opts ...grpc.CallOption) (*ReturnProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnProgress)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ApproveReturn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -909,6 +933,8 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 type SharedTradeManagePlusServer interface {
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
 	ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error)
+	AuthorizeReverse(context.Context, *ReturnApproval) (*ReturnProgress, error)
+	ApproveReturn(context.Context, *ReturnApproval) (*ReturnProgress, error)
 	HoldReturn(context.Context, *ReturnCommand) (*ReturnProgress, error)
 	ReleaseReturn(context.Context, *ReturnCommand) (*ReturnProgress, error)
 	GetReturnProgress(context.Context, *ReturnLookup) (*ReturnProgress, error)
@@ -1049,6 +1075,12 @@ type UnimplementedSharedTradeManagePlusServer struct{}
 
 func (UnimplementedSharedTradeManagePlusServer) ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveReturnScope not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) AuthorizeReverse(context.Context, *ReturnApproval) (*ReturnProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method AuthorizeReverse not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ApproveReturn(context.Context, *ReturnApproval) (*ReturnProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApproveReturn not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) HoldReturn(context.Context, *ReturnCommand) (*ReturnProgress, error) {
 	return nil, status.Error(codes.Unimplemented, "method HoldReturn not implemented")
@@ -1283,6 +1315,42 @@ func _SharedTradeManagePlus_ResolveReturnScope_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).ResolveReturnScope(ctx, req.(*ReturnScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_AuthorizeReverse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnApproval)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).AuthorizeReverse(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_AuthorizeReverse_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).AuthorizeReverse(ctx, req.(*ReturnApproval))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ApproveReturn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnApproval)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ApproveReturn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ApproveReturn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ApproveReturn(ctx, req.(*ReturnApproval))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2485,6 +2553,14 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveReturnScope",
 			Handler:    _SharedTradeManagePlus_ResolveReturnScope_Handler,
+		},
+		{
+			MethodName: "AuthorizeReverse",
+			Handler:    _SharedTradeManagePlus_AuthorizeReverse_Handler,
+		},
+		{
+			MethodName: "ApproveReturn",
+			Handler:    _SharedTradeManagePlus_ApproveReturn_Handler,
 		},
 		{
 			MethodName: "HoldReturn",

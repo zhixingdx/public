@@ -43,6 +43,7 @@ message UnitAmount {
  int32 first = 1;
  int32 last = 2;
  int64 payable = 3;
+ bool reversed = 4;
 }
 message IntakeLine {
  string lineID = 1;
@@ -59,6 +60,8 @@ message IntakeLine {
  string termStatus = 12;
  int64 termStart = 13;
  int64 termEnd = 14;
+ // 发生过处置的行提供逐件可退余额。未处置行沿用原分摊。
+ repeated UnitAmount balances = 15;
 }
 message Intake {
  OriginalOrder source = 1;
@@ -166,6 +169,13 @@ message ResolutionRequest {
   int64 planRevision = 5 [(buf.validate.field).int64.gt=0];
   string note = 6 [(buf.validate.field).string.max_len=500];
   string evidenceRef = 7 [(buf.validate.field).string = {max_bytes:127,pattern:"^[a-zA-Z0-9_-]*$"}];
+  string retainedProof = 8 [(buf.validate.field).string.max_len=127];
+  string retainedSummary = 9 [(buf.validate.field).string.max_len=500];
+  int64 retainedPerformedAt = 10 [(buf.validate.field).int64.gte=0];
+  // 商家可要求复审原路，或向买方提议另退原款、额外费用。收款对象引用只能由原买方确认。
+  string routeKind = 11 [(buf.validate.field).string.max_len=16];
+  int64 routeAmount = 12 [(buf.validate.field).int64={gte:0,lte:999999999}];
+  string payeeRef = 13 [(buf.validate.field).string={max_bytes:63,pattern:"^[a-zA-Z0-9_-]*$"}];
 }
 message ResolutionView {
   string resolutionID = 1;
@@ -179,5 +189,19 @@ message ResolutionView {
   string positionState = 9;
   string progress = 10;
   repeated string actions = 11;
- string rejectionReason = 12;
+  string rejectionReason = 12;
+  string reverseID = 13;
+  string remedyID = 14;
+  int64 paidBack = 15;
+  bool saleReversed = 16;
+  int64 completedAt = 17;
+  int64 retainedAmount = 18;
+  int64 remedyAcceptedAt = 19;
+  string routeKind = 20;
+  int64 routeAmount = 21;
+  int64 externalPaid = 22;
+  string externalStatus = 23;
+  int64 expenseAmount = 24;
+  int64 expensePaid = 25;
+  string expenseStatus = 26;
 }

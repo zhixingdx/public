@@ -361,6 +361,7 @@ type UnitAmount struct {
 	First         int32                  `protobuf:"varint,1,opt,name=first,proto3" json:"first,omitempty"`
 	Last          int32                  `protobuf:"varint,2,opt,name=last,proto3" json:"last,omitempty"`
 	Payable       int64                  `protobuf:"varint,3,opt,name=payable,proto3" json:"payable,omitempty"`
+	Reversed      bool                   `protobuf:"varint,4,opt,name=reversed,proto3" json:"reversed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -416,6 +417,13 @@ func (x *UnitAmount) GetPayable() int64 {
 	return 0
 }
 
+func (x *UnitAmount) GetReversed() bool {
+	if x != nil {
+		return x.Reversed
+	}
+	return false
+}
+
 type IntakeLine struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	LineID         string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
@@ -432,8 +440,10 @@ type IntakeLine struct {
 	TermStatus     string                 `protobuf:"bytes,12,opt,name=termStatus,proto3" json:"termStatus,omitempty"`
 	TermStart      int64                  `protobuf:"varint,13,opt,name=termStart,proto3" json:"termStart,omitempty"`
 	TermEnd        int64                  `protobuf:"varint,14,opt,name=termEnd,proto3" json:"termEnd,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 发生过处置的行提供逐件可退余额。未处置行沿用原分摊。
+	Balances      []*UnitAmount `protobuf:"bytes,15,rep,name=balances,proto3" json:"balances,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *IntakeLine) Reset() {
@@ -562,6 +572,13 @@ func (x *IntakeLine) GetTermEnd() int64 {
 		return x.TermEnd
 	}
 	return 0
+}
+
+func (x *IntakeLine) GetBalances() []*UnitAmount {
+	if x != nil {
+		return x.Balances
+	}
+	return nil
 }
 
 type Intake struct {
@@ -1574,16 +1591,23 @@ func (x *ProposeRequest) GetNote() string {
 }
 
 type ResolutionRequest struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Key              *CaseKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
-	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
-	ResolutionID     string                 `protobuf:"bytes,4,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
-	PlanRevision     int64                  `protobuf:"varint,5,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
-	Note             string                 `protobuf:"bytes,6,opt,name=note,proto3" json:"note,omitempty"`
-	EvidenceRef      string                 `protobuf:"bytes,7,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Key                 *CaseKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID           string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedRevision    int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ResolutionID        string                 `protobuf:"bytes,4,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
+	PlanRevision        int64                  `protobuf:"varint,5,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Note                string                 `protobuf:"bytes,6,opt,name=note,proto3" json:"note,omitempty"`
+	EvidenceRef         string                 `protobuf:"bytes,7,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	RetainedProof       string                 `protobuf:"bytes,8,opt,name=retainedProof,proto3" json:"retainedProof,omitempty"`
+	RetainedSummary     string                 `protobuf:"bytes,9,opt,name=retainedSummary,proto3" json:"retainedSummary,omitempty"`
+	RetainedPerformedAt int64                  `protobuf:"varint,10,opt,name=retainedPerformedAt,proto3" json:"retainedPerformedAt,omitempty"`
+	// 商家可要求复审原路，或向买方提议另退原款、额外费用。收款对象引用只能由原买方确认。
+	RouteKind     string `protobuf:"bytes,11,opt,name=routeKind,proto3" json:"routeKind,omitempty"`
+	RouteAmount   int64  `protobuf:"varint,12,opt,name=routeAmount,proto3" json:"routeAmount,omitempty"`
+	PayeeRef      string `protobuf:"bytes,13,opt,name=payeeRef,proto3" json:"payeeRef,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ResolutionRequest) Reset() {
@@ -1665,6 +1689,48 @@ func (x *ResolutionRequest) GetEvidenceRef() string {
 	return ""
 }
 
+func (x *ResolutionRequest) GetRetainedProof() string {
+	if x != nil {
+		return x.RetainedProof
+	}
+	return ""
+}
+
+func (x *ResolutionRequest) GetRetainedSummary() string {
+	if x != nil {
+		return x.RetainedSummary
+	}
+	return ""
+}
+
+func (x *ResolutionRequest) GetRetainedPerformedAt() int64 {
+	if x != nil {
+		return x.RetainedPerformedAt
+	}
+	return 0
+}
+
+func (x *ResolutionRequest) GetRouteKind() string {
+	if x != nil {
+		return x.RouteKind
+	}
+	return ""
+}
+
+func (x *ResolutionRequest) GetRouteAmount() int64 {
+	if x != nil {
+		return x.RouteAmount
+	}
+	return 0
+}
+
+func (x *ResolutionRequest) GetPayeeRef() string {
+	if x != nil {
+		return x.PayeeRef
+	}
+	return ""
+}
+
 type ResolutionView struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	ResolutionID      string                 `protobuf:"bytes,1,opt,name=resolutionID,proto3" json:"resolutionID,omitempty"`
@@ -1679,6 +1745,20 @@ type ResolutionView struct {
 	Progress          string                 `protobuf:"bytes,10,opt,name=progress,proto3" json:"progress,omitempty"`
 	Actions           []string               `protobuf:"bytes,11,rep,name=actions,proto3" json:"actions,omitempty"`
 	RejectionReason   string                 `protobuf:"bytes,12,opt,name=rejectionReason,proto3" json:"rejectionReason,omitempty"`
+	ReverseID         string                 `protobuf:"bytes,13,opt,name=reverseID,proto3" json:"reverseID,omitempty"`
+	RemedyID          string                 `protobuf:"bytes,14,opt,name=remedyID,proto3" json:"remedyID,omitempty"`
+	PaidBack          int64                  `protobuf:"varint,15,opt,name=paidBack,proto3" json:"paidBack,omitempty"`
+	SaleReversed      bool                   `protobuf:"varint,16,opt,name=saleReversed,proto3" json:"saleReversed,omitempty"`
+	CompletedAt       int64                  `protobuf:"varint,17,opt,name=completedAt,proto3" json:"completedAt,omitempty"`
+	RetainedAmount    int64                  `protobuf:"varint,18,opt,name=retainedAmount,proto3" json:"retainedAmount,omitempty"`
+	RemedyAcceptedAt  int64                  `protobuf:"varint,19,opt,name=remedyAcceptedAt,proto3" json:"remedyAcceptedAt,omitempty"`
+	RouteKind         string                 `protobuf:"bytes,20,opt,name=routeKind,proto3" json:"routeKind,omitempty"`
+	RouteAmount       int64                  `protobuf:"varint,21,opt,name=routeAmount,proto3" json:"routeAmount,omitempty"`
+	ExternalPaid      int64                  `protobuf:"varint,22,opt,name=externalPaid,proto3" json:"externalPaid,omitempty"`
+	ExternalStatus    string                 `protobuf:"bytes,23,opt,name=externalStatus,proto3" json:"externalStatus,omitempty"`
+	ExpenseAmount     int64                  `protobuf:"varint,24,opt,name=expenseAmount,proto3" json:"expenseAmount,omitempty"`
+	ExpensePaid       int64                  `protobuf:"varint,25,opt,name=expensePaid,proto3" json:"expensePaid,omitempty"`
+	ExpenseStatus     string                 `protobuf:"bytes,26,opt,name=expenseStatus,proto3" json:"expenseStatus,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -1797,6 +1877,104 @@ func (x *ResolutionView) GetRejectionReason() string {
 	return ""
 }
 
+func (x *ResolutionView) GetReverseID() string {
+	if x != nil {
+		return x.ReverseID
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetRemedyID() string {
+	if x != nil {
+		return x.RemedyID
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetPaidBack() int64 {
+	if x != nil {
+		return x.PaidBack
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetSaleReversed() bool {
+	if x != nil {
+		return x.SaleReversed
+	}
+	return false
+}
+
+func (x *ResolutionView) GetCompletedAt() int64 {
+	if x != nil {
+		return x.CompletedAt
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetRetainedAmount() int64 {
+	if x != nil {
+		return x.RetainedAmount
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetRemedyAcceptedAt() int64 {
+	if x != nil {
+		return x.RemedyAcceptedAt
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetRouteKind() string {
+	if x != nil {
+		return x.RouteKind
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetRouteAmount() int64 {
+	if x != nil {
+		return x.RouteAmount
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetExternalPaid() int64 {
+	if x != nil {
+		return x.ExternalPaid
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetExternalStatus() string {
+	if x != nil {
+		return x.ExternalStatus
+	}
+	return ""
+}
+
+func (x *ResolutionView) GetExpenseAmount() int64 {
+	if x != nil {
+		return x.ExpenseAmount
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetExpensePaid() int64 {
+	if x != nil {
+		return x.ExpensePaid
+	}
+	return 0
+}
+
+func (x *ResolutionView) GetExpenseStatus() string {
+	if x != nil {
+		return x.ExpenseStatus
+	}
+	return ""
+}
+
 var File_shared_aftersale_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
@@ -1829,12 +2007,13 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"acceptedAt\x12\x18\n" +
 	"\auntilAt\x18\x04 \x01(\x03R\auntilAt\x12\"\n" +
 	"\freviewReason\x18\x05 \x01(\tR\freviewReason\x12\x16\n" +
-	"\x06frozen\x18\x06 \x01(\bR\x06frozen\"P\n" +
+	"\x06frozen\x18\x06 \x01(\bR\x06frozen\"l\n" +
 	"\n" +
 	"UnitAmount\x12\x14\n" +
 	"\x05first\x18\x01 \x01(\x05R\x05first\x12\x12\n" +
 	"\x04last\x18\x02 \x01(\x05R\x04last\x12\x18\n" +
-	"\apayable\x18\x03 \x01(\x03R\apayable\"\x9c\x03\n" +
+	"\apayable\x18\x03 \x01(\x03R\apayable\x12\x1a\n" +
+	"\breversed\x18\x04 \x01(\bR\breversed\"\xda\x03\n" +
 	"\n" +
 	"IntakeLine\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x14\n" +
@@ -1853,7 +2032,8 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"termStatus\x18\f \x01(\tR\n" +
 	"termStatus\x12\x1c\n" +
 	"\ttermStart\x18\r \x01(\x03R\ttermStart\x12\x18\n" +
-	"\atermEnd\x18\x0e \x01(\x03R\atermEnd\"\xde\x02\n" +
+	"\atermEnd\x18\x0e \x01(\x03R\atermEnd\x12<\n" +
+	"\bbalances\x18\x0f \x03(\v2 .api.shared.aftersale.UnitAmountR\bbalances\"\xde\x02\n" +
 	"\x06Intake\x12;\n" +
 	"\x06source\x18\x01 \x01(\v2#.api.shared.aftersale.OriginalOrderR\x06source\x12$\n" +
 	"\rorderRevision\x18\x02 \x01(\x03R\rorderRevision\x12\"\n" +
@@ -1956,7 +2136,7 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12D\n" +
 	"\x05parts\x18\x04 \x03(\v2\".api.shared.aftersale.ProposalPartB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05parts\x12\x1c\n" +
-	"\x04note\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x04note\"\x85\x03\n" +
+	"\x04note\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x04note\"\xb2\x05\n" +
 	"\x11ResolutionRequest\x127\n" +
 	"\x03key\x18\x01 \x01(\v2\x1d.api.shared.aftersale.CaseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x129\n" +
 	"\tcommandID\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16 \x01(@2\x10^[a-zA-Z0-9_-]+$R\tcommandID\x123\n" +
@@ -1964,7 +2144,15 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\fresolutionID\x18\x04 \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[a-zA-Z0-9_-]+$R\fresolutionID\x12+\n" +
 	"\fplanRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fplanRevision\x12\x1c\n" +
 	"\x04note\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x04note\x12;\n" +
-	"\vevidenceRef\x18\a \x01(\tB\x19\xbaH\x16r\x14(\x7f2\x10^[a-zA-Z0-9_-]*$R\vevidenceRef\"\xd2\x03\n" +
+	"\vevidenceRef\x18\a \x01(\tB\x19\xbaH\x16r\x14(\x7f2\x10^[a-zA-Z0-9_-]*$R\vevidenceRef\x12-\n" +
+	"\rretainedProof\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\rretainedProof\x122\n" +
+	"\x0fretainedSummary\x18\t \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x0fretainedSummary\x129\n" +
+	"\x13retainedPerformedAt\x18\n" +
+	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x13retainedPerformedAt\x12%\n" +
+	"\trouteKind\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x10R\trouteKind\x12/\n" +
+	"\vrouteAmount\x18\f \x01(\x03B\r\xbaH\n" +
+	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\vrouteAmount\x125\n" +
+	"\bpayeeRef\x18\r \x01(\tB\x19\xbaH\x16r\x14(?2\x10^[a-zA-Z0-9_-]*$R\bpayeeRef\"\xbc\a\n" +
 	"\x0eResolutionView\x12\"\n" +
 	"\fresolutionID\x18\x01 \x01(\tR\fresolutionID\x12\"\n" +
 	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x126\n" +
@@ -1978,7 +2166,21 @@ const file_shared_aftersale_v1_plus_message_proto_rawDesc = "" +
 	"\bprogress\x18\n" +
 	" \x01(\tR\bprogress\x12\x18\n" +
 	"\aactions\x18\v \x03(\tR\aactions\x12(\n" +
-	"\x0frejectionReason\x18\f \x01(\tR\x0frejectionReasonBW\n" +
+	"\x0frejectionReason\x18\f \x01(\tR\x0frejectionReason\x12\x1c\n" +
+	"\treverseID\x18\r \x01(\tR\treverseID\x12\x1a\n" +
+	"\bremedyID\x18\x0e \x01(\tR\bremedyID\x12\x1a\n" +
+	"\bpaidBack\x18\x0f \x01(\x03R\bpaidBack\x12\"\n" +
+	"\fsaleReversed\x18\x10 \x01(\bR\fsaleReversed\x12 \n" +
+	"\vcompletedAt\x18\x11 \x01(\x03R\vcompletedAt\x12&\n" +
+	"\x0eretainedAmount\x18\x12 \x01(\x03R\x0eretainedAmount\x12*\n" +
+	"\x10remedyAcceptedAt\x18\x13 \x01(\x03R\x10remedyAcceptedAt\x12\x1c\n" +
+	"\trouteKind\x18\x14 \x01(\tR\trouteKind\x12 \n" +
+	"\vrouteAmount\x18\x15 \x01(\x03R\vrouteAmount\x12\"\n" +
+	"\fexternalPaid\x18\x16 \x01(\x03R\fexternalPaid\x12&\n" +
+	"\x0eexternalStatus\x18\x17 \x01(\tR\x0eexternalStatus\x12$\n" +
+	"\rexpenseAmount\x18\x18 \x01(\x03R\rexpenseAmount\x12 \n" +
+	"\vexpensePaid\x18\x19 \x01(\x03R\vexpensePaid\x12$\n" +
+	"\rexpenseStatus\x18\x1a \x01(\tR\rexpenseStatusBW\n" +
 	"\x14api.shared.aftersaleP\x01Z=github.com/zhixingdx/public/api/shared/aftersale/v1;aftersaleb\x06proto3"
 
 var (
@@ -2022,29 +2224,30 @@ var file_shared_aftersale_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 1: api.shared.aftersale.PreviewRequest.source:type_name -> api.shared.aftersale.OriginalOrder
 	3,  // 2: api.shared.aftersale.IntakeRange.units:type_name -> api.shared.aftersale.Interval
 	5,  // 3: api.shared.aftersale.IntakeLine.amounts:type_name -> api.shared.aftersale.UnitAmount
-	0,  // 4: api.shared.aftersale.Intake.source:type_name -> api.shared.aftersale.OriginalOrder
-	6,  // 5: api.shared.aftersale.Intake.lines:type_name -> api.shared.aftersale.IntakeLine
-	4,  // 6: api.shared.aftersale.Intake.ranges:type_name -> api.shared.aftersale.IntakeRange
-	3,  // 7: api.shared.aftersale.Demand.units:type_name -> api.shared.aftersale.Interval
-	0,  // 8: api.shared.aftersale.Application.source:type_name -> api.shared.aftersale.OriginalOrder
-	8,  // 9: api.shared.aftersale.Application.demands:type_name -> api.shared.aftersale.Demand
-	1,  // 10: api.shared.aftersale.ChangeRequest.key:type_name -> api.shared.aftersale.CaseKey
-	1,  // 11: api.shared.aftersale.ClaimSummary.key:type_name -> api.shared.aftersale.CaseKey
-	8,  // 12: api.shared.aftersale.ClaimLine.demand:type_name -> api.shared.aftersale.Demand
-	11, // 13: api.shared.aftersale.ClaimDetail.summary:type_name -> api.shared.aftersale.ClaimSummary
-	12, // 14: api.shared.aftersale.ClaimDetail.items:type_name -> api.shared.aftersale.ClaimLine
-	13, // 15: api.shared.aftersale.ClaimDetail.entries:type_name -> api.shared.aftersale.Entry
-	20, // 16: api.shared.aftersale.ClaimDetail.resolutions:type_name -> api.shared.aftersale.ResolutionView
-	11, // 17: api.shared.aftersale.ClaimPage.rows:type_name -> api.shared.aftersale.ClaimSummary
-	1,  // 18: api.shared.aftersale.ProposeRequest.key:type_name -> api.shared.aftersale.CaseKey
-	17, // 19: api.shared.aftersale.ProposeRequest.parts:type_name -> api.shared.aftersale.ProposalPart
-	1,  // 20: api.shared.aftersale.ResolutionRequest.key:type_name -> api.shared.aftersale.CaseKey
-	17, // 21: api.shared.aftersale.ResolutionView.part:type_name -> api.shared.aftersale.ProposalPart
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	5,  // 4: api.shared.aftersale.IntakeLine.balances:type_name -> api.shared.aftersale.UnitAmount
+	0,  // 5: api.shared.aftersale.Intake.source:type_name -> api.shared.aftersale.OriginalOrder
+	6,  // 6: api.shared.aftersale.Intake.lines:type_name -> api.shared.aftersale.IntakeLine
+	4,  // 7: api.shared.aftersale.Intake.ranges:type_name -> api.shared.aftersale.IntakeRange
+	3,  // 8: api.shared.aftersale.Demand.units:type_name -> api.shared.aftersale.Interval
+	0,  // 9: api.shared.aftersale.Application.source:type_name -> api.shared.aftersale.OriginalOrder
+	8,  // 10: api.shared.aftersale.Application.demands:type_name -> api.shared.aftersale.Demand
+	1,  // 11: api.shared.aftersale.ChangeRequest.key:type_name -> api.shared.aftersale.CaseKey
+	1,  // 12: api.shared.aftersale.ClaimSummary.key:type_name -> api.shared.aftersale.CaseKey
+	8,  // 13: api.shared.aftersale.ClaimLine.demand:type_name -> api.shared.aftersale.Demand
+	11, // 14: api.shared.aftersale.ClaimDetail.summary:type_name -> api.shared.aftersale.ClaimSummary
+	12, // 15: api.shared.aftersale.ClaimDetail.items:type_name -> api.shared.aftersale.ClaimLine
+	13, // 16: api.shared.aftersale.ClaimDetail.entries:type_name -> api.shared.aftersale.Entry
+	20, // 17: api.shared.aftersale.ClaimDetail.resolutions:type_name -> api.shared.aftersale.ResolutionView
+	11, // 18: api.shared.aftersale.ClaimPage.rows:type_name -> api.shared.aftersale.ClaimSummary
+	1,  // 19: api.shared.aftersale.ProposeRequest.key:type_name -> api.shared.aftersale.CaseKey
+	17, // 20: api.shared.aftersale.ProposeRequest.parts:type_name -> api.shared.aftersale.ProposalPart
+	1,  // 21: api.shared.aftersale.ResolutionRequest.key:type_name -> api.shared.aftersale.CaseKey
+	17, // 22: api.shared.aftersale.ResolutionView.part:type_name -> api.shared.aftersale.ProposalPart
+	23, // [23:23] is the sub-list for method output_type
+	23, // [23:23] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_shared_aftersale_v1_plus_message_proto_init() }
