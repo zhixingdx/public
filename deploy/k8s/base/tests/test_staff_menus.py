@@ -132,15 +132,16 @@ class StaffMenusTest(unittest.TestCase):
         self.assertIn("'project-settings'", next(line for line in sql.splitlines() if 'policy VARCHAR' in line))
         grants = re.findall(
             r"\('([^']+)', '([^']*)', '/api\.shared\.project\.SharedProjectManagePlus/"
-            r"(ListAssistantBindings|ReadProgressEffects|ReadTenantSetting|UpdateTenantSetting)'", sql)
+            r"(ListAssistantBindings|ReadAnswerEffects|ReadProgressEffects|ReadTenantSetting|UpdateTenantSetting)'", sql)
         self.assertCountEqual(grants, [('project-settings', 'read', 'ListAssistantBindings'),
+                                       ('project-settings', 'read', 'ReadAnswerEffects'),
                                        ('project-settings', 'read', 'ReadProgressEffects'),
                                        ('project-settings', 'read', 'ReadTenantSetting'),
                                        ('project-settings', 'write', 'UpdateTenantSetting')])
         routes = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())["project"]
-        private = {"project/listAssistantBindings", "project/readProgressEffects", "project/readTenantSetting", "project/updateTenantSetting",
+        private = {"project/listAssistantBindings", "project/readAnswerEffects", "project/readProgressEffects", "project/readTenantSetting", "project/updateTenantSetting",
                    "project/draftProgress"}
-        public = {"project/previewPlan", "project/askProject", "project/recordProgress"}
+        public = {"project/previewPlan", "project/askProject", "project/submitAnswerFeedback", "project/recordProgress"}
         self.assertTrue(private | public <= set(routes["manage"]["paths"]))
         self.assertTrue(public <= set(routes["portal"]["paths"]))
         self.assertTrue(private.isdisjoint(routes["portal"]["paths"]))

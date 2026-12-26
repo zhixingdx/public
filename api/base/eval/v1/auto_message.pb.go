@@ -6614,6 +6614,8 @@ type SuiteDetailReply struct {
 	Contract string `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
 	// Agent 是否提供知识工具
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
+	// 受众，项目按员工、成员分开制题，其余留空
+	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版本 ID
@@ -6708,6 +6710,13 @@ func (x *SuiteDetailReply) GetKnowledge() bool {
 		return x.Knowledge
 	}
 	return false
+}
+
+func (x *SuiteDetailReply) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *SuiteDetailReply) GetDraftVersionID() string {
@@ -6838,6 +6847,8 @@ type SuiteRowsItem struct {
 	Contract string `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
 	// Agent 是否提供知识工具
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
+	// 受众，项目按员工、成员分开制题，其余留空
+	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版本 ID
@@ -6932,6 +6943,13 @@ func (x *SuiteRowsItem) GetKnowledge() bool {
 		return x.Knowledge
 	}
 	return false
+}
+
+func (x *SuiteRowsItem) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *SuiteRowsItem) GetDraftVersionID() string {
@@ -7309,6 +7327,8 @@ type AddSuiteRequest struct {
 	Contract string `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
 	// Agent 是否提供知识工具
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
+	// 受众，项目按员工、成员分开制题，其余留空
+	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
 	// [必填] 租户 ID
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
@@ -7382,6 +7402,13 @@ func (x *AddSuiteRequest) GetKnowledge() bool {
 		return x.Knowledge
 	}
 	return false
+}
+
+func (x *AddSuiteRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *AddSuiteRequest) GetTenantID() string {
@@ -9230,14 +9257,15 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiScoreRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xf2\x05\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x8e\x06\n" +
 	"\x10SuiteDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
 	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
-	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12+\n" +
+	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -9259,14 +9287,15 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"F\n" +
 	"\x0fSuiteMultiReply\x123\n" +
-	"\x04data\x18\x01 \x03(\v2\x1f.api.base.eval.SuiteDetailReplyR\x04data\"\xe9\x05\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.api.base.eval.SuiteDetailReplyR\x04data\"\x85\x06\n" +
 	"\rSuiteRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
 	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
-	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12+\n" +
+	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -9306,13 +9335,14 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\x0fSuiteDraftInput\x12\x1e\n" +
 	"\x06corpus\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06corpus\x12 \n" +
 	"\asamples\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\asamples\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xbc\x02\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xd8\x02\n" +
 	"\x0fAddSuiteRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x1c\n" +
 	"\x05split\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
-	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12@\n" +
+	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12@\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12<\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1e.api.base.eval.SuiteDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb1\x01\n" +

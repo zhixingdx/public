@@ -79,6 +79,8 @@ type ReviewTask struct {
 	Opinions []*ReviewMarks `protobuf:"bytes,6,rep,name=opinions,proto3" json:"opinions,omitempty"`
 	// 仅仲裁员本人在独立提交后可见，不允许修改已提交的判断。
 	Own           *ReviewMarks `protobuf:"bytes,7,opt,name=own,proto3" json:"own,omitempty"`
+	Contract      string       `protobuf:"bytes,8,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience      string       `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -160,6 +162,20 @@ func (x *ReviewTask) GetOwn() *ReviewMarks {
 		return x.Own
 	}
 	return nil
+}
+
+func (x *ReviewTask) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ReviewTask) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 type ReviewSubmission struct {
@@ -352,6 +368,8 @@ type ReviewGrant struct {
 	RunID          string                 `protobuf:"bytes,3,opt,name=runID,proto3" json:"runID,omitempty"`
 	MaterialDigest string                 `protobuf:"bytes,4,opt,name=materialDigest,proto3" json:"materialDigest,omitempty"`
 	ExpiresAt      int64                  `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	Contract       string                 `protobuf:"bytes,6,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience       string                 `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -419,6 +437,20 @@ func (x *ReviewGrant) GetExpiresAt() int64 {
 		return x.ExpiresAt
 	}
 	return 0
+}
+
+func (x *ReviewGrant) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ReviewGrant) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 type ReviewMaterialKey struct {
@@ -592,7 +624,7 @@ const file_base_eval_v1_review_api_proto_rawDesc = "" +
 	"\n" +
 	"\x1dbase/eval/v1/review_api.proto\x12\rapi.base.eval\x1a\x1fbase/eval/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"1\n" +
 	"\x12ReviewClaimRequest\x12\x1b\n" +
-	"\x04task\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x04task\"\x8f\x02\n" +
+	"\x04task\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x04task\"\xc7\x02\n" +
 	"\n" +
 	"ReviewTask\x12\x12\n" +
 	"\x04task\x18\x01 \x01(\tR\x04task\x12\x1a\n" +
@@ -603,7 +635,9 @@ const file_base_eval_v1_review_api_proto_rawDesc = "" +
 	"leaseUntil\x123\n" +
 	"\x06rubric\x18\x05 \x01(\v2\x1b.api.base.eval.ReviewRubricR\x06rubric\x126\n" +
 	"\bopinions\x18\x06 \x03(\v2\x1a.api.base.eval.ReviewMarksR\bopinions\x12,\n" +
-	"\x03own\x18\a \x01(\v2\x1a.api.base.eval.ReviewMarksR\x03own\"\xdb\x01\n" +
+	"\x03own\x18\a \x01(\v2\x1a.api.base.eval.ReviewMarksR\x03own\x12\x1a\n" +
+	"\bcontract\x18\b \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\t \x01(\tR\baudience\"\xdb\x01\n" +
 	"\x10ReviewSubmission\x12)\n" +
 	"\x04task\x18\x01 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x04task\x12#\n" +
 	"\brevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\brevision\x128\n" +
@@ -616,13 +650,15 @@ const file_base_eval_v1_review_api_proto_rawDesc = "" +
 	"\x06reason\x18\x03 \x01(\tB\x19\xbaH\x16r\x14R\arecusedR\tunblindedR\x06reason\"\x84\x01\n" +
 	"\x13ReviewTicketRequest\x12>\n" +
 	"\tprincipal\x18\x01 \x01(\v2\x18.api.base.eval.PrincipalB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x12-\n" +
-	"\x06ticket\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x06ticket\"\xa5\x01\n" +
+	"\x06ticket\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x06ticket\"\xdd\x01\n" +
 	"\vReviewGrant\x12\"\n" +
 	"\fexperimentID\x18\x01 \x01(\tR\fexperimentID\x12\x16\n" +
 	"\x06itemID\x18\x02 \x01(\tR\x06itemID\x12\x14\n" +
 	"\x05runID\x18\x03 \x01(\tR\x05runID\x12&\n" +
 	"\x0ematerialDigest\x18\x04 \x01(\tR\x0ematerialDigest\x12\x1c\n" +
-	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\"\xbf\x01\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x12\x1a\n" +
+	"\bcontract\x18\x06 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\"\xbf\x01\n" +
 	"\x11ReviewMaterialKey\x12+\n" +
 	"\fexperimentID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fexperimentID\x12\x1f\n" +
 	"\x06itemID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06itemID\x12\x1d\n" +

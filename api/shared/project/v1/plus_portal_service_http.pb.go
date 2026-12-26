@@ -70,6 +70,7 @@ const OperationSharedProjectPortalPlusRevokeParticipant = "/api.shared.project.S
 const OperationSharedProjectPortalPlusStartPhase = "/api.shared.project.SharedProjectPortalPlus/StartPhase"
 const OperationSharedProjectPortalPlusStartProject = "/api.shared.project.SharedProjectPortalPlus/StartProject"
 const OperationSharedProjectPortalPlusStartWorkItem = "/api.shared.project.SharedProjectPortalPlus/StartWorkItem"
+const OperationSharedProjectPortalPlusSubmitAnswerFeedback = "/api.shared.project.SharedProjectPortalPlus/SubmitAnswerFeedback"
 const OperationSharedProjectPortalPlusSubmitDeliverable = "/api.shared.project.SharedProjectPortalPlus/SubmitDeliverable"
 const OperationSharedProjectPortalPlusTerminateProject = "/api.shared.project.SharedProjectPortalPlus/TerminateProject"
 const OperationSharedProjectPortalPlusTransferOwner = "/api.shared.project.SharedProjectPortalPlus/TransferOwner"
@@ -187,6 +188,8 @@ type SharedProjectPortalPlusHTTPServer interface {
 	StartProject(context.Context, *ProjectCommand) (*ActionResult, error)
 	// StartWorkItem [免权限] 开始本人任务
 	StartWorkItem(context.Context, *ProjectCommand) (*ActionResult, error)
+	// SubmitAnswerFeedback [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(context.Context, *AnswerFeedbackRequest) (*AnswerFeedback, error)
 	// SubmitDeliverable [免权限] 提交本轮交付
 	SubmitDeliverable(context.Context, *ProjectCommand) (*ActionResult, error)
 	// TerminateProject [免权限] 提前终止
@@ -271,6 +274,7 @@ func RegisterSharedProjectPortalPlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/portal/project/listComments", _SharedProjectPortalPlus_ListComments0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/portal/project/previewPlan", _SharedProjectPortalPlus_PreviewPlan0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/portal/project/askProject", _SharedProjectPortalPlus_AskProject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/project/portal/project/submitAnswerFeedback", _SharedProjectPortalPlus_SubmitAnswerFeedback0_HTTP_Handler(srv))
 }
 
 func _SharedProjectPortalPlus_ListMyProjects0_HTTP_Handler(srv SharedProjectPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -1451,6 +1455,25 @@ func _SharedProjectPortalPlus_AskProject0_HTTP_Handler(srv SharedProjectPortalPl
 	}
 }
 
+func _SharedProjectPortalPlus_SubmitAnswerFeedback0_HTTP_Handler(srv SharedProjectPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerFeedbackRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedProjectPortalPlusSubmitAnswerFeedback)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitAnswerFeedback(ctx, req.(*AnswerFeedbackRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerFeedback)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedProjectPortalPlusHTTPClient interface {
 	// AcceptInvitation [免权限] 接受本人邀请或同意申请
 	AcceptInvitation(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
@@ -1558,6 +1581,8 @@ type SharedProjectPortalPlusHTTPClient interface {
 	StartProject(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// StartWorkItem [免权限] 开始本人任务
 	StartWorkItem(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
+	// SubmitAnswerFeedback [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(ctx context.Context, req *AnswerFeedbackRequest, opts ...http.CallOption) (rsp *AnswerFeedback, err error)
 	// SubmitDeliverable [免权限] 提交本轮交付
 	SubmitDeliverable(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// TerminateProject [免权限] 提前终止
@@ -2531,6 +2556,24 @@ func (c *SharedProjectPortalPlusHTTPClientImpl) StartWorkItem(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedProjectPortalPlusStartWorkItem),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitAnswerFeedback [免权限] 原提问人一次性确认问答解决情况
+func (c *SharedProjectPortalPlusHTTPClientImpl) SubmitAnswerFeedback(ctx context.Context, in *AnswerFeedbackRequest, opts ...http.CallOption) (*AnswerFeedback, error) {
+	var out AnswerFeedback
+	pattern := "/api/shared/project/portal/project/submitAnswerFeedback"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedProjectPortalPlusSubmitAnswerFeedback),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

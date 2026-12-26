@@ -1963,6 +1963,8 @@ type AgentBindingDetailReply struct {
 	ReleaseRevision int64 `protobuf:"varint,8,opt,name=releaseRevision,proto3" json:"releaseRevision,omitempty"`
 	// 整个绑定每次启停递增
 	AccessRevision int64 `protobuf:"varint,9,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	// 核准受众
+	Audience string `protobuf:"bytes,10,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 当前草稿版本
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前核准版本
@@ -2069,6 +2071,13 @@ func (x *AgentBindingDetailReply) GetAccessRevision() int64 {
 		return x.AccessRevision
 	}
 	return 0
+}
+
+func (x *AgentBindingDetailReply) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *AgentBindingDetailReply) GetDraftVersionID() string {
@@ -2196,6 +2205,8 @@ type AgentBindingRowsItem struct {
 	ReleaseRevision int64 `protobuf:"varint,8,opt,name=releaseRevision,proto3" json:"releaseRevision,omitempty"`
 	// 整个绑定每次启停递增
 	AccessRevision int64 `protobuf:"varint,9,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	// 核准受众
+	Audience string `protobuf:"bytes,10,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 当前草稿版本
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前核准版本
@@ -2302,6 +2313,13 @@ func (x *AgentBindingRowsItem) GetAccessRevision() int64 {
 		return x.AccessRevision
 	}
 	return 0
+}
+
+func (x *AgentBindingRowsItem) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *AgentBindingRowsItem) GetDraftVersionID() string {
@@ -2732,6 +2750,8 @@ type AddAgentBindingRequest struct {
 	ReleaseRevision int64 `protobuf:"varint,8,opt,name=releaseRevision,proto3" json:"releaseRevision,omitempty"`
 	// 整个绑定每次启停递增
 	AccessRevision int64 `protobuf:"varint,9,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	// [必填] 核准受众
+	Audience string `protobuf:"bytes,10,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 首个草稿完整 payload
@@ -2821,6 +2841,13 @@ func (x *AddAgentBindingRequest) GetAccessRevision() int64 {
 		return x.AccessRevision
 	}
 	return 0
+}
+
+func (x *AddAgentBindingRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *AddAgentBindingRequest) GetSwitch() bool {
@@ -24096,7 +24123,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x7f\n" +
 	"\x1bActivateAgentVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xc8\x06\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xe4\x06\n" +
 	"\x17AgentBindingDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
@@ -24105,7 +24132,9 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\rassetTenantID\x18\x05 \x01(\tR\rassetTenantID\x12\x18\n" +
 	"\aagentID\x18\x06 \x01(\tR\aagentID\x12(\n" +
 	"\x0freleaseRevision\x18\b \x01(\x03R\x0freleaseRevision\x12&\n" +
-	"\x0eaccessRevision\x18\t \x01(\x03R\x0eaccessRevision\x12+\n" +
+	"\x0eaccessRevision\x18\t \x01(\x03R\x0eaccessRevision\x12\x1a\n" +
+	"\baudience\x18\n" +
+	" \x01(\tR\baudience\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -24126,7 +24155,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"T\n" +
 	"\x16AgentBindingMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.shared.ai.AgentBindingDetailReplyR\x04data\"\xbf\x06\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.ai.AgentBindingDetailReplyR\x04data\"\xdb\x06\n" +
 	"\x14AgentBindingRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
@@ -24135,7 +24164,9 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\rassetTenantID\x18\x05 \x01(\tR\rassetTenantID\x12\x18\n" +
 	"\aagentID\x18\x06 \x01(\tR\aagentID\x12(\n" +
 	"\x0freleaseRevision\x18\b \x01(\x03R\x0freleaseRevision\x12&\n" +
-	"\x0eaccessRevision\x18\t \x01(\x03R\x0eaccessRevision\x12+\n" +
+	"\x0eaccessRevision\x18\t \x01(\x03R\x0eaccessRevision\x12\x1a\n" +
+	"\baudience\x18\n" +
+	" \x01(\tR\baudience\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -24183,7 +24214,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12\x1e\n" +
 	"\n" +
 	"validUntil\x18\f \x01(\x03R\n" +
-	"validUntil\"\xea\x03\n" +
+	"validUntil\"\x8e\x04\n" +
 	"\x16AddAgentBindingRequest\x12\x1a\n" +
 	"\x04code\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12 \n" +
 	"\aservice\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\aservice\x12\x1e\n" +
@@ -24191,7 +24222,9 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\rassetTenantID\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rassetTenantID\x12 \n" +
 	"\aagentID\x18\x06 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\aagentID\x12(\n" +
 	"\x0freleaseRevision\x18\b \x01(\x03R\x0freleaseRevision\x12&\n" +
-	"\x0eaccessRevision\x18\t \x01(\x03R\x0eaccessRevision\x12\x17\n" +
+	"\x0eaccessRevision\x18\t \x01(\x03R\x0eaccessRevision\x12\"\n" +
+	"\baudience\x18\n" +
+	" \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\baudience\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12C\n" +
 	"\x05draft\x18\x14 \x01(\v2%.api.shared.ai.AgentBindingDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12\x1f\n" +
 	"\bdisabled\x18\r \x01(\bH\x00R\bdisabled\x88\x01\x01\x12/\n" +

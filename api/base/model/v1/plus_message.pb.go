@@ -356,6 +356,8 @@ func (x *AgentScope) GetProject() *ProjectScope {
 // 固定 shared-project/draftProgress/v1。题面与最终用户消息分别核准，仅评测报价时同时留空。
 type ProjectScope struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
+	Contract       string                 `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience       string                 `protobuf:"bytes,6,opt,name=audience,proto3" json:"audience,omitempty"`
 	ContentDigest  string                 `protobuf:"bytes,1,opt,name=contentDigest,proto3" json:"contentDigest,omitempty"`
 	TargetDigest   string                 `protobuf:"bytes,2,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
 	Path           string                 `protobuf:"bytes,3,opt,name=path,proto3" json:"path,omitempty"`
@@ -392,6 +394,20 @@ func (x *ProjectScope) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ProjectScope.ProtoReflect.Descriptor instead.
 func (*ProjectScope) Descriptor() ([]byte, []int) {
 	return file_base_model_v1_plus_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ProjectScope) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ProjectScope) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 func (x *ProjectScope) GetContentDigest() string {
@@ -3942,8 +3958,10 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\fsampleDigest\x18\x03 \x01(\tR\fsampleDigest\x12&\n" +
 	"\x0equestionDigest\x18\x04 \x01(\tR\x0equestionDigest\x12\"\n" +
 	"\fcorpusDigest\x18\x05 \x01(\tR\fcorpusDigest\x126\n" +
-	"\aproject\x18\x06 \x01(\v2\x1c.api.base.model.ProjectScopeR\aproject\"\x94\x01\n" +
-	"\fProjectScope\x12$\n" +
+	"\aproject\x18\x06 \x01(\v2\x1c.api.base.model.ProjectScopeR\aproject\"\xcc\x01\n" +
+	"\fProjectScope\x12\x1a\n" +
+	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\x06 \x01(\tR\baudience\x12$\n" +
 	"\rcontentDigest\x18\x01 \x01(\tR\rcontentDigest\x12\"\n" +
 	"\ftargetDigest\x18\x02 \x01(\tR\ftargetDigest\x12\x12\n" +
 	"\x04path\x18\x03 \x01(\tR\x04path\x12&\n" +

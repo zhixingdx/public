@@ -126,7 +126,10 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 16)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 164)
+        self.assertEqual(len(paths(rules)), 169)
+        self.assertEqual({p for p in paths(rules) if "/base/eval/portal/policy/" in p}, {
+            "/api/base/eval/portal/policy/" + op for op in ("get", "preview", "apply")
+        })
         starts = {f"/api/shared/ai/manage/run/{mode}/start" for mode in ("agent", "grounded")}
         long_rules = [r["value"] for r in rules if starts.intersection(r.get("value", {}).get("uris", []))]
         self.assertEqual(len(long_rules), 1)
@@ -202,9 +205,9 @@ class StaffSiteTest(unittest.TestCase):
             "agentPublication/*", "listAgentGrants", "upsertAgentGrant", "translation/translate",
         )}
         project = {"project/" + operation for operation in (
-            "readTenantSetting", "readProgressEffects", "listAssistantBindings", "updateTenantSetting",
+            "readTenantSetting", "readAnswerEffects", "readProgressEffects", "listAssistantBindings", "updateTenantSetting",
             "capabilities", "listMyProjects", "detailMyProject", "createProject", "startProject",
-            "previewPlan", "draftProgress", "askProject", "createWorkItem", "createDeliverable", "recordProgress",
+            "previewPlan", "draftProgress", "askProject", "submitAnswerFeedback", "createWorkItem", "createDeliverable", "recordProgress",
         )}
         self.assertTrue(project <= set(shared["project"]["manage"]["paths"]))
         personal.update("/api/shared/project/manage/" + path for path in project)

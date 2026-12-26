@@ -30,6 +30,7 @@ const (
 	SharedProjectManagePlus_Capabilities_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/Capabilities"
 	SharedProjectManagePlus_ListAssistantBindings_FullMethodName      = "/api.shared.project.SharedProjectManagePlus/ListAssistantBindings"
 	SharedProjectManagePlus_ReadProgressEffects_FullMethodName        = "/api.shared.project.SharedProjectManagePlus/ReadProgressEffects"
+	SharedProjectManagePlus_ReadAnswerEffects_FullMethodName          = "/api.shared.project.SharedProjectManagePlus/ReadAnswerEffects"
 	SharedProjectManagePlus_ReadTenantSetting_FullMethodName          = "/api.shared.project.SharedProjectManagePlus/ReadTenantSetting"
 	SharedProjectManagePlus_UpdateTenantSetting_FullMethodName        = "/api.shared.project.SharedProjectManagePlus/UpdateTenantSetting"
 	SharedProjectManagePlus_AppointReplacement_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/AppointReplacement"
@@ -99,6 +100,7 @@ const (
 	SharedProjectManagePlus_PreviewPlan_FullMethodName                = "/api.shared.project.SharedProjectManagePlus/PreviewPlan"
 	SharedProjectManagePlus_DraftProgress_FullMethodName              = "/api.shared.project.SharedProjectManagePlus/DraftProgress"
 	SharedProjectManagePlus_AskProject_FullMethodName                 = "/api.shared.project.SharedProjectManagePlus/AskProject"
+	SharedProjectManagePlus_SubmitAnswerFeedback_FullMethodName       = "/api.shared.project.SharedProjectManagePlus/SubmitAnswerFeedback"
 )
 
 // SharedProjectManagePlusClient is the client API for SharedProjectManagePlus service.
@@ -127,6 +129,8 @@ type SharedProjectManagePlusClient interface {
 	ListAssistantBindings(ctx context.Context, in *ListAssistantBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error)
 	// 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
 	ReadProgressEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...grpc.CallOption) (*ProgressEffects, error)
+	// 独立治理读动作。仅提供本单位员工与成员问答按受众分组的固定日匿名汇总
+	ReadAnswerEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...grpc.CallOption) (*AnswerEffects, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
 	// 更新本单位项目设置
@@ -265,6 +269,8 @@ type SharedProjectManagePlusClient interface {
 	DraftProgress(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
 	// [免权限] 按可见项目事实回答问题
 	AskProject(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
+	// [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(ctx context.Context, in *AnswerFeedbackRequest, opts ...grpc.CallOption) (*AnswerFeedback, error)
 }
 
 type sharedProjectManagePlusClient struct {
@@ -379,6 +385,16 @@ func (c *sharedProjectManagePlusClient) ReadProgressEffects(ctx context.Context,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProgressEffects)
 	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ReadProgressEffects_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedProjectManagePlusClient) ReadAnswerEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...grpc.CallOption) (*AnswerEffects, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerEffects)
+	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ReadAnswerEffects_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1075,6 +1091,16 @@ func (c *sharedProjectManagePlusClient) AskProject(ctx context.Context, in *Proj
 	return out, nil
 }
 
+func (c *sharedProjectManagePlusClient) SubmitAnswerFeedback(ctx context.Context, in *AnswerFeedbackRequest, opts ...grpc.CallOption) (*AnswerFeedback, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerFeedback)
+	err := c.cc.Invoke(ctx, SharedProjectManagePlus_SubmitAnswerFeedback_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedProjectManagePlusServer is the server API for SharedProjectManagePlus service.
 // All implementations must embed UnimplementedSharedProjectManagePlusServer
 // for forward compatibility.
@@ -1101,6 +1127,8 @@ type SharedProjectManagePlusServer interface {
 	ListAssistantBindings(context.Context, *ListAssistantBindingsRequest) (*BindingChoices, error)
 	// 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
 	ReadProgressEffects(context.Context, *ProgressEffectsRequest) (*ProgressEffects, error)
+	// 独立治理读动作。仅提供本单位员工与成员问答按受众分组的固定日匿名汇总
+	ReadAnswerEffects(context.Context, *ProgressEffectsRequest) (*AnswerEffects, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error)
 	// 更新本单位项目设置
@@ -1239,6 +1267,8 @@ type SharedProjectManagePlusServer interface {
 	DraftProgress(context.Context, *ProjectQuery) (*Suggestion, error)
 	// [免权限] 按可见项目事实回答问题
 	AskProject(context.Context, *ProjectQuery) (*Suggestion, error)
+	// [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(context.Context, *AnswerFeedbackRequest) (*AnswerFeedback, error)
 	mustEmbedUnimplementedSharedProjectManagePlusServer()
 }
 
@@ -1281,6 +1311,9 @@ func (UnimplementedSharedProjectManagePlusServer) ListAssistantBindings(context.
 }
 func (UnimplementedSharedProjectManagePlusServer) ReadProgressEffects(context.Context, *ProgressEffectsRequest) (*ProgressEffects, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadProgressEffects not implemented")
+}
+func (UnimplementedSharedProjectManagePlusServer) ReadAnswerEffects(context.Context, *ProgressEffectsRequest) (*AnswerEffects, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadAnswerEffects not implemented")
 }
 func (UnimplementedSharedProjectManagePlusServer) ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadTenantSetting not implemented")
@@ -1488,6 +1521,9 @@ func (UnimplementedSharedProjectManagePlusServer) DraftProgress(context.Context,
 }
 func (UnimplementedSharedProjectManagePlusServer) AskProject(context.Context, *ProjectQuery) (*Suggestion, error) {
 	return nil, status.Error(codes.Unimplemented, "method AskProject not implemented")
+}
+func (UnimplementedSharedProjectManagePlusServer) SubmitAnswerFeedback(context.Context, *AnswerFeedbackRequest) (*AnswerFeedback, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitAnswerFeedback not implemented")
 }
 func (UnimplementedSharedProjectManagePlusServer) mustEmbedUnimplementedSharedProjectManagePlusServer() {
 }
@@ -1705,6 +1741,24 @@ func _SharedProjectManagePlus_ReadProgressEffects_Handler(srv interface{}, ctx c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedProjectManagePlusServer).ReadProgressEffects(ctx, req.(*ProgressEffectsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedProjectManagePlus_ReadAnswerEffects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProgressEffectsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedProjectManagePlusServer).ReadAnswerEffects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedProjectManagePlus_ReadAnswerEffects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedProjectManagePlusServer).ReadAnswerEffects(ctx, req.(*ProgressEffectsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2951,6 +3005,24 @@ func _SharedProjectManagePlus_AskProject_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedProjectManagePlus_SubmitAnswerFeedback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerFeedbackRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedProjectManagePlusServer).SubmitAnswerFeedback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedProjectManagePlus_SubmitAnswerFeedback_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedProjectManagePlusServer).SubmitAnswerFeedback(ctx, req.(*AnswerFeedbackRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedProjectManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedProjectManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3001,6 +3073,10 @@ var SharedProjectManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReadProgressEffects",
 			Handler:    _SharedProjectManagePlus_ReadProgressEffects_Handler,
+		},
+		{
+			MethodName: "ReadAnswerEffects",
+			Handler:    _SharedProjectManagePlus_ReadAnswerEffects_Handler,
 		},
 		{
 			MethodName: "ReadTenantSetting",
@@ -3277,6 +3353,10 @@ var SharedProjectManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AskProject",
 			Handler:    _SharedProjectManagePlus_AskProject_Handler,
+		},
+		{
+			MethodName: "SubmitAnswerFeedback",
+			Handler:    _SharedProjectManagePlus_SubmitAnswerFeedback_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

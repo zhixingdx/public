@@ -1325,6 +1325,7 @@ project:
       - project/postComment
       - project/prepareRelease
       - project/previewPlan
+      - project/readAnswerEffects
       - project/readProgressEffects
       - project/readTenantSetting
       - project/recordHandover
@@ -1344,6 +1345,7 @@ project:
       - project/startPhase
       - project/startProject
       - project/startWorkItem
+      - project/submitAnswerFeedback
       - project/submitDeliverable
       - project/submitRelease
       - project/terminateProject
@@ -1413,6 +1415,7 @@ project:
       - project/startPhase
       - project/startProject
       - project/startWorkItem
+      - project/submitAnswerFeedback
       - project/submitDeliverable
       - project/terminateProject
       - project/transferOwner

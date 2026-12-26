@@ -81,6 +81,7 @@ const (
 	SharedProjectPortalPlus_ListComments_FullMethodName               = "/api.shared.project.SharedProjectPortalPlus/ListComments"
 	SharedProjectPortalPlus_PreviewPlan_FullMethodName                = "/api.shared.project.SharedProjectPortalPlus/PreviewPlan"
 	SharedProjectPortalPlus_AskProject_FullMethodName                 = "/api.shared.project.SharedProjectPortalPlus/AskProject"
+	SharedProjectPortalPlus_SubmitAnswerFeedback_FullMethodName       = "/api.shared.project.SharedProjectPortalPlus/SubmitAnswerFeedback"
 )
 
 // SharedProjectPortalPlusClient is the client API for SharedProjectPortalPlus service.
@@ -211,6 +212,8 @@ type SharedProjectPortalPlusClient interface {
 	PreviewPlan(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
 	// [免权限] 按可见项目事实回答问题
 	AskProject(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*Suggestion, error)
+	// [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(ctx context.Context, in *AnswerFeedbackRequest, opts ...grpc.CallOption) (*AnswerFeedback, error)
 }
 
 type sharedProjectPortalPlusClient struct {
@@ -841,6 +844,16 @@ func (c *sharedProjectPortalPlusClient) AskProject(ctx context.Context, in *Proj
 	return out, nil
 }
 
+func (c *sharedProjectPortalPlusClient) SubmitAnswerFeedback(ctx context.Context, in *AnswerFeedbackRequest, opts ...grpc.CallOption) (*AnswerFeedback, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerFeedback)
+	err := c.cc.Invoke(ctx, SharedProjectPortalPlus_SubmitAnswerFeedback_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedProjectPortalPlusServer is the server API for SharedProjectPortalPlus service.
 // All implementations must embed UnimplementedSharedProjectPortalPlusServer
 // for forward compatibility.
@@ -969,6 +982,8 @@ type SharedProjectPortalPlusServer interface {
 	PreviewPlan(context.Context, *ProjectQuery) (*Suggestion, error)
 	// [免权限] 按可见项目事实回答问题
 	AskProject(context.Context, *ProjectQuery) (*Suggestion, error)
+	// [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(context.Context, *AnswerFeedbackRequest) (*AnswerFeedback, error)
 	mustEmbedUnimplementedSharedProjectPortalPlusServer()
 }
 
@@ -1164,6 +1179,9 @@ func (UnimplementedSharedProjectPortalPlusServer) PreviewPlan(context.Context, *
 }
 func (UnimplementedSharedProjectPortalPlusServer) AskProject(context.Context, *ProjectQuery) (*Suggestion, error) {
 	return nil, status.Error(codes.Unimplemented, "method AskProject not implemented")
+}
+func (UnimplementedSharedProjectPortalPlusServer) SubmitAnswerFeedback(context.Context, *AnswerFeedbackRequest) (*AnswerFeedback, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitAnswerFeedback not implemented")
 }
 func (UnimplementedSharedProjectPortalPlusServer) mustEmbedUnimplementedSharedProjectPortalPlusServer() {
 }
@@ -2303,6 +2321,24 @@ func _SharedProjectPortalPlus_AskProject_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedProjectPortalPlus_SubmitAnswerFeedback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerFeedbackRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedProjectPortalPlusServer).SubmitAnswerFeedback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedProjectPortalPlus_SubmitAnswerFeedback_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedProjectPortalPlusServer).SubmitAnswerFeedback(ctx, req.(*AnswerFeedbackRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedProjectPortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedProjectPortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2557,6 +2593,10 @@ var SharedProjectPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AskProject",
 			Handler:    _SharedProjectPortalPlus_AskProject_Handler,
+		},
+		{
+			MethodName: "SubmitAnswerFeedback",
+			Handler:    _SharedProjectPortalPlus_SubmitAnswerFeedback_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

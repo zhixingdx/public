@@ -70,7 +70,7 @@ shared-ai-trial-post:
   paths: [run/grounded/start, run/agent/start]
 shared-project-post:
   port: 11115
-  # 项目设置、本人项目及三项助手建议与采纳。治理、送审等操作仍走统一站。
+  # 项目设置、本人项目及助手建议、采纳与反馈。治理、送审等操作仍走统一站。
   paths:
     - project/askProject
     - project/capabilities
@@ -82,10 +82,12 @@ shared-project-post:
     - project/listAssistantBindings
     - project/listMyProjects
     - project/previewPlan
+    - project/readAnswerEffects
     - project/readProgressEffects
     - project/readTenantSetting
     - project/recordProgress
     - project/startProject
+    - project/submitAnswerFeedback
     - project/updateTenantSetting
 shared-trade-post:
   port: 11117

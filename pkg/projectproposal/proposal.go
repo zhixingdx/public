@@ -16,24 +16,60 @@ type Proposal struct {
 	Items   []struct{ Kind, Title, Text, Criteria string }
 }
 
+// SourceIDs 返回题内合法且唯一的编号，顺序与送模、评阅材料一致。空选材或编号无效返回 nil。
+func (in Input) SourceIDs() []string {
+	if len(in.Facts) == 0 || len(in.Facts) > maxFacts {
+		return nil
+	}
+	ids := make([]string, 0, len(in.Facts))
+	for _, f := range in.Facts {
+		if !factID.MatchString(f.ID) || slices.Contains(ids, f.ID) {
+			return nil
+		}
+		ids = append(ids, f.ID)
+	}
+	return ids
+}
+
+// ValidSources 验证已解析题面中的引用。一次传入互斥列表，允许重叠的备选依据应分开调用。
+// 必引是否非空、问答需要哪些依据等隐藏判据由对应评估器另验，不能在运行时暴露。
+func ValidSources(in Input, lists ...[]string) bool {
+	selected := in.SourceIDs()
+	return len(selected) != 0 && subsetOf(selected, lists...)
+}
+
+func subsetOf(selected []string, lists ...[]string) bool {
+	seen := map[string]bool{}
+	for _, ids := range lists {
+		if len(ids) > len(selected)-len(seen) {
+			return false
+		}
+		for _, id := range ids {
+			if seen[id] || !slices.Contains(selected, id) {
+				return false
+			}
+			seen[id] = true
+		}
+	}
+	return true
+}
+
 // Parse 严格限定结构、文本和来源。模型只能从本轮获准材料中选择依据。
 func Parse(raw, op string, selected []string) (Proposal, bool) {
 	var zero, result Proposal
-	if len(raw) > maxBytes || len(selected) > maxFacts || instruction(op, false) == "" || !utf8.ValidString(raw) || !canonicalKeys(raw, op) {
+	if len(raw) > MaxOutputBytes || len(selected) > maxFacts || instruction(op, false) == "" || !utf8.ValidString(raw) || !canonicalKeys(raw, op) {
 		return zero, false
 	}
 	dec := json.NewDecoder(strings.NewReader(raw))
 	dec.DisallowUnknownFields()
-	if dec.Decode(&result) != nil || dec.Decode(new(any)) != io.EOF || len(result.Text) > maxPrompt || len(result.Items) > maxFacts || op != "previewPlan" && len(result.Items) != 0 {
+	if dec.Decode(&result) != nil || dec.Decode(new(any)) != io.EOF || len(result.Text) > MaxTextBytes || len(result.Items) > maxFacts || op != "previewPlan" && len(result.Items) != 0 {
 		return zero, false
 	}
 	if op == "previewPlan" && len(result.Items) == 0 || op != "previewPlan" && (strings.TrimSpace(result.Text) == "" || len(result.Sources) == 0) {
 		return zero, false
 	}
-	for i, id := range result.Sources {
-		if !slices.Contains(selected, id) || slices.Contains(result.Sources[:i], id) {
-			return zero, false
-		}
+	if !subsetOf(selected, result.Sources) {
+		return zero, false
 	}
 	for _, it := range result.Items {
 		if it.Kind != "task" && it.Kind != "deliverable" || strings.TrimSpace(it.Title) == "" || strings.TrimSpace(it.Criteria) == "" ||

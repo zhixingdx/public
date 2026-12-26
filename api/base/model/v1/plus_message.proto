@@ -53,6 +53,8 @@ message AgentScope {
 
 // 固定 shared-project/draftProgress/v1。题面与最终用户消息分别核准，仅评测报价时同时留空。
 message ProjectScope {
+  string contract = 5;
+  string audience = 6;
   string contentDigest = 1;
   string targetDigest = 2;
   string path = 3;

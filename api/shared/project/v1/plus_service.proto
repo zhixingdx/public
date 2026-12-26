@@ -82,6 +82,13 @@ service SharedProjectManagePlus {
       body: "*"
     };
   }
+  // 独立治理读动作。仅提供本单位员工与成员问答按受众分组的固定日匿名汇总
+  rpc ReadAnswerEffects(ProgressEffectsRequest) returns (AnswerEffects) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/readAnswerEffects"
+      body: "*"
+    };
+  }
   // 读取本单位项目设置
   rpc ReadTenantSetting(ProjectQuery) returns (SettingView) {
     option (google.api.http) = {
@@ -562,6 +569,13 @@ service SharedProjectManagePlus {
   rpc AskProject(ProjectQuery) returns (Suggestion) {
     option (google.api.http) = {
       post: "/api/shared/project/manage/project/askProject"
+      body: "*"
+    };
+  }
+  // [免权限] 原提问人一次性确认问答解决情况
+  rpc SubmitAnswerFeedback(AnswerFeedbackRequest) returns (AnswerFeedback) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/submitAnswerFeedback"
       body: "*"
     };
   }

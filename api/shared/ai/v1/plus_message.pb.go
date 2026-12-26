@@ -11706,6 +11706,8 @@ type ProjectTrialTarget struct {
 	VersionID           string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
 	ExpectedContentHash string                 `protobuf:"bytes,3,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
 	Source              string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	Contract            string                 `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience            string                 `protobuf:"bytes,6,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -11764,6 +11766,20 @@ func (x *ProjectTrialTarget) GetExpectedContentHash() string {
 func (x *ProjectTrialTarget) GetSource() string {
 	if x != nil {
 		return x.Source
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetAudience() string {
+	if x != nil {
+		return x.Audience
 	}
 	return ""
 }
@@ -11831,7 +11847,7 @@ func (x *AgentTrialSpec) GetSample() string {
 type AgentTrialDefinition struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Knowledge           bool                   `protobuf:"varint,1,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
-	Contract            string                 `protobuf:"bytes,2,opt,name=contract,proto3" json:"contract,omitempty"` // text / disposition / project-progress-v1
+	Contract            string                 `protobuf:"bytes,2,opt,name=contract,proto3" json:"contract,omitempty"` // text / disposition / project-progress-v2 / project-qa-v1
 	Level               string                 `protobuf:"bytes,3,opt,name=level,proto3" json:"level,omitempty"`       // matched / restricted
 	TargetDigest        string                 `protobuf:"bytes,4,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
 	ScenarioDigest      string                 `protobuf:"bytes,5,opt,name=scenarioDigest,proto3" json:"scenarioDigest,omitempty"`
@@ -11850,6 +11866,7 @@ type AgentTrialDefinition struct {
 	ExpectedContentHash string                 `protobuf:"bytes,18,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
 	AssemblyDigest      string                 `protobuf:"bytes,19,opt,name=assemblyDigest,proto3" json:"assemblyDigest,omitempty"`
 	RecipientDigest     string                 `protobuf:"bytes,20,opt,name=recipientDigest,proto3" json:"recipientDigest,omitempty"`
+	Audience            string                 `protobuf:"bytes,21,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -12020,6 +12037,13 @@ func (x *AgentTrialDefinition) GetAssemblyDigest() string {
 func (x *AgentTrialDefinition) GetRecipientDigest() string {
 	if x != nil {
 		return x.RecipientDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetAudience() string {
+	if x != nil {
+		return x.Audience
 	}
 	return ""
 }
@@ -13445,6 +13469,9 @@ type ReviewMaterialView struct {
 	Facts         []*ReviewFact          `protobuf:"bytes,3,rep,name=facts,proto3" json:"facts,omitempty"`
 	Text          string                 `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
 	Sources       []string               `protobuf:"bytes,5,rep,name=sources,proto3" json:"sources,omitempty"`
+	Question      string                 `protobuf:"bytes,6,opt,name=question,proto3" json:"question,omitempty"`
+	Contract      string                 `protobuf:"bytes,7,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience      string                 `protobuf:"bytes,8,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -13512,6 +13539,27 @@ func (x *ReviewMaterialView) GetSources() []string {
 		return x.Sources
 	}
 	return nil
+}
+
+func (x *ReviewMaterialView) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 type StartEvalBatchRequest struct {
@@ -19037,16 +19085,18 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"settlement\x12\x1a\n" +
 	"\bdispatch\x18\x0e \x01(\tR\bdispatch\x12\x16\n" +
 	"\x06result\x18\x0f \x01(\tR\x06resultB\x10\n" +
-	"\x0e_chargedMicros\"\xdc\x01\n" +
+	"\x0e_chargedMicros\"\x94\x02\n" +
 	"\x12ProjectTrialTarget\x12#\n" +
 	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aagentID\x12'\n" +
 	"\tversionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tversionID\x12G\n" +
 	"\x13expectedContentHash\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x13expectedContentHash\x12/\n" +
-	"\x06source\x18\x04 \x01(\tB\x17\xbaH\x14r\x12R\x06TENANTR\bPLATFORMR\x06source\"\x8f\x01\n" +
+	"\x06source\x18\x04 \x01(\tB\x17\xbaH\x14r\x12R\x06TENANTR\bPLATFORMR\x06source\x12\x1a\n" +
+	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\x06 \x01(\tR\baudience\"\x8f\x01\n" +
 	"\x0eAgentTrialSpec\x12;\n" +
 	"\aproject\x18\x03 \x01(\v2!.api.shared.ai.ProjectTrialTargetR\aproject\x12\x1f\n" +
 	"\x06target\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06target\x12\x1f\n" +
-	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\"\xbe\x05\n" +
+	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\"\xda\x05\n" +
 	"\x14AgentTrialDefinition\x12\x1c\n" +
 	"\tknowledge\x18\x01 \x01(\bR\tknowledge\x12\x1a\n" +
 	"\bcontract\x18\x02 \x01(\tR\bcontract\x12\x14\n" +
@@ -19068,7 +19118,8 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x05draft\x18\x11 \x01(\bR\x05draft\x120\n" +
 	"\x13expectedContentHash\x18\x12 \x01(\tR\x13expectedContentHash\x12&\n" +
 	"\x0eassemblyDigest\x18\x13 \x01(\tR\x0eassemblyDigest\x12(\n" +
-	"\x0frecipientDigest\x18\x14 \x01(\tR\x0frecipientDigest\"\x84\x01\n" +
+	"\x0frecipientDigest\x18\x14 \x01(\tR\x0frecipientDigest\x12\x1a\n" +
+	"\baudience\x18\x15 \x01(\tR\baudience\"\x84\x01\n" +
 	"\x10AgentTrialTarget\x121\n" +
 	"\x06target\x18\x01 \x01(\v2\x19.api.shared.ai.EvalTargetR\x06target\x12=\n" +
 	"\asamples\x18\x02 \x03(\v2#.api.shared.ai.KnowledgeTrialSampleR\asamples\"\xf2\x03\n" +
@@ -19224,13 +19275,16 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\acontent\x18\x04 \x01(\tR\acontent\x12\x1a\n" +
 	"\bcriteria\x18\x05 \x01(\tR\bcriteria\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x12\x14\n" +
-	"\x05dueAt\x18\a \x01(\x03R\x05dueAt\"\xa3\x01\n" +
+	"\x05dueAt\x18\a \x01(\x03R\x05dueAt\"\xf7\x01\n" +
 	"\x12ReviewMaterialView\x12\x12\n" +
 	"\x04goal\x18\x01 \x01(\tR\x04goal\x12\x1a\n" +
 	"\bcriteria\x18\x02 \x01(\tR\bcriteria\x12/\n" +
 	"\x05facts\x18\x03 \x03(\v2\x19.api.shared.ai.ReviewFactR\x05facts\x12\x12\n" +
 	"\x04text\x18\x04 \x01(\tR\x04text\x12\x18\n" +
-	"\asources\x18\x05 \x03(\tR\asources\"\xc6\x01\n" +
+	"\asources\x18\x05 \x03(\tR\asources\x12\x1a\n" +
+	"\bquestion\x18\x06 \x01(\tR\bquestion\x12\x1a\n" +
+	"\bcontract\x18\a \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\b \x01(\tR\baudience\"\xc6\x01\n" +
 	"\x15StartEvalBatchRequest\x12\x1f\n" +
 	"\x04plan\x18\x01 \x01(\tB\v\xbaH\br\x06 \x01(\x80\x80\x02R\x04plan\x12'\n" +
 	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +

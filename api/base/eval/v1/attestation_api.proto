@@ -15,7 +15,7 @@ message AttestationKey {
   int64 reportRev = 2 [(buf.validate.field).int64.gt = 0];
   string targetKey = 3 [(buf.validate.field).string.max_bytes = 32];
 }
-// 用途和受众限定本单位、本渠道、员工项目进展，目标及有效期从受托计划与报告导出。
+// 用途和受众限定本单位、本渠道和指定项目操作，目标及有效期从受托计划与报告导出。
 message AttestationNomination {
   string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
   int64 reportRev = 2 [(buf.validate.field).int64.gt = 0];

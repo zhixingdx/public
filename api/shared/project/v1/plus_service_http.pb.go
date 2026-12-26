@@ -65,6 +65,7 @@ const OperationSharedProjectManagePlusPlanMilestone = "/api.shared.project.Share
 const OperationSharedProjectManagePlusPostComment = "/api.shared.project.SharedProjectManagePlus/PostComment"
 const OperationSharedProjectManagePlusPrepareRelease = "/api.shared.project.SharedProjectManagePlus/PrepareRelease"
 const OperationSharedProjectManagePlusPreviewPlan = "/api.shared.project.SharedProjectManagePlus/PreviewPlan"
+const OperationSharedProjectManagePlusReadAnswerEffects = "/api.shared.project.SharedProjectManagePlus/ReadAnswerEffects"
 const OperationSharedProjectManagePlusReadProgressEffects = "/api.shared.project.SharedProjectManagePlus/ReadProgressEffects"
 const OperationSharedProjectManagePlusReadTenantSetting = "/api.shared.project.SharedProjectManagePlus/ReadTenantSetting"
 const OperationSharedProjectManagePlusRecordHandover = "/api.shared.project.SharedProjectManagePlus/RecordHandover"
@@ -84,6 +85,7 @@ const OperationSharedProjectManagePlusShareObject = "/api.shared.project.SharedP
 const OperationSharedProjectManagePlusStartPhase = "/api.shared.project.SharedProjectManagePlus/StartPhase"
 const OperationSharedProjectManagePlusStartProject = "/api.shared.project.SharedProjectManagePlus/StartProject"
 const OperationSharedProjectManagePlusStartWorkItem = "/api.shared.project.SharedProjectManagePlus/StartWorkItem"
+const OperationSharedProjectManagePlusSubmitAnswerFeedback = "/api.shared.project.SharedProjectManagePlus/SubmitAnswerFeedback"
 const OperationSharedProjectManagePlusSubmitDeliverable = "/api.shared.project.SharedProjectManagePlus/SubmitDeliverable"
 const OperationSharedProjectManagePlusSubmitRelease = "/api.shared.project.SharedProjectManagePlus/SubmitRelease"
 const OperationSharedProjectManagePlusTerminateProject = "/api.shared.project.SharedProjectManagePlus/TerminateProject"
@@ -194,6 +196,8 @@ type SharedProjectManagePlusHTTPServer interface {
 	PrepareRelease(context.Context, *ProjectCommand) (*ActionResult, error)
 	// PreviewPlan [免权限] 根据目标提出计划建议
 	PreviewPlan(context.Context, *ProjectQuery) (*Suggestion, error)
+	// ReadAnswerEffects 独立治理读动作。仅提供本单位员工与成员问答按受众分组的固定日匿名汇总
+	ReadAnswerEffects(context.Context, *ProgressEffectsRequest) (*AnswerEffects, error)
 	// ReadProgressEffects 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
 	ReadProgressEffects(context.Context, *ProgressEffectsRequest) (*ProgressEffects, error)
 	// ReadTenantSetting 读取本单位项目设置
@@ -232,6 +236,8 @@ type SharedProjectManagePlusHTTPServer interface {
 	StartProject(context.Context, *ProjectCommand) (*ActionResult, error)
 	// StartWorkItem [免权限] 开始本人任务
 	StartWorkItem(context.Context, *ProjectCommand) (*ActionResult, error)
+	// SubmitAnswerFeedback [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(context.Context, *AnswerFeedbackRequest) (*AnswerFeedback, error)
 	// SubmitDeliverable [免权限] 提交本轮交付
 	SubmitDeliverable(context.Context, *ProjectCommand) (*ActionResult, error)
 	// SubmitRelease 送审成果版本
@@ -270,6 +276,7 @@ func RegisterSharedProjectManagePlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/manage/project/capabilities", _SharedProjectManagePlus_Capabilities1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/listAssistantBindings", _SharedProjectManagePlus_ListAssistantBindings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/readProgressEffects", _SharedProjectManagePlus_ReadProgressEffects0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/project/manage/project/readAnswerEffects", _SharedProjectManagePlus_ReadAnswerEffects0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/readTenantSetting", _SharedProjectManagePlus_ReadTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/updateTenantSetting", _SharedProjectManagePlus_UpdateTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/appointReplacement", _SharedProjectManagePlus_AppointReplacement0_HTTP_Handler(srv))
@@ -339,6 +346,7 @@ func RegisterSharedProjectManagePlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/manage/project/previewPlan", _SharedProjectManagePlus_PreviewPlan1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/draftProgress", _SharedProjectManagePlus_DraftProgress0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/askProject", _SharedProjectManagePlus_AskProject1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/project/manage/project/submitAnswerFeedback", _SharedProjectManagePlus_SubmitAnswerFeedback1_HTTP_Handler(srv))
 }
 
 func _SharedProjectManagePlus_ListMyProjects1_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
@@ -527,6 +535,25 @@ func _SharedProjectManagePlus_ReadProgressEffects0_HTTP_Handler(srv SharedProjec
 			return err
 		}
 		reply := out.(*ProgressEffects)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedProjectManagePlus_ReadAnswerEffects0_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ProgressEffectsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedProjectManagePlusReadAnswerEffects)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadAnswerEffects(ctx, req.(*ProgressEffectsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerEffects)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1842,6 +1869,25 @@ func _SharedProjectManagePlus_AskProject1_HTTP_Handler(srv SharedProjectManagePl
 	}
 }
 
+func _SharedProjectManagePlus_SubmitAnswerFeedback1_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerFeedbackRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedProjectManagePlusSubmitAnswerFeedback)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitAnswerFeedback(ctx, req.(*AnswerFeedbackRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerFeedback)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedProjectManagePlusHTTPClient interface {
 	// AcceptInvitation [免权限] 接受本人邀请或同意申请
 	AcceptInvitation(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
@@ -1939,6 +1985,8 @@ type SharedProjectManagePlusHTTPClient interface {
 	PrepareRelease(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// PreviewPlan [免权限] 根据目标提出计划建议
 	PreviewPlan(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *Suggestion, err error)
+	// ReadAnswerEffects 独立治理读动作。仅提供本单位员工与成员问答按受众分组的固定日匿名汇总
+	ReadAnswerEffects(ctx context.Context, req *ProgressEffectsRequest, opts ...http.CallOption) (rsp *AnswerEffects, err error)
 	// ReadProgressEffects 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
 	ReadProgressEffects(ctx context.Context, req *ProgressEffectsRequest, opts ...http.CallOption) (rsp *ProgressEffects, err error)
 	// ReadTenantSetting 读取本单位项目设置
@@ -1977,6 +2025,8 @@ type SharedProjectManagePlusHTTPClient interface {
 	StartProject(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// StartWorkItem [免权限] 开始本人任务
 	StartWorkItem(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
+	// SubmitAnswerFeedback [免权限] 原提问人一次性确认问答解决情况
+	SubmitAnswerFeedback(ctx context.Context, req *AnswerFeedbackRequest, opts ...http.CallOption) (rsp *AnswerFeedback, err error)
 	// SubmitDeliverable [免权限] 提交本轮交付
 	SubmitDeliverable(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// SubmitRelease 送审成果版本
@@ -2875,6 +2925,24 @@ func (c *SharedProjectManagePlusHTTPClientImpl) PreviewPlan(ctx context.Context,
 	return &out, nil
 }
 
+// ReadAnswerEffects 独立治理读动作。仅提供本单位员工与成员问答按受众分组的固定日匿名汇总
+func (c *SharedProjectManagePlusHTTPClientImpl) ReadAnswerEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...http.CallOption) (*AnswerEffects, error) {
+	var out AnswerEffects
+	pattern := "/api/shared/project/manage/project/readAnswerEffects"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedProjectManagePlusReadAnswerEffects),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ReadProgressEffects 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
 func (c *SharedProjectManagePlusHTTPClientImpl) ReadProgressEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...http.CallOption) (*ProgressEffects, error) {
 	var out ProgressEffects
@@ -3208,6 +3276,24 @@ func (c *SharedProjectManagePlusHTTPClientImpl) StartWorkItem(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedProjectManagePlusStartWorkItem),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitAnswerFeedback [免权限] 原提问人一次性确认问答解决情况
+func (c *SharedProjectManagePlusHTTPClientImpl) SubmitAnswerFeedback(ctx context.Context, in *AnswerFeedbackRequest, opts ...http.CallOption) (*AnswerFeedback, error) {
+	var out AnswerFeedback
+	pattern := "/api/shared/project/manage/project/submitAnswerFeedback"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedProjectManagePlusSubmitAnswerFeedback),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

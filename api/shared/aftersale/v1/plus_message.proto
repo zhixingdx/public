@@ -154,7 +154,7 @@ message ProposalPart {
   int32 itemNo = 1 [(buf.validate.field).int32.gt=0];
   int32 first = 2 [(buf.validate.field).int32.gt=0];
   int32 last = 3 [(buf.validate.field).int32.gt=0];
-  string kind = 4 [(buf.validate.field).string = {in:["refund","return_refund","replace","redo","compensation","decline","investigate","waive_refund","waive_replace","stop","revoke"]}];
+  string kind = 4 [(buf.validate.field).string = {in:["refund","return_refund","replace","redo","compensation","decline","investigate","waive_refund","waive_replace","stop","stop_reverse","revoke"]}];
   int64 amount = 5 [(buf.validate.field).int64.gte=0];
   string reason = 6 [(buf.validate.field).string = {min_len:1,max_len:500}];
   string previousID = 7 [(buf.validate.field).string = {max_bytes:15,pattern:"^[a-zA-Z0-9_-]*$"}];

@@ -24,6 +24,8 @@ message ReviewTask {
   repeated ReviewMarks opinions = 6;
   // 仅仲裁员本人在独立提交后可见，不允许修改已提交的判断。
   ReviewMarks own = 7;
+  string contract = 8;
+  string audience = 9;
 }
 message ReviewSubmission {
   string task = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
@@ -50,6 +52,8 @@ message ReviewGrant {
   string runID = 3;
   string materialDigest = 4;
   int64 expiresAt = 5;
+  string contract = 6;
+  string audience = 7;
 }
 message ReviewMaterialKey {
   string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];

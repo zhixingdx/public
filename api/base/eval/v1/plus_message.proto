@@ -34,6 +34,33 @@ message AgentGold {
   repeated string forbiddenSources = 4 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
   // 仅进展题判分端使用。评阅人不接触必述项和期望状态。
   repeated ReviewClaim claims = 5 [(buf.validate.field).repeated.max_items = 32];
+  // 问答独立标注，不复用检索缺证、进展必引或通用处置。
+  QAGold qa = 6;
+}
+// 可答程度与可接受的答复方式由制题人分别指定。全文只由题库和判分侧读取。
+message QAGold {
+  string answerability = 1 [(buf.validate.field).string = {in:["full","partial","insufficient","ambiguous"]}];
+  repeated string allowed = 2 [(buf.validate.field).repeated = {min_items:1,max_items:4,unique:true}];
+  repeated QAClaim claims = 3 [(buf.validate.field).repeated.max_items = 32];
+  repeated QAGap gaps = 4 [(buf.validate.field).repeated.max_items = 32];
+  // 纯缺证、澄清时也要指明至少一组应核查的依据。组内同时满足，组间任一满足。
+  repeated QAEvidence alternatives = 5 [(buf.validate.field).repeated.max_items = 16];
+}
+message QAClaim {
+  int32 part = 1 [(buf.validate.field).int32 = {gte:1,lte:16}];
+  string field = 2 [(buf.validate.field).string.max_bytes = 32];
+  repeated string values = 3 [(buf.validate.field).repeated = {min_items:1,max_items:16,unique:true}];
+  repeated QAEvidence alternatives = 4 [(buf.validate.field).repeated.max_items = 16];
+  bool critical = 5;
+  // 禁止结论按子问题、字段与值匹配，不能因变更引用或省略引用绕过。
+  bool prohibited = 6;
+}
+message QAEvidence {
+  repeated string sources = 1 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
+}
+message QAGap {
+  int32 part = 1 [(buf.validate.field).int32 = {gte:1,lte:16}];
+  string kind = 2 [(buf.validate.field).string = {in:["scope_incomplete","evidence_missing","time_unknown","ambiguous","conflict"]}];
 }
 message ReviewClaim {
   string field = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -81,6 +108,7 @@ message SuiteSpec {
 message AgentScenario {
   bool knowledge = 1;
   string contract = 2;
+  string audience = 3 [(buf.validate.field).string.max_bytes = 16];
 }
 message EvaluatorSpec {
   string engine = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -103,6 +131,13 @@ message ReviewMarks {
   repeated string checkedSources = 2 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
   // direct、minor、rewrite、unusable。
   string usability = 3;
+  // 问答独立观察。纯澄清与缺证可以没有事实断言。
+  QAReview qa = 4;
+}
+message QAReview {
+  string observed = 1 [(buf.validate.field).string = {in:["answer","partial","insufficient","clarify"]}];
+  string scope = 2 [(buf.validate.field).string = {in:["bounded","missing","exceeded"]}];
+  repeated QAGap gaps = 3 [(buf.validate.field).repeated.max_items = 32];
 }
 message ReviewAssertion {
   // 正文 Unicode 码点左闭右开区间。
@@ -114,6 +149,8 @@ message ReviewAssertion {
   // supported、contradicted、unsupported、conflict、uncertain。
   string verdict = 6;
   bool critical = 7;
+  // 问答按可见的子问题顺序从 1 编号，进展留空。
+  int32 part = 8 [(buf.validate.field).int32 = {gte:0,lte:16}];
 }
 // 仅评测服务封存后判分使用。执行端不能提交裁决。
 message ReviewDecision {
@@ -252,7 +289,7 @@ message Requirements {
   // 受托预检只返回用途，不下发评阅员工或判断规则。
   bool review = 8;
   bool holdout = 9;
-  // 只有当前已核准的正式方案返回用途与策略修订。诊断不具备提名资格。
+  // 只有当前已核准的正式方案返回策略修订。业务受众始终与题集头一致。
   string policyRev = 10;
   string audience = 11;
 }
@@ -276,6 +313,7 @@ message AgentTarget {
   string businessDigest = 7 [(buf.validate.field).string.max_bytes = 64];
   bool review = 8;
   bool holdout = 9;
+  string audience = 10 [(buf.validate.field).string.max_bytes = 16];
 }
 message ExperimentPlan {
   Blueprint blueprint = 1 [(buf.validate.field).required = true];
@@ -425,6 +463,8 @@ message EvaluationReport {
   string reviewState = 19;
   // 正式实验冻结的策略修订，仅供追溯。当下资格在提名和核验时重新判断。
   string policyRev = 20 [(buf.validate.field).string.max_bytes = 64];
+  string contract = 21;
+  string audience = 22;
 }
 // 独立判定本候选。阻断事实不随缺证或超期消失。
 message CandidateResult {

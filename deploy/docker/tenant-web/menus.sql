@@ -528,6 +528,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('personal-agents', '', '/api.shared.ai.SharedAiManagePlus/RunPlazaAgent', '与广场智能体对话'),
   ('personal-agents', '', '/api.shared.ai.SharedAiManagePlus/ListMyConversations', '查询本人会话'),
   ('personal-agents', '', '/api.shared.ai.SharedAiManagePlus/ListMyMessages', '查询本人会话消息'),
+  ('project-settings', 'read', '/api.shared.project.SharedProjectManagePlus/ReadAnswerEffects', '查看本单位项目问答效果汇总'),
   ('project-settings', 'read', '/api.shared.project.SharedProjectManagePlus/ReadProgressEffects', '查看本单位项目进展起草效果汇总'),
   ('project-settings', 'read', '/api.shared.project.SharedProjectManagePlus/ListAssistantBindings', '查询项目操作可选的业务绑定及版本'),
   ('personal-projects', '', '/api.shared.project.SharedProjectManagePlus/ListMyProjects', '查询我加入的项目'),

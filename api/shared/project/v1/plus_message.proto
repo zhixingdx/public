@@ -53,6 +53,7 @@ message BindingChoice {
   bool current = 6;
   int64 accessRevision = 7;
   int64 securityRevision = 8;
+  string audience = 9;
 }
 message BindingChoices {
   repeated BindingChoice data = 1;
@@ -63,7 +64,8 @@ message BindingChoices {
 message ProjectBindings {
   AgentBindingRef previewPlan = 1;
   AgentBindingRef draftProgress = 2;
-  AgentBindingRef askProject = 3;
+  AgentBindingRef askStaff = 3;
+  AgentBindingRef askMember = 4;
 }
 
 // 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
@@ -272,6 +274,8 @@ message ListAssistantBindingsRequest {
   string bindingID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string after = 3 [(buf.validate.field).string.max_bytes = 63];
   int32 limit = 4 [(buf.validate.field).int32 = {gte:0,lte:100}];
+  // 问答必须指定 staff 或 member，其余用途留空。
+  string audience = 5 [(buf.validate.field).string = {in:["","staff","member"]}];
 }
 
 message Suggestion {
@@ -286,6 +290,20 @@ message Suggestion {
   string projectRunID = 5;
   string aiRunID = 10;
   int64 bindingRevision = 11;
+  string resolution = 12;
+  bool canFeedback = 13;
+}
+
+// 正式反馈只认原提问人、原项目和原单，不接收答案正文、角色或任意评价。
+message AnswerFeedbackRequest {
+  string projectID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string projectRunID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string resolution = 3 [(buf.validate.field).string = {in:["resolved","partial","unresolved"]}];
+}
+message AnswerFeedback {
+  string projectRunID = 1;
+  string resolution = 2;
+  bool replayed = 3;
 }
 
 // 仅供平台按原受托命令核对本人处置，账号和项目必须与原命令匹配。
@@ -310,7 +328,7 @@ message AgentRunOutcome {
   int64 observedAt = 6;
 }
 
-// 北京时间完整受理日。首期仅汇总本单位当前渠道的员工项目进展，禁止自选项目或成员。
+// 北京时间完整受理日。仅汇总本单位当前渠道的指定业务，禁止自选项目或成员。
 message ProgressEffectsRequest {
   string day = 1 [(buf.validate.field).string = {pattern:"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
 }
@@ -340,6 +358,37 @@ message ProgressGroup {
   int32 bindingChanged = 15;
   int32 invalidOutput = 16;
   ProgressCosts costs = 17;
+}
+message AnswerEffects {
+  string day = 1;
+  int64 cutoff = 2;
+  int32 windowDays = 3;
+  bool withheld = 4;
+  repeated AnswerGroup groups = 5;
+}
+
+// 按实际受众、绑定和目标独立分组。反馈覆盖以窗内已交付为分母，已确认解决以全部成熟受理为分母。
+message AnswerGroup {
+  string audience = 1;
+  string bindingVersionID = 2;
+  int64 bindingRevision = 3;
+  string agentVersionID = 4;
+  string targetDigest = 5;
+  string source = 6;
+  int32 projects = 7;
+  int32 observing = 8;
+  int32 mature = 9;
+  int32 ready = 10;
+  int32 resolved = 11;
+  int32 partial = 12;
+  int32 unresolved = 13;
+  int32 noFeedback = 14;
+  int32 unknown = 15;
+  int32 materialChanged = 16;
+  int32 authorizationChanged = 17;
+  int32 bindingChanged = 18;
+  int32 invalidOutput = 19;
+  ProgressCosts costs = 20;
 }
 message ProgressCosts {
   // 仅完整结算、获准零价、自配免点、拒绝预占、释放或平台承担记为已核实。

@@ -444,4 +444,11 @@ service SharedProjectPortalPlus {
       body: "*"
     };
   }
+  // [免权限] 原提问人一次性确认问答解决情况
+  rpc SubmitAnswerFeedback(AnswerFeedbackRequest) returns (AnswerFeedback) {
+    option (google.api.http) = {
+      post: "/api/shared/project/portal/project/submitAnswerFeedback"
+      body: "*"
+    };
+  }
 }

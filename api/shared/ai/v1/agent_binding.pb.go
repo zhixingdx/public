@@ -107,6 +107,7 @@ type AgentBindingQuery struct {
 	After           string                 `protobuf:"bytes,4,opt,name=after,proto3" json:"after,omitempty"`
 	Limit           int32                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
 	BindingID       string                 `protobuf:"bytes,6,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
+	Audience        string                 `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -179,6 +180,13 @@ func (x *AgentBindingQuery) GetLimit() int32 {
 func (x *AgentBindingQuery) GetBindingID() string {
 	if x != nil {
 		return x.BindingID
+	}
+	return ""
+}
+
+func (x *AgentBindingQuery) GetAudience() string {
+	if x != nil {
+		return x.Audience
 	}
 	return ""
 }
@@ -295,6 +303,7 @@ type BindingChoice struct {
 	GrantRevision    int64                  `protobuf:"varint,16,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
 	ExecutionMode    string                 `protobuf:"bytes,17,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
 	Source           string                 `protobuf:"bytes,18,opt,name=source,proto3" json:"source,omitempty"`
+	Audience         string                 `protobuf:"bytes,19,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -455,6 +464,13 @@ func (x *BindingChoice) GetSource() string {
 	return ""
 }
 
+func (x *BindingChoice) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
 type BindingChoices struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*BindingChoice       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -524,6 +540,7 @@ type BindingRecord struct {
 	PublishedVersionID string                 `protobuf:"bytes,13,opt,name=publishedVersionID,proto3" json:"publishedVersionID,omitempty"`
 	Draft              *BindingRelease        `protobuf:"bytes,14,opt,name=draft,proto3" json:"draft,omitempty"`
 	Current            *BindingRelease        `protobuf:"bytes,15,opt,name=current,proto3" json:"current,omitempty"`
+	Audience           string                 `protobuf:"bytes,16,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -661,6 +678,13 @@ func (x *BindingRecord) GetCurrent() *BindingRelease {
 		return x.Current
 	}
 	return nil
+}
+
+func (x *BindingRecord) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
 }
 
 type BindingRelease struct {
@@ -976,6 +1000,7 @@ type BindingQuery struct {
 	BindingID     string                 `protobuf:"bytes,5,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
 	EnabledOnly   bool                   `protobuf:"varint,6,opt,name=enabledOnly,proto3" json:"enabledOnly,omitempty"`
 	AgentID       string                 `protobuf:"bytes,7,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	Audience      string                 `protobuf:"bytes,8,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1055,6 +1080,13 @@ func (x *BindingQuery) GetEnabledOnly() bool {
 func (x *BindingQuery) GetAgentID() string {
 	if x != nil {
 		return x.AgentID
+	}
+	return ""
+}
+
+func (x *BindingQuery) GetAudience() string {
+	if x != nil {
+		return x.Audience
 	}
 	return ""
 }
@@ -1362,6 +1394,7 @@ type BindingDraft struct {
 	ExpectedContentHash     string                 `protobuf:"bytes,11,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
 	ExpectedReleaseRevision int64                  `protobuf:"varint,12,opt,name=expectedReleaseRevision,proto3" json:"expectedReleaseRevision,omitempty"`
 	ProofRef                string                 `protobuf:"bytes,13,opt,name=proofRef,proto3" json:"proofRef,omitempty"`
+	Audience                string                 `protobuf:"bytes,14,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -1487,6 +1520,13 @@ func (x *BindingDraft) GetProofRef() string {
 	return ""
 }
 
+func (x *BindingDraft) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
 type BindingCommand struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	BindingID                  string                 `protobuf:"bytes,1,opt,name=bindingID,proto3" json:"bindingID,omitempty"`
@@ -1608,6 +1648,7 @@ type BindingPreview struct {
 	ProofRevision int64                  `protobuf:"varint,9,opt,name=proofRevision,proto3" json:"proofRevision,omitempty"` // 确认成功后拟追加的回执修订
 	PolicyRev     string                 `protobuf:"bytes,10,opt,name=policyRev,proto3" json:"policyRev,omitempty"`
 	AcceptedUntil int64                  `protobuf:"varint,11,opt,name=acceptedUntil,proto3" json:"acceptedUntil,omitempty"` // 该版本最近已办理回执的最早截止
+	Audience      string                 `protobuf:"bytes,12,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1719,6 +1760,13 @@ func (x *BindingPreview) GetAcceptedUntil() int64 {
 	return 0
 }
 
+func (x *BindingPreview) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
 type BusinessEligibility struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	AgentVersionID   string                 `protobuf:"bytes,1,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
@@ -1789,14 +1837,15 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x04mode\x18\x02 \x01(\tR\x04mode\x12*\n" +
 	"\x10bindingVersionID\x18\x03 \x01(\tR\x10bindingVersionID\x12&\n" +
 	"\x0eaccessRevision\x18\x04 \x01(\x03R\x0eaccessRevision\x12*\n" +
-	"\x10securityRevision\x18\x05 \x01(\x03R\x10securityRevision\"\xbb\x01\n" +
+	"\x10securityRevision\x18\x05 \x01(\x03R\x10securityRevision\"\xd7\x01\n" +
 	"\x11AgentBindingQuery\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x16\n" +
 	"\x06action\x18\x02 \x01(\tR\x06action\x12(\n" +
 	"\x0fcontractVersion\x18\x03 \x01(\tR\x0fcontractVersion\x12\x14\n" +
 	"\x05after\x18\x04 \x01(\tR\x05after\x12\x14\n" +
 	"\x05limit\x18\x05 \x01(\x05R\x05limit\x12\x1c\n" +
-	"\tbindingID\x18\x06 \x01(\tR\tbindingID\"\x86\x02\n" +
+	"\tbindingID\x18\x06 \x01(\tR\tbindingID\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\"\x86\x02\n" +
 	"\x16AgentBindingResolution\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x16\n" +
 	"\x06action\x18\x02 \x01(\tR\x06action\x12(\n" +
@@ -1804,7 +1853,7 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x04refs\x18\x04 \x03(\v2\x1e.api.shared.ai.AgentBindingRefR\x04refs\x12\x1c\n" +
 	"\tactorType\x18\x05 \x01(\tR\tactorType\x12\x18\n" +
 	"\aactorID\x18\x06 \x01(\tR\aactorID\x12\"\n" +
-	"\fidentityCode\x18\a \x01(\tR\fidentityCode\"\xe9\x04\n" +
+	"\fidentityCode\x18\a \x01(\tR\fidentityCode\"\x85\x05\n" +
 	"\rBindingChoice\x12\x1c\n" +
 	"\tbindingID\x18\x01 \x01(\tR\tbindingID\x12*\n" +
 	"\x10bindingVersionID\x18\x02 \x01(\tR\x10bindingVersionID\x12\x12\n" +
@@ -1824,10 +1873,11 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\agrantID\x18\x0f \x01(\tR\agrantID\x12$\n" +
 	"\rgrantRevision\x18\x10 \x01(\x03R\rgrantRevision\x12$\n" +
 	"\rexecutionMode\x18\x11 \x01(\tR\rexecutionMode\x12\x16\n" +
-	"\x06source\x18\x12 \x01(\tR\x06source\"V\n" +
+	"\x06source\x18\x12 \x01(\tR\x06source\x12\x1a\n" +
+	"\baudience\x18\x13 \x01(\tR\baudience\"V\n" +
 	"\x0eBindingChoices\x120\n" +
 	"\x04data\x18\x01 \x03(\v2\x1c.api.shared.ai.BindingChoiceR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\x89\x04\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xa5\x04\n" +
 	"\rBindingRecord\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x14\n" +
@@ -1844,7 +1894,8 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x0edraftVersionID\x18\f \x01(\tR\x0edraftVersionID\x12.\n" +
 	"\x12publishedVersionID\x18\r \x01(\tR\x12publishedVersionID\x123\n" +
 	"\x05draft\x18\x0e \x01(\v2\x1d.api.shared.ai.BindingReleaseR\x05draft\x127\n" +
-	"\acurrent\x18\x0f \x01(\v2\x1d.api.shared.ai.BindingReleaseR\acurrent\"\xe4\x04\n" +
+	"\acurrent\x18\x0f \x01(\v2\x1d.api.shared.ai.BindingReleaseR\acurrent\x12\x1a\n" +
+	"\baudience\x18\x10 \x01(\tR\baudience\"\xe4\x04\n" +
 	"\x0eBindingRelease\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
 	"\x0eagentBindingID\x18\x02 \x01(\tR\x0eagentBindingID\x12\x1a\n" +
@@ -1879,7 +1930,7 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\amodelID\x18\t \x01(\tR\amodelID\x12\x1c\n" +
 	"\tmaxTokens\x18\n" +
 	" \x01(\x05R\tmaxTokens\x12\x1c\n" +
-	"\tmaxMicros\x18\v \x01(\x03R\tmaxMicros\"\xc6\x01\n" +
+	"\tmaxMicros\x18\v \x01(\x03R\tmaxMicros\"\xe2\x01\n" +
 	"\fBindingQuery\x12\x18\n" +
 	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
 	"\x06action\x18\x02 \x01(\tR\x06action\x12\x14\n" +
@@ -1887,7 +1938,8 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x05limit\x18\x04 \x01(\x05R\x05limit\x12\x1c\n" +
 	"\tbindingID\x18\x05 \x01(\tR\tbindingID\x12 \n" +
 	"\venabledOnly\x18\x06 \x01(\bR\venabledOnly\x12\x18\n" +
-	"\aagentID\x18\a \x01(\tR\aagentID\"V\n" +
+	"\aagentID\x18\a \x01(\tR\aagentID\x12\x1a\n" +
+	"\baudience\x18\b \x01(\tR\baudience\"V\n" +
 	"\x0eBindingRecords\x120\n" +
 	"\x04data\x18\x01 \x03(\v2\x1c.api.shared.ai.BindingRecordR\x04data\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"\x8f\x01\n" +
@@ -1910,7 +1962,7 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x13eligibilityRevision\x18\v \x01(\x03R\x13eligibilityRevision\"T\n" +
 	"\rBindingAssets\x12/\n" +
 	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.ai.BindingAssetR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xd8\x03\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xf4\x03\n" +
 	"\fBindingDraft\x12\x1c\n" +
 	"\tbindingID\x18\x01 \x01(\tR\tbindingID\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
@@ -1925,7 +1977,8 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	" \x01(\tR\x16expectedDraftVersionID\x120\n" +
 	"\x13expectedContentHash\x18\v \x01(\tR\x13expectedContentHash\x128\n" +
 	"\x17expectedReleaseRevision\x18\f \x01(\x03R\x17expectedReleaseRevision\x12\x1a\n" +
-	"\bproofRef\x18\r \x01(\tR\bproofRef\"\xb0\x03\n" +
+	"\bproofRef\x18\r \x01(\tR\bproofRef\x12\x1a\n" +
+	"\baudience\x18\x0e \x01(\tR\baudience\"\xb0\x03\n" +
 	"\x0eBindingCommand\x12\x1c\n" +
 	"\tbindingID\x18\x01 \x01(\tR\tbindingID\x12\x1c\n" +
 	"\tversionID\x18\x02 \x01(\tR\tversionID\x120\n" +
@@ -1935,7 +1988,7 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x16expectedAccessRevision\x18\x06 \x01(\x03R\x16expectedAccessRevision\x12:\n" +
 	"\x18expectedSecurityRevision\x18\a \x01(\x03R\x18expectedSecurityRevision\x12\x1c\n" +
 	"\toperation\x18\b \x01(\tR\toperation\x12$\n" +
-	"\rpreviewDigest\x18\t \x01(\tR\rpreviewDigest\"\xc1\x03\n" +
+	"\rpreviewDigest\x18\t \x01(\tR\rpreviewDigest\"\xdd\x03\n" +
 	"\x0eBindingPreview\x127\n" +
 	"\acommand\x18\x01 \x01(\v2\x1d.api.shared.ai.BindingCommandR\acommand\x124\n" +
 	"\x06target\x18\x02 \x01(\v2\x1c.api.shared.ai.BindingTargetR\x06target\x128\n" +
@@ -1950,7 +2003,8 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\rproofRevision\x18\t \x01(\x03R\rproofRevision\x12\x1c\n" +
 	"\tpolicyRev\x18\n" +
 	" \x01(\tR\tpolicyRev\x12$\n" +
-	"\racceptedUntil\x18\v \x01(\x03R\racceptedUntil\"\x85\x01\n" +
+	"\racceptedUntil\x18\v \x01(\x03R\racceptedUntil\x12\x1a\n" +
+	"\baudience\x18\f \x01(\tR\baudience\"\x85\x01\n" +
 	"\x13BusinessEligibility\x12&\n" +
 	"\x0eagentVersionID\x18\x01 \x01(\tR\x0eagentVersionID\x12*\n" +
 	"\x10expectedRevision\x18\x02 \x01(\x03R\x10expectedRevision\x12\x1a\n" +

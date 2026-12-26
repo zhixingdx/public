@@ -353,6 +353,8 @@ message AgentBindingDetailReply {
   int64 releaseRevision = 8;
   // 整个绑定每次启停递增
   int64 accessRevision = 9;
+  // 核准受众
+  string audience = 10;
   // 当前草稿版本
   optional string draftVersionID = 30;
   // 当前核准版本
@@ -397,6 +399,8 @@ message AgentBindingRowsItem {
   int64 releaseRevision = 8;
   // 整个绑定每次启停递增
   int64 accessRevision = 9;
+  // 核准受众
+  string audience = 10;
   // 当前草稿版本
   optional string draftVersionID = 30;
   // 当前核准版本
@@ -489,6 +493,8 @@ message AddAgentBindingRequest {
   int64 releaseRevision = 8;
   // 整个绑定每次启停递增
   int64 accessRevision = 9;
+  // [必填] 核准受众
+  string audience = 10 [(buf.validate.field).required = true];
   // 开关
   bool switch = 213;
 

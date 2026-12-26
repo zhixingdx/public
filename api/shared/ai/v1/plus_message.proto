@@ -1974,6 +1974,8 @@ message ProjectTrialTarget {
   string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   string expectedContentHash = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
   string source = 4 [(buf.validate.field).string = {in:["TENANT","PLATFORM"]}];
+  string contract = 5;
+  string audience = 6;
 }
 message AgentTrialSpec {
   ProjectTrialTarget project = 3;
@@ -1982,7 +1984,7 @@ message AgentTrialSpec {
 }
 message AgentTrialDefinition {
   bool knowledge = 1;
-  string contract = 2; // text / disposition / project-progress-v1
+  string contract = 2; // text / disposition / project-progress-v2 / project-qa-v1
   string level = 3; // matched / restricted
   string targetDigest = 4;
   string scenarioDigest = 5;
@@ -2001,6 +2003,7 @@ message AgentTrialDefinition {
   string expectedContentHash = 18;
   string assemblyDigest = 19;
   string recipientDigest = 20;
+  string audience = 21;
 }
 message AgentTrialTarget {
   EvalTarget target = 1;
@@ -2155,6 +2158,9 @@ message ReviewMaterialView {
   repeated ReviewFact facts = 3;
   string text = 4;
   repeated string sources = 5;
+  string question = 6;
+  string contract = 7;
+  string audience = 8;
 }
 message StartEvalBatchRequest {
   string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32768}];

@@ -83,7 +83,7 @@ func (x *AttestationKey) GetTargetKey() string {
 	return ""
 }
 
-// 用途和受众限定本单位、本渠道、员工项目进展，目标及有效期从受托计划与报告导出。
+// 用途和受众限定本单位、本渠道和指定项目操作，目标及有效期从受托计划与报告导出。
 type AttestationNomination struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ExperimentID  string                 `protobuf:"bytes,1,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
