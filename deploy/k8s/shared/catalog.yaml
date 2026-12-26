@@ -45,7 +45,7 @@ trade:
   temporal: true
   ports: {grpc: 10117, manage: 11117, portal: 12117}
   employeeListener: manage
-  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116, shared-payment: 10111, shared-fulfillment: 10118}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116, base-payment: 10023, shared-fulfillment: 10118}
 fulfillment:
   requireGrpcMTLS: true
   ports: {grpc: 10118, manage: 11118}
@@ -57,24 +57,13 @@ finance:
   redis: true
   ports: {grpc: 10124, manage: 11124}
   employeeListener: manage
-  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, base-static: 10004, shared-catalog: 10116, shared-trade: 10117, shared-fulfillment: 10118, shared-invoice: 10123, shared-payment: 10111}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, base-static: 10004, shared-catalog: 10116, shared-trade: 10117, shared-fulfillment: 10118, shared-invoice: 10123, base-payment: 10023}
 inventory:
   tenantValidity: true
   requireGrpcMTLS: true
   ports: {grpc: 10119, manage: 11119}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, base-static: 10004, shared-catalog: 10116}
-payment:
-  tenantValidity: true
-  redis: true
-  temporal: true
-  requireGrpcMTLS: true
-  ports:
-    grpc: 10111
-    manage: 11111
-    portal: 12111
-  employeeListener: portal
-  dependencies: {base-audit: 10012, base-iam: 10006, platform-base-iam: 10006, base-tenant: 10017, base-static: 10004}
 project:
   tenantValidity: true
   ports: {grpc: 10115, manage: 11115, portal: 12115}

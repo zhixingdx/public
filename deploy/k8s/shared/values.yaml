@@ -93,12 +93,6 @@ services:
     enabled: false
     image: "" # shared-inventory-runtime 需独立库凭据和目录客户端 catalog-client.crt、catalog-client.key、catalog-ca.crt。
     config: {data: {noCreateSchema: true}}
-  payment:
-    enabled: false
-    image: "" # 启用前指定支付镜像。连接凭据、双向证书和平台核准的直联渠道仅放在 shared-payment-runtime。
-    platformHost: "" # 专用平台排障域名。租户员工仍从 gateway.manageHost 访问原 Portal 路径。
-    callbackHost: "" # 独立 HTTPS 签名回调域名，留空不开放。
-    config: {data: {noCreateSchema: true}}
   project:
     enabled: false
     image: "" # 启用前锁定项目服务镜像并为需要的下游配置调用授权。

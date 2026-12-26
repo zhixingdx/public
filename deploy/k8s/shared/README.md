@@ -1,6 +1,6 @@
 # Shared 服务部署
 
-每个环境在独立命名空间安装一份 release，例如 dev-shared。租户员工从 manageHost 访问员工入口，成员从 portalHost 访问成员入口。员工 IAM、审计和其他 Base 依赖从同环境的 Base 命名空间解析。日历、任务、运营、项目和成员服务均提供独立的 Manage 和 Portal。任务来源同步仅走内网 gRPC。支付沿用[独立的双 IAM 入口](#支付部署)。
+每个环境在独立命名空间安装一份 release，例如 dev-shared。租户员工从 manageHost 访问员工入口，成员从 portalHost 访问成员入口。员工 IAM、审计和其他 Base 依赖从同环境的 Base 命名空间解析。日历、任务、运营、项目和成员服务均提供独立的 Manage 和 Portal。任务来源同步仅走内网 gRPC。支付由 [Base 图表](../base/README.md#支付)部署，独立核验平台和租户员工。
 
 启用删除归档的服务需要 [Temporal 审计确认补投](../README.md#审计确认补投)。连接默认使用 `temporal.address` 和 Release.Namespace，已有服务 `config.workflow.hostPort` 和 `config.workflow.namespace` 时分别优先使用。部署前先创建对应的 Temporal namespace。
 
@@ -28,7 +28,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 命名空间前缀用于推导环境和 Base 命名空间，支持通过 environment 和 baseNamespace 覆盖。dev、test、poc 默认分别使用 Redis DB 1、6、11，缓存前缀含命名空间和服务名。各环境独立配置域名。路由随安装、升级和回滚同步，单服务可通过 routes.manage 和 routes.portal 关闭对应路由。平台域名由平台应用管理。
 
-[租户有效期](../README.md#租户有效期)默认启用本地缓存，接入服务自动获得 `services.base-subscription`，地址随 `baseNamespace` 和 `clusterDomain` 变化。可用顶层 `subscriptionAddress` 覆盖。自定义命名空间时同步配置 [Base 的 sharedNamespace 和授权清单](../base/README.md#租户有效期)。仅部署部分服务且没有订阅服务时显式设置 `tenantValidity.disabled: true`。评论、履约无此依赖。支付仅在业务 Portal 校验，统一配置不放宽 `services.payment.config` 的限制。
+[租户有效期](../README.md#租户有效期)默认启用本地缓存，接入服务自动获得 `services.base-subscription`，地址随 `baseNamespace` 和 `clusterDomain` 变化。可用顶层 `subscriptionAddress` 覆盖。自定义命名空间时同步配置 [Base 的 sharedNamespace 和授权清单](../base/README.md#租户有效期)。仅部署部分服务且没有订阅服务时显式设置 `tenantValidity.disabled: true`。评论、履约无此依赖。
 
 JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart 自动配置 `tenantValidity.key: file:///run/service-secret/verifier.pem`。该字段可由运行 Secret 的 `config.yaml` 覆盖。签发私钥仅属于 Base 订阅服务。
 
@@ -67,7 +67,6 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | trade | 员工 Manage 11117 和成员 Portal 12117，路径按 [Manage](../../../backend/api/shared/trade/v1/plus_service.proto) 和 [Portal](../../../backend/api/shared/trade/v1/plus_portal_service.proto) 契约逐条核对。启用售后后 10117 须配置双向认证。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
 | inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
 | fulfillment | 员工 Manage 11118，内网 gRPC 10118 默认仅放行交易，独立授权后财务可只读取数。工作台核验目录经营权，官方店订阅交付另需订阅商业入口 |
-| payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
 | operations | 员工 Manage 11103（228 条业务路径），成员 Portal 12103（35 条业务路径），内网探测 10103。活动评审绑定的查询和预检仅开放员工 Manage。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；按下方联动部署核对审批、AI、统计、对象存储与可选任务投递 |
 | calendar | 须指定支持双入口的 services.calendar.image。员工个人日历与单位排程走 Manage 11109，成员本人日历走 Portal 12109，来源服务走内网 gRPC 10109。先开通[员工权限](../../../backend/shared/calendar/configs/examples/iam-rbac.yaml.example)，核对成员与单位服务地址。旧镜像的 Portal 曾承接员工请求，升级和回退均须成组切换镜像与路由 |
@@ -183,7 +182,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 ## 租户财务部署
 
 1. 设置 `services.finance.enabled: true`、指定镜像。使用独立空库并完成迁移，在 `shared-finance-runtime` 的 `config.yaml` 提供业务库、`data.secret`、审计与运行凭据。按[服务运行要求](../../../backend/shared/finance/README.md#运行与恢复)配置 Redis、Temporal、私有存储、租户有效期及员工授权。成员、平台和工作台不代理财务管理路由。
-2. 启用同一 release 的目录、交易、支付、履约、发票。对于远端依赖，在 `services.finance.config.services` 下按 `shared-<服务名>` 明确指定地址，另核对对端网络入站。财务运行时 Secret 根目录按 `catalog`、`trade`、`payment`、`fulfillment`、`invoice` 五个前缀各提供 `<前缀>-client.crt`、`<前缀>-client.key`、`<前缀>-ca.crt`。客户端 URI SAN 对应工作负载 `shared-finance`，服务端名分别为 `shared-<前缀>`。五个目标各自提供 `service.crt`、`service.key`，在本服务的 `ca.crt` 保留原有调用方并加入财务客户端的信任根。
+2. 启用同一 release 的目录、交易、履约、发票，并启用 Base 的支付服务。对于远端依赖，在 `services.finance.config.services` 下按 `shared-<服务名>` 明确指定地址，另核对对端网络入站。财务运行时 Secret 根目录按 `catalog`、`trade`、`payment`、`fulfillment`、`invoice` 五个前缀各提供 `<前缀>-client.crt`、`<前缀>-client.key`、`<前缀>-ca.crt`。客户端 URI SAN 对应工作负载 `shared-finance`，服务端名分别为 `shared-<前缀>`。五个目标各自提供 `service.crt`、`service.key`，在本服务的 `ca.crt` 保留原有调用方并加入财务客户端的信任根。
 3. 源服务只在各自运行时 Secret 中配置接收租户和凭据。按[上游授权清单](../../../backend/shared/finance/README.md#运行与恢复)为交易、履约、发票配置 `extra.financeReader`，为支付设置相同的部署项目及 `extra.owners.shared-finance`。图表的入站放行不授予业务读取权。先同步目标端配置，再启动财务工作负载，按来源验证租户和视角。跨 release 额外入站策略只允许指定调用工作负载和对应端口。
 
 ## 交易入站策略
@@ -207,21 +206,20 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 | shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权、核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主。`shared-fulfillment` 核验员工履约经营范围，`shared-cart` 仅核验本次选品 |
 | shared-cart | 11120、12120 | `shared-trade` 经 10120 调用 `ResolveSelection`、`HoldSelection`、`GetSelectionHold`、`ConsumeSelection`、`ReleaseSelection` |
 | shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作、登记退回或查证流水 |
-| shared-payment | 11111、12111 | `shared-trade` 经 10111 提交与核验商户用途授权、发起与查证付款 |
 | shared-trade | 11117、12117 | 启用售后后，同 release 的 `shared-aftersale` 经 10117 核验原单、办理分项处置和查询回执 |
 | shared-aftersale | 11122、12122 | 10122 仅探测 |
-| shared-finance | 11124 | 10124 仅探测。财务经 10116、10111 核实权限，经 10117、10111、10118、10123 读取所授权的经营事实 |
+| shared-finance | 11124 | 10124 仅探测。财务经 10116、10023 核实权限，经 10117、10023、10118、10123 读取所授权的经营事实 |
 | shared-invoice | 11123、12123 | 启用财务后 10123 仅对财务开放取数。发票使用 10116 复核原销方和员工经营范围、10117 核对原单和票额 |
 | shared-fulfillment | 11118 | `shared-trade` 经 10118 派单、履约查证。履约经 10116 核实原单员工经营权 |
 
-按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、支付、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。
+按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。
 
 在 [Base 交易入站](../base/README.md#交易服务入站)配置 `commerce.enabled` 或 `subscriptionPurchase.enabled`，由 Chart 按各自依赖放行审计、租户和两套 IAM。目录、库存、支付、交易的 10011 核验权限仍取决于 Base 的 `allowedIssuers`。履约默认仅需要审计和按需启用的订阅商业入口，工作台另需业务 IAM、租户服务和目录。若设置出站隔离，另按[服务清单](catalog.yaml)放行成员、Temporal 等依赖。
 
 **核对现有调用方**　启用上表策略前，检查两类需要额外授权的部署。以下独立策略由环境按需维护，Chart 不会自动安装。
 
-- 支付还向其他业务提供 gRPC 时，逐个核对支付运行 Secret 中的 `extra.owners` 和客户端证书。按[支付业务来源示例](../examples/payment-owner-ingress.yaml)仅向已授权的调用方开放 TCP 10111。示例中的 `business-sales` 来自[支付配置示例](../../../backend/shared/payment/configs/examples/zz-deployment.yaml.example)。
-- 交易与下游分属不同 release 时，即使同一命名空间也须另行授权。单独安装的履约可按[独立交易来源示例](../examples/fulfillment-external-trade-ingress.yaml)允许指定的交易实例访问 TCP 10118。若目录或支付也分开安装，分别复制该示例，更换策略名、目标命名空间和目标实例，并将目标服务及端口成对改为 `shared-catalog` 与 10116 或 `shared-payment` 与 10111。交易仍须持有 `shared-trade` 工作负载证书。
+- 支付在 Base 中单独启用，交易和财务默认访问 Base 命名空间的 `base-payment:10023`。按[支付部署](../base/README.md#支付)核对准入及商户授权。启用交易联动时，支付通知与交易工作流使用相同的 Temporal 集群和 Shared 命名空间。
+- 交易与下游分属不同 release 时，即使同一命名空间也须另行授权。单独安装的履约可按[独立交易来源示例](../examples/fulfillment-external-trade-ingress.yaml)允许指定的交易实例访问 TCP 10118。若目录分开安装，复制该示例，更换策略名、目标命名空间和目标实例，并将目标服务及端口成对改为 `shared-catalog` 与 10116。交易仍须持有 `shared-trade` 工作负载证书。
 
 拆分部署时，同一网关的 Shared 路由只交给一个 release 同步。其他 release 设置 `gateway.managed: false`，避免同名 `shared-routes` 资源冲突或不同 release 相互清理路由。未开启工作台时独立履约无需 HTTP 路由。外部维护的支付回调或业务入口仍须单独核对域名、路径、来源和回调地址。
 
@@ -241,7 +239,7 @@ extra:
     certFile: /run/service-secret/service.crt
     keyFile: /run/service-secret/service.key
     caFile: /run/service-secret/ca.crt
-    serverNames: {shared-catalog: shared-catalog, shared-payment: shared-payment}
+    serverNames: {shared-catalog: shared-catalog, base-payment: base-payment}
   fulfillmentTLS:
     certFile: /run/service-secret/fulfillment-client.crt
     keyFile: /run/service-secret/fulfillment-client.key
@@ -265,34 +263,6 @@ subscriptionPurchase:
 ```
 
 此开关同时启用上述交易入站与 mTLS 配置，仅给已启用的目录、交易和履约注入 `services.base-subscription-commerce` 与 `extra.subscriptionTLS`，不修改期限核验的 `subscriptionAddress`。目录同时要求交易入口开启 mTLS，默认读取本服务 Secret 中的 `service.crt`、`service.key`、`ca.crt`，保留原有专用证书路径时须在运行配置覆盖。支付仍无订阅商业权限。若配置出站网络策略，应允许三个客户端连接对应 Base 命名空间的订阅端口 13011。按实际证书查证选品、预览和交付权限，确认各调用方不能越权执行其他操作。
-
-## 支付部署
-
-默认关闭。启用前锁定 `services.payment.image`，预先迁移独立支付库，配置 `redis.address`，在 `temporal.address` 对应的集群创建与 release 命名空间同名的业务命名空间。保留既有环境的业务队列和工作流命名空间。Chart 默认 `data.noCreateSchema: true`。同一环境部署平台、业务两套 IAM 及 base-audit、base-tenant。
-
-在 `shared-payment-runtime` Secret 的 `config.yaml` 中按[支付示例](../../../backend/shared/payment/configs/examples/zz-deployment.yaml.example)提供 32 字节 `data.secret`、MySQL DSN、Redis 密码、审计配置及必要的证书路径和授权。文件引用改用只读挂载目录 `/run/service-secret/`。Secret 最后加载，勿覆盖 Chart 的认证、回调和存储地址。
-
-通用直联可独立部署。仅给明确核准的业务服务提供 `extra.owners`，逐一限制目标租户、动作、`payerTypes` 和 `directChannelIDs`。只为原单查退保留的凭据不得重新开放新收。无需目录、交易或额外交易唤醒配置。
-
-使用交易联动时单独登记 `extra.owners.shared-trade`，对照交易的实际 Temporal 配置按需填写 `wake`。默认队列为 `shared-trade`、工作流 ID 为 `shared-trade/drain-work`、类型为 `DrainWork`、信号为 `payment-changed`。消息仅提示交易按原键查证，丢失时由交易巡检补查。
-
-交易服务核验销方、收款绑定与原经营期的店铺财务权限。支付只接受经过交易服务核权的内网请求，退款等关键结论还需支付员工入口的单次本人确认。支付无需目录客户端证书和 10116 网络准入。
-
-支付的整个 gRPC 监听（含历史业务 RPC）强制双向 TLS。Secret 同时提供 `service.crt`、`service.key` 和用于验证客户端证书的 `ca.crt`，调用方使用匹配 SPIFFE 服务名的证书。Chart 固定设置 `OIPIVOT_REQUIRE_GRPC_MTLS=true`，合并配置后若证书缺失、不可读或失效配置导致监听无法校验客户端，进程拒绝启动。`services.payment.config` 仅接受 `data.noCreateSchema` 布尔值。保留原密钥，更新 Secret 后滚动重启。
-
-| 托管 HTTPS 入口 | 权限和路径 |
-| --- | --- |
-| `gateway.manageHost` | 租户员工 `/api/shared/payment/portal/` 清单内 POST，包括 `partner/alipay/{start,refresh}` 和 `merchant/grant/{detail,set}`，经业务 base-iam 核验会话和操作。可用 `services.payment.routes.portal=false` 撤下 |
-| `services.payment.platformHost` | 固定平台租户 1000，经 platform-base-iam 分别授权。排障 `order/inspect` 另需 `extra.supportTenants`，特约商户管理 `partner/{list,approve,exit}` 分别查看、核准、办结解约。可用 `routes.manage=false` 撤下 |
-| `services.payment.callbackHost` | 前缀 `/api/shared/payment/callback/` 下仅允许 POST 到 `<channelID>/<configVersion>`、`wechat/partner-applyment` 和 `alipay/revoke`，GET 到 `alipay/authorize`。Chart 据此生成 HTTPS `extra.callbackBaseURL`。保留原始正文与厂商签名头，剥离身份和令牌，由支付服务核验授权状态或渠道签名。可用 `routes.callback=false` 一并撤下 |
-
-在支付宝开放平台配置授权回跳地址 `https://<callbackHost>/api/shared/payment/callback/alipay/authorize` 与应用网关地址 `https://<callbackHost>/api/shared/payment/callback/alipay/revoke`。回跳保留原始查询串，撤销仅读取表单正文。所有入口的访问日志、错误诊断和追踪均须排除查询串、表单和 Referer。使用[网关日志格式](../gateway/values.yaml)中的 `$uri`，禁止记录 `$request`、`$request_uri` 或 `$args`。
-
-在微信支付合作伙伴平台订阅「特约商户进件状态变更通知」时，订阅地址填 `https://<callbackHost>/api/shared/payment/callback/wechat/partner-applyment`。使用本环境的支付回调域名，不加查询参数或末尾斜杠。若仅停用进件通知，在微信侧取消该主题订阅，保留在途支付与退款回调。
-
-以上域名和 `gateway.portalHost` 使用互不相同的具体小写域名。未指定的入口不开放。网关需在 APISIX 终止 TLS 并启用与 Base 站点相同的 `serverless-pre-function` 插件。外部管理网关时自行提供对应回调地址和同等限制。网络策略只允许受控网关连接两个 HTTP 端口，10111 仅放行已授权的内网工作负载。成员本人及员工代表机构付款均从交易服务进入。
-
-按[交易托管支付](../../../backend/shared/payment/README.md#交易托管支付)配置卖方及服务动作授权，平台为目录核准的 `sellerPartyID` [配置直联渠道或核准签约商户](../../../backend/shared/payment/README.md#平台直联与店铺收款)。获权店员按店和支付方式绑定当前销方的商户并开启收款，店铺财务权限与商户总账权限分开授权。停收新单时仅关闭相应店铺的收款绑定，在途资金结清前保留原授权、历史版本密钥、回调入口和 Temporal 巡检。
 
 ## 日历部署
 

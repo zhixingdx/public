@@ -25,13 +25,14 @@ class BaseChartTest(unittest.TestCase):
     def test_commerce_ingress_matches_shared_dependencies(self):
         shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
         expected = {}
-        for service in ("catalog", "cart", "promotion", "aftersale", "invoice", "finance", "trade", "payment", "fulfillment", "inventory"):
+        for service in ("catalog", "cart", "promotion", "aftersale", "invoice", "finance", "trade", "fulfillment", "inventory"):
             for dep, port in shared[service]["dependencies"].items():
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)
-        self.assertEqual(expected["platform-base-iam", 10006], {"shared-payment"})
-        # 商品图片、支付与库存凭证分别按工作负载放行，沿用存储专用策略。
-        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment", "shared-inventory", "shared-invoice", "shared-finance"})
+        self.assertNotIn(("platform-base-iam", 10006), expected)
+        self.assertEqual(expected["base-payment", 10023], {"shared-trade", "shared-finance"})
+        # 商品图片、库存凭证分别按工作负载放行，沿用存储专用策略。
+        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-inventory", "shared-invoice", "shared-finance"})
         storage_clients = {"shared-" + name for name, spec in shared.items()
                            if "base-static" in spec.get("dependencies", {})}
         prior = {"from": [{"podSelector": {"matchLabels": {"app": "other"}}}], "ports": [{"port": 10012}]}
@@ -42,7 +43,7 @@ class BaseChartTest(unittest.TestCase):
                        "objectStore": {"endpoint": "https://s3.example.invalid", "region": "test", "bucket": "test-base"}},
             "platformIAM": {"enabled": True},
             "services": {key: {"enabled": True} for key in
-                         ("audit", "subscription", "iam", "tenant", "safe", "user", "artifact", "static")},
+                         ("audit", "subscription", "iam", "tenant", "safe", "user", "artifact", "static", "payment")},
         }
         values["services"]["audit"]["extraIngress"] = [prior]
         values["services"]["subscription"]["config"] = {"tenantValidity": {"allowedIssuers": ["shared-trade"]}}
@@ -165,7 +166,7 @@ class BaseChartTest(unittest.TestCase):
                 rules = next(o["data"] for o in docs if o["metadata"]["name"] == "base-routes")
                 active = [r for r in json.loads(rules["apply.json"])["rules"] if r["enabled"]]
                 self.assertEqual({r["id"] for r in active}, {
-                    f"base-{name}-manage" for name in names if "manage" in CATALOG[name]["ports"]
+                    f"base-{name}-manage" for name in names - {"payment"} if "manage" in CATALOG[name]["ports"]
                 })
                 for rule in active:
                     params = rule["parameters"]
@@ -217,10 +218,10 @@ class BaseChartTest(unittest.TestCase):
                 matches[key] = route
         nginx = (ROOT / "deploy/docker/base/nginx.conf").read_text()
         expected = set(re.findall(r'"(GET|POST|DELETE|PUT):(/api/[^"]+/manage/[^"]+)" ', nginx))
-        # 平台站点的特约商户路由由 shared chart 在 platformHost 上登记，不能在 base 重复注册。
-        shared = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())
-        partner = {("POST", "/api/shared/payment/manage/" + path)
-                   for path in shared["payment"]["manage"]["paths"] if path.startswith("partner/") or path == "merchant/use/review"}
+        # 特约商户动作仅通过支付的专用路由发布，平台站点清单不得重复登记。
+        payment = yaml.safe_load((CHART / "payment-http.yaml").read_text())["payment"]
+        partner = {("POST", "/api/base/payment/manage/" + path)
+                   for path in payment["manage"]["paths"] if path.startswith("partner/") or path == "merchant/use/review"}
         self.assertEqual(len(partner), 4)
         self.assertFalse(partner.intersection(matches))
         self.assertEqual(expected, {key for key in matches if "/manage/" in key[1]} | partner)

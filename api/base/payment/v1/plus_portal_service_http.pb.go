@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: shared/payment/v1/plus_portal_service.proto
+// source: base/payment/v1/plus_portal_service.proto
 
 package payment
 
@@ -17,37 +17,37 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedPaymentPortalPlusConfirmChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill"
-const OperationSharedPaymentPortalPlusConfirmShopFinance = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmShopFinance"
-const OperationSharedPaymentPortalPlusFinanceOrders = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
-const OperationSharedPaymentPortalPlusFinanceRefunds = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
-const OperationSharedPaymentPortalPlusGetChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/GetChannelBill"
-const OperationSharedPaymentPortalPlusGetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
-const OperationSharedPaymentPortalPlusGetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/GetRefundLimit"
-const OperationSharedPaymentPortalPlusGetShopFinanceConfirmation = "/api.shared.payment.SharedPaymentPortalPlus/GetShopFinanceConfirmation"
-const OperationSharedPaymentPortalPlusListChannelBills = "/api.shared.payment.SharedPaymentPortalPlus/ListChannelBills"
-const OperationSharedPaymentPortalPlusListMerchantDifferences = "/api.shared.payment.SharedPaymentPortalPlus/ListMerchantDifferences"
-const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
-const OperationSharedPaymentPortalPlusListMyPartners = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
-const OperationSharedPaymentPortalPlusListMyRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
-const OperationSharedPaymentPortalPlusOrderStats = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
-const OperationSharedPaymentPortalPlusPrecheckChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/PrecheckChannelBill"
-const OperationSharedPaymentPortalPlusPrepareChannelBillUpload = "/api.shared.payment.SharedPaymentPortalPlus/PrepareChannelBillUpload"
-const OperationSharedPaymentPortalPlusReadMyOrder = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
-const OperationSharedPaymentPortalPlusReconcileRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
-const OperationSharedPaymentPortalPlusRefreshAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization"
-const OperationSharedPaymentPortalPlusRefreshPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/RefreshPartnerApplication"
-const OperationSharedPaymentPortalPlusRequestMyRefund = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
-const OperationSharedPaymentPortalPlusRequestPartnerExit = "/api.shared.payment.SharedPaymentPortalPlus/RequestPartnerExit"
-const OperationSharedPaymentPortalPlusReviewMerchantDifference = "/api.shared.payment.SharedPaymentPortalPlus/ReviewMerchantDifference"
-const OperationSharedPaymentPortalPlusReviewRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
-const OperationSharedPaymentPortalPlusSetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant"
-const OperationSharedPaymentPortalPlusSetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/SetRefundLimit"
-const OperationSharedPaymentPortalPlusStartAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
-const OperationSharedPaymentPortalPlusSubmitPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPartnerApplication"
-const OperationSharedPaymentPortalPlusUploadPartnerImage = "/api.shared.payment.SharedPaymentPortalPlus/UploadPartnerImage"
+const OperationBasePaymentPortalPlusConfirmChannelBill = "/api.base.payment.BasePaymentPortalPlus/ConfirmChannelBill"
+const OperationBasePaymentPortalPlusConfirmShopFinance = "/api.base.payment.BasePaymentPortalPlus/ConfirmShopFinance"
+const OperationBasePaymentPortalPlusFinanceOrders = "/api.base.payment.BasePaymentPortalPlus/FinanceOrders"
+const OperationBasePaymentPortalPlusFinanceRefunds = "/api.base.payment.BasePaymentPortalPlus/FinanceRefunds"
+const OperationBasePaymentPortalPlusGetChannelBill = "/api.base.payment.BasePaymentPortalPlus/GetChannelBill"
+const OperationBasePaymentPortalPlusGetMerchantGrant = "/api.base.payment.BasePaymentPortalPlus/GetMerchantGrant"
+const OperationBasePaymentPortalPlusGetRefundLimit = "/api.base.payment.BasePaymentPortalPlus/GetRefundLimit"
+const OperationBasePaymentPortalPlusGetShopFinanceConfirmation = "/api.base.payment.BasePaymentPortalPlus/GetShopFinanceConfirmation"
+const OperationBasePaymentPortalPlusListChannelBills = "/api.base.payment.BasePaymentPortalPlus/ListChannelBills"
+const OperationBasePaymentPortalPlusListMerchantDifferences = "/api.base.payment.BasePaymentPortalPlus/ListMerchantDifferences"
+const OperationBasePaymentPortalPlusListMyOrders = "/api.base.payment.BasePaymentPortalPlus/ListMyOrders"
+const OperationBasePaymentPortalPlusListMyPartners = "/api.base.payment.BasePaymentPortalPlus/ListMyPartners"
+const OperationBasePaymentPortalPlusListMyRefunds = "/api.base.payment.BasePaymentPortalPlus/ListMyRefunds"
+const OperationBasePaymentPortalPlusOrderStats = "/api.base.payment.BasePaymentPortalPlus/OrderStats"
+const OperationBasePaymentPortalPlusPrecheckChannelBill = "/api.base.payment.BasePaymentPortalPlus/PrecheckChannelBill"
+const OperationBasePaymentPortalPlusPrepareChannelBillUpload = "/api.base.payment.BasePaymentPortalPlus/PrepareChannelBillUpload"
+const OperationBasePaymentPortalPlusReadMyOrder = "/api.base.payment.BasePaymentPortalPlus/ReadMyOrder"
+const OperationBasePaymentPortalPlusReconcileRefund = "/api.base.payment.BasePaymentPortalPlus/ReconcileRefund"
+const OperationBasePaymentPortalPlusRefreshAlipayAuthorization = "/api.base.payment.BasePaymentPortalPlus/RefreshAlipayAuthorization"
+const OperationBasePaymentPortalPlusRefreshPartnerApplication = "/api.base.payment.BasePaymentPortalPlus/RefreshPartnerApplication"
+const OperationBasePaymentPortalPlusRequestMyRefund = "/api.base.payment.BasePaymentPortalPlus/RequestMyRefund"
+const OperationBasePaymentPortalPlusRequestPartnerExit = "/api.base.payment.BasePaymentPortalPlus/RequestPartnerExit"
+const OperationBasePaymentPortalPlusReviewMerchantDifference = "/api.base.payment.BasePaymentPortalPlus/ReviewMerchantDifference"
+const OperationBasePaymentPortalPlusReviewRefund = "/api.base.payment.BasePaymentPortalPlus/ReviewRefund"
+const OperationBasePaymentPortalPlusSetMerchantGrant = "/api.base.payment.BasePaymentPortalPlus/SetMerchantGrant"
+const OperationBasePaymentPortalPlusSetRefundLimit = "/api.base.payment.BasePaymentPortalPlus/SetRefundLimit"
+const OperationBasePaymentPortalPlusStartAlipayAuthorization = "/api.base.payment.BasePaymentPortalPlus/StartAlipayAuthorization"
+const OperationBasePaymentPortalPlusSubmitPartnerApplication = "/api.base.payment.BasePaymentPortalPlus/SubmitPartnerApplication"
+const OperationBasePaymentPortalPlusUploadPartnerImage = "/api.base.payment.BasePaymentPortalPlus/UploadPartnerImage"
 
-type SharedPaymentPortalPlusHTTPServer interface {
+type BasePaymentPortalPlusHTTPServer interface {
 	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
 	ConfirmChannelBill(context.Context, *ConfirmChannelBillRequest) (*ChannelBillView, error)
 	// ConfirmShopFinance 本人确认一次店铺财务命令，不执行资金操作。
@@ -108,46 +108,46 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	UploadPartnerImage(context.Context, *PartnerImage) (*PartnerImageRef, error)
 }
 
-func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPaymentPortalPlusHTTPServer) {
+func RegisterBasePaymentPortalPlusHTTPServer(s *http.Server, srv BasePaymentPortalPlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/payment/portal/finance/confirmation/confirm", _SharedPaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/confirmation/get", _SharedPaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/refund/limit/detail", _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/refund/limit/set", _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/start", _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/refresh", _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/grant/detail", _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/grant/set", _SharedPaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/list", _SharedPaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/upload", _SharedPaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/submit", _SharedPaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/refresh", _SharedPaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/partner/exit", _SharedPaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/orders/mine", _SharedPaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/orders/detail", _SharedPaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/refunds/request", _SharedPaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/refunds/mine", _SharedPaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/orders", _SharedPaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/refunds", _SharedPaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/review", _SharedPaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/reconcile", _SharedPaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/stats", _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/differences/list", _SharedPaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/differences/review", _SharedPaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/upload", _SharedPaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/precheck", _SharedPaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/confirm", _SharedPaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/list", _SharedPaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/get", _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/confirmation/confirm", _BasePaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/confirmation/get", _BasePaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/refund/limit/detail", _BasePaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/refund/limit/set", _BasePaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/alipay/start", _BasePaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/alipay/refresh", _BasePaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/grant/detail", _BasePaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/grant/set", _BasePaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/list", _BasePaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/upload", _BasePaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/submit", _BasePaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/refresh", _BasePaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/partner/exit", _BasePaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/orders/mine", _BasePaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/orders/detail", _BasePaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/refunds/request", _BasePaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/refunds/mine", _BasePaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/orders", _BasePaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/refunds", _BasePaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/refunds/review", _BasePaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/refunds/reconcile", _BasePaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/finance/stats", _BasePaymentPortalPlus_OrderStats0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/trade/differences/list", _BasePaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/trade/differences/review", _BasePaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/bill/upload", _BasePaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/bill/precheck", _BasePaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/bill/confirm", _BasePaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/bill/list", _BasePaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/payment/portal/merchant/bill/get", _BasePaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv))
 }
 
-func _SharedPaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ShopFinanceConfirmationRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusConfirmShopFinance)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusConfirmShopFinance)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ConfirmShopFinance(ctx, req.(*ShopFinanceConfirmationRequest))
 		})
@@ -160,13 +160,13 @@ func _SharedPaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv SharedPayment
 	}
 }
 
-func _SharedPaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ShopFinanceConfirmationKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetShopFinanceConfirmation)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusGetShopFinanceConfirmation)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.GetShopFinanceConfirmation(ctx, req.(*ShopFinanceConfirmationKey))
 		})
@@ -179,13 +179,13 @@ func _SharedPaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv Share
 	}
 }
 
-func _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in RefundLimitKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetRefundLimit)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusGetRefundLimit)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.GetRefundLimit(ctx, req.(*RefundLimitKey))
 		})
@@ -198,13 +198,13 @@ func _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv SharedPaymentPort
 	}
 }
 
-func _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in RefundLimitInput
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetRefundLimit)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusSetRefundLimit)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SetRefundLimit(ctx, req.(*RefundLimitInput))
 		})
@@ -217,13 +217,13 @@ func _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv SharedPaymentPort
 	}
 }
 
-func _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerListRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusStartAlipayAuthorization)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusStartAlipayAuthorization)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.StartAlipayAuthorization(ctx, req.(*PartnerListRequest))
 		})
@@ -236,13 +236,13 @@ func _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv SharedP
 	}
 }
 
-func _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerApplicationKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRefreshAlipayAuthorization)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusRefreshAlipayAuthorization)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RefreshAlipayAuthorization(ctx, req.(*PartnerApplicationKey))
 		})
@@ -255,13 +255,13 @@ func _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv Share
 	}
 }
 
-func _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MerchantGrantKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetMerchantGrant)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusGetMerchantGrant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.GetMerchantGrant(ctx, req.(*MerchantGrantKey))
 		})
@@ -274,13 +274,13 @@ func _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv SharedPaymentPo
 	}
 }
 
-func _SharedPaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MerchantGrantInput
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetMerchantGrant)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusSetMerchantGrant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SetMerchantGrant(ctx, req.(*MerchantGrantInput))
 		})
@@ -293,13 +293,13 @@ func _SharedPaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv SharedPaymentPo
 	}
 }
 
-func _SharedPaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerListRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMyPartners)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusListMyPartners)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListMyPartners(ctx, req.(*PartnerListRequest))
 		})
@@ -312,13 +312,13 @@ func _SharedPaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv SharedPaymentPort
 	}
 }
 
-func _SharedPaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerImage
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusUploadPartnerImage)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusUploadPartnerImage)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.UploadPartnerImage(ctx, req.(*PartnerImage))
 		})
@@ -331,13 +331,13 @@ func _SharedPaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv SharedPayment
 	}
 }
 
-func _SharedPaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EnterpriseApplication
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSubmitPartnerApplication)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusSubmitPartnerApplication)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SubmitPartnerApplication(ctx, req.(*EnterpriseApplication))
 		})
@@ -350,13 +350,13 @@ func _SharedPaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv SharedP
 	}
 }
 
-func _SharedPaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerApplicationKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRefreshPartnerApplication)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusRefreshPartnerApplication)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RefreshPartnerApplication(ctx, req.(*PartnerApplicationKey))
 		})
@@ -369,13 +369,13 @@ func _SharedPaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv Shared
 	}
 }
 
-func _SharedPaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerExit
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRequestPartnerExit)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusRequestPartnerExit)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RequestPartnerExit(ctx, req.(*PartnerExit))
 		})
@@ -388,13 +388,13 @@ func _SharedPaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv SharedPayment
 	}
 }
 
-func _SharedPaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Page
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMyOrders)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusListMyOrders)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListMyOrders(ctx, req.(*Page))
 		})
@@ -407,13 +407,13 @@ func _SharedPaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv SharedPaymentPortal
 	}
 }
 
-func _SharedPaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Key
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReadMyOrder)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusReadMyOrder)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReadMyOrder(ctx, req.(*Key))
 		})
@@ -426,13 +426,13 @@ func _SharedPaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv SharedPaymentPortalP
 	}
 }
 
-func _SharedPaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in RefundApplication
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRequestMyRefund)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusRequestMyRefund)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RequestMyRefund(ctx, req.(*RefundApplication))
 		})
@@ -445,13 +445,13 @@ func _SharedPaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv SharedPaymentPor
 	}
 }
 
-func _SharedPaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Page
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMyRefunds)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusListMyRefunds)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListMyRefunds(ctx, req.(*Page))
 		})
@@ -464,13 +464,13 @@ func _SharedPaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv SharedPaymentPorta
 	}
 }
 
-func _SharedPaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Page
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusFinanceOrders)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusFinanceOrders)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.FinanceOrders(ctx, req.(*Page))
 		})
@@ -483,13 +483,13 @@ func _SharedPaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv SharedPaymentPorta
 	}
 }
 
-func _SharedPaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Page
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusFinanceRefunds)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusFinanceRefunds)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.FinanceRefunds(ctx, req.(*Page))
 		})
@@ -502,13 +502,13 @@ func _SharedPaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv SharedPaymentPort
 	}
 }
 
-func _SharedPaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in RefundReview
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewRefund)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusReviewRefund)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReviewRefund(ctx, req.(*RefundReview))
 		})
@@ -521,13 +521,13 @@ func _SharedPaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv SharedPaymentPortal
 	}
 }
 
-func _SharedPaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Key
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReconcileRefund)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusReconcileRefund)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReconcileRefund(ctx, req.(*Key))
 		})
@@ -540,13 +540,13 @@ func _SharedPaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv SharedPaymentPor
 	}
 }
 
-func _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_OrderStats0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in StatsWindow
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusOrderStats)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusOrderStats)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.OrderStats(ctx, req.(*StatsWindow))
 		})
@@ -559,13 +559,13 @@ func _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv SharedPaymentPortalPl
 	}
 }
 
-func _SharedPaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListTradeDifferencesRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMerchantDifferences)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusListMerchantDifferences)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListMerchantDifferences(ctx, req.(*ListTradeDifferencesRequest))
 		})
@@ -578,13 +578,13 @@ func _SharedPaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv SharedPa
 	}
 }
 
-func _SharedPaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ReviewTradeDifferenceRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewMerchantDifference)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusReviewMerchantDifference)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReviewMerchantDifference(ctx, req.(*ReviewTradeDifferenceRequest))
 		})
@@ -597,13 +597,13 @@ func _SharedPaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv SharedP
 	}
 }
 
-func _SharedPaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ChannelBillUploadRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusPrepareChannelBillUpload)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusPrepareChannelBillUpload)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.PrepareChannelBillUpload(ctx, req.(*ChannelBillUploadRequest))
 		})
@@ -616,13 +616,13 @@ func _SharedPaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv SharedP
 	}
 }
 
-func _SharedPaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PrecheckChannelBillRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusPrecheckChannelBill)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusPrecheckChannelBill)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.PrecheckChannelBill(ctx, req.(*PrecheckChannelBillRequest))
 		})
@@ -635,13 +635,13 @@ func _SharedPaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv SharedPaymen
 	}
 }
 
-func _SharedPaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ConfirmChannelBillRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusConfirmChannelBill)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusConfirmChannelBill)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ConfirmChannelBill(ctx, req.(*ConfirmChannelBillRequest))
 		})
@@ -654,13 +654,13 @@ func _SharedPaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv SharedPayment
 	}
 }
 
-func _SharedPaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListChannelBillsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListChannelBills)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusListChannelBills)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListChannelBills(ctx, req.(*ListChannelBillsRequest))
 		})
@@ -673,13 +673,13 @@ func _SharedPaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv SharedPaymentPo
 	}
 }
 
-func _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv BasePaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in GetChannelBillRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetChannelBill)
+		http.SetOperation(ctx, OperationBasePaymentPortalPlusGetChannelBill)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.GetChannelBill(ctx, req.(*GetChannelBillRequest))
 		})
@@ -692,7 +692,7 @@ func _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv SharedPaymentPort
 	}
 }
 
-type SharedPaymentPortalPlusHTTPClient interface {
+type BasePaymentPortalPlusHTTPClient interface {
 	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
 	ConfirmChannelBill(ctx context.Context, req *ConfirmChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
 	// ConfirmShopFinance 本人确认一次店铺财务命令，不执行资金操作。
@@ -753,23 +753,23 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	UploadPartnerImage(ctx context.Context, req *PartnerImage, opts ...http.CallOption) (rsp *PartnerImageRef, err error)
 }
 
-type SharedPaymentPortalPlusHTTPClientImpl struct {
+type BasePaymentPortalPlusHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewSharedPaymentPortalPlusHTTPClient(client *http.Client) SharedPaymentPortalPlusHTTPClient {
-	return &SharedPaymentPortalPlusHTTPClientImpl{client}
+func NewBasePaymentPortalPlusHTTPClient(client *http.Client) BasePaymentPortalPlusHTTPClient {
+	return &BasePaymentPortalPlusHTTPClientImpl{client}
 }
 
 // ConfirmChannelBill 核对预检摘要，追加渠道账单证据
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmChannelBill(ctx context.Context, in *ConfirmChannelBillRequest, opts ...http.CallOption) (*ChannelBillView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ConfirmChannelBill(ctx context.Context, in *ConfirmChannelBillRequest, opts ...http.CallOption) (*ChannelBillView, error) {
 	var out ChannelBillView
-	pattern := "/api/shared/payment/portal/merchant/bill/confirm"
+	pattern := "/api/base/payment/portal/merchant/bill/confirm"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusConfirmChannelBill),
+		http.Operation(OperationBasePaymentPortalPlusConfirmChannelBill),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -780,14 +780,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmChannelBill(ctx context.C
 }
 
 // ConfirmShopFinance 本人确认一次店铺财务命令，不执行资金操作。
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmShopFinance(ctx context.Context, in *ShopFinanceConfirmationRequest, opts ...http.CallOption) (*ShopFinanceConfirmation, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ConfirmShopFinance(ctx context.Context, in *ShopFinanceConfirmationRequest, opts ...http.CallOption) (*ShopFinanceConfirmation, error) {
 	var out ShopFinanceConfirmation
-	pattern := "/api/shared/payment/portal/finance/confirmation/confirm"
+	pattern := "/api/base/payment/portal/finance/confirmation/confirm"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusConfirmShopFinance),
+		http.Operation(OperationBasePaymentPortalPlusConfirmShopFinance),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -798,14 +798,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmShopFinance(ctx context.C
 }
 
 // FinanceOrders 财务查询本租户收款订单
-func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceOrders(ctx context.Context, in *Page, opts ...http.CallOption) (*OrderPage, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) FinanceOrders(ctx context.Context, in *Page, opts ...http.CallOption) (*OrderPage, error) {
 	var out OrderPage
-	pattern := "/api/shared/payment/portal/finance/orders"
+	pattern := "/api/base/payment/portal/finance/orders"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusFinanceOrders),
+		http.Operation(OperationBasePaymentPortalPlusFinanceOrders),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -816,14 +816,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceOrders(ctx context.Contex
 }
 
 // FinanceRefunds 财务查询本租户退款记录
-func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceRefunds(ctx context.Context, in *Page, opts ...http.CallOption) (*RefundPage, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) FinanceRefunds(ctx context.Context, in *Page, opts ...http.CallOption) (*RefundPage, error) {
 	var out RefundPage
-	pattern := "/api/shared/payment/portal/finance/refunds"
+	pattern := "/api/base/payment/portal/finance/refunds"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusFinanceRefunds),
+		http.Operation(OperationBasePaymentPortalPlusFinanceRefunds),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -834,14 +834,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceRefunds(ctx context.Conte
 }
 
 // GetChannelBill 分页查看本商户账单预检与更正依据
-func (c *SharedPaymentPortalPlusHTTPClientImpl) GetChannelBill(ctx context.Context, in *GetChannelBillRequest, opts ...http.CallOption) (*ChannelBillDetail, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) GetChannelBill(ctx context.Context, in *GetChannelBillRequest, opts ...http.CallOption) (*ChannelBillDetail, error) {
 	var out ChannelBillDetail
-	pattern := "/api/shared/payment/portal/merchant/bill/get"
+	pattern := "/api/base/payment/portal/merchant/bill/get"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusGetChannelBill),
+		http.Operation(OperationBasePaymentPortalPlusGetChannelBill),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -852,14 +852,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetChannelBill(ctx context.Conte
 }
 
 // GetMerchantGrant 查看本单位商户总账授权
-func (c *SharedPaymentPortalPlusHTTPClientImpl) GetMerchantGrant(ctx context.Context, in *MerchantGrantKey, opts ...http.CallOption) (*MerchantGrantInput, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) GetMerchantGrant(ctx context.Context, in *MerchantGrantKey, opts ...http.CallOption) (*MerchantGrantInput, error) {
 	var out MerchantGrantInput
-	pattern := "/api/shared/payment/portal/merchant/grant/detail"
+	pattern := "/api/base/payment/portal/merchant/grant/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusGetMerchantGrant),
+		http.Operation(OperationBasePaymentPortalPlusGetMerchantGrant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -870,14 +870,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetMerchantGrant(ctx context.Con
 }
 
 // GetRefundLimit 查看本单位实际商户的单人退款上限
-func (c *SharedPaymentPortalPlusHTTPClientImpl) GetRefundLimit(ctx context.Context, in *RefundLimitKey, opts ...http.CallOption) (*RefundLimitView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) GetRefundLimit(ctx context.Context, in *RefundLimitKey, opts ...http.CallOption) (*RefundLimitView, error) {
 	var out RefundLimitView
-	pattern := "/api/shared/payment/portal/refund/limit/detail"
+	pattern := "/api/base/payment/portal/refund/limit/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusGetRefundLimit),
+		http.Operation(OperationBasePaymentPortalPlusGetRefundLimit),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -888,14 +888,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetRefundLimit(ctx context.Conte
 }
 
 // GetShopFinanceConfirmation 仅查本人命令的确认或消费状态，不返回单据详情。
-func (c *SharedPaymentPortalPlusHTTPClientImpl) GetShopFinanceConfirmation(ctx context.Context, in *ShopFinanceConfirmationKey, opts ...http.CallOption) (*ShopFinanceConfirmation, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) GetShopFinanceConfirmation(ctx context.Context, in *ShopFinanceConfirmationKey, opts ...http.CallOption) (*ShopFinanceConfirmation, error) {
 	var out ShopFinanceConfirmation
-	pattern := "/api/shared/payment/portal/finance/confirmation/get"
+	pattern := "/api/base/payment/portal/finance/confirmation/get"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusGetShopFinanceConfirmation),
+		http.Operation(OperationBasePaymentPortalPlusGetShopFinanceConfirmation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -906,14 +906,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetShopFinanceConfirmation(ctx c
 }
 
 // ListChannelBills 查看本商户账单历史
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListChannelBills(ctx context.Context, in *ListChannelBillsRequest, opts ...http.CallOption) (*ChannelBillsPage, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ListChannelBills(ctx context.Context, in *ListChannelBillsRequest, opts ...http.CallOption) (*ChannelBillsPage, error) {
 	var out ChannelBillsPage
-	pattern := "/api/shared/payment/portal/merchant/bill/list"
+	pattern := "/api/base/payment/portal/merchant/bill/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListChannelBills),
+		http.Operation(OperationBasePaymentPortalPlusListChannelBills),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -924,14 +924,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListChannelBills(ctx context.Con
 }
 
 // ListMerchantDifferences 按独立的商户总账权限查看差异
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMerchantDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...http.CallOption) (*TradeDifferencesPage, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ListMerchantDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...http.CallOption) (*TradeDifferencesPage, error) {
 	var out TradeDifferencesPage
-	pattern := "/api/shared/payment/portal/trade/differences/list"
+	pattern := "/api/base/payment/portal/trade/differences/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListMerchantDifferences),
+		http.Operation(OperationBasePaymentPortalPlusListMerchantDifferences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -942,14 +942,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMerchantDifferences(ctx cont
 }
 
 // ListMyOrders 查询本人订单列表
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyOrders(ctx context.Context, in *Page, opts ...http.CallOption) (*OrderPage, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ListMyOrders(ctx context.Context, in *Page, opts ...http.CallOption) (*OrderPage, error) {
 	var out OrderPage
-	pattern := "/api/shared/payment/portal/orders/mine"
+	pattern := "/api/base/payment/portal/orders/mine"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListMyOrders),
+		http.Operation(OperationBasePaymentPortalPlusListMyOrders),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -960,14 +960,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyOrders(ctx context.Context
 }
 
 // ListMyPartners 查看本单位商户签约及解约进度
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyPartners(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerMerchants, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ListMyPartners(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerMerchants, error) {
 	var out PartnerMerchants
-	pattern := "/api/shared/payment/portal/partner/list"
+	pattern := "/api/base/payment/portal/partner/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListMyPartners),
+		http.Operation(OperationBasePaymentPortalPlusListMyPartners),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -978,14 +978,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyPartners(ctx context.Conte
 }
 
 // ListMyRefunds 查询本人退款列表
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyRefunds(ctx context.Context, in *Page, opts ...http.CallOption) (*RefundPage, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ListMyRefunds(ctx context.Context, in *Page, opts ...http.CallOption) (*RefundPage, error) {
 	var out RefundPage
-	pattern := "/api/shared/payment/portal/refunds/mine"
+	pattern := "/api/base/payment/portal/refunds/mine"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListMyRefunds),
+		http.Operation(OperationBasePaymentPortalPlusListMyRefunds),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -996,14 +996,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyRefunds(ctx context.Contex
 }
 
 // OrderStats 财务按币种统计收支
-func (c *SharedPaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, in *StatsWindow, opts ...http.CallOption) (*StatsReply, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, in *StatsWindow, opts ...http.CallOption) (*StatsReply, error) {
 	var out StatsReply
-	pattern := "/api/shared/payment/portal/finance/stats"
+	pattern := "/api/base/payment/portal/finance/stats"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusOrderStats),
+		http.Operation(OperationBasePaymentPortalPlusOrderStats),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1014,14 +1014,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, 
 }
 
 // PrecheckChannelBill 归档私有原件并整批预检
-func (c *SharedPaymentPortalPlusHTTPClientImpl) PrecheckChannelBill(ctx context.Context, in *PrecheckChannelBillRequest, opts ...http.CallOption) (*ChannelBillView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) PrecheckChannelBill(ctx context.Context, in *PrecheckChannelBillRequest, opts ...http.CallOption) (*ChannelBillView, error) {
 	var out ChannelBillView
-	pattern := "/api/shared/payment/portal/merchant/bill/precheck"
+	pattern := "/api/base/payment/portal/merchant/bill/precheck"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusPrecheckChannelBill),
+		http.Operation(OperationBasePaymentPortalPlusPrecheckChannelBill),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1032,14 +1032,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) PrecheckChannelBill(ctx context.
 }
 
 // PrepareChannelBillUpload 商户账单原件限时私有上传
-func (c *SharedPaymentPortalPlusHTTPClientImpl) PrepareChannelBillUpload(ctx context.Context, in *ChannelBillUploadRequest, opts ...http.CallOption) (*PayoutUpload, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) PrepareChannelBillUpload(ctx context.Context, in *ChannelBillUploadRequest, opts ...http.CallOption) (*PayoutUpload, error) {
 	var out PayoutUpload
-	pattern := "/api/shared/payment/portal/merchant/bill/upload"
+	pattern := "/api/base/payment/portal/merchant/bill/upload"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusPrepareChannelBillUpload),
+		http.Operation(OperationBasePaymentPortalPlusPrepareChannelBillUpload),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1050,14 +1050,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) PrepareChannelBillUpload(ctx con
 }
 
 // ReadMyOrder 读取本人订单详情
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReadMyOrder(ctx context.Context, in *Key, opts ...http.CallOption) (*OrderView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ReadMyOrder(ctx context.Context, in *Key, opts ...http.CallOption) (*OrderView, error) {
 	var out OrderView
-	pattern := "/api/shared/payment/portal/orders/detail"
+	pattern := "/api/base/payment/portal/orders/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReadMyOrder),
+		http.Operation(OperationBasePaymentPortalPlusReadMyOrder),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1068,14 +1068,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReadMyOrder(ctx context.Context,
 }
 
 // ReconcileRefund 财务向渠道核对处理中退款
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReconcileRefund(ctx context.Context, in *Key, opts ...http.CallOption) (*RefundView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ReconcileRefund(ctx context.Context, in *Key, opts ...http.CallOption) (*RefundView, error) {
 	var out RefundView
-	pattern := "/api/shared/payment/portal/finance/refunds/reconcile"
+	pattern := "/api/base/payment/portal/finance/refunds/reconcile"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReconcileRefund),
+		http.Operation(OperationBasePaymentPortalPlusReconcileRefund),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1086,14 +1086,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReconcileRefund(ctx context.Cont
 }
 
 // RefreshAlipayAuthorization 核验本单位支付宝授权状态
-func (c *SharedPaymentPortalPlusHTTPClientImpl) RefreshAlipayAuthorization(ctx context.Context, in *PartnerApplicationKey, opts ...http.CallOption) (*PartnerProgress, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) RefreshAlipayAuthorization(ctx context.Context, in *PartnerApplicationKey, opts ...http.CallOption) (*PartnerProgress, error) {
 	var out PartnerProgress
-	pattern := "/api/shared/payment/portal/partner/alipay/refresh"
+	pattern := "/api/base/payment/portal/partner/alipay/refresh"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusRefreshAlipayAuthorization),
+		http.Operation(OperationBasePaymentPortalPlusRefreshAlipayAuthorization),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1104,14 +1104,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) RefreshAlipayAuthorization(ctx c
 }
 
 // RefreshPartnerApplication 获取微信审核结果和超管签约链接
-func (c *SharedPaymentPortalPlusHTTPClientImpl) RefreshPartnerApplication(ctx context.Context, in *PartnerApplicationKey, opts ...http.CallOption) (*PartnerProgress, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) RefreshPartnerApplication(ctx context.Context, in *PartnerApplicationKey, opts ...http.CallOption) (*PartnerProgress, error) {
 	var out PartnerProgress
-	pattern := "/api/shared/payment/portal/partner/refresh"
+	pattern := "/api/base/payment/portal/partner/refresh"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusRefreshPartnerApplication),
+		http.Operation(OperationBasePaymentPortalPlusRefreshPartnerApplication),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1122,14 +1122,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) RefreshPartnerApplication(ctx co
 }
 
 // RequestMyRefund 为本人已付订单申请退款
-func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestMyRefund(ctx context.Context, in *RefundApplication, opts ...http.CallOption) (*RefundView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) RequestMyRefund(ctx context.Context, in *RefundApplication, opts ...http.CallOption) (*RefundView, error) {
 	var out RefundView
-	pattern := "/api/shared/payment/portal/refunds/request"
+	pattern := "/api/base/payment/portal/refunds/request"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusRequestMyRefund),
+		http.Operation(OperationBasePaymentPortalPlusRequestMyRefund),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1140,14 +1140,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestMyRefund(ctx context.Cont
 }
 
 // RequestPartnerExit 申请解约并停止全部绑定店铺的新收款
-func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestPartnerExit(ctx context.Context, in *PartnerExit, opts ...http.CallOption) (*PartnerMerchant, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) RequestPartnerExit(ctx context.Context, in *PartnerExit, opts ...http.CallOption) (*PartnerMerchant, error) {
 	var out PartnerMerchant
-	pattern := "/api/shared/payment/portal/partner/exit"
+	pattern := "/api/base/payment/portal/partner/exit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusRequestPartnerExit),
+		http.Operation(OperationBasePaymentPortalPlusRequestPartnerExit),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1158,14 +1158,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestPartnerExit(ctx context.C
 }
 
 // ReviewMerchantDifference 登记差异证据或由另一人复核
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewMerchantDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...http.CallOption) (*TradeDifferenceView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ReviewMerchantDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...http.CallOption) (*TradeDifferenceView, error) {
 	var out TradeDifferenceView
-	pattern := "/api/shared/payment/portal/trade/differences/review"
+	pattern := "/api/base/payment/portal/trade/differences/review"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReviewMerchantDifference),
+		http.Operation(OperationBasePaymentPortalPlusReviewMerchantDifference),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1176,14 +1176,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewMerchantDifference(ctx con
 }
 
 // ReviewRefund 财务审批本租户退款申请
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewRefund(ctx context.Context, in *RefundReview, opts ...http.CallOption) (*RefundView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) ReviewRefund(ctx context.Context, in *RefundReview, opts ...http.CallOption) (*RefundView, error) {
 	var out RefundView
-	pattern := "/api/shared/payment/portal/finance/refunds/review"
+	pattern := "/api/base/payment/portal/finance/refunds/review"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReviewRefund),
+		http.Operation(OperationBasePaymentPortalPlusReviewRefund),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1194,14 +1194,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewRefund(ctx context.Context
 }
 
 // SetMerchantGrant 授予或撤销本单位商户总账动作
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMerchantGrant(ctx context.Context, in *MerchantGrantInput, opts ...http.CallOption) (*MerchantGrantInput, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) SetMerchantGrant(ctx context.Context, in *MerchantGrantInput, opts ...http.CallOption) (*MerchantGrantInput, error) {
 	var out MerchantGrantInput
-	pattern := "/api/shared/payment/portal/merchant/grant/set"
+	pattern := "/api/base/payment/portal/merchant/grant/set"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSetMerchantGrant),
+		http.Operation(OperationBasePaymentPortalPlusSetMerchantGrant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1212,14 +1212,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMerchantGrant(ctx context.Con
 }
 
 // SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SetRefundLimit(ctx context.Context, in *RefundLimitInput, opts ...http.CallOption) (*RefundLimitView, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) SetRefundLimit(ctx context.Context, in *RefundLimitInput, opts ...http.CallOption) (*RefundLimitView, error) {
 	var out RefundLimitView
-	pattern := "/api/shared/payment/portal/refund/limit/set"
+	pattern := "/api/base/payment/portal/refund/limit/set"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSetRefundLimit),
+		http.Operation(OperationBasePaymentPortalPlusSetRefundLimit),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1230,14 +1230,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SetRefundLimit(ctx context.Conte
 }
 
 // StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
-func (c *SharedPaymentPortalPlusHTTPClientImpl) StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerProgress, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerProgress, error) {
 	var out PartnerProgress
-	pattern := "/api/shared/payment/portal/partner/alipay/start"
+	pattern := "/api/base/payment/portal/partner/alipay/start"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusStartAlipayAuthorization),
+		http.Operation(OperationBasePaymentPortalPlusStartAlipayAuthorization),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1248,14 +1248,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) StartAlipayAuthorization(ctx con
 }
 
 // SubmitPartnerApplication 提交或补充企业进件申请
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SubmitPartnerApplication(ctx context.Context, in *EnterpriseApplication, opts ...http.CallOption) (*PartnerProgress, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) SubmitPartnerApplication(ctx context.Context, in *EnterpriseApplication, opts ...http.CallOption) (*PartnerProgress, error) {
 	var out PartnerProgress
-	pattern := "/api/shared/payment/portal/partner/submit"
+	pattern := "/api/base/payment/portal/partner/submit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSubmitPartnerApplication),
+		http.Operation(OperationBasePaymentPortalPlusSubmitPartnerApplication),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1266,14 +1266,14 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SubmitPartnerApplication(ctx con
 }
 
 // UploadPartnerImage 转传企业进件材料
-func (c *SharedPaymentPortalPlusHTTPClientImpl) UploadPartnerImage(ctx context.Context, in *PartnerImage, opts ...http.CallOption) (*PartnerImageRef, error) {
+func (c *BasePaymentPortalPlusHTTPClientImpl) UploadPartnerImage(ctx context.Context, in *PartnerImage, opts ...http.CallOption) (*PartnerImageRef, error) {
 	var out PartnerImageRef
-	pattern := "/api/shared/payment/portal/partner/upload"
+	pattern := "/api/base/payment/portal/partner/upload"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusUploadPartnerImage),
+		http.Operation(OperationBasePaymentPortalPlusUploadPartnerImage),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

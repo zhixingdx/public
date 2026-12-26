@@ -222,19 +222,15 @@ class SharedChartTest(unittest.TestCase):
     def test_independent_subscription_client_credentials(self):
         args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
                 "--set", "gateway.managed=false,redis.address=redis:6379"]
-        for service in ("catalog", "trade", "fulfillment", "payment"):
+        for service in ("catalog", "trade", "fulfillment"):
             args += ["--set", f"services.{service}.enabled=true,services.{service}.image=test"]
         default = subprocess.check_output(args, text=True)
         self.assertNotIn("base-subscription-commerce", default)
         self.assertNotIn("commerce.crt", default)
         active = subprocess.check_output([*args, "--set", "subscriptionPurchase.enabled=true"], text=True)
         docs = {o["metadata"]["name"]: o for o in yaml.safe_load_all(active) if o and o["kind"] == "ConfigMap"}
-        for name in ("catalog", "trade", "fulfillment", "payment"):
+        for name in ("catalog", "trade", "fulfillment"):
             cfg = yaml.safe_load(docs[f"shared-{name}-config"]["data"]["config.yaml"])
-            if name == "payment":
-                self.assertNotIn("base-subscription-commerce", cfg["services"])
-                self.assertNotIn("subscriptionTLS", cfg.get("extra", {}))
-                continue
             self.assertTrue(cfg["extra"]["subscriptionPurchase"])
             self.assertEqual(cfg["extra"]["subscriptionTLS"]["certFile"], "/run/service-secret/commerce.crt")
             self.assertEqual(cfg["services"]["base-subscription-commerce"], "base-subscription.dev-base.svc.cluster.local:13011")
@@ -441,7 +437,8 @@ class SharedChartTest(unittest.TestCase):
         self.assertEqual(cfg["workflow"]["namespace"], "dev-shared")
         self.assertTrue(cfg["data"]["redis"]["addr"])
         self.assertTrue(cfg["data"]["cache"]["prefix"].startswith("dev-shared:shared-trade:"))
-        for name, port in (("catalog", 10116), ("payment", 10111), ("member", 10114), ("fulfillment", 10118)):
+        self.assertEqual(cfg["services"]["base-payment"], "base-payment.dev-base.svc.cluster.local:10023")
+        for name, port in (("catalog", 10116), ("member", 10114), ("fulfillment", 10118)):
             self.assertEqual(cfg["services"]["shared-" + name], f"shared-{name}.dev-shared.svc.cluster.local:{port}")
         base = yaml.safe_load((CHART.parent / "examples/trade-base-values.yaml").read_text())
         for service, config in base["services"].items():

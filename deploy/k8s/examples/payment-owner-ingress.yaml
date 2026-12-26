@@ -3,11 +3,11 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: shared-payment-from-business-sales
-  namespace: dev-shared
+  name: base-payment-from-business-sales
+  namespace: dev-base
 spec:
   podSelector:
-    matchLabels: {app.kubernetes.io/instance: shop, app.kubernetes.io/name: shared-payment}
+    matchLabels: {app.kubernetes.io/instance: base, app.kubernetes.io/name: base-payment}
   policyTypes: [Ingress]
   ingress:
     - from:
@@ -15,4 +15,4 @@ spec:
             matchLabels: {kubernetes.io/metadata.name: dev-business}
           podSelector:
             matchLabels: {app.kubernetes.io/instance: sales, app.kubernetes.io/name: business-sales}
-      ports: [{protocol: TCP, port: 10111}]
+      ports: [{protocol: TCP, port: 10023}]

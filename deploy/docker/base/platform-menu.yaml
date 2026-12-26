@@ -8,7 +8,7 @@ extra:
         - {"id": "p-3c9053f104e0", "name": "p-3c9053f104e0", "title": "单位管理", "level": "menu", "service": "base-tenant", "path": "/governance/organization/units", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "biz-units", "name": "biz-units", "level": "menu", "title": "组织单位", "path": "/governance/access/units", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 10}
         - {"id": "p-7a388d108d8c", "name": "platform-tenant-join", "title": "入驻申请", "level": "menu", "service": "base-tenant", "path": "/settings/services/tenant/join-requests", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "wx-merchants", "name": "wx-merchants", "title": "收款商户核准", "level": "menu", "service": "shared-payment", "path": "/governance/organization/merchants", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "wx-merchants", "name": "wx-merchants", "title": "收款商户核准", "level": "menu", "service": "base-payment", "path": "/governance/organization/merchants", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "biz-realms", "name": "biz-realms", "level": "menu", "title": "接入渠道", "path": "/governance/config/realms", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 20}
         - {"id": "p-3c8d1ccecaa7", "name": "p-3c8d1ccecaa7", "title": "套餐与配额", "level": "menu", "service": "base-subscription", "path": "/governance/organization/subscriptions", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-749f83918c45", "name": "platform-subscription-plan", "title": "订阅方案", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/plans", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 10}
@@ -640,10 +640,10 @@ extra:
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/GrantTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "GrantTerm"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/ListSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListSubscription"}
         - {"name": "/api.base.tenant.BaseTenantManage/DetailJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailJoin"}
-        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "查看收款商户"}
-        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ApprovePartnerMerchant", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核准或停用签约商户"}
-        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ReviewMerchantUse", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核准、拒绝或撤销商户收款用途"}
-        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核实并办结商户解约"}
+        - {"name": "/api.base.payment.BasePaymentManagePlus/ListPartnerMerchants", "package": "api.base.payment", "service": "BasePaymentManagePlus", "title": "查看收款商户"}
+        - {"name": "/api.base.payment.BasePaymentManagePlus/ApprovePartnerMerchant", "package": "api.base.payment", "service": "BasePaymentManagePlus", "title": "核准或停用签约商户"}
+        - {"name": "/api.base.payment.BasePaymentManagePlus/ReviewMerchantUse", "package": "api.base.payment", "service": "BasePaymentManagePlus", "title": "核准、拒绝或撤销商户收款用途"}
+        - {"name": "/api.base.payment.BasePaymentManagePlus/ConfirmPartnerExit", "package": "api.base.payment", "service": "BasePaymentManagePlus", "title": "核实并办结商户解约"}
         - {"name": "/api.base.tenant.BaseTenantManage/ListJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListJoin"}
         - {"name": "/api.base.user.BaseUserManage/ListThirdAccountSyncItem", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAccountSyncItem"}
         - {"name": "/api.base.user.BaseUserManage/DetailWechat", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailWechat"}

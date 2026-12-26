@@ -24,7 +24,7 @@ INSERT INTO mobile_menu VALUES
   ('mobile-buildings', '建筑与场地', 'shared-facility', '/buildings', 180, 1),
   ('mobile-applications', '应用目录', 'shared-frontend', '/applications', 190, 1),
   ('mobile-activities', '活动管理', 'shared-operations', '/activities', 200, 1),
-  ('mobile-orders', '我的订单', 'shared-payment', '/orders', 210, 1),
+  ('mobile-orders', '我的订单', 'base-payment', '/orders', 210, 1),
   ('mobile-resources', '组织资料', 'shared-resource', '/resources', 220, 1),
   ('mobile-tasks', '我的任务', 'shared-task', '/tasks', 230, 1);
 
@@ -65,7 +65,7 @@ INSERT INTO mobile_action (menu,level,name,title) VALUES
   ('mobile-buildings', 'read', '/api.shared.facility.SharedFacilityManage/ListBuilding', '查看建筑与场地'),
   ('mobile-applications', 'read', '/api.shared.frontend.SharedFrontendManage/ListApp', '查看应用目录'),
   ('mobile-activities', 'read', '/api.shared.operations.SharedOperationsManage/ListActivity', '查看活动管理'),
-  ('mobile-orders', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders', '查看我的订单'),
+  ('mobile-orders', 'read', '/api.base.payment.BasePaymentPortalPlus/ListMyOrders', '查看我的订单'),
   ('mobile-resources', 'read', '/api.shared.resource.SharedResourceManagePlus/ListLibrary', '查看组织资料'),
   ('mobile-tasks', 'read', '/api.shared.task.SharedTaskManagePlus/ListMyTasks', '查询本人任务'),
   ('mobile-tasks', 'read', '/api.shared.task.SharedTaskManagePlus/CountMyTasks', '统计本人任务'),

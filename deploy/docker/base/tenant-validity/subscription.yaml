@@ -31,7 +31,7 @@ tenantValidity:
     - shared-inventory
     - shared-member
     - shared-operations
-    - shared-payment
+    - base-payment
     - shared-project
     - shared-resource
     - shared-studio

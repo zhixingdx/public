@@ -33,13 +33,37 @@ def render(mode, *targets, extended=True, purchase="false", pickup="false", cart
 
 
 class TenantValidityTest(unittest.TestCase):
+    def test_payment_requires_mtls_with_or_without_trade(self):
+        for mode in ("local", "header"):
+            for target, purchase in (("base-payment", "false"), ("shared-trade", "false"), ("shared-trade", "true")):
+                with self.subTest(mode=mode, target=target, purchase=purchase):
+                    spec = render(mode, target, purchase=purchase)
+                    services = spec["services"]
+                    payment = services["base-payment"]
+                    self.assertEqual(payment["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
+                    self.assertFalse(set(payment["depends_on"]).intersection({"shared-catalog", "shared-trade"}))
+                    self.assertTrue({"base-iam", "platform-base-iam"} <= set(payment["depends_on"]))
+                    if target == "base-payment":
+                        self.assertNotIn("shared-catalog", services)
+                        self.assertNotIn("shared-trade", services)
+                    mounts = {v["target"]: v for v in payment["volumes"]}
+                    server = mounts["/trade-server"]
+                    self.assertTrue(server["read_only"])
+                    self.assertEqual(Path(server["source"]).parts[-2:], ("commerce-tls", "payment-server-tls"))
+                    self.assertNotIn("/catalog-client", mounts)
+                    config = mounts["/etc/oipivot/payment/zz.trade.yaml"]
+                    self.assertTrue(config["read_only"])
+                    tls = yaml.safe_load(Path(config["source"]).read_text())["server"]["grpc"]["mtls"]
+                    self.assertEqual(tls, {"certFile": "/trade-server/cert.pem", "keyFile": "/trade-server/key.pem",
+                                           "clientCAFile": "/trade-server/clients.pem"})
+
     def test_subscription_purchase_isolated_mtls(self):
         self.assertNotIn("subscription-server", render("local", "shared-trade")["configs"])
         for mode in ("local", "header"):
             spec = render(mode, "shared-trade", purchase="true")
             services = spec["services"]
             self.assertNotIn("ports", services["base-subscription"])
-            for svc in ("shared-catalog", "shared-payment", "shared-fulfillment"):
+            for svc in ("shared-catalog", "base-payment", "shared-fulfillment"):
                 self.assertEqual(services[svc]["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
             mounts = {name: mount for name, svc in services.items() for mount in svc.get("volumes", [])
                       if mount["target"] == "/subscription"}
@@ -77,7 +101,7 @@ class TenantValidityTest(unittest.TestCase):
         self.assertIn("base-iam", ISSUERS)
         self.assertIn("base-audit", ISSUERS)
         self.assertNotIn("base-tenant", ISSUERS)
-        self.assertIn("shared-payment", ISSUERS)
+        self.assertIn("base-payment", ISSUERS)
         self.assertNotIn("platform-base-iam", ISSUERS)
         self.assertNotIn("shared-comment", ISSUERS)
         self.assertNotIn("shared-fulfillment", ISSUERS)

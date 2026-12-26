@@ -85,7 +85,7 @@ configs:
           certFile: /payment-client/cert.pem
           keyFile: /payment-client/key.pem
           caFile: /payment-client/payment-ca.pem
-          serverNames: {shared-payment: shared-payment}
+          serverNames: {base-payment: base-payment}
         catalogTLS:
           certFile: /catalog-client/cert.pem
           keyFile: /catalog-client/key.pem
@@ -800,14 +800,14 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/shared-operations.storage.yaml:/etc/oipivot/operations/zz.storage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-operations/config.yaml:/etc/oipivot/operations/zz.local.yaml:ro
-  shared-payment:
+  base-payment:
     <<: *service
     configs:
       - {source: oipivot-project, target: /etc/oipivot/payment/zzz.project.yaml}
       - {source: payment-storage, target: /etc/oipivot/payment/zz.storage.yaml}
       - {source: tenant-validity, target: /etc/oipivot/payment/zzzz.validity.yaml}
     profiles: [extended]
-    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-payment:${OIPIVOT_TAG:-dev}
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-payment:${OIPIVOT_TAG:-dev}
     depends_on:
       mysql: {condition: service_healthy}
       redis: {condition: service_started}
@@ -816,8 +816,12 @@ services:
       base-tenant: {condition: service_started}
       platform-base-iam: {condition: service_started}
       temporal: {condition: service_started}
+    environment:
+      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
     volumes:
-      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-payment/config.yaml:/etc/oipivot/payment/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/payment-server-tls:/trade-server:ro
+      - ./trade-server.yaml:/etc/oipivot/payment/zz.trade.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/payment/config.yaml:/etc/oipivot/payment/zz.local.yaml:ro
   shared-member:
     <<: *service
     configs:
@@ -1018,7 +1022,7 @@ services:
       base-static: {condition: service_started}
       shared-catalog: {condition: service_started}
       shared-trade: {condition: service_started}
-      shared-payment: {condition: service_started}
+      base-payment: {condition: service_started}
       shared-fulfillment: {condition: service_started}
       shared-invoice: {condition: service_started}
       temporal: {condition: service_healthy}
@@ -1071,7 +1075,7 @@ services:
       redis: {condition: service_started}
       shared-catalog: {condition: service_started}
       shared-fulfillment: {condition: service_started}
-      shared-payment: {condition: service_started}
+      base-payment: {condition: service_started}
       temporal: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-trade/config.yaml:/etc/oipivot/trade/zz.local.yaml:ro

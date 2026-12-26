@@ -8,7 +8,7 @@ package trade
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
-	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
+	v1 "github.com/zhixingdx/public/api/base/payment/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -12282,7 +12282,7 @@ var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\"shared/trade/v1/plus_message.proto\x12\x10api.shared.trade\x1a$shared/payment/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\xd9\x01\n" +
+	"\"shared/trade/v1/plus_message.proto\x12\x10api.shared.trade\x1a\"base/payment/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\xd9\x01\n" +
 	"\tQuoteItem\x121\n" +
 	"\tlistingID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tlistingID\x12)\n" +
 	"\x05skuID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x05skuID\x12&\n" +
@@ -13558,7 +13558,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"R\bbillDate\x12:\n" +
 	"\x06status\x18\x04 \x01(\tB\"\xbaH\x1fr\x1dR\x00R\x04openR\tsubmittedR\bresolvedR\x06status\x12*\n" +
 	"\x06cursor\x18\x05 \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
-	"\bpageSize\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\x8f\x04\n" +
+	"\bpageSize\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\x8d\x04\n" +
 	"\x1cReviewTradeDifferenceRequest\x12)\n" +
 	"\x05realm\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x1f2\b^[!-~]*$R\x05realm\x12+\n" +
 	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]*$R\x06shopID\x127\n" +
@@ -13566,8 +13566,8 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x10expectedRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12?\n" +
 	"\x06action\x18\x05 \x01(\tB'\xbaH$r\"R\x06submitR\aresolveR\arecheckR\x06rejectR\x06action\x12X\n" +
 	"\x0eresolutionCode\x18\x06 \x01(\tB0\xbaH-r+R\amatchedR\tcorrectedR\bexternalR\vinvestigateR\x0eresolutionCode\x12O\n" +
-	"\vevidenceRef\x18\a \x01(\tB-\xbaH*r( \x01(\x7f2\"^[A-Za-z0-9][A-Za-z0-9_.-]{0,126}$R\vevidenceRef\x12=\n" +
-	"\x06intent\x18\b \x01(\v2%.api.shared.payment.ShopFinanceIntentR\x06intentBK\n" +
+	"\vevidenceRef\x18\a \x01(\tB-\xbaH*r( \x01(\x7f2\"^[A-Za-z0-9][A-Za-z0-9_.-]{0,126}$R\vevidenceRef\x12;\n" +
+	"\x06intent\x18\b \x01(\v2#.api.base.payment.ShopFinanceIntentR\x06intentBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -13709,7 +13709,7 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*ListTradeDifferencesRequest)(nil),          // 122: api.shared.trade.ListTradeDifferencesRequest
 	(*ReviewTradeDifferenceRequest)(nil),         // 123: api.shared.trade.ReviewTradeDifferenceRequest
 	nil,                                          // 124: api.shared.trade.SubscriptionPlan.NameI18nEntry
-	(*v1.ShopFinanceIntent)(nil),                 // 125: api.shared.payment.ShopFinanceIntent
+	(*v1.ShopFinanceIntent)(nil),                 // 125: api.base.payment.ShopFinanceIntent
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -13804,7 +13804,7 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	117, // 89: api.shared.trade.FinancialFactsPage.controlTotals:type_name -> api.shared.trade.FinancialControlTotal
 	119, // 90: api.shared.trade.ShopRefundOwnerInput.key:type_name -> api.shared.trade.ShopRefundOwnerKey
 	119, // 91: api.shared.trade.ShopRefundOwnerView.key:type_name -> api.shared.trade.ShopRefundOwnerKey
-	125, // 92: api.shared.trade.ReviewTradeDifferenceRequest.intent:type_name -> api.shared.payment.ShopFinanceIntent
+	125, // 92: api.shared.trade.ReviewTradeDifferenceRequest.intent:type_name -> api.base.payment.ShopFinanceIntent
 	93,  // [93:93] is the sub-list for method output_type
 	93,  // [93:93] is the sub-list for method input_type
 	93,  // [93:93] is the sub-list for extension type_name

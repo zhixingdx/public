@@ -29,6 +29,22 @@
 {{- $credits := and (eq $service "subscription") $model.enabled }}
 {{- $purchase := and (eq $service "subscription") $.Values.subscriptionPurchase.enabled }}
 {{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
+{{- if eq $key "payment" }}
+{{- $config := $item.config | default dict }}
+{{- if not (or (deepEqual $config (dict "data" (dict "noCreateSchema" true))) (deepEqual $config (dict "data" (dict "noCreateSchema" false)))) }}
+{{- fail "services.payment.config 仅允许 data.noCreateSchema 布尔值。支付凭据、交易授权与证书请放入运行时 Secret" }}
+{{- end }}
+{{- /* 支付独立装载运行时配置。交易唤醒须与 shared-trade 共用 Temporal 命名空间。 */}}
+{{- $_ := set $shared "config" (dict) }}
+{{- if $commerce }}
+{{- $namespace := dig "shared" "temporalNamespace" $sharedNS $item }}
+{{- if ne $namespace $sharedNS }}{{ fail "启用交易时支付服务的 Temporal 命名空间须与 shared-trade 一致" }}{{ end }}
+{{- $_ := set $shared "temporalNamespace" $namespace }}
+{{- end }}
+{{- if and $instances.static.enabled (not (get $shared.services "base-static")) }}
+{{- $_ := set $shared.services "base-static" "base-static:10004" }}
+{{- end }}
+{{- end }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $limits := mustMergeOverwrite (deepCopy ($.Values.resources.limits | default dict)) (dig "resources" "limits" (dict) $item) }}
 {{- $mounts := deepCopy ($item.secretMounts | default dict) }}
@@ -51,7 +67,7 @@
 {{- $addr = "base-workflow:14010" }}
 {{- end }}
 {{- end }}
-{{- if $knowledgeWorkflow }}{{ $_ := set $shared.services $peer $addr }}{{ end }}
+{{- if or $knowledgeWorkflow (eq $key "payment") }}{{ $_ := set $shared.services $peer $addr }}{{ end }}
 {{- if eq $dep "platform-iam" }}{{ $platformIAMAddr = $addr }}{{ end }}
 {{- $targets = append $targets $addr }}
 {{- end }}
@@ -162,8 +178,11 @@ spec:
             {{- with pick $limits "ephemeral-storage" }}
             limits: {{ . | toJson }}
             {{- end }}
-          {{- if or $item.env $spec.auditConfirmations (has $service (list "user" "tenant" "iam")) }}
+          {{- if or $item.env $spec.auditConfirmations (has $service (list "user" "tenant" "iam" "payment")) }}
           env:
+            {{- if eq $service "payment" }}
+            - {name: OIPIVOT_REQUIRE_GRPC_MTLS, value: "true"}
+            {{- end }}
             {{- if $spec.auditConfirmations }}
             - {name: OIPIVOT_AUDIT_TEMPORAL_ADDRESS, value: {{ $auditAddress | quote }}}
             - {name: OIPIVOT_AUDIT_TEMPORAL_NAMESPACE, value: {{ $auditNamespace | quote }}}
@@ -230,7 +249,7 @@ spec:
     matchLabels: {{ $labels | toJson }}
   policyTypes: [Ingress]
   ingress:
-    {{- if not (has $service (list "model" "eval")) }}
+    {{- if not (has $service (list "model" "eval" "payment")) }}
     - from:
         - podSelector: {}
     {{- if or (eq $service "im") $purchase $knowledgeListener $credits }}

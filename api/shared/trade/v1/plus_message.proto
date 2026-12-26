@@ -6,7 +6,7 @@ option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
 option java_multiple_files = true;
 option java_package = "api.shared.trade";
 
-import "shared/payment/v1/plus_message.proto";
+import "base/payment/v1/plus_message.proto";
 
 import "buf/validate/validate.proto";
 
@@ -1431,5 +1431,5 @@ message ReviewTradeDifferenceRequest {
   string action = 5 [(buf.validate.field).string = {in: ["submit", "resolve", "recheck", "reject"]}];
   string resolutionCode = 6 [(buf.validate.field).string = {in: ["matched", "corrected", "external", "investigate"]}];
   string evidenceRef = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[A-Za-z0-9][A-Za-z0-9_.-]{0,126}$"}];
-  api.shared.payment.ShopFinanceIntent intent = 8;
+  api.base.payment.ShopFinanceIntent intent = 8;
 }

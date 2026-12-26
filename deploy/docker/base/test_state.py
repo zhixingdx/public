@@ -149,7 +149,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-cart")
             subprocess.run(["openssl", "verify", "-purpose", "sslclient", "-CAfile", bundle, client / "cert.pem"],
                            check=True, capture_output=True)
-            payment_ca = directory / "payment-server-tls/ca.pem"
+            payment_ca = directory / "payment-server-tls/clients.pem"
             self.assertNotEqual(subprocess.run(["openssl", "verify", "-CAfile", payment_ca, client / "cert.pem"],
                                                capture_output=True).returncode, 0)
             local = root / "extended/shared-cart/config.yaml"
@@ -208,7 +208,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-promotion")
             subprocess.run(["openssl", "verify", "-purpose", "sslclient", "-CAfile", bundle, client / "cert.pem"],
                            check=True, capture_output=True)
-            payment_ca = directory / "payment-server-tls/ca.pem"
+            payment_ca = directory / "payment-server-tls/clients.pem"
             self.assertNotEqual(subprocess.run(["openssl", "verify", "-CAfile", payment_ca, client / "cert.pem"],
                                                capture_output=True).returncode, 0)
             local = root / "extended/shared-promotion/config.yaml"
@@ -314,6 +314,37 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "材料不完整"):
                 INIT_LOCAL.prepare_subscription_tls(root)
 
+    def test_payment_only_mtls_then_trade(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.initialize_extended(root, ("payment",))
+            config = json.loads((root / "extended/payment/config.yaml").read_text())
+            self.assertNotIn("commerceTLS", config["extra"])
+            directory = root / "commerce-tls"
+            payment = directory / "payment-server-tls"
+            self.assertEqual(set(directory.iterdir()), {payment})
+            self.assertEqual((payment / "ca.pem").read_bytes(), (payment / "clients.pem").read_bytes())
+            self.assertFalse((root / "subscription-server-tls").exists())
+            self.assertFalse((payment / "ca.key").exists())
+            original = {f: (payment / f).read_bytes() for f in ("cert.pem", "key.pem", "ca.pem")}
+            # 增开交易后只交换信任根，再次初始化支付仍保留原有身份与交易信任。
+            INIT_LOCAL.initialize_extended(root, ("shared-trade",))
+            INIT_LOCAL.initialize_extended(root, ("payment",))
+            for f, data in original.items():
+                self.assertEqual((payment / f).read_bytes(), data)
+            trade = directory / "trade-client-tls"
+            self.assertNotEqual((trade / "ca.pem").read_bytes(), original["ca.pem"])
+            for service in ("base-payment", "shared-catalog"):
+                server = directory / (service.split("-")[1] + "-server-tls")
+                subprocess.check_output(["openssl", "verify", "-purpose", "sslserver", "-verify_hostname", service,
+                                         "-CAfile", trade / "servers.pem", server / "cert.pem"])
+                subprocess.check_output(["openssl", "verify", "-purpose", "sslclient", "-CAfile",
+                                         server / "clients.pem", trade / "cert.pem"])
+            self.assertFalse((directory / "payment-client-tls").exists())
+            (payment / "key.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.initialize_extended(root, ("payment",))
+
     def test_inventory_identity_does_not_replace_trade_or_extend_payment_trust(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -328,7 +359,8 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertNotEqual((client / "ca.pem").read_bytes(), (payment / "ca.pem").read_bytes())
             self.assertEqual((server / "clients.pem").read_bytes(),
                              (server / "ca.pem").read_bytes() + (client / "ca.pem").read_bytes())
-            self.assertEqual((payment / "clients.pem").read_bytes(), (payment / "ca.pem").read_bytes())
+            self.assertEqual((payment / "clients.pem").read_bytes(), (payment / "ca.pem").read_bytes() +
+                             (directory / "trade-client-tls/ca.pem").read_bytes())
             self.assertFalse((client / "ca.key").exists())
             for path, data in before.items():
                 self.assertEqual(path.read_bytes(), data)
@@ -357,7 +389,8 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertEqual(bundle.read_bytes(), old[bundle] + (worker / "ca.pem").read_bytes())
             self.assertEqual((worker / "catalog-ca.pem").read_bytes(), (server / "ca.pem").read_bytes())
             self.assertFalse((worker / "ca.key").exists())
-            self.assertEqual((payment / "clients.pem").read_bytes(), (payment / "ca.pem").read_bytes())
+            self.assertEqual((payment / "clients.pem").read_bytes(), (payment / "ca.pem").read_bytes() +
+                             (directory / "trade-client-tls/ca.pem").read_bytes())
             self.assertNotEqual((worker / "ca.pem").read_bytes(), (root / "fulfillment-server-tls/ca.pem").read_bytes())
             for path, data in old.items():
                 if path != bundle:
@@ -371,7 +404,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             subprocess.check_output(["openssl", "verify", "-purpose", "sslserver", "-CAfile", worker / "catalog-ca.pem",
                                      server / "cert.pem"])
             self.assertNotEqual(subprocess.run(["openssl", "verify", "-purpose", "sslclient", "-CAfile",
-                                                payment / "ca.pem", cert], capture_output=True).returncode, 0)
+                                                payment / "clients.pem", cert], capture_output=True).returncode, 0)
             before = {path: path.read_bytes() for path in directory.glob("*/*.pem")}
             for names in (("shared-inventory",), ("shared-catalog",), ("shared-fulfillment",), ("shared-catalog", "shared-fulfillment")):
                 INIT_LOCAL.initialize_extended(root, names)
@@ -832,11 +865,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-fulfillment", "shared-inventory", "payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-fulfillment", "shared-inventory", "payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
                     for removed in ("sellerScopes", "tradeRoutes", "tradeFinanceScopes", "tradeLedgerScopes"):
                         self.assertNotIn(removed, cfg["extra"])
@@ -867,7 +900,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
             trade_cfg = json.loads((root / "extended/shared-trade/config.yaml").read_text())
             tls = trade_cfg["extra"]["commerceTLS"]
-            self.assertEqual(tls["serverNames"], {"shared-catalog": "shared-catalog", "shared-payment": "shared-payment"})
+            self.assertEqual(tls["serverNames"], {"shared-catalog": "shared-catalog", "base-payment": "base-payment"})
             self.assertEqual(trade_cfg["workflow"]["hostPort"], "temporal:7233")
             commerce = root / "commerce-tls"
             client = commerce / "trade-client-tls"
@@ -876,9 +909,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertIn("/commerce-tls/trade-client-tls:/trade:ro", compose)
             self.assertNotIn("payment-catalog", overlay)
             self.assertNotIn("/catalog-client", overlay)
+            self.assertNotIn("base-payment:", overlay)
+            self.assertEqual(tls["caFile"], "/trade/servers.pem")
             for peer in ("catalog-server-tls", "payment-server-tls"):
-                self.assertIn(f"/commerce-tls/{peer}:", compose if peer == "catalog-server-tls" else overlay)
-                self.assertEqual((client / "ca.pem").read_bytes(), (commerce / peer / "ca.pem").read_bytes())
+                self.assertIn(f"/commerce-tls/{peer}:", compose)
+                self.assertIn((commerce / peer / "ca.pem").read_bytes(), (client / "servers.pem").read_bytes())
                 keys.add((commerce / peer / "key.pem").read_bytes())
                 self.assertFalse((commerce / peer / "ca.key").exists())
             self.assertEqual(len(keys), 3)
@@ -928,7 +963,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
             for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-finance", "shared-catalog", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations",
-                          "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
+                          "payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 
             # 已初始化扩展目录内的关键文件若损坏或缺失，有卷启动仍须阻断。
@@ -945,7 +980,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 class LocalDomainTest(unittest.TestCase):
     def test_alipay_authorization_is_a_separate_get(self):
         web = Path(__file__).parent.parent / "tenant-web"
-        prefix = "/api/shared/payment/callback/"
+        prefix = "/api/base/payment/callback/"
         authorize = prefix + "alipay/authorize[?][^#[:space:]]{1,4096}$"
         for name in ("nginx.conf.template", "site.local.conf"):
             with self.subTest(name=name):
@@ -972,7 +1007,7 @@ class LocalDomainTest(unittest.TestCase):
                     self.assertIn("if ($request_method != GET) { return 404; }", block)
                     self.assertIn(f'if ($request_uri !~ "^{authorize}") {{ return 404; }}', block)
                     self.assertIn("proxy_pass_request_body off;", block)
-                self.assertIn("set $service shared-payment:12111;", block)
+                self.assertIn("set $service base-payment:12023;", block)
                 self.assertIn("proxy_pass http://$service;", block)
                 self.assertIn("proxy_pass_request_headers off;", server)
                 self.assertIn("proxy_set_header ", block)
@@ -1012,7 +1047,7 @@ class LocalDomainTest(unittest.TestCase):
                     subprocess.run(["openssl", "verify", "-CAfile", ca, leaf], check=True, capture_output=True)
                 clients[cert] = cert.read_bytes()
             self.assertEqual(len(set(clients.values())), 5)
-            INIT_LOCAL.initialize_extended(root, ("shared-invoice", "shared-trade", "shared-fulfillment", "shared-payment"))
+            INIT_LOCAL.initialize_extended(root, ("shared-invoice", "shared-trade", "shared-fulfillment", "payment"))
             for cert, prior in clients.items():
                 self.assertEqual(cert.read_bytes(), prior)
 

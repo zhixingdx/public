@@ -5,7 +5,10 @@
 {{- $extra := $config.extra | default dict -}}
 {{- $clients := dict -}}
 {{- if .commerce -}}
-{{- range $key := list "catalog" "payment" "fulfillment" -}}
+{{- if not (index $config.services "base-payment") -}}
+{{- fail "shared-trade 依赖 base-payment，不可清空支付地址" -}}
+{{- end -}}
+{{- range $key := list "catalog" "fulfillment" -}}
 {{- $name := printf "shared-%s" $key -}}
 {{- $local := (index $.services $key | default dict).enabled -}}
 {{- if or (not (index $config.services $name)) (and (not $local) (not (index $overrides $name))) -}}
@@ -19,7 +22,7 @@
         "certFile" "/run/service-secret/service.crt"
         "keyFile" "/run/service-secret/service.key"
         "caFile" "/run/service-secret/ca.crt"
-        "serverNames" (dict "shared-catalog" "shared-catalog" "shared-payment" "shared-payment"))
+        "serverNames" (dict "shared-catalog" "shared-catalog" "base-payment" "base-payment"))
     "fulfillmentTLS" (dict
         "certFile" "/run/service-secret/fulfillment-client.crt"
         "keyFile" "/run/service-secret/fulfillment-client.key"

@@ -32,7 +32,7 @@ services:
               - {name: base-eval-review, level: menu, service: base-eval, title: 我的评阅, parent_id: app-console, root_id: app-console, path: /system/ai/reviews, sort: 399, switch: true}
               - {name: base-eval, level: menu, service: base-eval, title: 评测资产, parent_id: app-console, root_id: app-console, path: /system/ai/evaluations, sort: 397, switch: true}
               - {name: shared-ai-eval, level: menu, service: shared-ai, title: 评测实验, parent_id: app-console, root_id: app-console, path: /system/ai/experiments, sort: 398, switch: true}
-              - {name: payment-partner, level: menu, service: shared-payment, title: 收款管理, parent_id: app-console, root_id: app-console, path: /system/wechat-partner, sort: 101, switch: true}
+              - {name: payment-partner, level: menu, service: base-payment, title: 收款管理, parent_id: app-console, root_id: app-console, path: /system/wechat-partner, sort: 101, switch: true}
               # 卖方员工的经营入口。操作清单与升级步骤见本目录 README.md。
               - {name: shared-inventory-items, level: menu, service: shared-inventory, title: 库存品查询, parent_id: app-console, root_id: app-console, sort: 301, switch: true}
               - {name: shared-fulfillment, level: menu, service: shared-fulfillment, title: 履约工单, parent_id: app-console, root_id: app-console, path: /admin/fulfillment, sort: 311, switch: true}
@@ -41,7 +41,7 @@ services:
               - {name: shared-catalog-scope, level: menu, service: shared-catalog, title: 本人店铺和原单范围, parent_id: app-console, root_id: app-console, sort: 302, switch: true}
               - {name: shared-catalog, level: menu, service: shared-catalog, title: 商品目录, parent_id: app-console, root_id: app-console, path: /admin/catalog, sort: 303, switch: true}
               - {name: shared-trade, level: menu, service: shared-trade, title: 销售订单, parent_id: app-console, root_id: app-console, path: /admin/trade, sort: 304, switch: true}
-              - {name: trade-finance, level: menu, service: shared-payment, title: 交易财务, parent_id: app-console, root_id: app-console, path: /admin/trade-finance, sort: 305, switch: true}
+              - {name: trade-finance, level: menu, service: base-payment, title: 交易财务, parent_id: app-console, root_id: app-console, path: /admin/trade-finance, sort: 305, switch: true}
               - {id: app-workspace, name: app-workspace, level: app, service: base-iam, title: 员工工作台, root_id: app-workspace, switch: true}
               - {name: workspace-knowledge, level: menu, service: base-knowledge, title: 知识检索, parent_id: app-workspace, root_id: app-workspace, path: /workspace/knowledge, sort: 80, switch: true}
               - {id: app-personal, name: app-personal, level: app, service: base-iam, title: 个人菜单, root_id: app-personal, switch: true}

@@ -77,6 +77,18 @@
 {{- $_ := set $cfg "tenantValidity" (pick .root.Values.tenantValidity "disabled") -}}
 {{- end -}}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy $s.config) (deepCopy (.item.config | default dict)) -}}
+{{- if eq .service "payment" -}}
+{{- $iam := get $s.services "base-iam" -}}
+{{- if eq $iam .platformIAMAddr -}}{{ fail "支付的平台和租户 IAM 地址必须独立" }}{{- end -}}
+{{- $_ := set $merged "services" (pick $s.services "base-audit" "base-tenant" "base-static" "base-subscription") -}}
+{{- $_ := set $merged "manageAuth" (dict "type" "iam" "addr" .platformIAMAddr "tenantID" "1000") -}}
+{{- $_ := set $merged "portalAuth" (dict "type" "iam" "addr" $iam) -}}
+{{- $mtls := dict "certFile" "/run/base-secret/service.crt" "keyFile" "/run/base-secret/service.key" "clientCAFile" "/run/base-secret/ca.crt" -}}
+{{- $_ := set $merged.server "grpc" (dict "mtls" $mtls) -}}
+{{- if and .root.Values.gateway.managed .item.callbackHost (dig "routes" "callback" true .item) -}}
+{{- $_ := set $merged "extra" (dict "callbackBaseURL" (printf "https://%s" .item.callbackHost)) -}}
+{{- end -}}
+{{- end -}}
 {{- if eq .service "eval" -}}
 {{- $peers := $merged.services | default dict -}}
 {{- $_ := set $merged "manageAuth" (dict "type" "iam" "addr" .platformIAMAddr "tenantID" "1000") -}}

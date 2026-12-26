@@ -128,7 +128,7 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/operations/zzzzz.validity.jwt.yaml:ro
-  shared-payment:
+  base-payment:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/payment/zzzzz.validity.jwt.yaml:ro

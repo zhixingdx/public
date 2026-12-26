@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: shared/payment/v1/auto_service.proto
+// source: base/payment/v1/auto_portal_service.proto
 
 package payment
 
@@ -19,25 +19,25 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedPaymentManageHealth = "/api.shared.payment.SharedPaymentManage/Health"
+const OperationBasePaymentPortalHealth = "/api.base.payment.BasePaymentPortal/Health"
 
-type SharedPaymentManageHTTPServer interface {
+type BasePaymentPortalHTTPServer interface {
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
-func RegisterSharedPaymentManageHTTPServer(s *http.Server, srv SharedPaymentManageHTTPServer) {
+func RegisterBasePaymentPortalHTTPServer(s *http.Server, srv BasePaymentPortalHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/shared/payment/manage/health", _SharedPaymentManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/payment/portal/health", _BasePaymentPortal_Health0_HTTP_Handler(srv))
 }
 
-func _SharedPaymentManage_Health1_HTTP_Handler(srv SharedPaymentManageHTTPServer) func(ctx http.Context) error {
+func _BasePaymentPortal_Health0_HTTP_Handler(srv BasePaymentPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentManageHealth)
+		http.SetOperation(ctx, OperationBasePaymentPortalHealth)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.Health(ctx, req.(*emptypb.Empty))
 		})
@@ -50,27 +50,27 @@ func _SharedPaymentManage_Health1_HTTP_Handler(srv SharedPaymentManageHTTPServer
 	}
 }
 
-type SharedPaymentManageHTTPClient interface {
+type BasePaymentPortalHTTPClient interface {
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
-type SharedPaymentManageHTTPClientImpl struct {
+type BasePaymentPortalHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewSharedPaymentManageHTTPClient(client *http.Client) SharedPaymentManageHTTPClient {
-	return &SharedPaymentManageHTTPClientImpl{client}
+func NewBasePaymentPortalHTTPClient(client *http.Client) BasePaymentPortalHTTPClient {
+	return &BasePaymentPortalHTTPClientImpl{client}
 }
 
 // Health [免鉴权] 健康检查 Health
-func (c *SharedPaymentManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
+func (c *BasePaymentPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
-	pattern := "/api/shared/payment/manage/health"
+	pattern := "/api/base/payment/portal/health"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedPaymentManageHealth),
+		http.Operation(OperationBasePaymentPortalHealth),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

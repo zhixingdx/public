@@ -85,6 +85,13 @@ services:
     sharedClients: [] # 可选 shared-ai、shared-studio。逐个开放到其直接依赖的 gRPC 入站。
   eval: {enabled: false} # gRPC 交证只对 shared-ai 开放，报告与清理由 Temporal 调度。
   model: {enabled: false} # 同步在订阅服务启用模型专属的 15011 端口。
+  payment:
+    enabled: false
+    platformHost: "" # 平台管理站点
+    employeeHost: "" # 租户员工站点，管理台和工作台共用
+    callbackHost: "" # 独立的支付通知和授权回跳域名
+    config:
+      data: {noCreateSchema: true}
   rtc: {enabled: false}
   safe: {enabled: false}
   stat: {enabled: false}
@@ -109,6 +116,7 @@ services:
           - base-knowledge
           - base-model
           - base-eval
+          - base-payment
           - base-stat
           - base-static
           - base-wechat
@@ -129,7 +137,6 @@ services:
           - shared-inventory
           - shared-member
           - shared-operations
-          - shared-payment
           - shared-project
           - shared-resource
           - shared-studio

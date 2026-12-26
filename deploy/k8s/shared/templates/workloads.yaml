@@ -65,16 +65,6 @@
 {{- $_ := set $cfg "manageAuth" $auth }}
 {{- end }}
 {{- end }}
-{{- if eq $key "payment" }}
-{{- $config := $item.config | default dict }}
-{{- if not (or (deepEqual $config (dict "data" (dict "noCreateSchema" true))) (deepEqual $config (dict "data" (dict "noCreateSchema" false)))) }}
-{{- fail "services.payment.config 仅允许 data.noCreateSchema 布尔值。支付凭据、交易授权与证书请放入运行时 Secret" }}
-{{- end }}
-{{- $_ := set $cfg "manageAuth" (dict "type" "iam" "addr" (index $services "platform-base-iam") "tenantID" "1000") }}
-{{- if and $.Values.gateway.managed $item.callbackHost (dig "routes" "callback" true $item) }}
-{{- $_ := set $cfg "extra" (dict "callbackBaseURL" (printf "https://%s" $item.callbackHost)) }}
-{{- end }}
-{{- end }}
 {{- if and (eq $key "inventory") (not ($.Values.services.catalog | default dict).enabled) (not (dig "config" "services" "shared-catalog" "" $item)) }}
 {{- fail "共享库存依赖 shared-catalog，请启用 services.catalog 或指定 services.inventory.config.services.shared-catalog" }}
 {{- end }}
@@ -216,9 +206,9 @@
 {{- if or (hasKey $item.config "manageAuth") (hasKey $item.config "portalAuth") (hasKey $item.config "server") (hasKey $item.config.data "secret") }}{{ fail "财务入口和员工认证由图表配置，密钥放到运行时 Secret" }}{{ end }}
 {{- $extra := $merged.extra | default dict }}
 {{- range $peer := $financePeers }}
-{{- $target := printf "shared-%s" $peer }}
+{{- $target := ternary "base-payment" (printf "shared-%s" $peer) (eq $peer "payment") }}
 {{- $tlsName := printf "%sTLS" $peer }}
-{{- if or (not (index $merged.services $target)) (and (not (index $.Values.services $peer).enabled) (not (dig "config" "services" $target "" $item))) }}{{ fail (printf "财务依赖 %s，请启用或指定远端地址" $target) }}{{ end }}
+{{- if or (not (index $merged.services $target)) (and (ne $peer "payment") (not (index $.Values.services $peer).enabled) (not (dig "config" "services" $target "" $item))) }}{{ fail (printf "财务依赖 %s，请启用或指定远端地址" $target) }}{{ end }}
 {{- if hasKey $extra $tlsName }}{{ fail (printf "财务 %s 由图表统一配置" $tlsName) }}{{ end }}
 {{- $_ := set $extra $tlsName (dict "certFile" (printf "/run/service-secret/%s-client.crt" $peer) "keyFile" (printf "/run/service-secret/%s-client.key" $peer) "caFile" (printf "/run/service-secret/%s-ca.crt" $peer) "serverNames" (dict $target $target)) }}
 {{- end }}
@@ -234,6 +224,9 @@
 {{- $_ := set $merged.extra "catalogTLS" (dict "certFile" "/run/service-secret/catalog-client.crt" "keyFile" "/run/service-secret/catalog-client.key" "caFile" "/run/service-secret/catalog-ca.crt" "serverNames" (dict "shared-catalog" "shared-catalog")) }}
 {{- end }}
 {{- if eq $key "trade" }}
+{{- if and $commerce (ne $merged.workflow.namespace $.Release.Namespace) }}
+{{- fail "交易联动要求 services.trade.config.workflow.namespace 与 Shared 命名空间相同，以便接收支付通知" }}
+{{- end }}
 {{- include "shared.tradeClients" (dict "services" $.Values.services "config" $merged "commerce" $commerce) }}
 {{- end }}
 {{- if $purchase }}
@@ -373,7 +366,7 @@ spec:
       ports: [{protocol: TCP, port: {{ default $ports.grpc $ports.project }}}]
     {{- end }}
 {{- end }}
-{{- if or (eq $key "finance") (and $finance (has $key $financePeers)) (and (or $aftersale $invoice) (eq $key "trade")) (has $key (list "cart" "promotion" "fulfillment" "inventory" "aftersale" "invoice")) (and (or $cart $promotion $inventory $invoice $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+{{- if or (eq $key "finance") (and $finance (has $key $financePeers)) (and (or $aftersale $invoice) (eq $key "trade")) (has $key (list "cart" "promotion" "fulfillment" "inventory" "aftersale" "invoice")) (and (or $cart $promotion $inventory $invoice $fulfillment.enabled) (eq $key "catalog")) (and $commerce (has $key (list "catalog" "trade"))) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -410,7 +403,7 @@ spec:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-invoice}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}
-    {{- if and $spec.ports.grpc (not (has $key (list "trade" "aftersale" "invoice" "finance"))) (or $commerce (ne $key "payment")) }}
+    {{- if and $spec.ports.grpc (not (has $key (list "trade" "aftersale" "invoice" "finance"))) }}
     - from:
         {{- if or $commerce (has $key (list "cart" "promotion" "inventory" "fulfillment")) }}
         - podSelector:

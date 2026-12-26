@@ -5,8 +5,8 @@ map $uri $calendar_request_key {
 # 支付回调共用匿名入口。用原始路径和方法区分签名通知与带查询串的支付宝授权回跳。
 map "$request_method:$request_uri" $payment_callback_allowed {
     default 0;
-    "~^GET:/api/shared/payment/callback/alipay/authorize[?][^#[:space:]]{1,4096}$" 1;
-    "~^POST:/api/shared/payment/callback/(?:[A-Za-z0-9_-]{1,15}/[1-9][0-9]{0,18}|wechat/partner-applyment|alipay/revoke)$" 1;
+    "~^GET:/api/base/payment/callback/alipay/authorize[?][^#[:space:]]{1,4096}$" 1;
+    "~^POST:/api/base/payment/callback/(?:[A-Za-z0-9_-]{1,15}/[1-9][0-9]{0,18}|wechat/partner-applyment|alipay/revoke)$" 1;
 }
 # 仅 A2A 入口转发协议协商头；其他业务继续使用各自的头白名单。
 map $uri $ai_accept {
@@ -46,8 +46,8 @@ map $uri $resource_tenant {
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|finance|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
-    ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|eval|subscription|wechat)/portal/) $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|content|member|operations)/portal/ $http_x_md_global_tenantid;
+    ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|eval|subscription|payment|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
 map $arg_name $profile_realm {
@@ -58,14 +58,14 @@ map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|finance|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
     ~^/api/base/tenant/portal/(?:uploadCredential|site/(?:settings|edit)|tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
-    ~^/api/base/(?:dataset|static|audit|im|notify|ontology|knowledge|model|eval|subscription|wechat)/portal/ $http_x_md_global_realm;
+    ~^/api/base/(?:dataset|static|audit|im|notify|ontology|knowledge|model|eval|subscription|payment|wechat)/portal/ $http_x_md_global_realm;
 }
 map $uri $member_identity {
     default "";
@@ -311,52 +311,52 @@ server {
         set $service shared-content:12102;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/payment/portal/refund/limit/(?:detail|set)$ {
+    location ~ ^/api/base/payment/portal/refund/limit/(?:detail|set)$ {
         limit_except POST { deny all; }
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location /api/shared/payment/portal/refund/ { return 404; }
-    location ~ ^/api/shared/payment/portal/merchant/bill/(?:confirm|get|list|precheck|upload)$ {
+    location /api/base/payment/portal/refund/ { return 404; }
+    location ~ ^/api/base/payment/portal/merchant/bill/(?:confirm|get|list|precheck|upload)$ {
         limit_except POST { deny all; }
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location /api/shared/payment/portal/merchant/bill/ { return 404; }
-    location ~ ^/api/shared/payment/portal/trade/differences/(?:list|review)$ {
+    location /api/base/payment/portal/merchant/bill/ { return 404; }
+    location ~ ^/api/base/payment/portal/trade/differences/(?:list|review)$ {
         limit_except POST { deny all; }
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/payment/portal/finance/confirmation/(?:confirm|get)$ {
+    location ~ ^/api/base/payment/portal/finance/confirmation/(?:confirm|get)$ {
         limit_except POST { deny all; }
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location /api/shared/payment/portal/finance/confirmation/ { return 404; }
-    location /api/shared/payment/portal/trade/ { return 404; }
+    location /api/base/payment/portal/finance/confirmation/ { return 404; }
+    location /api/base/payment/portal/trade/ { return 404; }
     # 图片上限 2 MiB，按 ProtoJSON 的 Base64 膨胀量预留请求体。禁止上传资料落到临时文件。
-    location = /api/shared/payment/portal/partner/upload {
+    location = /api/base/payment/portal/partner/upload {
         limit_except POST { deny all; }
         client_max_body_size 3m;
         client_body_buffer_size 3m;
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/payment/portal/(?:partner/(?:list|submit|refresh|exit|alipay/(?:start|refresh))|merchant/grant/(?:detail|set))$ {
+    location ~ ^/api/base/payment/portal/(?:partner/(?:list|submit|refresh|exit|alipay/(?:start|refresh))|merchant/grant/(?:detail|set))$ {
         limit_except POST { deny all; }
         client_max_body_size 128k;
         client_body_buffer_size 128k;
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/payment/portal/(?:finance/(?:orders|refunds(?:/(?:review|reconcile))?|stats)|orders/(?:detail|mine)|refunds/(?:mine|request))$ {
+    location ~ ^/api/base/payment/portal/(?:finance/(?:orders|refunds(?:/(?:review|reconcile))?|stats)|orders/(?:detail|mine)|refunds/(?:mine|request))$ {
         limit_except POST { deny all; }
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
-    location /api/shared/payment/portal/ { return 404; }
-    location /api/shared/payment/callback/ {
+    location /api/base/payment/portal/ { return 404; }
+    location /api/base/payment/callback/ {
         if ($payment_callback_allowed = 0) { return 404; }
         error_log /dev/stderr crit;
         client_max_body_size 1m;
@@ -367,7 +367,7 @@ server {
         proxy_set_header Wechatpay-Nonce $http_wechatpay_nonce;
         proxy_set_header Wechatpay-Signature $http_wechatpay_signature;
         proxy_set_header Wechatpay-Signature-Type $http_wechatpay_signature_type;
-        set $service shared-payment:12111;
+        set $service base-payment:12023;
         proxy_pass http://$service;
     }
     location /api/shared/calendar/manage/ {

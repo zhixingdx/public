@@ -6,8 +6,8 @@ import os
 import re
 from pathlib import Path
 from workflow_tls import (prepare_eval_tls, prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
-                          prepare_trade_tls, prepare_return_tls, prepare_catalog_clients, prepare_checkout_tls, prepare_stock_server_tls,
-                          prepare_fulfillment_tls, prepare_subscription_tls, prepare_invoice_server, prepare_finance_client)
+                          prepare_trade_tls, prepare_payment_tls, prepare_return_tls, prepare_catalog_clients, prepare_checkout_tls, prepare_stock_server_tls,
+                          prepare_fulfillment_tls, prepare_subscription_tls, prepare_invoice_server)
 import secrets
 import shutil
 import subprocess
@@ -270,7 +270,7 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        commerce = name in ("shared-finance", "shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade")
+        commerce = name in ("shared-finance", "shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "payment", "shared-trade")
         dsn_params = "parseTime=true&loc=UTC" if commerce or name == "shared-calendar" else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
@@ -350,12 +350,12 @@ def prepare_extended(folder, name):
         if name == "knowledge":
             config["server"] = {"grpc": {"mtls": {"certFile": "/knowledge-tls/cert.pem", "keyFile": "/knowledge-tls/key.pem",
                                                  "clientCAFile": "/knowledge-tls/ca.pem"}}}
-        if name in ("eval", "shared-finance", "shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "shared-payment", "shared-trade"):
+        if name in ("eval", "shared-finance", "shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "payment", "shared-trade"):
             config["workflow"] = {"hostPort": "temporal:7233", "namespace": "default"}
         if name == "shared-trade":
             extra["commerceTLS"] = {"certFile": "/trade/cert.pem", "keyFile": "/trade/key.pem",
-                                    "caFile": "/trade/ca.pem",
-                                    "serverNames": {"shared-payment": "shared-payment", "shared-catalog": "shared-catalog"}}
+                                    "caFile": "/trade/servers.pem",
+                                    "serverNames": {"base-payment": "base-payment", "shared-catalog": "shared-catalog"}}
         if name == "shared-project":
             config["services"] = PROJECT_DEPENDENCIES.copy()
         if name in ("shared-project", "shared-ai"):
@@ -404,13 +404,13 @@ def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     if {"shared-project", "shared-ai"}.intersection(extended_services):
         prepare_project_ai_tls(target)
     finance = "shared-finance" in extended_services
-    if finance or {"shared-invoice", "shared-cart", "shared-promotion", "shared-trade", "shared-catalog", "shared-inventory", "shared-payment", "shared-fulfillment"}.intersection(extended_services):
-        prepare_trade_tls(target)
-        if finance:
-            prepare_finance_client(target / "commerce-tls", "payment", True)
+    if finance or {"shared-invoice", "shared-cart", "shared-promotion", "shared-trade", "shared-catalog", "shared-inventory", "shared-fulfillment"}.intersection(extended_services):
+        prepare_trade_tls(target, finance=finance)
         prepare_catalog_clients(target, fulfillment=bool({"shared-fulfillment", "shared-trade"}.intersection(extended_services)),
                                 cart="shared-cart" in extended_services, promotion="shared-promotion" in extended_services, invoice="shared-invoice" in extended_services, finance=True if finance else None)
         prepare_subscription_tls(target)
+    elif "payment" in extended_services:
+        prepare_payment_tls(target)
     for service in ("cart", "promotion"):
         if f"shared-{service}" in extended_services:
             prepare_checkout_tls(target, service)

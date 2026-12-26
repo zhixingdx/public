@@ -7,7 +7,7 @@
 package trade
 
 import (
-	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
+	v1 "github.com/zhixingdx/public/api/base/payment/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -26,21 +26,21 @@ var File_shared_trade_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\"shared/trade/v1/plus_service.proto\x12\x10api.shared.trade\x1a$shared/payment/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\"shared/trade/v1/plus_message.proto2\xbdd\n" +
+	"\"shared/trade/v1/plus_service.proto\x12\x10api.shared.trade\x1a\"base/payment/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\"shared/trade/v1/plus_message.proto2\x95d\n" +
 	"\x15SharedTradeManagePlus\x12\xa2\x01\n" +
 	"\x12GetShopRefundOwner\x12$.api.shared.trade.ShopRefundOwnerKey\x1a%.api.shared.trade.ShopRefundOwnerView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/trade/manage/finance/refund/owner/detail\x12\xa1\x01\n" +
-	"\x12SetShopRefundOwner\x12&.api.shared.trade.ShopRefundOwnerInput\x1a%.api.shared.trade.ShopRefundOwnerView\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/trade/manage/finance/refund/owner/set\x12\xa3\x01\n" +
-	"\x11ListTradePayments\x12,.api.shared.payment.ListTradePaymentsRequest\x1a%.api.shared.payment.TradePaymentsPage\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/trade/manage/finance/payments/list\x12\x9f\x01\n" +
-	"\x10ListTradeRefunds\x12+.api.shared.payment.ListTradeRefundsRequest\x1a$.api.shared.payment.TradeRefundsPage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/trade/manage/finance/refunds/list\x12\xa4\x01\n" +
-	"\x11ReviewTradeRefund\x12,.api.shared.payment.ReviewTradeRefundRequest\x1a%.api.shared.payment.TradeRefundDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/refunds/review\x12\xad\x01\n" +
-	"\x14ListTradeDifferences\x12-.api.shared.trade.ListTradeDifferencesRequest\x1a(.api.shared.payment.TradeDifferencesPage\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/trade/manage/finance/differences/list\x12\xb0\x01\n" +
-	"\x15ReviewTradeDifference\x12..api.shared.trade.ReviewTradeDifferenceRequest\x1a'.api.shared.payment.TradeDifferenceView\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/trade/manage/finance/differences/review\x12\xba\x01\n" +
-	"\x19ListExternalPayoutReviews\x124.api.shared.payment.ListExternalPayoutReviewsRequest\x1a-.api.shared.payment.ExternalPayoutReviewsPage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/trade/manage/finance/payouts/list\x12\xa6\x01\n" +
-	"\x17GetExternalPayoutDetail\x12%.api.shared.payment.ExternalPayoutRef\x1a(.api.shared.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/payouts/detail\x12\x9d\x01\n" +
-	"\x15PreparePayoutEvidence\x12%.api.shared.payment.PayoutFileRequest\x1a .api.shared.payment.PayoutUpload\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/manage/finance/payouts/prepare\x12\xa1\x01\n" +
-	"\x15PreviewPayoutEvidence\x12(.api.shared.payment.PayoutPreviewRequest\x1a!.api.shared.payment.PayoutPreview\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/manage/finance/payouts/preview\x12\xad\x01\n" +
-	"\x14SubmitPayoutEvidence\x12/.api.shared.payment.SubmitPayoutEvidenceRequest\x1a(.api.shared.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/payouts/submit\x12\xad\x01\n" +
-	"\x14ReviewPayoutEvidence\x12/.api.shared.payment.ReviewPayoutEvidenceRequest\x1a(.api.shared.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/payouts/review\x12g\n" +
+	"\x12SetShopRefundOwner\x12&.api.shared.trade.ShopRefundOwnerInput\x1a%.api.shared.trade.ShopRefundOwnerView\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/trade/manage/finance/refund/owner/set\x12\x9f\x01\n" +
+	"\x11ListTradePayments\x12*.api.base.payment.ListTradePaymentsRequest\x1a#.api.base.payment.TradePaymentsPage\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/trade/manage/finance/payments/list\x12\x9b\x01\n" +
+	"\x10ListTradeRefunds\x12).api.base.payment.ListTradeRefundsRequest\x1a\".api.base.payment.TradeRefundsPage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/trade/manage/finance/refunds/list\x12\xa0\x01\n" +
+	"\x11ReviewTradeRefund\x12*.api.base.payment.ReviewTradeRefundRequest\x1a#.api.base.payment.TradeRefundDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/refunds/review\x12\xab\x01\n" +
+	"\x14ListTradeDifferences\x12-.api.shared.trade.ListTradeDifferencesRequest\x1a&.api.base.payment.TradeDifferencesPage\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/trade/manage/finance/differences/list\x12\xae\x01\n" +
+	"\x15ReviewTradeDifference\x12..api.shared.trade.ReviewTradeDifferenceRequest\x1a%.api.base.payment.TradeDifferenceView\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/trade/manage/finance/differences/review\x12\xb6\x01\n" +
+	"\x19ListExternalPayoutReviews\x122.api.base.payment.ListExternalPayoutReviewsRequest\x1a+.api.base.payment.ExternalPayoutReviewsPage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/trade/manage/finance/payouts/list\x12\xa2\x01\n" +
+	"\x17GetExternalPayoutDetail\x12#.api.base.payment.ExternalPayoutRef\x1a&.api.base.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/payouts/detail\x12\x99\x01\n" +
+	"\x15PreparePayoutEvidence\x12#.api.base.payment.PayoutFileRequest\x1a\x1e.api.base.payment.PayoutUpload\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/manage/finance/payouts/prepare\x12\x9d\x01\n" +
+	"\x15PreviewPayoutEvidence\x12&.api.base.payment.PayoutPreviewRequest\x1a\x1f.api.base.payment.PayoutPreview\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/trade/manage/finance/payouts/preview\x12\xa9\x01\n" +
+	"\x14SubmitPayoutEvidence\x12-.api.base.payment.SubmitPayoutEvidenceRequest\x1a&.api.base.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/payouts/submit\x12\xa9\x01\n" +
+	"\x14ReviewPayoutEvidence\x12-.api.base.payment.ReviewPayoutEvidenceRequest\x1a&.api.base.payment.ExternalPayoutDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/trade/manage/finance/payouts/review\x12g\n" +
 	"\x12ListFinancialFacts\x12+.api.shared.trade.ListFinancialFactsRequest\x1a$.api.shared.trade.FinancialFactsPage\x12[\n" +
 	"\x0ePreviewInvoice\x12'.api.shared.trade.PreviewInvoiceRequest\x1a .api.shared.trade.InvoicePreview\x12Q\n" +
 	"\vHoldInvoice\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12S\n" +
@@ -129,17 +129,17 @@ const file_shared_trade_v1_plus_service_proto_rawDesc = "" +
 var file_shared_trade_v1_plus_service_proto_goTypes = []any{
 	(*ShopRefundOwnerKey)(nil),                   // 0: api.shared.trade.ShopRefundOwnerKey
 	(*ShopRefundOwnerInput)(nil),                 // 1: api.shared.trade.ShopRefundOwnerInput
-	(*v1.ListTradePaymentsRequest)(nil),          // 2: api.shared.payment.ListTradePaymentsRequest
-	(*v1.ListTradeRefundsRequest)(nil),           // 3: api.shared.payment.ListTradeRefundsRequest
-	(*v1.ReviewTradeRefundRequest)(nil),          // 4: api.shared.payment.ReviewTradeRefundRequest
+	(*v1.ListTradePaymentsRequest)(nil),          // 2: api.base.payment.ListTradePaymentsRequest
+	(*v1.ListTradeRefundsRequest)(nil),           // 3: api.base.payment.ListTradeRefundsRequest
+	(*v1.ReviewTradeRefundRequest)(nil),          // 4: api.base.payment.ReviewTradeRefundRequest
 	(*ListTradeDifferencesRequest)(nil),          // 5: api.shared.trade.ListTradeDifferencesRequest
 	(*ReviewTradeDifferenceRequest)(nil),         // 6: api.shared.trade.ReviewTradeDifferenceRequest
-	(*v1.ListExternalPayoutReviewsRequest)(nil),  // 7: api.shared.payment.ListExternalPayoutReviewsRequest
-	(*v1.ExternalPayoutRef)(nil),                 // 8: api.shared.payment.ExternalPayoutRef
-	(*v1.PayoutFileRequest)(nil),                 // 9: api.shared.payment.PayoutFileRequest
-	(*v1.PayoutPreviewRequest)(nil),              // 10: api.shared.payment.PayoutPreviewRequest
-	(*v1.SubmitPayoutEvidenceRequest)(nil),       // 11: api.shared.payment.SubmitPayoutEvidenceRequest
-	(*v1.ReviewPayoutEvidenceRequest)(nil),       // 12: api.shared.payment.ReviewPayoutEvidenceRequest
+	(*v1.ListExternalPayoutReviewsRequest)(nil),  // 7: api.base.payment.ListExternalPayoutReviewsRequest
+	(*v1.ExternalPayoutRef)(nil),                 // 8: api.base.payment.ExternalPayoutRef
+	(*v1.PayoutFileRequest)(nil),                 // 9: api.base.payment.PayoutFileRequest
+	(*v1.PayoutPreviewRequest)(nil),              // 10: api.base.payment.PayoutPreviewRequest
+	(*v1.SubmitPayoutEvidenceRequest)(nil),       // 11: api.base.payment.SubmitPayoutEvidenceRequest
+	(*v1.ReviewPayoutEvidenceRequest)(nil),       // 12: api.base.payment.ReviewPayoutEvidenceRequest
 	(*ListFinancialFactsRequest)(nil),            // 13: api.shared.trade.ListFinancialFactsRequest
 	(*PreviewInvoiceRequest)(nil),                // 14: api.shared.trade.PreviewInvoiceRequest
 	(*InvoiceCommand)(nil),                       // 15: api.shared.trade.InvoiceCommand
@@ -187,15 +187,15 @@ var file_shared_trade_v1_plus_service_proto_goTypes = []any{
 	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 57: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
 	(*WithdrawAfterSaleRequest)(nil),             // 58: api.shared.trade.WithdrawAfterSaleRequest
 	(*ShopRefundOwnerView)(nil),                  // 59: api.shared.trade.ShopRefundOwnerView
-	(*v1.TradePaymentsPage)(nil),                 // 60: api.shared.payment.TradePaymentsPage
-	(*v1.TradeRefundsPage)(nil),                  // 61: api.shared.payment.TradeRefundsPage
-	(*v1.TradeRefundDetail)(nil),                 // 62: api.shared.payment.TradeRefundDetail
-	(*v1.TradeDifferencesPage)(nil),              // 63: api.shared.payment.TradeDifferencesPage
-	(*v1.TradeDifferenceView)(nil),               // 64: api.shared.payment.TradeDifferenceView
-	(*v1.ExternalPayoutReviewsPage)(nil),         // 65: api.shared.payment.ExternalPayoutReviewsPage
-	(*v1.ExternalPayoutDetail)(nil),              // 66: api.shared.payment.ExternalPayoutDetail
-	(*v1.PayoutUpload)(nil),                      // 67: api.shared.payment.PayoutUpload
-	(*v1.PayoutPreview)(nil),                     // 68: api.shared.payment.PayoutPreview
+	(*v1.TradePaymentsPage)(nil),                 // 60: api.base.payment.TradePaymentsPage
+	(*v1.TradeRefundsPage)(nil),                  // 61: api.base.payment.TradeRefundsPage
+	(*v1.TradeRefundDetail)(nil),                 // 62: api.base.payment.TradeRefundDetail
+	(*v1.TradeDifferencesPage)(nil),              // 63: api.base.payment.TradeDifferencesPage
+	(*v1.TradeDifferenceView)(nil),               // 64: api.base.payment.TradeDifferenceView
+	(*v1.ExternalPayoutReviewsPage)(nil),         // 65: api.base.payment.ExternalPayoutReviewsPage
+	(*v1.ExternalPayoutDetail)(nil),              // 66: api.base.payment.ExternalPayoutDetail
+	(*v1.PayoutUpload)(nil),                      // 67: api.base.payment.PayoutUpload
+	(*v1.PayoutPreview)(nil),                     // 68: api.base.payment.PayoutPreview
 	(*FinancialFactsPage)(nil),                   // 69: api.shared.trade.FinancialFactsPage
 	(*InvoicePreview)(nil),                       // 70: api.shared.trade.InvoicePreview
 	(*InvoiceReceipt)(nil),                       // 71: api.shared.trade.InvoiceReceipt
@@ -224,17 +224,17 @@ var file_shared_trade_v1_plus_service_proto_goTypes = []any{
 var file_shared_trade_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.SharedTradeManagePlus.GetShopRefundOwner:input_type -> api.shared.trade.ShopRefundOwnerKey
 	1,  // 1: api.shared.trade.SharedTradeManagePlus.SetShopRefundOwner:input_type -> api.shared.trade.ShopRefundOwnerInput
-	2,  // 2: api.shared.trade.SharedTradeManagePlus.ListTradePayments:input_type -> api.shared.payment.ListTradePaymentsRequest
-	3,  // 3: api.shared.trade.SharedTradeManagePlus.ListTradeRefunds:input_type -> api.shared.payment.ListTradeRefundsRequest
-	4,  // 4: api.shared.trade.SharedTradeManagePlus.ReviewTradeRefund:input_type -> api.shared.payment.ReviewTradeRefundRequest
+	2,  // 2: api.shared.trade.SharedTradeManagePlus.ListTradePayments:input_type -> api.base.payment.ListTradePaymentsRequest
+	3,  // 3: api.shared.trade.SharedTradeManagePlus.ListTradeRefunds:input_type -> api.base.payment.ListTradeRefundsRequest
+	4,  // 4: api.shared.trade.SharedTradeManagePlus.ReviewTradeRefund:input_type -> api.base.payment.ReviewTradeRefundRequest
 	5,  // 5: api.shared.trade.SharedTradeManagePlus.ListTradeDifferences:input_type -> api.shared.trade.ListTradeDifferencesRequest
 	6,  // 6: api.shared.trade.SharedTradeManagePlus.ReviewTradeDifference:input_type -> api.shared.trade.ReviewTradeDifferenceRequest
-	7,  // 7: api.shared.trade.SharedTradeManagePlus.ListExternalPayoutReviews:input_type -> api.shared.payment.ListExternalPayoutReviewsRequest
-	8,  // 8: api.shared.trade.SharedTradeManagePlus.GetExternalPayoutDetail:input_type -> api.shared.payment.ExternalPayoutRef
-	9,  // 9: api.shared.trade.SharedTradeManagePlus.PreparePayoutEvidence:input_type -> api.shared.payment.PayoutFileRequest
-	10, // 10: api.shared.trade.SharedTradeManagePlus.PreviewPayoutEvidence:input_type -> api.shared.payment.PayoutPreviewRequest
-	11, // 11: api.shared.trade.SharedTradeManagePlus.SubmitPayoutEvidence:input_type -> api.shared.payment.SubmitPayoutEvidenceRequest
-	12, // 12: api.shared.trade.SharedTradeManagePlus.ReviewPayoutEvidence:input_type -> api.shared.payment.ReviewPayoutEvidenceRequest
+	7,  // 7: api.shared.trade.SharedTradeManagePlus.ListExternalPayoutReviews:input_type -> api.base.payment.ListExternalPayoutReviewsRequest
+	8,  // 8: api.shared.trade.SharedTradeManagePlus.GetExternalPayoutDetail:input_type -> api.base.payment.ExternalPayoutRef
+	9,  // 9: api.shared.trade.SharedTradeManagePlus.PreparePayoutEvidence:input_type -> api.base.payment.PayoutFileRequest
+	10, // 10: api.shared.trade.SharedTradeManagePlus.PreviewPayoutEvidence:input_type -> api.base.payment.PayoutPreviewRequest
+	11, // 11: api.shared.trade.SharedTradeManagePlus.SubmitPayoutEvidence:input_type -> api.base.payment.SubmitPayoutEvidenceRequest
+	12, // 12: api.shared.trade.SharedTradeManagePlus.ReviewPayoutEvidence:input_type -> api.base.payment.ReviewPayoutEvidenceRequest
 	13, // 13: api.shared.trade.SharedTradeManagePlus.ListFinancialFacts:input_type -> api.shared.trade.ListFinancialFactsRequest
 	14, // 14: api.shared.trade.SharedTradeManagePlus.PreviewInvoice:input_type -> api.shared.trade.PreviewInvoiceRequest
 	15, // 15: api.shared.trade.SharedTradeManagePlus.HoldInvoice:input_type -> api.shared.trade.InvoiceCommand
@@ -314,17 +314,17 @@ var file_shared_trade_v1_plus_service_proto_depIdxs = []int32{
 	46, // 89: api.shared.trade.SharedTradeManagePlus.ApproveSubscriptionException:input_type -> api.shared.trade.ReviewAfterSaleRequest
 	59, // 90: api.shared.trade.SharedTradeManagePlus.GetShopRefundOwner:output_type -> api.shared.trade.ShopRefundOwnerView
 	59, // 91: api.shared.trade.SharedTradeManagePlus.SetShopRefundOwner:output_type -> api.shared.trade.ShopRefundOwnerView
-	60, // 92: api.shared.trade.SharedTradeManagePlus.ListTradePayments:output_type -> api.shared.payment.TradePaymentsPage
-	61, // 93: api.shared.trade.SharedTradeManagePlus.ListTradeRefunds:output_type -> api.shared.payment.TradeRefundsPage
-	62, // 94: api.shared.trade.SharedTradeManagePlus.ReviewTradeRefund:output_type -> api.shared.payment.TradeRefundDetail
-	63, // 95: api.shared.trade.SharedTradeManagePlus.ListTradeDifferences:output_type -> api.shared.payment.TradeDifferencesPage
-	64, // 96: api.shared.trade.SharedTradeManagePlus.ReviewTradeDifference:output_type -> api.shared.payment.TradeDifferenceView
-	65, // 97: api.shared.trade.SharedTradeManagePlus.ListExternalPayoutReviews:output_type -> api.shared.payment.ExternalPayoutReviewsPage
-	66, // 98: api.shared.trade.SharedTradeManagePlus.GetExternalPayoutDetail:output_type -> api.shared.payment.ExternalPayoutDetail
-	67, // 99: api.shared.trade.SharedTradeManagePlus.PreparePayoutEvidence:output_type -> api.shared.payment.PayoutUpload
-	68, // 100: api.shared.trade.SharedTradeManagePlus.PreviewPayoutEvidence:output_type -> api.shared.payment.PayoutPreview
-	66, // 101: api.shared.trade.SharedTradeManagePlus.SubmitPayoutEvidence:output_type -> api.shared.payment.ExternalPayoutDetail
-	66, // 102: api.shared.trade.SharedTradeManagePlus.ReviewPayoutEvidence:output_type -> api.shared.payment.ExternalPayoutDetail
+	60, // 92: api.shared.trade.SharedTradeManagePlus.ListTradePayments:output_type -> api.base.payment.TradePaymentsPage
+	61, // 93: api.shared.trade.SharedTradeManagePlus.ListTradeRefunds:output_type -> api.base.payment.TradeRefundsPage
+	62, // 94: api.shared.trade.SharedTradeManagePlus.ReviewTradeRefund:output_type -> api.base.payment.TradeRefundDetail
+	63, // 95: api.shared.trade.SharedTradeManagePlus.ListTradeDifferences:output_type -> api.base.payment.TradeDifferencesPage
+	64, // 96: api.shared.trade.SharedTradeManagePlus.ReviewTradeDifference:output_type -> api.base.payment.TradeDifferenceView
+	65, // 97: api.shared.trade.SharedTradeManagePlus.ListExternalPayoutReviews:output_type -> api.base.payment.ExternalPayoutReviewsPage
+	66, // 98: api.shared.trade.SharedTradeManagePlus.GetExternalPayoutDetail:output_type -> api.base.payment.ExternalPayoutDetail
+	67, // 99: api.shared.trade.SharedTradeManagePlus.PreparePayoutEvidence:output_type -> api.base.payment.PayoutUpload
+	68, // 100: api.shared.trade.SharedTradeManagePlus.PreviewPayoutEvidence:output_type -> api.base.payment.PayoutPreview
+	66, // 101: api.shared.trade.SharedTradeManagePlus.SubmitPayoutEvidence:output_type -> api.base.payment.ExternalPayoutDetail
+	66, // 102: api.shared.trade.SharedTradeManagePlus.ReviewPayoutEvidence:output_type -> api.base.payment.ExternalPayoutDetail
 	69, // 103: api.shared.trade.SharedTradeManagePlus.ListFinancialFacts:output_type -> api.shared.trade.FinancialFactsPage
 	70, // 104: api.shared.trade.SharedTradeManagePlus.PreviewInvoice:output_type -> api.shared.trade.InvoicePreview
 	71, // 105: api.shared.trade.SharedTradeManagePlus.HoldInvoice:output_type -> api.shared.trade.InvoiceReceipt

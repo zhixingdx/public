@@ -1,12 +1,12 @@
 syntax = "proto3";
 
-package api.shared.payment;
+package api.base.payment;
 
 import "buf/validate/validate.proto";
 
-option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
+option go_package = "github.com/zhixingdx/public/api/base/payment/v1;payment";
 option java_multiple_files = true;
-option java_package = "api.shared.payment";
+option java_package = "api.base.payment";
 
 // Payer 由受信来源按目标租户和已核验会话确定。member 是本站成员，staff 是租户员工，禁止平台通行证。
 message Payer {

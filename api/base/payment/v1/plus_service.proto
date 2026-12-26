@@ -1,27 +1,27 @@
 syntax = "proto3";
 
-package api.shared.payment;
+package api.base.payment;
 
 import "google/api/annotations.proto";
-import "shared/payment/v1/plus_message.proto";
+import "base/payment/v1/plus_message.proto";
 
-option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
+option go_package = "github.com/zhixingdx/public/api/base/payment/v1;payment";
 option java_multiple_files = true;
-option java_package = "api.shared.payment";
+option java_package = "api.base.payment";
 
-service SharedPaymentManagePlus {
+service BasePaymentManagePlus {
   // 平台核实支付机构解除关系后办结
   rpc ConfirmPartnerExit(PartnerExitConfirmation) returns (PartnerMerchant) {
-    option (google.api.http) = {post: "/api/shared/payment/manage/partner/exit" body: "*"};
+    option (google.api.http) = {post: "/api/base/payment/manage/partner/exit" body: "*"};
   }
 
   // 平台员工按租户查看已核准的特约商户
   rpc ListPartnerMerchants(PartnerTarget) returns (PartnerMerchants) {
-    option (google.api.http) = {post: "/api/shared/payment/manage/partner/list" body: "*"};
+    option (google.api.http) = {post: "/api/base/payment/manage/partner/list" body: "*"};
   }
   // 平台员工核准或停用特约商户
   rpc ApprovePartnerMerchant(PartnerApproval) returns (PartnerMerchant) {
-    option (google.api.http) = {post: "/api/shared/payment/manage/partner/approve" body: "*"};
+    option (google.api.http) = {post: "/api/base/payment/manage/partner/approve" body: "*"};
   }
   // [内网 gRPC] 授权交易服务提交经目录核验的销方收款用途
   rpc SubmitMerchantUse(MerchantUseSubmission) returns (MerchantUses);
@@ -29,7 +29,7 @@ service SharedPaymentManagePlus {
   rpc ListMerchantUses(MerchantUseQuery) returns (MerchantUses);
   // 平台核准、拒绝或撤销商户收款用途
   rpc ReviewMerchantUse(MerchantUseReview) returns (MerchantUseView) {
-    option (google.api.http) = {post: "/api/shared/payment/manage/merchant/use/review" body: "*"};
+    option (google.api.http) = {post: "/api/base/payment/manage/merchant/use/review" body: "*"};
   }
 
   // [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
@@ -49,7 +49,7 @@ service SharedPaymentManagePlus {
   // [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
   rpc InspectOrder(SupportQuery) returns (OrderView) {
     option (google.api.http) = {
-      post: "/api/shared/payment/manage/order/inspect"
+      post: "/api/base/payment/manage/order/inspect"
       body: "*"
     };
   }

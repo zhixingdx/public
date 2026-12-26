@@ -40,6 +40,8 @@ const (
 	ServiceBaseAnalysis Service = "base-analysis"
 	// ServiceBaseSubscription 基础-订阅与权益服务
 	ServiceBaseSubscription Service = "base-subscription"
+	// ServiceBasePayment 支付服务
+	ServiceBasePayment Service = "base-payment"
 	// ServiceBaseArtifact 基础-文件产物处理平台服务
 	ServiceBaseArtifact Service = "base-artifact"
 	// ServiceBaseOntology 基础-平台本体管理服务
@@ -73,8 +75,6 @@ const (
 	ServiceSharedCalendar Service = "shared-calendar"
 	// ServiceSharedReview 审核服务
 	ServiceSharedReview Service = "shared-review"
-	// ServiceSharedPayment 支付服务
-	ServiceSharedPayment Service = "shared-payment"
 	// ServiceSharedComment 通用评论服务
 	ServiceSharedComment Service = "shared-comment"
 	// ServiceSharedMember 租户成员服务
@@ -125,6 +125,7 @@ func ServiceValues() []string {
 		string(ServiceBaseKnowledge),
 		string(ServiceBaseAnalysis),
 		string(ServiceBaseSubscription),
+		string(ServiceBasePayment),
 		string(ServiceBaseArtifact),
 		string(ServiceBaseOntology),
 
@@ -142,7 +143,6 @@ func ServiceValues() []string {
 		string(ServiceSharedResource),
 		string(ServiceSharedCalendar),
 		string(ServiceSharedReview),
-		string(ServiceSharedPayment),
 		string(ServiceSharedComment),
 		string(ServiceSharedMember),
 
@@ -179,6 +179,7 @@ func ServiceLabels() map[string]string {
 		"base-knowledge":    "base-knowledge",
 		"base-analysis":     "base-analysis",
 		"base-subscription": "base-subscription",
+		"base-payment":      "base-payment",
 		"base-artifact":     "base-artifact",
 
 		"platform-base-iam":  "platform-base-iam",
@@ -195,7 +196,6 @@ func ServiceLabels() map[string]string {
 		"shared-resource":   "shared-resource",
 		"shared-calendar":   "shared-calendar",
 		"shared-review":     "shared-review",
-		"shared-payment":    "shared-payment",
 		"shared-comment":    "shared-comment",
 		"shared-member":     "shared-member",
 
@@ -231,6 +231,7 @@ var serviceLangMap = map[string]map[string]string{
 		"base-workflow":     "基础-工作流",
 		"base-audit":        "基础-审计",
 		"base-subscription": "基础-订阅",
+		"base-payment":      "支付服务",
 
 		"platform-base-iam":  "平台-基础-身份认证",
 		"platform-base-user": "平台-基础-用户",
@@ -246,7 +247,6 @@ var serviceLangMap = map[string]map[string]string{
 		"shared-resource":   "资源服务",
 		"shared-calendar":   "日程服务",
 		"shared-review":     "审核服务",
-		"shared-payment":    "支付服务",
 		"shared-comment":    "评论服务",
 		"shared-member":     "成员服务",
 
@@ -278,6 +278,7 @@ var serviceLangMap = map[string]map[string]string{
 		"base-workflow":     "базовое-рабочий-поток",
 		"base-audit":        "базовое-аудит",
 		"base-subscription": "базовое-подписка",
+		"base-payment":      "платежный-сервис",
 
 		"platform-base-iam":  "платформа-базовое-идентификация",
 		"platform-base-user": "платформа-базовое-пользователь",
@@ -293,7 +294,6 @@ var serviceLangMap = map[string]map[string]string{
 		"shared-resource":   "ресурс-сервис",
 		"shared-calendar":   "календарь-сервис",
 		"shared-review":     "проверка-сервис",
-		"shared-payment":    "платежный-сервис",
 		"shared-comment":    "сервис-комментариев",
 		"shared-member":     "сервис-участников",
 

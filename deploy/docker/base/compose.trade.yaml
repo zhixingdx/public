@@ -1,4 +1,4 @@
-# 联调交易时叠加，目录与支付 gRPC 要求双向 TLS。订阅商业链路另需显式开启。
+# 订阅购买另开独立监听器。普通交易与支付 gRPC 双向 TLS 由基础编排提供。
 configs:
   subscription-server:
     content: |
@@ -42,9 +42,3 @@ services:
       - {source: subscription-client, target: /etc/oipivot/catalog/zzz.commerce.yaml}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-catalog-tls:/subscription:ro
-  shared-payment:
-    environment:
-      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
-    volumes:
-      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/payment-server-tls:/trade-server:ro
-      - ./trade-server.yaml:/etc/oipivot/payment/zz.trade.yaml:ro

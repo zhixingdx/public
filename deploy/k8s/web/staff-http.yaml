@@ -138,6 +138,6 @@ shared-catalog-post:
     - subscription/draft/save
     - subscription/plan/list
     - uploadCredential
-shared-payment-post:
-  port: 12111
+base-payment-post:
+  port: 12023
   finance: [finance/confirmation/confirm, finance/confirmation/get]

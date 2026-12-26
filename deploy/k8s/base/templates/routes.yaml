@@ -7,6 +7,7 @@
 {{- $instances := deepCopy .Values.services }}
 {{- $_ := set $instances "platform-iam" .Values.platformIAM }}
 {{- range $service, $item := $instances }}
+{{- if eq $service "payment" }}{{ continue }}{{ end }}
 {{- range $role, $port := (index $catalog $service).ports }}
 {{- if ne $role "grpc" }}
 {{- $id := printf "%s-%s" (include "base.name" $service) $role }}
@@ -31,7 +32,8 @@
 {{- end }}{{- end }}{{- end }}
 {{- $site := include "base.platformRoutes" (dict "root" . "instances" $instances "catalog" $catalog) | fromJsonArray }}
 {{- $tenant := include "base.tenantRoutes" (dict "root" . "instances" $instances "catalog" $catalog) | fromJsonArray }}
-{{- range $rule := concat $site $tenant }}
+{{- $payment := include "base.paymentRoutes" (dict "root" . "item" $instances.payment "spec" $catalog.payment "roles" ((.Files.Get "payment-http.yaml" | fromYaml).payment)) | fromJsonArray }}
+{{- range $rule := concat $site $tenant $payment }}
 {{- $apply = append $apply $rule }}
 {{- $remove = append $remove (dict "id" $rule.id "resource" "routes" "enabled" false) }}
 {{- end }}

@@ -29,7 +29,7 @@ end
   {{- $tier := first $parts -}}
   {{- $service := index $parts 1 -}}
   {{- $method := upper (last $parts) -}}
-  {{- $listener := ternary "portal" "manage" (or (eq $tier "base") (eq $service "payment")) -}}
+  {{- $listener := ternary "portal" "manage" (eq $tier "base") -}}
   {{- $paths := $spec.paths | default list -}}
   {{- range $cap := list "seller" "finance" "passwordChange" "thirdPartyLogin" -}}
     {{- if get $s $cap }}{{ $paths = concat $paths (get $spec $cap | default list) }}{{ end -}}

@@ -134,15 +134,33 @@ subscriptionPurchase:
 
 两个工作负载都通过现有 `allowedIssuers` 核验 10011。按成员站密码登录的范围，额外的通行证绑定、私有媒体签名以及其他业务需独立配置相应上游和入站来源。该开关不会开放平台 IAM、通行证、订阅商业端口或授予应用层权限。使用独立部署的 Base 服务时，由其所属环境维护策略。
 
+## 支付
+
+`services.payment.enabled` 缺省关闭。启用 [base-payment](../../../backend/base/payment/README.md) 需要 MySQL 独立库、Redis、Temporal、审计、租户及平台和租户各自的 IAM。默认核验租户有效期，覆盖订阅服务的 `allowedIssuers` 时请保留 `base-payment`。商户另付需核验凭证原件时才启用 `services.static` 或配置 `shared.services.base-static`。
+
+```yaml
+services:
+  payment:
+    enabled: true
+    platformHost: platform.example.org
+    employeeHost: staff.example.org
+    callbackHost: payments.example.org
+```
+
+- 平台管理端 11023 固定使用平台 IAM 和租户 1000。租户管理台与员工工作台通过 12023 访问租户 IAM。分别允许与 `gateway.platformSiteHosts` 和 `gateway.tenantSiteHosts` 的对应站点同域，禁止与通用入口混用。通知及授权回跳使用第三个独立域名，外部入口均需 HTTPS。按[公开清单](payment-http.yaml)逐条放行。留空域名或设置 `services.payment.routes.manage`、`portal`、`callback` 中对应项为 false 可撤下入口。关闭网关托管时，自行维护相同的路径、签名请求头和授权回跳日志脱敏规则，并在运行时设置 `extra.callbackBaseURL`。
+- 在 `base-payment-runtime` 或 `services.payment.existingSecret` 中提供 `service.crt`、`service.key`、`ca.crt` 和 `config.yaml`。证书服务名为 `base-payment`，只信任对应项目的调用方证书。配置参考[部署示例](../../../backend/base/payment/configs/examples/zz-deployment.yaml.example)，凭据改用 `file:///run/base-secret/文件名`。需包含数据库连接、服务密钥、审计归属、商户凭据与按需授权的来源。保留 Chart 注入的入口、mTLS 和工作流设置。支付不叠加 `shared.config`，`services.payment.config` 只接受 `data.noCreateSchema` 布尔值，默认 true，启动前应已完成建表。
+- 支付的 10023 仅接受 mTLS。未启用电商时不向 Shared 放行。独立的直联业务需按[单一工作负载示例](../examples/payment-owner-ingress.yaml)登记来源并在运行时配置同一来源的租户、操作、付款人类型与渠道。启用电商后还需按实际调用配置 `shared-trade` 和 `shared-finance` 的授权，网络放行不授予业务权限。
+- 单独运行时使用基础服务的 Temporal 命名空间，可在 `services.payment.shared.temporalNamespace` 提前指定。开启 `commerce.enabled` 或 `subscriptionPurchase.enabled` 时支付与交易必须连接同一 Temporal 集群和命名空间。支付自动采用 `sharedNamespace`，不继承全局 `shared.temporalNamespace`。首次部署时就应确定工作流归属，并核对交易唤醒队列、类型和信号。
+
 ## 交易服务入站
 
-启用订阅购买或设置 `commerce.enabled: true` 时，Chart 按[服务清单](catalog.yaml)中的 `commerceClients` 追加以下 gRPC 来源，保留每个实例已有的 `extraIngress`。每条规则同时核对 `sharedNamespace`（缺省为 `<环境>-shared`）和来源 Pod 的 `app.kubernetes.io/name`。业务和平台 IAM 共用镜像与端口，来源分别约束。外置 Base 服务的入站规则由所属环境维护。
+启用订阅购买或设置 `commerce.enabled: true` 时，Chart 按[服务清单](catalog.yaml)中的 `commerceClients` 追加以下 gRPC 来源，保留允许自定义入站的实例已有的 `extraIngress`。每条规则同时核对 `sharedNamespace`（缺省为 `<环境>-shared`）和来源 Pod 的 `app.kubernetes.io/name`。业务和平台 IAM 共用镜像与端口，来源分别约束。外置 Base 服务的入站规则由所属环境维护。
 
 | 目标 | 来自 Shared 的工作负载 |
 | --- | --- |
-| base-audit 10012 | shared-catalog、shared-cart、shared-promotion、shared-inventory、shared-trade、shared-payment、shared-fulfillment |
-| base-tenant 10017、base-iam 10006 | shared-catalog、shared-cart、shared-promotion、shared-inventory、shared-trade、shared-payment、shared-fulfillment（工作台） |
-| platform-base-iam 10006 | shared-payment |
+| base-audit 10012 | shared-catalog、shared-cart、shared-promotion、shared-aftersale、shared-invoice、shared-finance、shared-inventory、shared-trade、shared-fulfillment |
+| base-tenant 10017、base-iam 10006 | shared-catalog、shared-cart、shared-promotion、shared-aftersale、shared-invoice、shared-finance、shared-inventory、shared-trade、shared-fulfillment（工作台） |
+| base-payment 10023 | shared-trade、shared-finance |
 
 单独打开 `commerce.enabled` 不启用 13011，不改变 10011 的 `allowedIssuers`。撤下订阅后保留普通交易时，Base 仍需设置该项。只需审计履约的独立部署可仅追加[履约审计规则](../examples/fulfillment-base-values.yaml)。上线前核对所有自定义规则，尤其检查平台 IAM 和业务 IAM，避免额外来源被其他策略放行。迁移顺序见[交易入站策略](../shared/README.md#交易入站策略)。
 

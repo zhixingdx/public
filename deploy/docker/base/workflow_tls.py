@@ -61,16 +61,31 @@ def prepare_project_ai_tls(root):
     }, "Project AI")
 
 
-def prepare_trade_tls(root):
+def prepare_payment_tls(root, *, finance=False):
+    """支付独立签发服务端身份。交易接入后只追加双方的公开信任根。"""
+    directory = root / "commerce-tls"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    prepare_identities(directory, {
+        "payment-server-tls": ("base-payment", "DNS:base-payment", "serverAuth"),
+    }, "Payment")
+    trade = directory / "trade-client-tls"
+    trade_ca = b""
+    if trade.exists():
+        trade_ca = (trade / "ca.pem").read_bytes()
+        servers = trade_ca + (directory / "payment-server-tls/ca.pem").read_bytes()
+        _write_public_ca(directory, trade / "servers.pem", servers)
+    prepare_finance_client(directory, "payment", finance, additional_ca=trade_ca)
+
+
+def prepare_trade_tls(root, *, finance=False):
     """与审批分开签发本地电商开发证书，不向容器暴露签发私钥。"""
     directory = root / "commerce-tls"
     directory.mkdir(mode=0o700, exist_ok=True)
     prepare_identities(directory, {
         "catalog-server-tls": ("shared-catalog", "DNS:shared-catalog", "serverAuth"),
-        "payment-server-tls": ("shared-payment", "DNS:shared-payment", "serverAuth"),
         "trade-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
     }, "Trade")
-    prepare_finance_client(directory, "payment", False)
+    prepare_payment_tls(root, finance=finance)
 
 
 def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=None, invoice=None, finance=None):
@@ -99,23 +114,26 @@ def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=Non
     _add_workload_trust(directory, directory / "catalog-server-tls", clients, "catalog-ca.pem")
 
 
-def _add_workload_trust(directory, server, clients, server_ca_file):
+def _add_workload_trust(directory, server, clients, server_ca_file, *, additional_ca=b""):
     """只交换公开信任根，按调用方清单一次生成服务端信任文件。"""
     server_ca = (server / "ca.pem").read_bytes()
-    bundle = server_ca + b"".join((client / "ca.pem").read_bytes() for client in clients)
-    files = [(client / server_ca_file, server_ca) for client in clients]
-    files.append((server / "clients.pem", bundle))
-    for path, data in files:
-        if path.exists() and path.read_bytes() == data:
-            continue
-        with tempfile.TemporaryDirectory(dir=directory) as staging:
-            tmp = Path(staging) / path.name
-            tmp.write_bytes(data)
-            tmp.chmod(0o444)
-            tmp.replace(path)
+    bundle = server_ca + additional_ca + b"".join((client / "ca.pem").read_bytes() for client in clients)
+    for client in clients:
+        _write_public_ca(directory, client / server_ca_file, server_ca)
+    _write_public_ca(directory, server / "clients.pem", bundle)
 
 
-def prepare_finance_client(directory, name, enabled):
+def _write_public_ca(directory, path, data):
+    if path.exists() and path.read_bytes() == data:
+        return
+    with tempfile.TemporaryDirectory(dir=directory) as staging:
+        tmp = Path(staging) / path.name
+        tmp.write_bytes(data)
+        tmp.chmod(0o444)
+        tmp.replace(path)
+
+
+def prepare_finance_client(directory, name, enabled, *, additional_ca=b""):
     """财务取数使用独立身份，只与指定来源交换信任根。"""
     client = directory / f"{name}-finance-tls"
     peers = []
@@ -124,7 +142,7 @@ def prepare_finance_client(directory, name, enabled):
             client.name: ("shared-finance", "URI:spiffe://oipivot.local/service/shared-finance", "clientAuth"),
         }, "Finance " + name)
         peers.append(client)
-    _add_workload_trust(directory, directory / f"{name}-server-tls", peers, f"{name}-ca.pem")
+    _add_workload_trust(directory, directory / f"{name}-server-tls", peers, f"{name}-ca.pem", additional_ca=additional_ca)
 
 
 def prepare_invoice_server(root, *, finance=False):

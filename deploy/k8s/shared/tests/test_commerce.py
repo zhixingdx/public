@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 CHART = Path(__file__).resolve().parents[1]
-SERVICES = ("catalog", "payment", "trade", "fulfillment")
+SERVICES = ("catalog", "trade", "fulfillment")
 APP = "app.kubernetes.io/name"
 INSTANCE = "app.kubernetes.io/instance"
 NS = "kubernetes.io/metadata.name"
@@ -249,7 +249,7 @@ class CommerceChartTest(unittest.TestCase):
                 docs = objects(subscriptionPurchase={"enabled": purchase}, commerce={"enabled": commerce})
                 self.assertEqual({name for kind, name in docs if kind == "NetworkPolicy"},
                                  {f"shared-{name}-commerce-ingress" for name in SERVICES})
-                for name, grpc in [("catalog", 10116), ("payment", 10111), ("trade", 10117), ("fulfillment", 10118)]:
+                for name, grpc in [("catalog", 10116), ("trade", 10117), ("fulfillment", 10118)]:
                     policy = docs["NetworkPolicy", f"shared-{name}-commerce-ingress"]["spec"]
                     pod = docs["Deployment", "shared-" + name]["spec"]["template"]
                     self.assertEqual(policy["podSelector"], {"matchLabels": pod["metadata"]["labels"]})
@@ -269,19 +269,18 @@ class CommerceChartTest(unittest.TestCase):
                         rules[-1]["from"].append({"podSelector": {"matchLabels": {APP: "shared-fulfillment", INSTANCE: "shop"}}})
                     self.assertEqual(policy["ingress"], rules)
                     cfg = config(docs, name)
-                    self.assertEqual("base-subscription-commerce" in cfg["services"], purchase and name != "payment")
+                    self.assertEqual("base-subscription-commerce" in cfg["services"], purchase)
                     self.assertEqual("base-subscription" in cfg["services"], name != "fulfillment")
-                    if purchase and name != "payment":
+                    if purchase:
                         self.assertEqual(cfg["services"]["base-subscription-commerce"],
                                          "base-subscription.core.svc.cluster.example:13011")
-                payment = config(docs, "payment")
-                self.assertNotIn("shared-catalog", payment["services"])
-                self.assertNotIn("commerceTLS", payment.get("extra", {}))
+                self.assertFalse(any(name.endswith("-payment") for _, name in docs))
                 trade = config(docs, "trade")
+                self.assertEqual(trade["services"]["base-payment"], "base-payment.core.svc.cluster.example:10023")
                 self.assertEqual(trade["services"]["shared-fulfillment"],
                                  "shared-fulfillment.sandbox-shared.svc.cluster.example:10118")
                 self.assertEqual(trade["extra"]["commerceTLS"]["serverNames"],
-                                 {"shared-payment": "shared-payment", "shared-catalog": "shared-catalog"})
+                                 {"base-payment": "base-payment", "shared-catalog": "shared-catalog"})
                 self.assertEqual(trade["extra"]["fulfillmentTLS"], {
                     "caFile": "/run/service-secret/fulfillment-ca.crt",
                     "certFile": "/run/service-secret/fulfillment-client.crt",
@@ -431,12 +430,21 @@ class CommerceChartTest(unittest.TestCase):
         self.assertIn(("NetworkPolicy", "shared-catalog-commerce-ingress"), docs)
         self.assertIn("grpc", config(docs, "catalog")["server"])
         self.assertIn("shared-catalog", config(docs, "fulfillment")["services"])
-        docs = objects(["catalog", "trade", "payment"], commerce=None)
+        docs = objects(["catalog", "trade"], commerce=None)
         self.assertFalse(any(kind == "NetworkPolicy" for kind, _ in docs))
         self.assertNotIn("grpc", config(docs, "catalog")["server"])
-        self.assertNotIn("shared-catalog", config(docs, "payment")["services"])
-        self.assertNotIn("commerceTLS", config(docs, "payment").get("extra", {}))
         self.assertNotIn("fulfillmentTLS", config(docs, "trade").get("extra", {}))
+
+    def test_trade_payment_boundary(self):
+        for override, message in [
+            ({"workflow": {"namespace": "other"}}, "workflow.namespace"),
+            ({"services": {"base-payment": ""}}, "base-payment"),
+        ]:
+            services = {name: {"enabled": True, "image": "example:test"} for name in SERVICES}
+            services["trade"]["config"] = override
+            result = render(services=services, commerce={"enabled": True})
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
 
     def test_finance_reader_secret_does_not_enter_config_map(self):
         result = render(services={
@@ -450,7 +458,6 @@ class CommerceChartTest(unittest.TestCase):
     def test_manual_grpc_grants_only_add_one_peer_and_port(self):
         examples = CHART.parent / "examples"
         for target, filename, namespace, release, caller in (
-            ("payment", "payment-owner-ingress.yaml", "dev-business", "sales", "business-sales"),
             ("fulfillment", "fulfillment-external-trade-ingress.yaml", "dev-shared", "checkout", "shared-trade"),
             ("fulfillment", "fulfillment-finance-ingress.yaml", "dev-shared", "books", "shared-finance"),
         ):
@@ -489,7 +496,7 @@ class CommerceChartTest(unittest.TestCase):
         result = render(services=svc, commerce={"enabled": True})
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("fulfillmentTLS", result.stderr)
-        result = render(["catalog", "payment", "trade"], commerce={"enabled": True})
+        result = render(["catalog", "trade"], commerce={"enabled": True})
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("shared-fulfillment", result.stderr)
         result = render(commerce={"enabled": "false"})

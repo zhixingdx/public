@@ -25,12 +25,12 @@ class LocalDevTest(unittest.TestCase):
         svcs, projs = local_dev.select_apply_targets(many, "", "", allow_all=True)
         self.assertEqual(len(svcs), 6)
         self.assertEqual(projs, ["tenant-web"])
-        svcs, projs = local_dev.select_apply_targets(many, "shared-payment,base-iam", "none" if False else "")
-        self.assertEqual(svcs, ["shared-payment", "base-iam"])
+        svcs, projs = local_dev.select_apply_targets(many, "base-payment,base-iam", "none" if False else "")
+        self.assertEqual(svcs, ["base-payment", "base-iam"])
 
     def test_override_yaml_locks_local_image_and_readonly_dist(self):
-        svc_yaml = local_dev.service_override_yaml("shared-payment", "local/shared-payment:dev")
-        self.assertIn("image: local/shared-payment:dev", svc_yaml)
+        svc_yaml = local_dev.service_override_yaml("base-payment", "local/base-payment:dev")
+        self.assertIn("image: local/base-payment:dev", svc_yaml)
         self.assertIn("pull_policy: never", svc_yaml)
         host_yaml = local_dev.host_override_yaml("tenant-web", Path("/tmp/oip dist"))
         self.assertIn('"/tmp/oip dist:/usr/share/nginx/html:ro"', host_yaml)
@@ -60,9 +60,9 @@ class LocalDevTest(unittest.TestCase):
     def test_collect_status_rows_skips_unstarted_mass_images(self):
         many = {"images": [f"base-s{i}" for i in range(10)], "projects": []}
         self.assertEqual(local_dev.collect_status_rows(many, {}), [])
-        few = {"images": ["shared-payment"], "projects": ["tenant-web"]}
+        few = {"images": ["base-payment"], "projects": ["tenant-web"]}
         rows = local_dev.collect_status_rows(few, {})
-        self.assertEqual([r["target"] for r in rows], ["shared-payment", "tenant-web"])
+        self.assertEqual([r["target"] for r in rows], ["base-payment", "tenant-web"])
 
 
 if __name__ == "__main__":

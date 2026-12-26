@@ -113,7 +113,7 @@ class StaffSiteTest(unittest.TestCase):
             })
             routes = paths(plans(site)[0])
             self.assertEqual("/api/shared/trade/manage/subscription/seller/preview" in routes, seller)
-            self.assertEqual("/api/shared/payment/portal/finance/confirmation/confirm" in routes, finance)
+            self.assertEqual("/api/base/payment/portal/finance/confirmation/confirm" in routes, finance)
         env = json.loads(objects(STAFF, nginx={"image": "example:test"})["web-acme-nginx"]["data"]["env.json"])
         self.assertEqual(env["extensions"], {"staffSeller": False, "staffFinance": False, "tenantValidity": "local"})
         for invalid in ({"staffSeller": True}, {"staffFinance": "true"}, "enabled"):
@@ -231,7 +231,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(paths(finance) - paths(buyer), {catalog + "shop/scope/list"} | {
             trade + "finance/" + p for p in ("payments/list", "refunds/list", "refunds/review")
         } | {
-            "/api/shared/payment/portal/finance/confirmation/" + p for p in ("confirm", "get")
+            "/api/base/payment/portal/finance/confirmation/" + p for p in ("confirm", "get")
         })
         self.assertEqual(paths(full) - (paths(seller) | paths(finance)), {"/api/base/iam/portal/password/change"})
 

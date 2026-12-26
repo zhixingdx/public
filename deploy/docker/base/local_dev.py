@@ -6,8 +6,8 @@
 
 用法（仓库根）：
   make local-status [FORMAT=markdown] [TARGET=origin/dev]
-  make local-apply  [SERVICES=shared-payment] [PROJECTS=tenant-web] [DRY_RUN=1] [ALL=1]
-  make local-restore [SERVICES=shared-payment] [PROJECTS=tenant-web] [DRY_RUN=1]
+  make local-apply  [SERVICES=base-payment] [PROJECTS=tenant-web] [DRY_RUN=1] [ALL=1]
+  make local-restore [SERVICES=base-payment] [PROJECTS=tenant-web] [DRY_RUN=1]
   make local-seed   [CLEAN=1] [DRY_RUN=1]
 """
 import argparse
