@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package api.shared.invoice;
+
+option go_package = "github.com/zhixingdx/public/api/shared/invoice/v1;invoice";
+option java_multiple_files = true;
+option java_package = "api.shared.invoice";
+
+import "google/api/annotations.proto";
+import "shared/invoice/v1/plus_message.proto";
+
+service SharedInvoicePortalPlus {
+  rpc PreviewMyInvoice(PreviewRequest) returns (Eligibility) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/preview" body: "*"};
+  }
+  rpc SaveTitleMyInvoice(TitleChange) returns (ProfileView) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/saveTitle" body: "*"};
+  }
+  rpc ListTitlesMyInvoice(ProfileQuery) returns (ProfilePage) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/listTitles" body: "*"};
+  }
+  rpc ApplyMyInvoice(Application) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/apply" body: "*"};
+  }
+  rpc GetMyInvoice(FilingKey) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/get" body: "*"};
+  }
+  rpc ListMyInvoice(FilingFilter) returns (FilingPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/list" body: "*"};
+  }
+  rpc WithdrawMyInvoice(Change) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/withdraw" body: "*"};
+  }
+}

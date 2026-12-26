@@ -1,0 +1,211 @@
+syntax = "proto3";
+
+package api.shared.invoice;
+
+option go_package = "github.com/zhixingdx/public/api/shared/invoice/v1;invoice";
+option java_multiple_files = true;
+option java_package = "api.shared.invoice";
+
+import "buf/validate/validate.proto";
+
+// 本人及单位购方只可凭原单办理。付款账号和员工身份均由系统核验。
+message OrderRef {
+  string sellerTenantID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string orderID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  bool subscription = 3;
+}
+message PreviewRequest {
+  OrderRef source = 1 [(buf.validate.field).required = true];
+}
+message Portion {
+  int32 first = 1;
+  int32 last = 2;
+  int64 agreed = 3;
+  int64 reduction = 4;
+  bool delivered = 5;
+  string blocked = 6;
+  int64 held = 7;
+  int64 invoiced = 8;
+  int64 available = 9;
+}
+message SaleLine {
+  string lineID = 1;
+  string label = 2;
+  string unit = 3;
+  string kind = 4;
+  bool whole = 5;
+  int32 quantity = 6;
+  repeated Portion portions = 7;
+  string taxCategory = 8;
+}
+message Eligibility {
+  OrderRef source = 1;
+  string sellerName = 2;
+  string shopID = 3;
+  int64 orderRevision = 4;
+  int64 workRevision = 5;
+  repeated SaleLine lines = 6;
+  string sellerPartyID = 7;
+  string sellerBindingID = 8;
+  string buyerType = 9;
+  string buyerTenantID = 10;
+}
+// 抬头的税号只提供给本人或经核权的财务办理入口。税号不能作为跨店查询条件。
+message Title {
+  string kind = 1 [(buf.validate.field).string = {max_bytes:16}];
+  string name = 2 [(buf.validate.field).string = {max_bytes:240}];
+  string taxID = 3 [(buf.validate.field).string = {max_bytes:32}];
+}
+message TitleChange {
+  OrderRef source = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  string profileID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int64 revision = 4 [(buf.validate.field).int64.gte = 0];
+  Title title = 5;
+  bool disable = 6;
+  string verification = 7 [(buf.validate.field).string = {max_bytes:320}];
+}
+message Issuer {
+  string shopID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string sellerPartyID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string sellerBindingID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+}
+message TaxSettings {
+  string name = 1 [(buf.validate.field).string = {max_bytes:240}];
+  string taxID = 2 [(buf.validate.field).string = {max_bytes:32}];
+  bool allowSpecial = 3;
+  int64 partyRevision = 4 [(buf.validate.field).int64.gte = 0];
+  string category = 5 [(buf.validate.field).string = {max_bytes:128}];
+  string taxCode = 6 [(buf.validate.field).string = {max_bytes:32}];
+  string label = 7 [(buf.validate.field).string = {max_bytes:240}];
+  string treatment = 8 [(buf.validate.field).string = {max_bytes:32}];
+  int32 rateBps = 9 [(buf.validate.field).int32 = {gte:0,lte:10000}];
+  int64 validFrom = 10 [(buf.validate.field).int64.gte = 0];
+  int64 validUntil = 11 [(buf.validate.field).int64.gte = 0];
+}
+message TaxChange {
+  Issuer issuer = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  string profileID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int64 revision = 4 [(buf.validate.field).int64.gte = 0];
+  TaxSettings settings = 5;
+  bool disable = 6;
+  string verification = 7 [(buf.validate.field).string = {max_bytes:320}];
+}
+message ProfileQuery {
+  OrderRef source = 1;
+  Issuer issuer = 2;
+  string before = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int32 limit = 4 [(buf.validate.field).int32 = {gte:1,lte:50}];
+}
+message ProfileView {
+  string profileID = 1;
+  int64 revision = 2;
+  string category = 3;
+  bool active = 4;
+  Title title = 5;
+  TaxSettings settings = 6;
+  bool verified = 7;
+  Grant grant = 8;
+}
+message ProfilePage {
+  repeated ProfileView data = 1;
+  string next = 2;
+}
+message ScopeQuery {
+  string shopID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes:1024}];
+}
+message Store {
+  Issuer issuer = 1;
+  string shopName = 2;
+  string sellerName = 3;
+  int64 partyRevision = 4;
+  bool historical = 5;
+  bool active = 6;
+}
+message ScopePage {
+  repeated Store data = 1;
+  string next = 2;
+}
+message Selection {
+  string lineID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  int32 first = 2 [(buf.validate.field).int32 = {gte:1,lte:999}];
+  int32 last = 3 [(buf.validate.field).int32 = {gte:1,lte:999}];
+  // 顾客按整件、整次选择，只有财务凭已开证明补登记才可指定外部单件金额。
+  int64 recorded = 4 [(buf.validate.field).int64.gte = 0];
+}
+message Application {
+  OrderRef source = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  int64 orderRevision = 3 [(buf.validate.field).int64.gte = 1];
+  int64 workRevision = 4 [(buf.validate.field).int64.gte = 0];
+  string ticketType = 5 [(buf.validate.field).string = {max_bytes:16}];
+  string path = 6 [(buf.validate.field).string = {max_bytes:16}];
+  repeated Selection selections = 7 [(buf.validate.field).repeated = {min_items:1,max_items:500}];
+  string profileID = 8 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int64 profileRevision = 9 [(buf.validate.field).int64.gte = 0];
+  Title title = 10;
+  string verification = 11 [(buf.validate.field).string = {max_bytes:320}];
+  int64 expectedTotal = 12 [(buf.validate.field).int64.gte = 1];
+}
+message FilingKey {
+  OrderRef source = 1 [(buf.validate.field).required = true];
+  string filingID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+}
+message Change {
+  FilingKey key = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  int64 revision = 3 [(buf.validate.field).int64.gte = 1];
+  string reason = 4 [(buf.validate.field).string = {max_bytes:480}];
+}
+message FilingFilter {
+  OrderRef source = 1;
+  Issuer issuer = 2;
+  bool subscription = 3;
+  string before = 4 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int32 limit = 5 [(buf.validate.field).int32 = {gte:1,lte:50}];
+}
+message FilingView {
+  FilingKey key = 1;
+  string status = 2;
+  int64 amount = 3;
+  int64 openedAt = 4;
+  int64 revision = 5;
+  string ticketType = 6;
+  string path = 7;
+  bool needsCheck = 9;
+  string shopID = 8;
+}
+message Selected {
+  Selection range = 1;
+  string label = 2;
+  int64 amount = 3;
+  string unit = 4;
+  string taxCategory = 5;
+}
+message FilingDetail {
+  FilingView summary = 1;
+  Title title = 2;
+  repeated Selected lines = 3;
+  string sellerName = 4;
+  string reason = 5;
+  Issuer issuer = 6;
+}
+message FilingPage {
+  repeated FilingView data = 1;
+  string next = 2;
+}
+
+message Grant {
+  string staffID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  repeated string roles = 2 [(buf.validate.field).repeated = {max_items:7, unique:true,items:{string:{in:["read","issue","review","adjust","file","deliver","reconcile"]}}}];
+}
+message GrantChange {
+  Issuer issuer = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  string profileID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int64 revision = 4 [(buf.validate.field).int64.gte = 0];
+  Grant grant = 5 [(buf.validate.field).required = true];
+  bool disable = 6;
+}

@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package api.shared.invoice;
+
+option go_package = "github.com/zhixingdx/public/api/shared/invoice/v1;invoice";
+option java_multiple_files = true;
+option java_package = "api.shared.invoice";
+
+import "google/api/annotations.proto";
+import "shared/invoice/v1/plus_message.proto";
+
+service SharedInvoiceManagePlus {
+  rpc PreviewPurchaseInvoice(PreviewRequest) returns (Eligibility) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/preview" body: "*"};
+  }
+  rpc PreviewSalesInvoice(PreviewRequest) returns (Eligibility) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/preview" body: "*"};
+  }
+  rpc SaveTitlePurchaseInvoice(TitleChange) returns (ProfileView) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/saveTitle" body: "*"};
+  }
+  rpc ListTitlesPurchaseInvoice(ProfileQuery) returns (ProfilePage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/listTitles" body: "*"};
+  }
+  rpc SaveTaxSalesInvoice(TaxChange) returns (ProfileView) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/saveTax" body: "*"};
+  }
+  rpc ListTaxSalesInvoice(ProfileQuery) returns (ProfilePage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/listTax" body: "*"};
+  }
+  rpc ListIssuersSalesInvoice(ScopeQuery) returns (ScopePage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/listIssuers" body: "*"};
+  }
+  rpc ApplyPurchaseInvoice(Application) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/apply" body: "*"};
+  }
+  rpc InitiateSalesInvoice(Application) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/initiate" body: "*"};
+  }
+  rpc GetPurchaseInvoice(FilingKey) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/get" body: "*"};
+  }
+  rpc GetSalesInvoice(FilingKey) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/get" body: "*"};
+  }
+  rpc ListPurchaseInvoice(FilingFilter) returns (FilingPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/list" body: "*"};
+  }
+  rpc ListSalesInvoice(FilingFilter) returns (FilingPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/list" body: "*"};
+  }
+  rpc WithdrawPurchaseInvoice(Change) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/withdraw" body: "*"};
+  }
+  rpc RejectSalesInvoice(Change) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/reject" body: "*"};
+  }
+  rpc CheckSalesInvoice(Change) returns (FilingDetail) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/check" body: "*"};
+  }
+  rpc SaveGrantSalesInvoice(GrantChange) returns (ProfileView) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/saveGrant" body: "*"};
+  }
+  rpc ListGrantsSalesInvoice(ProfileQuery) returns (ProfilePage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/listGrants" body: "*"};
+  }
+}
