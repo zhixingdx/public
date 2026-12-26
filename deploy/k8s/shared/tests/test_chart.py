@@ -394,7 +394,13 @@ class SharedChartTest(unittest.TestCase):
                 policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
                 assigned = re.findall(r"'/api\.shared\.trade\.SharedTradeManagePlus/(\w+)'", policies)
                 internal = re.findall(r"rpc (\w+)\([^)]+\)\s+returns\s+\([^)]+\)\s*;", proto)
-                self.assertCountEqual(internal, ["PreviewReturn", "ResolveReturnScope", "HoldReturn", "ReleaseReturn", "GetReturnProgress","AuthorizeReverse","ApproveReturn"])
+                self.assertCountEqual(internal, [
+                    "PreviewReturn", "ResolveReturnScope", "HoldReturn", "ReleaseReturn",
+                    "GetReturnProgress", "AuthorizeReverse", "ApproveReturn",
+                    "PreviewInvoice", "HoldInvoice", "GetInvoiceHold", "BeginInvoiceIssue",
+                    "CommitInvoice", "ReleaseInvoice", "ListInvoiceAdjustments",
+                    "BeginInvoiceAdjustment", "AcknowledgeInvoiceAdjustment",
+                ])
                 self.assertFalse(set(internal).intersection(assigned))
                 self.assertCountEqual(assigned + internal, re.findall(r"rpc (\w+)\(", proto))
                 files = ["tenant-web/nginx.conf.template", "tenant-web/site.local.conf"]

@@ -1110,3 +1110,94 @@ message InvoicePreview {
   int64 checkedAt = 15;
   string workID = 16;
 }
+
+// 一件按原订单件序定位，同一段内每件分配金额一致。蓝红核销还应给出外部票行的内部序号。
+message InvoiceSlice {
+  string lineID = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  int32 first = 2 [(buf.validate.field).int32 = {gte:1,lte:999}];
+  int32 last = 3 [(buf.validate.field).int32 = {gte:1,lte:999}];
+  int64 amount = 4 [(buf.validate.field).int64 = {gte:0,lte:100000000000}];
+  int32 blueLine = 5 [(buf.validate.field).int32 = {gte:0,lte:100000}];
+}
+
+// 一次命令只对应一张原单。applicationID 在占用前由发票服务分配，之后的办理号和调整号分别防重。
+// buyerRef、documentRef、proof 是不可逆的内部依据摘要，不接受明文购方资料、税号、发票号码或文件地址。
+message InvoiceCommand {
+  InvoiceOrigin origin = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  string applicationID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  int64 orderRevision = 4 [(buf.validate.field).int64.gte = 0];
+  int64 workRevision = 5 [(buf.validate.field).int64.gte = 0];
+  int64 expectedRevision = 6 [(buf.validate.field).int64.gte = 0];
+  string kind = 7 [(buf.validate.field).string = {min_bytes:1,max_bytes:24}];
+  string buyerRef = 8 [(buf.validate.field).string = {pattern:"^([a-f0-9]{64})?$"}];
+  string proof = 9 [(buf.validate.field).string = {pattern:"^([a-f0-9]{64})?$"}];
+  string issueID = 10 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  string documentRef = 11 [(buf.validate.field).string = {pattern:"^([a-f0-9]{64})?$"}];
+  string originalRef = 12 [(buf.validate.field).string = {pattern:"^([a-f0-9]{64})?$"}];
+  string adjustmentID = 13 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,15}$"}];
+  repeated InvoiceSlice slices = 14 [(buf.validate.field).repeated = {max_items: 500}];
+}
+
+message InvoiceLookup {
+  InvoiceOrigin origin = 1 [(buf.validate.field).required = true];
+  string applicationID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string commandID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{0,64}$"}];
+}
+
+message InvoiceBalance {
+  string lineID = 1;
+  int32 first = 2;
+  int32 last = 3;
+  // 以下金额按单件计。issuing 是 held 的子集，redPending 是 invoiced 的子集。
+  int64 held = 4;
+  int64 issuing = 5;
+  int64 invoiced = 6;
+  int64 redPending = 7;
+  string issueID = 8;
+}
+
+message InvoiceReceipt {
+  string orderID = 1;
+  string applicationID = 2;
+  int64 revision = 3;
+  string status = 4;
+  repeated InvoiceBalance balances = 5;
+  // 重试命中回执时仍回传当前状态，办理授权只在对应票次仍在途时有效。
+  string receiptID = 6;
+  int64 recordedAt = 7;
+}
+
+message InvoiceChangesRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {pattern:"^[a-z][a-z0-9-]{1,30}$"}];
+  string sellerTenantID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  int64 after = 4 [(buf.validate.field).int64.gte = 0];
+  int64 upper = 5 [(buf.validate.field).int64.gte = 0];
+  int32 limit = 6 [(buf.validate.field).int32 = {gte:1,lte:100}];
+}
+
+// 事件与原始决定一起提交。退款、补偿在没有发票时也生成依据。
+message InvoiceChange {
+  int64 sequence = 1;
+  string changeID = 2;
+  string shopID = 3;
+  string sellerPartyID = 4;
+  string sellerBindingID = 5;
+  string orderID = 6;
+  int64 orderRevision = 7;
+  int64 recordedAt = 8;
+  string kind = 9;
+  string sourceID = 10;
+  repeated InvoiceSlice slices = 11;
+  string applicationID = 12;
+  string documentRef = 13;
+  string originalRef = 14;
+  string adjustmentID = 15;
+  bool subscription = 16;
+}
+message InvoiceChanges {
+  int64 upper = 1;
+  int64 next = 2;
+  repeated InvoiceChange changes = 3;
+}

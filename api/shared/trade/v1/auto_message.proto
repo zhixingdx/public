@@ -197,6 +197,41 @@ message MultiFulfillmentCommandRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message InvoiceEntryDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message InvoiceEntryMultiReply {
+  repeated InvoiceEntryDetailReply data = 1;
+}
+
+message InvoiceEntryListReply {
+  // 数据
+  repeated InvoiceEntryDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneInvoiceEntryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiInvoiceEntryRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message IssueDetailReply {
   // ID
   string id = 1;
@@ -580,6 +615,43 @@ message OneShopGateRequest {
 }
 
 message MultiShopGateRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message TradeSequenceDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message TradeSequenceMultiReply {
+  repeated TradeSequenceDetailReply data = 1;
+}
+
+message TradeSequenceListReply {
+  // 数据
+  repeated TradeSequenceDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneTradeSequenceRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTradeSequenceRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

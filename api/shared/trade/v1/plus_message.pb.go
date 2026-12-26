@@ -9521,6 +9521,796 @@ func (x *InvoicePreview) GetWorkID() string {
 	return ""
 }
 
+// 一件按原订单件序定位，同一段内每件分配金额一致。蓝红核销还应给出外部票行的内部序号。
+type InvoiceSlice struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LineID        string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	First         int32                  `protobuf:"varint,2,opt,name=first,proto3" json:"first,omitempty"`
+	Last          int32                  `protobuf:"varint,3,opt,name=last,proto3" json:"last,omitempty"`
+	Amount        int64                  `protobuf:"varint,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	BlueLine      int32                  `protobuf:"varint,5,opt,name=blueLine,proto3" json:"blueLine,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceSlice) Reset() {
+	*x = InvoiceSlice{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceSlice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceSlice) ProtoMessage() {}
+
+func (x *InvoiceSlice) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceSlice.ProtoReflect.Descriptor instead.
+func (*InvoiceSlice) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *InvoiceSlice) GetLineID() string {
+	if x != nil {
+		return x.LineID
+	}
+	return ""
+}
+
+func (x *InvoiceSlice) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *InvoiceSlice) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *InvoiceSlice) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *InvoiceSlice) GetBlueLine() int32 {
+	if x != nil {
+		return x.BlueLine
+	}
+	return 0
+}
+
+// 一次命令只对应一张原单。applicationID 在占用前由发票服务分配，之后的办理号和调整号分别防重。
+// buyerRef、documentRef、proof 是不可逆的内部依据摘要，不接受明文购方资料、税号、发票号码或文件地址。
+type InvoiceCommand struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Origin           *InvoiceOrigin         `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ApplicationID    string                 `protobuf:"bytes,3,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	OrderRevision    int64                  `protobuf:"varint,4,opt,name=orderRevision,proto3" json:"orderRevision,omitempty"`
+	WorkRevision     int64                  `protobuf:"varint,5,opt,name=workRevision,proto3" json:"workRevision,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,6,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Kind             string                 `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`
+	BuyerRef         string                 `protobuf:"bytes,8,opt,name=buyerRef,proto3" json:"buyerRef,omitempty"`
+	Proof            string                 `protobuf:"bytes,9,opt,name=proof,proto3" json:"proof,omitempty"`
+	IssueID          string                 `protobuf:"bytes,10,opt,name=issueID,proto3" json:"issueID,omitempty"`
+	DocumentRef      string                 `protobuf:"bytes,11,opt,name=documentRef,proto3" json:"documentRef,omitempty"`
+	OriginalRef      string                 `protobuf:"bytes,12,opt,name=originalRef,proto3" json:"originalRef,omitempty"`
+	AdjustmentID     string                 `protobuf:"bytes,13,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	Slices           []*InvoiceSlice        `protobuf:"bytes,14,rep,name=slices,proto3" json:"slices,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *InvoiceCommand) Reset() {
+	*x = InvoiceCommand{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[103]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceCommand) ProtoMessage() {}
+
+func (x *InvoiceCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[103]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceCommand.ProtoReflect.Descriptor instead.
+func (*InvoiceCommand) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{103}
+}
+
+func (x *InvoiceCommand) GetOrigin() *InvoiceOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *InvoiceCommand) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetOrderRevision() int64 {
+	if x != nil {
+		return x.OrderRevision
+	}
+	return 0
+}
+
+func (x *InvoiceCommand) GetWorkRevision() int64 {
+	if x != nil {
+		return x.WorkRevision
+	}
+	return 0
+}
+
+func (x *InvoiceCommand) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *InvoiceCommand) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetBuyerRef() string {
+	if x != nil {
+		return x.BuyerRef
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetProof() string {
+	if x != nil {
+		return x.Proof
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetIssueID() string {
+	if x != nil {
+		return x.IssueID
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetDocumentRef() string {
+	if x != nil {
+		return x.DocumentRef
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetOriginalRef() string {
+	if x != nil {
+		return x.OriginalRef
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+func (x *InvoiceCommand) GetSlices() []*InvoiceSlice {
+	if x != nil {
+		return x.Slices
+	}
+	return nil
+}
+
+type InvoiceLookup struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        *InvoiceOrigin         `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	ApplicationID string                 `protobuf:"bytes,2,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	CommandID     string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceLookup) Reset() {
+	*x = InvoiceLookup{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceLookup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceLookup) ProtoMessage() {}
+
+func (x *InvoiceLookup) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceLookup.ProtoReflect.Descriptor instead.
+func (*InvoiceLookup) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{104}
+}
+
+func (x *InvoiceLookup) GetOrigin() *InvoiceOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *InvoiceLookup) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *InvoiceLookup) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+type InvoiceBalance struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	LineID string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	First  int32                  `protobuf:"varint,2,opt,name=first,proto3" json:"first,omitempty"`
+	Last   int32                  `protobuf:"varint,3,opt,name=last,proto3" json:"last,omitempty"`
+	// 以下金额按单件计。issuing 是 held 的子集，redPending 是 invoiced 的子集。
+	Held          int64  `protobuf:"varint,4,opt,name=held,proto3" json:"held,omitempty"`
+	Issuing       int64  `protobuf:"varint,5,opt,name=issuing,proto3" json:"issuing,omitempty"`
+	Invoiced      int64  `protobuf:"varint,6,opt,name=invoiced,proto3" json:"invoiced,omitempty"`
+	RedPending    int64  `protobuf:"varint,7,opt,name=redPending,proto3" json:"redPending,omitempty"`
+	IssueID       string `protobuf:"bytes,8,opt,name=issueID,proto3" json:"issueID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceBalance) Reset() {
+	*x = InvoiceBalance{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceBalance) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceBalance) ProtoMessage() {}
+
+func (x *InvoiceBalance) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceBalance.ProtoReflect.Descriptor instead.
+func (*InvoiceBalance) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{105}
+}
+
+func (x *InvoiceBalance) GetLineID() string {
+	if x != nil {
+		return x.LineID
+	}
+	return ""
+}
+
+func (x *InvoiceBalance) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *InvoiceBalance) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *InvoiceBalance) GetHeld() int64 {
+	if x != nil {
+		return x.Held
+	}
+	return 0
+}
+
+func (x *InvoiceBalance) GetIssuing() int64 {
+	if x != nil {
+		return x.Issuing
+	}
+	return 0
+}
+
+func (x *InvoiceBalance) GetInvoiced() int64 {
+	if x != nil {
+		return x.Invoiced
+	}
+	return 0
+}
+
+func (x *InvoiceBalance) GetRedPending() int64 {
+	if x != nil {
+		return x.RedPending
+	}
+	return 0
+}
+
+func (x *InvoiceBalance) GetIssueID() string {
+	if x != nil {
+		return x.IssueID
+	}
+	return ""
+}
+
+type InvoiceReceipt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OrderID       string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ApplicationID string                 `protobuf:"bytes,2,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Balances      []*InvoiceBalance      `protobuf:"bytes,5,rep,name=balances,proto3" json:"balances,omitempty"`
+	// 重试命中回执时仍回传当前状态，办理授权只在对应票次仍在途时有效。
+	ReceiptID     string `protobuf:"bytes,6,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	RecordedAt    int64  `protobuf:"varint,7,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceReceipt) Reset() {
+	*x = InvoiceReceipt{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceReceipt) ProtoMessage() {}
+
+func (x *InvoiceReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceReceipt.ProtoReflect.Descriptor instead.
+func (*InvoiceReceipt) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *InvoiceReceipt) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *InvoiceReceipt) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *InvoiceReceipt) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *InvoiceReceipt) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *InvoiceReceipt) GetBalances() []*InvoiceBalance {
+	if x != nil {
+		return x.Balances
+	}
+	return nil
+}
+
+func (x *InvoiceReceipt) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *InvoiceReceipt) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+type InvoiceChangesRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Project        string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Realm          string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	SellerTenantID string                 `protobuf:"bytes,3,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	After          int64                  `protobuf:"varint,4,opt,name=after,proto3" json:"after,omitempty"`
+	Upper          int64                  `protobuf:"varint,5,opt,name=upper,proto3" json:"upper,omitempty"`
+	Limit          int32                  `protobuf:"varint,6,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *InvoiceChangesRequest) Reset() {
+	*x = InvoiceChangesRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceChangesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceChangesRequest) ProtoMessage() {}
+
+func (x *InvoiceChangesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceChangesRequest.ProtoReflect.Descriptor instead.
+func (*InvoiceChangesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *InvoiceChangesRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *InvoiceChangesRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *InvoiceChangesRequest) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *InvoiceChangesRequest) GetAfter() int64 {
+	if x != nil {
+		return x.After
+	}
+	return 0
+}
+
+func (x *InvoiceChangesRequest) GetUpper() int64 {
+	if x != nil {
+		return x.Upper
+	}
+	return 0
+}
+
+func (x *InvoiceChangesRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+// 事件与原始决定一起提交。退款、补偿在没有发票时也生成依据。
+type InvoiceChange struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Sequence        int64                  `protobuf:"varint,1,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	ChangeID        string                 `protobuf:"bytes,2,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	ShopID          string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SellerPartyID   string                 `protobuf:"bytes,4,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerBindingID string                 `protobuf:"bytes,5,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	OrderID         string                 `protobuf:"bytes,6,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	OrderRevision   int64                  `protobuf:"varint,7,opt,name=orderRevision,proto3" json:"orderRevision,omitempty"`
+	RecordedAt      int64                  `protobuf:"varint,8,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	Kind            string                 `protobuf:"bytes,9,opt,name=kind,proto3" json:"kind,omitempty"`
+	SourceID        string                 `protobuf:"bytes,10,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	Slices          []*InvoiceSlice        `protobuf:"bytes,11,rep,name=slices,proto3" json:"slices,omitempty"`
+	ApplicationID   string                 `protobuf:"bytes,12,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	DocumentRef     string                 `protobuf:"bytes,13,opt,name=documentRef,proto3" json:"documentRef,omitempty"`
+	OriginalRef     string                 `protobuf:"bytes,14,opt,name=originalRef,proto3" json:"originalRef,omitempty"`
+	AdjustmentID    string                 `protobuf:"bytes,15,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	Subscription    bool                   `protobuf:"varint,16,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *InvoiceChange) Reset() {
+	*x = InvoiceChange{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceChange) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceChange) ProtoMessage() {}
+
+func (x *InvoiceChange) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceChange.ProtoReflect.Descriptor instead.
+func (*InvoiceChange) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *InvoiceChange) GetSequence() int64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *InvoiceChange) GetChangeID() string {
+	if x != nil {
+		return x.ChangeID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetOrderRevision() int64 {
+	if x != nil {
+		return x.OrderRevision
+	}
+	return 0
+}
+
+func (x *InvoiceChange) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *InvoiceChange) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetSlices() []*InvoiceSlice {
+	if x != nil {
+		return x.Slices
+	}
+	return nil
+}
+
+func (x *InvoiceChange) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetDocumentRef() string {
+	if x != nil {
+		return x.DocumentRef
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetOriginalRef() string {
+	if x != nil {
+		return x.OriginalRef
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+func (x *InvoiceChange) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+type InvoiceChanges struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Upper         int64                  `protobuf:"varint,1,opt,name=upper,proto3" json:"upper,omitempty"`
+	Next          int64                  `protobuf:"varint,2,opt,name=next,proto3" json:"next,omitempty"`
+	Changes       []*InvoiceChange       `protobuf:"bytes,3,rep,name=changes,proto3" json:"changes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceChanges) Reset() {
+	*x = InvoiceChanges{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceChanges) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceChanges) ProtoMessage() {}
+
+func (x *InvoiceChanges) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceChanges.ProtoReflect.Descriptor instead.
+func (*InvoiceChanges) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *InvoiceChanges) GetUpper() int64 {
+	if x != nil {
+		return x.Upper
+	}
+	return 0
+}
+
+func (x *InvoiceChanges) GetNext() int64 {
+	if x != nil {
+		return x.Next
+	}
+	return 0
+}
+
+func (x *InvoiceChanges) GetChanges() []*InvoiceChange {
+	if x != nil {
+		return x.Changes
+	}
+	return nil
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -10492,7 +11282,87 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\fworkRevision\x18\r \x01(\x03R\fworkRevision\x128\n" +
 	"\x05lines\x18\x0e \x03(\v2\".api.shared.trade.InvoiceBasisLineR\x05lines\x12\x1c\n" +
 	"\tcheckedAt\x18\x0f \x01(\x03R\tcheckedAt\x12\x16\n" +
-	"\x06workID\x18\x10 \x01(\tR\x06workIDBK\n" +
+	"\x06workID\x18\x10 \x01(\tR\x06workID\"\xd7\x01\n" +
+	"\fInvoiceSlice\x124\n" +
+	"\x06lineID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06lineID\x12 \n" +
+	"\x05first\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe7\a(\x01R\x05first\x12\x1e\n" +
+	"\x04last\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe7\a(\x01R\x04last\x12&\n" +
+	"\x06amount\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xd0\xdb\xc3\xf4\x02(\x00R\x06amount\x12'\n" +
+	"\bblueLine\x18\x05 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\bblueLine\"\x9c\x06\n" +
+	"\x0eInvoiceCommand\x12?\n" +
+	"\x06origin\x18\x01 \x01(\v2\x1f.api.shared.trade.InvoiceOriginB\x06\xbaH\x03\xc8\x01\x01R\x06origin\x12:\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\tcommandID\x12B\n" +
+	"\rapplicationID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\rapplicationID\x12-\n" +
+	"\rorderRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rorderRevision\x12+\n" +
+	"\fworkRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\fworkRevision\x123\n" +
+	"\x10expectedRevision\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x1d\n" +
+	"\x04kind\x18\a \x01(\tB\t\xbaH\x06r\x04 \x01(\x18R\x04kind\x124\n" +
+	"\bbuyerRef\x18\b \x01(\tB\x18\xbaH\x15r\x132\x11^([a-f0-9]{64})?$R\bbuyerRef\x12.\n" +
+	"\x05proof\x18\t \x01(\tB\x18\xbaH\x15r\x132\x11^([a-f0-9]{64})?$R\x05proof\x126\n" +
+	"\aissueID\x18\n" +
+	" \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\aissueID\x12:\n" +
+	"\vdocumentRef\x18\v \x01(\tB\x18\xbaH\x15r\x132\x11^([a-f0-9]{64})?$R\vdocumentRef\x12:\n" +
+	"\voriginalRef\x18\f \x01(\tB\x18\xbaH\x15r\x132\x11^([a-f0-9]{64})?$R\voriginalRef\x12@\n" +
+	"\fadjustmentID\x18\r \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\fadjustmentID\x12A\n" +
+	"\x06slices\x18\x0e \x03(\v2\x1e.api.shared.trade.InvoiceSliceB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x06slices\"\xd0\x01\n" +
+	"\rInvoiceLookup\x12?\n" +
+	"\x06origin\x18\x01 \x01(\v2\x1f.api.shared.trade.InvoiceOriginB\x06\xbaH\x03\xc8\x01\x01R\x06origin\x12B\n" +
+	"\rapplicationID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\rapplicationID\x12:\n" +
+	"\tcommandID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,64}$R\tcommandID\"\xd6\x01\n" +
+	"\x0eInvoiceBalance\x12\x16\n" +
+	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x14\n" +
+	"\x05first\x18\x02 \x01(\x05R\x05first\x12\x12\n" +
+	"\x04last\x18\x03 \x01(\x05R\x04last\x12\x12\n" +
+	"\x04held\x18\x04 \x01(\x03R\x04held\x12\x18\n" +
+	"\aissuing\x18\x05 \x01(\x03R\aissuing\x12\x1a\n" +
+	"\binvoiced\x18\x06 \x01(\x03R\binvoiced\x12\x1e\n" +
+	"\n" +
+	"redPending\x18\a \x01(\x03R\n" +
+	"redPending\x12\x18\n" +
+	"\aissueID\x18\b \x01(\tR\aissueID\"\x80\x02\n" +
+	"\x0eInvoiceReceipt\x12\x18\n" +
+	"\aorderID\x18\x01 \x01(\tR\aorderID\x12$\n" +
+	"\rapplicationID\x18\x02 \x01(\tR\rapplicationID\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12<\n" +
+	"\bbalances\x18\x05 \x03(\v2 .api.shared.trade.InvoiceBalanceR\bbalances\x12\x1c\n" +
+	"\treceiptID\x18\x06 \x01(\tR\treceiptID\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\a \x01(\x03R\n" +
+	"recordedAt\"\x96\x02\n" +
+	"\x15InvoiceChangesRequest\x12#\n" +
+	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x123\n" +
+	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12D\n" +
+	"\x0esellerTenantID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0esellerTenantID\x12\x1d\n" +
+	"\x05after\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05after\x12\x1d\n" +
+	"\x05upper\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05upper\x12\x1f\n" +
+	"\x05limit\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01R\x05limit\"\xa9\x04\n" +
+	"\rInvoiceChange\x12\x1a\n" +
+	"\bsequence\x18\x01 \x01(\x03R\bsequence\x12\x1a\n" +
+	"\bchangeID\x18\x02 \x01(\tR\bchangeID\x12\x16\n" +
+	"\x06shopID\x18\x03 \x01(\tR\x06shopID\x12$\n" +
+	"\rsellerPartyID\x18\x04 \x01(\tR\rsellerPartyID\x12(\n" +
+	"\x0fsellerBindingID\x18\x05 \x01(\tR\x0fsellerBindingID\x12\x18\n" +
+	"\aorderID\x18\x06 \x01(\tR\aorderID\x12$\n" +
+	"\rorderRevision\x18\a \x01(\x03R\rorderRevision\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\b \x01(\x03R\n" +
+	"recordedAt\x12\x12\n" +
+	"\x04kind\x18\t \x01(\tR\x04kind\x12\x1a\n" +
+	"\bsourceID\x18\n" +
+	" \x01(\tR\bsourceID\x126\n" +
+	"\x06slices\x18\v \x03(\v2\x1e.api.shared.trade.InvoiceSliceR\x06slices\x12$\n" +
+	"\rapplicationID\x18\f \x01(\tR\rapplicationID\x12 \n" +
+	"\vdocumentRef\x18\r \x01(\tR\vdocumentRef\x12 \n" +
+	"\voriginalRef\x18\x0e \x01(\tR\voriginalRef\x12\"\n" +
+	"\fadjustmentID\x18\x0f \x01(\tR\fadjustmentID\x12\"\n" +
+	"\fsubscription\x18\x10 \x01(\bR\fsubscription\"u\n" +
+	"\x0eInvoiceChanges\x12\x14\n" +
+	"\x05upper\x18\x01 \x01(\x03R\x05upper\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\x03R\x04next\x129\n" +
+	"\achanges\x18\x03 \x03(\v2\x1f.api.shared.trade.InvoiceChangeR\achangesBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -10507,7 +11377,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 103)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 111)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -10611,7 +11481,15 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*InvoicePortion)(nil),                       // 99: api.shared.trade.InvoicePortion
 	(*InvoiceBasisLine)(nil),                     // 100: api.shared.trade.InvoiceBasisLine
 	(*InvoicePreview)(nil),                       // 101: api.shared.trade.InvoicePreview
-	nil,                                          // 102: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*InvoiceSlice)(nil),                         // 102: api.shared.trade.InvoiceSlice
+	(*InvoiceCommand)(nil),                       // 103: api.shared.trade.InvoiceCommand
+	(*InvoiceLookup)(nil),                        // 104: api.shared.trade.InvoiceLookup
+	(*InvoiceBalance)(nil),                       // 105: api.shared.trade.InvoiceBalance
+	(*InvoiceReceipt)(nil),                       // 106: api.shared.trade.InvoiceReceipt
+	(*InvoiceChangesRequest)(nil),                // 107: api.shared.trade.InvoiceChangesRequest
+	(*InvoiceChange)(nil),                        // 108: api.shared.trade.InvoiceChange
+	(*InvoiceChanges)(nil),                       // 109: api.shared.trade.InvoiceChanges
+	nil,                                          // 110: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -10665,7 +11543,7 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	64,  // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	65,  // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	67,  // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	102, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	110, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	34,  // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	71,  // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	76,  // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
@@ -10691,11 +11569,17 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	99,  // 74: api.shared.trade.InvoiceBasisLine.portions:type_name -> api.shared.trade.InvoicePortion
 	36,  // 75: api.shared.trade.InvoicePreview.seller:type_name -> api.shared.trade.SellerSnapshot
 	100, // 76: api.shared.trade.InvoicePreview.lines:type_name -> api.shared.trade.InvoiceBasisLine
-	77,  // [77:77] is the sub-list for method output_type
-	77,  // [77:77] is the sub-list for method input_type
-	77,  // [77:77] is the sub-list for extension type_name
-	77,  // [77:77] is the sub-list for extension extendee
-	0,   // [0:77] is the sub-list for field type_name
+	97,  // 77: api.shared.trade.InvoiceCommand.origin:type_name -> api.shared.trade.InvoiceOrigin
+	102, // 78: api.shared.trade.InvoiceCommand.slices:type_name -> api.shared.trade.InvoiceSlice
+	97,  // 79: api.shared.trade.InvoiceLookup.origin:type_name -> api.shared.trade.InvoiceOrigin
+	105, // 80: api.shared.trade.InvoiceReceipt.balances:type_name -> api.shared.trade.InvoiceBalance
+	102, // 81: api.shared.trade.InvoiceChange.slices:type_name -> api.shared.trade.InvoiceSlice
+	108, // 82: api.shared.trade.InvoiceChanges.changes:type_name -> api.shared.trade.InvoiceChange
+	83,  // [83:83] is the sub-list for method output_type
+	83,  // [83:83] is the sub-list for method input_type
+	83,  // [83:83] is the sub-list for extension type_name
+	83,  // [83:83] is the sub-list for extension extendee
+	0,   // [0:83] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -10710,7 +11594,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   103,
+			NumMessages:   111,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

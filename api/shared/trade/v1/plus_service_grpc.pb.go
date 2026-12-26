@@ -21,6 +21,14 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedTradeManagePlus_PreviewInvoice_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/PreviewInvoice"
+	SharedTradeManagePlus_HoldInvoice_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/HoldInvoice"
+	SharedTradeManagePlus_GetInvoiceHold_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/GetInvoiceHold"
+	SharedTradeManagePlus_BeginInvoiceIssue_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/BeginInvoiceIssue"
+	SharedTradeManagePlus_CommitInvoice_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/CommitInvoice"
+	SharedTradeManagePlus_ReleaseInvoice_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/ReleaseInvoice"
+	SharedTradeManagePlus_ListInvoiceAdjustments_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/ListInvoiceAdjustments"
+	SharedTradeManagePlus_BeginInvoiceAdjustment_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/BeginInvoiceAdjustment"
+	SharedTradeManagePlus_AcknowledgeInvoiceAdjustment_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/AcknowledgeInvoiceAdjustment"
 	SharedTradeManagePlus_ResolveReturnScope_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ResolveReturnScope"
 	SharedTradeManagePlus_AuthorizeReverse_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/AuthorizeReverse"
 	SharedTradeManagePlus_ApproveReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ApproveReturn"
@@ -95,6 +103,14 @@ const (
 type SharedTradeManagePlusClient interface {
 	// 仅限 shared-invoice。开票资格按原单和已交份额核验。
 	PreviewInvoice(ctx context.Context, in *PreviewInvoiceRequest, opts ...grpc.CallOption) (*InvoicePreview, error)
+	HoldInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
+	GetInvoiceHold(ctx context.Context, in *InvoiceLookup, opts ...grpc.CallOption) (*InvoiceReceipt, error)
+	BeginInvoiceIssue(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
+	CommitInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
+	ReleaseInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
+	ListInvoiceAdjustments(ctx context.Context, in *InvoiceChangesRequest, opts ...grpc.CallOption) (*InvoiceChanges, error)
+	BeginInvoiceAdjustment(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
+	AcknowledgeInvoiceAdjustment(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
 	ResolveReturnScope(ctx context.Context, in *ReturnScopeRequest, opts ...grpc.CallOption) (*ReturnScope, error)
 	AuthorizeReverse(ctx context.Context, in *ReturnApproval, opts ...grpc.CallOption) (*ReturnProgress, error)
@@ -235,6 +251,86 @@ func (c *sharedTradeManagePlusClient) PreviewInvoice(ctx context.Context, in *Pr
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(InvoicePreview)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_PreviewInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) HoldInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_HoldInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetInvoiceHold(ctx context.Context, in *InvoiceLookup, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetInvoiceHold_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) BeginInvoiceIssue(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_BeginInvoiceIssue_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) CommitInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_CommitInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReleaseInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReleaseInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListInvoiceAdjustments(ctx context.Context, in *InvoiceChangesRequest, opts ...grpc.CallOption) (*InvoiceChanges, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceChanges)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListInvoiceAdjustments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) BeginInvoiceAdjustment(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_BeginInvoiceAdjustment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) AcknowledgeInvoiceAdjustment(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvoiceReceipt)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_AcknowledgeInvoiceAdjustment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -907,6 +1003,14 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 type SharedTradeManagePlusServer interface {
 	// 仅限 shared-invoice。开票资格按原单和已交份额核验。
 	PreviewInvoice(context.Context, *PreviewInvoiceRequest) (*InvoicePreview, error)
+	HoldInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
+	GetInvoiceHold(context.Context, *InvoiceLookup) (*InvoiceReceipt, error)
+	BeginInvoiceIssue(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
+	CommitInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
+	ReleaseInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
+	ListInvoiceAdjustments(context.Context, *InvoiceChangesRequest) (*InvoiceChanges, error)
+	BeginInvoiceAdjustment(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
+	AcknowledgeInvoiceAdjustment(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
 	// 仅独立售后内网工作负载查询原商单。预览不占用份额。
 	ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error)
 	AuthorizeReverse(context.Context, *ReturnApproval) (*ReturnProgress, error)
@@ -1045,6 +1149,30 @@ type UnimplementedSharedTradeManagePlusServer struct{}
 
 func (UnimplementedSharedTradeManagePlusServer) PreviewInvoice(context.Context, *PreviewInvoiceRequest) (*InvoicePreview, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewInvoice not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) HoldInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method HoldInvoice not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetInvoiceHold(context.Context, *InvoiceLookup) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetInvoiceHold not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) BeginInvoiceIssue(context.Context, *InvoiceCommand) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method BeginInvoiceIssue not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) CommitInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CommitInvoice not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReleaseInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseInvoice not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListInvoiceAdjustments(context.Context, *InvoiceChangesRequest) (*InvoiceChanges, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListInvoiceAdjustments not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) BeginInvoiceAdjustment(context.Context, *InvoiceCommand) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method BeginInvoiceAdjustment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) AcknowledgeInvoiceAdjustment(context.Context, *InvoiceCommand) (*InvoiceReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method AcknowledgeInvoiceAdjustment not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) ResolveReturnScope(context.Context, *ReturnScopeRequest) (*ReturnScope, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveReturnScope not implemented")
@@ -1279,6 +1407,150 @@ func _SharedTradeManagePlus_PreviewInvoice_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).PreviewInvoice(ctx, req.(*PreviewInvoiceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_HoldInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).HoldInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_HoldInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).HoldInvoice(ctx, req.(*InvoiceCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetInvoiceHold_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceLookup)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetInvoiceHold(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetInvoiceHold_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetInvoiceHold(ctx, req.(*InvoiceLookup))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_BeginInvoiceIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).BeginInvoiceIssue(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_BeginInvoiceIssue_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).BeginInvoiceIssue(ctx, req.(*InvoiceCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_CommitInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).CommitInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_CommitInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).CommitInvoice(ctx, req.(*InvoiceCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReleaseInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReleaseInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReleaseInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReleaseInvoice(ctx, req.(*InvoiceCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListInvoiceAdjustments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceChangesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListInvoiceAdjustments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListInvoiceAdjustments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListInvoiceAdjustments(ctx, req.(*InvoiceChangesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_BeginInvoiceAdjustment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).BeginInvoiceAdjustment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_BeginInvoiceAdjustment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).BeginInvoiceAdjustment(ctx, req.(*InvoiceCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_AcknowledgeInvoiceAdjustment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InvoiceCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).AcknowledgeInvoiceAdjustment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_AcknowledgeInvoiceAdjustment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).AcknowledgeInvoiceAdjustment(ctx, req.(*InvoiceCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2481,6 +2753,38 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PreviewInvoice",
 			Handler:    _SharedTradeManagePlus_PreviewInvoice_Handler,
+		},
+		{
+			MethodName: "HoldInvoice",
+			Handler:    _SharedTradeManagePlus_HoldInvoice_Handler,
+		},
+		{
+			MethodName: "GetInvoiceHold",
+			Handler:    _SharedTradeManagePlus_GetInvoiceHold_Handler,
+		},
+		{
+			MethodName: "BeginInvoiceIssue",
+			Handler:    _SharedTradeManagePlus_BeginInvoiceIssue_Handler,
+		},
+		{
+			MethodName: "CommitInvoice",
+			Handler:    _SharedTradeManagePlus_CommitInvoice_Handler,
+		},
+		{
+			MethodName: "ReleaseInvoice",
+			Handler:    _SharedTradeManagePlus_ReleaseInvoice_Handler,
+		},
+		{
+			MethodName: "ListInvoiceAdjustments",
+			Handler:    _SharedTradeManagePlus_ListInvoiceAdjustments_Handler,
+		},
+		{
+			MethodName: "BeginInvoiceAdjustment",
+			Handler:    _SharedTradeManagePlus_BeginInvoiceAdjustment_Handler,
+		},
+		{
+			MethodName: "AcknowledgeInvoiceAdjustment",
+			Handler:    _SharedTradeManagePlus_AcknowledgeInvoiceAdjustment_Handler,
 		},
 		{
 			MethodName: "ResolveReturnScope",

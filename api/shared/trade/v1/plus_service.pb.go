@@ -26,9 +26,17 @@ var File_shared_trade_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\"shared/trade/v1/plus_service.proto\x12\x10api.shared.trade\x1a\x1cgoogle/api/annotations.proto\x1a$shared/payment/v1/plus_message.proto\x1a\"shared/trade/v1/plus_message.proto2\xbaK\n" +
+	"\"shared/trade/v1/plus_service.proto\x12\x10api.shared.trade\x1a\x1cgoogle/api/annotations.proto\x1a$shared/payment/v1/plus_message.proto\x1a\"shared/trade/v1/plus_message.proto2\x8dQ\n" +
 	"\x15SharedTradeManagePlus\x12[\n" +
-	"\x0ePreviewInvoice\x12'.api.shared.trade.PreviewInvoiceRequest\x1a .api.shared.trade.InvoicePreview\x12Y\n" +
+	"\x0ePreviewInvoice\x12'.api.shared.trade.PreviewInvoiceRequest\x1a .api.shared.trade.InvoicePreview\x12Q\n" +
+	"\vHoldInvoice\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12S\n" +
+	"\x0eGetInvoiceHold\x12\x1f.api.shared.trade.InvoiceLookup\x1a .api.shared.trade.InvoiceReceipt\x12W\n" +
+	"\x11BeginInvoiceIssue\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12S\n" +
+	"\rCommitInvoice\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12T\n" +
+	"\x0eReleaseInvoice\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12c\n" +
+	"\x16ListInvoiceAdjustments\x12'.api.shared.trade.InvoiceChangesRequest\x1a .api.shared.trade.InvoiceChanges\x12\\\n" +
+	"\x16BeginInvoiceAdjustment\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12b\n" +
+	"\x1cAcknowledgeInvoiceAdjustment\x12 .api.shared.trade.InvoiceCommand\x1a .api.shared.trade.InvoiceReceipt\x12Y\n" +
 	"\x12ResolveReturnScope\x12$.api.shared.trade.ReturnScopeRequest\x1a\x1d.api.shared.trade.ReturnScope\x12V\n" +
 	"\x10AuthorizeReverse\x12 .api.shared.trade.ReturnApproval\x1a .api.shared.trade.ReturnProgress\x12S\n" +
 	"\rApproveReturn\x12 .api.shared.trade.ReturnApproval\x1a .api.shared.trade.ReturnProgress\x12O\n" +
@@ -105,205 +113,226 @@ const file_shared_trade_v1_plus_service_proto_rawDesc = "" +
 
 var file_shared_trade_v1_plus_service_proto_goTypes = []any{
 	(*PreviewInvoiceRequest)(nil),                // 0: api.shared.trade.PreviewInvoiceRequest
-	(*ReturnScopeRequest)(nil),                   // 1: api.shared.trade.ReturnScopeRequest
-	(*ReturnApproval)(nil),                       // 2: api.shared.trade.ReturnApproval
-	(*ReturnCommand)(nil),                        // 3: api.shared.trade.ReturnCommand
-	(*ReturnLookup)(nil),                         // 4: api.shared.trade.ReturnLookup
-	(*PreviewReturnRequest)(nil),                 // 5: api.shared.trade.PreviewReturnRequest
-	(*CreateQuoteRequest)(nil),                   // 6: api.shared.trade.CreateQuoteRequest
-	(*GetQuoteRequest)(nil),                      // 7: api.shared.trade.GetQuoteRequest
-	(*ConfirmQuoteRequest)(nil),                  // 8: api.shared.trade.ConfirmQuoteRequest
-	(*ListOrdersRequest)(nil),                    // 9: api.shared.trade.ListOrdersRequest
-	(*OrderKey)(nil),                             // 10: api.shared.trade.OrderKey
-	(*StartPaymentRequest)(nil),                  // 11: api.shared.trade.StartPaymentRequest
-	(*GetPaymentRequest)(nil),                    // 12: api.shared.trade.GetPaymentRequest
-	(*ResumePaymentRequest)(nil),                 // 13: api.shared.trade.ResumePaymentRequest
-	(*CancelOrderRequest)(nil),                   // 14: api.shared.trade.CancelOrderRequest
-	(*DeliveryRequest)(nil),                      // 15: api.shared.trade.DeliveryRequest
-	(*ServiceBatchesRequest)(nil),                // 16: api.shared.trade.ServiceBatchesRequest
-	(*PickupPassRequest)(nil),                    // 17: api.shared.trade.PickupPassRequest
-	(*DecideExtensionRequest)(nil),               // 18: api.shared.trade.DecideExtensionRequest
-	(*GetShopCollectionRequest)(nil),             // 19: api.shared.trade.GetShopCollectionRequest
-	(*SetShopCollectionRequest)(nil),             // 20: api.shared.trade.SetShopCollectionRequest
-	(*GetShopGateRequest)(nil),                   // 21: api.shared.trade.GetShopGateRequest
-	(*SetShopGateRequest)(nil),                   // 22: api.shared.trade.SetShopGateRequest
-	(*SetServicePolicyRequest)(nil),              // 23: api.shared.trade.SetServicePolicyRequest
-	(*ServiceDecisionRequest)(nil),               // 24: api.shared.trade.ServiceDecisionRequest
-	(*ProposeExtensionRequest)(nil),              // 25: api.shared.trade.ProposeExtensionRequest
-	(*AfterSaleKey)(nil),                         // 26: api.shared.trade.AfterSaleKey
-	(*ListAfterSalesRequest)(nil),                // 27: api.shared.trade.ListAfterSalesRequest
-	(*ReviewAfterSaleRequest)(nil),               // 28: api.shared.trade.ReviewAfterSaleRequest
-	(*ListIssuesRequest)(nil),                    // 29: api.shared.trade.ListIssuesRequest
-	(*IssueKey)(nil),                             // 30: api.shared.trade.IssueKey
-	(*ReviewIssueRequest)(nil),                   // 31: api.shared.trade.ReviewIssueRequest
-	(*ListChecksRequest)(nil),                    // 32: api.shared.trade.ListChecksRequest
-	(*RecheckDayRequest)(nil),                    // 33: api.shared.trade.RecheckDayRequest
-	(*ListSubscriptionOffersRequest)(nil),        // 34: api.shared.trade.ListSubscriptionOffersRequest
-	(*QuoteSubscriptionRequest)(nil),             // 35: api.shared.trade.QuoteSubscriptionRequest
-	(*ConfirmSubscriptionRequest)(nil),           // 36: api.shared.trade.ConfirmSubscriptionRequest
-	(*SubscriptionRefundTerms)(nil),              // 37: api.shared.trade.SubscriptionRefundTerms
-	(*SubscriptionRefundRequest)(nil),            // 38: api.shared.trade.SubscriptionRefundRequest
-	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 39: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
-	(*WithdrawAfterSaleRequest)(nil),             // 40: api.shared.trade.WithdrawAfterSaleRequest
-	(*InvoicePreview)(nil),                       // 41: api.shared.trade.InvoicePreview
-	(*ReturnScope)(nil),                          // 42: api.shared.trade.ReturnScope
-	(*ReturnProgress)(nil),                       // 43: api.shared.trade.ReturnProgress
-	(*ReturnPreview)(nil),                        // 44: api.shared.trade.ReturnPreview
-	(*QuoteView)(nil),                            // 45: api.shared.trade.QuoteView
-	(*OrderView)(nil),                            // 46: api.shared.trade.OrderView
-	(*OrderPage)(nil),                            // 47: api.shared.trade.OrderPage
-	(*PaymentAction)(nil),                        // 48: api.shared.trade.PaymentAction
-	(*PaymentView)(nil),                          // 49: api.shared.trade.PaymentView
-	(*ServiceWork)(nil),                          // 50: api.shared.trade.ServiceWork
-	(*PickupPassReply)(nil),                      // 51: api.shared.trade.PickupPassReply
-	(*v1.ShopCollectionView)(nil),                // 52: api.shared.payment.ShopCollectionView
-	(*ShopGateView)(nil),                         // 53: api.shared.trade.ShopGateView
-	(*CaseView)(nil),                             // 54: api.shared.trade.CaseView
-	(*CasePage)(nil),                             // 55: api.shared.trade.CasePage
-	(*IssuePage)(nil),                            // 56: api.shared.trade.IssuePage
-	(*IssueView)(nil),                            // 57: api.shared.trade.IssueView
-	(*CheckPage)(nil),                            // 58: api.shared.trade.CheckPage
-	(*CheckView)(nil),                            // 59: api.shared.trade.CheckView
-	(*SubscriptionOfferPage)(nil),                // 60: api.shared.trade.SubscriptionOfferPage
-	(*SubscriptionRefundPreview)(nil),            // 61: api.shared.trade.SubscriptionRefundPreview
+	(*InvoiceCommand)(nil),                       // 1: api.shared.trade.InvoiceCommand
+	(*InvoiceLookup)(nil),                        // 2: api.shared.trade.InvoiceLookup
+	(*InvoiceChangesRequest)(nil),                // 3: api.shared.trade.InvoiceChangesRequest
+	(*ReturnScopeRequest)(nil),                   // 4: api.shared.trade.ReturnScopeRequest
+	(*ReturnApproval)(nil),                       // 5: api.shared.trade.ReturnApproval
+	(*ReturnCommand)(nil),                        // 6: api.shared.trade.ReturnCommand
+	(*ReturnLookup)(nil),                         // 7: api.shared.trade.ReturnLookup
+	(*PreviewReturnRequest)(nil),                 // 8: api.shared.trade.PreviewReturnRequest
+	(*CreateQuoteRequest)(nil),                   // 9: api.shared.trade.CreateQuoteRequest
+	(*GetQuoteRequest)(nil),                      // 10: api.shared.trade.GetQuoteRequest
+	(*ConfirmQuoteRequest)(nil),                  // 11: api.shared.trade.ConfirmQuoteRequest
+	(*ListOrdersRequest)(nil),                    // 12: api.shared.trade.ListOrdersRequest
+	(*OrderKey)(nil),                             // 13: api.shared.trade.OrderKey
+	(*StartPaymentRequest)(nil),                  // 14: api.shared.trade.StartPaymentRequest
+	(*GetPaymentRequest)(nil),                    // 15: api.shared.trade.GetPaymentRequest
+	(*ResumePaymentRequest)(nil),                 // 16: api.shared.trade.ResumePaymentRequest
+	(*CancelOrderRequest)(nil),                   // 17: api.shared.trade.CancelOrderRequest
+	(*DeliveryRequest)(nil),                      // 18: api.shared.trade.DeliveryRequest
+	(*ServiceBatchesRequest)(nil),                // 19: api.shared.trade.ServiceBatchesRequest
+	(*PickupPassRequest)(nil),                    // 20: api.shared.trade.PickupPassRequest
+	(*DecideExtensionRequest)(nil),               // 21: api.shared.trade.DecideExtensionRequest
+	(*GetShopCollectionRequest)(nil),             // 22: api.shared.trade.GetShopCollectionRequest
+	(*SetShopCollectionRequest)(nil),             // 23: api.shared.trade.SetShopCollectionRequest
+	(*GetShopGateRequest)(nil),                   // 24: api.shared.trade.GetShopGateRequest
+	(*SetShopGateRequest)(nil),                   // 25: api.shared.trade.SetShopGateRequest
+	(*SetServicePolicyRequest)(nil),              // 26: api.shared.trade.SetServicePolicyRequest
+	(*ServiceDecisionRequest)(nil),               // 27: api.shared.trade.ServiceDecisionRequest
+	(*ProposeExtensionRequest)(nil),              // 28: api.shared.trade.ProposeExtensionRequest
+	(*AfterSaleKey)(nil),                         // 29: api.shared.trade.AfterSaleKey
+	(*ListAfterSalesRequest)(nil),                // 30: api.shared.trade.ListAfterSalesRequest
+	(*ReviewAfterSaleRequest)(nil),               // 31: api.shared.trade.ReviewAfterSaleRequest
+	(*ListIssuesRequest)(nil),                    // 32: api.shared.trade.ListIssuesRequest
+	(*IssueKey)(nil),                             // 33: api.shared.trade.IssueKey
+	(*ReviewIssueRequest)(nil),                   // 34: api.shared.trade.ReviewIssueRequest
+	(*ListChecksRequest)(nil),                    // 35: api.shared.trade.ListChecksRequest
+	(*RecheckDayRequest)(nil),                    // 36: api.shared.trade.RecheckDayRequest
+	(*ListSubscriptionOffersRequest)(nil),        // 37: api.shared.trade.ListSubscriptionOffersRequest
+	(*QuoteSubscriptionRequest)(nil),             // 38: api.shared.trade.QuoteSubscriptionRequest
+	(*ConfirmSubscriptionRequest)(nil),           // 39: api.shared.trade.ConfirmSubscriptionRequest
+	(*SubscriptionRefundTerms)(nil),              // 40: api.shared.trade.SubscriptionRefundTerms
+	(*SubscriptionRefundRequest)(nil),            // 41: api.shared.trade.SubscriptionRefundRequest
+	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 42: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
+	(*WithdrawAfterSaleRequest)(nil),             // 43: api.shared.trade.WithdrawAfterSaleRequest
+	(*InvoicePreview)(nil),                       // 44: api.shared.trade.InvoicePreview
+	(*InvoiceReceipt)(nil),                       // 45: api.shared.trade.InvoiceReceipt
+	(*InvoiceChanges)(nil),                       // 46: api.shared.trade.InvoiceChanges
+	(*ReturnScope)(nil),                          // 47: api.shared.trade.ReturnScope
+	(*ReturnProgress)(nil),                       // 48: api.shared.trade.ReturnProgress
+	(*ReturnPreview)(nil),                        // 49: api.shared.trade.ReturnPreview
+	(*QuoteView)(nil),                            // 50: api.shared.trade.QuoteView
+	(*OrderView)(nil),                            // 51: api.shared.trade.OrderView
+	(*OrderPage)(nil),                            // 52: api.shared.trade.OrderPage
+	(*PaymentAction)(nil),                        // 53: api.shared.trade.PaymentAction
+	(*PaymentView)(nil),                          // 54: api.shared.trade.PaymentView
+	(*ServiceWork)(nil),                          // 55: api.shared.trade.ServiceWork
+	(*PickupPassReply)(nil),                      // 56: api.shared.trade.PickupPassReply
+	(*v1.ShopCollectionView)(nil),                // 57: api.shared.payment.ShopCollectionView
+	(*ShopGateView)(nil),                         // 58: api.shared.trade.ShopGateView
+	(*CaseView)(nil),                             // 59: api.shared.trade.CaseView
+	(*CasePage)(nil),                             // 60: api.shared.trade.CasePage
+	(*IssuePage)(nil),                            // 61: api.shared.trade.IssuePage
+	(*IssueView)(nil),                            // 62: api.shared.trade.IssueView
+	(*CheckPage)(nil),                            // 63: api.shared.trade.CheckPage
+	(*CheckView)(nil),                            // 64: api.shared.trade.CheckView
+	(*SubscriptionOfferPage)(nil),                // 65: api.shared.trade.SubscriptionOfferPage
+	(*SubscriptionRefundPreview)(nil),            // 66: api.shared.trade.SubscriptionRefundPreview
 }
 var file_shared_trade_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.SharedTradeManagePlus.PreviewInvoice:input_type -> api.shared.trade.PreviewInvoiceRequest
-	1,  // 1: api.shared.trade.SharedTradeManagePlus.ResolveReturnScope:input_type -> api.shared.trade.ReturnScopeRequest
-	2,  // 2: api.shared.trade.SharedTradeManagePlus.AuthorizeReverse:input_type -> api.shared.trade.ReturnApproval
-	2,  // 3: api.shared.trade.SharedTradeManagePlus.ApproveReturn:input_type -> api.shared.trade.ReturnApproval
-	3,  // 4: api.shared.trade.SharedTradeManagePlus.HoldReturn:input_type -> api.shared.trade.ReturnCommand
-	3,  // 5: api.shared.trade.SharedTradeManagePlus.ReleaseReturn:input_type -> api.shared.trade.ReturnCommand
-	4,  // 6: api.shared.trade.SharedTradeManagePlus.GetReturnProgress:input_type -> api.shared.trade.ReturnLookup
-	5,  // 7: api.shared.trade.SharedTradeManagePlus.PreviewReturn:input_type -> api.shared.trade.PreviewReturnRequest
-	6,  // 8: api.shared.trade.SharedTradeManagePlus.CreateQuote:input_type -> api.shared.trade.CreateQuoteRequest
-	7,  // 9: api.shared.trade.SharedTradeManagePlus.GetQuote:input_type -> api.shared.trade.GetQuoteRequest
-	8,  // 10: api.shared.trade.SharedTradeManagePlus.ConfirmQuote:input_type -> api.shared.trade.ConfirmQuoteRequest
-	9,  // 11: api.shared.trade.SharedTradeManagePlus.ListMyOrders:input_type -> api.shared.trade.ListOrdersRequest
-	10, // 12: api.shared.trade.SharedTradeManagePlus.GetMyOrder:input_type -> api.shared.trade.OrderKey
-	9,  // 13: api.shared.trade.SharedTradeManagePlus.ListPurchaseOrders:input_type -> api.shared.trade.ListOrdersRequest
-	10, // 14: api.shared.trade.SharedTradeManagePlus.GetPurchaseOrder:input_type -> api.shared.trade.OrderKey
-	11, // 15: api.shared.trade.SharedTradeManagePlus.StartPayment:input_type -> api.shared.trade.StartPaymentRequest
-	12, // 16: api.shared.trade.SharedTradeManagePlus.GetPayment:input_type -> api.shared.trade.GetPaymentRequest
-	13, // 17: api.shared.trade.SharedTradeManagePlus.ResumePayment:input_type -> api.shared.trade.ResumePaymentRequest
-	13, // 18: api.shared.trade.SharedTradeManagePlus.ClosePaymentAttempt:input_type -> api.shared.trade.ResumePaymentRequest
-	11, // 19: api.shared.trade.SharedTradeManagePlus.ConfirmPayeeChange:input_type -> api.shared.trade.StartPaymentRequest
-	14, // 20: api.shared.trade.SharedTradeManagePlus.CancelPurchaseOrder:input_type -> api.shared.trade.CancelOrderRequest
-	14, // 21: api.shared.trade.SharedTradeManagePlus.CancelOrder:input_type -> api.shared.trade.CancelOrderRequest
-	15, // 22: api.shared.trade.SharedTradeManagePlus.AcceptServiceBatch:input_type -> api.shared.trade.DeliveryRequest
-	16, // 23: api.shared.trade.SharedTradeManagePlus.GetDeliveryBatches:input_type -> api.shared.trade.ServiceBatchesRequest
-	17, // 24: api.shared.trade.SharedTradeManagePlus.IssuePickupPass:input_type -> api.shared.trade.PickupPassRequest
-	17, // 25: api.shared.trade.SharedTradeManagePlus.RevokePickupPass:input_type -> api.shared.trade.PickupPassRequest
-	18, // 26: api.shared.trade.SharedTradeManagePlus.DecideExtension:input_type -> api.shared.trade.DecideExtensionRequest
-	19, // 27: api.shared.trade.SharedTradeManagePlus.GetShopCollection:input_type -> api.shared.trade.GetShopCollectionRequest
-	20, // 28: api.shared.trade.SharedTradeManagePlus.SetShopCollection:input_type -> api.shared.trade.SetShopCollectionRequest
-	21, // 29: api.shared.trade.SharedTradeManagePlus.GetShopGate:input_type -> api.shared.trade.GetShopGateRequest
-	22, // 30: api.shared.trade.SharedTradeManagePlus.SetShopGate:input_type -> api.shared.trade.SetShopGateRequest
-	9,  // 31: api.shared.trade.SharedTradeManagePlus.ListSalesOrders:input_type -> api.shared.trade.ListOrdersRequest
-	10, // 32: api.shared.trade.SharedTradeManagePlus.GetSalesOrder:input_type -> api.shared.trade.OrderKey
-	23, // 33: api.shared.trade.SharedTradeManagePlus.SetServicePolicy:input_type -> api.shared.trade.SetServicePolicyRequest
-	24, // 34: api.shared.trade.SharedTradeManagePlus.AcceptOrder:input_type -> api.shared.trade.ServiceDecisionRequest
-	24, // 35: api.shared.trade.SharedTradeManagePlus.RejectOrder:input_type -> api.shared.trade.ServiceDecisionRequest
-	25, // 36: api.shared.trade.SharedTradeManagePlus.ProposeExtension:input_type -> api.shared.trade.ProposeExtensionRequest
-	16, // 37: api.shared.trade.SharedTradeManagePlus.GetSalesBatches:input_type -> api.shared.trade.ServiceBatchesRequest
-	26, // 38: api.shared.trade.SharedTradeManagePlus.GetPurchaseAfterSale:input_type -> api.shared.trade.AfterSaleKey
-	27, // 39: api.shared.trade.SharedTradeManagePlus.ListAfterSales:input_type -> api.shared.trade.ListAfterSalesRequest
-	26, // 40: api.shared.trade.SharedTradeManagePlus.GetSalesAfterSale:input_type -> api.shared.trade.AfterSaleKey
-	28, // 41: api.shared.trade.SharedTradeManagePlus.ReviewAfterSale:input_type -> api.shared.trade.ReviewAfterSaleRequest
-	29, // 42: api.shared.trade.SharedTradeManagePlus.ListIssues:input_type -> api.shared.trade.ListIssuesRequest
-	30, // 43: api.shared.trade.SharedTradeManagePlus.GetIssue:input_type -> api.shared.trade.IssueKey
-	31, // 44: api.shared.trade.SharedTradeManagePlus.ReviewIssue:input_type -> api.shared.trade.ReviewIssueRequest
-	32, // 45: api.shared.trade.SharedTradeManagePlus.ListChecks:input_type -> api.shared.trade.ListChecksRequest
-	33, // 46: api.shared.trade.SharedTradeManagePlus.RecheckDay:input_type -> api.shared.trade.RecheckDayRequest
-	34, // 47: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOffers:input_type -> api.shared.trade.ListSubscriptionOffersRequest
-	35, // 48: api.shared.trade.SharedTradeManagePlus.QuoteSubscription:input_type -> api.shared.trade.QuoteSubscriptionRequest
-	7,  // 49: api.shared.trade.SharedTradeManagePlus.GetSubscriptionQuote:input_type -> api.shared.trade.GetQuoteRequest
-	36, // 50: api.shared.trade.SharedTradeManagePlus.ConfirmSubscription:input_type -> api.shared.trade.ConfirmSubscriptionRequest
-	9,  // 51: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOrders:input_type -> api.shared.trade.ListOrdersRequest
-	10, // 52: api.shared.trade.SharedTradeManagePlus.GetSubscriptionOrder:input_type -> api.shared.trade.OrderKey
-	11, // 53: api.shared.trade.SharedTradeManagePlus.StartSubscriptionPayment:input_type -> api.shared.trade.StartPaymentRequest
-	13, // 54: api.shared.trade.SharedTradeManagePlus.ResumeSubscriptionPayment:input_type -> api.shared.trade.ResumePaymentRequest
-	13, // 55: api.shared.trade.SharedTradeManagePlus.CloseSubscriptionPaymentAttempt:input_type -> api.shared.trade.ResumePaymentRequest
-	12, // 56: api.shared.trade.SharedTradeManagePlus.GetSubscriptionPayment:input_type -> api.shared.trade.GetPaymentRequest
-	14, // 57: api.shared.trade.SharedTradeManagePlus.CancelSubscriptionOrder:input_type -> api.shared.trade.CancelOrderRequest
-	37, // 58: api.shared.trade.SharedTradeManagePlus.PreviewSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundTerms
-	38, // 59: api.shared.trade.SharedTradeManagePlus.RequestSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundRequest
-	39, // 60: api.shared.trade.SharedTradeManagePlus.ConfirmSubscriptionAdjustment:input_type -> api.shared.trade.ConfirmSubscriptionAdjustmentRequest
-	26, // 61: api.shared.trade.SharedTradeManagePlus.GetSubscriptionAfterSale:input_type -> api.shared.trade.AfterSaleKey
-	40, // 62: api.shared.trade.SharedTradeManagePlus.WithdrawSubscriptionAfterSale:input_type -> api.shared.trade.WithdrawAfterSaleRequest
-	37, // 63: api.shared.trade.SharedTradeManagePlus.PreviewSalesSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundTerms
-	38, // 64: api.shared.trade.SharedTradeManagePlus.RecordSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundRequest
-	28, // 65: api.shared.trade.SharedTradeManagePlus.ReviewSubscriptionRefund:input_type -> api.shared.trade.ReviewAfterSaleRequest
-	28, // 66: api.shared.trade.SharedTradeManagePlus.ApproveSubscriptionException:input_type -> api.shared.trade.ReviewAfterSaleRequest
-	41, // 67: api.shared.trade.SharedTradeManagePlus.PreviewInvoice:output_type -> api.shared.trade.InvoicePreview
-	42, // 68: api.shared.trade.SharedTradeManagePlus.ResolveReturnScope:output_type -> api.shared.trade.ReturnScope
-	43, // 69: api.shared.trade.SharedTradeManagePlus.AuthorizeReverse:output_type -> api.shared.trade.ReturnProgress
-	43, // 70: api.shared.trade.SharedTradeManagePlus.ApproveReturn:output_type -> api.shared.trade.ReturnProgress
-	43, // 71: api.shared.trade.SharedTradeManagePlus.HoldReturn:output_type -> api.shared.trade.ReturnProgress
-	43, // 72: api.shared.trade.SharedTradeManagePlus.ReleaseReturn:output_type -> api.shared.trade.ReturnProgress
-	43, // 73: api.shared.trade.SharedTradeManagePlus.GetReturnProgress:output_type -> api.shared.trade.ReturnProgress
-	44, // 74: api.shared.trade.SharedTradeManagePlus.PreviewReturn:output_type -> api.shared.trade.ReturnPreview
-	45, // 75: api.shared.trade.SharedTradeManagePlus.CreateQuote:output_type -> api.shared.trade.QuoteView
-	45, // 76: api.shared.trade.SharedTradeManagePlus.GetQuote:output_type -> api.shared.trade.QuoteView
-	46, // 77: api.shared.trade.SharedTradeManagePlus.ConfirmQuote:output_type -> api.shared.trade.OrderView
-	47, // 78: api.shared.trade.SharedTradeManagePlus.ListMyOrders:output_type -> api.shared.trade.OrderPage
-	46, // 79: api.shared.trade.SharedTradeManagePlus.GetMyOrder:output_type -> api.shared.trade.OrderView
-	47, // 80: api.shared.trade.SharedTradeManagePlus.ListPurchaseOrders:output_type -> api.shared.trade.OrderPage
-	46, // 81: api.shared.trade.SharedTradeManagePlus.GetPurchaseOrder:output_type -> api.shared.trade.OrderView
-	48, // 82: api.shared.trade.SharedTradeManagePlus.StartPayment:output_type -> api.shared.trade.PaymentAction
-	49, // 83: api.shared.trade.SharedTradeManagePlus.GetPayment:output_type -> api.shared.trade.PaymentView
-	48, // 84: api.shared.trade.SharedTradeManagePlus.ResumePayment:output_type -> api.shared.trade.PaymentAction
-	46, // 85: api.shared.trade.SharedTradeManagePlus.ClosePaymentAttempt:output_type -> api.shared.trade.OrderView
-	48, // 86: api.shared.trade.SharedTradeManagePlus.ConfirmPayeeChange:output_type -> api.shared.trade.PaymentAction
-	46, // 87: api.shared.trade.SharedTradeManagePlus.CancelPurchaseOrder:output_type -> api.shared.trade.OrderView
-	46, // 88: api.shared.trade.SharedTradeManagePlus.CancelOrder:output_type -> api.shared.trade.OrderView
-	46, // 89: api.shared.trade.SharedTradeManagePlus.AcceptServiceBatch:output_type -> api.shared.trade.OrderView
-	50, // 90: api.shared.trade.SharedTradeManagePlus.GetDeliveryBatches:output_type -> api.shared.trade.ServiceWork
-	51, // 91: api.shared.trade.SharedTradeManagePlus.IssuePickupPass:output_type -> api.shared.trade.PickupPassReply
-	51, // 92: api.shared.trade.SharedTradeManagePlus.RevokePickupPass:output_type -> api.shared.trade.PickupPassReply
-	46, // 93: api.shared.trade.SharedTradeManagePlus.DecideExtension:output_type -> api.shared.trade.OrderView
-	52, // 94: api.shared.trade.SharedTradeManagePlus.GetShopCollection:output_type -> api.shared.payment.ShopCollectionView
-	52, // 95: api.shared.trade.SharedTradeManagePlus.SetShopCollection:output_type -> api.shared.payment.ShopCollectionView
-	53, // 96: api.shared.trade.SharedTradeManagePlus.GetShopGate:output_type -> api.shared.trade.ShopGateView
-	53, // 97: api.shared.trade.SharedTradeManagePlus.SetShopGate:output_type -> api.shared.trade.ShopGateView
-	47, // 98: api.shared.trade.SharedTradeManagePlus.ListSalesOrders:output_type -> api.shared.trade.OrderPage
-	46, // 99: api.shared.trade.SharedTradeManagePlus.GetSalesOrder:output_type -> api.shared.trade.OrderView
-	53, // 100: api.shared.trade.SharedTradeManagePlus.SetServicePolicy:output_type -> api.shared.trade.ShopGateView
-	46, // 101: api.shared.trade.SharedTradeManagePlus.AcceptOrder:output_type -> api.shared.trade.OrderView
-	46, // 102: api.shared.trade.SharedTradeManagePlus.RejectOrder:output_type -> api.shared.trade.OrderView
-	46, // 103: api.shared.trade.SharedTradeManagePlus.ProposeExtension:output_type -> api.shared.trade.OrderView
-	50, // 104: api.shared.trade.SharedTradeManagePlus.GetSalesBatches:output_type -> api.shared.trade.ServiceWork
-	54, // 105: api.shared.trade.SharedTradeManagePlus.GetPurchaseAfterSale:output_type -> api.shared.trade.CaseView
-	55, // 106: api.shared.trade.SharedTradeManagePlus.ListAfterSales:output_type -> api.shared.trade.CasePage
-	54, // 107: api.shared.trade.SharedTradeManagePlus.GetSalesAfterSale:output_type -> api.shared.trade.CaseView
-	54, // 108: api.shared.trade.SharedTradeManagePlus.ReviewAfterSale:output_type -> api.shared.trade.CaseView
-	56, // 109: api.shared.trade.SharedTradeManagePlus.ListIssues:output_type -> api.shared.trade.IssuePage
-	57, // 110: api.shared.trade.SharedTradeManagePlus.GetIssue:output_type -> api.shared.trade.IssueView
-	57, // 111: api.shared.trade.SharedTradeManagePlus.ReviewIssue:output_type -> api.shared.trade.IssueView
-	58, // 112: api.shared.trade.SharedTradeManagePlus.ListChecks:output_type -> api.shared.trade.CheckPage
-	59, // 113: api.shared.trade.SharedTradeManagePlus.RecheckDay:output_type -> api.shared.trade.CheckView
-	60, // 114: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOffers:output_type -> api.shared.trade.SubscriptionOfferPage
-	45, // 115: api.shared.trade.SharedTradeManagePlus.QuoteSubscription:output_type -> api.shared.trade.QuoteView
-	45, // 116: api.shared.trade.SharedTradeManagePlus.GetSubscriptionQuote:output_type -> api.shared.trade.QuoteView
-	46, // 117: api.shared.trade.SharedTradeManagePlus.ConfirmSubscription:output_type -> api.shared.trade.OrderView
-	47, // 118: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOrders:output_type -> api.shared.trade.OrderPage
-	46, // 119: api.shared.trade.SharedTradeManagePlus.GetSubscriptionOrder:output_type -> api.shared.trade.OrderView
-	48, // 120: api.shared.trade.SharedTradeManagePlus.StartSubscriptionPayment:output_type -> api.shared.trade.PaymentAction
-	48, // 121: api.shared.trade.SharedTradeManagePlus.ResumeSubscriptionPayment:output_type -> api.shared.trade.PaymentAction
-	46, // 122: api.shared.trade.SharedTradeManagePlus.CloseSubscriptionPaymentAttempt:output_type -> api.shared.trade.OrderView
-	49, // 123: api.shared.trade.SharedTradeManagePlus.GetSubscriptionPayment:output_type -> api.shared.trade.PaymentView
-	46, // 124: api.shared.trade.SharedTradeManagePlus.CancelSubscriptionOrder:output_type -> api.shared.trade.OrderView
-	61, // 125: api.shared.trade.SharedTradeManagePlus.PreviewSubscriptionRefund:output_type -> api.shared.trade.SubscriptionRefundPreview
-	54, // 126: api.shared.trade.SharedTradeManagePlus.RequestSubscriptionRefund:output_type -> api.shared.trade.CaseView
-	54, // 127: api.shared.trade.SharedTradeManagePlus.ConfirmSubscriptionAdjustment:output_type -> api.shared.trade.CaseView
-	54, // 128: api.shared.trade.SharedTradeManagePlus.GetSubscriptionAfterSale:output_type -> api.shared.trade.CaseView
-	54, // 129: api.shared.trade.SharedTradeManagePlus.WithdrawSubscriptionAfterSale:output_type -> api.shared.trade.CaseView
-	61, // 130: api.shared.trade.SharedTradeManagePlus.PreviewSalesSubscriptionRefund:output_type -> api.shared.trade.SubscriptionRefundPreview
-	54, // 131: api.shared.trade.SharedTradeManagePlus.RecordSubscriptionRefund:output_type -> api.shared.trade.CaseView
-	54, // 132: api.shared.trade.SharedTradeManagePlus.ReviewSubscriptionRefund:output_type -> api.shared.trade.CaseView
-	54, // 133: api.shared.trade.SharedTradeManagePlus.ApproveSubscriptionException:output_type -> api.shared.trade.CaseView
-	67, // [67:134] is the sub-list for method output_type
-	0,  // [0:67] is the sub-list for method input_type
+	1,  // 1: api.shared.trade.SharedTradeManagePlus.HoldInvoice:input_type -> api.shared.trade.InvoiceCommand
+	2,  // 2: api.shared.trade.SharedTradeManagePlus.GetInvoiceHold:input_type -> api.shared.trade.InvoiceLookup
+	1,  // 3: api.shared.trade.SharedTradeManagePlus.BeginInvoiceIssue:input_type -> api.shared.trade.InvoiceCommand
+	1,  // 4: api.shared.trade.SharedTradeManagePlus.CommitInvoice:input_type -> api.shared.trade.InvoiceCommand
+	1,  // 5: api.shared.trade.SharedTradeManagePlus.ReleaseInvoice:input_type -> api.shared.trade.InvoiceCommand
+	3,  // 6: api.shared.trade.SharedTradeManagePlus.ListInvoiceAdjustments:input_type -> api.shared.trade.InvoiceChangesRequest
+	1,  // 7: api.shared.trade.SharedTradeManagePlus.BeginInvoiceAdjustment:input_type -> api.shared.trade.InvoiceCommand
+	1,  // 8: api.shared.trade.SharedTradeManagePlus.AcknowledgeInvoiceAdjustment:input_type -> api.shared.trade.InvoiceCommand
+	4,  // 9: api.shared.trade.SharedTradeManagePlus.ResolveReturnScope:input_type -> api.shared.trade.ReturnScopeRequest
+	5,  // 10: api.shared.trade.SharedTradeManagePlus.AuthorizeReverse:input_type -> api.shared.trade.ReturnApproval
+	5,  // 11: api.shared.trade.SharedTradeManagePlus.ApproveReturn:input_type -> api.shared.trade.ReturnApproval
+	6,  // 12: api.shared.trade.SharedTradeManagePlus.HoldReturn:input_type -> api.shared.trade.ReturnCommand
+	6,  // 13: api.shared.trade.SharedTradeManagePlus.ReleaseReturn:input_type -> api.shared.trade.ReturnCommand
+	7,  // 14: api.shared.trade.SharedTradeManagePlus.GetReturnProgress:input_type -> api.shared.trade.ReturnLookup
+	8,  // 15: api.shared.trade.SharedTradeManagePlus.PreviewReturn:input_type -> api.shared.trade.PreviewReturnRequest
+	9,  // 16: api.shared.trade.SharedTradeManagePlus.CreateQuote:input_type -> api.shared.trade.CreateQuoteRequest
+	10, // 17: api.shared.trade.SharedTradeManagePlus.GetQuote:input_type -> api.shared.trade.GetQuoteRequest
+	11, // 18: api.shared.trade.SharedTradeManagePlus.ConfirmQuote:input_type -> api.shared.trade.ConfirmQuoteRequest
+	12, // 19: api.shared.trade.SharedTradeManagePlus.ListMyOrders:input_type -> api.shared.trade.ListOrdersRequest
+	13, // 20: api.shared.trade.SharedTradeManagePlus.GetMyOrder:input_type -> api.shared.trade.OrderKey
+	12, // 21: api.shared.trade.SharedTradeManagePlus.ListPurchaseOrders:input_type -> api.shared.trade.ListOrdersRequest
+	13, // 22: api.shared.trade.SharedTradeManagePlus.GetPurchaseOrder:input_type -> api.shared.trade.OrderKey
+	14, // 23: api.shared.trade.SharedTradeManagePlus.StartPayment:input_type -> api.shared.trade.StartPaymentRequest
+	15, // 24: api.shared.trade.SharedTradeManagePlus.GetPayment:input_type -> api.shared.trade.GetPaymentRequest
+	16, // 25: api.shared.trade.SharedTradeManagePlus.ResumePayment:input_type -> api.shared.trade.ResumePaymentRequest
+	16, // 26: api.shared.trade.SharedTradeManagePlus.ClosePaymentAttempt:input_type -> api.shared.trade.ResumePaymentRequest
+	14, // 27: api.shared.trade.SharedTradeManagePlus.ConfirmPayeeChange:input_type -> api.shared.trade.StartPaymentRequest
+	17, // 28: api.shared.trade.SharedTradeManagePlus.CancelPurchaseOrder:input_type -> api.shared.trade.CancelOrderRequest
+	17, // 29: api.shared.trade.SharedTradeManagePlus.CancelOrder:input_type -> api.shared.trade.CancelOrderRequest
+	18, // 30: api.shared.trade.SharedTradeManagePlus.AcceptServiceBatch:input_type -> api.shared.trade.DeliveryRequest
+	19, // 31: api.shared.trade.SharedTradeManagePlus.GetDeliveryBatches:input_type -> api.shared.trade.ServiceBatchesRequest
+	20, // 32: api.shared.trade.SharedTradeManagePlus.IssuePickupPass:input_type -> api.shared.trade.PickupPassRequest
+	20, // 33: api.shared.trade.SharedTradeManagePlus.RevokePickupPass:input_type -> api.shared.trade.PickupPassRequest
+	21, // 34: api.shared.trade.SharedTradeManagePlus.DecideExtension:input_type -> api.shared.trade.DecideExtensionRequest
+	22, // 35: api.shared.trade.SharedTradeManagePlus.GetShopCollection:input_type -> api.shared.trade.GetShopCollectionRequest
+	23, // 36: api.shared.trade.SharedTradeManagePlus.SetShopCollection:input_type -> api.shared.trade.SetShopCollectionRequest
+	24, // 37: api.shared.trade.SharedTradeManagePlus.GetShopGate:input_type -> api.shared.trade.GetShopGateRequest
+	25, // 38: api.shared.trade.SharedTradeManagePlus.SetShopGate:input_type -> api.shared.trade.SetShopGateRequest
+	12, // 39: api.shared.trade.SharedTradeManagePlus.ListSalesOrders:input_type -> api.shared.trade.ListOrdersRequest
+	13, // 40: api.shared.trade.SharedTradeManagePlus.GetSalesOrder:input_type -> api.shared.trade.OrderKey
+	26, // 41: api.shared.trade.SharedTradeManagePlus.SetServicePolicy:input_type -> api.shared.trade.SetServicePolicyRequest
+	27, // 42: api.shared.trade.SharedTradeManagePlus.AcceptOrder:input_type -> api.shared.trade.ServiceDecisionRequest
+	27, // 43: api.shared.trade.SharedTradeManagePlus.RejectOrder:input_type -> api.shared.trade.ServiceDecisionRequest
+	28, // 44: api.shared.trade.SharedTradeManagePlus.ProposeExtension:input_type -> api.shared.trade.ProposeExtensionRequest
+	19, // 45: api.shared.trade.SharedTradeManagePlus.GetSalesBatches:input_type -> api.shared.trade.ServiceBatchesRequest
+	29, // 46: api.shared.trade.SharedTradeManagePlus.GetPurchaseAfterSale:input_type -> api.shared.trade.AfterSaleKey
+	30, // 47: api.shared.trade.SharedTradeManagePlus.ListAfterSales:input_type -> api.shared.trade.ListAfterSalesRequest
+	29, // 48: api.shared.trade.SharedTradeManagePlus.GetSalesAfterSale:input_type -> api.shared.trade.AfterSaleKey
+	31, // 49: api.shared.trade.SharedTradeManagePlus.ReviewAfterSale:input_type -> api.shared.trade.ReviewAfterSaleRequest
+	32, // 50: api.shared.trade.SharedTradeManagePlus.ListIssues:input_type -> api.shared.trade.ListIssuesRequest
+	33, // 51: api.shared.trade.SharedTradeManagePlus.GetIssue:input_type -> api.shared.trade.IssueKey
+	34, // 52: api.shared.trade.SharedTradeManagePlus.ReviewIssue:input_type -> api.shared.trade.ReviewIssueRequest
+	35, // 53: api.shared.trade.SharedTradeManagePlus.ListChecks:input_type -> api.shared.trade.ListChecksRequest
+	36, // 54: api.shared.trade.SharedTradeManagePlus.RecheckDay:input_type -> api.shared.trade.RecheckDayRequest
+	37, // 55: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOffers:input_type -> api.shared.trade.ListSubscriptionOffersRequest
+	38, // 56: api.shared.trade.SharedTradeManagePlus.QuoteSubscription:input_type -> api.shared.trade.QuoteSubscriptionRequest
+	10, // 57: api.shared.trade.SharedTradeManagePlus.GetSubscriptionQuote:input_type -> api.shared.trade.GetQuoteRequest
+	39, // 58: api.shared.trade.SharedTradeManagePlus.ConfirmSubscription:input_type -> api.shared.trade.ConfirmSubscriptionRequest
+	12, // 59: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOrders:input_type -> api.shared.trade.ListOrdersRequest
+	13, // 60: api.shared.trade.SharedTradeManagePlus.GetSubscriptionOrder:input_type -> api.shared.trade.OrderKey
+	14, // 61: api.shared.trade.SharedTradeManagePlus.StartSubscriptionPayment:input_type -> api.shared.trade.StartPaymentRequest
+	16, // 62: api.shared.trade.SharedTradeManagePlus.ResumeSubscriptionPayment:input_type -> api.shared.trade.ResumePaymentRequest
+	16, // 63: api.shared.trade.SharedTradeManagePlus.CloseSubscriptionPaymentAttempt:input_type -> api.shared.trade.ResumePaymentRequest
+	15, // 64: api.shared.trade.SharedTradeManagePlus.GetSubscriptionPayment:input_type -> api.shared.trade.GetPaymentRequest
+	17, // 65: api.shared.trade.SharedTradeManagePlus.CancelSubscriptionOrder:input_type -> api.shared.trade.CancelOrderRequest
+	40, // 66: api.shared.trade.SharedTradeManagePlus.PreviewSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundTerms
+	41, // 67: api.shared.trade.SharedTradeManagePlus.RequestSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundRequest
+	42, // 68: api.shared.trade.SharedTradeManagePlus.ConfirmSubscriptionAdjustment:input_type -> api.shared.trade.ConfirmSubscriptionAdjustmentRequest
+	29, // 69: api.shared.trade.SharedTradeManagePlus.GetSubscriptionAfterSale:input_type -> api.shared.trade.AfterSaleKey
+	43, // 70: api.shared.trade.SharedTradeManagePlus.WithdrawSubscriptionAfterSale:input_type -> api.shared.trade.WithdrawAfterSaleRequest
+	40, // 71: api.shared.trade.SharedTradeManagePlus.PreviewSalesSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundTerms
+	41, // 72: api.shared.trade.SharedTradeManagePlus.RecordSubscriptionRefund:input_type -> api.shared.trade.SubscriptionRefundRequest
+	31, // 73: api.shared.trade.SharedTradeManagePlus.ReviewSubscriptionRefund:input_type -> api.shared.trade.ReviewAfterSaleRequest
+	31, // 74: api.shared.trade.SharedTradeManagePlus.ApproveSubscriptionException:input_type -> api.shared.trade.ReviewAfterSaleRequest
+	44, // 75: api.shared.trade.SharedTradeManagePlus.PreviewInvoice:output_type -> api.shared.trade.InvoicePreview
+	45, // 76: api.shared.trade.SharedTradeManagePlus.HoldInvoice:output_type -> api.shared.trade.InvoiceReceipt
+	45, // 77: api.shared.trade.SharedTradeManagePlus.GetInvoiceHold:output_type -> api.shared.trade.InvoiceReceipt
+	45, // 78: api.shared.trade.SharedTradeManagePlus.BeginInvoiceIssue:output_type -> api.shared.trade.InvoiceReceipt
+	45, // 79: api.shared.trade.SharedTradeManagePlus.CommitInvoice:output_type -> api.shared.trade.InvoiceReceipt
+	45, // 80: api.shared.trade.SharedTradeManagePlus.ReleaseInvoice:output_type -> api.shared.trade.InvoiceReceipt
+	46, // 81: api.shared.trade.SharedTradeManagePlus.ListInvoiceAdjustments:output_type -> api.shared.trade.InvoiceChanges
+	45, // 82: api.shared.trade.SharedTradeManagePlus.BeginInvoiceAdjustment:output_type -> api.shared.trade.InvoiceReceipt
+	45, // 83: api.shared.trade.SharedTradeManagePlus.AcknowledgeInvoiceAdjustment:output_type -> api.shared.trade.InvoiceReceipt
+	47, // 84: api.shared.trade.SharedTradeManagePlus.ResolveReturnScope:output_type -> api.shared.trade.ReturnScope
+	48, // 85: api.shared.trade.SharedTradeManagePlus.AuthorizeReverse:output_type -> api.shared.trade.ReturnProgress
+	48, // 86: api.shared.trade.SharedTradeManagePlus.ApproveReturn:output_type -> api.shared.trade.ReturnProgress
+	48, // 87: api.shared.trade.SharedTradeManagePlus.HoldReturn:output_type -> api.shared.trade.ReturnProgress
+	48, // 88: api.shared.trade.SharedTradeManagePlus.ReleaseReturn:output_type -> api.shared.trade.ReturnProgress
+	48, // 89: api.shared.trade.SharedTradeManagePlus.GetReturnProgress:output_type -> api.shared.trade.ReturnProgress
+	49, // 90: api.shared.trade.SharedTradeManagePlus.PreviewReturn:output_type -> api.shared.trade.ReturnPreview
+	50, // 91: api.shared.trade.SharedTradeManagePlus.CreateQuote:output_type -> api.shared.trade.QuoteView
+	50, // 92: api.shared.trade.SharedTradeManagePlus.GetQuote:output_type -> api.shared.trade.QuoteView
+	51, // 93: api.shared.trade.SharedTradeManagePlus.ConfirmQuote:output_type -> api.shared.trade.OrderView
+	52, // 94: api.shared.trade.SharedTradeManagePlus.ListMyOrders:output_type -> api.shared.trade.OrderPage
+	51, // 95: api.shared.trade.SharedTradeManagePlus.GetMyOrder:output_type -> api.shared.trade.OrderView
+	52, // 96: api.shared.trade.SharedTradeManagePlus.ListPurchaseOrders:output_type -> api.shared.trade.OrderPage
+	51, // 97: api.shared.trade.SharedTradeManagePlus.GetPurchaseOrder:output_type -> api.shared.trade.OrderView
+	53, // 98: api.shared.trade.SharedTradeManagePlus.StartPayment:output_type -> api.shared.trade.PaymentAction
+	54, // 99: api.shared.trade.SharedTradeManagePlus.GetPayment:output_type -> api.shared.trade.PaymentView
+	53, // 100: api.shared.trade.SharedTradeManagePlus.ResumePayment:output_type -> api.shared.trade.PaymentAction
+	51, // 101: api.shared.trade.SharedTradeManagePlus.ClosePaymentAttempt:output_type -> api.shared.trade.OrderView
+	53, // 102: api.shared.trade.SharedTradeManagePlus.ConfirmPayeeChange:output_type -> api.shared.trade.PaymentAction
+	51, // 103: api.shared.trade.SharedTradeManagePlus.CancelPurchaseOrder:output_type -> api.shared.trade.OrderView
+	51, // 104: api.shared.trade.SharedTradeManagePlus.CancelOrder:output_type -> api.shared.trade.OrderView
+	51, // 105: api.shared.trade.SharedTradeManagePlus.AcceptServiceBatch:output_type -> api.shared.trade.OrderView
+	55, // 106: api.shared.trade.SharedTradeManagePlus.GetDeliveryBatches:output_type -> api.shared.trade.ServiceWork
+	56, // 107: api.shared.trade.SharedTradeManagePlus.IssuePickupPass:output_type -> api.shared.trade.PickupPassReply
+	56, // 108: api.shared.trade.SharedTradeManagePlus.RevokePickupPass:output_type -> api.shared.trade.PickupPassReply
+	51, // 109: api.shared.trade.SharedTradeManagePlus.DecideExtension:output_type -> api.shared.trade.OrderView
+	57, // 110: api.shared.trade.SharedTradeManagePlus.GetShopCollection:output_type -> api.shared.payment.ShopCollectionView
+	57, // 111: api.shared.trade.SharedTradeManagePlus.SetShopCollection:output_type -> api.shared.payment.ShopCollectionView
+	58, // 112: api.shared.trade.SharedTradeManagePlus.GetShopGate:output_type -> api.shared.trade.ShopGateView
+	58, // 113: api.shared.trade.SharedTradeManagePlus.SetShopGate:output_type -> api.shared.trade.ShopGateView
+	52, // 114: api.shared.trade.SharedTradeManagePlus.ListSalesOrders:output_type -> api.shared.trade.OrderPage
+	51, // 115: api.shared.trade.SharedTradeManagePlus.GetSalesOrder:output_type -> api.shared.trade.OrderView
+	58, // 116: api.shared.trade.SharedTradeManagePlus.SetServicePolicy:output_type -> api.shared.trade.ShopGateView
+	51, // 117: api.shared.trade.SharedTradeManagePlus.AcceptOrder:output_type -> api.shared.trade.OrderView
+	51, // 118: api.shared.trade.SharedTradeManagePlus.RejectOrder:output_type -> api.shared.trade.OrderView
+	51, // 119: api.shared.trade.SharedTradeManagePlus.ProposeExtension:output_type -> api.shared.trade.OrderView
+	55, // 120: api.shared.trade.SharedTradeManagePlus.GetSalesBatches:output_type -> api.shared.trade.ServiceWork
+	59, // 121: api.shared.trade.SharedTradeManagePlus.GetPurchaseAfterSale:output_type -> api.shared.trade.CaseView
+	60, // 122: api.shared.trade.SharedTradeManagePlus.ListAfterSales:output_type -> api.shared.trade.CasePage
+	59, // 123: api.shared.trade.SharedTradeManagePlus.GetSalesAfterSale:output_type -> api.shared.trade.CaseView
+	59, // 124: api.shared.trade.SharedTradeManagePlus.ReviewAfterSale:output_type -> api.shared.trade.CaseView
+	61, // 125: api.shared.trade.SharedTradeManagePlus.ListIssues:output_type -> api.shared.trade.IssuePage
+	62, // 126: api.shared.trade.SharedTradeManagePlus.GetIssue:output_type -> api.shared.trade.IssueView
+	62, // 127: api.shared.trade.SharedTradeManagePlus.ReviewIssue:output_type -> api.shared.trade.IssueView
+	63, // 128: api.shared.trade.SharedTradeManagePlus.ListChecks:output_type -> api.shared.trade.CheckPage
+	64, // 129: api.shared.trade.SharedTradeManagePlus.RecheckDay:output_type -> api.shared.trade.CheckView
+	65, // 130: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOffers:output_type -> api.shared.trade.SubscriptionOfferPage
+	50, // 131: api.shared.trade.SharedTradeManagePlus.QuoteSubscription:output_type -> api.shared.trade.QuoteView
+	50, // 132: api.shared.trade.SharedTradeManagePlus.GetSubscriptionQuote:output_type -> api.shared.trade.QuoteView
+	51, // 133: api.shared.trade.SharedTradeManagePlus.ConfirmSubscription:output_type -> api.shared.trade.OrderView
+	52, // 134: api.shared.trade.SharedTradeManagePlus.ListSubscriptionOrders:output_type -> api.shared.trade.OrderPage
+	51, // 135: api.shared.trade.SharedTradeManagePlus.GetSubscriptionOrder:output_type -> api.shared.trade.OrderView
+	53, // 136: api.shared.trade.SharedTradeManagePlus.StartSubscriptionPayment:output_type -> api.shared.trade.PaymentAction
+	53, // 137: api.shared.trade.SharedTradeManagePlus.ResumeSubscriptionPayment:output_type -> api.shared.trade.PaymentAction
+	51, // 138: api.shared.trade.SharedTradeManagePlus.CloseSubscriptionPaymentAttempt:output_type -> api.shared.trade.OrderView
+	54, // 139: api.shared.trade.SharedTradeManagePlus.GetSubscriptionPayment:output_type -> api.shared.trade.PaymentView
+	51, // 140: api.shared.trade.SharedTradeManagePlus.CancelSubscriptionOrder:output_type -> api.shared.trade.OrderView
+	66, // 141: api.shared.trade.SharedTradeManagePlus.PreviewSubscriptionRefund:output_type -> api.shared.trade.SubscriptionRefundPreview
+	59, // 142: api.shared.trade.SharedTradeManagePlus.RequestSubscriptionRefund:output_type -> api.shared.trade.CaseView
+	59, // 143: api.shared.trade.SharedTradeManagePlus.ConfirmSubscriptionAdjustment:output_type -> api.shared.trade.CaseView
+	59, // 144: api.shared.trade.SharedTradeManagePlus.GetSubscriptionAfterSale:output_type -> api.shared.trade.CaseView
+	59, // 145: api.shared.trade.SharedTradeManagePlus.WithdrawSubscriptionAfterSale:output_type -> api.shared.trade.CaseView
+	66, // 146: api.shared.trade.SharedTradeManagePlus.PreviewSalesSubscriptionRefund:output_type -> api.shared.trade.SubscriptionRefundPreview
+	59, // 147: api.shared.trade.SharedTradeManagePlus.RecordSubscriptionRefund:output_type -> api.shared.trade.CaseView
+	59, // 148: api.shared.trade.SharedTradeManagePlus.ReviewSubscriptionRefund:output_type -> api.shared.trade.CaseView
+	59, // 149: api.shared.trade.SharedTradeManagePlus.ApproveSubscriptionException:output_type -> api.shared.trade.CaseView
+	75, // [75:150] is the sub-list for method output_type
+	0,  // [0:75] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
