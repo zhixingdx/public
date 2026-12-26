@@ -3818,6 +3818,1945 @@ func (x *DocumentDetail) GetTicket() *Ticket {
 	return nil
 }
 
+// 原件上传用途固定。服务端按原商单、销售主体、票据和员工绑定。
+type OriginalSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Format        string                 `protobuf:"bytes,1,opt,name=format,proto3" json:"format,omitempty"`
+	SizeBytes     int64                  `protobuf:"varint,2,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
+	Sha256        string                 `protobuf:"bytes,3,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OriginalSpec) Reset() {
+	*x = OriginalSpec{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OriginalSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OriginalSpec) ProtoMessage() {}
+
+func (x *OriginalSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OriginalSpec.ProtoReflect.Descriptor instead.
+func (*OriginalSpec) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *OriginalSpec) GetFormat() string {
+	if x != nil {
+		return x.Format
+	}
+	return ""
+}
+
+func (x *OriginalSpec) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
+func (x *OriginalSpec) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+type UploadOriginal struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *DocumentKey           `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Spec          *OriginalSpec          `protobuf:"bytes,3,opt,name=spec,proto3" json:"spec,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadOriginal) Reset() {
+	*x = UploadOriginal{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadOriginal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadOriginal) ProtoMessage() {}
+
+func (x *UploadOriginal) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadOriginal.ProtoReflect.Descriptor instead.
+func (*UploadOriginal) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *UploadOriginal) GetKey() *DocumentKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *UploadOriginal) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *UploadOriginal) GetSpec() *OriginalSpec {
+	if x != nil {
+		return x.Spec
+	}
+	return nil
+}
+
+type UploadToken struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UploadID      string                 `protobuf:"bytes,1,opt,name=uploadID,proto3" json:"uploadID,omitempty"`
+	TemporaryURL  string                 `protobuf:"bytes,2,opt,name=temporaryURL,proto3" json:"temporaryURL,omitempty"`
+	UploadURL     string                 `protobuf:"bytes,3,opt,name=uploadURL,proto3" json:"uploadURL,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	ContentType   string                 `protobuf:"bytes,5,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadToken) Reset() {
+	*x = UploadToken{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadToken) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadToken) ProtoMessage() {}
+
+func (x *UploadToken) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadToken.ProtoReflect.Descriptor instead.
+func (*UploadToken) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *UploadToken) GetUploadID() string {
+	if x != nil {
+		return x.UploadID
+	}
+	return ""
+}
+
+func (x *UploadToken) GetTemporaryURL() string {
+	if x != nil {
+		return x.TemporaryURL
+	}
+	return ""
+}
+
+func (x *UploadToken) GetUploadURL() string {
+	if x != nil {
+		return x.UploadURL
+	}
+	return ""
+}
+
+func (x *UploadToken) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *UploadToken) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+type Attach struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Request       *UploadOriginal        `protobuf:"bytes,1,opt,name=request,proto3" json:"request,omitempty"`
+	UploadID      string                 `protobuf:"bytes,2,opt,name=uploadID,proto3" json:"uploadID,omitempty"`
+	TemporaryURL  string                 `protobuf:"bytes,3,opt,name=temporaryURL,proto3" json:"temporaryURL,omitempty"`
+	Channel       string                 `protobuf:"bytes,4,opt,name=channel,proto3" json:"channel,omitempty"`
+	Evidence      string                 `protobuf:"bytes,5,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Attach) Reset() {
+	*x = Attach{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Attach) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Attach) ProtoMessage() {}
+
+func (x *Attach) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Attach.ProtoReflect.Descriptor instead.
+func (*Attach) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *Attach) GetRequest() *UploadOriginal {
+	if x != nil {
+		return x.Request
+	}
+	return nil
+}
+
+func (x *Attach) GetUploadID() string {
+	if x != nil {
+		return x.UploadID
+	}
+	return ""
+}
+
+func (x *Attach) GetTemporaryURL() string {
+	if x != nil {
+		return x.TemporaryURL
+	}
+	return ""
+}
+
+func (x *Attach) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+func (x *Attach) GetEvidence() string {
+	if x != nil {
+		return x.Evidence
+	}
+	return ""
+}
+
+type OriginalKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *DocumentKey           `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	OriginalID    string                 `protobuf:"bytes,2,opt,name=originalID,proto3" json:"originalID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OriginalKey) Reset() {
+	*x = OriginalKey{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OriginalKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OriginalKey) ProtoMessage() {}
+
+func (x *OriginalKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OriginalKey.ProtoReflect.Descriptor instead.
+func (*OriginalKey) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *OriginalKey) GetKey() *DocumentKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *OriginalKey) GetOriginalID() string {
+	if x != nil {
+		return x.OriginalID
+	}
+	return ""
+}
+
+type ArchiveView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *OriginalKey           `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Spec          *OriginalSpec          `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
+	ArchivedAt    int64                  `protobuf:"varint,3,opt,name=archivedAt,proto3" json:"archivedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArchiveView) Reset() {
+	*x = ArchiveView{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArchiveView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArchiveView) ProtoMessage() {}
+
+func (x *ArchiveView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArchiveView.ProtoReflect.Descriptor instead.
+func (*ArchiveView) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *ArchiveView) GetKey() *OriginalKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ArchiveView) GetSpec() *OriginalSpec {
+	if x != nil {
+		return x.Spec
+	}
+	return nil
+}
+
+func (x *ArchiveView) GetArchivedAt() int64 {
+	if x != nil {
+		return x.ArchivedAt
+	}
+	return 0
+}
+
+type Archives struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Files               []*ArchiveView         `protobuf:"bytes,1,rep,name=files,proto3" json:"files,omitempty"`
+	DeliveredExternally bool                   `protobuf:"varint,2,opt,name=deliveredExternally,proto3" json:"deliveredExternally,omitempty"`
+	Delivered           bool                   `protobuf:"varint,3,opt,name=delivered,proto3" json:"delivered,omitempty"`
+	Guidance            string                 `protobuf:"bytes,4,opt,name=guidance,proto3" json:"guidance,omitempty"`
+	LastBatch           int64                  `protobuf:"varint,5,opt,name=lastBatch,proto3" json:"lastBatch,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *Archives) Reset() {
+	*x = Archives{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Archives) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Archives) ProtoMessage() {}
+
+func (x *Archives) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Archives.ProtoReflect.Descriptor instead.
+func (*Archives) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *Archives) GetFiles() []*ArchiveView {
+	if x != nil {
+		return x.Files
+	}
+	return nil
+}
+
+func (x *Archives) GetDeliveredExternally() bool {
+	if x != nil {
+		return x.DeliveredExternally
+	}
+	return false
+}
+
+func (x *Archives) GetDelivered() bool {
+	if x != nil {
+		return x.Delivered
+	}
+	return false
+}
+
+func (x *Archives) GetGuidance() string {
+	if x != nil {
+		return x.Guidance
+	}
+	return ""
+}
+
+func (x *Archives) GetLastBatch() int64 {
+	if x != nil {
+		return x.LastBatch
+	}
+	return 0
+}
+
+type PrivateDownload struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,2,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	Archive       *ArchiveView           `protobuf:"bytes,3,opt,name=archive,proto3" json:"archive,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivateDownload) Reset() {
+	*x = PrivateDownload{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateDownload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateDownload) ProtoMessage() {}
+
+func (x *PrivateDownload) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateDownload.ProtoReflect.Descriptor instead.
+func (*PrivateDownload) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *PrivateDownload) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *PrivateDownload) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *PrivateDownload) GetArchive() *ArchiveView {
+	if x != nil {
+		return x.Archive
+	}
+	return nil
+}
+
+type Delivery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *DocumentKey           `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Previous      int64                  `protobuf:"varint,3,opt,name=previous,proto3" json:"previous,omitempty"`
+	Guidance      string                 `protobuf:"bytes,4,opt,name=guidance,proto3" json:"guidance,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Delivery) Reset() {
+	*x = Delivery{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Delivery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Delivery) ProtoMessage() {}
+
+func (x *Delivery) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Delivery.ProtoReflect.Descriptor instead.
+func (*Delivery) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *Delivery) GetKey() *DocumentKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *Delivery) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *Delivery) GetPrevious() int64 {
+	if x != nil {
+		return x.Previous
+	}
+	return 0
+}
+
+func (x *Delivery) GetGuidance() string {
+	if x != nil {
+		return x.Guidance
+	}
+	return ""
+}
+
+type NoticeKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *DocumentKey           `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	NoticeID      string                 `protobuf:"bytes,2,opt,name=noticeID,proto3" json:"noticeID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NoticeKey) Reset() {
+	*x = NoticeKey{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoticeKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoticeKey) ProtoMessage() {}
+
+func (x *NoticeKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoticeKey.ProtoReflect.Descriptor instead.
+func (*NoticeKey) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *NoticeKey) GetKey() *DocumentKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *NoticeKey) GetNoticeID() string {
+	if x != nil {
+		return x.NoticeID
+	}
+	return ""
+}
+
+type Notice struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *NoticeKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	SentAt        int64                  `protobuf:"varint,2,opt,name=sentAt,proto3" json:"sentAt,omitempty"`
+	Batch         int64                  `protobuf:"varint,3,opt,name=batch,proto3" json:"batch,omitempty"`
+	ReadAt        int64                  `protobuf:"varint,4,opt,name=readAt,proto3" json:"readAt,omitempty"`
+	External      bool                   `protobuf:"varint,5,opt,name=external,proto3" json:"external,omitempty"`
+	Red           bool                   `protobuf:"varint,6,opt,name=red,proto3" json:"red,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Notice) Reset() {
+	*x = Notice{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Notice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Notice) ProtoMessage() {}
+
+func (x *Notice) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Notice.ProtoReflect.Descriptor instead.
+func (*Notice) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *Notice) GetKey() *NoticeKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *Notice) GetSentAt() int64 {
+	if x != nil {
+		return x.SentAt
+	}
+	return 0
+}
+
+func (x *Notice) GetBatch() int64 {
+	if x != nil {
+		return x.Batch
+	}
+	return 0
+}
+
+func (x *Notice) GetReadAt() int64 {
+	if x != nil {
+		return x.ReadAt
+	}
+	return 0
+}
+
+func (x *Notice) GetExternal() bool {
+	if x != nil {
+		return x.External
+	}
+	return false
+}
+
+func (x *Notice) GetRed() bool {
+	if x != nil {
+		return x.Red
+	}
+	return false
+}
+
+type InboxQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Before        string                 `protobuf:"bytes,1,opt,name=before,proto3" json:"before,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Subscription  bool                   `protobuf:"varint,3,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InboxQuery) Reset() {
+	*x = InboxQuery{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InboxQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InboxQuery) ProtoMessage() {}
+
+func (x *InboxQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InboxQuery.ProtoReflect.Descriptor instead.
+func (*InboxQuery) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *InboxQuery) GetBefore() string {
+	if x != nil {
+		return x.Before
+	}
+	return ""
+}
+
+func (x *InboxQuery) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *InboxQuery) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+type InboxPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Notices       []*Notice              `protobuf:"bytes,1,rep,name=notices,proto3" json:"notices,omitempty"`
+	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InboxPage) Reset() {
+	*x = InboxPage{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InboxPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InboxPage) ProtoMessage() {}
+
+func (x *InboxPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InboxPage.ProtoReflect.Descriptor instead.
+func (*InboxPage) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *InboxPage) GetNotices() []*Notice {
+	if x != nil {
+		return x.Notices
+	}
+	return nil
+}
+
+func (x *InboxPage) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+type AdjustmentQuery struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Issuer          *Issuer                `protobuf:"bytes,1,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	Before          int64                  `protobuf:"varint,2,opt,name=before,proto3" json:"before,omitempty"`
+	Limit           int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	Subscription    bool                   `protobuf:"varint,4,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	IncludeResolved bool                   `protobuf:"varint,5,opt,name=includeResolved,proto3" json:"includeResolved,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AdjustmentQuery) Reset() {
+	*x = AdjustmentQuery{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdjustmentQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdjustmentQuery) ProtoMessage() {}
+
+func (x *AdjustmentQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AdjustmentQuery.ProtoReflect.Descriptor instead.
+func (*AdjustmentQuery) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *AdjustmentQuery) GetIssuer() *Issuer {
+	if x != nil {
+		return x.Issuer
+	}
+	return nil
+}
+
+func (x *AdjustmentQuery) GetBefore() int64 {
+	if x != nil {
+		return x.Before
+	}
+	return 0
+}
+
+func (x *AdjustmentQuery) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *AdjustmentQuery) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+func (x *AdjustmentQuery) GetIncludeResolved() bool {
+	if x != nil {
+		return x.IncludeResolved
+	}
+	return false
+}
+
+type Adjustment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        *OrderRef              `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	ChangeID      string                 `protobuf:"bytes,2,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	Sequence      int64                  `protobuf:"varint,3,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	RecordedAt    int64                  `protobuf:"varint,4,opt,name=recordedAt,proto3" json:"recordedAt,omitempty"`
+	Kind          string                 `protobuf:"bytes,5,opt,name=kind,proto3" json:"kind,omitempty"`
+	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	SourceID      string                 `protobuf:"bytes,7,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	Affected      []*Share               `protobuf:"bytes,8,rep,name=affected,proto3" json:"affected,omitempty"`
+	Reductions    []*Share               `protobuf:"bytes,9,rep,name=reductions,proto3" json:"reductions,omitempty"`
+	FilingID      string                 `protobuf:"bytes,10,opt,name=filingID,proto3" json:"filingID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Adjustment) Reset() {
+	*x = Adjustment{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Adjustment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Adjustment) ProtoMessage() {}
+
+func (x *Adjustment) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Adjustment.ProtoReflect.Descriptor instead.
+func (*Adjustment) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *Adjustment) GetSource() *OrderRef {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *Adjustment) GetChangeID() string {
+	if x != nil {
+		return x.ChangeID
+	}
+	return ""
+}
+
+func (x *Adjustment) GetSequence() int64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *Adjustment) GetRecordedAt() int64 {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return 0
+}
+
+func (x *Adjustment) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *Adjustment) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *Adjustment) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *Adjustment) GetAffected() []*Share {
+	if x != nil {
+		return x.Affected
+	}
+	return nil
+}
+
+func (x *Adjustment) GetReductions() []*Share {
+	if x != nil {
+		return x.Reductions
+	}
+	return nil
+}
+
+func (x *Adjustment) GetFilingID() string {
+	if x != nil {
+		return x.FilingID
+	}
+	return ""
+}
+
+type Adjustments struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*Adjustment          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next          int64                  `protobuf:"varint,2,opt,name=next,proto3" json:"next,omitempty"`
+	More          bool                   `protobuf:"varint,3,opt,name=more,proto3" json:"more,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Adjustments) Reset() {
+	*x = Adjustments{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Adjustments) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Adjustments) ProtoMessage() {}
+
+func (x *Adjustments) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Adjustments.ProtoReflect.Descriptor instead.
+func (*Adjustments) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *Adjustments) GetData() []*Adjustment {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *Adjustments) GetNext() int64 {
+	if x != nil {
+		return x.Next
+	}
+	return 0
+}
+
+func (x *Adjustments) GetMore() bool {
+	if x != nil {
+		return x.More
+	}
+	return false
+}
+
+type Classification struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        *OrderRef              `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ChangeID      string                 `protobuf:"bytes,3,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	Reductions    []*Share               `protobuf:"bytes,4,rep,name=reductions,proto3" json:"reductions,omitempty"`
+	Evidence      string                 `protobuf:"bytes,5,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Classification) Reset() {
+	*x = Classification{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Classification) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Classification) ProtoMessage() {}
+
+func (x *Classification) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Classification.ProtoReflect.Descriptor instead.
+func (*Classification) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *Classification) GetSource() *OrderRef {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *Classification) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *Classification) GetChangeID() string {
+	if x != nil {
+		return x.ChangeID
+	}
+	return ""
+}
+
+func (x *Classification) GetReductions() []*Share {
+	if x != nil {
+		return x.Reductions
+	}
+	return nil
+}
+
+func (x *Classification) GetEvidence() string {
+	if x != nil {
+		return x.Evidence
+	}
+	return ""
+}
+
+type CloseCheck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        *OrderRef              `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ChangeID      string                 `protobuf:"bytes,3,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	Evidence      string                 `protobuf:"bytes,4,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CloseCheck) Reset() {
+	*x = CloseCheck{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CloseCheck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CloseCheck) ProtoMessage() {}
+
+func (x *CloseCheck) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CloseCheck.ProtoReflect.Descriptor instead.
+func (*CloseCheck) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *CloseCheck) GetSource() *OrderRef {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *CloseCheck) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *CloseCheck) GetChangeID() string {
+	if x != nil {
+		return x.ChangeID
+	}
+	return ""
+}
+
+func (x *CloseCheck) GetEvidence() string {
+	if x != nil {
+		return x.Evidence
+	}
+	return ""
+}
+
+// 仅供受信财务工作负载。每个接收租户、项目、业务域和视角独立分页。
+type ListFinancialFactsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Project       string                 `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	Realm         string                 `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	View          string                 `protobuf:"bytes,4,opt,name=view,proto3" json:"view,omitempty"`           // seller、purchase 或 subscription
+	Partition     string                 `protobuf:"bytes,5,opt,name=partition,proto3" json:"partition,omitempty"` // main
+	Cursor        string                 `protobuf:"bytes,6,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,7,opt,name=limit,proto3" json:"limit,omitempty"`
+	HighWatermark int64                  `protobuf:"varint,8,opt,name=highWatermark,proto3" json:"highWatermark,omitempty"`
+	Mode          string                 `protobuf:"bytes,9,opt,name=mode,proto3" json:"mode,omitempty"`         // changes 按提交序列，lookup 按北京日或原事实号补查
+	FromDay       int32                  `protobuf:"varint,10,opt,name=fromDay,proto3" json:"fromDay,omitempty"` // YYYYMMDD，含首尾日
+	ThroughDay    int32                  `protobuf:"varint,11,opt,name=throughDay,proto3" json:"throughDay,omitempty"`
+	ResourceIDs   []string               `protobuf:"bytes,12,rep,name=resourceIDs,proto3" json:"resourceIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFinancialFactsRequest) Reset() {
+	*x = ListFinancialFactsRequest{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFinancialFactsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFinancialFactsRequest) ProtoMessage() {}
+
+func (x *ListFinancialFactsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFinancialFactsRequest.ProtoReflect.Descriptor instead.
+func (*ListFinancialFactsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *ListFinancialFactsRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetView() string {
+	if x != nil {
+		return x.View
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetPartition() string {
+	if x != nil {
+		return x.Partition
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetHighWatermark() int64 {
+	if x != nil {
+		return x.HighWatermark
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetFromDay() int32 {
+	if x != nil {
+		return x.FromDay
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetThroughDay() int32 {
+	if x != nil {
+		return x.ThroughDay
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetResourceIDs() []string {
+	if x != nil {
+		return x.ResourceIDs
+	}
+	return nil
+}
+
+type FinancialFactView struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Source          string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	TenantID        string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Project         string                 `protobuf:"bytes,3,opt,name=project,proto3" json:"project,omitempty"`
+	Realm           string                 `protobuf:"bytes,4,opt,name=realm,proto3" json:"realm,omitempty"`
+	View            string                 `protobuf:"bytes,5,opt,name=view,proto3" json:"view,omitempty"`
+	Partition       string                 `protobuf:"bytes,6,opt,name=partition,proto3" json:"partition,omitempty"`
+	Sequence        int64                  `protobuf:"varint,7,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	Kind            string                 `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`
+	ResourceID      string                 `protobuf:"bytes,9,opt,name=resourceID,proto3" json:"resourceID,omitempty"`
+	Revision        int64                  `protobuf:"varint,10,opt,name=revision,proto3" json:"revision,omitempty"`
+	Withdrawn       bool                   `protobuf:"varint,11,opt,name=withdrawn,proto3" json:"withdrawn,omitempty"`
+	OriginalID      string                 `protobuf:"bytes,12,opt,name=originalID,proto3" json:"originalID,omitempty"`
+	CorrectionRef   string                 `protobuf:"bytes,13,opt,name=correctionRef,proto3" json:"correctionRef,omitempty"`
+	OccurredAt      int64                  `protobuf:"varint,14,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
+	PostedAt        int64                  `protobuf:"varint,15,opt,name=postedAt,proto3" json:"postedAt,omitempty"`
+	BusinessDay     int32                  `protobuf:"varint,16,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	Coverage        string                 `protobuf:"bytes,17,opt,name=coverage,proto3" json:"coverage,omitempty"`
+	TradeOrderID    string                 `protobuf:"bytes,18,opt,name=tradeOrderID,proto3" json:"tradeOrderID,omitempty"`
+	Currency        string                 `protobuf:"bytes,19,opt,name=currency,proto3" json:"currency,omitempty"`
+	Amount          int64                  `protobuf:"varint,20,opt,name=amount,proto3" json:"amount,omitempty"`
+	Direction       string                 `protobuf:"bytes,21,opt,name=direction,proto3" json:"direction,omitempty"`
+	ShopID          string                 `protobuf:"bytes,22,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SellerPartyID   string                 `protobuf:"bytes,23,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerBindingID string                 `protobuf:"bytes,24,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	State           string                 `protobuf:"bytes,25,opt,name=state,proto3" json:"state,omitempty"`
+	Subscription    bool                   `protobuf:"varint,26,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	SalesUnit       string                 `protobuf:"bytes,27,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
+	Quantity        int64                  `protobuf:"varint,28,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	ApplicationID   string                 `protobuf:"bytes,29,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	DocumentID      string                 `protobuf:"bytes,30,opt,name=documentID,proto3" json:"documentID,omitempty"`
+	DocumentRef     string                 `protobuf:"bytes,31,opt,name=documentRef,proto3" json:"documentRef,omitempty"`
+	TicketType      string                 `protobuf:"bytes,32,opt,name=ticketType,proto3" json:"ticketType,omitempty"`
+	IssuedAt        int64                  `protobuf:"varint,33,opt,name=issuedAt,proto3" json:"issuedAt,omitempty"`
+	VerifiedAt      int64                  `protobuf:"varint,34,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
+	RegisteredAt    int64                  `protobuf:"varint,35,opt,name=registeredAt,proto3" json:"registeredAt,omitempty"`
+	Exclusive       int64                  `protobuf:"varint,36,opt,name=exclusive,proto3" json:"exclusive,omitempty"`
+	Tax             int64                  `protobuf:"varint,37,opt,name=tax,proto3" json:"tax,omitempty"`
+	DeliveredAt     int64                  `protobuf:"varint,38,opt,name=deliveredAt,proto3" json:"deliveredAt,omitempty"`
+	AdjustmentID    string                 `protobuf:"bytes,39,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	Allocations     []*Share               `protobuf:"bytes,40,rep,name=allocations,proto3" json:"allocations,omitempty"`
+	Path            string                 `protobuf:"bytes,41,opt,name=path,proto3" json:"path,omitempty"`
+	SourceRevision  int64                  `protobuf:"varint,42,opt,name=sourceRevision,proto3" json:"sourceRevision,omitempty"`
+	Purpose         string                 `protobuf:"bytes,43,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *FinancialFactView) Reset() {
+	*x = FinancialFactView{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactView) ProtoMessage() {}
+
+func (x *FinancialFactView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactView.ProtoReflect.Descriptor instead.
+func (*FinancialFactView) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *FinancialFactView) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetView() string {
+	if x != nil {
+		return x.View
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetPartition() string {
+	if x != nil {
+		return x.Partition
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSequence() int64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetResourceID() string {
+	if x != nil {
+		return x.ResourceID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetWithdrawn() bool {
+	if x != nil {
+		return x.Withdrawn
+	}
+	return false
+}
+
+func (x *FinancialFactView) GetOriginalID() string {
+	if x != nil {
+		return x.OriginalID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetCorrectionRef() string {
+	if x != nil {
+		return x.CorrectionRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetOccurredAt() int64 {
+	if x != nil {
+		return x.OccurredAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetPostedAt() int64 {
+	if x != nil {
+		return x.PostedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetBusinessDay() int32 {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetCoverage() string {
+	if x != nil {
+		return x.Coverage
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetTradeOrderID() string {
+	if x != nil {
+		return x.TradeOrderID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+func (x *FinancialFactView) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetDocumentID() string {
+	if x != nil {
+		return x.DocumentID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetDocumentRef() string {
+	if x != nil {
+		return x.DocumentRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetTicketType() string {
+	if x != nil {
+		return x.TicketType
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetIssuedAt() int64 {
+	if x != nil {
+		return x.IssuedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetVerifiedAt() int64 {
+	if x != nil {
+		return x.VerifiedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetRegisteredAt() int64 {
+	if x != nil {
+		return x.RegisteredAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetExclusive() int64 {
+	if x != nil {
+		return x.Exclusive
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetTax() int64 {
+	if x != nil {
+		return x.Tax
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetDeliveredAt() int64 {
+	if x != nil {
+		return x.DeliveredAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAllocations() []*Share {
+	if x != nil {
+		return x.Allocations
+	}
+	return nil
+}
+
+func (x *FinancialFactView) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSourceRevision() int64 {
+	if x != nil {
+		return x.SourceRevision
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+// 分别核对正反向、计量单位及来源覆盖，金额为人民币整数分。
+type FinancialControlTotal struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Currency      string                 `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
+	Direction     string                 `protobuf:"bytes,3,opt,name=direction,proto3" json:"direction,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	Amount        int64                  `protobuf:"varint,5,opt,name=amount,proto3" json:"amount,omitempty"`
+	Quantity      int64                  `protobuf:"varint,6,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	SalesUnit     string                 `protobuf:"bytes,7,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
+	Coverage      string                 `protobuf:"bytes,8,opt,name=coverage,proto3" json:"coverage,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialControlTotal) Reset() {
+	*x = FinancialControlTotal{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialControlTotal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialControlTotal) ProtoMessage() {}
+
+func (x *FinancialControlTotal) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialControlTotal.ProtoReflect.Descriptor instead.
+func (*FinancialControlTotal) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *FinancialControlTotal) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FinancialControlTotal) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *FinancialControlTotal) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *FinancialControlTotal) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetCoverage() string {
+	if x != nil {
+		return x.Coverage
+	}
+	return ""
+}
+
+type FinancialFactsPage struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Facts         []*FinancialFactView     `protobuf:"bytes,1,rep,name=facts,proto3" json:"facts,omitempty"`
+	NextCursor    string                   `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	HighWatermark int64                    `protobuf:"varint,3,opt,name=highWatermark,proto3" json:"highWatermark,omitempty"`
+	HasMore       bool                     `protobuf:"varint,4,opt,name=hasMore,proto3" json:"hasMore,omitempty"`
+	ControlTotals []*FinancialControlTotal `protobuf:"bytes,5,rep,name=controlTotals,proto3" json:"controlTotals,omitempty"`
+	Coverage      []string                 `protobuf:"bytes,6,rep,name=coverage,proto3" json:"coverage,omitempty"`
+	ChangeCount   int64                    `protobuf:"varint,7,opt,name=changeCount,proto3" json:"changeCount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactsPage) Reset() {
+	*x = FinancialFactsPage{}
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactsPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactsPage) ProtoMessage() {}
+
+func (x *FinancialFactsPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_invoice_v1_plus_message_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactsPage.ProtoReflect.Descriptor instead.
+func (*FinancialFactsPage) Descriptor() ([]byte, []int) {
+	return file_shared_invoice_v1_plus_message_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *FinancialFactsPage) GetFacts() []*FinancialFactView {
+	if x != nil {
+		return x.Facts
+	}
+	return nil
+}
+
+func (x *FinancialFactsPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+func (x *FinancialFactsPage) GetHighWatermark() int64 {
+	if x != nil {
+		return x.HighWatermark
+	}
+	return 0
+}
+
+func (x *FinancialFactsPage) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
+func (x *FinancialFactsPage) GetControlTotals() []*FinancialControlTotal {
+	if x != nil {
+		return x.ControlTotals
+	}
+	return nil
+}
+
+func (x *FinancialFactsPage) GetCoverage() []string {
+	if x != nil {
+		return x.Coverage
+	}
+	return nil
+}
+
+func (x *FinancialFactsPage) GetChangeCount() int64 {
+	if x != nil {
+		return x.ChangeCount
+	}
+	return 0
+}
+
 var File_shared_invoice_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_invoice_v1_plus_message_proto_rawDesc = "" +
@@ -4198,7 +6137,205 @@ const file_shared_invoice_v1_plus_message_proto_rawDesc = "" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"\x80\x01\n" +
 	"\x0eDocumentDetail\x12:\n" +
 	"\asummary\x18\x01 \x01(\v2 .api.shared.invoice.DocumentViewR\asummary\x122\n" +
-	"\x06ticket\x18\x02 \x01(\v2\x1a.api.shared.invoice.TicketR\x06ticketBQ\n" +
+	"\x06ticket\x18\x02 \x01(\v2\x1a.api.shared.invoice.TicketR\x06ticket\"\x8a\x01\n" +
+	"\fOriginalSpec\x12\x1f\n" +
+	"\x06format\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\bR\x06format\x12*\n" +
+	"\tsizeBytes\x18\x02 \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x80\x04(\x01R\tsizeBytes\x12-\n" +
+	"\x06sha256\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x06sha256\"\xc5\x01\n" +
+	"\x0eUploadOriginal\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.invoice.DocumentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12:\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\tcommandID\x12<\n" +
+	"\x04spec\x18\x03 \x01(\v2 .api.shared.invoice.OriginalSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xab\x01\n" +
+	"\vUploadToken\x12\x1a\n" +
+	"\buploadID\x18\x01 \x01(\tR\buploadID\x12\"\n" +
+	"\ftemporaryURL\x18\x02 \x01(\tR\ftemporaryURL\x12\x1c\n" +
+	"\tuploadURL\x18\x03 \x01(\tR\tuploadURL\x12\x1c\n" +
+	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\x12 \n" +
+	"\vcontentType\x18\x05 \x01(\tR\vcontentType\"\xea\x01\n" +
+	"\x06Attach\x12D\n" +
+	"\arequest\x18\x01 \x01(\v2\".api.shared.invoice.UploadOriginalB\x06\xbaH\x03\xc8\x01\x01R\arequest\x12#\n" +
+	"\buploadID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\buploadID\x12,\n" +
+	"\ftemporaryURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\ftemporaryURL\x12!\n" +
+	"\achannel\x18\x04 \x01(\tB\a\xbaH\x04r\x02(PR\achannel\x12$\n" +
+	"\bevidence\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xe0\x03R\bevidence\"\x86\x01\n" +
+	"\vOriginalKey\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.invoice.DocumentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12<\n" +
+	"\n" +
+	"originalID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\n" +
+	"originalID\"\x96\x01\n" +
+	"\vArchiveView\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.invoice.OriginalKeyR\x03key\x124\n" +
+	"\x04spec\x18\x02 \x01(\v2 .api.shared.invoice.OriginalSpecR\x04spec\x12\x1e\n" +
+	"\n" +
+	"archivedAt\x18\x03 \x01(\x03R\n" +
+	"archivedAt\"\xcb\x01\n" +
+	"\bArchives\x125\n" +
+	"\x05files\x18\x01 \x03(\v2\x1f.api.shared.invoice.ArchiveViewR\x05files\x120\n" +
+	"\x13deliveredExternally\x18\x02 \x01(\bR\x13deliveredExternally\x12\x1c\n" +
+	"\tdelivered\x18\x03 \x01(\bR\tdelivered\x12\x1a\n" +
+	"\bguidance\x18\x04 \x01(\tR\bguidance\x12\x1c\n" +
+	"\tlastBatch\x18\x05 \x01(\x03R\tlastBatch\"|\n" +
+	"\x0fPrivateDownload\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1c\n" +
+	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\x129\n" +
+	"\aarchive\x18\x03 \x01(\v2\x1f.api.shared.invoice.ArchiveViewR\aarchive\"\xcc\x01\n" +
+	"\bDelivery\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.invoice.DocumentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12:\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\tcommandID\x12#\n" +
+	"\bprevious\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bprevious\x12$\n" +
+	"\bguidance\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xf0\x01R\bguidance\"\x80\x01\n" +
+	"\tNoticeKey\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.invoice.DocumentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x128\n" +
+	"\bnoticeID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\bnoticeID\"\xad\x01\n" +
+	"\x06Notice\x12/\n" +
+	"\x03key\x18\x01 \x01(\v2\x1d.api.shared.invoice.NoticeKeyR\x03key\x12\x16\n" +
+	"\x06sentAt\x18\x02 \x01(\x03R\x06sentAt\x12\x14\n" +
+	"\x05batch\x18\x03 \x01(\x03R\x05batch\x12\x16\n" +
+	"\x06readAt\x18\x04 \x01(\x03R\x06readAt\x12\x1a\n" +
+	"\bexternal\x18\x05 \x01(\bR\bexternal\x12\x10\n" +
+	"\x03red\x18\x06 \x01(\bR\x03red\"s\n" +
+	"\n" +
+	"InboxQuery\x12 \n" +
+	"\x06before\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06before\x12\x1f\n" +
+	"\x05limit\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x01R\x05limit\x12\"\n" +
+	"\fsubscription\x18\x03 \x01(\bR\fsubscription\"U\n" +
+	"\tInboxPage\x124\n" +
+	"\anotices\x18\x01 \x03(\v2\x1a.api.shared.invoice.NoticeR\anotices\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xdd\x01\n" +
+	"\x0fAdjustmentQuery\x12:\n" +
+	"\x06issuer\x18\x01 \x01(\v2\x1a.api.shared.invoice.IssuerB\x06\xbaH\x03\xc8\x01\x01R\x06issuer\x12\x1f\n" +
+	"\x06before\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06before\x12\x1f\n" +
+	"\x05limit\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x01R\x05limit\x12\"\n" +
+	"\fsubscription\x18\x04 \x01(\bR\fsubscription\x12(\n" +
+	"\x0fincludeResolved\x18\x05 \x01(\bR\x0fincludeResolved\"\xf0\x02\n" +
+	"\n" +
+	"Adjustment\x124\n" +
+	"\x06source\x18\x01 \x01(\v2\x1c.api.shared.invoice.OrderRefR\x06source\x12\x1a\n" +
+	"\bchangeID\x18\x02 \x01(\tR\bchangeID\x12\x1a\n" +
+	"\bsequence\x18\x03 \x01(\x03R\bsequence\x12\x1e\n" +
+	"\n" +
+	"recordedAt\x18\x04 \x01(\x03R\n" +
+	"recordedAt\x12\x12\n" +
+	"\x04kind\x18\x05 \x01(\tR\x04kind\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x12\x1a\n" +
+	"\bsourceID\x18\a \x01(\tR\bsourceID\x125\n" +
+	"\baffected\x18\b \x03(\v2\x19.api.shared.invoice.ShareR\baffected\x129\n" +
+	"\n" +
+	"reductions\x18\t \x03(\v2\x19.api.shared.invoice.ShareR\n" +
+	"reductions\x12\x1a\n" +
+	"\bfilingID\x18\n" +
+	" \x01(\tR\bfilingID\"i\n" +
+	"\vAdjustments\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.invoice.AdjustmentR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\x03R\x04next\x12\x12\n" +
+	"\x04more\x18\x03 \x01(\bR\x04more\"\xb0\x02\n" +
+	"\x0eClassification\x12<\n" +
+	"\x06source\x18\x01 \x01(\v2\x1c.api.shared.invoice.OrderRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x12:\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\tcommandID\x128\n" +
+	"\bchangeID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\bchangeID\x12D\n" +
+	"\n" +
+	"reductions\x18\x04 \x03(\v2\x19.api.shared.invoice.ShareB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\n" +
+	"reductions\x12$\n" +
+	"\bevidence\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xe0\x03R\bevidence\"\xe6\x01\n" +
+	"\n" +
+	"CloseCheck\x12<\n" +
+	"\x06source\x18\x01 \x01(\v2\x1c.api.shared.invoice.OrderRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x12:\n" +
+	"\tcommandID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\tcommandID\x128\n" +
+	"\bchangeID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\bchangeID\x12$\n" +
+	"\bevidence\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xe0\x03R\bevidence\"\xdd\x02\n" +
+	"\x19ListFinancialFactsRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x18\n" +
+	"\aproject\x18\x02 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\x12\x12\n" +
+	"\x04view\x18\x04 \x01(\tR\x04view\x12\x1c\n" +
+	"\tpartition\x18\x05 \x01(\tR\tpartition\x12\x16\n" +
+	"\x06cursor\x18\x06 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\a \x01(\x05R\x05limit\x12$\n" +
+	"\rhighWatermark\x18\b \x01(\x03R\rhighWatermark\x12\x12\n" +
+	"\x04mode\x18\t \x01(\tR\x04mode\x12\x18\n" +
+	"\afromDay\x18\n" +
+	" \x01(\x05R\afromDay\x12\x1e\n" +
+	"\n" +
+	"throughDay\x18\v \x01(\x05R\n" +
+	"throughDay\x12 \n" +
+	"\vresourceIDs\x18\f \x03(\tR\vresourceIDs\"\xb6\n" +
+	"\n" +
+	"\x11FinancialFactView\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x18\n" +
+	"\aproject\x18\x03 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x04 \x01(\tR\x05realm\x12\x12\n" +
+	"\x04view\x18\x05 \x01(\tR\x04view\x12\x1c\n" +
+	"\tpartition\x18\x06 \x01(\tR\tpartition\x12\x1a\n" +
+	"\bsequence\x18\a \x01(\x03R\bsequence\x12\x12\n" +
+	"\x04kind\x18\b \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"resourceID\x18\t \x01(\tR\n" +
+	"resourceID\x12\x1a\n" +
+	"\brevision\x18\n" +
+	" \x01(\x03R\brevision\x12\x1c\n" +
+	"\twithdrawn\x18\v \x01(\bR\twithdrawn\x12\x1e\n" +
+	"\n" +
+	"originalID\x18\f \x01(\tR\n" +
+	"originalID\x12$\n" +
+	"\rcorrectionRef\x18\r \x01(\tR\rcorrectionRef\x12\x1e\n" +
+	"\n" +
+	"occurredAt\x18\x0e \x01(\x03R\n" +
+	"occurredAt\x12\x1a\n" +
+	"\bpostedAt\x18\x0f \x01(\x03R\bpostedAt\x12 \n" +
+	"\vbusinessDay\x18\x10 \x01(\x05R\vbusinessDay\x12\x1a\n" +
+	"\bcoverage\x18\x11 \x01(\tR\bcoverage\x12\"\n" +
+	"\ftradeOrderID\x18\x12 \x01(\tR\ftradeOrderID\x12\x1a\n" +
+	"\bcurrency\x18\x13 \x01(\tR\bcurrency\x12\x16\n" +
+	"\x06amount\x18\x14 \x01(\x03R\x06amount\x12\x1c\n" +
+	"\tdirection\x18\x15 \x01(\tR\tdirection\x12\x16\n" +
+	"\x06shopID\x18\x16 \x01(\tR\x06shopID\x12$\n" +
+	"\rsellerPartyID\x18\x17 \x01(\tR\rsellerPartyID\x12(\n" +
+	"\x0fsellerBindingID\x18\x18 \x01(\tR\x0fsellerBindingID\x12\x14\n" +
+	"\x05state\x18\x19 \x01(\tR\x05state\x12\"\n" +
+	"\fsubscription\x18\x1a \x01(\bR\fsubscription\x12\x1c\n" +
+	"\tsalesUnit\x18\x1b \x01(\tR\tsalesUnit\x12\x1a\n" +
+	"\bquantity\x18\x1c \x01(\x03R\bquantity\x12$\n" +
+	"\rapplicationID\x18\x1d \x01(\tR\rapplicationID\x12\x1e\n" +
+	"\n" +
+	"documentID\x18\x1e \x01(\tR\n" +
+	"documentID\x12 \n" +
+	"\vdocumentRef\x18\x1f \x01(\tR\vdocumentRef\x12\x1e\n" +
+	"\n" +
+	"ticketType\x18  \x01(\tR\n" +
+	"ticketType\x12\x1a\n" +
+	"\bissuedAt\x18! \x01(\x03R\bissuedAt\x12\x1e\n" +
+	"\n" +
+	"verifiedAt\x18\" \x01(\x03R\n" +
+	"verifiedAt\x12\"\n" +
+	"\fregisteredAt\x18# \x01(\x03R\fregisteredAt\x12\x1c\n" +
+	"\texclusive\x18$ \x01(\x03R\texclusive\x12\x10\n" +
+	"\x03tax\x18% \x01(\x03R\x03tax\x12 \n" +
+	"\vdeliveredAt\x18& \x01(\x03R\vdeliveredAt\x12\"\n" +
+	"\fadjustmentID\x18' \x01(\tR\fadjustmentID\x12;\n" +
+	"\vallocations\x18( \x03(\v2\x19.api.shared.invoice.ShareR\vallocations\x12\x12\n" +
+	"\x04path\x18) \x01(\tR\x04path\x12&\n" +
+	"\x0esourceRevision\x18* \x01(\x03R\x0esourceRevision\x12\x18\n" +
+	"\apurpose\x18+ \x01(\tR\apurpose\"\xe9\x01\n" +
+	"\x15FinancialControlTotal\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1a\n" +
+	"\bcurrency\x18\x02 \x01(\tR\bcurrency\x12\x1c\n" +
+	"\tdirection\x18\x03 \x01(\tR\tdirection\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x16\n" +
+	"\x06amount\x18\x05 \x01(\x03R\x06amount\x12\x1a\n" +
+	"\bquantity\x18\x06 \x01(\x03R\bquantity\x12\x1c\n" +
+	"\tsalesUnit\x18\a \x01(\tR\tsalesUnit\x12\x1a\n" +
+	"\bcoverage\x18\b \x01(\tR\bcoverage\"\xc0\x02\n" +
+	"\x12FinancialFactsPage\x12;\n" +
+	"\x05facts\x18\x01 \x03(\v2%.api.shared.invoice.FinancialFactViewR\x05facts\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\x12$\n" +
+	"\rhighWatermark\x18\x03 \x01(\x03R\rhighWatermark\x12\x18\n" +
+	"\ahasMore\x18\x04 \x01(\bR\ahasMore\x12O\n" +
+	"\rcontrolTotals\x18\x05 \x03(\v2).api.shared.invoice.FinancialControlTotalR\rcontrolTotals\x12\x1a\n" +
+	"\bcoverage\x18\x06 \x03(\tR\bcoverage\x12 \n" +
+	"\vchangeCount\x18\a \x01(\x03R\vchangeCountBQ\n" +
 	"\x12api.shared.invoiceP\x01Z9github.com/zhixingdx/public/api/shared/invoice/v1;invoiceb\x06proto3"
 
 var (
@@ -4213,54 +6350,76 @@ func file_shared_invoice_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_invoice_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_invoice_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
+var file_shared_invoice_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 68)
 var file_shared_invoice_v1_plus_message_proto_goTypes = []any{
-	(*OrderRef)(nil),       // 0: api.shared.invoice.OrderRef
-	(*PreviewRequest)(nil), // 1: api.shared.invoice.PreviewRequest
-	(*Portion)(nil),        // 2: api.shared.invoice.Portion
-	(*SaleLine)(nil),       // 3: api.shared.invoice.SaleLine
-	(*Eligibility)(nil),    // 4: api.shared.invoice.Eligibility
-	(*Title)(nil),          // 5: api.shared.invoice.Title
-	(*TitleChange)(nil),    // 6: api.shared.invoice.TitleChange
-	(*Issuer)(nil),         // 7: api.shared.invoice.Issuer
-	(*TaxSettings)(nil),    // 8: api.shared.invoice.TaxSettings
-	(*TaxChange)(nil),      // 9: api.shared.invoice.TaxChange
-	(*ProfileQuery)(nil),   // 10: api.shared.invoice.ProfileQuery
-	(*ProfileView)(nil),    // 11: api.shared.invoice.ProfileView
-	(*ProfilePage)(nil),    // 12: api.shared.invoice.ProfilePage
-	(*ScopeQuery)(nil),     // 13: api.shared.invoice.ScopeQuery
-	(*Store)(nil),          // 14: api.shared.invoice.Store
-	(*ScopePage)(nil),      // 15: api.shared.invoice.ScopePage
-	(*Selection)(nil),      // 16: api.shared.invoice.Selection
-	(*Application)(nil),    // 17: api.shared.invoice.Application
-	(*FilingKey)(nil),      // 18: api.shared.invoice.FilingKey
-	(*Change)(nil),         // 19: api.shared.invoice.Change
-	(*FilingFilter)(nil),   // 20: api.shared.invoice.FilingFilter
-	(*FilingView)(nil),     // 21: api.shared.invoice.FilingView
-	(*Selected)(nil),       // 22: api.shared.invoice.Selected
-	(*FilingDetail)(nil),   // 23: api.shared.invoice.FilingDetail
-	(*FilingPage)(nil),     // 24: api.shared.invoice.FilingPage
-	(*Grant)(nil),          // 25: api.shared.invoice.Grant
-	(*GrantChange)(nil),    // 26: api.shared.invoice.GrantChange
-	(*Share)(nil),          // 27: api.shared.invoice.Share
-	(*Preparation)(nil),    // 28: api.shared.invoice.Preparation
-	(*RoundKey)(nil),       // 29: api.shared.invoice.RoundKey
-	(*Review)(nil),         // 30: api.shared.invoice.Review
-	(*Confirmation)(nil),   // 31: api.shared.invoice.Confirmation
-	(*Handoff)(nil),        // 32: api.shared.invoice.Handoff
-	(*TaxMap)(nil),         // 33: api.shared.invoice.TaxMap
-	(*RoundDetail)(nil),    // 34: api.shared.invoice.RoundDetail
-	(*TicketLine)(nil),     // 35: api.shared.invoice.TicketLine
-	(*Ticket)(nil),         // 36: api.shared.invoice.Ticket
-	(*Registration)(nil),   // 37: api.shared.invoice.Registration
-	(*DocumentKey)(nil),    // 38: api.shared.invoice.DocumentKey
-	(*Verification)(nil),   // 39: api.shared.invoice.Verification
-	(*Termination)(nil),    // 40: api.shared.invoice.Termination
-	(*Correction)(nil),     // 41: api.shared.invoice.Correction
-	(*DocumentQuery)(nil),  // 42: api.shared.invoice.DocumentQuery
-	(*DocumentView)(nil),   // 43: api.shared.invoice.DocumentView
-	(*DocumentPage)(nil),   // 44: api.shared.invoice.DocumentPage
-	(*DocumentDetail)(nil), // 45: api.shared.invoice.DocumentDetail
+	(*OrderRef)(nil),                  // 0: api.shared.invoice.OrderRef
+	(*PreviewRequest)(nil),            // 1: api.shared.invoice.PreviewRequest
+	(*Portion)(nil),                   // 2: api.shared.invoice.Portion
+	(*SaleLine)(nil),                  // 3: api.shared.invoice.SaleLine
+	(*Eligibility)(nil),               // 4: api.shared.invoice.Eligibility
+	(*Title)(nil),                     // 5: api.shared.invoice.Title
+	(*TitleChange)(nil),               // 6: api.shared.invoice.TitleChange
+	(*Issuer)(nil),                    // 7: api.shared.invoice.Issuer
+	(*TaxSettings)(nil),               // 8: api.shared.invoice.TaxSettings
+	(*TaxChange)(nil),                 // 9: api.shared.invoice.TaxChange
+	(*ProfileQuery)(nil),              // 10: api.shared.invoice.ProfileQuery
+	(*ProfileView)(nil),               // 11: api.shared.invoice.ProfileView
+	(*ProfilePage)(nil),               // 12: api.shared.invoice.ProfilePage
+	(*ScopeQuery)(nil),                // 13: api.shared.invoice.ScopeQuery
+	(*Store)(nil),                     // 14: api.shared.invoice.Store
+	(*ScopePage)(nil),                 // 15: api.shared.invoice.ScopePage
+	(*Selection)(nil),                 // 16: api.shared.invoice.Selection
+	(*Application)(nil),               // 17: api.shared.invoice.Application
+	(*FilingKey)(nil),                 // 18: api.shared.invoice.FilingKey
+	(*Change)(nil),                    // 19: api.shared.invoice.Change
+	(*FilingFilter)(nil),              // 20: api.shared.invoice.FilingFilter
+	(*FilingView)(nil),                // 21: api.shared.invoice.FilingView
+	(*Selected)(nil),                  // 22: api.shared.invoice.Selected
+	(*FilingDetail)(nil),              // 23: api.shared.invoice.FilingDetail
+	(*FilingPage)(nil),                // 24: api.shared.invoice.FilingPage
+	(*Grant)(nil),                     // 25: api.shared.invoice.Grant
+	(*GrantChange)(nil),               // 26: api.shared.invoice.GrantChange
+	(*Share)(nil),                     // 27: api.shared.invoice.Share
+	(*Preparation)(nil),               // 28: api.shared.invoice.Preparation
+	(*RoundKey)(nil),                  // 29: api.shared.invoice.RoundKey
+	(*Review)(nil),                    // 30: api.shared.invoice.Review
+	(*Confirmation)(nil),              // 31: api.shared.invoice.Confirmation
+	(*Handoff)(nil),                   // 32: api.shared.invoice.Handoff
+	(*TaxMap)(nil),                    // 33: api.shared.invoice.TaxMap
+	(*RoundDetail)(nil),               // 34: api.shared.invoice.RoundDetail
+	(*TicketLine)(nil),                // 35: api.shared.invoice.TicketLine
+	(*Ticket)(nil),                    // 36: api.shared.invoice.Ticket
+	(*Registration)(nil),              // 37: api.shared.invoice.Registration
+	(*DocumentKey)(nil),               // 38: api.shared.invoice.DocumentKey
+	(*Verification)(nil),              // 39: api.shared.invoice.Verification
+	(*Termination)(nil),               // 40: api.shared.invoice.Termination
+	(*Correction)(nil),                // 41: api.shared.invoice.Correction
+	(*DocumentQuery)(nil),             // 42: api.shared.invoice.DocumentQuery
+	(*DocumentView)(nil),              // 43: api.shared.invoice.DocumentView
+	(*DocumentPage)(nil),              // 44: api.shared.invoice.DocumentPage
+	(*DocumentDetail)(nil),            // 45: api.shared.invoice.DocumentDetail
+	(*OriginalSpec)(nil),              // 46: api.shared.invoice.OriginalSpec
+	(*UploadOriginal)(nil),            // 47: api.shared.invoice.UploadOriginal
+	(*UploadToken)(nil),               // 48: api.shared.invoice.UploadToken
+	(*Attach)(nil),                    // 49: api.shared.invoice.Attach
+	(*OriginalKey)(nil),               // 50: api.shared.invoice.OriginalKey
+	(*ArchiveView)(nil),               // 51: api.shared.invoice.ArchiveView
+	(*Archives)(nil),                  // 52: api.shared.invoice.Archives
+	(*PrivateDownload)(nil),           // 53: api.shared.invoice.PrivateDownload
+	(*Delivery)(nil),                  // 54: api.shared.invoice.Delivery
+	(*NoticeKey)(nil),                 // 55: api.shared.invoice.NoticeKey
+	(*Notice)(nil),                    // 56: api.shared.invoice.Notice
+	(*InboxQuery)(nil),                // 57: api.shared.invoice.InboxQuery
+	(*InboxPage)(nil),                 // 58: api.shared.invoice.InboxPage
+	(*AdjustmentQuery)(nil),           // 59: api.shared.invoice.AdjustmentQuery
+	(*Adjustment)(nil),                // 60: api.shared.invoice.Adjustment
+	(*Adjustments)(nil),               // 61: api.shared.invoice.Adjustments
+	(*Classification)(nil),            // 62: api.shared.invoice.Classification
+	(*CloseCheck)(nil),                // 63: api.shared.invoice.CloseCheck
+	(*ListFinancialFactsRequest)(nil), // 64: api.shared.invoice.ListFinancialFactsRequest
+	(*FinancialFactView)(nil),         // 65: api.shared.invoice.FinancialFactView
+	(*FinancialControlTotal)(nil),     // 66: api.shared.invoice.FinancialControlTotal
+	(*FinancialFactsPage)(nil),        // 67: api.shared.invoice.FinancialFactsPage
 }
 var file_shared_invoice_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.invoice.PreviewRequest.source:type_name -> api.shared.invoice.OrderRef
@@ -4320,11 +6479,34 @@ var file_shared_invoice_v1_plus_message_proto_depIdxs = []int32{
 	43, // 54: api.shared.invoice.DocumentPage.data:type_name -> api.shared.invoice.DocumentView
 	43, // 55: api.shared.invoice.DocumentDetail.summary:type_name -> api.shared.invoice.DocumentView
 	36, // 56: api.shared.invoice.DocumentDetail.ticket:type_name -> api.shared.invoice.Ticket
-	57, // [57:57] is the sub-list for method output_type
-	57, // [57:57] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	38, // 57: api.shared.invoice.UploadOriginal.key:type_name -> api.shared.invoice.DocumentKey
+	46, // 58: api.shared.invoice.UploadOriginal.spec:type_name -> api.shared.invoice.OriginalSpec
+	47, // 59: api.shared.invoice.Attach.request:type_name -> api.shared.invoice.UploadOriginal
+	38, // 60: api.shared.invoice.OriginalKey.key:type_name -> api.shared.invoice.DocumentKey
+	50, // 61: api.shared.invoice.ArchiveView.key:type_name -> api.shared.invoice.OriginalKey
+	46, // 62: api.shared.invoice.ArchiveView.spec:type_name -> api.shared.invoice.OriginalSpec
+	51, // 63: api.shared.invoice.Archives.files:type_name -> api.shared.invoice.ArchiveView
+	51, // 64: api.shared.invoice.PrivateDownload.archive:type_name -> api.shared.invoice.ArchiveView
+	38, // 65: api.shared.invoice.Delivery.key:type_name -> api.shared.invoice.DocumentKey
+	38, // 66: api.shared.invoice.NoticeKey.key:type_name -> api.shared.invoice.DocumentKey
+	55, // 67: api.shared.invoice.Notice.key:type_name -> api.shared.invoice.NoticeKey
+	56, // 68: api.shared.invoice.InboxPage.notices:type_name -> api.shared.invoice.Notice
+	7,  // 69: api.shared.invoice.AdjustmentQuery.issuer:type_name -> api.shared.invoice.Issuer
+	0,  // 70: api.shared.invoice.Adjustment.source:type_name -> api.shared.invoice.OrderRef
+	27, // 71: api.shared.invoice.Adjustment.affected:type_name -> api.shared.invoice.Share
+	27, // 72: api.shared.invoice.Adjustment.reductions:type_name -> api.shared.invoice.Share
+	60, // 73: api.shared.invoice.Adjustments.data:type_name -> api.shared.invoice.Adjustment
+	0,  // 74: api.shared.invoice.Classification.source:type_name -> api.shared.invoice.OrderRef
+	27, // 75: api.shared.invoice.Classification.reductions:type_name -> api.shared.invoice.Share
+	0,  // 76: api.shared.invoice.CloseCheck.source:type_name -> api.shared.invoice.OrderRef
+	27, // 77: api.shared.invoice.FinancialFactView.allocations:type_name -> api.shared.invoice.Share
+	65, // 78: api.shared.invoice.FinancialFactsPage.facts:type_name -> api.shared.invoice.FinancialFactView
+	66, // 79: api.shared.invoice.FinancialFactsPage.controlTotals:type_name -> api.shared.invoice.FinancialControlTotal
+	80, // [80:80] is the sub-list for method output_type
+	80, // [80:80] is the sub-list for method input_type
+	80, // [80:80] is the sub-list for extension type_name
+	80, // [80:80] is the sub-list for extension extendee
+	0,  // [0:80] is the sub-list for field type_name
 }
 
 func init() { file_shared_invoice_v1_plus_message_proto_init() }
@@ -4338,7 +6520,7 @@ func file_shared_invoice_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_invoice_v1_plus_message_proto_rawDesc), len(file_shared_invoice_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   46,
+			NumMessages:   68,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

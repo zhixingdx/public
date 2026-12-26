@@ -1,0 +1,262 @@
+syntax = "proto3";
+
+package api.base.eval;
+
+option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
+option java_multiple_files = true;
+option java_package = "api.base.eval";
+
+import "buf/validate/validate.proto";
+
+// 受保护标注只存于制题域，执行侧不使用此消息。
+message GoldSpan {
+  string node = 1 [(buf.validate.field).string.max_bytes = 96];
+  int32 start = 2;
+  int32 end = 3;
+}
+message GoldFact {
+  string key = 1 [(buf.validate.field).string.max_bytes = 63];
+  string intent = 2 [(buf.validate.field).string.max_bytes = 63];
+  repeated GoldSpan alternatives = 3 [(buf.validate.field).repeated.max_items = 16];
+}
+message GoldSpec {
+  repeated GoldFact facts = 1 [(buf.validate.field).repeated.max_items = 32];
+  bool absent = 2;
+  bool exhaustive = 3;
+}
+message WriteSampleRequest {
+  string suiteID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string key = 2 [(buf.validate.field).string.max_bytes = 63];
+  int64 previousRevision = 3;
+  string groupKey = 4 [(buf.validate.field).string.max_bytes = 63];
+  string slice = 5 [(buf.validate.field).string.max_bytes = 32];
+  string input = 6 [(buf.validate.field).string.max_bytes = 65536];
+  string corpus = 7 [(buf.validate.field).string.max_bytes = 96];
+  GoldSpec expected = 8 [(buf.validate.field).required = true];
+}
+message SampleKey {
+  string suiteID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string sampleID = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message SampleView {
+  string sampleID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string key = 2 [(buf.validate.field).string.max_bytes = 63];
+  int64 revision = 3;
+  string groupKey = 4 [(buf.validate.field).string.max_bytes = 63];
+  string slice = 5 [(buf.validate.field).string.max_bytes = 32];
+  string input = 6 [(buf.validate.field).string.max_bytes = 65536];
+  string corpus = 7 [(buf.validate.field).string.max_bytes = 96];
+}
+message SamplePage {
+  repeated SampleView data = 1;
+  string cursor = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message SuiteSpec {
+  string split = 1;
+  string corpus = 2 [(buf.validate.field).string.max_bytes = 96];
+  repeated string sampleIDs = 3 [(buf.validate.field).repeated.max_items = 200];
+}
+message EvaluatorSpec {
+  string engine = 1 [(buf.validate.field).string.max_bytes = 32];
+  int32 k = 2;
+}
+message MetricDefinition {
+  string metric = 1 [(buf.validate.field).string.max_bytes = 48];
+  string unit = 2;
+  string direction = 3;
+  string requires = 4;
+}
+message Rule {
+  string evaluatorVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string metric = 2 [(buf.validate.field).string.max_bytes = 48];
+  string slice = 3 [(buf.validate.field).string.max_bytes = 32];
+  string aggregate = 4;
+  bool required = 5;
+  int32 minGroups = 6;
+  string operator = 7;
+  int64 num = 8;
+  int64 den = 9;
+}
+message ProfileSpec {
+  string mode = 1 [(buf.validate.field).string.max_bytes = 16];
+  repeated Rule rules = 2 [(buf.validate.field).repeated.max_items = 24];
+}
+message AssetKey {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string scope = 4 [(buf.validate.field).string.max_bytes = 16];
+}
+message AssetFilter {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string scope = 2 [(buf.validate.field).string.max_bytes = 16];
+  string id = 3 [(buf.validate.field).string.max_bytes = 15];
+  string cursor = 4 [(buf.validate.field).string.max_bytes = 15];
+  bool publishedOnly = 5;
+}
+message AssetCommand {
+  AssetKey key = 1;
+  string expectedHash = 2 [(buf.validate.field).string.max_bytes = 64];
+  string publishedVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssetSpec {
+  string code = 1 [(buf.validate.field).string.max_bytes = 63];
+  string title = 2;
+  SuiteSpec suite = 3;
+  EvaluatorSpec evaluator = 4;
+  ProfileSpec profile = 5;
+}
+message SaveDraftRequest {
+  AssetCommand guard = 1 [(buf.validate.field).required = true];
+  AssetSpec spec = 2 [(buf.validate.field).required = true];
+}
+message AssetView {
+  AssetKey key = 1;
+  AssetSpec spec = 2 [(buf.validate.field).required = true];
+  int64 revision = 3;
+  string contentHash = 4;
+  string publishedVersionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  string draftVersionID = 6;
+  bool enabled = 7;
+  bool published = 8;
+  repeated MetricDefinition outputs = 9;
+  int32 sampleCount = 10;
+}
+message AssetPage {
+  repeated AssetView data = 1;
+  string cursor = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+
+// 下列消息的受托归属由双向认证调用方提供。域和租户必须与元数据一致。
+message Principal {
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string realm = 2 [(buf.validate.field).string.max_bytes = 32];
+  string staffID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message Blueprint {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  string suiteVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string mode = 3;
+  string profileVersionID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message Requirements {
+  string corpus = 1 [(buf.validate.field).string.max_bytes = 96];
+  int32 sampleCount = 2;
+  int32 minK = 3;
+  string digest = 4;
+  int32 maxInputBytes = 5;
+  string sampleDigest = 6;
+}
+message TargetSpec {
+  string key = 1 [(buf.validate.field).string.max_bytes = 63];
+  string digest = 2;
+  bool baseline = 3;
+  int32 k = 4;
+  int64 maxMicroPoints = 5;
+}
+message ExperimentPlan {
+  Blueprint blueprint = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 96];
+  repeated TargetSpec targets = 3 [(buf.validate.field).repeated.max_items = 4];
+  int32 repetitions = 4;
+  int64 deadline = 5;
+  int64 maxMicroPoints = 6;
+  string expectedDigest = 7;
+}
+message ExperimentKey {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  string experimentID = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message ExperimentState {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2;
+  int32 total = 3;
+  int32 received = 4;
+}
+// 一次至多领取一个条目。没有标注、判据、题名或切片。
+message ItemInput {
+  string itemID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string targetKey = 2 [(buf.validate.field).string.max_bytes = 32];
+  string input = 3 [(buf.validate.field).string.max_bytes = 65536];
+  int64 leaseRev = 4;
+  int64 leaseUntil = 5;
+  string targetDigest = 6 [(buf.validate.field).string.max_bytes = 64];
+}
+message ObservedHit {
+  string node = 1 [(buf.validate.field).string.max_bytes = 96];
+  int32 excerptStart = 2;
+  int32 excerptEnd = 3;
+  int32 packedStart = 4;
+  int32 packedEnd = 5;
+  string alias = 6;
+}
+message RunEvidence {
+  string targetDigest = 1 [(buf.validate.field).string.max_bytes = 64];
+  string runKey = 2 [(buf.validate.field).string.max_bytes = 96];
+  string state = 3;
+  bool retrieved = 4;
+  repeated ObservedHit hits = 5 [(buf.validate.field).repeated.max_items = 20];
+  bool packed = 6;
+  bool responded = 7;
+  bool validProtocol = 8;
+  repeated string citations = 9 [(buf.validate.field).repeated.max_items = 64];
+  bool refused = 10;
+  int64 elapsedMS = 11;
+  int32 attempts = 12;
+  string costState = 13;
+  int64 microPoints = 14;
+  string callID = 15 [(buf.validate.field).string.max_bytes = 15];
+}
+message LeaseCheck {
+  ExperimentKey experiment = 1 [(buf.validate.field).required = true];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 leaseRev = 3;
+}
+message Submission {
+  ExperimentKey experiment = 1 [(buf.validate.field).required = true];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 leaseRev = 3;
+  RunEvidence evidence = 4 [(buf.validate.field).required = true];
+}
+message Receipt {
+  bool received = 1;
+}
+message Settlement {
+  ExperimentKey experiment = 1 [(buf.validate.field).required = true];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string callID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 microPoints = 4;
+  string costState = 5;
+}
+message Indicator {
+  string targetKey = 1 [(buf.validate.field).string.max_bytes = 32];
+  Rule rule = 2;
+  string status = 3;
+  string value = 4;
+  int32 observed = 5;
+  int32 missing = 6;
+  int32 excluded = 7;
+  int32 groups = 8;
+  string unit = 9;
+}
+message ReportKey {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+}
+message EvaluationReport {
+  ExperimentState experiment = 1 [(buf.validate.field).required = true];
+  string suiteVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  string verdict = 4;
+  repeated Indicator indicators = 5;
+  string digest = 6;
+  int64 validUntil = 7;
+  string mode = 8;
+  bool withheld = 9;
+  int32 failed = 10;
+  int32 pendingCharges = 11;
+  int64 microPoints = 12;
+  int32 attempts = 13;
+  string profileVersionID = 14 [(buf.validate.field).string.max_bytes = 15];
+  string definitionDigest = 15;
+}

@@ -20,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedTradeManagePlus_ListFinancialFacts_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ListFinancialFacts"
 	SharedTradeManagePlus_PreviewInvoice_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/PreviewInvoice"
 	SharedTradeManagePlus_HoldInvoice_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/HoldInvoice"
 	SharedTradeManagePlus_GetInvoiceHold_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/GetInvoiceHold"
@@ -101,6 +102,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedTradeManagePlusClient interface {
+	// 仅内网财务工作负载，禁止注册 HTTP。
+	ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error)
 	// 仅限 shared-invoice。开票资格按原单和已交份额核验。
 	PreviewInvoice(ctx context.Context, in *PreviewInvoiceRequest, opts ...grpc.CallOption) (*InvoicePreview, error)
 	HoldInvoice(ctx context.Context, in *InvoiceCommand, opts ...grpc.CallOption) (*InvoiceReceipt, error)
@@ -245,6 +248,16 @@ type sharedTradeManagePlusClient struct {
 
 func NewSharedTradeManagePlusClient(cc grpc.ClientConnInterface) SharedTradeManagePlusClient {
 	return &sharedTradeManagePlusClient{cc}
+}
+
+func (c *sharedTradeManagePlusClient) ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinancialFactsPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListFinancialFacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedTradeManagePlusClient) PreviewInvoice(ctx context.Context, in *PreviewInvoiceRequest, opts ...grpc.CallOption) (*InvoicePreview, error) {
@@ -1001,6 +1014,8 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 // All implementations must embed UnimplementedSharedTradeManagePlusServer
 // for forward compatibility.
 type SharedTradeManagePlusServer interface {
+	// 仅内网财务工作负载，禁止注册 HTTP。
+	ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error)
 	// 仅限 shared-invoice。开票资格按原单和已交份额核验。
 	PreviewInvoice(context.Context, *PreviewInvoiceRequest) (*InvoicePreview, error)
 	HoldInvoice(context.Context, *InvoiceCommand) (*InvoiceReceipt, error)
@@ -1147,6 +1162,9 @@ type SharedTradeManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedTradeManagePlusServer struct{}
 
+func (UnimplementedSharedTradeManagePlusServer) ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListFinancialFacts not implemented")
+}
 func (UnimplementedSharedTradeManagePlusServer) PreviewInvoice(context.Context, *PreviewInvoiceRequest) (*InvoicePreview, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewInvoice not implemented")
 }
@@ -1391,6 +1409,24 @@ func RegisterSharedTradeManagePlusServer(s grpc.ServiceRegistrar, srv SharedTrad
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedTradeManagePlus_ServiceDesc, srv)
+}
+
+func _SharedTradeManagePlus_ListFinancialFacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFinancialFactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListFinancialFacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListFinancialFacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListFinancialFacts(ctx, req.(*ListFinancialFactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedTradeManagePlus_PreviewInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2750,6 +2786,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.trade.SharedTradeManagePlus",
 	HandlerType: (*SharedTradeManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListFinancialFacts",
+			Handler:    _SharedTradeManagePlus_ListFinancialFacts_Handler,
+		},
 		{
 			MethodName: "PreviewInvoice",
 			Handler:    _SharedTradeManagePlus_PreviewInvoice_Handler,

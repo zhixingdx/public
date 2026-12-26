@@ -34,6 +34,12 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 
 评论通过内网 gRPC 提供给业务服务，两个 HTTP 健康监听仅供集群探测。启用前在 Temporal 建立与 release 命名空间同名的业务命名空间，历史保留 30 天。评论 Secret 的 config.yaml 还需提供 data.search.user 和 password，授权索引为 <命名空间>_shared-comment-comments。将 OpenSearch 的 CA 公共证书放入同一 Secret 的 search-ca.crt。
 
+## 评测执行端
+
+[Base 评测服务](../base/README.md#评测资产与交证) 就绪后，设置 `services.ai.enabled=true` 和 `eval.enabled=true`。只有 `shared-ai` 获得 `base-eval.<Base 命名空间>.svc.<集群域名>:10022` 地址。预先创建 Shared 的 Temporal 命名空间，默认使用 release 命名空间。若自定义 `services.ai.config.workflow`，核对地址、命名空间和队列独立性。
+
+在 `shared-ai-runtime` 挂载专用客户端证书 `eval.crt`、`eval.key` 和服务端信任根 `eval-ca.crt`。客户端身份为 `shared-ai`，服务端校验名为 `base-eval`。不得复制服务端私钥。按[评测批次](../../../backend/shared/ai/docs/evaluation.md)配置合成专库与 `services.ai.config.extra.evalTargets`。仅检索可独立启用，送模另开 `model.enabled` 并核对接收范围与预算。停用时先撤回目标，保留交证与工作流配置直至在途原单核对完毕。
+
 ## 模型客户端
 
 默认关闭。在 [Base 模型服务](../base/README.md#模型供给与点数) 就绪后启用 `model.enabled`。只有 `shared-ai` 获得 `base-model.<Base 命名空间>.svc.<集群域名>:10021` 地址和双向 TLS 配置。在其运行 Secret 提供专属客户端 `model.crt`、`model.key` 和 `model-ca.crt`。服务端校验名为 `base-model`。项目和渠道须与供给方对应。员工使用 Manage，成员使用 Portal，个人对话由本次核验的租户账号持有。
@@ -50,6 +56,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | promotion | 员工 Manage 11121，成员 Portal 12121。参见[营销部署](#营销部署) |
 | cart | 员工 Manage 11120，成员 Portal 12120。两端各 2 条本人路径，启用前完成[账号来源和证书配置](#购物车部署) |
 | aftersale | 员工 Manage 11122（22 条）、成员 Portal 12122（12 条）。配置 `services.aftersale.memberSite` 时须与同 release 的交易一致。运行时 Secret 提供 `trade-client.crt`、`trade-client.key`、`trade-ca.crt`，交易端须信任售后身份。独立安装需显式配置交易地址并放行对应来源 |
+| invoice | 员工 Manage 11123（采购和销售共 42 条）、成员 Portal 12123（14 条）。`services.invoice.memberSite` 绑定时须与同 release 的交易一致。运行时 Secret 独立提供 `trade-client.crt`、`trade-client.key`、`trade-ca.crt` 与 `catalog-client.crt`、`catalog-client.key`、`catalog-ca.crt`。交易与目录须信任发票服务身份。私有存储放行发票服务，浏览器上传还需在存储侧配置对应宿主的 CORS。独立部署时显式配置两端服务地址和对应网络策略。 |
 | trade | 员工 Manage 11117（59 条业务路径），成员 Portal 12117（16 条本人路径）。启用售后后 10117 须配置双向认证。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
 | inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
 | fulfillment | 员工 Manage 11118，内网 gRPC 10118 默认仅放行交易，独立授权后财务可只读取数。工作台核验目录经营权，官方店订阅交付另需订阅商业入口 |
@@ -190,6 +197,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
 | shared-trade | 11117、12117 | 启用售后后，同 release 的 `shared-aftersale` 经 10117 核验原单、办理分项处置和查询回执 |
 | shared-aftersale | 11122、12122 | 10122 仅探测 |
+| shared-invoice | 11123、12123 | 10123 仅探测。发票使用 10116 复核原销方和员工经营范围、10117 核对原单和票额 |
 | shared-fulfillment | 11118 | `shared-trade` 经 10118 派单、履约查证。履约经 10116 核实原单员工经营权 |
 
 按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、支付、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。

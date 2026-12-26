@@ -11,7 +11,7 @@ audit:
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   memberSiteClients: [shared-frontend, shared-member]
-  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
+  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10012, manage: 11012, portal: 12012}
   requires: []
   infrastructure: [mysql, collector]
@@ -32,7 +32,7 @@ iam:
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   memberSiteClients: [shared-frontend, shared-member]
-  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
+  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10006, manage: 11006, portal: 12006}
   requires: [platform-iam, safe]
   infrastructure: [mysql, redis, temporal]
@@ -57,6 +57,11 @@ knowledge:
   ports: {grpc: 10013, manage: 11013, portal: 12013}
   requires: [audit, workflow, iam, platform-iam, tenant, static]
   infrastructure: [mysql, redis, temporal]
+eval:
+  tenantValidity: true
+  ports: {grpc: 10022, manage: 11022, portal: 12022}
+  requires: [audit, iam, platform-iam, tenant, subscription]
+  infrastructure: [mysql, redis, temporal]
 model:
   tenantValidity: true
   ports: {grpc: 10021, manage: 11021, portal: 12021}
@@ -80,7 +85,7 @@ stat:
 static:
   knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
-  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-catalog, shared-payment, shared-inventory, shared-ai, shared-operations, shared-facility, shared-assessment]
+  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-catalog, shared-payment, shared-inventory, shared-invoice, shared-ai, shared-operations, shared-facility, shared-assessment]
   ports: {grpc: 10004, manage: 11004, portal: 12004}
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]
@@ -91,7 +96,7 @@ subscription:
 tenant:
   knowledgeClients: [shared-studio]
   memberSiteClients: [shared-frontend]
-  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
+  commerceClients: [shared-catalog, shared-cart, shared-promotion, shared-aftersale, shared-invoice, shared-inventory, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10017, manage: 11017, portal: 12017}
   requires: [audit, user]
   infrastructure: [mysql, redis]

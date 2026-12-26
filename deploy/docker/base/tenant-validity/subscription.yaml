@@ -9,6 +9,7 @@ tenantValidity:
     - base-notify
     - base-ontology
     - base-knowledge
+    - base-eval
     - base-model
     - base-stat
     - base-static
@@ -18,6 +19,7 @@ tenantValidity:
     - shared-assessment
     - shared-calendar
     - shared-aftersale
+    - shared-invoice
     - shared-cart
     - shared-promotion
     - shared-catalog

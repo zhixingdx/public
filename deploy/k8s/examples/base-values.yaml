@@ -107,6 +107,9 @@ services:
         auditProducer:
           unscopedTenant: '1000'
     enabled: true
+  eval:
+    config: *auditProducerConfig
+    enabled: true
   model:
     config:
       extra:

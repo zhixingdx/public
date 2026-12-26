@@ -40,6 +40,24 @@ def config(docs, name):
 
 
 class CommerceChartTest(unittest.TestCase):
+    def test_invoice_clients_and_service_boundaries(self):
+        self.assertIn("发票依赖交易", render(("invoice",)).stderr)
+        services = {s: {"enabled": True, "image": "example:test"} for s in (*SERVICES, "invoice", "aftersale")}
+        docs = objects(services=services)
+        cfg = config(docs, "invoice")
+        for target in ("trade", "catalog"):
+            name = "shared-" + target
+            self.assertEqual(cfg["extra"][target + "TLS"]["serverNames"], {name: name})
+            self.assertTrue(config(docs, target)["server"]["grpc"]["mtls"]["clientCAFile"])
+            ingress = docs["NetworkPolicy", name + "-commerce-ingress"]["spec"]["ingress"]
+            self.assertTrue(any(source.get("podSelector", {}).get("matchLabels", {}).get(APP) == "shared-invoice"
+                                for row in ingress for source in row["from"]))
+        self.assertTrue(cfg["workflow"]["hostPort"])
+        ingress = docs["NetworkPolicy", "shared-invoice-commerce-ingress"]["spec"]["ingress"]
+        self.assertEqual({p["port"] for row in ingress for p in row["ports"]}, {11123, 12123})
+        services["invoice"]["memberSite"] = {"tenantID": "other", "realm": "default"}
+        self.assertIn("同一成员站", render(services=services).stderr)
+
     def test_aftersale_client_and_trade_inbound_boundary(self):
         self.assertIn("售后依赖交易", render(("aftersale",)).stderr)
         services = {s: {"enabled": True, "image": "example:test"} for s in (*SERVICES, "aftersale")}

@@ -1201,3 +1201,120 @@ message InvoiceChanges {
   int64 next = 2;
   repeated InvoiceChange changes = 3;
 }
+
+// 仅供受信财务工作负载。每个接收租户、项目、业务域和视角独立分页。
+message ListFinancialFactsRequest {
+  string tenantID = 1;
+  string project = 2;
+  string realm = 3;
+  string view = 4; // seller、purchase 或 subscription
+  string partition = 5; // main
+  string cursor = 6;
+  int32 limit = 7;
+  int64 highWatermark = 8;
+  string mode = 9; // changes 按提交序列，lookup 按北京日或原事实号补查
+  int32 fromDay = 10; // YYYYMMDD，含首尾日
+  int32 throughDay = 11;
+  repeated string resourceIDs = 12;
+}
+
+message FinancialFactView {
+  string source = 1;
+  string tenantID = 2;
+  string project = 3;
+  string realm = 4;
+  string view = 5;
+  string partition = 6;
+  int64 sequence = 7;
+  string kind = 8;
+  string resourceID = 9;
+  int64 revision = 10;
+  bool withdrawn = 11;
+  string originalID = 12;
+  string correctionRef = 13;
+  int64 occurredAt = 14;
+  int64 postedAt = 15;
+  int32 businessDay = 16;
+  string coverage = 17;
+  string tradeOrderID = 18;
+  string currency = 19;
+  int64 amount = 20;
+  string direction = 21;
+  string shopID = 22;
+  string sellerPartyID = 23;
+  string sellerBindingID = 24;
+  string state = 25;
+  bool subscription = 26;
+  string salesUnit = 27;
+  int64 quantity = 28;
+  string orderLineID = 29;
+  string title = 30;
+  string skuID = 31;
+  string productVersionID = 32;
+  int64 confirmedAt = 33;
+  int64 acceptedAt = 34;
+  int64 waivedAt = 35;
+  string sellerName = 36;
+  string attemptID = 37;
+  string paymentID = 38;
+  string merchantRef = 39;
+  string refundID = 40;
+  int64 unitAmount = 41;
+  int64 autoReduction = 42;
+  int64 couponReduction = 43;
+  repeated UnitShare units = 44;
+  string decisionID = 45;
+  int32 first = 46;
+  int32 last = 47;
+  int64 effectiveAt = 48;
+  int64 outstanding = 49;
+  int64 retained = 50;
+  string reason = 51;
+  string claimID = 52;
+  string obligation = 53;
+  repeated InvoiceSlice allocations = 54;
+  string applicationID = 55;
+  string documentRef = 56;
+  string adjustmentID = 57;
+  int64 sourceRevision = 58;
+  int64 expenseAmount = 59;
+  int64 expensePaid = 60;
+  string paymentMethod = 61;
+  string fulfillmentKind = 62;
+  string deliveryMode = 63;
+  string waiverRef = 64;
+  string sourceID = 65;
+  int64 refunded = 66;
+  string batchID = 67;
+  string serviceKind = 68;
+  string allocationRef = 69;
+  int64 receivedAmount = 70;
+  int64 returnedAmount = 71;
+  int64 differenceCount = 72;
+  repeated string campaignIDs = 73;
+  int64 reversalAt = 74;
+  string providerState = 75;
+  string quoteID = 76;
+}
+
+// 分别核对正反向、计量单位及来源覆盖，金额为人民币整数分。
+message FinancialControlTotal {
+  string kind = 1;
+  string currency = 2;
+  string direction = 3;
+  int64 count = 4;
+  int64 amount = 5;
+  int64 quantity = 6;
+  string salesUnit = 7;
+  string coverage = 8;
+}
+
+message FinancialFactsPage {
+  repeated FinancialFactView facts = 1;
+  string nextCursor = 2;
+  int64 highWatermark = 3;
+  bool hasMore = 4;
+  repeated FinancialControlTotal controlTotals = 5;
+  repeated string coverage = 6;
+  int64 changeCount = 7;
+}

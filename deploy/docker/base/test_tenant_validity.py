@@ -60,6 +60,19 @@ class TenantValidityTest(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             render("local", "shared-trade", purchase="yes")
 
+    def test_eval_worker_config_for_existing_ai(self):
+        # 二次初始化会保留已存在的 shared-ai 配置。随证书挂载提供所需地址，无须重建数据卷。
+        spec = render("local", "shared-ai")
+        service = spec["services"]["shared-ai"]
+        files = {f["source"]: f["target"] for f in service["configs"]}
+        self.assertEqual(files["eval-ai"], "/etc/oipivot/ai/zzz.eval.yaml")
+        overlay = yaml.safe_load(spec["configs"]["eval-ai"]["content"])
+        self.assertEqual(overlay["workflow"], {"hostPort": "temporal:7233", "namespace": "default"})
+        self.assertEqual(overlay["services"]["base-eval"], "base-eval:10022")
+        self.assertEqual(overlay["extra"]["evalTLS"]["serverName"], "base-eval")
+        self.assertIn("temporal", service["depends_on"])
+        self.assertIn("base-eval", service["depends_on"])
+
     def test_compose(self):
         self.assertIn("base-iam", ISSUERS)
         self.assertIn("base-audit", ISSUERS)

@@ -374,3 +374,198 @@ message DocumentDetail {
   DocumentView summary = 1;
   Ticket ticket = 2;
 }
+
+// 原件上传用途固定。服务端按原商单、销售主体、票据和员工绑定。
+message OriginalSpec {
+  string format = 1 [(buf.validate.field).string = {max_bytes:8}];
+  int64 sizeBytes = 2 [(buf.validate.field).int64={gte:1,lte:8388608}];
+  string sha256 = 3 [(buf.validate.field).string={pattern:"^[0-9a-f]{64}$"}];
+}
+message UploadOriginal {
+  DocumentKey key = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  OriginalSpec spec = 3 [(buf.validate.field).required = true];
+}
+message UploadToken {
+  string uploadID = 1;
+  string temporaryURL = 2;
+  string uploadURL = 3;
+  int64 expiresAt = 4;
+  string contentType = 5;
+}
+message Attach {
+  UploadOriginal request = 1 [(buf.validate.field).required = true];
+  string uploadID = 2 [(buf.validate.field).string = {max_bytes:64}];
+  string temporaryURL = 3 [(buf.validate.field).string = {max_bytes:2048}];
+  string channel = 4 [(buf.validate.field).string = {max_bytes:80}];
+  string evidence = 5 [(buf.validate.field).string = {max_bytes:480}];
+}
+message OriginalKey {
+  DocumentKey key = 1 [(buf.validate.field).required = true];
+  string originalID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+}
+message ArchiveView {
+  OriginalKey key = 1;
+  OriginalSpec spec = 2;
+  int64 archivedAt = 3;
+}
+message Archives {
+  repeated ArchiveView files = 1;
+  bool deliveredExternally = 2;
+  bool delivered = 3;
+  string guidance = 4;
+  int64 lastBatch = 5;
+}
+message PrivateDownload {
+  string url = 1;
+  int64 expiresAt = 2;
+  ArchiveView archive = 3;
+}
+message Delivery {
+  DocumentKey key = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  int64 previous = 3 [(buf.validate.field).int64.gte=0];
+  string guidance = 4 [(buf.validate.field).string = {max_bytes:240}];
+}
+message NoticeKey {
+  DocumentKey key = 1 [(buf.validate.field).required = true];
+  string noticeID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+}
+message Notice {
+  NoticeKey key = 1;
+  int64 sentAt = 2;
+  int64 batch = 3;
+  int64 readAt = 4;
+  bool external = 5;
+  bool red = 6;
+}
+message InboxQuery {
+  string before = 1 [(buf.validate.field).string = {max_bytes:512}];
+  int32 limit = 2 [(buf.validate.field).int32={gte:1,lte:50}];
+  bool subscription = 3;
+}
+message InboxPage {
+  repeated Notice notices = 1;
+  string next = 2;
+}
+message AdjustmentQuery {
+  Issuer issuer = 1 [(buf.validate.field).required = true];
+  int64 before = 2 [(buf.validate.field).int64.gte = 0];
+  int32 limit = 3 [(buf.validate.field).int32={gte:1,lte:50}];
+  bool subscription = 4;
+  bool includeResolved = 5;
+}
+message Adjustment {
+  OrderRef source = 1;
+  string changeID = 2;
+  int64 sequence = 3;
+  int64 recordedAt = 4;
+  string kind = 5;
+  string status = 6;
+  string sourceID = 7;
+  repeated Share affected = 8;
+  repeated Share reductions = 9;
+  string filingID = 10;
+}
+message Adjustments {
+  repeated Adjustment data = 1;
+  int64 next = 2;
+  bool more = 3;
+}
+message Classification {
+  OrderRef source = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  string changeID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  repeated Share reductions = 4 [(buf.validate.field).repeated.max_items=500];
+  string evidence = 5 [(buf.validate.field).string = {max_bytes:480}];
+}
+message CloseCheck {
+  OrderRef source = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,64}$"}];
+  string changeID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string evidence = 4 [(buf.validate.field).string = {max_bytes:480}];
+}
+
+// 仅供受信财务工作负载。每个接收租户、项目、业务域和视角独立分页。
+message ListFinancialFactsRequest {
+  string tenantID = 1;
+  string project = 2;
+  string realm = 3;
+  string view = 4; // seller、purchase 或 subscription
+  string partition = 5; // main
+  string cursor = 6;
+  int32 limit = 7;
+  int64 highWatermark = 8;
+  string mode = 9; // changes 按提交序列，lookup 按北京日或原事实号补查
+  int32 fromDay = 10; // YYYYMMDD，含首尾日
+  int32 throughDay = 11;
+  repeated string resourceIDs = 12;
+}
+
+message FinancialFactView {
+  string source = 1;
+  string tenantID = 2;
+  string project = 3;
+  string realm = 4;
+  string view = 5;
+  string partition = 6;
+  int64 sequence = 7;
+  string kind = 8;
+  string resourceID = 9;
+  int64 revision = 10;
+  bool withdrawn = 11;
+  string originalID = 12;
+  string correctionRef = 13;
+  int64 occurredAt = 14;
+  int64 postedAt = 15;
+  int32 businessDay = 16;
+  string coverage = 17;
+  string tradeOrderID = 18;
+  string currency = 19;
+  int64 amount = 20;
+  string direction = 21;
+  string shopID = 22;
+  string sellerPartyID = 23;
+  string sellerBindingID = 24;
+  string state = 25;
+  bool subscription = 26;
+  string salesUnit = 27;
+  int64 quantity = 28;
+  string applicationID = 29;
+  string documentID = 30;
+  string documentRef = 31;
+  string ticketType = 32;
+  int64 issuedAt = 33;
+  int64 verifiedAt = 34;
+  int64 registeredAt = 35;
+  int64 exclusive = 36;
+  int64 tax = 37;
+  int64 deliveredAt = 38;
+  string adjustmentID = 39;
+  repeated Share allocations = 40;
+  string path = 41;
+  int64 sourceRevision = 42;
+  string purpose = 43;
+}
+
+// 分别核对正反向、计量单位及来源覆盖，金额为人民币整数分。
+message FinancialControlTotal {
+  string kind = 1;
+  string currency = 2;
+  string direction = 3;
+  int64 count = 4;
+  int64 amount = 5;
+  int64 quantity = 6;
+  string salesUnit = 7;
+  string coverage = 8;
+}
+
+message FinancialFactsPage {
+  repeated FinancialFactView facts = 1;
+  string nextCursor = 2;
+  int64 highWatermark = 3;
+  bool hasMore = 4;
+  repeated FinancialControlTotal controlTotals = 5;
+  repeated string coverage = 6;
+  int64 changeCount = 7;
+}

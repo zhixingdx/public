@@ -12,6 +12,34 @@ option java_multiple_files = true;
 option java_package = "api.shared.ai";
 
 service SharedAiManagePlus {
+  // 预览本人有权执行的合成评测与最坏消耗。
+  rpc PrepareEvalBatch(EvalSpec) returns (EvalPlan) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/eval/prepare"
+      body: "*"
+    };
+  }
+  // 确认清单后按命令号受理，执行在后台推进。
+  rpc StartEvalBatch(StartEvalBatchRequest) returns (EvalProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/eval/start"
+      body: "*"
+    };
+  }
+  // 查询本人批次进度，不返回逐条执行输入或结果。
+  rpc GetEvalBatch(EvalBatchKey) returns (EvalProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/eval/detail"
+      body: "*"
+    };
+  }
+  // 撤销本人批次授权，已派发的原单仍须核对。
+  rpc StopEvalBatch(EvalBatchKey) returns (EvalProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/eval/stop"
+      body: "*"
+    };
+  }
   // 校验隔离试验或分叉并预览合成输入。
   rpc PrepareTrial(TrialSpec) returns (TrialPlan) {
     option (google.api.http) = {

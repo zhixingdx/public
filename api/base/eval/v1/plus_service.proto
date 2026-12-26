@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package api.base.eval;
+
+option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
+option java_multiple_files = true;
+option java_package = "api.base.eval";
+
+import "base/eval/v1/plus_message.proto";
+import "google/api/annotations.proto";
+
+service BaseEvalManagePlus {
+  // 查询评测资产及发布历史。
+  rpc ListAssets(AssetFilter) returns (AssetPage) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/list" body: "*" };
+  }
+  // 查看评测资产版本。
+  rpc GetAsset(AssetKey) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/get" body: "*" };
+  }
+  // 新建资产或保存草稿。
+  rpc SaveDraft(SaveDraftRequest) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/saveDraft" body: "*" };
+  }
+  // 发布指定资产草稿。
+  rpc PublishAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/publish" body: "*" };
+  }
+  // 激活已发布的资产版本。
+  rpc ActivateAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/activate" body: "*" };
+  }
+  // 启用评测资产。
+  rpc EnableAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/enable" body: "*" };
+  }
+  // 停用评测资产。
+  rpc DisableAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/asset/disable" body: "*" };
+  }
+}

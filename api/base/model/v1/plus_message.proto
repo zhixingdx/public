@@ -19,6 +19,9 @@ message InvocationContext {
   string action = 7;
   string bizID = 8;
   string authorizationRevision = 9;
+  // 仅评测生成由 shared-ai 绑定实验与条目。只预览部署时两者及 bizID 一并省略。
+  string experimentID = 10 [(buf.validate.field).string.max_bytes = 15];
+  string itemID = 11 [(buf.validate.field).string.max_bytes = 15];
 }
 
 message Selection {
@@ -31,7 +34,7 @@ message Selection {
   bool requireFixedVersion = 7;
   // 仅由受信 shared-ai 在固定合成文本试跑中设置，与 grounded 互斥。
   bool readonlyTrial = 8;
-  // 仅由受信 shared-ai 在受限证据问答中设置，普通业务、探测和固定试跑禁填。
+  // 仅由受信 shared-ai 在受限证据问答和评测生成中设置，按用途独立登记。
   GroundedScope grounded = 9;
 }
 
@@ -114,7 +117,8 @@ message Message {
   string toolCallID = 4;
 }
 
-// 仅供通过双向认证的 shared-ai 传入。一次试跑绑定一条获准批次命令和用户确认的清单。
+// 仅供通过双向认证的 shared-ai 传入。受限试跑及评测都绑定已确认清单。
+// 评测每个条目恰有一次生成，batchID 与 experimentID 相同，ordinal 固定为 1。
 message ReadonlyTrialProof {
   string confirmationDigest = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
   int64 expiresAt = 2 [(buf.validate.field).int64.gt = 0];

@@ -25,8 +25,9 @@ var File_shared_invoice_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_invoice_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/invoice/v1/plus_service.proto\x12\x12api.shared.invoice\x1a\x1cgoogle/api/annotations.proto\x1a$shared/invoice/v1/plus_message.proto2\xc3#\n" +
-	"\x17SharedInvoiceManagePlus\x12\x9a\x01\n" +
+	"$shared/invoice/v1/plus_service.proto\x12\x12api.shared.invoice\x1a\x1cgoogle/api/annotations.proto\x1a$shared/invoice/v1/plus_message.proto2\xee2\n" +
+	"\x17SharedInvoiceManagePlus\x12k\n" +
+	"\x12ListFinancialFacts\x12-.api.shared.invoice.ListFinancialFactsRequest\x1a&.api.shared.invoice.FinancialFactsPage\x12\x9a\x01\n" +
 	"\x16PreviewPurchaseInvoice\x12\".api.shared.invoice.PreviewRequest\x1a\x1f.api.shared.invoice.Eligibility\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/invoice/manage/plus/purchase/preview\x12\x94\x01\n" +
 	"\x13PreviewSalesInvoice\x12\".api.shared.invoice.PreviewRequest\x1a\x1f.api.shared.invoice.Eligibility\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/invoice/manage/plus/sales/preview\x12\x9b\x01\n" +
 	"\x18SaveTitlePurchaseInvoice\x12\x1f.api.shared.invoice.TitleChange\x1a\x1f.api.shared.invoice.ProfileView\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/invoice/manage/plus/purchase/saveTitle\x12\x9e\x01\n" +
@@ -56,103 +57,160 @@ const file_shared_invoice_v1_plus_service_proto_rawDesc = "" +
 	"\x1cListDocumentsPurchaseInvoice\x12!.api.shared.invoice.DocumentQuery\x1a .api.shared.invoice.DocumentPage\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/invoice/manage/plus/purchase/listDocuments\x12\xa0\x01\n" +
 	"\x19ListDocumentsSalesInvoice\x12!.api.shared.invoice.DocumentQuery\x1a .api.shared.invoice.DocumentPage\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/invoice/manage/plus/sales/listDocuments\x12\x9f\x01\n" +
 	"\x1aGetDocumentPurchaseInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\".api.shared.invoice.DocumentDetail\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/invoice/manage/plus/purchase/document\x12\x99\x01\n" +
-	"\x17GetDocumentSalesInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\".api.shared.invoice.DocumentDetail\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/manage/plus/sales/documentBQ\n" +
+	"\x17GetDocumentSalesInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\".api.shared.invoice.DocumentDetail\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/manage/plus/sales/document\x12\xa4\x01\n" +
+	"\x1bPrepareOriginalSalesInvoice\x12\".api.shared.invoice.UploadOriginal\x1a\x1f.api.shared.invoice.UploadToken\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/invoice/manage/plus/sales/prepareOriginal\x12\x9a\x01\n" +
+	"\x1aAttachOriginalSalesInvoice\x12\x1a.api.shared.invoice.Attach\x1a\x1f.api.shared.invoice.ArchiveView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/invoice/manage/plus/sales/attachOriginal\x12\x9c\x01\n" +
+	"\x1cListOriginalsPurchaseInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\x1c.api.shared.invoice.Archives\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/invoice/manage/plus/purchase/originals\x12\x96\x01\n" +
+	"\x19ListOriginalsSalesInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\x1c.api.shared.invoice.Archives\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/invoice/manage/plus/sales/originals\x12\x9d\x01\n" +
+	"\x17DownloadPurchaseInvoice\x12\x1f.api.shared.invoice.OriginalKey\x1a#.api.shared.invoice.PrivateDownload\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/invoice/manage/plus/purchase/download\x12\x97\x01\n" +
+	"\x14DownloadSalesInvoice\x12\x1f.api.shared.invoice.OriginalKey\x1a#.api.shared.invoice.PrivateDownload\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/manage/plus/sales/download\x12\x89\x01\n" +
+	"\x13DeliverSalesInvoice\x12\x1c.api.shared.invoice.Delivery\x1a\x1a.api.shared.invoice.Notice\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/invoice/manage/plus/sales/deliver\x12\x90\x01\n" +
+	"\x14InboxPurchaseInvoice\x12\x1e.api.shared.invoice.InboxQuery\x1a\x1d.api.shared.invoice.InboxPage\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/manage/plus/purchase/inbox\x12\x8e\x01\n" +
+	"\x17MarkReadPurchaseInvoice\x12\x1d.api.shared.invoice.NoticeKey\x1a\x1a.api.shared.invoice.Notice\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/invoice/manage/plus/purchase/read\x12\xa1\x01\n" +
+	"\x1bListAdjustmentsSalesInvoice\x12#.api.shared.invoice.AdjustmentQuery\x1a\x1f.api.shared.invoice.Adjustments\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/invoice/manage/plus/sales/adjustments\x12\x95\x01\n" +
+	"\x14ClassifySalesInvoice\x12\".api.shared.invoice.Classification\x1a\x1e.api.shared.invoice.Adjustment\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/manage/plus/sales/classify\x12\x99\x01\n" +
+	"\x18ConfirmCheckSalesInvoice\x12\x1e.api.shared.invoice.CloseCheck\x1a\x1e.api.shared.invoice.Adjustment\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/invoice/manage/plus/sales/confirmCheckBQ\n" +
 	"\x12api.shared.invoiceP\x01Z9github.com/zhixingdx/public/api/shared/invoice/v1;invoiceb\x06proto3"
 
 var file_shared_invoice_v1_plus_service_proto_goTypes = []any{
-	(*PreviewRequest)(nil), // 0: api.shared.invoice.PreviewRequest
-	(*TitleChange)(nil),    // 1: api.shared.invoice.TitleChange
-	(*ProfileQuery)(nil),   // 2: api.shared.invoice.ProfileQuery
-	(*TaxChange)(nil),      // 3: api.shared.invoice.TaxChange
-	(*ScopeQuery)(nil),     // 4: api.shared.invoice.ScopeQuery
-	(*Application)(nil),    // 5: api.shared.invoice.Application
-	(*FilingKey)(nil),      // 6: api.shared.invoice.FilingKey
-	(*FilingFilter)(nil),   // 7: api.shared.invoice.FilingFilter
-	(*Change)(nil),         // 8: api.shared.invoice.Change
-	(*GrantChange)(nil),    // 9: api.shared.invoice.GrantChange
-	(*Preparation)(nil),    // 10: api.shared.invoice.Preparation
-	(*Review)(nil),         // 11: api.shared.invoice.Review
-	(*Handoff)(nil),        // 12: api.shared.invoice.Handoff
-	(*Registration)(nil),   // 13: api.shared.invoice.Registration
-	(*Verification)(nil),   // 14: api.shared.invoice.Verification
-	(*Termination)(nil),    // 15: api.shared.invoice.Termination
-	(*RoundKey)(nil),       // 16: api.shared.invoice.RoundKey
-	(*Correction)(nil),     // 17: api.shared.invoice.Correction
-	(*DocumentQuery)(nil),  // 18: api.shared.invoice.DocumentQuery
-	(*DocumentKey)(nil),    // 19: api.shared.invoice.DocumentKey
-	(*Eligibility)(nil),    // 20: api.shared.invoice.Eligibility
-	(*ProfileView)(nil),    // 21: api.shared.invoice.ProfileView
-	(*ProfilePage)(nil),    // 22: api.shared.invoice.ProfilePage
-	(*ScopePage)(nil),      // 23: api.shared.invoice.ScopePage
-	(*FilingDetail)(nil),   // 24: api.shared.invoice.FilingDetail
-	(*FilingPage)(nil),     // 25: api.shared.invoice.FilingPage
-	(*RoundDetail)(nil),    // 26: api.shared.invoice.RoundDetail
-	(*DocumentPage)(nil),   // 27: api.shared.invoice.DocumentPage
-	(*DocumentDetail)(nil), // 28: api.shared.invoice.DocumentDetail
+	(*ListFinancialFactsRequest)(nil), // 0: api.shared.invoice.ListFinancialFactsRequest
+	(*PreviewRequest)(nil),            // 1: api.shared.invoice.PreviewRequest
+	(*TitleChange)(nil),               // 2: api.shared.invoice.TitleChange
+	(*ProfileQuery)(nil),              // 3: api.shared.invoice.ProfileQuery
+	(*TaxChange)(nil),                 // 4: api.shared.invoice.TaxChange
+	(*ScopeQuery)(nil),                // 5: api.shared.invoice.ScopeQuery
+	(*Application)(nil),               // 6: api.shared.invoice.Application
+	(*FilingKey)(nil),                 // 7: api.shared.invoice.FilingKey
+	(*FilingFilter)(nil),              // 8: api.shared.invoice.FilingFilter
+	(*Change)(nil),                    // 9: api.shared.invoice.Change
+	(*GrantChange)(nil),               // 10: api.shared.invoice.GrantChange
+	(*Preparation)(nil),               // 11: api.shared.invoice.Preparation
+	(*Review)(nil),                    // 12: api.shared.invoice.Review
+	(*Handoff)(nil),                   // 13: api.shared.invoice.Handoff
+	(*Registration)(nil),              // 14: api.shared.invoice.Registration
+	(*Verification)(nil),              // 15: api.shared.invoice.Verification
+	(*Termination)(nil),               // 16: api.shared.invoice.Termination
+	(*RoundKey)(nil),                  // 17: api.shared.invoice.RoundKey
+	(*Correction)(nil),                // 18: api.shared.invoice.Correction
+	(*DocumentQuery)(nil),             // 19: api.shared.invoice.DocumentQuery
+	(*DocumentKey)(nil),               // 20: api.shared.invoice.DocumentKey
+	(*UploadOriginal)(nil),            // 21: api.shared.invoice.UploadOriginal
+	(*Attach)(nil),                    // 22: api.shared.invoice.Attach
+	(*OriginalKey)(nil),               // 23: api.shared.invoice.OriginalKey
+	(*Delivery)(nil),                  // 24: api.shared.invoice.Delivery
+	(*InboxQuery)(nil),                // 25: api.shared.invoice.InboxQuery
+	(*NoticeKey)(nil),                 // 26: api.shared.invoice.NoticeKey
+	(*AdjustmentQuery)(nil),           // 27: api.shared.invoice.AdjustmentQuery
+	(*Classification)(nil),            // 28: api.shared.invoice.Classification
+	(*CloseCheck)(nil),                // 29: api.shared.invoice.CloseCheck
+	(*FinancialFactsPage)(nil),        // 30: api.shared.invoice.FinancialFactsPage
+	(*Eligibility)(nil),               // 31: api.shared.invoice.Eligibility
+	(*ProfileView)(nil),               // 32: api.shared.invoice.ProfileView
+	(*ProfilePage)(nil),               // 33: api.shared.invoice.ProfilePage
+	(*ScopePage)(nil),                 // 34: api.shared.invoice.ScopePage
+	(*FilingDetail)(nil),              // 35: api.shared.invoice.FilingDetail
+	(*FilingPage)(nil),                // 36: api.shared.invoice.FilingPage
+	(*RoundDetail)(nil),               // 37: api.shared.invoice.RoundDetail
+	(*DocumentPage)(nil),              // 38: api.shared.invoice.DocumentPage
+	(*DocumentDetail)(nil),            // 39: api.shared.invoice.DocumentDetail
+	(*UploadToken)(nil),               // 40: api.shared.invoice.UploadToken
+	(*ArchiveView)(nil),               // 41: api.shared.invoice.ArchiveView
+	(*Archives)(nil),                  // 42: api.shared.invoice.Archives
+	(*PrivateDownload)(nil),           // 43: api.shared.invoice.PrivateDownload
+	(*Notice)(nil),                    // 44: api.shared.invoice.Notice
+	(*InboxPage)(nil),                 // 45: api.shared.invoice.InboxPage
+	(*Adjustments)(nil),               // 46: api.shared.invoice.Adjustments
+	(*Adjustment)(nil),                // 47: api.shared.invoice.Adjustment
 }
 var file_shared_invoice_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.invoice.SharedInvoiceManagePlus.PreviewPurchaseInvoice:input_type -> api.shared.invoice.PreviewRequest
-	0,  // 1: api.shared.invoice.SharedInvoiceManagePlus.PreviewSalesInvoice:input_type -> api.shared.invoice.PreviewRequest
-	1,  // 2: api.shared.invoice.SharedInvoiceManagePlus.SaveTitlePurchaseInvoice:input_type -> api.shared.invoice.TitleChange
-	2,  // 3: api.shared.invoice.SharedInvoiceManagePlus.ListTitlesPurchaseInvoice:input_type -> api.shared.invoice.ProfileQuery
-	3,  // 4: api.shared.invoice.SharedInvoiceManagePlus.SaveTaxSalesInvoice:input_type -> api.shared.invoice.TaxChange
-	2,  // 5: api.shared.invoice.SharedInvoiceManagePlus.ListTaxSalesInvoice:input_type -> api.shared.invoice.ProfileQuery
-	4,  // 6: api.shared.invoice.SharedInvoiceManagePlus.ListIssuersSalesInvoice:input_type -> api.shared.invoice.ScopeQuery
-	5,  // 7: api.shared.invoice.SharedInvoiceManagePlus.ApplyPurchaseInvoice:input_type -> api.shared.invoice.Application
-	5,  // 8: api.shared.invoice.SharedInvoiceManagePlus.InitiateSalesInvoice:input_type -> api.shared.invoice.Application
-	6,  // 9: api.shared.invoice.SharedInvoiceManagePlus.GetPurchaseInvoice:input_type -> api.shared.invoice.FilingKey
-	6,  // 10: api.shared.invoice.SharedInvoiceManagePlus.GetSalesInvoice:input_type -> api.shared.invoice.FilingKey
-	7,  // 11: api.shared.invoice.SharedInvoiceManagePlus.ListPurchaseInvoice:input_type -> api.shared.invoice.FilingFilter
-	7,  // 12: api.shared.invoice.SharedInvoiceManagePlus.ListSalesInvoice:input_type -> api.shared.invoice.FilingFilter
-	8,  // 13: api.shared.invoice.SharedInvoiceManagePlus.WithdrawPurchaseInvoice:input_type -> api.shared.invoice.Change
-	8,  // 14: api.shared.invoice.SharedInvoiceManagePlus.RejectSalesInvoice:input_type -> api.shared.invoice.Change
-	8,  // 15: api.shared.invoice.SharedInvoiceManagePlus.CheckSalesInvoice:input_type -> api.shared.invoice.Change
-	9,  // 16: api.shared.invoice.SharedInvoiceManagePlus.SaveGrantSalesInvoice:input_type -> api.shared.invoice.GrantChange
-	2,  // 17: api.shared.invoice.SharedInvoiceManagePlus.ListGrantsSalesInvoice:input_type -> api.shared.invoice.ProfileQuery
-	10, // 18: api.shared.invoice.SharedInvoiceManagePlus.PrepareSalesInvoice:input_type -> api.shared.invoice.Preparation
-	11, // 19: api.shared.invoice.SharedInvoiceManagePlus.ReviewSalesInvoice:input_type -> api.shared.invoice.Review
-	12, // 20: api.shared.invoice.SharedInvoiceManagePlus.BeginSalesInvoice:input_type -> api.shared.invoice.Handoff
-	13, // 21: api.shared.invoice.SharedInvoiceManagePlus.ReportSalesInvoice:input_type -> api.shared.invoice.Registration
-	14, // 22: api.shared.invoice.SharedInvoiceManagePlus.VerifySalesInvoice:input_type -> api.shared.invoice.Verification
-	15, // 23: api.shared.invoice.SharedInvoiceManagePlus.TerminateSalesInvoice:input_type -> api.shared.invoice.Termination
-	16, // 24: api.shared.invoice.SharedInvoiceManagePlus.InspectSalesInvoice:input_type -> api.shared.invoice.RoundKey
-	17, // 25: api.shared.invoice.SharedInvoiceManagePlus.CorrectPurchaseInvoice:input_type -> api.shared.invoice.Correction
-	18, // 26: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsPurchaseInvoice:input_type -> api.shared.invoice.DocumentQuery
-	18, // 27: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsSalesInvoice:input_type -> api.shared.invoice.DocumentQuery
-	19, // 28: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentPurchaseInvoice:input_type -> api.shared.invoice.DocumentKey
-	19, // 29: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentSalesInvoice:input_type -> api.shared.invoice.DocumentKey
-	20, // 30: api.shared.invoice.SharedInvoiceManagePlus.PreviewPurchaseInvoice:output_type -> api.shared.invoice.Eligibility
-	20, // 31: api.shared.invoice.SharedInvoiceManagePlus.PreviewSalesInvoice:output_type -> api.shared.invoice.Eligibility
-	21, // 32: api.shared.invoice.SharedInvoiceManagePlus.SaveTitlePurchaseInvoice:output_type -> api.shared.invoice.ProfileView
-	22, // 33: api.shared.invoice.SharedInvoiceManagePlus.ListTitlesPurchaseInvoice:output_type -> api.shared.invoice.ProfilePage
-	21, // 34: api.shared.invoice.SharedInvoiceManagePlus.SaveTaxSalesInvoice:output_type -> api.shared.invoice.ProfileView
-	22, // 35: api.shared.invoice.SharedInvoiceManagePlus.ListTaxSalesInvoice:output_type -> api.shared.invoice.ProfilePage
-	23, // 36: api.shared.invoice.SharedInvoiceManagePlus.ListIssuersSalesInvoice:output_type -> api.shared.invoice.ScopePage
-	24, // 37: api.shared.invoice.SharedInvoiceManagePlus.ApplyPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 38: api.shared.invoice.SharedInvoiceManagePlus.InitiateSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 39: api.shared.invoice.SharedInvoiceManagePlus.GetPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 40: api.shared.invoice.SharedInvoiceManagePlus.GetSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	25, // 41: api.shared.invoice.SharedInvoiceManagePlus.ListPurchaseInvoice:output_type -> api.shared.invoice.FilingPage
-	25, // 42: api.shared.invoice.SharedInvoiceManagePlus.ListSalesInvoice:output_type -> api.shared.invoice.FilingPage
-	24, // 43: api.shared.invoice.SharedInvoiceManagePlus.WithdrawPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 44: api.shared.invoice.SharedInvoiceManagePlus.RejectSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 45: api.shared.invoice.SharedInvoiceManagePlus.CheckSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	21, // 46: api.shared.invoice.SharedInvoiceManagePlus.SaveGrantSalesInvoice:output_type -> api.shared.invoice.ProfileView
-	22, // 47: api.shared.invoice.SharedInvoiceManagePlus.ListGrantsSalesInvoice:output_type -> api.shared.invoice.ProfilePage
-	24, // 48: api.shared.invoice.SharedInvoiceManagePlus.PrepareSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 49: api.shared.invoice.SharedInvoiceManagePlus.ReviewSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 50: api.shared.invoice.SharedInvoiceManagePlus.BeginSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 51: api.shared.invoice.SharedInvoiceManagePlus.ReportSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 52: api.shared.invoice.SharedInvoiceManagePlus.VerifySalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	24, // 53: api.shared.invoice.SharedInvoiceManagePlus.TerminateSalesInvoice:output_type -> api.shared.invoice.FilingDetail
-	26, // 54: api.shared.invoice.SharedInvoiceManagePlus.InspectSalesInvoice:output_type -> api.shared.invoice.RoundDetail
-	24, // 55: api.shared.invoice.SharedInvoiceManagePlus.CorrectPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
-	27, // 56: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsPurchaseInvoice:output_type -> api.shared.invoice.DocumentPage
-	27, // 57: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsSalesInvoice:output_type -> api.shared.invoice.DocumentPage
-	28, // 58: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentPurchaseInvoice:output_type -> api.shared.invoice.DocumentDetail
-	28, // 59: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentSalesInvoice:output_type -> api.shared.invoice.DocumentDetail
-	30, // [30:60] is the sub-list for method output_type
-	0,  // [0:30] is the sub-list for method input_type
+	0,  // 0: api.shared.invoice.SharedInvoiceManagePlus.ListFinancialFacts:input_type -> api.shared.invoice.ListFinancialFactsRequest
+	1,  // 1: api.shared.invoice.SharedInvoiceManagePlus.PreviewPurchaseInvoice:input_type -> api.shared.invoice.PreviewRequest
+	1,  // 2: api.shared.invoice.SharedInvoiceManagePlus.PreviewSalesInvoice:input_type -> api.shared.invoice.PreviewRequest
+	2,  // 3: api.shared.invoice.SharedInvoiceManagePlus.SaveTitlePurchaseInvoice:input_type -> api.shared.invoice.TitleChange
+	3,  // 4: api.shared.invoice.SharedInvoiceManagePlus.ListTitlesPurchaseInvoice:input_type -> api.shared.invoice.ProfileQuery
+	4,  // 5: api.shared.invoice.SharedInvoiceManagePlus.SaveTaxSalesInvoice:input_type -> api.shared.invoice.TaxChange
+	3,  // 6: api.shared.invoice.SharedInvoiceManagePlus.ListTaxSalesInvoice:input_type -> api.shared.invoice.ProfileQuery
+	5,  // 7: api.shared.invoice.SharedInvoiceManagePlus.ListIssuersSalesInvoice:input_type -> api.shared.invoice.ScopeQuery
+	6,  // 8: api.shared.invoice.SharedInvoiceManagePlus.ApplyPurchaseInvoice:input_type -> api.shared.invoice.Application
+	6,  // 9: api.shared.invoice.SharedInvoiceManagePlus.InitiateSalesInvoice:input_type -> api.shared.invoice.Application
+	7,  // 10: api.shared.invoice.SharedInvoiceManagePlus.GetPurchaseInvoice:input_type -> api.shared.invoice.FilingKey
+	7,  // 11: api.shared.invoice.SharedInvoiceManagePlus.GetSalesInvoice:input_type -> api.shared.invoice.FilingKey
+	8,  // 12: api.shared.invoice.SharedInvoiceManagePlus.ListPurchaseInvoice:input_type -> api.shared.invoice.FilingFilter
+	8,  // 13: api.shared.invoice.SharedInvoiceManagePlus.ListSalesInvoice:input_type -> api.shared.invoice.FilingFilter
+	9,  // 14: api.shared.invoice.SharedInvoiceManagePlus.WithdrawPurchaseInvoice:input_type -> api.shared.invoice.Change
+	9,  // 15: api.shared.invoice.SharedInvoiceManagePlus.RejectSalesInvoice:input_type -> api.shared.invoice.Change
+	9,  // 16: api.shared.invoice.SharedInvoiceManagePlus.CheckSalesInvoice:input_type -> api.shared.invoice.Change
+	10, // 17: api.shared.invoice.SharedInvoiceManagePlus.SaveGrantSalesInvoice:input_type -> api.shared.invoice.GrantChange
+	3,  // 18: api.shared.invoice.SharedInvoiceManagePlus.ListGrantsSalesInvoice:input_type -> api.shared.invoice.ProfileQuery
+	11, // 19: api.shared.invoice.SharedInvoiceManagePlus.PrepareSalesInvoice:input_type -> api.shared.invoice.Preparation
+	12, // 20: api.shared.invoice.SharedInvoiceManagePlus.ReviewSalesInvoice:input_type -> api.shared.invoice.Review
+	13, // 21: api.shared.invoice.SharedInvoiceManagePlus.BeginSalesInvoice:input_type -> api.shared.invoice.Handoff
+	14, // 22: api.shared.invoice.SharedInvoiceManagePlus.ReportSalesInvoice:input_type -> api.shared.invoice.Registration
+	15, // 23: api.shared.invoice.SharedInvoiceManagePlus.VerifySalesInvoice:input_type -> api.shared.invoice.Verification
+	16, // 24: api.shared.invoice.SharedInvoiceManagePlus.TerminateSalesInvoice:input_type -> api.shared.invoice.Termination
+	17, // 25: api.shared.invoice.SharedInvoiceManagePlus.InspectSalesInvoice:input_type -> api.shared.invoice.RoundKey
+	18, // 26: api.shared.invoice.SharedInvoiceManagePlus.CorrectPurchaseInvoice:input_type -> api.shared.invoice.Correction
+	19, // 27: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsPurchaseInvoice:input_type -> api.shared.invoice.DocumentQuery
+	19, // 28: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsSalesInvoice:input_type -> api.shared.invoice.DocumentQuery
+	20, // 29: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentPurchaseInvoice:input_type -> api.shared.invoice.DocumentKey
+	20, // 30: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentSalesInvoice:input_type -> api.shared.invoice.DocumentKey
+	21, // 31: api.shared.invoice.SharedInvoiceManagePlus.PrepareOriginalSalesInvoice:input_type -> api.shared.invoice.UploadOriginal
+	22, // 32: api.shared.invoice.SharedInvoiceManagePlus.AttachOriginalSalesInvoice:input_type -> api.shared.invoice.Attach
+	20, // 33: api.shared.invoice.SharedInvoiceManagePlus.ListOriginalsPurchaseInvoice:input_type -> api.shared.invoice.DocumentKey
+	20, // 34: api.shared.invoice.SharedInvoiceManagePlus.ListOriginalsSalesInvoice:input_type -> api.shared.invoice.DocumentKey
+	23, // 35: api.shared.invoice.SharedInvoiceManagePlus.DownloadPurchaseInvoice:input_type -> api.shared.invoice.OriginalKey
+	23, // 36: api.shared.invoice.SharedInvoiceManagePlus.DownloadSalesInvoice:input_type -> api.shared.invoice.OriginalKey
+	24, // 37: api.shared.invoice.SharedInvoiceManagePlus.DeliverSalesInvoice:input_type -> api.shared.invoice.Delivery
+	25, // 38: api.shared.invoice.SharedInvoiceManagePlus.InboxPurchaseInvoice:input_type -> api.shared.invoice.InboxQuery
+	26, // 39: api.shared.invoice.SharedInvoiceManagePlus.MarkReadPurchaseInvoice:input_type -> api.shared.invoice.NoticeKey
+	27, // 40: api.shared.invoice.SharedInvoiceManagePlus.ListAdjustmentsSalesInvoice:input_type -> api.shared.invoice.AdjustmentQuery
+	28, // 41: api.shared.invoice.SharedInvoiceManagePlus.ClassifySalesInvoice:input_type -> api.shared.invoice.Classification
+	29, // 42: api.shared.invoice.SharedInvoiceManagePlus.ConfirmCheckSalesInvoice:input_type -> api.shared.invoice.CloseCheck
+	30, // 43: api.shared.invoice.SharedInvoiceManagePlus.ListFinancialFacts:output_type -> api.shared.invoice.FinancialFactsPage
+	31, // 44: api.shared.invoice.SharedInvoiceManagePlus.PreviewPurchaseInvoice:output_type -> api.shared.invoice.Eligibility
+	31, // 45: api.shared.invoice.SharedInvoiceManagePlus.PreviewSalesInvoice:output_type -> api.shared.invoice.Eligibility
+	32, // 46: api.shared.invoice.SharedInvoiceManagePlus.SaveTitlePurchaseInvoice:output_type -> api.shared.invoice.ProfileView
+	33, // 47: api.shared.invoice.SharedInvoiceManagePlus.ListTitlesPurchaseInvoice:output_type -> api.shared.invoice.ProfilePage
+	32, // 48: api.shared.invoice.SharedInvoiceManagePlus.SaveTaxSalesInvoice:output_type -> api.shared.invoice.ProfileView
+	33, // 49: api.shared.invoice.SharedInvoiceManagePlus.ListTaxSalesInvoice:output_type -> api.shared.invoice.ProfilePage
+	34, // 50: api.shared.invoice.SharedInvoiceManagePlus.ListIssuersSalesInvoice:output_type -> api.shared.invoice.ScopePage
+	35, // 51: api.shared.invoice.SharedInvoiceManagePlus.ApplyPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 52: api.shared.invoice.SharedInvoiceManagePlus.InitiateSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 53: api.shared.invoice.SharedInvoiceManagePlus.GetPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 54: api.shared.invoice.SharedInvoiceManagePlus.GetSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	36, // 55: api.shared.invoice.SharedInvoiceManagePlus.ListPurchaseInvoice:output_type -> api.shared.invoice.FilingPage
+	36, // 56: api.shared.invoice.SharedInvoiceManagePlus.ListSalesInvoice:output_type -> api.shared.invoice.FilingPage
+	35, // 57: api.shared.invoice.SharedInvoiceManagePlus.WithdrawPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 58: api.shared.invoice.SharedInvoiceManagePlus.RejectSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 59: api.shared.invoice.SharedInvoiceManagePlus.CheckSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	32, // 60: api.shared.invoice.SharedInvoiceManagePlus.SaveGrantSalesInvoice:output_type -> api.shared.invoice.ProfileView
+	33, // 61: api.shared.invoice.SharedInvoiceManagePlus.ListGrantsSalesInvoice:output_type -> api.shared.invoice.ProfilePage
+	35, // 62: api.shared.invoice.SharedInvoiceManagePlus.PrepareSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 63: api.shared.invoice.SharedInvoiceManagePlus.ReviewSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 64: api.shared.invoice.SharedInvoiceManagePlus.BeginSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 65: api.shared.invoice.SharedInvoiceManagePlus.ReportSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 66: api.shared.invoice.SharedInvoiceManagePlus.VerifySalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	35, // 67: api.shared.invoice.SharedInvoiceManagePlus.TerminateSalesInvoice:output_type -> api.shared.invoice.FilingDetail
+	37, // 68: api.shared.invoice.SharedInvoiceManagePlus.InspectSalesInvoice:output_type -> api.shared.invoice.RoundDetail
+	35, // 69: api.shared.invoice.SharedInvoiceManagePlus.CorrectPurchaseInvoice:output_type -> api.shared.invoice.FilingDetail
+	38, // 70: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsPurchaseInvoice:output_type -> api.shared.invoice.DocumentPage
+	38, // 71: api.shared.invoice.SharedInvoiceManagePlus.ListDocumentsSalesInvoice:output_type -> api.shared.invoice.DocumentPage
+	39, // 72: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentPurchaseInvoice:output_type -> api.shared.invoice.DocumentDetail
+	39, // 73: api.shared.invoice.SharedInvoiceManagePlus.GetDocumentSalesInvoice:output_type -> api.shared.invoice.DocumentDetail
+	40, // 74: api.shared.invoice.SharedInvoiceManagePlus.PrepareOriginalSalesInvoice:output_type -> api.shared.invoice.UploadToken
+	41, // 75: api.shared.invoice.SharedInvoiceManagePlus.AttachOriginalSalesInvoice:output_type -> api.shared.invoice.ArchiveView
+	42, // 76: api.shared.invoice.SharedInvoiceManagePlus.ListOriginalsPurchaseInvoice:output_type -> api.shared.invoice.Archives
+	42, // 77: api.shared.invoice.SharedInvoiceManagePlus.ListOriginalsSalesInvoice:output_type -> api.shared.invoice.Archives
+	43, // 78: api.shared.invoice.SharedInvoiceManagePlus.DownloadPurchaseInvoice:output_type -> api.shared.invoice.PrivateDownload
+	43, // 79: api.shared.invoice.SharedInvoiceManagePlus.DownloadSalesInvoice:output_type -> api.shared.invoice.PrivateDownload
+	44, // 80: api.shared.invoice.SharedInvoiceManagePlus.DeliverSalesInvoice:output_type -> api.shared.invoice.Notice
+	45, // 81: api.shared.invoice.SharedInvoiceManagePlus.InboxPurchaseInvoice:output_type -> api.shared.invoice.InboxPage
+	44, // 82: api.shared.invoice.SharedInvoiceManagePlus.MarkReadPurchaseInvoice:output_type -> api.shared.invoice.Notice
+	46, // 83: api.shared.invoice.SharedInvoiceManagePlus.ListAdjustmentsSalesInvoice:output_type -> api.shared.invoice.Adjustments
+	47, // 84: api.shared.invoice.SharedInvoiceManagePlus.ClassifySalesInvoice:output_type -> api.shared.invoice.Adjustment
+	47, // 85: api.shared.invoice.SharedInvoiceManagePlus.ConfirmCheckSalesInvoice:output_type -> api.shared.invoice.Adjustment
+	43, // [43:86] is the sub-list for method output_type
+	0,  // [0:43] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

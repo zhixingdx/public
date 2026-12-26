@@ -31,7 +31,7 @@ map $uri $upstream_host {
 }
 # 内容门户沿用 Accept-Language 选择发布语言，宿主显式语言仍由服务优先处理。
 map $uri $content_accept_language {
-    ~^/api/shared/(?:aftersale|cart|promotion|catalog|fulfillment|inventory|trade)/manage/ $http_accept_language;
+    ~^/api/shared/(?:aftersale|invoice|cart|promotion|catalog|fulfillment|inventory|trade)/manage/ $http_accept_language;
     default "";
     ~^/api/shared/content/portal/ $http_accept_language;
     ~^/api/shared/operations/(?:manage|portal)/announcement/accessible/ $http_accept_language;
@@ -45,9 +45,9 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
-    ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|subscription|wechat)/portal/) $http_x_md_global_tenantid;
+    ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|model|eval|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
 map $arg_name $profile_realm {
@@ -57,7 +57,7 @@ map $arg_name $profile_realm {
 map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|aftersale|invoice|cart|promotion|catalog|content|elearning|studio|facility|frontend|fulfillment|inventory|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
@@ -65,7 +65,7 @@ map $uri $resource_realm {
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
     ~^/api/base/tenant/portal/(?:uploadCredential|site/(?:settings|edit)|tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
-    ~^/api/base/(?:dataset|static|audit|im|notify|ontology|knowledge|model|subscription|wechat)/portal/ $http_x_md_global_realm;
+    ~^/api/base/(?:dataset|static|audit|im|notify|ontology|knowledge|model|eval|subscription|wechat)/portal/ $http_x_md_global_realm;
 }
 map $uri $member_identity {
     default "";
@@ -251,6 +251,11 @@ server {
         set $service base-notify:12002;
         proxy_pass http://$service;
     }
+    location ~ ^/api/base/eval/portal/(?:asset/list|asset/listPublished|asset/get|asset/saveDraft|asset/publish|asset/activate|asset/enable|asset/disable|sample/write|sample/list|sample/readExpectation|experiment/report)$ {
+        limit_except POST { deny all; }
+        set $service base-eval:12022;
+        proxy_pass http://$service;
+    }
     location ~ ^/api/base/model/portal/(?:connection/check|connection/remove|connection/restore|connection/rotateCredential|deployment/test|options/list|resource/activate|resource/disable|resource/enable|resource/get|resource/list|resource/publish|resource/saveDraft|route/activate|route/preview|route/publish|usage/detail|usage/list)$ {
         limit_except POST { deny all; }
         set $service base-model:12021;
@@ -430,6 +435,12 @@ server {
     location ~ ^/api/shared/aftersale/manage/plus/(?:purchase/addEvidence|purchase/agree|purchase/appeal|purchase/confirmIntake|purchase/disagree|purchase/get|purchase/list|purchase/open|purchase/preview|purchase/rejectIntake|purchase/withdraw|purchase/withdrawPart|sales/addEvidence|sales/addNote|sales/approveException|sales/execute|sales/get|sales/list|sales/preview|sales/propose|sales/record|sales/requestEvidence)$ {
         limit_except POST { deny all; }
         set $service shared-aftersale:11122;
+        proxy_pass http://$service;
+    }
+
+    location ~ ^/api/shared/invoice/manage/plus/(?:purchase/apply|purchase/correct|purchase/document|purchase/download|purchase/get|purchase/inbox|purchase/list|purchase/listDocuments|purchase/listTitles|purchase/originals|purchase/preview|purchase/read|purchase/saveTitle|purchase/withdraw|sales/adjustments|sales/attachOriginal|sales/begin|sales/check|sales/classify|sales/confirmCheck|sales/deliver|sales/document|sales/download|sales/get|sales/initiate|sales/inspect|sales/list|sales/listDocuments|sales/listGrants|sales/listIssuers|sales/listTax|sales/originals|sales/prepare|sales/prepareOriginal|sales/preview|sales/reject|sales/report|sales/review|sales/saveGrant|sales/saveTax|sales/terminate|sales/verify)$ {
+        limit_except POST { deny all; }
+        set $service shared-invoice:11123;
         proxy_pass http://$service;
     }
     location ~ ^/api/shared/promotion/manage/plus/(?:budget/(?:adjust|get|movements)|campaign/(?:end|get|getShared|list|pause|preview|publish|resume|save|saveShared)|coupon/(?:list|recover)|handover/(?:cancel|confirm|inspect|prepare)|shop/(?:choices|enable|list))$ {

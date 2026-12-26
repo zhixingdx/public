@@ -40,4 +40,16 @@ service SharedInvoicePortalPlus {
   rpc GetDocumentMyInvoice(DocumentKey) returns (DocumentDetail) {
     option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/document" body: "*"};
   }
+  rpc ListOriginalsMyInvoice(DocumentKey) returns (Archives) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/originals" body: "*"};
+  }
+  rpc DownloadMyInvoice(OriginalKey) returns (PrivateDownload) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/download" body: "*"};
+  }
+  rpc InboxMyInvoice(InboxQuery) returns (InboxPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/inbox" body: "*"};
+  }
+  rpc MarkReadMyInvoice(NoticeKey) returns (Notice) {
+    option (google.api.http) = {post: "/api/shared/invoice/portal/plus/member/read" body: "*"};
+  }
 }

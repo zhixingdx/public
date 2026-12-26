@@ -31,6 +31,13 @@ aftersale:
   ports: {grpc: 10122, manage: 11122, portal: 12122}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-trade: 10117}
+invoice:
+  temporal: true
+  tenantValidity: true
+  redis: true
+  ports: {grpc: 10123, manage: 11123, portal: 12123}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-trade: 10117, shared-catalog: 10116, base-static: 10004}
 trade:
   tenantValidity: true
   redis: true

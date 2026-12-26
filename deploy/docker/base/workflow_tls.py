@@ -19,6 +19,14 @@ def prepare_workflow_tls(root, *, test_namespaces=False):
     prepare_identities(root, identities, "Workflow")
 
 
+def prepare_eval_tls(root):
+    """评测执行端使用独立信任根，不能借用模型或知识库凭据。"""
+    prepare_identities(root, {
+        "eval-server-tls": ("base-eval", "DNS:base-eval", "serverAuth"),
+        "eval-client-tls": ("shared-ai", "URI:spiffe://oipivot.local/service/shared-ai", "clientAuth"),
+    }, "Eval")
+
+
 def prepare_model_tls(root):
     """推理与点数分别建立信任域，增配时无需轮换知识库等已有证书。"""
     prepare_identities(root, {
@@ -65,7 +73,7 @@ def prepare_trade_tls(root):
     }, "Trade")
 
 
-def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=None):
+def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=None, invoice=None):
     """库存、履约、购物车和营销访问目录各自签发，不扩展支付的信任范围。"""
     directory = root / "commerce-tls"
     clients = [directory / "inventory-client-tls"]
@@ -80,7 +88,7 @@ def prepare_catalog_clients(root, *, fulfillment=False, cart=None, promotion=Non
         }, "Fulfillment Scope")
         clients.append(worker)
     # 未指定时独立联验沿用原选择，显式关闭只移出信任根，保留已签发的本机凭据。
-    for name, enabled, label in (("cart", cart, "Cart"), ("promotion", promotion, "Promotion")):
+    for name, enabled, label in (("cart", cart, "Cart"), ("promotion", promotion, "Promotion"), ("invoice", invoice, "Invoice")):
         client = directory / f"{name}-client-tls"
         if enabled or (enabled is None and client.exists()):
             prepare_identities(directory, {
@@ -107,9 +115,10 @@ def _add_workload_trust(directory, server, clients, server_ca_file):
 
 
 def prepare_return_tls(root):
-    """只给售后签发访问交易原单的专用身份。"""
+    """售后与发票分开签发访问交易原单的专用身份。"""
     prepare_identities(root, {
         "trade-server-tls": ("shared-trade", "DNS:shared-trade", "serverAuth"),
+        "trade-invoice-tls": ("shared-invoice", "URI:spiffe://oipivot.local/service/shared-invoice", "clientAuth"),
         "trade-aftersale-tls": ("shared-aftersale", "URI:spiffe://oipivot.local/service/shared-aftersale", "clientAuth"),
     }, "Trade Returns")
 

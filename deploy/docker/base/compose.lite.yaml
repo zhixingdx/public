@@ -25,6 +25,9 @@ services:
   base-model:
     depends_on:
       base-subscription: !reset null
+  base-eval:
+    depends_on:
+      base-subscription: !reset null
   base-stat:
     depends_on:
       base-subscription: !reset null

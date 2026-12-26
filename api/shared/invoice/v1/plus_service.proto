@@ -10,6 +10,9 @@ import "google/api/annotations.proto";
 import "shared/invoice/v1/plus_message.proto";
 
 service SharedInvoiceManagePlus {
+  // 仅内网财务工作负载，禁止注册 HTTP。
+  rpc ListFinancialFacts(ListFinancialFactsRequest) returns (FinancialFactsPage);
+
   rpc PreviewPurchaseInvoice(PreviewRequest) returns (Eligibility) {
     option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/preview" body: "*"};
   }
@@ -99,5 +102,41 @@ service SharedInvoiceManagePlus {
   }
   rpc GetDocumentSalesInvoice(DocumentKey) returns (DocumentDetail) {
     option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/document" body: "*"};
+  }
+  rpc PrepareOriginalSalesInvoice(UploadOriginal) returns (UploadToken) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/prepareOriginal" body: "*"};
+  }
+  rpc AttachOriginalSalesInvoice(Attach) returns (ArchiveView) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/attachOriginal" body: "*"};
+  }
+  rpc ListOriginalsPurchaseInvoice(DocumentKey) returns (Archives) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/originals" body: "*"};
+  }
+  rpc ListOriginalsSalesInvoice(DocumentKey) returns (Archives) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/originals" body: "*"};
+  }
+  rpc DownloadPurchaseInvoice(OriginalKey) returns (PrivateDownload) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/download" body: "*"};
+  }
+  rpc DownloadSalesInvoice(OriginalKey) returns (PrivateDownload) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/download" body: "*"};
+  }
+  rpc DeliverSalesInvoice(Delivery) returns (Notice) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/deliver" body: "*"};
+  }
+  rpc InboxPurchaseInvoice(InboxQuery) returns (InboxPage) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/inbox" body: "*"};
+  }
+  rpc MarkReadPurchaseInvoice(NoticeKey) returns (Notice) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/purchase/read" body: "*"};
+  }
+  rpc ListAdjustmentsSalesInvoice(AdjustmentQuery) returns (Adjustments) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/adjustments" body: "*"};
+  }
+  rpc ClassifySalesInvoice(Classification) returns (Adjustment) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/classify" body: "*"};
+  }
+  rpc ConfirmCheckSalesInvoice(CloseCheck) returns (Adjustment) {
+    option (google.api.http) = {post: "/api/shared/invoice/manage/plus/sales/confirmCheck" body: "*"};
   }
 }

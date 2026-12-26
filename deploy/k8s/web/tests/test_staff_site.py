@@ -105,10 +105,10 @@ class StaffSiteTest(unittest.TestCase):
 
     def test_exact_methods_services_and_headers(self):
         rules, remove = plans(SELLER)
-        self.assertEqual(len(rules), 14)
+        self.assertEqual(len(rules), 15)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 107)
+        self.assertEqual(len(paths(rules)), 123)
         self.assertFalse(any(p.startswith("/api/shared/cart/") for p in paths(rules)))
         scopes = [p for r in rules for p in r.get("value", {}).get("uris", []) if p.endswith("/shop/scope/list")]
         self.assertEqual(scopes, ["/api/shared/catalog/manage/shop/scope/list"])
@@ -159,7 +159,7 @@ class StaffSiteTest(unittest.TestCase):
         full, cleanup = plans(SELLER)
         self.assertEqual(cleanup, remove)
         self.assertEqual([r["id"] for r in buyer], [r["id"] for r in full])
-        self.assertEqual(sum(r["enabled"] for r in buyer), 12)
+        self.assertEqual(sum(r["enabled"] for r in buyer), 13)
         shared = yaml.safe_load((K8S / "shared/http-routes.yaml").read_text())
         trade = "/api/shared/trade/manage/"
         subscription = {trade + p for p in shared["trade"]["manage"]["paths"] if p.startswith("subscription/")}
@@ -169,6 +169,7 @@ class StaffSiteTest(unittest.TestCase):
             "run/readonly/prepare", "run/readonly/start", "run/readonly/detail",
             "run/trial/prepare", "run/trial/start", "run/trial/detail", "run/trial/cancel",
             "run/trial/compare", "run/trial/nominate", "run/trial/apply",
+            "eval/prepare", "eval/start", "eval/detail", "eval/stop",
             "agentPublication/*", "listAgentGrants", "upsertAgentGrant", "translation/translate",
         )}
         personal.add("/api/shared/project/manage/project/listProgressAgents")
@@ -235,7 +236,7 @@ class StaffSiteTest(unittest.TestCase):
             host = "id-" + tenant.encode().hex() + "-t.example.com"
             rules, _ = plans(dict(STAFF, tenantID=tenant), "a" * 32, hosts=[host])
             ids = {r["id"] for r in rules}
-            self.assertEqual(len(ids), 14)
+            self.assertEqual(len(ids), 15)
             self.assertTrue(all(len(i) <= 32 for i in ids))
         for patch in ({"enabled": False}, {"tenantID": "0"}, {"tenantID": 123}, {"realm": "bad\nrealm"},
                       {"seller": "false"}, {"finance": 1}, {"routePrefix": "-aa"}, {"routePrefix": "a" * 10}):

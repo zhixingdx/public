@@ -787,11 +787,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-cart", "shared-promotion", "shared-aftersale", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
+                if name in ("shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
                     for removed in ("sellerScopes", "tradeRoutes", "tradeFinanceScopes", "tradeLedgerScopes"):
                         self.assertNotIn(removed, cfg["extra"])
@@ -884,7 +884,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(legacy_im.stat().st_mode), 0o444)
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
-            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-catalog", "shared-comment",
+            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-cart", "shared-promotion", "shared-aftersale", "shared-invoice", "shared-catalog", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations",
                           "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
@@ -945,9 +945,10 @@ class LocalDomainTest(unittest.TestCase):
         for header in ("$http_x_md_global_tenantid", "$http_x_md_global_realm", "$http_accept_language"):
             paths = [line.split()[0][1:] for line in template.splitlines()
                      if line.strip().startswith("~^/api/shared/") and line.endswith(" " + header + ";")]
-            for side in ("purchase", "sales"):
-                uri = f"/api/shared/aftersale/manage/plus/{side}/list"
-                self.assertTrue(any(re.match(p, uri) for p in paths), (header, uri))
+            for service in ("aftersale", "invoice"):
+                for side in ("purchase", "sales"):
+                    uri = f"/api/shared/{service}/manage/plus/{side}/list"
+                    self.assertTrue(any(re.match(p, uri) for p in paths), (header, uri))
 
     def test_domain_file_proxy_matches_storage_limits(self):
         # 上传直连存储，域名入口和内层网关应使用同一上限，普通页面保留自己的限制。

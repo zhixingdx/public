@@ -159,8 +159,8 @@ def replace_config(path, config):
 
 CORE_SERVICES = ("audit", "safe", "user", "tenant", "iam")
 EXTENDED_SERVICES = (
-    "analysis", "crdt", "device", "im", "notify", "ontology", "knowledge", "model", "rtc", "stat", "subscription", "wechat", "workflow",
-    "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-aftersale", "shared-cart", "shared-promotion", "shared-catalog", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
+    "analysis", "crdt", "device", "im", "notify", "ontology", "knowledge", "model", "eval", "rtc", "stat", "subscription", "wechat", "workflow",
+    "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "shared-catalog", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
     "shared-frontend", "shared-fulfillment", "shared-inventory", "shared-member", "shared-operations", "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade",
 )
 PROJECT_EXTENDED_SERVICES = ("notify", "shared-payment", "shared-task")
@@ -198,7 +198,7 @@ def strip_legacy_project(path):
     replacement.replace(path)
 
 
-FIELD_KEY_SERVICES = ("wechat", "shared-member", "shared-assessment", "shared-ai")
+FIELD_KEY_SERVICES = ("eval", "wechat", "shared-member", "shared-assessment", "shared-ai")
 
 
 def create_field_keys(path):

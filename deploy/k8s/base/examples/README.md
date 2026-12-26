@@ -8,7 +8,7 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-promotion|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
+  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|base-eval|shared-ai-eval|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-promotion|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
@@ -29,6 +29,8 @@ awk -F"'" '
 | 模型管理 `shared-ai-models` | 读取余额需 `MyCreditBalance`，翻译测试单独授予 `TranslateText`。按职责授予模型配置、凭据轮换、归档、恢复、发布、试用或平台资源消费明细。 |
 | 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。隔离试验要求单独授予 `shared-ai-agents-manage-DebugAgent`。上方命令只列出这三项。 |
 | 项目管理 `project-settings` | 使用 `ListProgressAgents` 查询进展起草可选智能体，实际起草仍核验项目业务权限。 |
+| 评测资产 `base-eval` | 单独授权 `ListAssets`、`GetAsset`、`ListSamples` 查询与 `SaveDraft`、`WriteSample` 编写。发布、激活、启用、停用与查阅标注分别为 `PublishAsset`、`ActivateAsset`、`EnableAsset`、`DisableAsset`、`ReadExpectation`。查看本人报告另授 `ReadReport`。 |
+| 评测实验 `shared-ai-eval` | 需同时部署 `base-eval` 与 `shared-ai`。授权 `ListPublished` 选版，`PrepareEvalBatch` 和 `DetailAgent` 预览。后者单列为 `shared-ai-eval-read-DetailAgent`，只绑定 `/api.shared.ai.SharedAiManage/DetailAgent`，不必授予智能体管理整组读取权限。允许执行时另授 `StartEvalBatch`、`GetEvalBatch`、`StopEvalBatch`。读取本人报告需 `ReadReport`。单独执行无需资产维护或读标注权。另按[评测授权](../../../../backend/shared/ai/docs/evaluation.md)配置目标、合成语料与费用上限。 |
 | 运行诊断 `shared-ai-runs` | 分别授予 `ListRuns`、`GetRun`、`ListSteps`、`GetEvidence`。菜单与智能体维护权独立。员工只能查当前单位治理范围内的摘要，证据每次读取均需来源授权。 |
 | 仅检索 `shared-ai-runs` | 独立分配 `PrepareKnowledgeTrial`、`StartKnowledgeTrial`、`GetKnowledgeTrial`。另需 `DebugAgent`，预览和查看报告需要 `DetailAgent`，取消需要 `CancelRun`。按[有限员工批次](../../../../backend/shared/ai/docs/knowledge-trials.md)和知识侧登记共同放行。 |
 | 检索后生成 `shared-ai-runs` | 单独授予 `PrepareGroundedTrial`、`StartGroundedTrial`、`GetGroundedTrial`。预览和启动需 `DebugAgent` 与 `DetailAgent`。仅对照本人已核准的资料。操作权限不等于允许外发，另见[送模授权](../../../../docs/ai-knowledge-generation.md)。 |

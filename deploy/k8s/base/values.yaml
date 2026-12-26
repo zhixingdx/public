@@ -83,6 +83,7 @@ services:
       requests: {ephemeral-storage: 128Mi}
       limits: {ephemeral-storage: 3Gi}
     sharedClients: [] # 可选 shared-ai、shared-studio。逐个开放到其直接依赖的 gRPC 入站。
+  eval: {enabled: false} # gRPC 交证只对 shared-ai 开放，报告与清理由 Temporal 调度。
   model: {enabled: false} # 同步在订阅服务启用模型专属的 15011 端口。
   rtc: {enabled: false}
   safe: {enabled: false}
@@ -107,6 +108,7 @@ services:
           - base-ontology
           - base-knowledge
           - base-model
+          - base-eval
           - base-stat
           - base-static
           - base-wechat
@@ -118,6 +120,7 @@ services:
           - shared-cart
           - shared-promotion
           - shared-aftersale
+          - shared-invoice
           - shared-content
           - shared-elearning
           - shared-facility

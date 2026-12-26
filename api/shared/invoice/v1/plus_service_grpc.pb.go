@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedInvoiceManagePlus_ListFinancialFacts_FullMethodName           = "/api.shared.invoice.SharedInvoiceManagePlus/ListFinancialFacts"
 	SharedInvoiceManagePlus_PreviewPurchaseInvoice_FullMethodName       = "/api.shared.invoice.SharedInvoiceManagePlus/PreviewPurchaseInvoice"
 	SharedInvoiceManagePlus_PreviewSalesInvoice_FullMethodName          = "/api.shared.invoice.SharedInvoiceManagePlus/PreviewSalesInvoice"
 	SharedInvoiceManagePlus_SaveTitlePurchaseInvoice_FullMethodName     = "/api.shared.invoice.SharedInvoiceManagePlus/SaveTitlePurchaseInvoice"
@@ -49,12 +50,26 @@ const (
 	SharedInvoiceManagePlus_ListDocumentsSalesInvoice_FullMethodName    = "/api.shared.invoice.SharedInvoiceManagePlus/ListDocumentsSalesInvoice"
 	SharedInvoiceManagePlus_GetDocumentPurchaseInvoice_FullMethodName   = "/api.shared.invoice.SharedInvoiceManagePlus/GetDocumentPurchaseInvoice"
 	SharedInvoiceManagePlus_GetDocumentSalesInvoice_FullMethodName      = "/api.shared.invoice.SharedInvoiceManagePlus/GetDocumentSalesInvoice"
+	SharedInvoiceManagePlus_PrepareOriginalSalesInvoice_FullMethodName  = "/api.shared.invoice.SharedInvoiceManagePlus/PrepareOriginalSalesInvoice"
+	SharedInvoiceManagePlus_AttachOriginalSalesInvoice_FullMethodName   = "/api.shared.invoice.SharedInvoiceManagePlus/AttachOriginalSalesInvoice"
+	SharedInvoiceManagePlus_ListOriginalsPurchaseInvoice_FullMethodName = "/api.shared.invoice.SharedInvoiceManagePlus/ListOriginalsPurchaseInvoice"
+	SharedInvoiceManagePlus_ListOriginalsSalesInvoice_FullMethodName    = "/api.shared.invoice.SharedInvoiceManagePlus/ListOriginalsSalesInvoice"
+	SharedInvoiceManagePlus_DownloadPurchaseInvoice_FullMethodName      = "/api.shared.invoice.SharedInvoiceManagePlus/DownloadPurchaseInvoice"
+	SharedInvoiceManagePlus_DownloadSalesInvoice_FullMethodName         = "/api.shared.invoice.SharedInvoiceManagePlus/DownloadSalesInvoice"
+	SharedInvoiceManagePlus_DeliverSalesInvoice_FullMethodName          = "/api.shared.invoice.SharedInvoiceManagePlus/DeliverSalesInvoice"
+	SharedInvoiceManagePlus_InboxPurchaseInvoice_FullMethodName         = "/api.shared.invoice.SharedInvoiceManagePlus/InboxPurchaseInvoice"
+	SharedInvoiceManagePlus_MarkReadPurchaseInvoice_FullMethodName      = "/api.shared.invoice.SharedInvoiceManagePlus/MarkReadPurchaseInvoice"
+	SharedInvoiceManagePlus_ListAdjustmentsSalesInvoice_FullMethodName  = "/api.shared.invoice.SharedInvoiceManagePlus/ListAdjustmentsSalesInvoice"
+	SharedInvoiceManagePlus_ClassifySalesInvoice_FullMethodName         = "/api.shared.invoice.SharedInvoiceManagePlus/ClassifySalesInvoice"
+	SharedInvoiceManagePlus_ConfirmCheckSalesInvoice_FullMethodName     = "/api.shared.invoice.SharedInvoiceManagePlus/ConfirmCheckSalesInvoice"
 )
 
 // SharedInvoiceManagePlusClient is the client API for SharedInvoiceManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedInvoiceManagePlusClient interface {
+	// 仅内网财务工作负载，禁止注册 HTTP。
+	ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error)
 	PreviewPurchaseInvoice(ctx context.Context, in *PreviewRequest, opts ...grpc.CallOption) (*Eligibility, error)
 	PreviewSalesInvoice(ctx context.Context, in *PreviewRequest, opts ...grpc.CallOption) (*Eligibility, error)
 	SaveTitlePurchaseInvoice(ctx context.Context, in *TitleChange, opts ...grpc.CallOption) (*ProfileView, error)
@@ -85,6 +100,18 @@ type SharedInvoiceManagePlusClient interface {
 	ListDocumentsSalesInvoice(ctx context.Context, in *DocumentQuery, opts ...grpc.CallOption) (*DocumentPage, error)
 	GetDocumentPurchaseInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*DocumentDetail, error)
 	GetDocumentSalesInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*DocumentDetail, error)
+	PrepareOriginalSalesInvoice(ctx context.Context, in *UploadOriginal, opts ...grpc.CallOption) (*UploadToken, error)
+	AttachOriginalSalesInvoice(ctx context.Context, in *Attach, opts ...grpc.CallOption) (*ArchiveView, error)
+	ListOriginalsPurchaseInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*Archives, error)
+	ListOriginalsSalesInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*Archives, error)
+	DownloadPurchaseInvoice(ctx context.Context, in *OriginalKey, opts ...grpc.CallOption) (*PrivateDownload, error)
+	DownloadSalesInvoice(ctx context.Context, in *OriginalKey, opts ...grpc.CallOption) (*PrivateDownload, error)
+	DeliverSalesInvoice(ctx context.Context, in *Delivery, opts ...grpc.CallOption) (*Notice, error)
+	InboxPurchaseInvoice(ctx context.Context, in *InboxQuery, opts ...grpc.CallOption) (*InboxPage, error)
+	MarkReadPurchaseInvoice(ctx context.Context, in *NoticeKey, opts ...grpc.CallOption) (*Notice, error)
+	ListAdjustmentsSalesInvoice(ctx context.Context, in *AdjustmentQuery, opts ...grpc.CallOption) (*Adjustments, error)
+	ClassifySalesInvoice(ctx context.Context, in *Classification, opts ...grpc.CallOption) (*Adjustment, error)
+	ConfirmCheckSalesInvoice(ctx context.Context, in *CloseCheck, opts ...grpc.CallOption) (*Adjustment, error)
 }
 
 type sharedInvoiceManagePlusClient struct {
@@ -93,6 +120,16 @@ type sharedInvoiceManagePlusClient struct {
 
 func NewSharedInvoiceManagePlusClient(cc grpc.ClientConnInterface) SharedInvoiceManagePlusClient {
 	return &sharedInvoiceManagePlusClient{cc}
+}
+
+func (c *sharedInvoiceManagePlusClient) ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinancialFactsPage)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_ListFinancialFacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedInvoiceManagePlusClient) PreviewPurchaseInvoice(ctx context.Context, in *PreviewRequest, opts ...grpc.CallOption) (*Eligibility, error) {
@@ -395,10 +432,132 @@ func (c *sharedInvoiceManagePlusClient) GetDocumentSalesInvoice(ctx context.Cont
 	return out, nil
 }
 
+func (c *sharedInvoiceManagePlusClient) PrepareOriginalSalesInvoice(ctx context.Context, in *UploadOriginal, opts ...grpc.CallOption) (*UploadToken, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadToken)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_PrepareOriginalSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) AttachOriginalSalesInvoice(ctx context.Context, in *Attach, opts ...grpc.CallOption) (*ArchiveView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArchiveView)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_AttachOriginalSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) ListOriginalsPurchaseInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*Archives, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Archives)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_ListOriginalsPurchaseInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) ListOriginalsSalesInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*Archives, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Archives)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_ListOriginalsSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) DownloadPurchaseInvoice(ctx context.Context, in *OriginalKey, opts ...grpc.CallOption) (*PrivateDownload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDownload)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_DownloadPurchaseInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) DownloadSalesInvoice(ctx context.Context, in *OriginalKey, opts ...grpc.CallOption) (*PrivateDownload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDownload)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_DownloadSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) DeliverSalesInvoice(ctx context.Context, in *Delivery, opts ...grpc.CallOption) (*Notice, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Notice)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_DeliverSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) InboxPurchaseInvoice(ctx context.Context, in *InboxQuery, opts ...grpc.CallOption) (*InboxPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InboxPage)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_InboxPurchaseInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) MarkReadPurchaseInvoice(ctx context.Context, in *NoticeKey, opts ...grpc.CallOption) (*Notice, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Notice)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_MarkReadPurchaseInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) ListAdjustmentsSalesInvoice(ctx context.Context, in *AdjustmentQuery, opts ...grpc.CallOption) (*Adjustments, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Adjustments)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_ListAdjustmentsSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) ClassifySalesInvoice(ctx context.Context, in *Classification, opts ...grpc.CallOption) (*Adjustment, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Adjustment)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_ClassifySalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoiceManagePlusClient) ConfirmCheckSalesInvoice(ctx context.Context, in *CloseCheck, opts ...grpc.CallOption) (*Adjustment, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Adjustment)
+	err := c.cc.Invoke(ctx, SharedInvoiceManagePlus_ConfirmCheckSalesInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedInvoiceManagePlusServer is the server API for SharedInvoiceManagePlus service.
 // All implementations must embed UnimplementedSharedInvoiceManagePlusServer
 // for forward compatibility.
 type SharedInvoiceManagePlusServer interface {
+	// 仅内网财务工作负载，禁止注册 HTTP。
+	ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error)
 	PreviewPurchaseInvoice(context.Context, *PreviewRequest) (*Eligibility, error)
 	PreviewSalesInvoice(context.Context, *PreviewRequest) (*Eligibility, error)
 	SaveTitlePurchaseInvoice(context.Context, *TitleChange) (*ProfileView, error)
@@ -429,6 +588,18 @@ type SharedInvoiceManagePlusServer interface {
 	ListDocumentsSalesInvoice(context.Context, *DocumentQuery) (*DocumentPage, error)
 	GetDocumentPurchaseInvoice(context.Context, *DocumentKey) (*DocumentDetail, error)
 	GetDocumentSalesInvoice(context.Context, *DocumentKey) (*DocumentDetail, error)
+	PrepareOriginalSalesInvoice(context.Context, *UploadOriginal) (*UploadToken, error)
+	AttachOriginalSalesInvoice(context.Context, *Attach) (*ArchiveView, error)
+	ListOriginalsPurchaseInvoice(context.Context, *DocumentKey) (*Archives, error)
+	ListOriginalsSalesInvoice(context.Context, *DocumentKey) (*Archives, error)
+	DownloadPurchaseInvoice(context.Context, *OriginalKey) (*PrivateDownload, error)
+	DownloadSalesInvoice(context.Context, *OriginalKey) (*PrivateDownload, error)
+	DeliverSalesInvoice(context.Context, *Delivery) (*Notice, error)
+	InboxPurchaseInvoice(context.Context, *InboxQuery) (*InboxPage, error)
+	MarkReadPurchaseInvoice(context.Context, *NoticeKey) (*Notice, error)
+	ListAdjustmentsSalesInvoice(context.Context, *AdjustmentQuery) (*Adjustments, error)
+	ClassifySalesInvoice(context.Context, *Classification) (*Adjustment, error)
+	ConfirmCheckSalesInvoice(context.Context, *CloseCheck) (*Adjustment, error)
 	mustEmbedUnimplementedSharedInvoiceManagePlusServer()
 }
 
@@ -439,6 +610,9 @@ type SharedInvoiceManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedInvoiceManagePlusServer struct{}
 
+func (UnimplementedSharedInvoiceManagePlusServer) ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListFinancialFacts not implemented")
+}
 func (UnimplementedSharedInvoiceManagePlusServer) PreviewPurchaseInvoice(context.Context, *PreviewRequest) (*Eligibility, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewPurchaseInvoice not implemented")
 }
@@ -529,6 +703,42 @@ func (UnimplementedSharedInvoiceManagePlusServer) GetDocumentPurchaseInvoice(con
 func (UnimplementedSharedInvoiceManagePlusServer) GetDocumentSalesInvoice(context.Context, *DocumentKey) (*DocumentDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDocumentSalesInvoice not implemented")
 }
+func (UnimplementedSharedInvoiceManagePlusServer) PrepareOriginalSalesInvoice(context.Context, *UploadOriginal) (*UploadToken, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareOriginalSalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) AttachOriginalSalesInvoice(context.Context, *Attach) (*ArchiveView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AttachOriginalSalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) ListOriginalsPurchaseInvoice(context.Context, *DocumentKey) (*Archives, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOriginalsPurchaseInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) ListOriginalsSalesInvoice(context.Context, *DocumentKey) (*Archives, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOriginalsSalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) DownloadPurchaseInvoice(context.Context, *OriginalKey) (*PrivateDownload, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadPurchaseInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) DownloadSalesInvoice(context.Context, *OriginalKey) (*PrivateDownload, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadSalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) DeliverSalesInvoice(context.Context, *Delivery) (*Notice, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeliverSalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) InboxPurchaseInvoice(context.Context, *InboxQuery) (*InboxPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method InboxPurchaseInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) MarkReadPurchaseInvoice(context.Context, *NoticeKey) (*Notice, error) {
+	return nil, status.Error(codes.Unimplemented, "method MarkReadPurchaseInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) ListAdjustmentsSalesInvoice(context.Context, *AdjustmentQuery) (*Adjustments, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAdjustmentsSalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) ClassifySalesInvoice(context.Context, *Classification) (*Adjustment, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClassifySalesInvoice not implemented")
+}
+func (UnimplementedSharedInvoiceManagePlusServer) ConfirmCheckSalesInvoice(context.Context, *CloseCheck) (*Adjustment, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmCheckSalesInvoice not implemented")
+}
 func (UnimplementedSharedInvoiceManagePlusServer) mustEmbedUnimplementedSharedInvoiceManagePlusServer() {
 }
 func (UnimplementedSharedInvoiceManagePlusServer) testEmbeddedByValue() {}
@@ -549,6 +759,24 @@ func RegisterSharedInvoiceManagePlusServer(s grpc.ServiceRegistrar, srv SharedIn
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedInvoiceManagePlus_ServiceDesc, srv)
+}
+
+func _SharedInvoiceManagePlus_ListFinancialFacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFinancialFactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).ListFinancialFacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_ListFinancialFacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).ListFinancialFacts(ctx, req.(*ListFinancialFactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedInvoiceManagePlus_PreviewPurchaseInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1091,6 +1319,222 @@ func _SharedInvoiceManagePlus_GetDocumentSalesInvoice_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedInvoiceManagePlus_PrepareOriginalSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UploadOriginal)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).PrepareOriginalSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_PrepareOriginalSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).PrepareOriginalSalesInvoice(ctx, req.(*UploadOriginal))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_AttachOriginalSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Attach)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).AttachOriginalSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_AttachOriginalSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).AttachOriginalSalesInvoice(ctx, req.(*Attach))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_ListOriginalsPurchaseInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DocumentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).ListOriginalsPurchaseInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_ListOriginalsPurchaseInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).ListOriginalsPurchaseInvoice(ctx, req.(*DocumentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_ListOriginalsSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DocumentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).ListOriginalsSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_ListOriginalsSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).ListOriginalsSalesInvoice(ctx, req.(*DocumentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_DownloadPurchaseInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OriginalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).DownloadPurchaseInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_DownloadPurchaseInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).DownloadPurchaseInvoice(ctx, req.(*OriginalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_DownloadSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OriginalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).DownloadSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_DownloadSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).DownloadSalesInvoice(ctx, req.(*OriginalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_DeliverSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Delivery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).DeliverSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_DeliverSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).DeliverSalesInvoice(ctx, req.(*Delivery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_InboxPurchaseInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InboxQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).InboxPurchaseInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_InboxPurchaseInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).InboxPurchaseInvoice(ctx, req.(*InboxQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_MarkReadPurchaseInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NoticeKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).MarkReadPurchaseInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_MarkReadPurchaseInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).MarkReadPurchaseInvoice(ctx, req.(*NoticeKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_ListAdjustmentsSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AdjustmentQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).ListAdjustmentsSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_ListAdjustmentsSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).ListAdjustmentsSalesInvoice(ctx, req.(*AdjustmentQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_ClassifySalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Classification)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).ClassifySalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_ClassifySalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).ClassifySalesInvoice(ctx, req.(*Classification))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoiceManagePlus_ConfirmCheckSalesInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CloseCheck)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoiceManagePlusServer).ConfirmCheckSalesInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoiceManagePlus_ConfirmCheckSalesInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoiceManagePlusServer).ConfirmCheckSalesInvoice(ctx, req.(*CloseCheck))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedInvoiceManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedInvoiceManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1098,6 +1542,10 @@ var SharedInvoiceManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.invoice.SharedInvoiceManagePlus",
 	HandlerType: (*SharedInvoiceManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListFinancialFacts",
+			Handler:    _SharedInvoiceManagePlus_ListFinancialFacts_Handler,
+		},
 		{
 			MethodName: "PreviewPurchaseInvoice",
 			Handler:    _SharedInvoiceManagePlus_PreviewPurchaseInvoice_Handler,
@@ -1217,6 +1665,54 @@ var SharedInvoiceManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDocumentSalesInvoice",
 			Handler:    _SharedInvoiceManagePlus_GetDocumentSalesInvoice_Handler,
+		},
+		{
+			MethodName: "PrepareOriginalSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_PrepareOriginalSalesInvoice_Handler,
+		},
+		{
+			MethodName: "AttachOriginalSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_AttachOriginalSalesInvoice_Handler,
+		},
+		{
+			MethodName: "ListOriginalsPurchaseInvoice",
+			Handler:    _SharedInvoiceManagePlus_ListOriginalsPurchaseInvoice_Handler,
+		},
+		{
+			MethodName: "ListOriginalsSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_ListOriginalsSalesInvoice_Handler,
+		},
+		{
+			MethodName: "DownloadPurchaseInvoice",
+			Handler:    _SharedInvoiceManagePlus_DownloadPurchaseInvoice_Handler,
+		},
+		{
+			MethodName: "DownloadSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_DownloadSalesInvoice_Handler,
+		},
+		{
+			MethodName: "DeliverSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_DeliverSalesInvoice_Handler,
+		},
+		{
+			MethodName: "InboxPurchaseInvoice",
+			Handler:    _SharedInvoiceManagePlus_InboxPurchaseInvoice_Handler,
+		},
+		{
+			MethodName: "MarkReadPurchaseInvoice",
+			Handler:    _SharedInvoiceManagePlus_MarkReadPurchaseInvoice_Handler,
+		},
+		{
+			MethodName: "ListAdjustmentsSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_ListAdjustmentsSalesInvoice_Handler,
+		},
+		{
+			MethodName: "ClassifySalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_ClassifySalesInvoice_Handler,
+		},
+		{
+			MethodName: "ConfirmCheckSalesInvoice",
+			Handler:    _SharedInvoiceManagePlus_ConfirmCheckSalesInvoice_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

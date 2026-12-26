@@ -142,6 +142,71 @@ inventory:
       - supply/list
       - supply/options
       - supply/save
+invoice:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - plus/purchase/apply
+      - plus/purchase/correct
+      - plus/purchase/document
+      - plus/purchase/download
+      - plus/purchase/get
+      - plus/purchase/inbox
+      - plus/purchase/list
+      - plus/purchase/listDocuments
+      - plus/purchase/listTitles
+      - plus/purchase/originals
+      - plus/purchase/preview
+      - plus/purchase/read
+      - plus/purchase/saveTitle
+      - plus/purchase/withdraw
+      - plus/sales/adjustments
+      - plus/sales/attachOriginal
+      - plus/sales/begin
+      - plus/sales/check
+      - plus/sales/classify
+      - plus/sales/confirmCheck
+      - plus/sales/deliver
+      - plus/sales/document
+      - plus/sales/download
+      - plus/sales/get
+      - plus/sales/initiate
+      - plus/sales/inspect
+      - plus/sales/list
+      - plus/sales/listDocuments
+      - plus/sales/listGrants
+      - plus/sales/listIssuers
+      - plus/sales/listTax
+      - plus/sales/originals
+      - plus/sales/prepare
+      - plus/sales/prepareOriginal
+      - plus/sales/preview
+      - plus/sales/reject
+      - plus/sales/report
+      - plus/sales/review
+      - plus/sales/saveGrant
+      - plus/sales/saveTax
+      - plus/sales/terminate
+      - plus/sales/verify
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - plus/member/apply
+      - plus/member/correct
+      - plus/member/document
+      - plus/member/download
+      - plus/member/get
+      - plus/member/inbox
+      - plus/member/list
+      - plus/member/listDocuments
+      - plus/member/listTitles
+      - plus/member/originals
+      - plus/member/preview
+      - plus/member/read
+      - plus/member/saveTitle
+      - plus/member/withdraw
 aftersale:
   manage:
     listener: manage
@@ -442,6 +507,10 @@ ai:
       - run/trial/compare
       - run/trial/nominate
       - run/trial/apply
+      - eval/prepare
+      - eval/start
+      - eval/detail
+      - eval/stop
       - message/my/feedback
       - message/my/list
       - ontologyAgentBinding/del

@@ -413,6 +413,16 @@ safe:
       - sensitiveWord/publishDraft
       - sensitiveWord/reload
       - sensitiveWordVersion/list
+eval:
+  manage:
+    POST:
+      - asset/list
+      - asset/get
+      - asset/saveDraft
+      - asset/publish
+      - asset/activate
+      - asset/enable
+      - asset/disable
 model:
   manage:
     POST:

@@ -126,6 +126,8 @@ extra:
 
 扩展组的[售后](../../../backend/shared/aftersale/README.md)使用独立库、Temporal 和审计配置。初始化时分别签发 `trade-server-tls` 与 `trade-aftersale-tls`，售后仅以自己的服务身份访问 `shared-trade:10117`。在网关按清单分别开放员工 11122 和本站成员 12122 的 POST 操作，成员站身份与交易一致。经营端授权随交易菜单下发，采购与订阅分别核权。
 
+扩展组的[发票](../../../backend/shared/invoice/README.md)独立建库，依赖交易、目录、私有存储、成员、租户授权、Redis、审计和 Temporal。初始化为发票签发单独的 `trade-invoice-tls` 与 `commerce-tls/invoice-client-tls`。容器仅挂载自己的客户端证书。员工使用 Manage 11123，单站成员使用 Portal 12123，10123 仅探测。先配置销方员工的店铺开票经营授权、菜单操作和主体岗位，再核实销售主体与原分类税目。发票入口随交易订单页面挂载，不能通过店铺开关替代分工。
+
 交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 查询收款销方、店铺绑定并按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。主 Compose 已为目录强制双向 TLS，这个覆盖层为支付启用相同校验，已有明文支付调用方需先准备客户端证书。
 
 **可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。

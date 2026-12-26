@@ -12,6 +12,7 @@ calendar: {}
 cart: {}
 promotion: {}
 aftersale: {}
+invoice: {}
 catalog: {}
 elearning: {}
 operations:

@@ -656,6 +656,10 @@ message KnowledgeTrialScope {
   KnowledgeTrialLimits limits = 7 [(buf.validate.field).required = true];
   // 空值仅检索。合成资料送模须另行登记精确的模型接收范围。
   string recipientDigest = 8 [(buf.validate.field).string.pattern = "^([a-f0-9]{64})?$"];
+  // 评测仅用于本单位合成专库。纯预览只核验范围，执行快照逐条绑定实验与条目。
+  bool eval = 9;
+  string experimentID = 10 [(buf.validate.field).string.max_bytes = 15];
+  string itemID = 11 [(buf.validate.field).string.max_bytes = 15];
 }
 
 message KnowledgeTrialLimits {
@@ -703,6 +707,14 @@ message KnowledgeTrialReply {
   string failure = 4;
   // 仅本轮受限送模有候选时返回，用于实时复核，不能下载或复用为其他命令的许可。
   string egressProof = 5;
+  // 仅评测返回，与最终排名一一对应。位置用节点内 Unicode 码点左闭右开区间。
+  repeated EvalLocation locations = 6;
+}
+
+message EvalLocation {
+  string node = 1;
+  int32 start = 2;
+  int32 end = 3;
 }
 
 message TrialEgressPart {

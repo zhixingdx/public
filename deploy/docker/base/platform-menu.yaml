@@ -93,6 +93,7 @@ extra:
         - {"id": "model-control", "name": "model-control", "title": "模型供给", "level": "menu", "service": "base-model", "path": "/models/control", "parent_id": "model-root", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "model-config", "name": "platform-model-config", "title": "模型配置", "level": "menu", "service": "base-model", "path": "/models", "parent_id": "model-control", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "model-usage", "name": "platform-model-usage", "title": "平台用量", "level": "menu", "service": "base-model", "path": "/models/usage", "parent_id": "model-control", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "eval-config", "name": "platform-eval-config", "title": "公共评测配置", "level": "menu", "service": "base-eval", "path": "/settings/ai/evaluations", "parent_id": "model-control", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "plat-actions", "name": "plat-actions", "level": "menu", "title": "业务行动", "path": "/actions", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 40}
         - {"id": "p-8a268bd76944", "name": "p-8a268bd76944", "title": "流程与算子编排", "level": "menu", "service": "base-workflow", "path": "/actions/orchestration", "parent_id": "plat-actions", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "p-ad228d32f76c", "name": "p-ad228d32f76c", "title": "自定义流程", "level": "menu", "service": "base-workflow", "path": "/actions/automation", "parent_id": "p-8a268bd76944", "root_id": "platform-app", "switch": true, "sort": 10}
@@ -587,6 +588,13 @@ extra:
         - {"name": "/api.base.subscription.BaseSubscriptionManage/EditPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "EditPlan"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/ListPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListPlan"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailSubscription"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/ListAssets", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "查询公共评测资产及发布历史"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/GetAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "查看公共评测版本"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/SaveDraft", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "保存公共评测草稿"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/PublishAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "发布公共评测版本"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/ActivateAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "激活公共评测版本"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/EnableAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "启用公共评测资产"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/DisableAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "停用公共评测资产"}
         - {"name": "/api.base.model.BaseModelManagePlus/ListResources", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "查询资源与历史版本"}
         - {"name": "/api.base.model.BaseModelManagePlus/GetResource", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "读取受控配置详情"}
         - {"name": "/api.base.model.BaseModelManagePlus/SaveDraft", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "新建或保存配置草稿"}

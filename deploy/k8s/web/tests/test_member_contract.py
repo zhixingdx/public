@@ -76,6 +76,13 @@ class MemberContractTest(unittest.TestCase):
         self.assertEqual(expected["promotion", "POST"], {
             f"/api/shared/promotion/portal/plus/coupon/{method}" for method in ("available", "claim", "mine")
         })
+        self.assertEqual(expected["invoice", "POST"], {
+            f"/api/shared/invoice/portal/plus/member/{method}" for method in (
+                "apply", "correct", "document", "download", "get", "inbox",
+                "list", "listDocuments", "listTitles", "originals", "preview", "read",
+                "saveTitle", "withdraw",
+            )
+        })
         self.assertEqual(expected["aftersale", "POST"], {
             f"/api/shared/aftersale/portal/plus/member/{method}" for method in (
                 "agree", "disagree", "appeal", "withdrawPart", "preview", "open", "list", "get",
@@ -83,8 +90,8 @@ class MemberContractTest(unittest.TestCase):
             )
         })
         self.assertNotIn("/api/shared/trade/portal/buyer/afterSale/request", expected["trade", "POST"])
-        self.assertEqual(counts, {"GET": 16, "POST": 236})
-        self.assertEqual(len(expected), 23)
+        self.assertEqual(counts, {"GET": 16, "POST": 250})
+        self.assertEqual(len(expected), 24)
         return expected, catalog
 
     def test_cart_is_personal_and_post_only(self):

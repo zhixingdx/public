@@ -25,13 +25,13 @@ class BaseChartTest(unittest.TestCase):
     def test_commerce_ingress_matches_shared_dependencies(self):
         shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
         expected = {}
-        for service in ("catalog", "cart", "promotion", "aftersale", "trade", "payment", "fulfillment", "inventory"):
+        for service in ("catalog", "cart", "promotion", "aftersale", "invoice", "trade", "payment", "fulfillment", "inventory"):
             for dep, port in shared[service]["dependencies"].items():
                 if not dep.startswith("shared-"):
                     expected.setdefault((dep, port), set()).add("shared-" + service)
         self.assertEqual(expected["platform-base-iam", 10006], {"shared-payment"})
         # 商品图片、支付与库存凭证分别按工作负载放行，沿用存储专用策略。
-        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment", "shared-inventory"})
+        self.assertEqual(expected.pop(("base-static", 10004)), {"shared-catalog", "shared-payment", "shared-inventory", "shared-invoice"})
         storage_clients = {"shared-" + name for name, spec in shared.items()
                            if "base-static" in spec.get("dependencies", {})}
         prior = {"from": [{"podSelector": {"matchLabels": {"app": "other"}}}], "ports": [{"port": 10012}]}
@@ -351,6 +351,40 @@ class BaseChartTest(unittest.TestCase):
                 expected.add(("base-subscription-budgets", "write", "Plus/SetBudget"))
             self.assertEqual(set(found), expected)
 
+    def test_eval_isolated_listener_and_worker(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["sharedNamespace"] = "dev-executors"
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+        config = yaml.safe_load(docs["ConfigMap", "base-eval-config"]["data"]["config.yaml"])
+        self.assertEqual(config["manageAuth"]["addr"], "platform-base-iam:10006")
+        self.assertEqual(config["portalAuth"]["addr"], "base-iam:10006")
+        self.assertEqual(config["workflow"]["namespace"], "dev-base")
+        self.assertTrue(config["workflow"]["hostPort"])
+        self.assertEqual(config["server"]["grpc"]["mtls"], {
+            "certFile": "/run/base-secret/eval.crt",
+            "keyFile": "/run/base-secret/eval.key",
+            "clientCAFile": "/run/base-secret/eval-ca.crt",
+        })
+        self.assertEqual(config["extra"]["keyFile"], "/run/base-secret/eval-fields.json")
+        self.assertEqual(config["extra"]["auditProducer"]["unscopedTenant"], "1000")
+        sub = yaml.safe_load(docs["ConfigMap", "base-subscription-config"]["data"]["config.yaml"])
+        self.assertIn("base-eval", sub["tenantValidity"]["allowedIssuers"])
+        ports = docs["Service", "base-eval"]["spec"]["ports"]
+        self.assertEqual({p["name"]: p["port"] for p in ports}, {"grpc": 10022, "manage": 11022, "portal": 12022})
+        rules = docs["NetworkPolicy", "base-eval"]["spec"]["ingress"]
+        allowed, = [r for r in rules if not r.get("ports") or any(p["port"] == 10022 for p in r["ports"])]
+        source, = allowed["from"]
+        self.assertEqual(source["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"], "dev-executors")
+        self.assertEqual(source["podSelector"]["matchExpressions"][0]["values"], ["shared-ai"])
+        values["services"]["eval"]["extraIngress"] = [{"ports": [{"port": 10022}]}]
+        self.assertIn("eval.extraIngress", render("dev-base", values).stderr)
+        values["services"]["eval"] = {"enabled": False}
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("name: base-eval-config", result.stdout)
+
     def test_model_exclusive_listeners(self):
         values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
 
@@ -529,7 +563,11 @@ class BaseChartTest(unittest.TestCase):
                 # 所有配置了 Static 直连的服务均需要独立访问，知识库调用方只追加自身的其他依赖。
                 storage_clients = {"shared-" + name for name, spec in shared.items()
                                    if "base-static" in spec.get("dependencies", {})}
-                expected, actual = {("base-static", 10004): storage_clients, ("base-model", 10021): {"shared-ai"}}, {}
+                expected, actual = {
+                    ("base-static", 10004): storage_clients,
+                    ("base-model", 10021): {"shared-ai"},
+                    ("base-eval", 10022): {"shared-ai"},
+                }, {}
                 for source in selected:
                     for target, port in shared[source.removeprefix("shared-")]["dependencies"].items():
                         if not target.startswith("shared-"):

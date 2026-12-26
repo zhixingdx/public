@@ -35,6 +35,7 @@ const OperationSharedAiManagePlusDeleteMyConversation = "/api.shared.ai.SharedAi
 const OperationSharedAiManagePlusDiscoverApplications = "/api.shared.ai.SharedAiManagePlus/DiscoverApplications"
 const OperationSharedAiManagePlusFeedbackMyMessage = "/api.shared.ai.SharedAiManagePlus/FeedbackMyMessage"
 const OperationSharedAiManagePlusGetAgentDebugReport = "/api.shared.ai.SharedAiManagePlus/GetAgentDebugReport"
+const OperationSharedAiManagePlusGetEvalBatch = "/api.shared.ai.SharedAiManagePlus/GetEvalBatch"
 const OperationSharedAiManagePlusGetEvidence = "/api.shared.ai.SharedAiManagePlus/GetEvidence"
 const OperationSharedAiManagePlusGetGroundedTrial = "/api.shared.ai.SharedAiManagePlus/GetGroundedTrial"
 const OperationSharedAiManagePlusGetKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/GetKnowledgeTrial"
@@ -73,6 +74,7 @@ const OperationSharedAiManagePlusListRuns = "/api.shared.ai.SharedAiManagePlus/L
 const OperationSharedAiManagePlusListSteps = "/api.shared.ai.SharedAiManagePlus/ListSteps"
 const OperationSharedAiManagePlusMyTextToSpeech = "/api.shared.ai.SharedAiManagePlus/MyTextToSpeech"
 const OperationSharedAiManagePlusNominateSample = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+const OperationSharedAiManagePlusPrepareEvalBatch = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
 const OperationSharedAiManagePlusPrepareGroundedTrial = "/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial"
 const OperationSharedAiManagePlusPrepareKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/PrepareKnowledgeTrial"
 const OperationSharedAiManagePlusPrepareReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
@@ -92,10 +94,12 @@ const OperationSharedAiManagePlusSetMyAgentFavorite = "/api.shared.ai.SharedAiMa
 const OperationSharedAiManagePlusSetMyConversationFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
 const OperationSharedAiManagePlusSetSkillVisibility = "/api.shared.ai.SharedAiManagePlus/SetSkillVisibility"
 const OperationSharedAiManagePlusSetVoiceToneVisibility = "/api.shared.ai.SharedAiManagePlus/SetVoiceToneVisibility"
+const OperationSharedAiManagePlusStartEvalBatch = "/api.shared.ai.SharedAiManagePlus/StartEvalBatch"
 const OperationSharedAiManagePlusStartGroundedTrial = "/api.shared.ai.SharedAiManagePlus/StartGroundedTrial"
 const OperationSharedAiManagePlusStartKnowledgeTrial = "/api.shared.ai.SharedAiManagePlus/StartKnowledgeTrial"
 const OperationSharedAiManagePlusStartReadonlyTrial = "/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial"
 const OperationSharedAiManagePlusStartTrial = "/api.shared.ai.SharedAiManagePlus/StartTrial"
+const OperationSharedAiManagePlusStopEvalBatch = "/api.shared.ai.SharedAiManagePlus/StopEvalBatch"
 const OperationSharedAiManagePlusStreamSpeechASR = "/api.shared.ai.SharedAiManagePlus/StreamSpeechASR"
 const OperationSharedAiManagePlusStreamSpeechRealtime = "/api.shared.ai.SharedAiManagePlus/StreamSpeechRealtime"
 const OperationSharedAiManagePlusStreamSpeechTTS = "/api.shared.ai.SharedAiManagePlus/StreamSpeechTTS"
@@ -146,6 +150,8 @@ type SharedAiManagePlusHTTPServer interface {
 	FeedbackMyMessage(context.Context, *FeedbackMyMessageRequest) (*emptypb.Empty, error)
 	// GetAgentDebugReport 查询智能体草稿调试运行诊断报告
 	GetAgentDebugReport(context.Context, *GetAgentDebugReportRequest) (*GetAgentDebugReportReply, error)
+	// GetEvalBatch 查询本人批次进度，不返回逐条执行输入或结果。
+	GetEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
 	// GetEvidence 按当前权限查看步骤的证据摘要
 	GetEvidence(context.Context, *GetEvidenceRequest) (*GetEvidenceReply, error)
 	// GetGroundedTrial 查看本人检索后生成的诊断事实，查单不恢复回答。
@@ -222,6 +228,8 @@ type SharedAiManagePlusHTTPServer interface {
 	MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
+	PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error)
 	// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
 	PrepareGroundedTrial(context.Context, *GroundedTrialSpec) (*GroundedTrialPlan, error)
 	// PrepareKnowledgeTrial 准备本人一次受限的单库检索或列出已获准目标。
@@ -260,6 +268,8 @@ type SharedAiManagePlusHTTPServer interface {
 	SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error)
+	// StartEvalBatch 确认清单后按命令号受理，执行在后台推进。
+	StartEvalBatch(context.Context, *StartEvalBatchRequest) (*EvalProgress, error)
 	// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
 	StartGroundedTrial(context.Context, *StartGroundedTrialRequest) (*GroundedTrialRun, error)
 	// StartKnowledgeTrial 按本次确认执行一次仅检索试跑。
@@ -268,6 +278,8 @@ type SharedAiManagePlusHTTPServer interface {
 	StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error)
 	// StartTrial 启动本人零外发试验。
 	StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error)
+	// StopEvalBatch 撤销本人批次授权，已派发的原单仍须核对。
+	StopEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
 	// StreamSpeechASR 调用租户智能体流式语音识别（WebSocket 权限锚点）
 	StreamSpeechASR(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
 	// StreamSpeechRealtime 调用租户智能体实时双向语音对话（WebSocket 权限锚点）
@@ -304,6 +316,10 @@ type SharedAiManagePlusHTTPServer interface {
 
 func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/ai/manage/eval/prepare", _SharedAiManagePlus_PrepareEvalBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/eval/start", _SharedAiManagePlus_StartEvalBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/eval/detail", _SharedAiManagePlus_GetEvalBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/eval/stop", _SharedAiManagePlus_StopEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/prepare", _SharedAiManagePlus_PrepareTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/start", _SharedAiManagePlus_StartTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/trial/detail", _SharedAiManagePlus_GetTrial0_HTTP_Handler(srv))
@@ -397,6 +413,82 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/profile", _SharedAiManagePlus_GetMySpeechProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/tts", _SharedAiManagePlus_MyTextToSpeech0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/session", _SharedAiManagePlus_CreateMySpeechSession0_HTTP_Handler(srv))
+}
+
+func _SharedAiManagePlus_PrepareEvalBatch0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EvalSpec
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusPrepareEvalBatch)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareEvalBatch(ctx, req.(*EvalSpec))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EvalPlan)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_StartEvalBatch0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartEvalBatchRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusStartEvalBatch)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartEvalBatch(ctx, req.(*StartEvalBatchRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EvalProgress)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_GetEvalBatch0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EvalBatchKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusGetEvalBatch)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetEvalBatch(ctx, req.(*EvalBatchKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EvalProgress)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_StopEvalBatch0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EvalBatchKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusStopEvalBatch)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StopEvalBatch(ctx, req.(*EvalBatchKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EvalProgress)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedAiManagePlus_PrepareTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
@@ -2199,6 +2291,8 @@ type SharedAiManagePlusHTTPClient interface {
 	FeedbackMyMessage(ctx context.Context, req *FeedbackMyMessageRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// GetAgentDebugReport 查询智能体草稿调试运行诊断报告
 	GetAgentDebugReport(ctx context.Context, req *GetAgentDebugReportRequest, opts ...http.CallOption) (rsp *GetAgentDebugReportReply, err error)
+	// GetEvalBatch 查询本人批次进度，不返回逐条执行输入或结果。
+	GetEvalBatch(ctx context.Context, req *EvalBatchKey, opts ...http.CallOption) (rsp *EvalProgress, err error)
 	// GetEvidence 按当前权限查看步骤的证据摘要
 	GetEvidence(ctx context.Context, req *GetEvidenceRequest, opts ...http.CallOption) (rsp *GetEvidenceReply, err error)
 	// GetGroundedTrial 查看本人检索后生成的诊断事实，查单不恢复回答。
@@ -2275,6 +2369,8 @@ type SharedAiManagePlusHTTPClient interface {
 	MyTextToSpeech(ctx context.Context, req *MyTextToSpeechRequest, opts ...http.CallOption) (rsp *TextToSpeechReply, err error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *SamplePreview, err error)
+	// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
+	PrepareEvalBatch(ctx context.Context, req *EvalSpec, opts ...http.CallOption) (rsp *EvalPlan, err error)
 	// PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
 	PrepareGroundedTrial(ctx context.Context, req *GroundedTrialSpec, opts ...http.CallOption) (rsp *GroundedTrialPlan, err error)
 	// PrepareKnowledgeTrial 准备本人一次受限的单库检索或列出已获准目标。
@@ -2313,6 +2409,8 @@ type SharedAiManagePlusHTTPClient interface {
 	SetSkillVisibility(ctx context.Context, req *SetSkillVisibilityRequest, opts ...http.CallOption) (rsp *SkillVisibilityReply, err error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(ctx context.Context, req *SetVoiceToneVisibilityRequest, opts ...http.CallOption) (rsp *VoiceToneVisibilityReply, err error)
+	// StartEvalBatch 确认清单后按命令号受理，执行在后台推进。
+	StartEvalBatch(ctx context.Context, req *StartEvalBatchRequest, opts ...http.CallOption) (rsp *EvalProgress, err error)
 	// StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
 	StartGroundedTrial(ctx context.Context, req *StartGroundedTrialRequest, opts ...http.CallOption) (rsp *GroundedTrialRun, err error)
 	// StartKnowledgeTrial 按本次确认执行一次仅检索试跑。
@@ -2321,6 +2419,8 @@ type SharedAiManagePlusHTTPClient interface {
 	StartReadonlyTrial(ctx context.Context, req *StartReadonlyTrialRequest, opts ...http.CallOption) (rsp *ReadonlyTrialRun, err error)
 	// StartTrial 启动本人零外发试验。
 	StartTrial(ctx context.Context, req *StartTrialRequest, opts ...http.CallOption) (rsp *TrialRun, err error)
+	// StopEvalBatch 撤销本人批次授权，已派发的原单仍须核对。
+	StopEvalBatch(ctx context.Context, req *EvalBatchKey, opts ...http.CallOption) (rsp *EvalProgress, err error)
 	// StreamSpeechASR 调用租户智能体流式语音识别（WebSocket 权限锚点）
 	StreamSpeechASR(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// StreamSpeechRealtime 调用租户智能体实时双向语音对话（WebSocket 权限锚点）
@@ -2642,6 +2742,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) GetAgentDebugReport(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusGetAgentDebugReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetEvalBatch 查询本人批次进度，不返回逐条执行输入或结果。
+func (c *SharedAiManagePlusHTTPClientImpl) GetEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...http.CallOption) (*EvalProgress, error) {
+	var out EvalProgress
+	pattern := "/api/shared/ai/manage/eval/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusGetEvalBatch),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3335,6 +3453,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) NominateSample(ctx context.Context, i
 	return &out, nil
 }
 
+// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
+func (c *SharedAiManagePlusHTTPClientImpl) PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...http.CallOption) (*EvalPlan, error) {
+	var out EvalPlan
+	pattern := "/api/shared/ai/manage/eval/prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusPrepareEvalBatch),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PrepareGroundedTrial 预览本人检索后生成的范围、接收方和最高费用。
 func (c *SharedAiManagePlusHTTPClientImpl) PrepareGroundedTrial(ctx context.Context, in *GroundedTrialSpec, opts ...http.CallOption) (*GroundedTrialPlan, error) {
 	var out GroundedTrialPlan
@@ -3677,6 +3813,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) SetVoiceToneVisibility(ctx context.Co
 	return &out, nil
 }
 
+// StartEvalBatch 确认清单后按命令号受理，执行在后台推进。
+func (c *SharedAiManagePlusHTTPClientImpl) StartEvalBatch(ctx context.Context, in *StartEvalBatchRequest, opts ...http.CallOption) (*EvalProgress, error) {
+	var out EvalProgress
+	pattern := "/api/shared/ai/manage/eval/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusStartEvalBatch),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // StartGroundedTrial 根据本人确认的外发范围检索并执行至多一次真实生成。
 func (c *SharedAiManagePlusHTTPClientImpl) StartGroundedTrial(ctx context.Context, in *StartGroundedTrialRequest, opts ...http.CallOption) (*GroundedTrialRun, error) {
 	var out GroundedTrialRun
@@ -3740,6 +3894,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) StartTrial(ctx context.Context, in *S
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusStartTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StopEvalBatch 撤销本人批次授权，已派发的原单仍须核对。
+func (c *SharedAiManagePlusHTTPClientImpl) StopEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...http.CallOption) (*EvalProgress, error) {
+	var out EvalProgress
+	pattern := "/api/shared/ai/manage/eval/stop"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusStopEvalBatch),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

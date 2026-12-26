@@ -10311,6 +10311,976 @@ func (x *InvoiceChanges) GetChanges() []*InvoiceChange {
 	return nil
 }
 
+// 仅供受信财务工作负载。每个接收租户、项目、业务域和视角独立分页。
+type ListFinancialFactsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Project       string                 `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	Realm         string                 `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	View          string                 `protobuf:"bytes,4,opt,name=view,proto3" json:"view,omitempty"`           // seller、purchase 或 subscription
+	Partition     string                 `protobuf:"bytes,5,opt,name=partition,proto3" json:"partition,omitempty"` // main
+	Cursor        string                 `protobuf:"bytes,6,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,7,opt,name=limit,proto3" json:"limit,omitempty"`
+	HighWatermark int64                  `protobuf:"varint,8,opt,name=highWatermark,proto3" json:"highWatermark,omitempty"`
+	Mode          string                 `protobuf:"bytes,9,opt,name=mode,proto3" json:"mode,omitempty"`         // changes 按提交序列，lookup 按北京日或原事实号补查
+	FromDay       int32                  `protobuf:"varint,10,opt,name=fromDay,proto3" json:"fromDay,omitempty"` // YYYYMMDD，含首尾日
+	ThroughDay    int32                  `protobuf:"varint,11,opt,name=throughDay,proto3" json:"throughDay,omitempty"`
+	ResourceIDs   []string               `protobuf:"bytes,12,rep,name=resourceIDs,proto3" json:"resourceIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFinancialFactsRequest) Reset() {
+	*x = ListFinancialFactsRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[110]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFinancialFactsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFinancialFactsRequest) ProtoMessage() {}
+
+func (x *ListFinancialFactsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[110]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFinancialFactsRequest.ProtoReflect.Descriptor instead.
+func (*ListFinancialFactsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{110}
+}
+
+func (x *ListFinancialFactsRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetView() string {
+	if x != nil {
+		return x.View
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetPartition() string {
+	if x != nil {
+		return x.Partition
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetHighWatermark() int64 {
+	if x != nil {
+		return x.HighWatermark
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *ListFinancialFactsRequest) GetFromDay() int32 {
+	if x != nil {
+		return x.FromDay
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetThroughDay() int32 {
+	if x != nil {
+		return x.ThroughDay
+	}
+	return 0
+}
+
+func (x *ListFinancialFactsRequest) GetResourceIDs() []string {
+	if x != nil {
+		return x.ResourceIDs
+	}
+	return nil
+}
+
+type FinancialFactView struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Source           string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	TenantID         string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Project          string                 `protobuf:"bytes,3,opt,name=project,proto3" json:"project,omitempty"`
+	Realm            string                 `protobuf:"bytes,4,opt,name=realm,proto3" json:"realm,omitempty"`
+	View             string                 `protobuf:"bytes,5,opt,name=view,proto3" json:"view,omitempty"`
+	Partition        string                 `protobuf:"bytes,6,opt,name=partition,proto3" json:"partition,omitempty"`
+	Sequence         int64                  `protobuf:"varint,7,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	Kind             string                 `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`
+	ResourceID       string                 `protobuf:"bytes,9,opt,name=resourceID,proto3" json:"resourceID,omitempty"`
+	Revision         int64                  `protobuf:"varint,10,opt,name=revision,proto3" json:"revision,omitempty"`
+	Withdrawn        bool                   `protobuf:"varint,11,opt,name=withdrawn,proto3" json:"withdrawn,omitempty"`
+	OriginalID       string                 `protobuf:"bytes,12,opt,name=originalID,proto3" json:"originalID,omitempty"`
+	CorrectionRef    string                 `protobuf:"bytes,13,opt,name=correctionRef,proto3" json:"correctionRef,omitempty"`
+	OccurredAt       int64                  `protobuf:"varint,14,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
+	PostedAt         int64                  `protobuf:"varint,15,opt,name=postedAt,proto3" json:"postedAt,omitempty"`
+	BusinessDay      int32                  `protobuf:"varint,16,opt,name=businessDay,proto3" json:"businessDay,omitempty"`
+	Coverage         string                 `protobuf:"bytes,17,opt,name=coverage,proto3" json:"coverage,omitempty"`
+	TradeOrderID     string                 `protobuf:"bytes,18,opt,name=tradeOrderID,proto3" json:"tradeOrderID,omitempty"`
+	Currency         string                 `protobuf:"bytes,19,opt,name=currency,proto3" json:"currency,omitempty"`
+	Amount           int64                  `protobuf:"varint,20,opt,name=amount,proto3" json:"amount,omitempty"`
+	Direction        string                 `protobuf:"bytes,21,opt,name=direction,proto3" json:"direction,omitempty"`
+	ShopID           string                 `protobuf:"bytes,22,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SellerPartyID    string                 `protobuf:"bytes,23,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerBindingID  string                 `protobuf:"bytes,24,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	State            string                 `protobuf:"bytes,25,opt,name=state,proto3" json:"state,omitempty"`
+	Subscription     bool                   `protobuf:"varint,26,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	SalesUnit        string                 `protobuf:"bytes,27,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
+	Quantity         int64                  `protobuf:"varint,28,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	OrderLineID      string                 `protobuf:"bytes,29,opt,name=orderLineID,proto3" json:"orderLineID,omitempty"`
+	Title            string                 `protobuf:"bytes,30,opt,name=title,proto3" json:"title,omitempty"`
+	SkuID            string                 `protobuf:"bytes,31,opt,name=skuID,proto3" json:"skuID,omitempty"`
+	ProductVersionID string                 `protobuf:"bytes,32,opt,name=productVersionID,proto3" json:"productVersionID,omitempty"`
+	ConfirmedAt      int64                  `protobuf:"varint,33,opt,name=confirmedAt,proto3" json:"confirmedAt,omitempty"`
+	AcceptedAt       int64                  `protobuf:"varint,34,opt,name=acceptedAt,proto3" json:"acceptedAt,omitempty"`
+	WaivedAt         int64                  `protobuf:"varint,35,opt,name=waivedAt,proto3" json:"waivedAt,omitempty"`
+	SellerName       string                 `protobuf:"bytes,36,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	AttemptID        string                 `protobuf:"bytes,37,opt,name=attemptID,proto3" json:"attemptID,omitempty"`
+	PaymentID        string                 `protobuf:"bytes,38,opt,name=paymentID,proto3" json:"paymentID,omitempty"`
+	MerchantRef      string                 `protobuf:"bytes,39,opt,name=merchantRef,proto3" json:"merchantRef,omitempty"`
+	RefundID         string                 `protobuf:"bytes,40,opt,name=refundID,proto3" json:"refundID,omitempty"`
+	UnitAmount       int64                  `protobuf:"varint,41,opt,name=unitAmount,proto3" json:"unitAmount,omitempty"`
+	AutoReduction    int64                  `protobuf:"varint,42,opt,name=autoReduction,proto3" json:"autoReduction,omitempty"`
+	CouponReduction  int64                  `protobuf:"varint,43,opt,name=couponReduction,proto3" json:"couponReduction,omitempty"`
+	Units            []*UnitShare           `protobuf:"bytes,44,rep,name=units,proto3" json:"units,omitempty"`
+	DecisionID       string                 `protobuf:"bytes,45,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	First            int32                  `protobuf:"varint,46,opt,name=first,proto3" json:"first,omitempty"`
+	Last             int32                  `protobuf:"varint,47,opt,name=last,proto3" json:"last,omitempty"`
+	EffectiveAt      int64                  `protobuf:"varint,48,opt,name=effectiveAt,proto3" json:"effectiveAt,omitempty"`
+	Outstanding      int64                  `protobuf:"varint,49,opt,name=outstanding,proto3" json:"outstanding,omitempty"`
+	Retained         int64                  `protobuf:"varint,50,opt,name=retained,proto3" json:"retained,omitempty"`
+	Reason           string                 `protobuf:"bytes,51,opt,name=reason,proto3" json:"reason,omitempty"`
+	ClaimID          string                 `protobuf:"bytes,52,opt,name=claimID,proto3" json:"claimID,omitempty"`
+	Obligation       string                 `protobuf:"bytes,53,opt,name=obligation,proto3" json:"obligation,omitempty"`
+	Allocations      []*InvoiceSlice        `protobuf:"bytes,54,rep,name=allocations,proto3" json:"allocations,omitempty"`
+	ApplicationID    string                 `protobuf:"bytes,55,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	DocumentRef      string                 `protobuf:"bytes,56,opt,name=documentRef,proto3" json:"documentRef,omitempty"`
+	AdjustmentID     string                 `protobuf:"bytes,57,opt,name=adjustmentID,proto3" json:"adjustmentID,omitempty"`
+	SourceRevision   int64                  `protobuf:"varint,58,opt,name=sourceRevision,proto3" json:"sourceRevision,omitempty"`
+	ExpenseAmount    int64                  `protobuf:"varint,59,opt,name=expenseAmount,proto3" json:"expenseAmount,omitempty"`
+	ExpensePaid      int64                  `protobuf:"varint,60,opt,name=expensePaid,proto3" json:"expensePaid,omitempty"`
+	PaymentMethod    string                 `protobuf:"bytes,61,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	FulfillmentKind  string                 `protobuf:"bytes,62,opt,name=fulfillmentKind,proto3" json:"fulfillmentKind,omitempty"`
+	DeliveryMode     string                 `protobuf:"bytes,63,opt,name=deliveryMode,proto3" json:"deliveryMode,omitempty"`
+	WaiverRef        string                 `protobuf:"bytes,64,opt,name=waiverRef,proto3" json:"waiverRef,omitempty"`
+	SourceID         string                 `protobuf:"bytes,65,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	Refunded         int64                  `protobuf:"varint,66,opt,name=refunded,proto3" json:"refunded,omitempty"`
+	BatchID          string                 `protobuf:"bytes,67,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	ServiceKind      string                 `protobuf:"bytes,68,opt,name=serviceKind,proto3" json:"serviceKind,omitempty"`
+	AllocationRef    string                 `protobuf:"bytes,69,opt,name=allocationRef,proto3" json:"allocationRef,omitempty"`
+	ReceivedAmount   int64                  `protobuf:"varint,70,opt,name=receivedAmount,proto3" json:"receivedAmount,omitempty"`
+	ReturnedAmount   int64                  `protobuf:"varint,71,opt,name=returnedAmount,proto3" json:"returnedAmount,omitempty"`
+	DifferenceCount  int64                  `protobuf:"varint,72,opt,name=differenceCount,proto3" json:"differenceCount,omitempty"`
+	CampaignIDs      []string               `protobuf:"bytes,73,rep,name=campaignIDs,proto3" json:"campaignIDs,omitempty"`
+	ReversalAt       int64                  `protobuf:"varint,74,opt,name=reversalAt,proto3" json:"reversalAt,omitempty"`
+	ProviderState    string                 `protobuf:"bytes,75,opt,name=providerState,proto3" json:"providerState,omitempty"`
+	QuoteID          string                 `protobuf:"bytes,76,opt,name=quoteID,proto3" json:"quoteID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *FinancialFactView) Reset() {
+	*x = FinancialFactView{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[111]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactView) ProtoMessage() {}
+
+func (x *FinancialFactView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[111]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactView.ProtoReflect.Descriptor instead.
+func (*FinancialFactView) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{111}
+}
+
+func (x *FinancialFactView) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetView() string {
+	if x != nil {
+		return x.View
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetPartition() string {
+	if x != nil {
+		return x.Partition
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSequence() int64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetResourceID() string {
+	if x != nil {
+		return x.ResourceID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetWithdrawn() bool {
+	if x != nil {
+		return x.Withdrawn
+	}
+	return false
+}
+
+func (x *FinancialFactView) GetOriginalID() string {
+	if x != nil {
+		return x.OriginalID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetCorrectionRef() string {
+	if x != nil {
+		return x.CorrectionRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetOccurredAt() int64 {
+	if x != nil {
+		return x.OccurredAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetPostedAt() int64 {
+	if x != nil {
+		return x.PostedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetBusinessDay() int32 {
+	if x != nil {
+		return x.BusinessDay
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetCoverage() string {
+	if x != nil {
+		return x.Coverage
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetTradeOrderID() string {
+	if x != nil {
+		return x.TradeOrderID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+func (x *FinancialFactView) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetOrderLineID() string {
+	if x != nil {
+		return x.OrderLineID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSkuID() string {
+	if x != nil {
+		return x.SkuID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetProductVersionID() string {
+	if x != nil {
+		return x.ProductVersionID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetConfirmedAt() int64 {
+	if x != nil {
+		return x.ConfirmedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetAcceptedAt() int64 {
+	if x != nil {
+		return x.AcceptedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetWaivedAt() int64 {
+	if x != nil {
+		return x.WaivedAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetSellerName() string {
+	if x != nil {
+		return x.SellerName
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAttemptID() string {
+	if x != nil {
+		return x.AttemptID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetPaymentID() string {
+	if x != nil {
+		return x.PaymentID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetMerchantRef() string {
+	if x != nil {
+		return x.MerchantRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetRefundID() string {
+	if x != nil {
+		return x.RefundID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetUnitAmount() int64 {
+	if x != nil {
+		return x.UnitAmount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetAutoReduction() int64 {
+	if x != nil {
+		return x.AutoReduction
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetCouponReduction() int64 {
+	if x != nil {
+		return x.CouponReduction
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetUnits() []*UnitShare {
+	if x != nil {
+		return x.Units
+	}
+	return nil
+}
+
+func (x *FinancialFactView) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetEffectiveAt() int64 {
+	if x != nil {
+		return x.EffectiveAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetOutstanding() int64 {
+	if x != nil {
+		return x.Outstanding
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetRetained() int64 {
+	if x != nil {
+		return x.Retained
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetClaimID() string {
+	if x != nil {
+		return x.ClaimID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetObligation() string {
+	if x != nil {
+		return x.Obligation
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAllocations() []*InvoiceSlice {
+	if x != nil {
+		return x.Allocations
+	}
+	return nil
+}
+
+func (x *FinancialFactView) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetDocumentRef() string {
+	if x != nil {
+		return x.DocumentRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAdjustmentID() string {
+	if x != nil {
+		return x.AdjustmentID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSourceRevision() int64 {
+	if x != nil {
+		return x.SourceRevision
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetExpenseAmount() int64 {
+	if x != nil {
+		return x.ExpenseAmount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetExpensePaid() int64 {
+	if x != nil {
+		return x.ExpensePaid
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetFulfillmentKind() string {
+	if x != nil {
+		return x.FulfillmentKind
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetDeliveryMode() string {
+	if x != nil {
+		return x.DeliveryMode
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetWaiverRef() string {
+	if x != nil {
+		return x.WaiverRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetRefunded() int64 {
+	if x != nil {
+		return x.Refunded
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetServiceKind() string {
+	if x != nil {
+		return x.ServiceKind
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetAllocationRef() string {
+	if x != nil {
+		return x.AllocationRef
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetReceivedAmount() int64 {
+	if x != nil {
+		return x.ReceivedAmount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetReturnedAmount() int64 {
+	if x != nil {
+		return x.ReturnedAmount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetDifferenceCount() int64 {
+	if x != nil {
+		return x.DifferenceCount
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetCampaignIDs() []string {
+	if x != nil {
+		return x.CampaignIDs
+	}
+	return nil
+}
+
+func (x *FinancialFactView) GetReversalAt() int64 {
+	if x != nil {
+		return x.ReversalAt
+	}
+	return 0
+}
+
+func (x *FinancialFactView) GetProviderState() string {
+	if x != nil {
+		return x.ProviderState
+	}
+	return ""
+}
+
+func (x *FinancialFactView) GetQuoteID() string {
+	if x != nil {
+		return x.QuoteID
+	}
+	return ""
+}
+
+// 分别核对正反向、计量单位及来源覆盖，金额为人民币整数分。
+type FinancialControlTotal struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Currency      string                 `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
+	Direction     string                 `protobuf:"bytes,3,opt,name=direction,proto3" json:"direction,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	Amount        int64                  `protobuf:"varint,5,opt,name=amount,proto3" json:"amount,omitempty"`
+	Quantity      int64                  `protobuf:"varint,6,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	SalesUnit     string                 `protobuf:"bytes,7,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
+	Coverage      string                 `protobuf:"bytes,8,opt,name=coverage,proto3" json:"coverage,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialControlTotal) Reset() {
+	*x = FinancialControlTotal{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialControlTotal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialControlTotal) ProtoMessage() {}
+
+func (x *FinancialControlTotal) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialControlTotal.ProtoReflect.Descriptor instead.
+func (*FinancialControlTotal) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{112}
+}
+
+func (x *FinancialControlTotal) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FinancialControlTotal) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *FinancialControlTotal) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *FinancialControlTotal) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
+	}
+	return ""
+}
+
+func (x *FinancialControlTotal) GetCoverage() string {
+	if x != nil {
+		return x.Coverage
+	}
+	return ""
+}
+
+type FinancialFactsPage struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Facts         []*FinancialFactView     `protobuf:"bytes,1,rep,name=facts,proto3" json:"facts,omitempty"`
+	NextCursor    string                   `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	HighWatermark int64                    `protobuf:"varint,3,opt,name=highWatermark,proto3" json:"highWatermark,omitempty"`
+	HasMore       bool                     `protobuf:"varint,4,opt,name=hasMore,proto3" json:"hasMore,omitempty"`
+	ControlTotals []*FinancialControlTotal `protobuf:"bytes,5,rep,name=controlTotals,proto3" json:"controlTotals,omitempty"`
+	Coverage      []string                 `protobuf:"bytes,6,rep,name=coverage,proto3" json:"coverage,omitempty"`
+	ChangeCount   int64                    `protobuf:"varint,7,opt,name=changeCount,proto3" json:"changeCount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactsPage) Reset() {
+	*x = FinancialFactsPage{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactsPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactsPage) ProtoMessage() {}
+
+func (x *FinancialFactsPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactsPage.ProtoReflect.Descriptor instead.
+func (*FinancialFactsPage) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *FinancialFactsPage) GetFacts() []*FinancialFactView {
+	if x != nil {
+		return x.Facts
+	}
+	return nil
+}
+
+func (x *FinancialFactsPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+func (x *FinancialFactsPage) GetHighWatermark() int64 {
+	if x != nil {
+		return x.HighWatermark
+	}
+	return 0
+}
+
+func (x *FinancialFactsPage) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
+func (x *FinancialFactsPage) GetControlTotals() []*FinancialControlTotal {
+	if x != nil {
+		return x.ControlTotals
+	}
+	return nil
+}
+
+func (x *FinancialFactsPage) GetCoverage() []string {
+	if x != nil {
+		return x.Coverage
+	}
+	return nil
+}
+
+func (x *FinancialFactsPage) GetChangeCount() int64 {
+	if x != nil {
+		return x.ChangeCount
+	}
+	return 0
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -11362,7 +12332,138 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x0eInvoiceChanges\x12\x14\n" +
 	"\x05upper\x18\x01 \x01(\x03R\x05upper\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\x03R\x04next\x129\n" +
-	"\achanges\x18\x03 \x03(\v2\x1f.api.shared.trade.InvoiceChangeR\achangesBK\n" +
+	"\achanges\x18\x03 \x03(\v2\x1f.api.shared.trade.InvoiceChangeR\achanges\"\xdd\x02\n" +
+	"\x19ListFinancialFactsRequest\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x18\n" +
+	"\aproject\x18\x02 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\x12\x12\n" +
+	"\x04view\x18\x04 \x01(\tR\x04view\x12\x1c\n" +
+	"\tpartition\x18\x05 \x01(\tR\tpartition\x12\x16\n" +
+	"\x06cursor\x18\x06 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\a \x01(\x05R\x05limit\x12$\n" +
+	"\rhighWatermark\x18\b \x01(\x03R\rhighWatermark\x12\x12\n" +
+	"\x04mode\x18\t \x01(\tR\x04mode\x12\x18\n" +
+	"\afromDay\x18\n" +
+	" \x01(\x05R\afromDay\x12\x1e\n" +
+	"\n" +
+	"throughDay\x18\v \x01(\x05R\n" +
+	"throughDay\x12 \n" +
+	"\vresourceIDs\x18\f \x03(\tR\vresourceIDs\"\x9c\x13\n" +
+	"\x11FinancialFactView\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x18\n" +
+	"\aproject\x18\x03 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x04 \x01(\tR\x05realm\x12\x12\n" +
+	"\x04view\x18\x05 \x01(\tR\x04view\x12\x1c\n" +
+	"\tpartition\x18\x06 \x01(\tR\tpartition\x12\x1a\n" +
+	"\bsequence\x18\a \x01(\x03R\bsequence\x12\x12\n" +
+	"\x04kind\x18\b \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"resourceID\x18\t \x01(\tR\n" +
+	"resourceID\x12\x1a\n" +
+	"\brevision\x18\n" +
+	" \x01(\x03R\brevision\x12\x1c\n" +
+	"\twithdrawn\x18\v \x01(\bR\twithdrawn\x12\x1e\n" +
+	"\n" +
+	"originalID\x18\f \x01(\tR\n" +
+	"originalID\x12$\n" +
+	"\rcorrectionRef\x18\r \x01(\tR\rcorrectionRef\x12\x1e\n" +
+	"\n" +
+	"occurredAt\x18\x0e \x01(\x03R\n" +
+	"occurredAt\x12\x1a\n" +
+	"\bpostedAt\x18\x0f \x01(\x03R\bpostedAt\x12 \n" +
+	"\vbusinessDay\x18\x10 \x01(\x05R\vbusinessDay\x12\x1a\n" +
+	"\bcoverage\x18\x11 \x01(\tR\bcoverage\x12\"\n" +
+	"\ftradeOrderID\x18\x12 \x01(\tR\ftradeOrderID\x12\x1a\n" +
+	"\bcurrency\x18\x13 \x01(\tR\bcurrency\x12\x16\n" +
+	"\x06amount\x18\x14 \x01(\x03R\x06amount\x12\x1c\n" +
+	"\tdirection\x18\x15 \x01(\tR\tdirection\x12\x16\n" +
+	"\x06shopID\x18\x16 \x01(\tR\x06shopID\x12$\n" +
+	"\rsellerPartyID\x18\x17 \x01(\tR\rsellerPartyID\x12(\n" +
+	"\x0fsellerBindingID\x18\x18 \x01(\tR\x0fsellerBindingID\x12\x14\n" +
+	"\x05state\x18\x19 \x01(\tR\x05state\x12\"\n" +
+	"\fsubscription\x18\x1a \x01(\bR\fsubscription\x12\x1c\n" +
+	"\tsalesUnit\x18\x1b \x01(\tR\tsalesUnit\x12\x1a\n" +
+	"\bquantity\x18\x1c \x01(\x03R\bquantity\x12 \n" +
+	"\vorderLineID\x18\x1d \x01(\tR\vorderLineID\x12\x14\n" +
+	"\x05title\x18\x1e \x01(\tR\x05title\x12\x14\n" +
+	"\x05skuID\x18\x1f \x01(\tR\x05skuID\x12*\n" +
+	"\x10productVersionID\x18  \x01(\tR\x10productVersionID\x12 \n" +
+	"\vconfirmedAt\x18! \x01(\x03R\vconfirmedAt\x12\x1e\n" +
+	"\n" +
+	"acceptedAt\x18\" \x01(\x03R\n" +
+	"acceptedAt\x12\x1a\n" +
+	"\bwaivedAt\x18# \x01(\x03R\bwaivedAt\x12\x1e\n" +
+	"\n" +
+	"sellerName\x18$ \x01(\tR\n" +
+	"sellerName\x12\x1c\n" +
+	"\tattemptID\x18% \x01(\tR\tattemptID\x12\x1c\n" +
+	"\tpaymentID\x18& \x01(\tR\tpaymentID\x12 \n" +
+	"\vmerchantRef\x18' \x01(\tR\vmerchantRef\x12\x1a\n" +
+	"\brefundID\x18( \x01(\tR\brefundID\x12\x1e\n" +
+	"\n" +
+	"unitAmount\x18) \x01(\x03R\n" +
+	"unitAmount\x12$\n" +
+	"\rautoReduction\x18* \x01(\x03R\rautoReduction\x12(\n" +
+	"\x0fcouponReduction\x18+ \x01(\x03R\x0fcouponReduction\x121\n" +
+	"\x05units\x18, \x03(\v2\x1b.api.shared.trade.UnitShareR\x05units\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18- \x01(\tR\n" +
+	"decisionID\x12\x14\n" +
+	"\x05first\x18. \x01(\x05R\x05first\x12\x12\n" +
+	"\x04last\x18/ \x01(\x05R\x04last\x12 \n" +
+	"\veffectiveAt\x180 \x01(\x03R\veffectiveAt\x12 \n" +
+	"\voutstanding\x181 \x01(\x03R\voutstanding\x12\x1a\n" +
+	"\bretained\x182 \x01(\x03R\bretained\x12\x16\n" +
+	"\x06reason\x183 \x01(\tR\x06reason\x12\x18\n" +
+	"\aclaimID\x184 \x01(\tR\aclaimID\x12\x1e\n" +
+	"\n" +
+	"obligation\x185 \x01(\tR\n" +
+	"obligation\x12@\n" +
+	"\vallocations\x186 \x03(\v2\x1e.api.shared.trade.InvoiceSliceR\vallocations\x12$\n" +
+	"\rapplicationID\x187 \x01(\tR\rapplicationID\x12 \n" +
+	"\vdocumentRef\x188 \x01(\tR\vdocumentRef\x12\"\n" +
+	"\fadjustmentID\x189 \x01(\tR\fadjustmentID\x12&\n" +
+	"\x0esourceRevision\x18: \x01(\x03R\x0esourceRevision\x12$\n" +
+	"\rexpenseAmount\x18; \x01(\x03R\rexpenseAmount\x12 \n" +
+	"\vexpensePaid\x18< \x01(\x03R\vexpensePaid\x12$\n" +
+	"\rpaymentMethod\x18= \x01(\tR\rpaymentMethod\x12(\n" +
+	"\x0ffulfillmentKind\x18> \x01(\tR\x0ffulfillmentKind\x12\"\n" +
+	"\fdeliveryMode\x18? \x01(\tR\fdeliveryMode\x12\x1c\n" +
+	"\twaiverRef\x18@ \x01(\tR\twaiverRef\x12\x1a\n" +
+	"\bsourceID\x18A \x01(\tR\bsourceID\x12\x1a\n" +
+	"\brefunded\x18B \x01(\x03R\brefunded\x12\x18\n" +
+	"\abatchID\x18C \x01(\tR\abatchID\x12 \n" +
+	"\vserviceKind\x18D \x01(\tR\vserviceKind\x12$\n" +
+	"\rallocationRef\x18E \x01(\tR\rallocationRef\x12&\n" +
+	"\x0ereceivedAmount\x18F \x01(\x03R\x0ereceivedAmount\x12&\n" +
+	"\x0ereturnedAmount\x18G \x01(\x03R\x0ereturnedAmount\x12(\n" +
+	"\x0fdifferenceCount\x18H \x01(\x03R\x0fdifferenceCount\x12 \n" +
+	"\vcampaignIDs\x18I \x03(\tR\vcampaignIDs\x12\x1e\n" +
+	"\n" +
+	"reversalAt\x18J \x01(\x03R\n" +
+	"reversalAt\x12$\n" +
+	"\rproviderState\x18K \x01(\tR\rproviderState\x12\x18\n" +
+	"\aquoteID\x18L \x01(\tR\aquoteID\"\xe9\x01\n" +
+	"\x15FinancialControlTotal\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1a\n" +
+	"\bcurrency\x18\x02 \x01(\tR\bcurrency\x12\x1c\n" +
+	"\tdirection\x18\x03 \x01(\tR\tdirection\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x16\n" +
+	"\x06amount\x18\x05 \x01(\x03R\x06amount\x12\x1a\n" +
+	"\bquantity\x18\x06 \x01(\x03R\bquantity\x12\x1c\n" +
+	"\tsalesUnit\x18\a \x01(\tR\tsalesUnit\x12\x1a\n" +
+	"\bcoverage\x18\b \x01(\tR\bcoverage\"\xbc\x02\n" +
+	"\x12FinancialFactsPage\x129\n" +
+	"\x05facts\x18\x01 \x03(\v2#.api.shared.trade.FinancialFactViewR\x05facts\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\x12$\n" +
+	"\rhighWatermark\x18\x03 \x01(\x03R\rhighWatermark\x12\x18\n" +
+	"\ahasMore\x18\x04 \x01(\bR\ahasMore\x12M\n" +
+	"\rcontrolTotals\x18\x05 \x03(\v2'.api.shared.trade.FinancialControlTotalR\rcontrolTotals\x12\x1a\n" +
+	"\bcoverage\x18\x06 \x03(\tR\bcoverage\x12 \n" +
+	"\vchangeCount\x18\a \x01(\x03R\vchangeCountBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -11377,7 +12478,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 111)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 115)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -11489,7 +12590,11 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*InvoiceChangesRequest)(nil),                // 107: api.shared.trade.InvoiceChangesRequest
 	(*InvoiceChange)(nil),                        // 108: api.shared.trade.InvoiceChange
 	(*InvoiceChanges)(nil),                       // 109: api.shared.trade.InvoiceChanges
-	nil,                                          // 110: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*ListFinancialFactsRequest)(nil),            // 110: api.shared.trade.ListFinancialFactsRequest
+	(*FinancialFactView)(nil),                    // 111: api.shared.trade.FinancialFactView
+	(*FinancialControlTotal)(nil),                // 112: api.shared.trade.FinancialControlTotal
+	(*FinancialFactsPage)(nil),                   // 113: api.shared.trade.FinancialFactsPage
+	nil,                                          // 114: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -11543,7 +12648,7 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	64,  // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	65,  // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	67,  // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	110, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	114, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	34,  // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	71,  // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	76,  // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
@@ -11575,11 +12680,15 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	105, // 80: api.shared.trade.InvoiceReceipt.balances:type_name -> api.shared.trade.InvoiceBalance
 	102, // 81: api.shared.trade.InvoiceChange.slices:type_name -> api.shared.trade.InvoiceSlice
 	108, // 82: api.shared.trade.InvoiceChanges.changes:type_name -> api.shared.trade.InvoiceChange
-	83,  // [83:83] is the sub-list for method output_type
-	83,  // [83:83] is the sub-list for method input_type
-	83,  // [83:83] is the sub-list for extension type_name
-	83,  // [83:83] is the sub-list for extension extendee
-	0,   // [0:83] is the sub-list for field type_name
+	32,  // 83: api.shared.trade.FinancialFactView.units:type_name -> api.shared.trade.UnitShare
+	102, // 84: api.shared.trade.FinancialFactView.allocations:type_name -> api.shared.trade.InvoiceSlice
+	111, // 85: api.shared.trade.FinancialFactsPage.facts:type_name -> api.shared.trade.FinancialFactView
+	112, // 86: api.shared.trade.FinancialFactsPage.controlTotals:type_name -> api.shared.trade.FinancialControlTotal
+	87,  // [87:87] is the sub-list for method output_type
+	87,  // [87:87] is the sub-list for method input_type
+	87,  // [87:87] is the sub-list for extension type_name
+	87,  // [87:87] is the sub-list for extension extendee
+	0,   // [0:87] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -11594,7 +12703,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   111,
+			NumMessages:   115,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

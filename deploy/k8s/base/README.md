@@ -87,6 +87,12 @@ Base 和 Shared 使用[相同的环境参数](../README.md#租户有效期)。[�
 - [默认授权清单](values.yaml)位于 `services.subscription.config.tenantValidity.allowedIssuers`，仅供订阅服务使用。可按实际业务覆盖整个列表。Chart 根据其中的 `shared-*` 服务名生成限定来源命名空间和工作负载的入站规则，仅开放 TCP 10011。来源命名空间默认为 `<环境>-shared`，可通过 `sharedNamespace` 指定。关闭核验端或清单中没有 Shared 调用方时不会生成这条规则。运行 Secret 不要覆盖清单，以免与网络策略不一致。
 - JWT 模式只给 `base-subscription-runtime` 提供 `signer.pem`，业务服务的运行 Secret 只提供 `verifier.pem`。订阅服务读取 `tenantValidity.key` 即可签发，签发端无需配置 `mode`。仅部分调用方启用 JWT 时，在订阅服务运行 Secret 的 `config.yaml` 中指定 `tenantValidity.key: file:///run/base-secret/signer.pem`。
 
+## 评测资产与交证
+
+`services.eval.enabled` 默认关闭。启用时为 [base-eval](../../../backend/base/eval/README.md) 提供独立数据库、Redis、Temporal 命名空间、平台和租户 IAM、租户、订阅与审计依赖。若覆盖订阅 `allowedIssuers`，保留 `base-eval`。平台管理 `11022` 与员工 Portal `12022` 由对应网关访问。
+
+`base-eval-runtime` 需挂载 `config.yaml`、独立的字段保护文件 `eval-fields.json`、服务证书 `eval.crt`、私钥 `eval.key` 和客户端信任根 `eval-ca.crt`。`config.yaml` 提供数据库连接、`data.secret` 和租户有效期凭据。服务证书须匹配 `base-eval`，只信任 [Shared AI 交证客户端](../shared/README.md#评测执行端)。`10022` 的 NetworkPolicy 同时限定 Shared 命名空间与 `shared-ai` Pod，禁止通过 `extraIngress` 扩大。评测服务不持有模型或知识库调用凭据。
+
 ## 模型供给与点数
 
 `services.model.enabled` 默认关闭。启用时须同一 release 部署 `services.subscription`。按[示例](../examples/base-values.yaml)配置数据库、Redis、租户和 IAM 等依赖，授予 `base-model` 核验租户有效期的权限。项目名称与 Shared 保持一致。额度、点价、凭据和可用范围按模型与订阅服务的业务配置管理。禁用新消费前先保留原单恢复通路，确认没有未结预占再移除工作负载。

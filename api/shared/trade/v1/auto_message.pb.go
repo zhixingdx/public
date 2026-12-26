@@ -1142,6 +1142,560 @@ func (x *MultiCommandReceiptRequest) GetIds() []string {
 	return nil
 }
 
+type FinanceSequenceDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinanceSequenceDetailReply) Reset() {
+	*x = FinanceSequenceDetailReply{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinanceSequenceDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinanceSequenceDetailReply) ProtoMessage() {}
+
+func (x *FinanceSequenceDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinanceSequenceDetailReply.ProtoReflect.Descriptor instead.
+func (*FinanceSequenceDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *FinanceSequenceDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FinanceSequenceDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *FinanceSequenceDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type FinanceSequenceMultiReply struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	Data          []*FinanceSequenceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinanceSequenceMultiReply) Reset() {
+	*x = FinanceSequenceMultiReply{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinanceSequenceMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinanceSequenceMultiReply) ProtoMessage() {}
+
+func (x *FinanceSequenceMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinanceSequenceMultiReply.ProtoReflect.Descriptor instead.
+func (*FinanceSequenceMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *FinanceSequenceMultiReply) GetData() []*FinanceSequenceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type FinanceSequenceListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*FinanceSequenceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinanceSequenceListReply) Reset() {
+	*x = FinanceSequenceListReply{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinanceSequenceListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinanceSequenceListReply) ProtoMessage() {}
+
+func (x *FinanceSequenceListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinanceSequenceListReply.ProtoReflect.Descriptor instead.
+func (*FinanceSequenceListReply) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *FinanceSequenceListReply) GetData() []*FinanceSequenceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *FinanceSequenceListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *FinanceSequenceListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *FinanceSequenceListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FinanceSequenceListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneFinanceSequenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneFinanceSequenceRequest) Reset() {
+	*x = OneFinanceSequenceRequest{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneFinanceSequenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneFinanceSequenceRequest) ProtoMessage() {}
+
+func (x *OneFinanceSequenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneFinanceSequenceRequest.ProtoReflect.Descriptor instead.
+func (*OneFinanceSequenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *OneFinanceSequenceRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiFinanceSequenceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiFinanceSequenceRequest) Reset() {
+	*x = MultiFinanceSequenceRequest{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiFinanceSequenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiFinanceSequenceRequest) ProtoMessage() {}
+
+func (x *MultiFinanceSequenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiFinanceSequenceRequest.ProtoReflect.Descriptor instead.
+func (*MultiFinanceSequenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *MultiFinanceSequenceRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type FinancialFactDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactDetailReply) Reset() {
+	*x = FinancialFactDetailReply{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactDetailReply) ProtoMessage() {}
+
+func (x *FinancialFactDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactDetailReply.ProtoReflect.Descriptor instead.
+func (*FinancialFactDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *FinancialFactDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FinancialFactDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *FinancialFactDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type FinancialFactMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*FinancialFactDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactMultiReply) Reset() {
+	*x = FinancialFactMultiReply{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactMultiReply) ProtoMessage() {}
+
+func (x *FinancialFactMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactMultiReply.ProtoReflect.Descriptor instead.
+func (*FinancialFactMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *FinancialFactMultiReply) GetData() []*FinancialFactDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type FinancialFactListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*FinancialFactDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinancialFactListReply) Reset() {
+	*x = FinancialFactListReply{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinancialFactListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinancialFactListReply) ProtoMessage() {}
+
+func (x *FinancialFactListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinancialFactListReply.ProtoReflect.Descriptor instead.
+func (*FinancialFactListReply) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *FinancialFactListReply) GetData() []*FinancialFactDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *FinancialFactListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *FinancialFactListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *FinancialFactListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FinancialFactListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneFinancialFactRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneFinancialFactRequest) Reset() {
+	*x = OneFinancialFactRequest{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneFinancialFactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneFinancialFactRequest) ProtoMessage() {}
+
+func (x *OneFinancialFactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneFinancialFactRequest.ProtoReflect.Descriptor instead.
+func (*OneFinancialFactRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *OneFinancialFactRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiFinancialFactRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiFinancialFactRequest) Reset() {
+	*x = MultiFinancialFactRequest{}
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiFinancialFactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiFinancialFactRequest) ProtoMessage() {}
+
+func (x *MultiFinancialFactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiFinancialFactRequest.ProtoReflect.Descriptor instead.
+func (*MultiFinancialFactRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *MultiFinancialFactRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type FulfillmentCommandDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -1156,7 +1710,7 @@ type FulfillmentCommandDetailReply struct {
 
 func (x *FulfillmentCommandDetailReply) Reset() {
 	*x = FulfillmentCommandDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1168,7 +1722,7 @@ func (x *FulfillmentCommandDetailReply) String() string {
 func (*FulfillmentCommandDetailReply) ProtoMessage() {}
 
 func (x *FulfillmentCommandDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1181,7 +1735,7 @@ func (x *FulfillmentCommandDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FulfillmentCommandDetailReply.ProtoReflect.Descriptor instead.
 func (*FulfillmentCommandDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *FulfillmentCommandDetailReply) GetId() string {
@@ -1214,7 +1768,7 @@ type FulfillmentCommandMultiReply struct {
 
 func (x *FulfillmentCommandMultiReply) Reset() {
 	*x = FulfillmentCommandMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1226,7 +1780,7 @@ func (x *FulfillmentCommandMultiReply) String() string {
 func (*FulfillmentCommandMultiReply) ProtoMessage() {}
 
 func (x *FulfillmentCommandMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1239,7 +1793,7 @@ func (x *FulfillmentCommandMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FulfillmentCommandMultiReply.ProtoReflect.Descriptor instead.
 func (*FulfillmentCommandMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *FulfillmentCommandMultiReply) GetData() []*FulfillmentCommandDetailReply {
@@ -1267,7 +1821,7 @@ type FulfillmentCommandListReply struct {
 
 func (x *FulfillmentCommandListReply) Reset() {
 	*x = FulfillmentCommandListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1279,7 +1833,7 @@ func (x *FulfillmentCommandListReply) String() string {
 func (*FulfillmentCommandListReply) ProtoMessage() {}
 
 func (x *FulfillmentCommandListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1292,7 +1846,7 @@ func (x *FulfillmentCommandListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FulfillmentCommandListReply.ProtoReflect.Descriptor instead.
 func (*FulfillmentCommandListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *FulfillmentCommandListReply) GetData() []*FulfillmentCommandDetailReply {
@@ -1340,7 +1894,7 @@ type OneFulfillmentCommandRequest struct {
 
 func (x *OneFulfillmentCommandRequest) Reset() {
 	*x = OneFulfillmentCommandRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1352,7 +1906,7 @@ func (x *OneFulfillmentCommandRequest) String() string {
 func (*OneFulfillmentCommandRequest) ProtoMessage() {}
 
 func (x *OneFulfillmentCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1365,7 +1919,7 @@ func (x *OneFulfillmentCommandRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneFulfillmentCommandRequest.ProtoReflect.Descriptor instead.
 func (*OneFulfillmentCommandRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OneFulfillmentCommandRequest) GetId() string {
@@ -1384,7 +1938,7 @@ type MultiFulfillmentCommandRequest struct {
 
 func (x *MultiFulfillmentCommandRequest) Reset() {
 	*x = MultiFulfillmentCommandRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1396,7 +1950,7 @@ func (x *MultiFulfillmentCommandRequest) String() string {
 func (*MultiFulfillmentCommandRequest) ProtoMessage() {}
 
 func (x *MultiFulfillmentCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1409,7 +1963,7 @@ func (x *MultiFulfillmentCommandRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiFulfillmentCommandRequest.ProtoReflect.Descriptor instead.
 func (*MultiFulfillmentCommandRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MultiFulfillmentCommandRequest) GetIds() []string {
@@ -1431,7 +1985,7 @@ type InvoiceEntryDetailReply struct {
 
 func (x *InvoiceEntryDetailReply) Reset() {
 	*x = InvoiceEntryDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1443,7 +1997,7 @@ func (x *InvoiceEntryDetailReply) String() string {
 func (*InvoiceEntryDetailReply) ProtoMessage() {}
 
 func (x *InvoiceEntryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1456,7 +2010,7 @@ func (x *InvoiceEntryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvoiceEntryDetailReply.ProtoReflect.Descriptor instead.
 func (*InvoiceEntryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *InvoiceEntryDetailReply) GetId() string {
@@ -1482,7 +2036,7 @@ type InvoiceEntryMultiReply struct {
 
 func (x *InvoiceEntryMultiReply) Reset() {
 	*x = InvoiceEntryMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1494,7 +2048,7 @@ func (x *InvoiceEntryMultiReply) String() string {
 func (*InvoiceEntryMultiReply) ProtoMessage() {}
 
 func (x *InvoiceEntryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1507,7 +2061,7 @@ func (x *InvoiceEntryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvoiceEntryMultiReply.ProtoReflect.Descriptor instead.
 func (*InvoiceEntryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *InvoiceEntryMultiReply) GetData() []*InvoiceEntryDetailReply {
@@ -1535,7 +2089,7 @@ type InvoiceEntryListReply struct {
 
 func (x *InvoiceEntryListReply) Reset() {
 	*x = InvoiceEntryListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1547,7 +2101,7 @@ func (x *InvoiceEntryListReply) String() string {
 func (*InvoiceEntryListReply) ProtoMessage() {}
 
 func (x *InvoiceEntryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1560,7 +2114,7 @@ func (x *InvoiceEntryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvoiceEntryListReply.ProtoReflect.Descriptor instead.
 func (*InvoiceEntryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *InvoiceEntryListReply) GetData() []*InvoiceEntryDetailReply {
@@ -1608,7 +2162,7 @@ type OneInvoiceEntryRequest struct {
 
 func (x *OneInvoiceEntryRequest) Reset() {
 	*x = OneInvoiceEntryRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1620,7 +2174,7 @@ func (x *OneInvoiceEntryRequest) String() string {
 func (*OneInvoiceEntryRequest) ProtoMessage() {}
 
 func (x *OneInvoiceEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1633,7 +2187,7 @@ func (x *OneInvoiceEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneInvoiceEntryRequest.ProtoReflect.Descriptor instead.
 func (*OneInvoiceEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OneInvoiceEntryRequest) GetId() string {
@@ -1652,7 +2206,7 @@ type MultiInvoiceEntryRequest struct {
 
 func (x *MultiInvoiceEntryRequest) Reset() {
 	*x = MultiInvoiceEntryRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1664,7 +2218,7 @@ func (x *MultiInvoiceEntryRequest) String() string {
 func (*MultiInvoiceEntryRequest) ProtoMessage() {}
 
 func (x *MultiInvoiceEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1677,7 +2231,7 @@ func (x *MultiInvoiceEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiInvoiceEntryRequest.ProtoReflect.Descriptor instead.
 func (*MultiInvoiceEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiInvoiceEntryRequest) GetIds() []string {
@@ -1701,7 +2255,7 @@ type IssueDetailReply struct {
 
 func (x *IssueDetailReply) Reset() {
 	*x = IssueDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1713,7 +2267,7 @@ func (x *IssueDetailReply) String() string {
 func (*IssueDetailReply) ProtoMessage() {}
 
 func (x *IssueDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1726,7 +2280,7 @@ func (x *IssueDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueDetailReply.ProtoReflect.Descriptor instead.
 func (*IssueDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *IssueDetailReply) GetId() string {
@@ -1759,7 +2313,7 @@ type IssueMultiReply struct {
 
 func (x *IssueMultiReply) Reset() {
 	*x = IssueMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1771,7 +2325,7 @@ func (x *IssueMultiReply) String() string {
 func (*IssueMultiReply) ProtoMessage() {}
 
 func (x *IssueMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1784,7 +2338,7 @@ func (x *IssueMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueMultiReply.ProtoReflect.Descriptor instead.
 func (*IssueMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *IssueMultiReply) GetData() []*IssueDetailReply {
@@ -1812,7 +2366,7 @@ type IssueListReply struct {
 
 func (x *IssueListReply) Reset() {
 	*x = IssueListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1824,7 +2378,7 @@ func (x *IssueListReply) String() string {
 func (*IssueListReply) ProtoMessage() {}
 
 func (x *IssueListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1837,7 +2391,7 @@ func (x *IssueListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueListReply.ProtoReflect.Descriptor instead.
 func (*IssueListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *IssueListReply) GetData() []*IssueDetailReply {
@@ -1885,7 +2439,7 @@ type OneIssueRequest struct {
 
 func (x *OneIssueRequest) Reset() {
 	*x = OneIssueRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1897,7 +2451,7 @@ func (x *OneIssueRequest) String() string {
 func (*OneIssueRequest) ProtoMessage() {}
 
 func (x *OneIssueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1910,7 +2464,7 @@ func (x *OneIssueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneIssueRequest.ProtoReflect.Descriptor instead.
 func (*OneIssueRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OneIssueRequest) GetId() string {
@@ -1929,7 +2483,7 @@ type MultiIssueRequest struct {
 
 func (x *MultiIssueRequest) Reset() {
 	*x = MultiIssueRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1941,7 +2495,7 @@ func (x *MultiIssueRequest) String() string {
 func (*MultiIssueRequest) ProtoMessage() {}
 
 func (x *MultiIssueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1954,7 +2508,7 @@ func (x *MultiIssueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiIssueRequest.ProtoReflect.Descriptor instead.
 func (*MultiIssueRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MultiIssueRequest) GetIds() []string {
@@ -1978,7 +2532,7 @@ type MemberGuardDetailReply struct {
 
 func (x *MemberGuardDetailReply) Reset() {
 	*x = MemberGuardDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1990,7 +2544,7 @@ func (x *MemberGuardDetailReply) String() string {
 func (*MemberGuardDetailReply) ProtoMessage() {}
 
 func (x *MemberGuardDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2003,7 +2557,7 @@ func (x *MemberGuardDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberGuardDetailReply.ProtoReflect.Descriptor instead.
 func (*MemberGuardDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *MemberGuardDetailReply) GetId() string {
@@ -2036,7 +2590,7 @@ type MemberGuardMultiReply struct {
 
 func (x *MemberGuardMultiReply) Reset() {
 	*x = MemberGuardMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2048,7 +2602,7 @@ func (x *MemberGuardMultiReply) String() string {
 func (*MemberGuardMultiReply) ProtoMessage() {}
 
 func (x *MemberGuardMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2061,7 +2615,7 @@ func (x *MemberGuardMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberGuardMultiReply.ProtoReflect.Descriptor instead.
 func (*MemberGuardMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MemberGuardMultiReply) GetData() []*MemberGuardDetailReply {
@@ -2089,7 +2643,7 @@ type MemberGuardListReply struct {
 
 func (x *MemberGuardListReply) Reset() {
 	*x = MemberGuardListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2101,7 +2655,7 @@ func (x *MemberGuardListReply) String() string {
 func (*MemberGuardListReply) ProtoMessage() {}
 
 func (x *MemberGuardListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2114,7 +2668,7 @@ func (x *MemberGuardListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberGuardListReply.ProtoReflect.Descriptor instead.
 func (*MemberGuardListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *MemberGuardListReply) GetData() []*MemberGuardDetailReply {
@@ -2162,7 +2716,7 @@ type OneMemberGuardRequest struct {
 
 func (x *OneMemberGuardRequest) Reset() {
 	*x = OneMemberGuardRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2174,7 +2728,7 @@ func (x *OneMemberGuardRequest) String() string {
 func (*OneMemberGuardRequest) ProtoMessage() {}
 
 func (x *OneMemberGuardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2187,7 +2741,7 @@ func (x *OneMemberGuardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMemberGuardRequest.ProtoReflect.Descriptor instead.
 func (*OneMemberGuardRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *OneMemberGuardRequest) GetId() string {
@@ -2206,7 +2760,7 @@ type MultiMemberGuardRequest struct {
 
 func (x *MultiMemberGuardRequest) Reset() {
 	*x = MultiMemberGuardRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2218,7 +2772,7 @@ func (x *MultiMemberGuardRequest) String() string {
 func (*MultiMemberGuardRequest) ProtoMessage() {}
 
 func (x *MultiMemberGuardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2231,7 +2785,7 @@ func (x *MultiMemberGuardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMemberGuardRequest.ProtoReflect.Descriptor instead.
 func (*MultiMemberGuardRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *MultiMemberGuardRequest) GetIds() []string {
@@ -2255,7 +2809,7 @@ type OrderLineDetailReply struct {
 
 func (x *OrderLineDetailReply) Reset() {
 	*x = OrderLineDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2267,7 +2821,7 @@ func (x *OrderLineDetailReply) String() string {
 func (*OrderLineDetailReply) ProtoMessage() {}
 
 func (x *OrderLineDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2280,7 +2834,7 @@ func (x *OrderLineDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderLineDetailReply.ProtoReflect.Descriptor instead.
 func (*OrderLineDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *OrderLineDetailReply) GetId() string {
@@ -2313,7 +2867,7 @@ type OrderLineMultiReply struct {
 
 func (x *OrderLineMultiReply) Reset() {
 	*x = OrderLineMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2325,7 +2879,7 @@ func (x *OrderLineMultiReply) String() string {
 func (*OrderLineMultiReply) ProtoMessage() {}
 
 func (x *OrderLineMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2338,7 +2892,7 @@ func (x *OrderLineMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderLineMultiReply.ProtoReflect.Descriptor instead.
 func (*OrderLineMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *OrderLineMultiReply) GetData() []*OrderLineDetailReply {
@@ -2366,7 +2920,7 @@ type OrderLineListReply struct {
 
 func (x *OrderLineListReply) Reset() {
 	*x = OrderLineListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2378,7 +2932,7 @@ func (x *OrderLineListReply) String() string {
 func (*OrderLineListReply) ProtoMessage() {}
 
 func (x *OrderLineListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2391,7 +2945,7 @@ func (x *OrderLineListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderLineListReply.ProtoReflect.Descriptor instead.
 func (*OrderLineListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *OrderLineListReply) GetData() []*OrderLineDetailReply {
@@ -2439,7 +2993,7 @@ type OneOrderLineRequest struct {
 
 func (x *OneOrderLineRequest) Reset() {
 	*x = OneOrderLineRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2451,7 +3005,7 @@ func (x *OneOrderLineRequest) String() string {
 func (*OneOrderLineRequest) ProtoMessage() {}
 
 func (x *OneOrderLineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2464,7 +3018,7 @@ func (x *OneOrderLineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneOrderLineRequest.ProtoReflect.Descriptor instead.
 func (*OneOrderLineRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *OneOrderLineRequest) GetId() string {
@@ -2483,7 +3037,7 @@ type MultiOrderLineRequest struct {
 
 func (x *MultiOrderLineRequest) Reset() {
 	*x = MultiOrderLineRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2495,7 +3049,7 @@ func (x *MultiOrderLineRequest) String() string {
 func (*MultiOrderLineRequest) ProtoMessage() {}
 
 func (x *MultiOrderLineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2508,7 +3062,7 @@ func (x *MultiOrderLineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiOrderLineRequest.ProtoReflect.Descriptor instead.
 func (*MultiOrderLineRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MultiOrderLineRequest) GetIds() []string {
@@ -2538,7 +3092,7 @@ type PaymentAttemptDetailReply struct {
 
 func (x *PaymentAttemptDetailReply) Reset() {
 	*x = PaymentAttemptDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2550,7 +3104,7 @@ func (x *PaymentAttemptDetailReply) String() string {
 func (*PaymentAttemptDetailReply) ProtoMessage() {}
 
 func (x *PaymentAttemptDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2563,7 +3117,7 @@ func (x *PaymentAttemptDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentAttemptDetailReply.ProtoReflect.Descriptor instead.
 func (*PaymentAttemptDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *PaymentAttemptDetailReply) GetId() string {
@@ -2617,7 +3171,7 @@ type PaymentAttemptMultiReply struct {
 
 func (x *PaymentAttemptMultiReply) Reset() {
 	*x = PaymentAttemptMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2629,7 +3183,7 @@ func (x *PaymentAttemptMultiReply) String() string {
 func (*PaymentAttemptMultiReply) ProtoMessage() {}
 
 func (x *PaymentAttemptMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2642,7 +3196,7 @@ func (x *PaymentAttemptMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentAttemptMultiReply.ProtoReflect.Descriptor instead.
 func (*PaymentAttemptMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *PaymentAttemptMultiReply) GetData() []*PaymentAttemptDetailReply {
@@ -2670,7 +3224,7 @@ type PaymentAttemptListReply struct {
 
 func (x *PaymentAttemptListReply) Reset() {
 	*x = PaymentAttemptListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2682,7 +3236,7 @@ func (x *PaymentAttemptListReply) String() string {
 func (*PaymentAttemptListReply) ProtoMessage() {}
 
 func (x *PaymentAttemptListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2695,7 +3249,7 @@ func (x *PaymentAttemptListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentAttemptListReply.ProtoReflect.Descriptor instead.
 func (*PaymentAttemptListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *PaymentAttemptListReply) GetData() []*PaymentAttemptDetailReply {
@@ -2743,7 +3297,7 @@ type OnePaymentAttemptRequest struct {
 
 func (x *OnePaymentAttemptRequest) Reset() {
 	*x = OnePaymentAttemptRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2755,7 +3309,7 @@ func (x *OnePaymentAttemptRequest) String() string {
 func (*OnePaymentAttemptRequest) ProtoMessage() {}
 
 func (x *OnePaymentAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2768,7 +3322,7 @@ func (x *OnePaymentAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePaymentAttemptRequest.ProtoReflect.Descriptor instead.
 func (*OnePaymentAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *OnePaymentAttemptRequest) GetId() string {
@@ -2787,7 +3341,7 @@ type MultiPaymentAttemptRequest struct {
 
 func (x *MultiPaymentAttemptRequest) Reset() {
 	*x = MultiPaymentAttemptRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2799,7 +3353,7 @@ func (x *MultiPaymentAttemptRequest) String() string {
 func (*MultiPaymentAttemptRequest) ProtoMessage() {}
 
 func (x *MultiPaymentAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2812,7 +3366,7 @@ func (x *MultiPaymentAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPaymentAttemptRequest.ProtoReflect.Descriptor instead.
 func (*MultiPaymentAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MultiPaymentAttemptRequest) GetIds() []string {
@@ -2842,7 +3396,7 @@ type QuoteDetailReply struct {
 
 func (x *QuoteDetailReply) Reset() {
 	*x = QuoteDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2854,7 +3408,7 @@ func (x *QuoteDetailReply) String() string {
 func (*QuoteDetailReply) ProtoMessage() {}
 
 func (x *QuoteDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2867,7 +3421,7 @@ func (x *QuoteDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteDetailReply.ProtoReflect.Descriptor instead.
 func (*QuoteDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *QuoteDetailReply) GetId() string {
@@ -2921,7 +3475,7 @@ type QuoteMultiReply struct {
 
 func (x *QuoteMultiReply) Reset() {
 	*x = QuoteMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2933,7 +3487,7 @@ func (x *QuoteMultiReply) String() string {
 func (*QuoteMultiReply) ProtoMessage() {}
 
 func (x *QuoteMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2946,7 +3500,7 @@ func (x *QuoteMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteMultiReply.ProtoReflect.Descriptor instead.
 func (*QuoteMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *QuoteMultiReply) GetData() []*QuoteDetailReply {
@@ -2974,7 +3528,7 @@ type QuoteListReply struct {
 
 func (x *QuoteListReply) Reset() {
 	*x = QuoteListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2986,7 +3540,7 @@ func (x *QuoteListReply) String() string {
 func (*QuoteListReply) ProtoMessage() {}
 
 func (x *QuoteListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2999,7 +3553,7 @@ func (x *QuoteListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteListReply.ProtoReflect.Descriptor instead.
 func (*QuoteListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *QuoteListReply) GetData() []*QuoteDetailReply {
@@ -3047,7 +3601,7 @@ type OneQuoteRequest struct {
 
 func (x *OneQuoteRequest) Reset() {
 	*x = OneQuoteRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3059,7 +3613,7 @@ func (x *OneQuoteRequest) String() string {
 func (*OneQuoteRequest) ProtoMessage() {}
 
 func (x *OneQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3072,7 +3626,7 @@ func (x *OneQuoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneQuoteRequest.ProtoReflect.Descriptor instead.
 func (*OneQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *OneQuoteRequest) GetId() string {
@@ -3091,7 +3645,7 @@ type MultiQuoteRequest struct {
 
 func (x *MultiQuoteRequest) Reset() {
 	*x = MultiQuoteRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3103,7 +3657,7 @@ func (x *MultiQuoteRequest) String() string {
 func (*MultiQuoteRequest) ProtoMessage() {}
 
 func (x *MultiQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3116,7 +3670,7 @@ func (x *MultiQuoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiQuoteRequest.ProtoReflect.Descriptor instead.
 func (*MultiQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MultiQuoteRequest) GetIds() []string {
@@ -3138,7 +3692,7 @@ type QuoteLineDetailReply struct {
 
 func (x *QuoteLineDetailReply) Reset() {
 	*x = QuoteLineDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3150,7 +3704,7 @@ func (x *QuoteLineDetailReply) String() string {
 func (*QuoteLineDetailReply) ProtoMessage() {}
 
 func (x *QuoteLineDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3163,7 +3717,7 @@ func (x *QuoteLineDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteLineDetailReply.ProtoReflect.Descriptor instead.
 func (*QuoteLineDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *QuoteLineDetailReply) GetId() string {
@@ -3189,7 +3743,7 @@ type QuoteLineMultiReply struct {
 
 func (x *QuoteLineMultiReply) Reset() {
 	*x = QuoteLineMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3201,7 +3755,7 @@ func (x *QuoteLineMultiReply) String() string {
 func (*QuoteLineMultiReply) ProtoMessage() {}
 
 func (x *QuoteLineMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3214,7 +3768,7 @@ func (x *QuoteLineMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteLineMultiReply.ProtoReflect.Descriptor instead.
 func (*QuoteLineMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *QuoteLineMultiReply) GetData() []*QuoteLineDetailReply {
@@ -3242,7 +3796,7 @@ type QuoteLineListReply struct {
 
 func (x *QuoteLineListReply) Reset() {
 	*x = QuoteLineListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3254,7 +3808,7 @@ func (x *QuoteLineListReply) String() string {
 func (*QuoteLineListReply) ProtoMessage() {}
 
 func (x *QuoteLineListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3267,7 +3821,7 @@ func (x *QuoteLineListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteLineListReply.ProtoReflect.Descriptor instead.
 func (*QuoteLineListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *QuoteLineListReply) GetData() []*QuoteLineDetailReply {
@@ -3315,7 +3869,7 @@ type OneQuoteLineRequest struct {
 
 func (x *OneQuoteLineRequest) Reset() {
 	*x = OneQuoteLineRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3327,7 +3881,7 @@ func (x *OneQuoteLineRequest) String() string {
 func (*OneQuoteLineRequest) ProtoMessage() {}
 
 func (x *OneQuoteLineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3340,7 +3894,7 @@ func (x *OneQuoteLineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneQuoteLineRequest.ProtoReflect.Descriptor instead.
 func (*OneQuoteLineRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *OneQuoteLineRequest) GetId() string {
@@ -3359,7 +3913,7 @@ type MultiQuoteLineRequest struct {
 
 func (x *MultiQuoteLineRequest) Reset() {
 	*x = MultiQuoteLineRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3371,7 +3925,7 @@ func (x *MultiQuoteLineRequest) String() string {
 func (*MultiQuoteLineRequest) ProtoMessage() {}
 
 func (x *MultiQuoteLineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3384,7 +3938,7 @@ func (x *MultiQuoteLineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiQuoteLineRequest.ProtoReflect.Descriptor instead.
 func (*MultiQuoteLineRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *MultiQuoteLineRequest) GetIds() []string {
@@ -3408,7 +3962,7 @@ type RefundAttemptDetailReply struct {
 
 func (x *RefundAttemptDetailReply) Reset() {
 	*x = RefundAttemptDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3420,7 +3974,7 @@ func (x *RefundAttemptDetailReply) String() string {
 func (*RefundAttemptDetailReply) ProtoMessage() {}
 
 func (x *RefundAttemptDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3433,7 +3987,7 @@ func (x *RefundAttemptDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundAttemptDetailReply.ProtoReflect.Descriptor instead.
 func (*RefundAttemptDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *RefundAttemptDetailReply) GetId() string {
@@ -3466,7 +4020,7 @@ type RefundAttemptMultiReply struct {
 
 func (x *RefundAttemptMultiReply) Reset() {
 	*x = RefundAttemptMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3478,7 +4032,7 @@ func (x *RefundAttemptMultiReply) String() string {
 func (*RefundAttemptMultiReply) ProtoMessage() {}
 
 func (x *RefundAttemptMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3491,7 +4045,7 @@ func (x *RefundAttemptMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundAttemptMultiReply.ProtoReflect.Descriptor instead.
 func (*RefundAttemptMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *RefundAttemptMultiReply) GetData() []*RefundAttemptDetailReply {
@@ -3519,7 +4073,7 @@ type RefundAttemptListReply struct {
 
 func (x *RefundAttemptListReply) Reset() {
 	*x = RefundAttemptListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3531,7 +4085,7 @@ func (x *RefundAttemptListReply) String() string {
 func (*RefundAttemptListReply) ProtoMessage() {}
 
 func (x *RefundAttemptListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3544,7 +4098,7 @@ func (x *RefundAttemptListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundAttemptListReply.ProtoReflect.Descriptor instead.
 func (*RefundAttemptListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *RefundAttemptListReply) GetData() []*RefundAttemptDetailReply {
@@ -3592,7 +4146,7 @@ type OneRefundAttemptRequest struct {
 
 func (x *OneRefundAttemptRequest) Reset() {
 	*x = OneRefundAttemptRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3604,7 +4158,7 @@ func (x *OneRefundAttemptRequest) String() string {
 func (*OneRefundAttemptRequest) ProtoMessage() {}
 
 func (x *OneRefundAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3617,7 +4171,7 @@ func (x *OneRefundAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRefundAttemptRequest.ProtoReflect.Descriptor instead.
 func (*OneRefundAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *OneRefundAttemptRequest) GetId() string {
@@ -3636,7 +4190,7 @@ type MultiRefundAttemptRequest struct {
 
 func (x *MultiRefundAttemptRequest) Reset() {
 	*x = MultiRefundAttemptRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3648,7 +4202,7 @@ func (x *MultiRefundAttemptRequest) String() string {
 func (*MultiRefundAttemptRequest) ProtoMessage() {}
 
 func (x *MultiRefundAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3661,7 +4215,7 @@ func (x *MultiRefundAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRefundAttemptRequest.ProtoReflect.Descriptor instead.
 func (*MultiRefundAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *MultiRefundAttemptRequest) GetIds() []string {
@@ -3685,7 +4239,7 @@ type ReturnPositionDetailReply struct {
 
 func (x *ReturnPositionDetailReply) Reset() {
 	*x = ReturnPositionDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3697,7 +4251,7 @@ func (x *ReturnPositionDetailReply) String() string {
 func (*ReturnPositionDetailReply) ProtoMessage() {}
 
 func (x *ReturnPositionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3710,7 +4264,7 @@ func (x *ReturnPositionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnPositionDetailReply.ProtoReflect.Descriptor instead.
 func (*ReturnPositionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ReturnPositionDetailReply) GetId() string {
@@ -3743,7 +4297,7 @@ type ReturnPositionMultiReply struct {
 
 func (x *ReturnPositionMultiReply) Reset() {
 	*x = ReturnPositionMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3755,7 +4309,7 @@ func (x *ReturnPositionMultiReply) String() string {
 func (*ReturnPositionMultiReply) ProtoMessage() {}
 
 func (x *ReturnPositionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3768,7 +4322,7 @@ func (x *ReturnPositionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnPositionMultiReply.ProtoReflect.Descriptor instead.
 func (*ReturnPositionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ReturnPositionMultiReply) GetData() []*ReturnPositionDetailReply {
@@ -3796,7 +4350,7 @@ type ReturnPositionListReply struct {
 
 func (x *ReturnPositionListReply) Reset() {
 	*x = ReturnPositionListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3808,7 +4362,7 @@ func (x *ReturnPositionListReply) String() string {
 func (*ReturnPositionListReply) ProtoMessage() {}
 
 func (x *ReturnPositionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3821,7 +4375,7 @@ func (x *ReturnPositionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnPositionListReply.ProtoReflect.Descriptor instead.
 func (*ReturnPositionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ReturnPositionListReply) GetData() []*ReturnPositionDetailReply {
@@ -3869,7 +4423,7 @@ type OneReturnPositionRequest struct {
 
 func (x *OneReturnPositionRequest) Reset() {
 	*x = OneReturnPositionRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3881,7 +4435,7 @@ func (x *OneReturnPositionRequest) String() string {
 func (*OneReturnPositionRequest) ProtoMessage() {}
 
 func (x *OneReturnPositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3894,7 +4448,7 @@ func (x *OneReturnPositionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneReturnPositionRequest.ProtoReflect.Descriptor instead.
 func (*OneReturnPositionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *OneReturnPositionRequest) GetId() string {
@@ -3913,7 +4467,7 @@ type MultiReturnPositionRequest struct {
 
 func (x *MultiReturnPositionRequest) Reset() {
 	*x = MultiReturnPositionRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3925,7 +4479,7 @@ func (x *MultiReturnPositionRequest) String() string {
 func (*MultiReturnPositionRequest) ProtoMessage() {}
 
 func (x *MultiReturnPositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3938,7 +4492,7 @@ func (x *MultiReturnPositionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiReturnPositionRequest.ProtoReflect.Descriptor instead.
 func (*MultiReturnPositionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *MultiReturnPositionRequest) GetIds() []string {
@@ -3968,7 +4522,7 @@ type SellerOrderDetailReply struct {
 
 func (x *SellerOrderDetailReply) Reset() {
 	*x = SellerOrderDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3980,7 +4534,7 @@ func (x *SellerOrderDetailReply) String() string {
 func (*SellerOrderDetailReply) ProtoMessage() {}
 
 func (x *SellerOrderDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3993,7 +4547,7 @@ func (x *SellerOrderDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerOrderDetailReply.ProtoReflect.Descriptor instead.
 func (*SellerOrderDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *SellerOrderDetailReply) GetId() string {
@@ -4047,7 +4601,7 @@ type SellerOrderMultiReply struct {
 
 func (x *SellerOrderMultiReply) Reset() {
 	*x = SellerOrderMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4059,7 +4613,7 @@ func (x *SellerOrderMultiReply) String() string {
 func (*SellerOrderMultiReply) ProtoMessage() {}
 
 func (x *SellerOrderMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4072,7 +4626,7 @@ func (x *SellerOrderMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerOrderMultiReply.ProtoReflect.Descriptor instead.
 func (*SellerOrderMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *SellerOrderMultiReply) GetData() []*SellerOrderDetailReply {
@@ -4100,7 +4654,7 @@ type SellerOrderListReply struct {
 
 func (x *SellerOrderListReply) Reset() {
 	*x = SellerOrderListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4112,7 +4666,7 @@ func (x *SellerOrderListReply) String() string {
 func (*SellerOrderListReply) ProtoMessage() {}
 
 func (x *SellerOrderListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4125,7 +4679,7 @@ func (x *SellerOrderListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerOrderListReply.ProtoReflect.Descriptor instead.
 func (*SellerOrderListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *SellerOrderListReply) GetData() []*SellerOrderDetailReply {
@@ -4173,7 +4727,7 @@ type OneSellerOrderRequest struct {
 
 func (x *OneSellerOrderRequest) Reset() {
 	*x = OneSellerOrderRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4185,7 +4739,7 @@ func (x *OneSellerOrderRequest) String() string {
 func (*OneSellerOrderRequest) ProtoMessage() {}
 
 func (x *OneSellerOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4198,7 +4752,7 @@ func (x *OneSellerOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSellerOrderRequest.ProtoReflect.Descriptor instead.
 func (*OneSellerOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *OneSellerOrderRequest) GetId() string {
@@ -4217,7 +4771,7 @@ type MultiSellerOrderRequest struct {
 
 func (x *MultiSellerOrderRequest) Reset() {
 	*x = MultiSellerOrderRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4229,7 +4783,7 @@ func (x *MultiSellerOrderRequest) String() string {
 func (*MultiSellerOrderRequest) ProtoMessage() {}
 
 func (x *MultiSellerOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4242,7 +4796,7 @@ func (x *MultiSellerOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSellerOrderRequest.ProtoReflect.Descriptor instead.
 func (*MultiSellerOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *MultiSellerOrderRequest) GetIds() []string {
@@ -4266,7 +4820,7 @@ type ShopGateDetailReply struct {
 
 func (x *ShopGateDetailReply) Reset() {
 	*x = ShopGateDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4278,7 +4832,7 @@ func (x *ShopGateDetailReply) String() string {
 func (*ShopGateDetailReply) ProtoMessage() {}
 
 func (x *ShopGateDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4291,7 +4845,7 @@ func (x *ShopGateDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGateDetailReply.ProtoReflect.Descriptor instead.
 func (*ShopGateDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ShopGateDetailReply) GetId() string {
@@ -4324,7 +4878,7 @@ type ShopGateMultiReply struct {
 
 func (x *ShopGateMultiReply) Reset() {
 	*x = ShopGateMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4336,7 +4890,7 @@ func (x *ShopGateMultiReply) String() string {
 func (*ShopGateMultiReply) ProtoMessage() {}
 
 func (x *ShopGateMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4349,7 +4903,7 @@ func (x *ShopGateMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGateMultiReply.ProtoReflect.Descriptor instead.
 func (*ShopGateMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ShopGateMultiReply) GetData() []*ShopGateDetailReply {
@@ -4377,7 +4931,7 @@ type ShopGateListReply struct {
 
 func (x *ShopGateListReply) Reset() {
 	*x = ShopGateListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4389,7 +4943,7 @@ func (x *ShopGateListReply) String() string {
 func (*ShopGateListReply) ProtoMessage() {}
 
 func (x *ShopGateListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4402,7 +4956,7 @@ func (x *ShopGateListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopGateListReply.ProtoReflect.Descriptor instead.
 func (*ShopGateListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ShopGateListReply) GetData() []*ShopGateDetailReply {
@@ -4450,7 +5004,7 @@ type OneShopGateRequest struct {
 
 func (x *OneShopGateRequest) Reset() {
 	*x = OneShopGateRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[78]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4462,7 +5016,7 @@ func (x *OneShopGateRequest) String() string {
 func (*OneShopGateRequest) ProtoMessage() {}
 
 func (x *OneShopGateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[78]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4475,7 +5029,7 @@ func (x *OneShopGateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneShopGateRequest.ProtoReflect.Descriptor instead.
 func (*OneShopGateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *OneShopGateRequest) GetId() string {
@@ -4494,7 +5048,7 @@ type MultiShopGateRequest struct {
 
 func (x *MultiShopGateRequest) Reset() {
 	*x = MultiShopGateRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[79]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4506,7 +5060,7 @@ func (x *MultiShopGateRequest) String() string {
 func (*MultiShopGateRequest) ProtoMessage() {}
 
 func (x *MultiShopGateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[79]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4519,7 +5073,7 @@ func (x *MultiShopGateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiShopGateRequest.ProtoReflect.Descriptor instead.
 func (*MultiShopGateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *MultiShopGateRequest) GetIds() []string {
@@ -4543,7 +5097,7 @@ type TradeSequenceDetailReply struct {
 
 func (x *TradeSequenceDetailReply) Reset() {
 	*x = TradeSequenceDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[80]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4555,7 +5109,7 @@ func (x *TradeSequenceDetailReply) String() string {
 func (*TradeSequenceDetailReply) ProtoMessage() {}
 
 func (x *TradeSequenceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[80]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4568,7 +5122,7 @@ func (x *TradeSequenceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeSequenceDetailReply.ProtoReflect.Descriptor instead.
 func (*TradeSequenceDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *TradeSequenceDetailReply) GetId() string {
@@ -4601,7 +5155,7 @@ type TradeSequenceMultiReply struct {
 
 func (x *TradeSequenceMultiReply) Reset() {
 	*x = TradeSequenceMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[81]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4613,7 +5167,7 @@ func (x *TradeSequenceMultiReply) String() string {
 func (*TradeSequenceMultiReply) ProtoMessage() {}
 
 func (x *TradeSequenceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[81]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4626,7 +5180,7 @@ func (x *TradeSequenceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeSequenceMultiReply.ProtoReflect.Descriptor instead.
 func (*TradeSequenceMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *TradeSequenceMultiReply) GetData() []*TradeSequenceDetailReply {
@@ -4654,7 +5208,7 @@ type TradeSequenceListReply struct {
 
 func (x *TradeSequenceListReply) Reset() {
 	*x = TradeSequenceListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[82]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4666,7 +5220,7 @@ func (x *TradeSequenceListReply) String() string {
 func (*TradeSequenceListReply) ProtoMessage() {}
 
 func (x *TradeSequenceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[82]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4679,7 +5233,7 @@ func (x *TradeSequenceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeSequenceListReply.ProtoReflect.Descriptor instead.
 func (*TradeSequenceListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *TradeSequenceListReply) GetData() []*TradeSequenceDetailReply {
@@ -4727,7 +5281,7 @@ type OneTradeSequenceRequest struct {
 
 func (x *OneTradeSequenceRequest) Reset() {
 	*x = OneTradeSequenceRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[83]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4739,7 +5293,7 @@ func (x *OneTradeSequenceRequest) String() string {
 func (*OneTradeSequenceRequest) ProtoMessage() {}
 
 func (x *OneTradeSequenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[83]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4752,7 +5306,7 @@ func (x *OneTradeSequenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTradeSequenceRequest.ProtoReflect.Descriptor instead.
 func (*OneTradeSequenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *OneTradeSequenceRequest) GetId() string {
@@ -4771,7 +5325,7 @@ type MultiTradeSequenceRequest struct {
 
 func (x *MultiTradeSequenceRequest) Reset() {
 	*x = MultiTradeSequenceRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[84]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4783,7 +5337,7 @@ func (x *MultiTradeSequenceRequest) String() string {
 func (*MultiTradeSequenceRequest) ProtoMessage() {}
 
 func (x *MultiTradeSequenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[84]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4796,7 +5350,7 @@ func (x *MultiTradeSequenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTradeSequenceRequest.ProtoReflect.Descriptor instead.
 func (*MultiTradeSequenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *MultiTradeSequenceRequest) GetIds() []string {
@@ -4820,7 +5374,7 @@ type WorkItemDetailReply struct {
 
 func (x *WorkItemDetailReply) Reset() {
 	*x = WorkItemDetailReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[85]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4832,7 +5386,7 @@ func (x *WorkItemDetailReply) String() string {
 func (*WorkItemDetailReply) ProtoMessage() {}
 
 func (x *WorkItemDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[85]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4845,7 +5399,7 @@ func (x *WorkItemDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemDetailReply.ProtoReflect.Descriptor instead.
 func (*WorkItemDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *WorkItemDetailReply) GetId() string {
@@ -4878,7 +5432,7 @@ type WorkItemMultiReply struct {
 
 func (x *WorkItemMultiReply) Reset() {
 	*x = WorkItemMultiReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[86]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4890,7 +5444,7 @@ func (x *WorkItemMultiReply) String() string {
 func (*WorkItemMultiReply) ProtoMessage() {}
 
 func (x *WorkItemMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[86]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4903,7 +5457,7 @@ func (x *WorkItemMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemMultiReply.ProtoReflect.Descriptor instead.
 func (*WorkItemMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *WorkItemMultiReply) GetData() []*WorkItemDetailReply {
@@ -4931,7 +5485,7 @@ type WorkItemListReply struct {
 
 func (x *WorkItemListReply) Reset() {
 	*x = WorkItemListReply{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[87]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4943,7 +5497,7 @@ func (x *WorkItemListReply) String() string {
 func (*WorkItemListReply) ProtoMessage() {}
 
 func (x *WorkItemListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[87]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4956,7 +5510,7 @@ func (x *WorkItemListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemListReply.ProtoReflect.Descriptor instead.
 func (*WorkItemListReply) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *WorkItemListReply) GetData() []*WorkItemDetailReply {
@@ -5004,7 +5558,7 @@ type OneWorkItemRequest struct {
 
 func (x *OneWorkItemRequest) Reset() {
 	*x = OneWorkItemRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[88]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5016,7 +5570,7 @@ func (x *OneWorkItemRequest) String() string {
 func (*OneWorkItemRequest) ProtoMessage() {}
 
 func (x *OneWorkItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[88]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5029,7 +5583,7 @@ func (x *OneWorkItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkItemRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *OneWorkItemRequest) GetId() string {
@@ -5048,7 +5602,7 @@ type MultiWorkItemRequest struct {
 
 func (x *MultiWorkItemRequest) Reset() {
 	*x = MultiWorkItemRequest{}
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[89]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5060,7 +5614,7 @@ func (x *MultiWorkItemRequest) String() string {
 func (*MultiWorkItemRequest) ProtoMessage() {}
 
 func (x *MultiWorkItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[89]
+	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5073,7 +5627,7 @@ func (x *MultiWorkItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWorkItemRequest.ProtoReflect.Descriptor instead.
 func (*MultiWorkItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *MultiWorkItemRequest) GetIds() []string {
@@ -5172,6 +5726,50 @@ const file_shared_trade_v1_auto_message_proto_rawDesc = "" +
 	"\x18OneCommandReceiptRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"n\n" +
+	"\x1aFinanceSequenceDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"]\n" +
+	"\x19FinanceSequenceMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.trade.FinanceSequenceDetailReplyR\x04data\"\xc2\x01\n" +
+	"\x18FinanceSequenceListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.trade.FinanceSequenceDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"4\n" +
+	"\x19OneFinanceSequenceRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\x1bMultiFinanceSequenceRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"l\n" +
+	"\x18FinancialFactDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"Y\n" +
+	"\x17FinancialFactMultiReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.trade.FinancialFactDetailReplyR\x04data\"\xbe\x01\n" +
+	"\x16FinancialFactListReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.trade.FinancialFactDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OneFinancialFactRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiFinancialFactRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"q\n" +
 	"\x1dFulfillmentCommandDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -5498,7 +6096,7 @@ func file_shared_trade_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 90)
+var file_shared_trade_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 100)
 var file_shared_trade_v1_auto_message_proto_goTypes = []any{
 	(*AfterSaleDetailReply)(nil),           // 0: api.shared.trade.AfterSaleDetailReply
 	(*AfterSaleMultiReply)(nil),            // 1: api.shared.trade.AfterSaleMultiReply
@@ -5520,76 +6118,86 @@ var file_shared_trade_v1_auto_message_proto_goTypes = []any{
 	(*CommandReceiptListReply)(nil),        // 17: api.shared.trade.CommandReceiptListReply
 	(*OneCommandReceiptRequest)(nil),       // 18: api.shared.trade.OneCommandReceiptRequest
 	(*MultiCommandReceiptRequest)(nil),     // 19: api.shared.trade.MultiCommandReceiptRequest
-	(*FulfillmentCommandDetailReply)(nil),  // 20: api.shared.trade.FulfillmentCommandDetailReply
-	(*FulfillmentCommandMultiReply)(nil),   // 21: api.shared.trade.FulfillmentCommandMultiReply
-	(*FulfillmentCommandListReply)(nil),    // 22: api.shared.trade.FulfillmentCommandListReply
-	(*OneFulfillmentCommandRequest)(nil),   // 23: api.shared.trade.OneFulfillmentCommandRequest
-	(*MultiFulfillmentCommandRequest)(nil), // 24: api.shared.trade.MultiFulfillmentCommandRequest
-	(*InvoiceEntryDetailReply)(nil),        // 25: api.shared.trade.InvoiceEntryDetailReply
-	(*InvoiceEntryMultiReply)(nil),         // 26: api.shared.trade.InvoiceEntryMultiReply
-	(*InvoiceEntryListReply)(nil),          // 27: api.shared.trade.InvoiceEntryListReply
-	(*OneInvoiceEntryRequest)(nil),         // 28: api.shared.trade.OneInvoiceEntryRequest
-	(*MultiInvoiceEntryRequest)(nil),       // 29: api.shared.trade.MultiInvoiceEntryRequest
-	(*IssueDetailReply)(nil),               // 30: api.shared.trade.IssueDetailReply
-	(*IssueMultiReply)(nil),                // 31: api.shared.trade.IssueMultiReply
-	(*IssueListReply)(nil),                 // 32: api.shared.trade.IssueListReply
-	(*OneIssueRequest)(nil),                // 33: api.shared.trade.OneIssueRequest
-	(*MultiIssueRequest)(nil),              // 34: api.shared.trade.MultiIssueRequest
-	(*MemberGuardDetailReply)(nil),         // 35: api.shared.trade.MemberGuardDetailReply
-	(*MemberGuardMultiReply)(nil),          // 36: api.shared.trade.MemberGuardMultiReply
-	(*MemberGuardListReply)(nil),           // 37: api.shared.trade.MemberGuardListReply
-	(*OneMemberGuardRequest)(nil),          // 38: api.shared.trade.OneMemberGuardRequest
-	(*MultiMemberGuardRequest)(nil),        // 39: api.shared.trade.MultiMemberGuardRequest
-	(*OrderLineDetailReply)(nil),           // 40: api.shared.trade.OrderLineDetailReply
-	(*OrderLineMultiReply)(nil),            // 41: api.shared.trade.OrderLineMultiReply
-	(*OrderLineListReply)(nil),             // 42: api.shared.trade.OrderLineListReply
-	(*OneOrderLineRequest)(nil),            // 43: api.shared.trade.OneOrderLineRequest
-	(*MultiOrderLineRequest)(nil),          // 44: api.shared.trade.MultiOrderLineRequest
-	(*PaymentAttemptDetailReply)(nil),      // 45: api.shared.trade.PaymentAttemptDetailReply
-	(*PaymentAttemptMultiReply)(nil),       // 46: api.shared.trade.PaymentAttemptMultiReply
-	(*PaymentAttemptListReply)(nil),        // 47: api.shared.trade.PaymentAttemptListReply
-	(*OnePaymentAttemptRequest)(nil),       // 48: api.shared.trade.OnePaymentAttemptRequest
-	(*MultiPaymentAttemptRequest)(nil),     // 49: api.shared.trade.MultiPaymentAttemptRequest
-	(*QuoteDetailReply)(nil),               // 50: api.shared.trade.QuoteDetailReply
-	(*QuoteMultiReply)(nil),                // 51: api.shared.trade.QuoteMultiReply
-	(*QuoteListReply)(nil),                 // 52: api.shared.trade.QuoteListReply
-	(*OneQuoteRequest)(nil),                // 53: api.shared.trade.OneQuoteRequest
-	(*MultiQuoteRequest)(nil),              // 54: api.shared.trade.MultiQuoteRequest
-	(*QuoteLineDetailReply)(nil),           // 55: api.shared.trade.QuoteLineDetailReply
-	(*QuoteLineMultiReply)(nil),            // 56: api.shared.trade.QuoteLineMultiReply
-	(*QuoteLineListReply)(nil),             // 57: api.shared.trade.QuoteLineListReply
-	(*OneQuoteLineRequest)(nil),            // 58: api.shared.trade.OneQuoteLineRequest
-	(*MultiQuoteLineRequest)(nil),          // 59: api.shared.trade.MultiQuoteLineRequest
-	(*RefundAttemptDetailReply)(nil),       // 60: api.shared.trade.RefundAttemptDetailReply
-	(*RefundAttemptMultiReply)(nil),        // 61: api.shared.trade.RefundAttemptMultiReply
-	(*RefundAttemptListReply)(nil),         // 62: api.shared.trade.RefundAttemptListReply
-	(*OneRefundAttemptRequest)(nil),        // 63: api.shared.trade.OneRefundAttemptRequest
-	(*MultiRefundAttemptRequest)(nil),      // 64: api.shared.trade.MultiRefundAttemptRequest
-	(*ReturnPositionDetailReply)(nil),      // 65: api.shared.trade.ReturnPositionDetailReply
-	(*ReturnPositionMultiReply)(nil),       // 66: api.shared.trade.ReturnPositionMultiReply
-	(*ReturnPositionListReply)(nil),        // 67: api.shared.trade.ReturnPositionListReply
-	(*OneReturnPositionRequest)(nil),       // 68: api.shared.trade.OneReturnPositionRequest
-	(*MultiReturnPositionRequest)(nil),     // 69: api.shared.trade.MultiReturnPositionRequest
-	(*SellerOrderDetailReply)(nil),         // 70: api.shared.trade.SellerOrderDetailReply
-	(*SellerOrderMultiReply)(nil),          // 71: api.shared.trade.SellerOrderMultiReply
-	(*SellerOrderListReply)(nil),           // 72: api.shared.trade.SellerOrderListReply
-	(*OneSellerOrderRequest)(nil),          // 73: api.shared.trade.OneSellerOrderRequest
-	(*MultiSellerOrderRequest)(nil),        // 74: api.shared.trade.MultiSellerOrderRequest
-	(*ShopGateDetailReply)(nil),            // 75: api.shared.trade.ShopGateDetailReply
-	(*ShopGateMultiReply)(nil),             // 76: api.shared.trade.ShopGateMultiReply
-	(*ShopGateListReply)(nil),              // 77: api.shared.trade.ShopGateListReply
-	(*OneShopGateRequest)(nil),             // 78: api.shared.trade.OneShopGateRequest
-	(*MultiShopGateRequest)(nil),           // 79: api.shared.trade.MultiShopGateRequest
-	(*TradeSequenceDetailReply)(nil),       // 80: api.shared.trade.TradeSequenceDetailReply
-	(*TradeSequenceMultiReply)(nil),        // 81: api.shared.trade.TradeSequenceMultiReply
-	(*TradeSequenceListReply)(nil),         // 82: api.shared.trade.TradeSequenceListReply
-	(*OneTradeSequenceRequest)(nil),        // 83: api.shared.trade.OneTradeSequenceRequest
-	(*MultiTradeSequenceRequest)(nil),      // 84: api.shared.trade.MultiTradeSequenceRequest
-	(*WorkItemDetailReply)(nil),            // 85: api.shared.trade.WorkItemDetailReply
-	(*WorkItemMultiReply)(nil),             // 86: api.shared.trade.WorkItemMultiReply
-	(*WorkItemListReply)(nil),              // 87: api.shared.trade.WorkItemListReply
-	(*OneWorkItemRequest)(nil),             // 88: api.shared.trade.OneWorkItemRequest
-	(*MultiWorkItemRequest)(nil),           // 89: api.shared.trade.MultiWorkItemRequest
+	(*FinanceSequenceDetailReply)(nil),     // 20: api.shared.trade.FinanceSequenceDetailReply
+	(*FinanceSequenceMultiReply)(nil),      // 21: api.shared.trade.FinanceSequenceMultiReply
+	(*FinanceSequenceListReply)(nil),       // 22: api.shared.trade.FinanceSequenceListReply
+	(*OneFinanceSequenceRequest)(nil),      // 23: api.shared.trade.OneFinanceSequenceRequest
+	(*MultiFinanceSequenceRequest)(nil),    // 24: api.shared.trade.MultiFinanceSequenceRequest
+	(*FinancialFactDetailReply)(nil),       // 25: api.shared.trade.FinancialFactDetailReply
+	(*FinancialFactMultiReply)(nil),        // 26: api.shared.trade.FinancialFactMultiReply
+	(*FinancialFactListReply)(nil),         // 27: api.shared.trade.FinancialFactListReply
+	(*OneFinancialFactRequest)(nil),        // 28: api.shared.trade.OneFinancialFactRequest
+	(*MultiFinancialFactRequest)(nil),      // 29: api.shared.trade.MultiFinancialFactRequest
+	(*FulfillmentCommandDetailReply)(nil),  // 30: api.shared.trade.FulfillmentCommandDetailReply
+	(*FulfillmentCommandMultiReply)(nil),   // 31: api.shared.trade.FulfillmentCommandMultiReply
+	(*FulfillmentCommandListReply)(nil),    // 32: api.shared.trade.FulfillmentCommandListReply
+	(*OneFulfillmentCommandRequest)(nil),   // 33: api.shared.trade.OneFulfillmentCommandRequest
+	(*MultiFulfillmentCommandRequest)(nil), // 34: api.shared.trade.MultiFulfillmentCommandRequest
+	(*InvoiceEntryDetailReply)(nil),        // 35: api.shared.trade.InvoiceEntryDetailReply
+	(*InvoiceEntryMultiReply)(nil),         // 36: api.shared.trade.InvoiceEntryMultiReply
+	(*InvoiceEntryListReply)(nil),          // 37: api.shared.trade.InvoiceEntryListReply
+	(*OneInvoiceEntryRequest)(nil),         // 38: api.shared.trade.OneInvoiceEntryRequest
+	(*MultiInvoiceEntryRequest)(nil),       // 39: api.shared.trade.MultiInvoiceEntryRequest
+	(*IssueDetailReply)(nil),               // 40: api.shared.trade.IssueDetailReply
+	(*IssueMultiReply)(nil),                // 41: api.shared.trade.IssueMultiReply
+	(*IssueListReply)(nil),                 // 42: api.shared.trade.IssueListReply
+	(*OneIssueRequest)(nil),                // 43: api.shared.trade.OneIssueRequest
+	(*MultiIssueRequest)(nil),              // 44: api.shared.trade.MultiIssueRequest
+	(*MemberGuardDetailReply)(nil),         // 45: api.shared.trade.MemberGuardDetailReply
+	(*MemberGuardMultiReply)(nil),          // 46: api.shared.trade.MemberGuardMultiReply
+	(*MemberGuardListReply)(nil),           // 47: api.shared.trade.MemberGuardListReply
+	(*OneMemberGuardRequest)(nil),          // 48: api.shared.trade.OneMemberGuardRequest
+	(*MultiMemberGuardRequest)(nil),        // 49: api.shared.trade.MultiMemberGuardRequest
+	(*OrderLineDetailReply)(nil),           // 50: api.shared.trade.OrderLineDetailReply
+	(*OrderLineMultiReply)(nil),            // 51: api.shared.trade.OrderLineMultiReply
+	(*OrderLineListReply)(nil),             // 52: api.shared.trade.OrderLineListReply
+	(*OneOrderLineRequest)(nil),            // 53: api.shared.trade.OneOrderLineRequest
+	(*MultiOrderLineRequest)(nil),          // 54: api.shared.trade.MultiOrderLineRequest
+	(*PaymentAttemptDetailReply)(nil),      // 55: api.shared.trade.PaymentAttemptDetailReply
+	(*PaymentAttemptMultiReply)(nil),       // 56: api.shared.trade.PaymentAttemptMultiReply
+	(*PaymentAttemptListReply)(nil),        // 57: api.shared.trade.PaymentAttemptListReply
+	(*OnePaymentAttemptRequest)(nil),       // 58: api.shared.trade.OnePaymentAttemptRequest
+	(*MultiPaymentAttemptRequest)(nil),     // 59: api.shared.trade.MultiPaymentAttemptRequest
+	(*QuoteDetailReply)(nil),               // 60: api.shared.trade.QuoteDetailReply
+	(*QuoteMultiReply)(nil),                // 61: api.shared.trade.QuoteMultiReply
+	(*QuoteListReply)(nil),                 // 62: api.shared.trade.QuoteListReply
+	(*OneQuoteRequest)(nil),                // 63: api.shared.trade.OneQuoteRequest
+	(*MultiQuoteRequest)(nil),              // 64: api.shared.trade.MultiQuoteRequest
+	(*QuoteLineDetailReply)(nil),           // 65: api.shared.trade.QuoteLineDetailReply
+	(*QuoteLineMultiReply)(nil),            // 66: api.shared.trade.QuoteLineMultiReply
+	(*QuoteLineListReply)(nil),             // 67: api.shared.trade.QuoteLineListReply
+	(*OneQuoteLineRequest)(nil),            // 68: api.shared.trade.OneQuoteLineRequest
+	(*MultiQuoteLineRequest)(nil),          // 69: api.shared.trade.MultiQuoteLineRequest
+	(*RefundAttemptDetailReply)(nil),       // 70: api.shared.trade.RefundAttemptDetailReply
+	(*RefundAttemptMultiReply)(nil),        // 71: api.shared.trade.RefundAttemptMultiReply
+	(*RefundAttemptListReply)(nil),         // 72: api.shared.trade.RefundAttemptListReply
+	(*OneRefundAttemptRequest)(nil),        // 73: api.shared.trade.OneRefundAttemptRequest
+	(*MultiRefundAttemptRequest)(nil),      // 74: api.shared.trade.MultiRefundAttemptRequest
+	(*ReturnPositionDetailReply)(nil),      // 75: api.shared.trade.ReturnPositionDetailReply
+	(*ReturnPositionMultiReply)(nil),       // 76: api.shared.trade.ReturnPositionMultiReply
+	(*ReturnPositionListReply)(nil),        // 77: api.shared.trade.ReturnPositionListReply
+	(*OneReturnPositionRequest)(nil),       // 78: api.shared.trade.OneReturnPositionRequest
+	(*MultiReturnPositionRequest)(nil),     // 79: api.shared.trade.MultiReturnPositionRequest
+	(*SellerOrderDetailReply)(nil),         // 80: api.shared.trade.SellerOrderDetailReply
+	(*SellerOrderMultiReply)(nil),          // 81: api.shared.trade.SellerOrderMultiReply
+	(*SellerOrderListReply)(nil),           // 82: api.shared.trade.SellerOrderListReply
+	(*OneSellerOrderRequest)(nil),          // 83: api.shared.trade.OneSellerOrderRequest
+	(*MultiSellerOrderRequest)(nil),        // 84: api.shared.trade.MultiSellerOrderRequest
+	(*ShopGateDetailReply)(nil),            // 85: api.shared.trade.ShopGateDetailReply
+	(*ShopGateMultiReply)(nil),             // 86: api.shared.trade.ShopGateMultiReply
+	(*ShopGateListReply)(nil),              // 87: api.shared.trade.ShopGateListReply
+	(*OneShopGateRequest)(nil),             // 88: api.shared.trade.OneShopGateRequest
+	(*MultiShopGateRequest)(nil),           // 89: api.shared.trade.MultiShopGateRequest
+	(*TradeSequenceDetailReply)(nil),       // 90: api.shared.trade.TradeSequenceDetailReply
+	(*TradeSequenceMultiReply)(nil),        // 91: api.shared.trade.TradeSequenceMultiReply
+	(*TradeSequenceListReply)(nil),         // 92: api.shared.trade.TradeSequenceListReply
+	(*OneTradeSequenceRequest)(nil),        // 93: api.shared.trade.OneTradeSequenceRequest
+	(*MultiTradeSequenceRequest)(nil),      // 94: api.shared.trade.MultiTradeSequenceRequest
+	(*WorkItemDetailReply)(nil),            // 95: api.shared.trade.WorkItemDetailReply
+	(*WorkItemMultiReply)(nil),             // 96: api.shared.trade.WorkItemMultiReply
+	(*WorkItemListReply)(nil),              // 97: api.shared.trade.WorkItemListReply
+	(*OneWorkItemRequest)(nil),             // 98: api.shared.trade.OneWorkItemRequest
+	(*MultiWorkItemRequest)(nil),           // 99: api.shared.trade.MultiWorkItemRequest
 }
 var file_shared_trade_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.AfterSaleMultiReply.data:type_name -> api.shared.trade.AfterSaleDetailReply
@@ -5600,39 +6208,43 @@ var file_shared_trade_v1_auto_message_proto_depIdxs = []int32{
 	10, // 5: api.shared.trade.CheckRunListReply.data:type_name -> api.shared.trade.CheckRunDetailReply
 	15, // 6: api.shared.trade.CommandReceiptMultiReply.data:type_name -> api.shared.trade.CommandReceiptDetailReply
 	15, // 7: api.shared.trade.CommandReceiptListReply.data:type_name -> api.shared.trade.CommandReceiptDetailReply
-	20, // 8: api.shared.trade.FulfillmentCommandMultiReply.data:type_name -> api.shared.trade.FulfillmentCommandDetailReply
-	20, // 9: api.shared.trade.FulfillmentCommandListReply.data:type_name -> api.shared.trade.FulfillmentCommandDetailReply
-	25, // 10: api.shared.trade.InvoiceEntryMultiReply.data:type_name -> api.shared.trade.InvoiceEntryDetailReply
-	25, // 11: api.shared.trade.InvoiceEntryListReply.data:type_name -> api.shared.trade.InvoiceEntryDetailReply
-	30, // 12: api.shared.trade.IssueMultiReply.data:type_name -> api.shared.trade.IssueDetailReply
-	30, // 13: api.shared.trade.IssueListReply.data:type_name -> api.shared.trade.IssueDetailReply
-	35, // 14: api.shared.trade.MemberGuardMultiReply.data:type_name -> api.shared.trade.MemberGuardDetailReply
-	35, // 15: api.shared.trade.MemberGuardListReply.data:type_name -> api.shared.trade.MemberGuardDetailReply
-	40, // 16: api.shared.trade.OrderLineMultiReply.data:type_name -> api.shared.trade.OrderLineDetailReply
-	40, // 17: api.shared.trade.OrderLineListReply.data:type_name -> api.shared.trade.OrderLineDetailReply
-	45, // 18: api.shared.trade.PaymentAttemptMultiReply.data:type_name -> api.shared.trade.PaymentAttemptDetailReply
-	45, // 19: api.shared.trade.PaymentAttemptListReply.data:type_name -> api.shared.trade.PaymentAttemptDetailReply
-	50, // 20: api.shared.trade.QuoteMultiReply.data:type_name -> api.shared.trade.QuoteDetailReply
-	50, // 21: api.shared.trade.QuoteListReply.data:type_name -> api.shared.trade.QuoteDetailReply
-	55, // 22: api.shared.trade.QuoteLineMultiReply.data:type_name -> api.shared.trade.QuoteLineDetailReply
-	55, // 23: api.shared.trade.QuoteLineListReply.data:type_name -> api.shared.trade.QuoteLineDetailReply
-	60, // 24: api.shared.trade.RefundAttemptMultiReply.data:type_name -> api.shared.trade.RefundAttemptDetailReply
-	60, // 25: api.shared.trade.RefundAttemptListReply.data:type_name -> api.shared.trade.RefundAttemptDetailReply
-	65, // 26: api.shared.trade.ReturnPositionMultiReply.data:type_name -> api.shared.trade.ReturnPositionDetailReply
-	65, // 27: api.shared.trade.ReturnPositionListReply.data:type_name -> api.shared.trade.ReturnPositionDetailReply
-	70, // 28: api.shared.trade.SellerOrderMultiReply.data:type_name -> api.shared.trade.SellerOrderDetailReply
-	70, // 29: api.shared.trade.SellerOrderListReply.data:type_name -> api.shared.trade.SellerOrderDetailReply
-	75, // 30: api.shared.trade.ShopGateMultiReply.data:type_name -> api.shared.trade.ShopGateDetailReply
-	75, // 31: api.shared.trade.ShopGateListReply.data:type_name -> api.shared.trade.ShopGateDetailReply
-	80, // 32: api.shared.trade.TradeSequenceMultiReply.data:type_name -> api.shared.trade.TradeSequenceDetailReply
-	80, // 33: api.shared.trade.TradeSequenceListReply.data:type_name -> api.shared.trade.TradeSequenceDetailReply
-	85, // 34: api.shared.trade.WorkItemMultiReply.data:type_name -> api.shared.trade.WorkItemDetailReply
-	85, // 35: api.shared.trade.WorkItemListReply.data:type_name -> api.shared.trade.WorkItemDetailReply
-	36, // [36:36] is the sub-list for method output_type
-	36, // [36:36] is the sub-list for method input_type
-	36, // [36:36] is the sub-list for extension type_name
-	36, // [36:36] is the sub-list for extension extendee
-	0,  // [0:36] is the sub-list for field type_name
+	20, // 8: api.shared.trade.FinanceSequenceMultiReply.data:type_name -> api.shared.trade.FinanceSequenceDetailReply
+	20, // 9: api.shared.trade.FinanceSequenceListReply.data:type_name -> api.shared.trade.FinanceSequenceDetailReply
+	25, // 10: api.shared.trade.FinancialFactMultiReply.data:type_name -> api.shared.trade.FinancialFactDetailReply
+	25, // 11: api.shared.trade.FinancialFactListReply.data:type_name -> api.shared.trade.FinancialFactDetailReply
+	30, // 12: api.shared.trade.FulfillmentCommandMultiReply.data:type_name -> api.shared.trade.FulfillmentCommandDetailReply
+	30, // 13: api.shared.trade.FulfillmentCommandListReply.data:type_name -> api.shared.trade.FulfillmentCommandDetailReply
+	35, // 14: api.shared.trade.InvoiceEntryMultiReply.data:type_name -> api.shared.trade.InvoiceEntryDetailReply
+	35, // 15: api.shared.trade.InvoiceEntryListReply.data:type_name -> api.shared.trade.InvoiceEntryDetailReply
+	40, // 16: api.shared.trade.IssueMultiReply.data:type_name -> api.shared.trade.IssueDetailReply
+	40, // 17: api.shared.trade.IssueListReply.data:type_name -> api.shared.trade.IssueDetailReply
+	45, // 18: api.shared.trade.MemberGuardMultiReply.data:type_name -> api.shared.trade.MemberGuardDetailReply
+	45, // 19: api.shared.trade.MemberGuardListReply.data:type_name -> api.shared.trade.MemberGuardDetailReply
+	50, // 20: api.shared.trade.OrderLineMultiReply.data:type_name -> api.shared.trade.OrderLineDetailReply
+	50, // 21: api.shared.trade.OrderLineListReply.data:type_name -> api.shared.trade.OrderLineDetailReply
+	55, // 22: api.shared.trade.PaymentAttemptMultiReply.data:type_name -> api.shared.trade.PaymentAttemptDetailReply
+	55, // 23: api.shared.trade.PaymentAttemptListReply.data:type_name -> api.shared.trade.PaymentAttemptDetailReply
+	60, // 24: api.shared.trade.QuoteMultiReply.data:type_name -> api.shared.trade.QuoteDetailReply
+	60, // 25: api.shared.trade.QuoteListReply.data:type_name -> api.shared.trade.QuoteDetailReply
+	65, // 26: api.shared.trade.QuoteLineMultiReply.data:type_name -> api.shared.trade.QuoteLineDetailReply
+	65, // 27: api.shared.trade.QuoteLineListReply.data:type_name -> api.shared.trade.QuoteLineDetailReply
+	70, // 28: api.shared.trade.RefundAttemptMultiReply.data:type_name -> api.shared.trade.RefundAttemptDetailReply
+	70, // 29: api.shared.trade.RefundAttemptListReply.data:type_name -> api.shared.trade.RefundAttemptDetailReply
+	75, // 30: api.shared.trade.ReturnPositionMultiReply.data:type_name -> api.shared.trade.ReturnPositionDetailReply
+	75, // 31: api.shared.trade.ReturnPositionListReply.data:type_name -> api.shared.trade.ReturnPositionDetailReply
+	80, // 32: api.shared.trade.SellerOrderMultiReply.data:type_name -> api.shared.trade.SellerOrderDetailReply
+	80, // 33: api.shared.trade.SellerOrderListReply.data:type_name -> api.shared.trade.SellerOrderDetailReply
+	85, // 34: api.shared.trade.ShopGateMultiReply.data:type_name -> api.shared.trade.ShopGateDetailReply
+	85, // 35: api.shared.trade.ShopGateListReply.data:type_name -> api.shared.trade.ShopGateDetailReply
+	90, // 36: api.shared.trade.TradeSequenceMultiReply.data:type_name -> api.shared.trade.TradeSequenceDetailReply
+	90, // 37: api.shared.trade.TradeSequenceListReply.data:type_name -> api.shared.trade.TradeSequenceDetailReply
+	95, // 38: api.shared.trade.WorkItemMultiReply.data:type_name -> api.shared.trade.WorkItemDetailReply
+	95, // 39: api.shared.trade.WorkItemListReply.data:type_name -> api.shared.trade.WorkItemDetailReply
+	40, // [40:40] is the sub-list for method output_type
+	40, // [40:40] is the sub-list for method input_type
+	40, // [40:40] is the sub-list for extension type_name
+	40, // [40:40] is the sub-list for extension extendee
+	0,  // [0:40] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_auto_message_proto_init() }
@@ -5646,7 +6258,7 @@ func file_shared_trade_v1_auto_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_auto_message_proto_rawDesc), len(file_shared_trade_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   90,
+			NumMessages:   100,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

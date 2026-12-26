@@ -77,6 +77,17 @@
 {{- $_ := set $cfg "tenantValidity" (pick .root.Values.tenantValidity "disabled") -}}
 {{- end -}}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy $s.config) (deepCopy (.item.config | default dict)) -}}
+{{- if eq .service "eval" -}}
+{{- $peers := $merged.services | default dict -}}
+{{- $_ := set $merged "manageAuth" (dict "type" "iam" "addr" .platformIAMAddr "tenantID" "1000") -}}
+{{- $_ := set $merged "portalAuth" (dict "type" "iam" "addr" (default "base-iam:10006" (get $peers "base-iam"))) -}}
+{{- $grpc := $merged.server.grpc | default dict -}}
+{{- $_ := set $grpc "mtls" (dict "certFile" "/run/base-secret/eval.crt" "keyFile" "/run/base-secret/eval.key" "clientCAFile" "/run/base-secret/eval-ca.crt") -}}
+{{- $_ := set $merged.server "grpc" $grpc -}}
+{{- $extra := $merged.extra | default dict -}}
+{{- $_ := set $extra "keyFile" "/run/base-secret/eval-fields.json" -}}
+{{- $_ := set $merged "extra" $extra -}}
+{{- end -}}
 {{- if eq .service "model" -}}
 {{- $peers := deepCopy ($merged.services | default dict) -}}
 {{- $_ := set $peers "base-subscription-credits" "base-subscription:15011" -}}

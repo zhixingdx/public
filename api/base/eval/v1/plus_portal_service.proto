@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package api.base.eval;
+
+option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
+option java_multiple_files = true;
+option java_package = "api.base.eval";
+
+import "base/eval/v1/plus_message.proto";
+import "google/api/annotations.proto";
+
+service BaseEvalPortalPlus {
+  // 查询评测资产及发布历史。
+  rpc ListAssets(AssetFilter) returns (AssetPage) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/list" body: "*" };
+  }
+  // 查看评测资产版本。
+  rpc GetAsset(AssetKey) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/get" body: "*" };
+  }
+  // 新建资产或保存草稿。
+  rpc SaveDraft(SaveDraftRequest) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/saveDraft" body: "*" };
+  }
+  // 发布指定资产草稿。
+  rpc PublishAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/publish" body: "*" };
+  }
+  // 激活已发布的资产版本。
+  rpc ActivateAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/activate" body: "*" };
+  }
+  // 启用评测资产。
+  rpc EnableAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/enable" body: "*" };
+  }
+  // 停用评测资产。
+  rpc DisableAsset(AssetCommand) returns (AssetView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/disable" body: "*" };
+  }
+  // 列出执行时可选的已发布版本。
+  rpc ListPublished(AssetFilter) returns (AssetPage) {
+    option (google.api.http) = { post: "/api/base/eval/portal/asset/listPublished" body: "*" };
+  }
+  // 编写合成样本并确认标注。
+  rpc WriteSample(WriteSampleRequest) returns (SampleView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/sample/write" body: "*" };
+  }
+  // 查询本人制题修订。
+  rpc ListSamples(SampleKey) returns (SamplePage) {
+    option (google.api.http) = { post: "/api/base/eval/portal/sample/list" body: "*" };
+  }
+  // 审计后读取单题判分依据。
+  rpc ReadExpectation(SampleKey) returns (GoldSpec) {
+    option (google.api.http) = { post: "/api/base/eval/portal/sample/readExpectation" body: "*" };
+  }
+  // 查看本人评测报告。
+  rpc ReadReport(ReportKey) returns (EvaluationReport) {
+    option (google.api.http) = { post: "/api/base/eval/portal/experiment/report" body: "*" };
+  }
+  // 核对题集、版本和执行要求。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc DescribeSuite(Blueprint) returns (Requirements) {}
+  // 按已确认请求锁定实验计划。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc CreateExperiment(ExperimentPlan) returns (ExperimentState) {}
+  // 按原计划核对已创建的实验，缺失返回空状态。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc FindExperiment(ExperimentPlan) returns (ExperimentState) {}
+  // 原子领取一条限时题面。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc ClaimItem(ExperimentKey) returns (ItemInput) {}
+  // 逐条复核实际执行授权和租约。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc CheckItem(LeaseCheck) returns (Receipt) {}
+  // 幂等交付最小证据。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc SubmitEvidence(Submission) returns (Receipt) {}
+  // 核对未决费用。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc ReconcileItem(Settlement) returns (Receipt) {}
+  // 撤销后续执行授权。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc StopExperiment(ExperimentKey) returns (ExperimentState) {}
+  // 读取授权汇总。仅允许经双向认证的 shared-ai 按受托员工调用。
+  rpc GetReport(ExperimentKey) returns (EvaluationReport) {}
+}

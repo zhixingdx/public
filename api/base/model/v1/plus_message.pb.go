@@ -34,8 +34,11 @@ type InvocationContext struct {
 	Action                string                 `protobuf:"bytes,7,opt,name=action,proto3" json:"action,omitempty"`
 	BizID                 string                 `protobuf:"bytes,8,opt,name=bizID,proto3" json:"bizID,omitempty"`
 	AuthorizationRevision string                 `protobuf:"bytes,9,opt,name=authorizationRevision,proto3" json:"authorizationRevision,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// 仅评测生成由 shared-ai 绑定实验与条目。只预览部署时两者及 bizID 一并省略。
+	ExperimentID  string `protobuf:"bytes,10,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
+	ItemID        string `protobuf:"bytes,11,opt,name=itemID,proto3" json:"itemID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *InvocationContext) Reset() {
@@ -131,6 +134,20 @@ func (x *InvocationContext) GetAuthorizationRevision() string {
 	return ""
 }
 
+func (x *InvocationContext) GetExperimentID() string {
+	if x != nil {
+		return x.ExperimentID
+	}
+	return ""
+}
+
+func (x *InvocationContext) GetItemID() string {
+	if x != nil {
+		return x.ItemID
+	}
+	return ""
+}
+
 type Selection struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Capability          string                 `protobuf:"bytes,1,opt,name=capability,proto3" json:"capability,omitempty"`
@@ -142,7 +159,7 @@ type Selection struct {
 	RequireFixedVersion bool                   `protobuf:"varint,7,opt,name=requireFixedVersion,proto3" json:"requireFixedVersion,omitempty"`
 	// 仅由受信 shared-ai 在固定合成文本试跑中设置，与 grounded 互斥。
 	ReadonlyTrial bool `protobuf:"varint,8,opt,name=readonlyTrial,proto3" json:"readonlyTrial,omitempty"`
-	// 仅由受信 shared-ai 在受限证据问答中设置，普通业务、探测和固定试跑禁填。
+	// 仅由受信 shared-ai 在受限证据问答和评测生成中设置，按用途独立登记。
 	Grounded      *GroundedScope `protobuf:"bytes,9,opt,name=grounded,proto3" json:"grounded,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -948,7 +965,8 @@ func (x *Message) GetToolCallID() string {
 	return ""
 }
 
-// 仅供通过双向认证的 shared-ai 传入。一次试跑绑定一条获准批次命令和用户确认的清单。
+// 仅供通过双向认证的 shared-ai 传入。受限试跑及评测都绑定已确认清单。
+// 评测每个条目恰有一次生成，batchID 与 experimentID 相同，ordinal 固定为 1。
 type ReadonlyTrialProof struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	ConfirmationDigest string                 `protobuf:"bytes,1,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
@@ -3601,7 +3619,7 @@ var File_base_model_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	" base/model/v1/plus_message.proto\x12\x0eapi.base.model\x1a\x1bbuf/validate/validate.proto\"\x9f\x02\n" +
+	" base/model/v1/plus_message.proto\x12\x0eapi.base.model\x1a\x1bbuf/validate/validate.proto\"\xed\x02\n" +
 	"\x11InvocationContext\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
 	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
@@ -3611,7 +3629,10 @@ const file_base_model_v1_plus_message_proto_rawDesc = "" +
 	"\aservice\x18\x06 \x01(\tR\aservice\x12\x16\n" +
 	"\x06action\x18\a \x01(\tR\x06action\x12\x14\n" +
 	"\x05bizID\x18\b \x01(\tR\x05bizID\x124\n" +
-	"\x15authorizationRevision\x18\t \x01(\tR\x15authorizationRevision\"\x8e\x03\n" +
+	"\x15authorizationRevision\x18\t \x01(\tR\x15authorizationRevision\x12+\n" +
+	"\fexperimentID\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(\x0fR\fexperimentID\x12\x1f\n" +
+	"\x06itemID\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06itemID\"\x8e\x03\n" +
 	"\tSelection\x12\x1e\n" +
 	"\n" +
 	"capability\x18\x01 \x01(\tR\n" +

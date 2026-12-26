@@ -5,7 +5,7 @@ import json
 import os
 import re
 from pathlib import Path
-from workflow_tls import (prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
+from workflow_tls import (prepare_eval_tls, prepare_model_tls, prepare_knowledge_tls, prepare_project_ai_tls, prepare_workflow_tls,
                           prepare_trade_tls, prepare_return_tls, prepare_catalog_clients, prepare_checkout_tls, prepare_stock_server_tls,
                           prepare_fulfillment_tls, prepare_subscription_tls)
 import secrets
@@ -270,7 +270,7 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        commerce = name in ("shared-aftersale", "shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade")
+        commerce = name in ("shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "shared-catalog", "shared-fulfillment", "shared-inventory", "shared-payment", "shared-trade")
         dsn_params = "parseTime=true&loc=UTC" if commerce or name == "shared-calendar" else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
@@ -350,7 +350,7 @@ def prepare_extended(folder, name):
         if name == "knowledge":
             config["server"] = {"grpc": {"mtls": {"certFile": "/knowledge-tls/cert.pem", "keyFile": "/knowledge-tls/key.pem",
                                                  "clientCAFile": "/knowledge-tls/ca.pem"}}}
-        if name in ("shared-aftersale", "shared-cart", "shared-promotion", "shared-payment", "shared-trade"):
+        if name in ("eval", "shared-aftersale", "shared-invoice", "shared-cart", "shared-promotion", "shared-payment", "shared-trade"):
             config["workflow"] = {"hostPort": "temporal:7233", "namespace": "default"}
         if name == "shared-trade":
             extra["commerceTLS"] = {"certFile": "/trade/cert.pem", "keyFile": "/trade/key.pem",
@@ -399,17 +399,19 @@ def selected_extensions(target):
 
 def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
+    if "eval" in extended_services or "shared-ai" in extended_services:
+        prepare_eval_tls(target)
     if {"shared-project", "shared-ai"}.intersection(extended_services):
         prepare_project_ai_tls(target)
-    if {"shared-cart", "shared-promotion", "shared-trade", "shared-catalog", "shared-inventory", "shared-payment", "shared-fulfillment"}.intersection(extended_services):
+    if {"shared-invoice", "shared-cart", "shared-promotion", "shared-trade", "shared-catalog", "shared-inventory", "shared-payment", "shared-fulfillment"}.intersection(extended_services):
         prepare_trade_tls(target)
         prepare_catalog_clients(target, fulfillment=bool({"shared-fulfillment", "shared-trade"}.intersection(extended_services)),
-                                cart="shared-cart" in extended_services, promotion="shared-promotion" in extended_services)
+                                cart="shared-cart" in extended_services, promotion="shared-promotion" in extended_services, invoice="shared-invoice" in extended_services)
         prepare_subscription_tls(target)
     for service in ("cart", "promotion"):
         if f"shared-{service}" in extended_services:
             prepare_checkout_tls(target, service)
-    if "shared-trade" in extended_services or "shared-aftersale" in extended_services:
+    if "shared-trade" in extended_services or "shared-aftersale" in extended_services or "shared-invoice" in extended_services:
         prepare_return_tls(target)
     if "shared-inventory" in extended_services:
         prepare_stock_server_tls(target)

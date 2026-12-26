@@ -1,0 +1,14 @@
+scoped:
+  POST:
+  - asset/list
+  - asset/get
+  - asset/saveDraft
+  - asset/publish
+  - asset/activate
+  - asset/enable
+  - asset/disable
+  - asset/listPublished
+  - sample/write
+  - sample/list
+  - sample/readExpectation
+  - experiment/report

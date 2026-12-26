@@ -21,6 +21,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiManagePlus_PrepareEvalBatch_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
+	SharedAiManagePlus_StartEvalBatch_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/StartEvalBatch"
+	SharedAiManagePlus_GetEvalBatch_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/GetEvalBatch"
+	SharedAiManagePlus_StopEvalBatch_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/StopEvalBatch"
 	SharedAiManagePlus_PrepareTrial_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
 	SharedAiManagePlus_StartTrial_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/StartTrial"
 	SharedAiManagePlus_GetTrial_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/GetTrial"
@@ -128,6 +132,14 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 预览本人有权执行的合成评测与最坏消耗。
+	PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error)
+	// 确认清单后按命令号受理，执行在后台推进。
+	StartEvalBatch(ctx context.Context, in *StartEvalBatchRequest, opts ...grpc.CallOption) (*EvalProgress, error)
+	// 查询本人批次进度，不返回逐条执行输入或结果。
+	GetEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error)
+	// 撤销本人批次授权，已派发的原单仍须核对。
+	StopEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error)
 	// 校验隔离试验或分叉并预览合成输入。
 	PrepareTrial(ctx context.Context, in *TrialSpec, opts ...grpc.CallOption) (*TrialPlan, error)
 	// 启动本人零外发试验。
@@ -344,6 +356,46 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartEvalBatch(ctx context.Context, in *StartEvalBatchRequest, opts ...grpc.CallOption) (*EvalProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StopEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StopEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) PrepareTrial(ctx context.Context, in *TrialSpec, opts ...grpc.CallOption) (*TrialPlan, error) {
@@ -1360,6 +1412,14 @@ func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 预览本人有权执行的合成评测与最坏消耗。
+	PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error)
+	// 确认清单后按命令号受理，执行在后台推进。
+	StartEvalBatch(context.Context, *StartEvalBatchRequest) (*EvalProgress, error)
+	// 查询本人批次进度，不返回逐条执行输入或结果。
+	GetEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
+	// 撤销本人批次授权，已派发的原单仍须核对。
+	StopEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
 	// 校验隔离试验或分叉并预览合成输入。
 	PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error)
 	// 启动本人零外发试验。
@@ -1578,6 +1638,18 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartEvalBatch(context.Context, *StartEvalBatchRequest) (*EvalProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StopEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method StopEvalBatch not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error) {
 	return nil, status.Error(codes.Unimplemented, "method PrepareTrial not implemented")
 }
@@ -1900,6 +1972,78 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAiManagePlus_PrepareEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareEvalBatch(ctx, req.(*EvalSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartEvalBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartEvalBatch(ctx, req.(*StartEvalBatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalBatchKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetEvalBatch(ctx, req.(*EvalBatchKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StopEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalBatchKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StopEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StopEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StopEvalBatch(ctx, req.(*EvalBatchKey))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiManagePlus_PrepareTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -3727,6 +3871,22 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.ai.SharedAiManagePlus",
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "PrepareEvalBatch",
+			Handler:    _SharedAiManagePlus_PrepareEvalBatch_Handler,
+		},
+		{
+			MethodName: "StartEvalBatch",
+			Handler:    _SharedAiManagePlus_StartEvalBatch_Handler,
+		},
+		{
+			MethodName: "GetEvalBatch",
+			Handler:    _SharedAiManagePlus_GetEvalBatch_Handler,
+		},
+		{
+			MethodName: "StopEvalBatch",
+			Handler:    _SharedAiManagePlus_StopEvalBatch_Handler,
+		},
 		{
 			MethodName: "PrepareTrial",
 			Handler:    _SharedAiManagePlus_PrepareTrial_Handler,

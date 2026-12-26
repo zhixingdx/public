@@ -12,7 +12,7 @@ BASE = yaml.safe_load((K8S / "base/catalog.yaml").read_text())
 SHARED = yaml.safe_load((K8S / "shared/catalog.yaml").read_text())
 CORE = {"frontend", "member"}
 PORTAL = CORE | {
-    "ai", "approval", "assessment", "calendar", "cart", "promotion", "aftersale", "catalog", "content", "elearning",
+    "ai", "approval", "assessment", "calendar", "cart", "promotion", "aftersale", "invoice", "catalog", "content", "elearning",
     "operations", "project", "studio", "task", "trade",
 }
 
@@ -108,12 +108,16 @@ class MemberSiteTest(unittest.TestCase):
                             observed[target, port["port"]] = set(expression["values"])
                 clients = set(CORE) if enabled else set()
                 if commerce:
-                    clients.update(("catalog", "cart", "promotion", "aftersale", "trade", "payment", "fulfillment", "inventory"))
+                    clients.update(("catalog", "cart", "promotion", "aftersale", "invoice", "trade", "payment", "fulfillment", "inventory"))
                 # 知识服务的直接依赖与成员站和商业入口合并，保留各自的来源名单。
                 clients.update(source.removeprefix("shared-") for source in values["services"]["knowledge"]["sharedClients"])
                 storage_clients = {"shared-" + name for name, spec in SHARED.items()
                                    if "base-static" in spec.get("dependencies", {})}
-                expected = {("base-static", 10004): storage_clients, ("base-model", 10021): {"shared-ai"}}
+                expected = {
+                    ("base-static", 10004): storage_clients,
+                    ("base-model", 10021): {"shared-ai"},
+                    ("base-eval", 10022): {"shared-ai"},
+                }
                 for service in clients:
                     for dep, port in SHARED[service]["dependencies"].items():
                         # 通行证是独立可选能力，本站密码登录不需要它。

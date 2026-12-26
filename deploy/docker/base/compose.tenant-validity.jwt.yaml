@@ -44,6 +44,10 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/model/zzzzz.validity.jwt.yaml:ro
+  base-eval:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/eval/zzzzz.validity.jwt.yaml:ro
   base-stat:
     volumes:
       - *verifier
@@ -76,6 +80,10 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/aftersale/zzzzz.validity.jwt.yaml:ro
+  shared-invoice:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/invoice/zzzzz.validity.jwt.yaml:ro
   shared-cart:
     volumes:
       - *verifier

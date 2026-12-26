@@ -1,6 +1,8 @@
 environment: "" # 留空时由 <环境>-shared 命名空间推导
 project: "" # 缺省为 oipivot-<环境>，同一部署的 Base 和 Shared 必须一致。
 subscriptionAddress: "" # 环境内统一覆盖 base-subscription 的 gRPC 地址。
+eval:
+  enabled: false # 配合 Base 的 services.eval 仅为 shared-ai 配置交证 mTLS 和 Temporal。
 model:
   enabled: false # 配合 Base 的 services.model 使用，按需为 shared-ai 配置双向认证。
 commerce:
@@ -61,6 +63,13 @@ services:
       data: {noCreateSchema: true}
       extra: {disabledWrites: false, enableSales: false}
   aftersale:
+    enabled: false
+    image: ""
+    memberSite: {tenantID: "", realm: ""}
+    config:
+      data: {noCreateSchema: true}
+      extra: {disabledWrites: false}
+  invoice:
     enabled: false
     image: ""
     memberSite: {tenantID: "", realm: ""}

@@ -29,6 +29,8 @@ services:
               - {name: shared-ai-models, level: menu, service: base-model, title: 模型管理, parent_id: app-console, root_id: app-console, path: /system/ai/models, sort: 370, switch: true}
               - {name: shared-ai-agents, level: menu, service: shared-ai, title: 智能体管理, parent_id: app-console, root_id: app-console, path: /system/ai/agents, sort: 390, switch: true}
               - {name: shared-ai-runs, level: menu, service: shared-ai, title: 运行诊断, parent_id: app-console, root_id: app-console, path: /system/ai/runs, sort: 395, switch: true}
+              - {name: base-eval, level: menu, service: base-eval, title: 评测资产, parent_id: app-console, root_id: app-console, path: /system/ai/evaluations, sort: 397, switch: true}
+              - {name: shared-ai-eval, level: menu, service: shared-ai, title: 评测实验, parent_id: app-console, root_id: app-console, path: /system/ai/experiments, sort: 398, switch: true}
               - {name: payment-partner, level: menu, service: shared-payment, title: 收款管理, parent_id: app-console, root_id: app-console, path: /system/wechat-partner, sort: 101, switch: true}
               # 卖方员工的经营入口。操作清单与升级步骤见本目录 README.md。
               - {name: shared-inventory-items, level: menu, service: shared-inventory, title: 库存品查询, parent_id: app-console, root_id: app-console, sort: 301, switch: true}

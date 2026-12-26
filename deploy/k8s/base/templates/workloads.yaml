@@ -9,6 +9,8 @@
 {{- $memberSite := dig "enabled" false (.Values.memberSite | default dict) }}
 {{- if not (kindIs "bool" $memberSite) }}{{ fail "memberSite.enabled 必须是布尔值" }}{{ end }}
 {{- $instances := deepCopy .Values.services }}
+{{- $eval := $instances.eval | default dict }}
+{{- if and $eval.enabled $eval.extraIngress }}{{ fail "评测交证只允许 shared-ai 访问，禁止设置 eval.extraIngress" }}{{ end }}
 {{- $model := $instances.model | default dict }}
 {{- if and $model.enabled (not $instances.subscription.enabled) }}{{ fail "模型点数入口需要启用 services.subscription" }}{{ end }}
 {{- if and $model.enabled $model.extraIngress }}{{ fail "模型内部接口只允许 shared-ai 访问，禁止设置 model.extraIngress" }}{{ end }}
@@ -211,7 +213,7 @@ spec:
     matchLabels: {{ $labels | toJson }}
   policyTypes: [Ingress]
   ingress:
-    {{- if ne $service "model" }}
+    {{- if not (has $service (list "model" "eval")) }}
     - from:
         - podSelector: {}
     {{- if or (eq $service "im") $purchase $knowledgeListener $credits }}
@@ -254,7 +256,7 @@ spec:
     {{- end }}
     {{- /* 按实例清单授权，普通 IAM 和平台 IAM 共用镜像，调用方不同。 */}}
     {{- $callers := $spec.storageClients | default list }}
-    {{- if eq $service "model" }}{{ $callers = append $callers "shared-ai" }}{{ end }}
+    {{- if has $service (list "model" "eval") }}{{ $callers = append $callers "shared-ai" }}{{ end }}
     {{- if $knowledge.enabled }}
     {{- range $client := $spec.knowledgeClients }}
     {{- if has $client $knowledgeClients }}{{ $callers = append $callers $client }}{{ end }}

@@ -12,6 +12,52 @@ CHART = Path(__file__).resolve().parents[1]
 
 
 class SharedChartTest(unittest.TestCase):
+    def test_eval_mtls_and_worker_are_optional_and_isolated(self):
+        values = {
+            "baseNamespace": "dev-foundation", "clusterDomain": "cluster.test",
+            "temporal": {"address": "temporal.dev.svc:7233"},
+            "gateway": {"managed": False}, "redis": {"address": "redis:6379"},
+            "services": {name: {"enabled": True, "image": "example:test"} for name in ("ai", "studio")},
+        }
+        args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared", "-f", "-"]
+
+        def configs():
+            rendered = subprocess.check_output(args, input=json.dumps(values), text=True)
+            return {doc["metadata"]["name"]: yaml.safe_load(doc["data"]["config.yaml"])
+                    for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "ConfigMap"}
+
+        default = configs()["shared-ai-config"]
+        self.assertNotIn("base-eval", default["services"])
+        self.assertNotIn("evalTLS", default["extra"])
+        self.assertNotIn("workflow", default)
+        # 没有评测配置的环境也能部署其他服务，且不应启用评测运行端。
+        values["eval"] = None
+        self.assertEqual(configs()["shared-ai-config"], default)
+        values["eval"] = {"enabled": "false"}
+        invalid = subprocess.run(args, input=json.dumps(values), text=True, capture_output=True)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("eval.enabled", invalid.stderr)
+        values["eval"] = {"enabled": True}
+        active = configs()
+        ai = active["shared-ai-config"]
+        self.assertEqual(ai["services"]["base-eval"], "base-eval.dev-foundation.svc.cluster.test:10022")
+        self.assertEqual(ai["extra"]["evalTLS"], {
+            "certFile": "/run/service-secret/eval.crt", "keyFile": "/run/service-secret/eval.key",
+            "caFile": "/run/service-secret/eval-ca.crt", "serverName": "base-eval",
+        })
+        self.assertEqual(ai["workflow"], {"hostPort": "temporal.dev.svc:7233", "namespace": "dev-shared"})
+        self.assertNotIn("base-model", ai["services"])
+        self.assertNotIn("base-eval", active["shared-studio-config"]["services"])
+        values["model"] = {"enabled": True}
+        extra = configs()["shared-ai-config"]["extra"]
+        self.assertEqual({extra[k]["serverName"] for k in ("modelTLS", "knowledgeTLS", "evalTLS")},
+                         {"base-model", "base-knowledge", "base-eval"})
+        values["eval"] = {"enabled": False}
+        values["services"]["ai"]["config"] = {"extra": {"evalTargets": [{"key": "bad"}]}}
+        invalid = subprocess.run(args, input=json.dumps(values), text=True, capture_output=True)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("eval.enabled", invalid.stderr)
+
     def test_storage_selectors_are_per_service(self):
         services = ("member", "content", "catalog", "operations", "studio", "ai", "assessment")
         values = {"gateway": {"managed": False}, "redis": {"address": "redis:6379"},

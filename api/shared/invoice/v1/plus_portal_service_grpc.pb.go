@@ -29,6 +29,10 @@ const (
 	SharedInvoicePortalPlus_CorrectMyInvoice_FullMethodName       = "/api.shared.invoice.SharedInvoicePortalPlus/CorrectMyInvoice"
 	SharedInvoicePortalPlus_ListDocumentsMyInvoice_FullMethodName = "/api.shared.invoice.SharedInvoicePortalPlus/ListDocumentsMyInvoice"
 	SharedInvoicePortalPlus_GetDocumentMyInvoice_FullMethodName   = "/api.shared.invoice.SharedInvoicePortalPlus/GetDocumentMyInvoice"
+	SharedInvoicePortalPlus_ListOriginalsMyInvoice_FullMethodName = "/api.shared.invoice.SharedInvoicePortalPlus/ListOriginalsMyInvoice"
+	SharedInvoicePortalPlus_DownloadMyInvoice_FullMethodName      = "/api.shared.invoice.SharedInvoicePortalPlus/DownloadMyInvoice"
+	SharedInvoicePortalPlus_InboxMyInvoice_FullMethodName         = "/api.shared.invoice.SharedInvoicePortalPlus/InboxMyInvoice"
+	SharedInvoicePortalPlus_MarkReadMyInvoice_FullMethodName      = "/api.shared.invoice.SharedInvoicePortalPlus/MarkReadMyInvoice"
 )
 
 // SharedInvoicePortalPlusClient is the client API for SharedInvoicePortalPlus service.
@@ -45,6 +49,10 @@ type SharedInvoicePortalPlusClient interface {
 	CorrectMyInvoice(ctx context.Context, in *Correction, opts ...grpc.CallOption) (*FilingDetail, error)
 	ListDocumentsMyInvoice(ctx context.Context, in *DocumentQuery, opts ...grpc.CallOption) (*DocumentPage, error)
 	GetDocumentMyInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*DocumentDetail, error)
+	ListOriginalsMyInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*Archives, error)
+	DownloadMyInvoice(ctx context.Context, in *OriginalKey, opts ...grpc.CallOption) (*PrivateDownload, error)
+	InboxMyInvoice(ctx context.Context, in *InboxQuery, opts ...grpc.CallOption) (*InboxPage, error)
+	MarkReadMyInvoice(ctx context.Context, in *NoticeKey, opts ...grpc.CallOption) (*Notice, error)
 }
 
 type sharedInvoicePortalPlusClient struct {
@@ -155,6 +163,46 @@ func (c *sharedInvoicePortalPlusClient) GetDocumentMyInvoice(ctx context.Context
 	return out, nil
 }
 
+func (c *sharedInvoicePortalPlusClient) ListOriginalsMyInvoice(ctx context.Context, in *DocumentKey, opts ...grpc.CallOption) (*Archives, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Archives)
+	err := c.cc.Invoke(ctx, SharedInvoicePortalPlus_ListOriginalsMyInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoicePortalPlusClient) DownloadMyInvoice(ctx context.Context, in *OriginalKey, opts ...grpc.CallOption) (*PrivateDownload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDownload)
+	err := c.cc.Invoke(ctx, SharedInvoicePortalPlus_DownloadMyInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoicePortalPlusClient) InboxMyInvoice(ctx context.Context, in *InboxQuery, opts ...grpc.CallOption) (*InboxPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InboxPage)
+	err := c.cc.Invoke(ctx, SharedInvoicePortalPlus_InboxMyInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedInvoicePortalPlusClient) MarkReadMyInvoice(ctx context.Context, in *NoticeKey, opts ...grpc.CallOption) (*Notice, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Notice)
+	err := c.cc.Invoke(ctx, SharedInvoicePortalPlus_MarkReadMyInvoice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedInvoicePortalPlusServer is the server API for SharedInvoicePortalPlus service.
 // All implementations must embed UnimplementedSharedInvoicePortalPlusServer
 // for forward compatibility.
@@ -169,6 +217,10 @@ type SharedInvoicePortalPlusServer interface {
 	CorrectMyInvoice(context.Context, *Correction) (*FilingDetail, error)
 	ListDocumentsMyInvoice(context.Context, *DocumentQuery) (*DocumentPage, error)
 	GetDocumentMyInvoice(context.Context, *DocumentKey) (*DocumentDetail, error)
+	ListOriginalsMyInvoice(context.Context, *DocumentKey) (*Archives, error)
+	DownloadMyInvoice(context.Context, *OriginalKey) (*PrivateDownload, error)
+	InboxMyInvoice(context.Context, *InboxQuery) (*InboxPage, error)
+	MarkReadMyInvoice(context.Context, *NoticeKey) (*Notice, error)
 	mustEmbedUnimplementedSharedInvoicePortalPlusServer()
 }
 
@@ -208,6 +260,18 @@ func (UnimplementedSharedInvoicePortalPlusServer) ListDocumentsMyInvoice(context
 }
 func (UnimplementedSharedInvoicePortalPlusServer) GetDocumentMyInvoice(context.Context, *DocumentKey) (*DocumentDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDocumentMyInvoice not implemented")
+}
+func (UnimplementedSharedInvoicePortalPlusServer) ListOriginalsMyInvoice(context.Context, *DocumentKey) (*Archives, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOriginalsMyInvoice not implemented")
+}
+func (UnimplementedSharedInvoicePortalPlusServer) DownloadMyInvoice(context.Context, *OriginalKey) (*PrivateDownload, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadMyInvoice not implemented")
+}
+func (UnimplementedSharedInvoicePortalPlusServer) InboxMyInvoice(context.Context, *InboxQuery) (*InboxPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method InboxMyInvoice not implemented")
+}
+func (UnimplementedSharedInvoicePortalPlusServer) MarkReadMyInvoice(context.Context, *NoticeKey) (*Notice, error) {
+	return nil, status.Error(codes.Unimplemented, "method MarkReadMyInvoice not implemented")
 }
 func (UnimplementedSharedInvoicePortalPlusServer) mustEmbedUnimplementedSharedInvoicePortalPlusServer() {
 }
@@ -411,6 +475,78 @@ func _SharedInvoicePortalPlus_GetDocumentMyInvoice_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedInvoicePortalPlus_ListOriginalsMyInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DocumentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoicePortalPlusServer).ListOriginalsMyInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoicePortalPlus_ListOriginalsMyInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoicePortalPlusServer).ListOriginalsMyInvoice(ctx, req.(*DocumentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoicePortalPlus_DownloadMyInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OriginalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoicePortalPlusServer).DownloadMyInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoicePortalPlus_DownloadMyInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoicePortalPlusServer).DownloadMyInvoice(ctx, req.(*OriginalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoicePortalPlus_InboxMyInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InboxQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoicePortalPlusServer).InboxMyInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoicePortalPlus_InboxMyInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoicePortalPlusServer).InboxMyInvoice(ctx, req.(*InboxQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedInvoicePortalPlus_MarkReadMyInvoice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NoticeKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedInvoicePortalPlusServer).MarkReadMyInvoice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedInvoicePortalPlus_MarkReadMyInvoice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedInvoicePortalPlusServer).MarkReadMyInvoice(ctx, req.(*NoticeKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedInvoicePortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedInvoicePortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -457,6 +593,22 @@ var SharedInvoicePortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDocumentMyInvoice",
 			Handler:    _SharedInvoicePortalPlus_GetDocumentMyInvoice_Handler,
+		},
+		{
+			MethodName: "ListOriginalsMyInvoice",
+			Handler:    _SharedInvoicePortalPlus_ListOriginalsMyInvoice_Handler,
+		},
+		{
+			MethodName: "DownloadMyInvoice",
+			Handler:    _SharedInvoicePortalPlus_DownloadMyInvoice_Handler,
+		},
+		{
+			MethodName: "InboxMyInvoice",
+			Handler:    _SharedInvoicePortalPlus_InboxMyInvoice_Handler,
+		},
+		{
+			MethodName: "MarkReadMyInvoice",
+			Handler:    _SharedInvoicePortalPlus_MarkReadMyInvoice_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -1962,6 +1962,72 @@ message ReadonlyTrialRun {
   string result = 15;
 }
 
+// 批量评测只接收服务端授权的合成目标、已发布题版和评价方案。不传题面和预期。
+message EvalChoice {
+  string key = 1 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$"];
+  string target = 2 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,32}$"];
+  string strategy = 3 [(buf.validate.field).string = {in: ["single", "multi"]}];
+  bool baseline = 4;
+}
+message EvalSpec {
+  string mode = 1 [(buf.validate.field).string = {in: ["retrieve", "generate"]}];
+  string suiteVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string profileVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  repeated EvalChoice targets = 4 [(buf.validate.field).repeated.max_items = 4];
+  int32 repetitions = 5 [(buf.validate.field).int32 = {gte: 0, lte: 5}];
+}
+message EvalTarget {
+  string key = 1;
+  string label = 2;
+  string agent = 3;
+  string versionID = 4;
+  string corpus = 5;
+  uint32 topK = 6;
+  string provider = 7;
+  string region = 8;
+  string recipient = 9;
+  string chargeMode = 10;
+  int64 maxMicros = 11;
+  string deploymentVersionID = 12;
+  string source = 13;
+}
+message EvalPlan {
+  repeated EvalTarget targets = 1;
+  string plan = 2;
+  string commandID = 3;
+  string confirmationDigest = 4;
+  int64 expiresAt = 5;
+  int64 deadline = 6;
+  string tenantID = 7;
+  string staffID = 8;
+  int32 total = 9;
+  int64 maxMicros = 10;
+  bool canStart = 11;
+  int32 sampleCount = 12;
+  int64 maxReadBytes = 13;
+  int64 maxObjects = 14;
+}
+message StartEvalBatchRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32768}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message EvalBatchKey {
+  string batchID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 revision = 2;
+}
+message EvalProgress {
+  string batchID = 1;
+  string experimentID = 2;
+  string state = 3;
+  int32 total = 4;
+  int32 received = 5;
+  int64 deadline = 6;
+  int64 maxMicros = 7;
+  int64 revision = 8;
+}
+
 // 空请求列出核准的试跑目标。自定义问题仅允许明确授权的业务库，且不写入运行清单。
 message KnowledgeTrialSpec {
   string target = 1 [(buf.validate.field).string.max_bytes = 32];

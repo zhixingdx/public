@@ -11,6 +11,9 @@ import "shared/payment/v1/plus_message.proto";
 import "shared/trade/v1/plus_message.proto";
 
 service SharedTradeManagePlus {
+  // 仅内网财务工作负载，禁止注册 HTTP。
+  rpc ListFinancialFacts(ListFinancialFactsRequest) returns (FinancialFactsPage);
+
   // 仅限 shared-invoice。开票资格按原单和已交份额核验。
   rpc PreviewInvoice(PreviewInvoiceRequest) returns (InvoicePreview);
   rpc HoldInvoice(InvoiceCommand) returns (InvoiceReceipt);

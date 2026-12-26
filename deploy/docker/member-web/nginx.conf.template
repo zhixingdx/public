@@ -94,6 +94,13 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$aftersale;
     }
+
+    location ~ ^/api/shared/invoice/portal/plus/(?:member/apply|member/correct|member/document|member/download|member/get|member/inbox|member/list|member/listDocuments|member/listTitles|member/originals|member/preview|member/read|member/saveTitle|member/withdraw)$ {
+        limit_except POST { deny all; }
+        set $invoice shared-invoice:12123;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$invoice;
+    }
     location ~ ^/api/shared/promotion/portal/plus/coupon/(?:available|claim|mine)$ {
         limit_except POST { deny all; }
         set $promotion shared-promotion:12121;

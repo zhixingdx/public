@@ -16,6 +16,21 @@ base-subscription-get:
 base-subscription-post:
   port: 12011
   paths: [term/resourcePacks, credits/balance, budget/list, budget/set]
+base-eval-post:
+  port: 12022
+  paths:
+    - asset/list
+    - asset/get
+    - asset/saveDraft
+    - asset/publish
+    - asset/activate
+    - asset/enable
+    - asset/disable
+    - asset/listPublished
+    - sample/write
+    - sample/list
+    - sample/readExpectation
+    - experiment/report
 base-model-post:
   port: 12021
   paths:
@@ -39,7 +54,7 @@ base-model-post:
     - usage/list
 shared-ai-post:
   port: 11105
-  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/readonly/prepare, run/readonly/start, run/readonly/detail, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, listAgentGrants, upsertAgentGrant, translation/translate]
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/readonly/prepare, run/readonly/start, run/readonly/detail, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, eval/prepare, eval/start, eval/detail, eval/stop, listAgentGrants, upsertAgentGrant, translation/translate]
 shared-project-post:
   port: 11115
   paths: [project/listProgressAgents]

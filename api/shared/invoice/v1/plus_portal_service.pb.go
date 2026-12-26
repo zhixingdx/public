@@ -25,7 +25,7 @@ var File_shared_invoice_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_invoice_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/invoice/v1/plus_portal_service.proto\x12\x12api.shared.invoice\x1a\x1cgoogle/api/annotations.proto\x1a$shared/invoice/v1/plus_message.proto2\xde\v\n" +
+	"+shared/invoice/v1/plus_portal_service.proto\x12\x12api.shared.invoice\x1a\x1cgoogle/api/annotations.proto\x1a$shared/invoice/v1/plus_message.proto2\xa1\x10\n" +
 	"\x17SharedInvoicePortalPlus\x12\x92\x01\n" +
 	"\x10PreviewMyInvoice\x12\".api.shared.invoice.PreviewRequest\x1a\x1f.api.shared.invoice.Eligibility\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/portal/plus/member/preview\x12\x93\x01\n" +
 	"\x12SaveTitleMyInvoice\x12\x1f.api.shared.invoice.TitleChange\x1a\x1f.api.shared.invoice.ProfileView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/invoice/portal/plus/member/saveTitle\x12\x96\x01\n" +
@@ -36,27 +36,38 @@ const file_shared_invoice_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x11WithdrawMyInvoice\x12\x1a.api.shared.invoice.Change\x1a .api.shared.invoice.FilingDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/invoice/portal/plus/member/withdraw\x12\x8f\x01\n" +
 	"\x10CorrectMyInvoice\x12\x1e.api.shared.invoice.Correction\x1a .api.shared.invoice.FilingDetail\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/invoice/portal/plus/member/correct\x12\x9e\x01\n" +
 	"\x16ListDocumentsMyInvoice\x12!.api.shared.invoice.DocumentQuery\x1a .api.shared.invoice.DocumentPage\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/invoice/portal/plus/member/listDocuments\x12\x97\x01\n" +
-	"\x14GetDocumentMyInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\".api.shared.invoice.DocumentDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/invoice/portal/plus/member/documentBQ\n" +
+	"\x14GetDocumentMyInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\".api.shared.invoice.DocumentDetail\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/invoice/portal/plus/member/document\x12\x94\x01\n" +
+	"\x16ListOriginalsMyInvoice\x12\x1f.api.shared.invoice.DocumentKey\x1a\x1c.api.shared.invoice.Archives\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/invoice/portal/plus/member/originals\x12\x95\x01\n" +
+	"\x11DownloadMyInvoice\x12\x1f.api.shared.invoice.OriginalKey\x1a#.api.shared.invoice.PrivateDownload\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/invoice/portal/plus/member/download\x12\x88\x01\n" +
+	"\x0eInboxMyInvoice\x12\x1e.api.shared.invoice.InboxQuery\x1a\x1d.api.shared.invoice.InboxPage\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/invoice/portal/plus/member/inbox\x12\x86\x01\n" +
+	"\x11MarkReadMyInvoice\x12\x1d.api.shared.invoice.NoticeKey\x1a\x1a.api.shared.invoice.Notice\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/invoice/portal/plus/member/readBQ\n" +
 	"\x12api.shared.invoiceP\x01Z9github.com/zhixingdx/public/api/shared/invoice/v1;invoiceb\x06proto3"
 
 var file_shared_invoice_v1_plus_portal_service_proto_goTypes = []any{
-	(*PreviewRequest)(nil), // 0: api.shared.invoice.PreviewRequest
-	(*TitleChange)(nil),    // 1: api.shared.invoice.TitleChange
-	(*ProfileQuery)(nil),   // 2: api.shared.invoice.ProfileQuery
-	(*Application)(nil),    // 3: api.shared.invoice.Application
-	(*FilingKey)(nil),      // 4: api.shared.invoice.FilingKey
-	(*FilingFilter)(nil),   // 5: api.shared.invoice.FilingFilter
-	(*Change)(nil),         // 6: api.shared.invoice.Change
-	(*Correction)(nil),     // 7: api.shared.invoice.Correction
-	(*DocumentQuery)(nil),  // 8: api.shared.invoice.DocumentQuery
-	(*DocumentKey)(nil),    // 9: api.shared.invoice.DocumentKey
-	(*Eligibility)(nil),    // 10: api.shared.invoice.Eligibility
-	(*ProfileView)(nil),    // 11: api.shared.invoice.ProfileView
-	(*ProfilePage)(nil),    // 12: api.shared.invoice.ProfilePage
-	(*FilingDetail)(nil),   // 13: api.shared.invoice.FilingDetail
-	(*FilingPage)(nil),     // 14: api.shared.invoice.FilingPage
-	(*DocumentPage)(nil),   // 15: api.shared.invoice.DocumentPage
-	(*DocumentDetail)(nil), // 16: api.shared.invoice.DocumentDetail
+	(*PreviewRequest)(nil),  // 0: api.shared.invoice.PreviewRequest
+	(*TitleChange)(nil),     // 1: api.shared.invoice.TitleChange
+	(*ProfileQuery)(nil),    // 2: api.shared.invoice.ProfileQuery
+	(*Application)(nil),     // 3: api.shared.invoice.Application
+	(*FilingKey)(nil),       // 4: api.shared.invoice.FilingKey
+	(*FilingFilter)(nil),    // 5: api.shared.invoice.FilingFilter
+	(*Change)(nil),          // 6: api.shared.invoice.Change
+	(*Correction)(nil),      // 7: api.shared.invoice.Correction
+	(*DocumentQuery)(nil),   // 8: api.shared.invoice.DocumentQuery
+	(*DocumentKey)(nil),     // 9: api.shared.invoice.DocumentKey
+	(*OriginalKey)(nil),     // 10: api.shared.invoice.OriginalKey
+	(*InboxQuery)(nil),      // 11: api.shared.invoice.InboxQuery
+	(*NoticeKey)(nil),       // 12: api.shared.invoice.NoticeKey
+	(*Eligibility)(nil),     // 13: api.shared.invoice.Eligibility
+	(*ProfileView)(nil),     // 14: api.shared.invoice.ProfileView
+	(*ProfilePage)(nil),     // 15: api.shared.invoice.ProfilePage
+	(*FilingDetail)(nil),    // 16: api.shared.invoice.FilingDetail
+	(*FilingPage)(nil),      // 17: api.shared.invoice.FilingPage
+	(*DocumentPage)(nil),    // 18: api.shared.invoice.DocumentPage
+	(*DocumentDetail)(nil),  // 19: api.shared.invoice.DocumentDetail
+	(*Archives)(nil),        // 20: api.shared.invoice.Archives
+	(*PrivateDownload)(nil), // 21: api.shared.invoice.PrivateDownload
+	(*InboxPage)(nil),       // 22: api.shared.invoice.InboxPage
+	(*Notice)(nil),          // 23: api.shared.invoice.Notice
 }
 var file_shared_invoice_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.invoice.SharedInvoicePortalPlus.PreviewMyInvoice:input_type -> api.shared.invoice.PreviewRequest
@@ -69,18 +80,26 @@ var file_shared_invoice_v1_plus_portal_service_proto_depIdxs = []int32{
 	7,  // 7: api.shared.invoice.SharedInvoicePortalPlus.CorrectMyInvoice:input_type -> api.shared.invoice.Correction
 	8,  // 8: api.shared.invoice.SharedInvoicePortalPlus.ListDocumentsMyInvoice:input_type -> api.shared.invoice.DocumentQuery
 	9,  // 9: api.shared.invoice.SharedInvoicePortalPlus.GetDocumentMyInvoice:input_type -> api.shared.invoice.DocumentKey
-	10, // 10: api.shared.invoice.SharedInvoicePortalPlus.PreviewMyInvoice:output_type -> api.shared.invoice.Eligibility
-	11, // 11: api.shared.invoice.SharedInvoicePortalPlus.SaveTitleMyInvoice:output_type -> api.shared.invoice.ProfileView
-	12, // 12: api.shared.invoice.SharedInvoicePortalPlus.ListTitlesMyInvoice:output_type -> api.shared.invoice.ProfilePage
-	13, // 13: api.shared.invoice.SharedInvoicePortalPlus.ApplyMyInvoice:output_type -> api.shared.invoice.FilingDetail
-	13, // 14: api.shared.invoice.SharedInvoicePortalPlus.GetMyInvoice:output_type -> api.shared.invoice.FilingDetail
-	14, // 15: api.shared.invoice.SharedInvoicePortalPlus.ListMyInvoice:output_type -> api.shared.invoice.FilingPage
-	13, // 16: api.shared.invoice.SharedInvoicePortalPlus.WithdrawMyInvoice:output_type -> api.shared.invoice.FilingDetail
-	13, // 17: api.shared.invoice.SharedInvoicePortalPlus.CorrectMyInvoice:output_type -> api.shared.invoice.FilingDetail
-	15, // 18: api.shared.invoice.SharedInvoicePortalPlus.ListDocumentsMyInvoice:output_type -> api.shared.invoice.DocumentPage
-	16, // 19: api.shared.invoice.SharedInvoicePortalPlus.GetDocumentMyInvoice:output_type -> api.shared.invoice.DocumentDetail
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	9,  // 10: api.shared.invoice.SharedInvoicePortalPlus.ListOriginalsMyInvoice:input_type -> api.shared.invoice.DocumentKey
+	10, // 11: api.shared.invoice.SharedInvoicePortalPlus.DownloadMyInvoice:input_type -> api.shared.invoice.OriginalKey
+	11, // 12: api.shared.invoice.SharedInvoicePortalPlus.InboxMyInvoice:input_type -> api.shared.invoice.InboxQuery
+	12, // 13: api.shared.invoice.SharedInvoicePortalPlus.MarkReadMyInvoice:input_type -> api.shared.invoice.NoticeKey
+	13, // 14: api.shared.invoice.SharedInvoicePortalPlus.PreviewMyInvoice:output_type -> api.shared.invoice.Eligibility
+	14, // 15: api.shared.invoice.SharedInvoicePortalPlus.SaveTitleMyInvoice:output_type -> api.shared.invoice.ProfileView
+	15, // 16: api.shared.invoice.SharedInvoicePortalPlus.ListTitlesMyInvoice:output_type -> api.shared.invoice.ProfilePage
+	16, // 17: api.shared.invoice.SharedInvoicePortalPlus.ApplyMyInvoice:output_type -> api.shared.invoice.FilingDetail
+	16, // 18: api.shared.invoice.SharedInvoicePortalPlus.GetMyInvoice:output_type -> api.shared.invoice.FilingDetail
+	17, // 19: api.shared.invoice.SharedInvoicePortalPlus.ListMyInvoice:output_type -> api.shared.invoice.FilingPage
+	16, // 20: api.shared.invoice.SharedInvoicePortalPlus.WithdrawMyInvoice:output_type -> api.shared.invoice.FilingDetail
+	16, // 21: api.shared.invoice.SharedInvoicePortalPlus.CorrectMyInvoice:output_type -> api.shared.invoice.FilingDetail
+	18, // 22: api.shared.invoice.SharedInvoicePortalPlus.ListDocumentsMyInvoice:output_type -> api.shared.invoice.DocumentPage
+	19, // 23: api.shared.invoice.SharedInvoicePortalPlus.GetDocumentMyInvoice:output_type -> api.shared.invoice.DocumentDetail
+	20, // 24: api.shared.invoice.SharedInvoicePortalPlus.ListOriginalsMyInvoice:output_type -> api.shared.invoice.Archives
+	21, // 25: api.shared.invoice.SharedInvoicePortalPlus.DownloadMyInvoice:output_type -> api.shared.invoice.PrivateDownload
+	22, // 26: api.shared.invoice.SharedInvoicePortalPlus.InboxMyInvoice:output_type -> api.shared.invoice.InboxPage
+	23, // 27: api.shared.invoice.SharedInvoicePortalPlus.MarkReadMyInvoice:output_type -> api.shared.invoice.Notice
+	14, // [14:28] is the sub-list for method output_type
+	0,  // [0:14] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

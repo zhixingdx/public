@@ -4020,12 +4020,15 @@ type CreditAttribution struct {
 	ActorType string                 `protobuf:"bytes,2,opt,name=actorType,proto3" json:"actorType,omitempty"`
 	ActorID   string                 `protobuf:"bytes,3,opt,name=actorID,proto3" json:"actorID,omitempty"`
 	Purpose   string                 `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	// 预留应用与实验引用，未开放时禁止填写。
+	// 预留应用引用，未开放时禁止填写。
 	ApplicationTenantID string `protobuf:"bytes,5,opt,name=applicationTenantID,proto3" json:"applicationTenantID,omitempty"`
 	ApplicationID       string `protobuf:"bytes,6,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
-	ExperimentID        string `protobuf:"bytes,7,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 仅 eval 用途，由模型服务核实受托员工和固定生成步骤后填充。按任务池合计。
+	ExperimentID  string `protobuf:"bytes,7,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
+	ItemID        string `protobuf:"bytes,8,opt,name=itemID,proto3" json:"itemID,omitempty"`
+	StaffID       string `protobuf:"bytes,9,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreditAttribution) Reset() {
@@ -4103,6 +4106,20 @@ func (x *CreditAttribution) GetApplicationID() string {
 func (x *CreditAttribution) GetExperimentID() string {
 	if x != nil {
 		return x.ExperimentID
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetItemID() string {
+	if x != nil {
+		return x.ItemID
+	}
+	return ""
+}
+
+func (x *CreditAttribution) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
 	}
 	return ""
 }
@@ -5777,7 +5794,7 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\x04mode\x18\x02 \x01(\tR\x04mode\x12\x1e\n" +
 	"\n" +
 	"limitBytes\x18\x03 \x01(\x03R\n" +
-	"limitBytes\"\xf9\x01\n" +
+	"limitBytes\"\xab\x02\n" +
 	"\x11CreditAttribution\x12\x16\n" +
 	"\x06caller\x18\x01 \x01(\tR\x06caller\x12\x1c\n" +
 	"\tactorType\x18\x02 \x01(\tR\tactorType\x12\x18\n" +
@@ -5785,7 +5802,9 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\apurpose\x18\x04 \x01(\tR\apurpose\x120\n" +
 	"\x13applicationTenantID\x18\x05 \x01(\tR\x13applicationTenantID\x12$\n" +
 	"\rapplicationID\x18\x06 \x01(\tR\rapplicationID\x12\"\n" +
-	"\fexperimentID\x18\a \x01(\tR\fexperimentID\"\x97\x04\n" +
+	"\fexperimentID\x18\a \x01(\tR\fexperimentID\x12\x16\n" +
+	"\x06itemID\x18\b \x01(\tR\x06itemID\x12\x18\n" +
+	"\astaffID\x18\t \x01(\tR\astaffID\"\x97\x04\n" +
 	"\x15ReserveCreditsRequest\x12#\n" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aproject\x123\n" +
 	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12!\n" +

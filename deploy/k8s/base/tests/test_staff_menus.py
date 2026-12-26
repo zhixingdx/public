@@ -10,7 +10,7 @@ import yaml
 CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
-MODEL = ("base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
+MODEL = ("base-eval", "shared-ai-eval", "base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
 PURCHASE = ("personal-catalog", "personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-promotion", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
 
 
@@ -41,6 +41,72 @@ class StaffMenusTest(unittest.TestCase):
                     self.assertIn(f"('shared-ai-models', 'manage', '{prefix}{operation}'", tenant)
             self.assertCountEqual(exposed, bound)
 
+
+    def test_evaluation_gateway_and_staff_operations(self):
+        # 入口只暴露维护、预览、确认、查询和停止。领题、提交、计费与补单均不属于员工 HTTP 契约。
+        docker = ROOT / "deploy/docker"
+        sql = WEB_MENUS.read_text()
+        self.assertIn("name='shared-ai-eval' AND NOT FIND_IN_SET('base-eval',@services)", sql)
+        patterns = next(line for line in sql.splitlines() if "policy VARCHAR" in line)
+        self.assertIn("'base-eval'", patterns)
+        self.assertIn("'shared-ai-eval'", patterns)
+        staff = yaml.safe_load((CHART.parent / "web/staff-http.yaml").read_text())
+        platform = yaml.safe_load((CHART / "platform-http.yaml").read_text())["eval"]
+        tenant = yaml.safe_load((CHART / "tenant-http/eval.yaml").read_text())
+        rbac = yaml.safe_load((docker / "base/platform-menu.yaml").read_text())["extra"]["syncRBAC"]
+        self.assertEqual(list(platform), ["manage"])
+        self.assertEqual(list(tenant), ["scoped"])
+        for name, listener, methods, expected in [
+            ("plus_service", "manage", platform["manage"], 7),
+            ("plus_portal_service", "portal", tenant["scoped"], 12),
+        ]:
+            proto = (ROOT / f"backend/api/base/eval/v1/{name}.proto").read_text()
+            bound = dict(re.findall(
+                rf'rpc (\w+)\([^{{]*\{{\s*option \(google.api.http\) = \{{ post: "/api/base/eval/{listener}/([^"]+)"',
+                proto))
+            self.assertEqual(len(bound), expected)
+            self.assertEqual(list(methods), ["POST"])
+            self.assertCountEqual(bound.values(), methods["POST"])
+            if listener == "manage":
+                prefix = "/api.base.eval.BaseEvalManagePlus/"
+                operations = [op["name"][len(prefix):] for op in rbac["operations"]["data"]
+                              if op["name"].startswith(prefix)]
+                self.assertCountEqual(bound, operations)
+                urls = re.findall(r'"POST:/api/base/eval/manage/([^"]+)" base-eval:11022;',
+                                  (docker / "base/nginx.conf").read_text())
+                self.assertCountEqual(urls, methods["POST"])
+                continue
+            self.assertCountEqual(staff["base-eval-post"]["paths"], methods["POST"])
+            operations = re.findall(r"\('base-eval', '\w+', '/api.base.eval.BaseEvalPortalPlus/(\w+)'", sql)
+            self.assertCountEqual(bound, operations)
+            for file in ("site.local.conf", "nginx.conf.template"):
+                proxy = (docker / "tenant-web" / file).read_text()
+                pattern, body = re.search(r"location ~ (\^/api/base/eval/portal/\S+) \{([^\n]*\n[^\n]*\n[^\n]*)",
+                                          proxy).groups()
+                self.assertIn("limit_except POST { deny all; }", body)
+                self.assertIn("base-eval:12022", body)
+                for path in bound.values():
+                    self.assertRegex("/api/base/eval/portal/" + path, pattern)
+        standalone = re.findall(r"\('shared-ai-eval', '(\w+)', '/api\.[^/]+/(\w+)'", sql)
+        self.assertCountEqual(standalone, [
+            ("read", "ListPublished"), ("read", "ReadReport"), ("read", "DetailAgent"), ("read", "PrepareEvalBatch"),
+            ("read", "GetEvalBatch"), ("write", "StartEvalBatch"), ("write", "StopEvalBatch"),
+        ])
+        # 共用操作的标题也须一致，才能在首次部署时去重，两个菜单仍独立授权。
+        detail = re.findall(r"\('(shared-ai-agents|shared-ai-eval)', 'read', '/api.shared.ai.SharedAiManage/DetailAgent', '([^']+)'", sql)
+        self.assertCountEqual([row[0] for row in detail], ["shared-ai-agents", "shared-ai-eval"])
+        self.assertEqual(len({row[1] for row in detail}), 1)
+        shared = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())["ai"]
+        expected = ["eval/prepare", "eval/start", "eval/detail", "eval/stop"]
+        for routes in (shared["manage"], staff["shared-ai-post"]):
+            self.assertCountEqual([path for path in routes["paths"] if path.startswith("eval/")], expected)
+        self.assertFalse(any(path.startswith("eval/") for path in shared["portal"]["paths"]))
+        self.assertNotIn("base-eval", (CHART.parent / "web/member-http.yaml").read_text())
+        independent = (docker / "tenant-web/site.local.conf").read_text()
+        routes = re.findall(r"location ~ (\^/api/shared/ai/manage/\S+) \{", independent)
+        for path in expected:
+            self.assertTrue(any(re.fullmatch(route, "/api/shared/ai/manage/" + path) for route in routes))
+        self.assertFalse(any(re.fullmatch(route, "/api/shared/ai/manage/eval/claim") for route in routes))
 
     def test_overview_permissions(self):
         example = yaml.safe_load((CHART / "examples/tenant-console-menus.yaml").read_text())

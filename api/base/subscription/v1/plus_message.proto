@@ -493,10 +493,13 @@ message CreditAttribution {
   string actorType = 2;
   string actorID = 3;
   string purpose = 4;
-  // 预留应用与实验引用，未开放时禁止填写。
+  // 预留应用引用，未开放时禁止填写。
   string applicationTenantID = 5;
   string applicationID = 6;
+  // 仅 eval 用途，由模型服务核实受托员工和固定生成步骤后填充。按任务池合计。
   string experimentID = 7;
+  string itemID = 8;
+  string staffID = 9;
 }
 
 // 项目、费率版本及摘要随首次预占冻结。tenantID 唯一来自双向认证调用的 metadata。

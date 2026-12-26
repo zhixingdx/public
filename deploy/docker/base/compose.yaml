@@ -16,6 +16,17 @@ configs:
         knowledgeGRPC:
           addr: "0.0.0.0:14010"
           mtls: {certFile: /knowledge-tls/cert.pem, keyFile: /knowledge-tls/key.pem, clientCAFile: /knowledge-tls/ca.pem}
+  eval-rpc:
+    content: |
+      server:
+        grpc:
+          mtls: {certFile: /eval-tls/cert.pem, keyFile: /eval-tls/key.pem, clientCAFile: /eval-tls/ca.pem}
+  eval-ai:
+    content: |
+      workflow: {hostPort: "temporal:7233", namespace: default}
+      services: {base-eval: "base-eval:10022"}
+      extra:
+        evalTLS: {certFile: /eval-tls/cert.pem, keyFile: /eval-tls/key.pem, caFile: /eval-tls/ca.pem, serverName: base-eval}
   model-rpc:
     content: |
       server:
@@ -67,6 +78,19 @@ configs:
           keyFile: /trade-client/key.pem
           caFile: /trade-client/ca.pem
           serverNames: {shared-trade: shared-trade}
+  invoice-client:
+    content: |
+      extra:
+        tradeTLS:
+          certFile: /trade-client/cert.pem
+          keyFile: /trade-client/key.pem
+          caFile: /trade-client/ca.pem
+          serverNames: {shared-trade: shared-trade}
+        catalogTLS:
+          certFile: /catalog-client/cert.pem
+          keyFile: /catalog-client/key.pem
+          caFile: /catalog-client/catalog-ca.pem
+          serverNames: {shared-catalog: shared-catalog}
   cart-server:
     content: |
       server:
@@ -408,6 +432,26 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/model-server-tls:/model-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/credits-client-tls:/credits-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/model/config.yaml:/etc/oipivot/model/zz.local.yaml:ro
+  base-eval:
+    <<: *service
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/eval/zzz.project.yaml}
+      - {source: eval-rpc, target: /etc/oipivot/eval/zzz.eval.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/eval/zzzz.validity.yaml}
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-eval:${OIPIVOT_TAG:-dev}
+    depends_on:
+      temporal: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-subscription: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/eval-server-tls:/eval-tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/eval/fields.json:/run/secrets/eval-fields.json:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/eval/config.yaml:/etc/oipivot/eval/zz.local.yaml:ro
   base-knowledge:
     <<: *service
     configs:
@@ -500,15 +544,19 @@ services:
       - {source: oipivot-project, target: /etc/oipivot/ai/zzz.project.yaml}
       - {source: model-ai, target: /etc/oipivot/ai/zzz.model.yaml}
       - {source: knowledge-ai, target: /etc/oipivot/ai/zzz.knowledge.yaml}
+      - {source: eval-ai, target: /etc/oipivot/ai/zzz.eval.yaml}
       - {source: tenant-validity, target: /etc/oipivot/ai/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-ai:${OIPIVOT_TAG:-dev}
     depends_on:
+      temporal: {condition: service_healthy}
+      base-eval: {condition: service_started}
       mysql: {condition: service_healthy}
       redis: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
     volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/eval-client-tls:/eval-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/model-client-tls:/model-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/project-ai-tls/shared-ai:/project-ai-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-ai/fields.json:/run/secrets/ai-run-fields.json:ro
@@ -884,6 +932,29 @@ services:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-aftersale/config.yaml:/etc/oipivot/aftersale/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-aftersale-tls:/trade-client:ro
+  shared-invoice:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-invoice:${OIPIVOT_TAG:-dev}
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/invoice/zzz.project.yaml}
+      - {source: invoice-client, target: /etc/oipivot/invoice/zzz.client.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/invoice/zzzz.validity.yaml}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
+      base-static: {condition: service_started}
+      shared-catalog: {condition: service_started}
+      shared-trade: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-invoice/config.yaml:/etc/oipivot/invoice/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-invoice-tls:/trade-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/invoice-client-tls:/catalog-client:ro
   shared-trade:
     <<: *service
     environment: {OIPIVOT_REQUIRE_GRPC_MTLS: "true"}
