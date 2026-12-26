@@ -642,6 +642,7 @@ extra:
         - {"name": "/api.base.tenant.BaseTenantManage/DetailJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailJoin"}
         - {"name": "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "查看收款商户"}
         - {"name": "/api.shared.payment.SharedPaymentManagePlus/ApprovePartnerMerchant", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核准或停用签约商户"}
+        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ReviewMerchantUse", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核准、拒绝或撤销商户收款用途"}
         - {"name": "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核实并办结商户解约"}
         - {"name": "/api.base.tenant.BaseTenantManage/ListJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListJoin"}
         - {"name": "/api.base.user.BaseUserManage/ListThirdAccountSyncItem", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAccountSyncItem"}

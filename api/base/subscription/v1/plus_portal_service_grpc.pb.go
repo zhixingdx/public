@@ -42,6 +42,7 @@ const (
 	BaseSubscriptionPortalPlus_SetBudget_FullMethodName                  = "/api.base.subscription.BaseSubscriptionPortalPlus/SetBudget"
 	BaseSubscriptionPortalPlus_ReserveCredits_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/ReserveCredits"
 	BaseSubscriptionPortalPlus_GetCreditReservation_FullMethodName       = "/api.base.subscription.BaseSubscriptionPortalPlus/GetCreditReservation"
+	BaseSubscriptionPortalPlus_CheckCreditCharges_FullMethodName         = "/api.base.subscription.BaseSubscriptionPortalPlus/CheckCreditCharges"
 	BaseSubscriptionPortalPlus_CommitCredits_FullMethodName              = "/api.base.subscription.BaseSubscriptionPortalPlus/CommitCredits"
 	BaseSubscriptionPortalPlus_ReleaseCredits_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/ReleaseCredits"
 )
@@ -94,6 +95,8 @@ type BaseSubscriptionPortalPlusClient interface {
 	ReserveCredits(ctx context.Context, in *ReserveCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
 	GetCreditReservation(ctx context.Context, in *GetCreditReservationRequest, opts ...grpc.CallOption) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
+	CheckCreditCharges(ctx context.Context, in *CreditChargesRequest, opts ...grpc.CallOption) (*CreditChargesReply, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
 	CommitCredits(ctx context.Context, in *CommitCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。
@@ -328,6 +331,16 @@ func (c *baseSubscriptionPortalPlusClient) GetCreditReservation(ctx context.Cont
 	return out, nil
 }
 
+func (c *baseSubscriptionPortalPlusClient) CheckCreditCharges(ctx context.Context, in *CreditChargesRequest, opts ...grpc.CallOption) (*CreditChargesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditChargesReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CheckCreditCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseSubscriptionPortalPlusClient) CommitCredits(ctx context.Context, in *CommitCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreditReservation)
@@ -396,6 +409,8 @@ type BaseSubscriptionPortalPlusServer interface {
 	ReserveCredits(context.Context, *ReserveCreditsRequest) (*CreditReservation, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
 	GetCreditReservation(context.Context, *GetCreditReservationRequest) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
+	CheckCreditCharges(context.Context, *CreditChargesRequest) (*CreditChargesReply, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
 	CommitCredits(context.Context, *CommitCreditsRequest) (*CreditReservation, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。
@@ -475,6 +490,9 @@ func (UnimplementedBaseSubscriptionPortalPlusServer) ReserveCredits(context.Cont
 }
 func (UnimplementedBaseSubscriptionPortalPlusServer) GetCreditReservation(context.Context, *GetCreditReservationRequest) (*CreditReservation, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCreditReservation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) CheckCreditCharges(context.Context, *CreditChargesRequest) (*CreditChargesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckCreditCharges not implemented")
 }
 func (UnimplementedBaseSubscriptionPortalPlusServer) CommitCredits(context.Context, *CommitCreditsRequest) (*CreditReservation, error) {
 	return nil, status.Error(codes.Unimplemented, "method CommitCredits not implemented")
@@ -900,6 +918,24 @@ func _BaseSubscriptionPortalPlus_GetCreditReservation_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseSubscriptionPortalPlus_CheckCreditCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreditChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).CheckCreditCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_CheckCreditCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).CheckCreditCharges(ctx, req.(*CreditChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseSubscriptionPortalPlus_CommitCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CommitCreditsRequest)
 	if err := dec(in); err != nil {
@@ -1030,6 +1066,10 @@ var BaseSubscriptionPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCreditReservation",
 			Handler:    _BaseSubscriptionPortalPlus_GetCreditReservation_Handler,
+		},
+		{
+			MethodName: "CheckCreditCharges",
+			Handler:    _BaseSubscriptionPortalPlus_CheckCreditCharges_Handler,
 		},
 		{
 			MethodName: "CommitCredits",

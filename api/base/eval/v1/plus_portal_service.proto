@@ -6,7 +6,9 @@ option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
 option java_multiple_files = true;
 option java_package = "api.base.eval";
 
+import "base/eval/v1/attestation_api.proto";
 import "base/eval/v1/plus_message.proto";
+import "base/eval/v1/review_api.proto";
 import "google/api/annotations.proto";
 
 service BaseEvalPortalPlus {
@@ -58,6 +60,42 @@ service BaseEvalPortalPlus {
   rpc ReadReport(ReportKey) returns (EvaluationReport) {
     option (google.api.http) = { post: "/api/base/eval/portal/experiment/report" body: "*" };
   }
+  // 提名本人当前报告中的一个合格候选。
+  rpc NominateAttestation(AttestationNomination) returns (AttestationView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/attestation/nominate" body: "*" };
+  }
+  // 按报告修订和候选重开本人提名的证明。
+  rpc GetAttestation(AttestationKey) returns (AttestationView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/attestation/get" body: "*" };
+  }
+  // 追加本人提名的证明撤销修订。
+  rpc RevokeAttestation(AttestationRevocation) returns (AttestationView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/attestation/revoke" body: "*" };
+  }
+  // 按单一用途和目标核真。仅允许经双向认证的 shared-ai 按受托办理员工调用。
+  rpc VerifyAttestation(AttestationCheck) returns (AttestationResult) {}
+  // 领取或重开本人受派的匿名任务，签发短期单次票据。
+  rpc ClaimReview(ReviewClaimRequest) returns (ReviewTask) {
+    option (google.api.http) = { post: "/api/base/eval/portal/review/claim" body: "*" };
+  }
+  // 提交本人独立判断。
+  rpc SubmitReview(ReviewSubmission) returns (Receipt) {
+    option (google.api.http) = { post: "/api/base/eval/portal/review/submit" body: "*" };
+  }
+  // 提交独立判断后，裁决初评分歧。
+  rpc DecideReview(ReviewSubmission) returns (Receipt) {
+    option (google.api.http) = { post: "/api/base/eval/portal/review/decide" body: "*" };
+  }
+  // 本人回避或报告破盲。
+  rpc WithdrawReview(ReviewWithdrawal) returns (Receipt) {
+    option (google.api.http) = { post: "/api/base/eval/portal/review/withdraw" body: "*" };
+  }
+  // 只读核对材料绑定，允许本地解密及审计，不能据此交付。仅允许经双向认证的 shared-ai 按受托评阅员工调用。
+  rpc PreviewReviewTicket(ReviewTicketRequest) returns (ReviewGrant) {}
+  // 一次性核销材料查看授权。仅允许经双向认证的 shared-ai 按受托评阅员工调用。
+  rpc ConsumeReviewTicket(ReviewTicketRequest) returns (ReviewGrant) {}
+  // 核实材料清退范围。仅允许经双向认证的 shared-ai 按原实验归属员工调用。
+  rpc CheckReviewMaterials(ReviewMaterialsRequest) returns (ReviewMaterialsReply) {}
   // 核对题集、版本和执行要求。仅允许经双向认证的 shared-ai 按受托员工调用。
   rpc DescribeSuite(Blueprint) returns (Requirements) {}
   // 按已确认请求锁定实验计划。仅允许经双向认证的 shared-ai 按受托员工调用。

@@ -65,6 +65,7 @@ const OperationSharedProjectManagePlusPlanMilestone = "/api.shared.project.Share
 const OperationSharedProjectManagePlusPostComment = "/api.shared.project.SharedProjectManagePlus/PostComment"
 const OperationSharedProjectManagePlusPrepareRelease = "/api.shared.project.SharedProjectManagePlus/PrepareRelease"
 const OperationSharedProjectManagePlusPreviewPlan = "/api.shared.project.SharedProjectManagePlus/PreviewPlan"
+const OperationSharedProjectManagePlusReadProgressEffects = "/api.shared.project.SharedProjectManagePlus/ReadProgressEffects"
 const OperationSharedProjectManagePlusReadTenantSetting = "/api.shared.project.SharedProjectManagePlus/ReadTenantSetting"
 const OperationSharedProjectManagePlusRecordHandover = "/api.shared.project.SharedProjectManagePlus/RecordHandover"
 const OperationSharedProjectManagePlusRecordMilestone = "/api.shared.project.SharedProjectManagePlus/RecordMilestone"
@@ -193,6 +194,8 @@ type SharedProjectManagePlusHTTPServer interface {
 	PrepareRelease(context.Context, *ProjectCommand) (*ActionResult, error)
 	// PreviewPlan [免权限] 根据目标提出计划建议
 	PreviewPlan(context.Context, *ProjectQuery) (*Suggestion, error)
+	// ReadProgressEffects 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
+	ReadProgressEffects(context.Context, *ProgressEffectsRequest) (*ProgressEffects, error)
 	// ReadTenantSetting 读取本单位项目设置
 	ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error)
 	// RecordHandover [免权限] 移交或确认接收
@@ -266,6 +269,7 @@ func RegisterSharedProjectManagePlusHTTPServer(s *http.Server, srv SharedProject
 	r.Handle("POST", "/api/shared/project/manage/project/checkClosure", _SharedProjectManagePlus_CheckClosure1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/capabilities", _SharedProjectManagePlus_Capabilities1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/listAssistantBindings", _SharedProjectManagePlus_ListAssistantBindings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/project/manage/project/readProgressEffects", _SharedProjectManagePlus_ReadProgressEffects0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/readTenantSetting", _SharedProjectManagePlus_ReadTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/updateTenantSetting", _SharedProjectManagePlus_UpdateTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/project/manage/project/appointReplacement", _SharedProjectManagePlus_AppointReplacement0_HTTP_Handler(srv))
@@ -504,6 +508,25 @@ func _SharedProjectManagePlus_ListAssistantBindings0_HTTP_Handler(srv SharedProj
 			return err
 		}
 		reply := out.(*BindingChoices)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedProjectManagePlus_ReadProgressEffects0_HTTP_Handler(srv SharedProjectManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ProgressEffectsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedProjectManagePlusReadProgressEffects)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadProgressEffects(ctx, req.(*ProgressEffectsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProgressEffects)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1916,6 +1939,8 @@ type SharedProjectManagePlusHTTPClient interface {
 	PrepareRelease(ctx context.Context, req *ProjectCommand, opts ...http.CallOption) (rsp *ActionResult, err error)
 	// PreviewPlan [免权限] 根据目标提出计划建议
 	PreviewPlan(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *Suggestion, err error)
+	// ReadProgressEffects 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
+	ReadProgressEffects(ctx context.Context, req *ProgressEffectsRequest, opts ...http.CallOption) (rsp *ProgressEffects, err error)
 	// ReadTenantSetting 读取本单位项目设置
 	ReadTenantSetting(ctx context.Context, req *ProjectQuery, opts ...http.CallOption) (rsp *SettingView, err error)
 	// RecordHandover [免权限] 移交或确认接收
@@ -2841,6 +2866,24 @@ func (c *SharedProjectManagePlusHTTPClientImpl) PreviewPlan(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedProjectManagePlusPreviewPlan),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReadProgressEffects 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
+func (c *SharedProjectManagePlusHTTPClientImpl) ReadProgressEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...http.CallOption) (*ProgressEffects, error) {
+	var out ProgressEffects
+	pattern := "/api/shared/project/manage/project/readProgressEffects"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedProjectManagePlusReadProgressEffects),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

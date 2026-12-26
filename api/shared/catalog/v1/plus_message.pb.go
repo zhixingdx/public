@@ -10265,7 +10265,7 @@ func (x *CollectionSellerRequest) GetSellerPartyID() string {
 	return ""
 }
 
-// 只返回核准结论和修订。按销方查询省略绑定和店铺字段，店铺无当前绑定时仅返回 shopEnabled。
+// 按销方查询省略绑定和店铺字段，店铺无当前绑定时仅返回 shopEnabled。
 type CollectionSellerReply struct {
 	state                 protoimpl.MessageState `protogen:"open.v1"`
 	SellerPartyID         string                 `protobuf:"bytes,1,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
@@ -10277,7 +10277,10 @@ type CollectionSellerReply struct {
 	BindingUntil  int64 `protobuf:"varint,6,opt,name=bindingUntil,proto3" json:"bindingUntil,omitempty"`
 	SellerEnabled bool  `protobuf:"varint,7,opt,name=sellerEnabled,proto3" json:"sellerEnabled,omitempty"`
 	// 店铺已启用且未临时打烊，独立于销方核准状态。
-	ShopEnabled   bool `protobuf:"varint,8,opt,name=shopEnabled,proto3" json:"shopEnabled,omitempty"`
+	ShopEnabled bool `protobuf:"varint,8,opt,name=shopEnabled,proto3" json:"shopEnabled,omitempty"`
+	// 仅按销方核实有效资格时提供凭证引用和此次目录查询的数据库时间（Unix 秒）。
+	EvidenceID    string `protobuf:"bytes,9,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
+	VerifiedAt    int64  `protobuf:"varint,10,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -10366,6 +10369,20 @@ func (x *CollectionSellerReply) GetShopEnabled() bool {
 		return x.ShopEnabled
 	}
 	return false
+}
+
+func (x *CollectionSellerReply) GetEvidenceID() string {
+	if x != nil {
+		return x.EvidenceID
+	}
+	return ""
+}
+
+func (x *CollectionSellerReply) GetVerifiedAt() int64 {
+	if x != nil {
+		return x.VerifiedAt
+	}
+	return 0
 }
 
 // 一个卖方店点的实物供货核验。行号唯一，同一销售规格可出现在多行。
@@ -12890,7 +12907,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x121\n" +
 	"\x06shopID\x18\x02 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x06shopID\x12?\n" +
 	"\rsellerPartyID\x18\x03 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID:~\xbaH{\x1ay\n" +
-	"\x18collection_seller_target\x12*店铺与销方必须且只能指定一项\x1a1(this.shopID != '') != (this.sellerPartyID != '')\"\xdb\x02\n" +
+	"\x18collection_seller_target\x12*店铺与销方必须且只能指定一项\x1a1(this.shopID != '') != (this.sellerPartyID != '')\"\x9b\x03\n" +
 	"\x15CollectionSellerReply\x12$\n" +
 	"\rsellerPartyID\x18\x01 \x01(\tR\rsellerPartyID\x12\x1e\n" +
 	"\n" +
@@ -12901,7 +12918,14 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x15sellerBindingRevision\x18\x05 \x01(\x03R\x15sellerBindingRevision\x12\"\n" +
 	"\fbindingUntil\x18\x06 \x01(\x03R\fbindingUntil\x12$\n" +
 	"\rsellerEnabled\x18\a \x01(\bR\rsellerEnabled\x12 \n" +
-	"\vshopEnabled\x18\b \x01(\bR\vshopEnabled\"\xf9\x01\n" +
+	"\vshopEnabled\x18\b \x01(\bR\vshopEnabled\x12\x1e\n" +
+	"\n" +
+	"evidenceID\x18\t \x01(\tR\n" +
+	"evidenceID\x12\x1e\n" +
+	"\n" +
+	"verifiedAt\x18\n" +
+	" \x01(\x03R\n" +
+	"verifiedAt\"\xf9\x01\n" +
 	"\x0fStockSupplyLine\x12,\n" +
 	"\x06lineID\x18\x01 \x01(\tB\x14\xbaH\x11r\x0f2\r^[!-~]{1,64}$R\x06lineID\x12:\n" +
 	"\tlistingID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\tlistingID\x12H\n" +

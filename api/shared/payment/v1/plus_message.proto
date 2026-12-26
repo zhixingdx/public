@@ -41,7 +41,7 @@ message OwnerKey {
   }];
 }
 
-// Page 定义订单、退款、计费订阅与渠道的分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
+// Page 定义订单、退款与渠道的分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
 message Page {
   int32 page = 1 [(buf.validate.field).int32 = {
     gte: 0
@@ -107,10 +107,6 @@ message CreateOrderRequest {
     max_bytes: 15
     pattern: "^[!-~]+$"
   }];
-  string subscriptionID = 9 [(buf.validate.field).string = {
-    max_bytes: 15
-    pattern: "^[!-~]*$"
-  }];
   WorkflowTarget workflow = 10;
   string openID = 11 [(buf.validate.field).string = {max_bytes: 128}];
   string clientIP = 12 [(buf.validate.field).string = {max_bytes: 64}];
@@ -129,7 +125,6 @@ message OrderView {
   int64 paidAt = 9;
   int64 expiresAt = 10;
   int64 refundedAmount = 11;
-  string subscriptionID = 12;
   string channelID = 13;
   string reconcile = 14;
 }
@@ -206,72 +201,6 @@ message RefundPage {
   bool hasMore = 2;
 }
 
-// OpenSubscriptionRequest 由受信业务服务幂等开立付款人计费订阅。
-message OpenSubscriptionRequest {
-  option (buf.validate.message).cel = {
-    id: "subscription_end_after_start"
-    message: "endAt must be greater than startAt"
-    expression: "this.endAt > this.startAt"
-  };
-  string requestID = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 127
-  }];
-  Payer payer = 2 [(buf.validate.field).required = true];
-  string productID = 3 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 127
-  }];
-  string productName = 4 [(buf.validate.field).string = {max_bytes: 127}];
-  string billingCycle = 5 [(buf.validate.field).string = {
-    in: [
-      "monthly",
-      "quarterly",
-      "yearly"
-    ]
-  }];
-  int64 startAt = 6 [(buf.validate.field).int64 = {gt: 0}];
-  int64 endAt = 7 [(buf.validate.field).int64 = {gt: 0}];
-  bool autoRenew = 8;
-}
-
-// SubscriptionView 返回付款人计费订阅视图。
-message SubscriptionView {
-  string id = 1;
-  string productID = 2;
-  string productName = 3;
-  string status = 4;
-  int64 startAt = 5;
-  int64 endAt = 6;
-  string billingCycle = 7;
-  bool autoRenew = 8;
-  int64 renewCount = 9;
-  string latestOrderID = 10;
-  int64 nextRenewAt = 11;
-}
-
-// SubscriptionPage 返回计费订阅分页结果。
-message SubscriptionPage {
-  repeated SubscriptionView data = 1;
-  bool hasMore = 2;
-}
-
-// SubscriptionChoice 更新本人计费订阅续期意愿。
-message SubscriptionChoice {
-  string id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-    pattern: "^[!-~]+$"
-  }];
-  bool autoRenew = 2;
-}
-
-// OwnerChoice 由受信业务服务更新付款人计费订阅续期意愿。
-message OwnerChoice {
-  Payer payer = 1 [(buf.validate.field).required = true];
-  SubscriptionChoice choice = 2 [(buf.validate.field).required = true];
-}
-
 // StatsWindow 定义财务收支统计的起止秒级时间窗口（单次跨度上限 366 天）。
 message StatsWindow {
   option (buf.validate.message).cel = {
@@ -298,10 +227,9 @@ message CurrencyStats {
   int64 refunded = 5;
 }
 
-// StatsReply 返回分币种收支汇总与当前有效计费订阅数。
+// StatsReply 返回分币种收支汇总。
 message StatsReply {
   repeated CurrencyStats data = 1;
-  int64 activeSubscriptions = 2;
 }
 
 // SupportQuery 由授权平台员工按显式目标租户与排障用途查询脱敏订单。
@@ -346,9 +274,10 @@ message CreateTradePaymentRequest {
   int64 amount = 2 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
   string currency = 3 [(buf.validate.field).string.const = "CNY"];
   int64 expiresAt = 4 [(buf.validate.field).int64.gt = 0];
-  // 必须显式指定店铺已开通的支付方式。
-  PaymentCandidate expectedCandidate = 6 [(buf.validate.field).required = true];
   string paymentMethod = 5 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
+  PaymentCandidate expectedCandidate = 6 [(buf.validate.field).required = true];
+  // 原尝试首次受理的排他截止秒。重放不能续期。
+  int64 acceptUntil = 7 [(buf.validate.field).int64.gt = 0];
 }
 
 // TradePaymentView 返回尝试关联的资金事实，不携带调起令牌、渠道密钥或用户支付凭证。
@@ -677,6 +606,68 @@ message TradeStatementSummary {
 
 // 核准以支付机构核验的签约商户为准，归属和业务域不可在线转移。
 message PartnerTarget { string tenantID = 1; string realm = 2; }
+message MerchantUseQuery {
+  string realm = 1;
+  string sellerPartyID = 2;
+  int64 sellerPartyRevision = 3;
+  // 仅管理收款时查阅待办、可提交的渠道和已完成进件。
+  bool includeApplications = 4;
+}
+
+message MerchantUseSubmission {
+  MerchantUseQuery subject = 1;
+  string staffID = 2;
+  string sellerName = 3;
+  string evidenceID = 4;
+  int64 verifiedAt = 5;
+  string paymentMethod = 6;
+  // 三选一。外部微信商户号仅用于核对商户身份，不存入申请。
+  string channelID = 7;
+  string applicationID = 8;
+  string subMchID = 9;
+}
+
+message MerchantUseReview {
+  PartnerTarget target = 1;
+  string useGrantID = 2;
+  int64 useGrantRevision = 3;
+  string action = 4;
+  string evidenceRef = 5;
+  int64 validUntil = 6;
+}
+
+message MerchantUseView {
+  string useGrantID = 1;
+  string sellerPartyID = 2;
+  string sellerName = 3;
+  string state = 4;
+  string applicationID = 5;
+  string channelID = 6;
+  string merchantSuffix = 7;
+  string paymentMethod = 8;
+  int64 useGrantRevision = 9;
+  int64 sellerPartyRevision = 10;
+  int64 validUntil = 11;
+  // 以下字段只供平台核准界面。
+  string evidenceID = 12;
+  int64 verifiedAt = 13;
+  string evidenceRef = 14;
+  string staffID = 15;
+}
+
+message MerchantApplication {
+  string applicationID = 1;
+  string paymentMethod = 2;
+  string merchantSuffix = 3;
+}
+
+message MerchantUses {
+  repeated PartnerMerchant merchants = 1;
+  repeated MerchantUseView uses = 2;
+  repeated MerchantApplication applications = 3;
+  bool wechatExternalEnabled = 4;
+}
+
 message PartnerApproval {
   PartnerTarget target = 1;
   string subMchID = 2;
@@ -686,9 +677,13 @@ message PartnerApproval {
   string applicationID = 6;
   string channelID = 7;
   string paymentMethod = 8;
-  string sellerPartyID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
-  string evidenceRef = 10 [(buf.validate.field).string = {max_bytes: 127, pattern: "^[A-Za-z0-9_.-]*$"}];
+  // 首次核准必选尚未绑定渠道的待审用途，后续启停调限按原渠道办理。
+  string useGrantID = 9;
+  string evidenceRef = 10;
+  int64 useGrantRevision = 11;
+  int64 validUntil = 12;
 }
+
 message PartnerMerchant {
   string channelID = 1;
   string merchantSuffix = 2;
@@ -700,71 +695,38 @@ message PartnerMerchant {
   bool direct = 8;
   string merchantRef = 9;
   string sellerPartyID = 10;
+  // 以下仅供已授权交易服务查询当前有效用途。
+  string useGrantID = 11;
+  string merchantKey = 12;
+  int64 useGrantRevision = 13;
+  int64 validUntil = 14;
 }
+
 message PartnerMerchants {
   repeated PartnerMerchant merchants = 1;
   repeated PartnerProgress applications = 2;
-  // 当前可发起进件或授权的服务商支付方式。店铺实际可用方式由交易接口单独判定。
   repeated string onboardingMethods = 3;
+  repeated MerchantUseView uses = 4;
 }
-message CollectionShop { string realm = 1; string shopID = 2; string staffID = 3; string paymentMethod = 4; }
-message ShopPaymentMethodsRequest {
-  string realm = 1 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
-  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string currency = 3 [(buf.validate.field).string.const = "CNY"];
-  int64 amount = 4 [(buf.validate.field).int64 = {gte: 0, lte: 999999999}];
-  string sellerPartyID = 5 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
-  string sellerBindingID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
-  // 启售只询问当前店铺是否具备经营和收款资格，不指定订单、金额或候选。
-  bool checkActivation = 7;
-  option (buf.validate.message).cel = {
-    id: "shop_payment_seller"
-    message: "incomplete seller scope"
-    expression: "this.checkActivation ? (this.amount == 0 && this.sellerPartyID == '' && this.sellerBindingID == '') : (this.amount > 0 && this.sellerPartyID != '' && this.sellerBindingID != '')"
-  };
-}
-// 仅供交易服务留存和对比，不含可轮换的证书、授权资料和商户号全文。
+
+// 授权依据只供受信交易服务落单，与买方收银选项分开。
 message PaymentCandidate {
   string paymentMethod = 1 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
   string merchantRef = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]+$"}];
   string merchantSuffix = 3 [(buf.validate.field).string.pattern = "^[0-9]{4}$"];
   int64 bindingRevision = 4 [(buf.validate.field).int64.gt = 0];
   int64 grantRevision = 5 [(buf.validate.field).int64.gt = 0];
-}
-message ShopPaymentMethodsReply {
-  repeated PaymentCandidate candidates = 1;
-  bool canOpen = 2;
+  string channelID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string useGrantID = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string merchantKey = 8 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  int64 useGrantRevision = 9 [(buf.validate.field).int64.gt = 0];
+  int64 sellerPartyRevision = 10 [(buf.validate.field).int64.gt = 0];
+  int64 sellerBindingRevision = 11 [(buf.validate.field).int64.gt = 0];
+  int64 bindingUntil = 12 [(buf.validate.field).int64.gte = 0];
+  int64 validUntil = 13 [(buf.validate.field).int64.gte = 0];
 }
 message MerchantGrantKey { string channelID = 1; string staffID = 2; }
 message MerchantGrantInput { MerchantGrantKey key = 1; repeated string operations = 2; int64 revision = 3; }
-message CollectionBinding {
-  CollectionShop shop = 1;
-  string channelID = 2;
-  bool enabled = 3;
-  int64 revision = 4;
-  int64 grantRevision = 5;
-  string sellerPartyID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
-  int64 sellerPartyRevision = 7 [(buf.validate.field).int64.gte = 0];
-  string sellerBindingID = 8 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
-  int64 sellerBindingRevision = 9 [(buf.validate.field).int64.gte = 0];
-}
-message ShopCollectionView {
-  repeated PartnerMerchant merchants = 1;
-  string channelID = 2;
-  bool enabled = 3;
-  int64 revision = 4;
-  bool direct = 5;
-  string sellerPartyID = 6;
-  string sellerName = 7;
-  int64 sellerPartyRevision = 8;
-  string sellerBindingID = 9;
-  int64 sellerBindingRevision = 10;
-  bool sellerEnabled = 11;
-  // 原始开关与当前收款能力分开，已过期的绑定也可以按原修订关闭。
-  bool bindingActive = 12;
-  bool bindingCurrent = 13;
-}
-
 // 图片仅经受控服务转传微信，返回同租户、同员工短期可用的资料引用。
 message PartnerImage { bytes content = 1; }
 message PartnerImageRef { string token = 1; }

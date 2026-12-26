@@ -43,6 +43,7 @@ const (
 	BaseModelPortalPlus_Generate_FullMethodName             = "/api.base.model.BaseModelPortalPlus/Generate"
 	BaseModelPortalPlus_StreamGenerate_FullMethodName       = "/api.base.model.BaseModelPortalPlus/StreamGenerate"
 	BaseModelPortalPlus_GetCall_FullMethodName              = "/api.base.model.BaseModelPortalPlus/GetCall"
+	BaseModelPortalPlus_ProjectCharges_FullMethodName       = "/api.base.model.BaseModelPortalPlus/ProjectCharges"
 	BaseModelPortalPlus_CancelCall_FullMethodName           = "/api.base.model.BaseModelPortalPlus/CancelCall"
 )
 
@@ -98,6 +99,8 @@ type BaseModelPortalPlusClient interface {
 	StreamGenerate(ctx context.Context, in *GenerateRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GenerateEvent], error)
 	// 回查执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	GetCall(ctx context.Context, in *CallKey, opts ...grpc.CallOption) (*Receipt, error)
+	// 按正式项目进展原单复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
+	ProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error)
 	// 申请取消执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	CancelCall(ctx context.Context, in *CallKey, opts ...grpc.CallOption) (*Receipt, error)
 }
@@ -359,6 +362,16 @@ func (c *baseModelPortalPlusClient) GetCall(ctx context.Context, in *CallKey, op
 	return out, nil
 }
 
+func (c *baseModelPortalPlusClient) ProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectChargesReply)
+	err := c.cc.Invoke(ctx, BaseModelPortalPlus_ProjectCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseModelPortalPlusClient) CancelCall(ctx context.Context, in *CallKey, opts ...grpc.CallOption) (*Receipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Receipt)
@@ -421,6 +434,8 @@ type BaseModelPortalPlusServer interface {
 	StreamGenerate(*GenerateRequest, grpc.ServerStreamingServer[GenerateEvent]) error
 	// 回查执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	GetCall(context.Context, *CallKey) (*Receipt, error)
+	// 按正式项目进展原单复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
+	ProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error)
 	// 申请取消执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
 	CancelCall(context.Context, *CallKey) (*Receipt, error)
 	mustEmbedUnimplementedBaseModelPortalPlusServer()
@@ -504,6 +519,9 @@ func (UnimplementedBaseModelPortalPlusServer) StreamGenerate(*GenerateRequest, g
 }
 func (UnimplementedBaseModelPortalPlusServer) GetCall(context.Context, *CallKey) (*Receipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCall not implemented")
+}
+func (UnimplementedBaseModelPortalPlusServer) ProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProjectCharges not implemented")
 }
 func (UnimplementedBaseModelPortalPlusServer) CancelCall(context.Context, *CallKey) (*Receipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelCall not implemented")
@@ -954,6 +972,24 @@ func _BaseModelPortalPlus_GetCall_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseModelPortalPlus_ProjectCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProjectChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseModelPortalPlusServer).ProjectCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseModelPortalPlus_ProjectCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseModelPortalPlusServer).ProjectCharges(ctx, req.(*ProjectChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseModelPortalPlus_CancelCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CallKey)
 	if err := dec(in); err != nil {
@@ -1070,6 +1106,10 @@ var BaseModelPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCall",
 			Handler:    _BaseModelPortalPlus_GetCall_Handler,
+		},
+		{
+			MethodName: "ProjectCharges",
+			Handler:    _BaseModelPortalPlus_ProjectCharges_Handler,
 		},
 		{
 			MethodName: "CancelCall",

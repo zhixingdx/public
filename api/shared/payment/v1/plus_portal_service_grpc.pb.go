@@ -36,12 +36,8 @@ const (
 	SharedPaymentPortalPlus_ReadMyOrder_FullMethodName                = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
 	SharedPaymentPortalPlus_RequestMyRefund_FullMethodName            = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
 	SharedPaymentPortalPlus_ListMyRefunds_FullMethodName              = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
-	SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
-	SharedPaymentPortalPlus_CancelMySubscription_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
-	SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
 	SharedPaymentPortalPlus_FinanceOrders_FullMethodName              = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
 	SharedPaymentPortalPlus_FinanceRefunds_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
-	SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
 	SharedPaymentPortalPlus_ReviewRefund_FullMethodName               = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
 	SharedPaymentPortalPlus_ReconcileRefund_FullMethodName            = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
 	SharedPaymentPortalPlus_OrderStats_FullMethodName                 = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
@@ -101,23 +97,15 @@ type SharedPaymentPortalPlusClient interface {
 	RequestMyRefund(ctx context.Context, in *RefundApplication, opts ...grpc.CallOption) (*RefundView, error)
 	// 查询本人退款列表
 	ListMyRefunds(ctx context.Context, in *Page, opts ...grpc.CallOption) (*RefundPage, error)
-	// 查询本人计费订阅列表
-	ListMySubscriptions(ctx context.Context, in *Page, opts ...grpc.CallOption) (*SubscriptionPage, error)
-	// 取消本人计费订阅
-	CancelMySubscription(ctx context.Context, in *Key, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// 更新本人计费订阅续期意愿
-	SetMyAutoRenew(ctx context.Context, in *SubscriptionChoice, opts ...grpc.CallOption) (*SubscriptionView, error)
 	// 财务查询本租户收款订单
 	FinanceOrders(ctx context.Context, in *Page, opts ...grpc.CallOption) (*OrderPage, error)
 	// 财务查询本租户退款记录
 	FinanceRefunds(ctx context.Context, in *Page, opts ...grpc.CallOption) (*RefundPage, error)
-	// 财务查询本租户计费订阅
-	FinanceSubscriptions(ctx context.Context, in *Page, opts ...grpc.CallOption) (*SubscriptionPage, error)
 	// 财务审批本租户退款申请
 	ReviewRefund(ctx context.Context, in *RefundReview, opts ...grpc.CallOption) (*RefundView, error)
 	// 财务向渠道核对处理中退款
 	ReconcileRefund(ctx context.Context, in *Key, opts ...grpc.CallOption) (*RefundView, error)
-	// 财务按币种统计收支与有效订阅
+	// 财务按币种统计收支
 	OrderStats(ctx context.Context, in *StatsWindow, opts ...grpc.CallOption) (*StatsReply, error)
 	// 按员工获权店铺查询托管支付
 	ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...grpc.CallOption) (*TradePaymentsPage, error)
@@ -331,36 +319,6 @@ func (c *sharedPaymentPortalPlusClient) ListMyRefunds(ctx context.Context, in *P
 	return out, nil
 }
 
-func (c *sharedPaymentPortalPlusClient) ListMySubscriptions(ctx context.Context, in *Page, opts ...grpc.CallOption) (*SubscriptionPage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionPage)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentPortalPlusClient) CancelMySubscription(ctx context.Context, in *Key, opts ...grpc.CallOption) (*SubscriptionView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionView)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_CancelMySubscription_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentPortalPlusClient) SetMyAutoRenew(ctx context.Context, in *SubscriptionChoice, opts ...grpc.CallOption) (*SubscriptionView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionView)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedPaymentPortalPlusClient) FinanceOrders(ctx context.Context, in *Page, opts ...grpc.CallOption) (*OrderPage, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OrderPage)
@@ -375,16 +333,6 @@ func (c *sharedPaymentPortalPlusClient) FinanceRefunds(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RefundPage)
 	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_FinanceRefunds_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentPortalPlusClient) FinanceSubscriptions(ctx context.Context, in *Page, opts ...grpc.CallOption) (*SubscriptionPage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionPage)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -619,23 +567,15 @@ type SharedPaymentPortalPlusServer interface {
 	RequestMyRefund(context.Context, *RefundApplication) (*RefundView, error)
 	// 查询本人退款列表
 	ListMyRefunds(context.Context, *Page) (*RefundPage, error)
-	// 查询本人计费订阅列表
-	ListMySubscriptions(context.Context, *Page) (*SubscriptionPage, error)
-	// 取消本人计费订阅
-	CancelMySubscription(context.Context, *Key) (*SubscriptionView, error)
-	// 更新本人计费订阅续期意愿
-	SetMyAutoRenew(context.Context, *SubscriptionChoice) (*SubscriptionView, error)
 	// 财务查询本租户收款订单
 	FinanceOrders(context.Context, *Page) (*OrderPage, error)
 	// 财务查询本租户退款记录
 	FinanceRefunds(context.Context, *Page) (*RefundPage, error)
-	// 财务查询本租户计费订阅
-	FinanceSubscriptions(context.Context, *Page) (*SubscriptionPage, error)
 	// 财务审批本租户退款申请
 	ReviewRefund(context.Context, *RefundReview) (*RefundView, error)
 	// 财务向渠道核对处理中退款
 	ReconcileRefund(context.Context, *Key) (*RefundView, error)
-	// 财务按币种统计收支与有效订阅
+	// 财务按币种统计收支
 	OrderStats(context.Context, *StatsWindow) (*StatsReply, error)
 	// 按员工获权店铺查询托管支付
 	ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error)
@@ -730,23 +670,11 @@ func (UnimplementedSharedPaymentPortalPlusServer) RequestMyRefund(context.Contex
 func (UnimplementedSharedPaymentPortalPlusServer) ListMyRefunds(context.Context, *Page) (*RefundPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyRefunds not implemented")
 }
-func (UnimplementedSharedPaymentPortalPlusServer) ListMySubscriptions(context.Context, *Page) (*SubscriptionPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMySubscriptions not implemented")
-}
-func (UnimplementedSharedPaymentPortalPlusServer) CancelMySubscription(context.Context, *Key) (*SubscriptionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method CancelMySubscription not implemented")
-}
-func (UnimplementedSharedPaymentPortalPlusServer) SetMyAutoRenew(context.Context, *SubscriptionChoice) (*SubscriptionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetMyAutoRenew not implemented")
-}
 func (UnimplementedSharedPaymentPortalPlusServer) FinanceOrders(context.Context, *Page) (*OrderPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method FinanceOrders not implemented")
 }
 func (UnimplementedSharedPaymentPortalPlusServer) FinanceRefunds(context.Context, *Page) (*RefundPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method FinanceRefunds not implemented")
-}
-func (UnimplementedSharedPaymentPortalPlusServer) FinanceSubscriptions(context.Context, *Page) (*SubscriptionPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method FinanceSubscriptions not implemented")
 }
 func (UnimplementedSharedPaymentPortalPlusServer) ReviewRefund(context.Context, *RefundReview) (*RefundView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReviewRefund not implemented")
@@ -1133,60 +1061,6 @@ func _SharedPaymentPortalPlus_ListMyRefunds_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedPaymentPortalPlus_ListMySubscriptions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(Page)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).ListMySubscriptions(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).ListMySubscriptions(ctx, req.(*Page))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentPortalPlus_CancelMySubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(Key)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).CancelMySubscription(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_CancelMySubscription_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).CancelMySubscription(ctx, req.(*Key))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentPortalPlus_SetMyAutoRenew_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SubscriptionChoice)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).SetMyAutoRenew(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).SetMyAutoRenew(ctx, req.(*SubscriptionChoice))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedPaymentPortalPlus_FinanceOrders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Page)
 	if err := dec(in); err != nil {
@@ -1219,24 +1093,6 @@ func _SharedPaymentPortalPlus_FinanceRefunds_Handler(srv interface{}, ctx contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedPaymentPortalPlusServer).FinanceRefunds(ctx, req.(*Page))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentPortalPlus_FinanceSubscriptions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(Page)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).FinanceSubscriptions(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).FinanceSubscriptions(ctx, req.(*Page))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1659,28 +1515,12 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedPaymentPortalPlus_ListMyRefunds_Handler,
 		},
 		{
-			MethodName: "ListMySubscriptions",
-			Handler:    _SharedPaymentPortalPlus_ListMySubscriptions_Handler,
-		},
-		{
-			MethodName: "CancelMySubscription",
-			Handler:    _SharedPaymentPortalPlus_CancelMySubscription_Handler,
-		},
-		{
-			MethodName: "SetMyAutoRenew",
-			Handler:    _SharedPaymentPortalPlus_SetMyAutoRenew_Handler,
-		},
-		{
 			MethodName: "FinanceOrders",
 			Handler:    _SharedPaymentPortalPlus_FinanceOrders_Handler,
 		},
 		{
 			MethodName: "FinanceRefunds",
 			Handler:    _SharedPaymentPortalPlus_FinanceRefunds_Handler,
-		},
-		{
-			MethodName: "FinanceSubscriptions",
-			Handler:    _SharedPaymentPortalPlus_FinanceSubscriptions_Handler,
 		},
 		{
 			MethodName: "ReviewRefund",

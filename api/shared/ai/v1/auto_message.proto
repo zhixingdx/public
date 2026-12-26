@@ -1922,6 +1922,41 @@ message MultiArtifactRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message BindingProofDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message BindingProofMultiReply {
+  repeated BindingProofDetailReply data = 1;
+}
+
+message BindingProofListReply {
+  // 数据
+  repeated BindingProofDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneBindingProofRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBindingProofRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message BoundExecutionDetailReply {
   // ID
   string id = 1;
@@ -2964,6 +2999,41 @@ message ListProviderVersionRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ReviewMaterialDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message ReviewMaterialMultiReply {
+  repeated ReviewMaterialDetailReply data = 1;
+}
+
+message ReviewMaterialListReply {
+  // 数据
+  repeated ReviewMaterialDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneReviewMaterialRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiReviewMaterialRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message RunDetailReply {

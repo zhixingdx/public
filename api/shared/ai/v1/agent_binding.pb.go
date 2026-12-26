@@ -1603,6 +1603,11 @@ type BindingPreview struct {
 	ValidUntil    int64                  `protobuf:"varint,4,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
 	Reason        string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
 	Allowed       bool                   `protobuf:"varint,6,opt,name=allowed,proto3" json:"allowed,omitempty"`
+	ProofRequired bool                   `protobuf:"varint,7,opt,name=proofRequired,proto3" json:"proofRequired,omitempty"` // 当前办理需要在线核验组织证明
+	ProofVerified bool                   `protobuf:"varint,8,opt,name=proofVerified,proto3" json:"proofVerified,omitempty"` // 已通过本次在线核验，不代表已办理
+	ProofRevision int64                  `protobuf:"varint,9,opt,name=proofRevision,proto3" json:"proofRevision,omitempty"` // 确认成功后拟追加的回执修订
+	PolicyRev     string                 `protobuf:"bytes,10,opt,name=policyRev,proto3" json:"policyRev,omitempty"`
+	AcceptedUntil int64                  `protobuf:"varint,11,opt,name=acceptedUntil,proto3" json:"acceptedUntil,omitempty"` // 该版本最近已办理回执的最早截止
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1677,6 +1682,41 @@ func (x *BindingPreview) GetAllowed() bool {
 		return x.Allowed
 	}
 	return false
+}
+
+func (x *BindingPreview) GetProofRequired() bool {
+	if x != nil {
+		return x.ProofRequired
+	}
+	return false
+}
+
+func (x *BindingPreview) GetProofVerified() bool {
+	if x != nil {
+		return x.ProofVerified
+	}
+	return false
+}
+
+func (x *BindingPreview) GetProofRevision() int64 {
+	if x != nil {
+		return x.ProofRevision
+	}
+	return 0
+}
+
+func (x *BindingPreview) GetPolicyRev() string {
+	if x != nil {
+		return x.PolicyRev
+	}
+	return ""
+}
+
+func (x *BindingPreview) GetAcceptedUntil() int64 {
+	if x != nil {
+		return x.AcceptedUntil
+	}
+	return 0
 }
 
 type BusinessEligibility struct {
@@ -1895,7 +1935,7 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"\x16expectedAccessRevision\x18\x06 \x01(\x03R\x16expectedAccessRevision\x12:\n" +
 	"\x18expectedSecurityRevision\x18\a \x01(\x03R\x18expectedSecurityRevision\x12\x1c\n" +
 	"\toperation\x18\b \x01(\tR\toperation\x12$\n" +
-	"\rpreviewDigest\x18\t \x01(\tR\rpreviewDigest\"\x8b\x02\n" +
+	"\rpreviewDigest\x18\t \x01(\tR\rpreviewDigest\"\xc1\x03\n" +
 	"\x0eBindingPreview\x127\n" +
 	"\acommand\x18\x01 \x01(\v2\x1d.api.shared.ai.BindingCommandR\acommand\x124\n" +
 	"\x06target\x18\x02 \x01(\v2\x1c.api.shared.ai.BindingTargetR\x06target\x128\n" +
@@ -1904,7 +1944,13 @@ const file_shared_ai_v1_agent_binding_proto_rawDesc = "" +
 	"validUntil\x18\x04 \x01(\x03R\n" +
 	"validUntil\x12\x16\n" +
 	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x18\n" +
-	"\aallowed\x18\x06 \x01(\bR\aallowed\"\x85\x01\n" +
+	"\aallowed\x18\x06 \x01(\bR\aallowed\x12$\n" +
+	"\rproofRequired\x18\a \x01(\bR\rproofRequired\x12$\n" +
+	"\rproofVerified\x18\b \x01(\bR\rproofVerified\x12$\n" +
+	"\rproofRevision\x18\t \x01(\x03R\rproofRevision\x12\x1c\n" +
+	"\tpolicyRev\x18\n" +
+	" \x01(\tR\tpolicyRev\x12$\n" +
+	"\racceptedUntil\x18\v \x01(\x03R\racceptedUntil\"\x85\x01\n" +
 	"\x13BusinessEligibility\x12&\n" +
 	"\x0eagentVersionID\x18\x01 \x01(\tR\x0eagentVersionID\x12*\n" +
 	"\x10expectedRevision\x18\x02 \x01(\x03R\x10expectedRevision\x12\x1a\n" +

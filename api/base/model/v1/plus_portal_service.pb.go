@@ -25,7 +25,7 @@ var File_base_model_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_model_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"'base/model/v1/plus_portal_service.proto\x12\x0eapi.base.model\x1a base/model/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\xcb\x16\n" +
+	"'base/model/v1/plus_portal_service.proto\x12\x0eapi.base.model\x1a base/model/v1/plus_message.proto\x1a\"base/model/v1/project_charge.proto\x1a\x1cgoogle/api/annotations.proto2\xa9\x17\n" +
 	"\x13BaseModelPortalPlus\x12\x86\x01\n" +
 	"\x10RemoveConnection\x12\x1f.api.base.model.ResourceCommand\x1a\x1c.api.base.model.ResourceView\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/model/portal/connection/remove\x12\x91\x01\n" +
 	"\x11RestoreConnection\x12(.api.base.model.RestoreConnectionRequest\x1a\x1c.api.base.model.ResourceView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/model/portal/connection/restore\x12\x84\x01\n" +
@@ -50,7 +50,8 @@ const file_base_model_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x05Check\x12\x1c.api.base.model.CheckRequest\x1a\x14.api.base.model.Plan\x12J\n" +
 	"\bGenerate\x12\x1f.api.base.model.GenerateRequest\x1a\x1d.api.base.model.GenerateReply\x12R\n" +
 	"\x0eStreamGenerate\x12\x1f.api.base.model.GenerateRequest\x1a\x1d.api.base.model.GenerateEvent0\x01\x12;\n" +
-	"\aGetCall\x12\x17.api.base.model.CallKey\x1a\x17.api.base.model.Receipt\x12>\n" +
+	"\aGetCall\x12\x17.api.base.model.CallKey\x1a\x17.api.base.model.Receipt\x12\\\n" +
+	"\x0eProjectCharges\x12%.api.base.model.ProjectChargesRequest\x1a#.api.base.model.ProjectChargesReply\x12>\n" +
 	"\n" +
 	"CancelCall\x12\x17.api.base.model.CallKey\x1a\x17.api.base.model.ReceiptBG\n" +
 	"\x0eapi.base.modelP\x01Z3github.com/zhixingdx/public/api/base/model/v1;modelb\x06proto3"
@@ -69,18 +70,20 @@ var file_base_model_v1_plus_portal_service_proto_goTypes = []any{
 	(*CheckRequest)(nil),             // 10: api.base.model.CheckRequest
 	(*GenerateRequest)(nil),          // 11: api.base.model.GenerateRequest
 	(*CallKey)(nil),                  // 12: api.base.model.CallKey
-	(*ResourceView)(nil),             // 13: api.base.model.ResourceView
-	(*ResourcePage)(nil),             // 14: api.base.model.ResourcePage
-	(*ProbeReply)(nil),               // 15: api.base.model.ProbeReply
-	(*OptionReply)(nil),              // 16: api.base.model.OptionReply
-	(*RoutePreview)(nil),             // 17: api.base.model.RoutePreview
-	(*UsagePage)(nil),                // 18: api.base.model.UsagePage
-	(*CallDetail)(nil),               // 19: api.base.model.CallDetail
-	(*AvailableReply)(nil),           // 20: api.base.model.AvailableReply
-	(*Plan)(nil),                     // 21: api.base.model.Plan
-	(*GenerateReply)(nil),            // 22: api.base.model.GenerateReply
-	(*GenerateEvent)(nil),            // 23: api.base.model.GenerateEvent
-	(*Receipt)(nil),                  // 24: api.base.model.Receipt
+	(*ProjectChargesRequest)(nil),    // 13: api.base.model.ProjectChargesRequest
+	(*ResourceView)(nil),             // 14: api.base.model.ResourceView
+	(*ResourcePage)(nil),             // 15: api.base.model.ResourcePage
+	(*ProbeReply)(nil),               // 16: api.base.model.ProbeReply
+	(*OptionReply)(nil),              // 17: api.base.model.OptionReply
+	(*RoutePreview)(nil),             // 18: api.base.model.RoutePreview
+	(*UsagePage)(nil),                // 19: api.base.model.UsagePage
+	(*CallDetail)(nil),               // 20: api.base.model.CallDetail
+	(*AvailableReply)(nil),           // 21: api.base.model.AvailableReply
+	(*Plan)(nil),                     // 22: api.base.model.Plan
+	(*GenerateReply)(nil),            // 23: api.base.model.GenerateReply
+	(*GenerateEvent)(nil),            // 24: api.base.model.GenerateEvent
+	(*Receipt)(nil),                  // 25: api.base.model.Receipt
+	(*ProjectChargesReply)(nil),      // 26: api.base.model.ProjectChargesReply
 }
 var file_base_model_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.model.BaseModelPortalPlus.RemoveConnection:input_type -> api.base.model.ResourceCommand
@@ -107,34 +110,36 @@ var file_base_model_v1_plus_portal_service_proto_depIdxs = []int32{
 	11, // 21: api.base.model.BaseModelPortalPlus.Generate:input_type -> api.base.model.GenerateRequest
 	11, // 22: api.base.model.BaseModelPortalPlus.StreamGenerate:input_type -> api.base.model.GenerateRequest
 	12, // 23: api.base.model.BaseModelPortalPlus.GetCall:input_type -> api.base.model.CallKey
-	12, // 24: api.base.model.BaseModelPortalPlus.CancelCall:input_type -> api.base.model.CallKey
-	13, // 25: api.base.model.BaseModelPortalPlus.RemoveConnection:output_type -> api.base.model.ResourceView
-	13, // 26: api.base.model.BaseModelPortalPlus.RestoreConnection:output_type -> api.base.model.ResourceView
-	14, // 27: api.base.model.BaseModelPortalPlus.ListResources:output_type -> api.base.model.ResourcePage
-	13, // 28: api.base.model.BaseModelPortalPlus.GetResource:output_type -> api.base.model.ResourceView
-	13, // 29: api.base.model.BaseModelPortalPlus.SaveDraft:output_type -> api.base.model.ResourceView
-	13, // 30: api.base.model.BaseModelPortalPlus.PublishResource:output_type -> api.base.model.ResourceView
-	13, // 31: api.base.model.BaseModelPortalPlus.ActivateVersion:output_type -> api.base.model.ResourceView
-	13, // 32: api.base.model.BaseModelPortalPlus.EnableResource:output_type -> api.base.model.ResourceView
-	13, // 33: api.base.model.BaseModelPortalPlus.DisableResource:output_type -> api.base.model.ResourceView
-	13, // 34: api.base.model.BaseModelPortalPlus.RotateCredential:output_type -> api.base.model.ResourceView
-	15, // 35: api.base.model.BaseModelPortalPlus.CheckConnection:output_type -> api.base.model.ProbeReply
-	16, // 36: api.base.model.BaseModelPortalPlus.ListOptions:output_type -> api.base.model.OptionReply
-	17, // 37: api.base.model.BaseModelPortalPlus.PreviewRoute:output_type -> api.base.model.RoutePreview
-	13, // 38: api.base.model.BaseModelPortalPlus.PublishRoute:output_type -> api.base.model.ResourceView
-	13, // 39: api.base.model.BaseModelPortalPlus.ActivateRouteVersion:output_type -> api.base.model.ResourceView
-	15, // 40: api.base.model.BaseModelPortalPlus.TestDeployment:output_type -> api.base.model.ProbeReply
-	18, // 41: api.base.model.BaseModelPortalPlus.ListUsage:output_type -> api.base.model.UsagePage
-	19, // 42: api.base.model.BaseModelPortalPlus.GetCallDetail:output_type -> api.base.model.CallDetail
-	20, // 43: api.base.model.BaseModelPortalPlus.ListAvailable:output_type -> api.base.model.AvailableReply
-	21, // 44: api.base.model.BaseModelPortalPlus.Resolve:output_type -> api.base.model.Plan
-	21, // 45: api.base.model.BaseModelPortalPlus.Check:output_type -> api.base.model.Plan
-	22, // 46: api.base.model.BaseModelPortalPlus.Generate:output_type -> api.base.model.GenerateReply
-	23, // 47: api.base.model.BaseModelPortalPlus.StreamGenerate:output_type -> api.base.model.GenerateEvent
-	24, // 48: api.base.model.BaseModelPortalPlus.GetCall:output_type -> api.base.model.Receipt
-	24, // 49: api.base.model.BaseModelPortalPlus.CancelCall:output_type -> api.base.model.Receipt
-	25, // [25:50] is the sub-list for method output_type
-	0,  // [0:25] is the sub-list for method input_type
+	13, // 24: api.base.model.BaseModelPortalPlus.ProjectCharges:input_type -> api.base.model.ProjectChargesRequest
+	12, // 25: api.base.model.BaseModelPortalPlus.CancelCall:input_type -> api.base.model.CallKey
+	14, // 26: api.base.model.BaseModelPortalPlus.RemoveConnection:output_type -> api.base.model.ResourceView
+	14, // 27: api.base.model.BaseModelPortalPlus.RestoreConnection:output_type -> api.base.model.ResourceView
+	15, // 28: api.base.model.BaseModelPortalPlus.ListResources:output_type -> api.base.model.ResourcePage
+	14, // 29: api.base.model.BaseModelPortalPlus.GetResource:output_type -> api.base.model.ResourceView
+	14, // 30: api.base.model.BaseModelPortalPlus.SaveDraft:output_type -> api.base.model.ResourceView
+	14, // 31: api.base.model.BaseModelPortalPlus.PublishResource:output_type -> api.base.model.ResourceView
+	14, // 32: api.base.model.BaseModelPortalPlus.ActivateVersion:output_type -> api.base.model.ResourceView
+	14, // 33: api.base.model.BaseModelPortalPlus.EnableResource:output_type -> api.base.model.ResourceView
+	14, // 34: api.base.model.BaseModelPortalPlus.DisableResource:output_type -> api.base.model.ResourceView
+	14, // 35: api.base.model.BaseModelPortalPlus.RotateCredential:output_type -> api.base.model.ResourceView
+	16, // 36: api.base.model.BaseModelPortalPlus.CheckConnection:output_type -> api.base.model.ProbeReply
+	17, // 37: api.base.model.BaseModelPortalPlus.ListOptions:output_type -> api.base.model.OptionReply
+	18, // 38: api.base.model.BaseModelPortalPlus.PreviewRoute:output_type -> api.base.model.RoutePreview
+	14, // 39: api.base.model.BaseModelPortalPlus.PublishRoute:output_type -> api.base.model.ResourceView
+	14, // 40: api.base.model.BaseModelPortalPlus.ActivateRouteVersion:output_type -> api.base.model.ResourceView
+	16, // 41: api.base.model.BaseModelPortalPlus.TestDeployment:output_type -> api.base.model.ProbeReply
+	19, // 42: api.base.model.BaseModelPortalPlus.ListUsage:output_type -> api.base.model.UsagePage
+	20, // 43: api.base.model.BaseModelPortalPlus.GetCallDetail:output_type -> api.base.model.CallDetail
+	21, // 44: api.base.model.BaseModelPortalPlus.ListAvailable:output_type -> api.base.model.AvailableReply
+	22, // 45: api.base.model.BaseModelPortalPlus.Resolve:output_type -> api.base.model.Plan
+	22, // 46: api.base.model.BaseModelPortalPlus.Check:output_type -> api.base.model.Plan
+	23, // 47: api.base.model.BaseModelPortalPlus.Generate:output_type -> api.base.model.GenerateReply
+	24, // 48: api.base.model.BaseModelPortalPlus.StreamGenerate:output_type -> api.base.model.GenerateEvent
+	25, // 49: api.base.model.BaseModelPortalPlus.GetCall:output_type -> api.base.model.Receipt
+	26, // 50: api.base.model.BaseModelPortalPlus.ProjectCharges:output_type -> api.base.model.ProjectChargesReply
+	25, // 51: api.base.model.BaseModelPortalPlus.CancelCall:output_type -> api.base.model.Receipt
+	26, // [26:52] is the sub-list for method output_type
+	0,  // [0:26] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -146,6 +151,7 @@ func file_base_model_v1_plus_portal_service_proto_init() {
 		return
 	}
 	file_base_model_v1_plus_message_proto_init()
+	file_base_model_v1_project_charge_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

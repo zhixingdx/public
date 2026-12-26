@@ -75,6 +75,13 @@ service SharedProjectManagePlus {
       body: "*"
     };
   }
+  // 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
+  rpc ReadProgressEffects(ProgressEffectsRequest) returns (ProgressEffects) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/readProgressEffects"
+      body: "*"
+    };
+  }
   // 读取本单位项目设置
   rpc ReadTenantSetting(ProjectQuery) returns (SettingView) {
     option (google.api.http) = {

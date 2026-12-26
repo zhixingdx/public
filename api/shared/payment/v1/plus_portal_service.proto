@@ -92,27 +92,6 @@ service SharedPaymentPortalPlus {
       body: "*"
     };
   }
-  // 查询本人计费订阅列表
-  rpc ListMySubscriptions(Page) returns (SubscriptionPage) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/subscriptions/mine"
-      body: "*"
-    };
-  }
-  // 取消本人计费订阅
-  rpc CancelMySubscription(Key) returns (SubscriptionView) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/subscriptions/cancel"
-      body: "*"
-    };
-  }
-  // 更新本人计费订阅续期意愿
-  rpc SetMyAutoRenew(SubscriptionChoice) returns (SubscriptionView) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/subscriptions/renewal"
-      body: "*"
-    };
-  }
   // 财务查询本租户收款订单
   rpc FinanceOrders(Page) returns (OrderPage) {
     option (google.api.http) = {
@@ -124,13 +103,6 @@ service SharedPaymentPortalPlus {
   rpc FinanceRefunds(Page) returns (RefundPage) {
     option (google.api.http) = {
       post: "/api/shared/payment/portal/finance/refunds"
-      body: "*"
-    };
-  }
-  // 财务查询本租户计费订阅
-  rpc FinanceSubscriptions(Page) returns (SubscriptionPage) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/finance/subscriptions"
       body: "*"
     };
   }
@@ -148,7 +120,7 @@ service SharedPaymentPortalPlus {
       body: "*"
     };
   }
-  // 财务按币种统计收支与有效订阅
+  // 财务按币种统计收支
   rpc OrderStats(StatsWindow) returns (StatsReply) {
     option (google.api.http) = {
       post: "/api/shared/payment/portal/finance/stats"

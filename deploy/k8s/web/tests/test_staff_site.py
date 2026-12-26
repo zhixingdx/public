@@ -108,7 +108,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 16)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 153)
+        self.assertEqual(len(paths(rules)), 162)
         starts = {f"/api/shared/ai/manage/run/{mode}/start" for mode in ("agent", "grounded")}
         long_rules = [r["value"] for r in rules if starts.intersection(r.get("value", {}).get("uris", []))]
         self.assertEqual(len(long_rules), 1)
@@ -178,13 +178,13 @@ class StaffSiteTest(unittest.TestCase):
             "run/agent/prepare", "run/agent/start", "run/agent/detail",
             "run/trial/prepare", "run/trial/start", "run/trial/detail", "run/trial/cancel",
             "run/trial/compare", "run/trial/nominate", "run/trial/apply",
-            "eval/prepare", "eval/start", "eval/detail", "eval/stop",
+            "eval/prepare", "eval/start", "eval/detail", "eval/stop", "eval/material/open",
             "binding/list", "binding/history", "binding/assets", "binding/preview",
             "binding/draft", "binding/publish", "binding/manage", "binding/eligibility",
             "agentPublication/*", "listAgentGrants", "upsertAgentGrant", "translation/translate",
         )}
         project = {"project/" + operation for operation in (
-            "readTenantSetting", "listAssistantBindings", "updateTenantSetting",
+            "readTenantSetting", "readProgressEffects", "listAssistantBindings", "updateTenantSetting",
             "capabilities", "listMyProjects", "detailMyProject", "createProject", "startProject",
             "previewPlan", "draftProgress", "askProject", "createWorkItem", "createDeliverable", "recordProgress",
         )}

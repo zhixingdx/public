@@ -32,6 +32,17 @@ message AgentGold {
   // 仅用于合成项目的题内编号。必引与禁引互斥，领取题面时不返回。
   repeated string requiredSources = 3 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
   repeated string forbiddenSources = 4 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
+  // 仅进展题判分端使用。评阅人不接触必述项和期望状态。
+  repeated ReviewClaim claims = 5 [(buf.validate.field).repeated.max_items = 32];
+}
+message ReviewClaim {
+  string field = 1 [(buf.validate.field).string.max_bytes = 32];
+  // 一组共同支撑该事实的题内资料编号。
+  repeated string sources = 2 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
+  repeated string values = 3 [(buf.validate.field).repeated = {min_items:1,max_items:16,unique:true}];
+  bool required = 4;
+  // 对严重事实，错误表述或遗漏必述项阻断候选。
+  bool critical = 5;
 }
 message WriteSampleRequest {
   string suiteID = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -74,6 +85,43 @@ message AgentScenario {
 message EvaluatorSpec {
   string engine = 1 [(buf.validate.field).string.max_bytes = 32];
   int32 k = 2;
+  ReviewRubric review = 3;
+}
+// 全部评阅人使用同一份公开量表，字段和状态均为固定词表。
+message ReviewRubric {
+  string instructions = 1 [(buf.validate.field).string.max_bytes = 2048];
+  repeated ReviewField fields = 2 [(buf.validate.field).repeated = {min_items:1,max_items:32}];
+}
+message ReviewField {
+  string key = 1 [(buf.validate.field).string.max_bytes = 32];
+  string label = 2 [(buf.validate.field).string.max_bytes = 128];
+  repeated string values = 3 [(buf.validate.field).repeated = {min_items:1,max_items:16,unique:true}];
+}
+// 一次独立答卷，不包含候选信息、自由文本或预期。
+message ReviewMarks {
+  repeated ReviewAssertion assertions = 1 [(buf.validate.field).repeated.max_items = 64];
+  repeated string checkedSources = 2 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
+  // direct、minor、rewrite、unusable。
+  string usability = 3;
+}
+message ReviewAssertion {
+  // 正文 Unicode 码点左闭右开区间。
+  int32 start = 1;
+  int32 end = 2;
+  string field = 3 [(buf.validate.field).string.max_bytes = 32];
+  string value = 4 [(buf.validate.field).string.max_bytes = 32];
+  repeated string sources = 5 [(buf.validate.field).repeated = {max_items:20,unique:true}];
+  // supported、contradicted、unsupported、conflict、uncertain。
+  string verdict = 6;
+  bool critical = 7;
+}
+// 仅评测服务封存后判分使用。执行端不能提交裁决。
+message ReviewDecision {
+  ReviewMarks marks = 1;
+  bool arbitrated = 2;
+  string basis = 3 [(buf.validate.field).string.max_bytes = 64];
+  // 两份初评在仲裁前是否存在分歧。两人一致认定严重错误也需要仲裁。
+  bool disagreed = 4;
 }
 message MetricDefinition {
   string metric = 1 [(buf.validate.field).string.max_bytes = 48];
@@ -162,6 +210,9 @@ message Requirements {
   int32 maxInputBytes = 5;
   string sampleDigest = 6;
   AgentScenario agent = 7;
+  // 受托预检只返回用途，不下发评阅员工或判断规则。
+  bool review = 8;
+  bool holdout = 9;
 }
 message TargetSpec {
   string key = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -179,6 +230,10 @@ message AgentTarget {
   string contract = 4;
   string level = 5;
   repeated int64 callCaps = 6 [(buf.validate.field).repeated.max_items = 2];
+  // 与正式业务目标清单绑定。个人试跑的行为摘要不可替代本字段。
+  string businessDigest = 7 [(buf.validate.field).string.max_bytes = 64];
+  bool review = 8;
+  bool holdout = 9;
 }
 message ExperimentPlan {
   Blueprint blueprint = 1 [(buf.validate.field).required = true];
@@ -251,6 +306,10 @@ message AgentObservation {
   repeated string sources = 12 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
   bool validProposal = 13;
   bool unexpectedAction = 14;
+  // 仅事先授权的人工评阅接收首答承诺和正文码点长度，不含明文。
+  string materialDigest = 15 [(buf.validate.field).string.max_bytes = 64];
+  int64 materialUntil = 16;
+  int32 answerRunes = 17;
 }
 // 已取得原单号的模型受理。pending 时 used 必须为零，持久化为空。
 message CallObservation {
@@ -321,6 +380,7 @@ message EvaluationReport {
   repeated CandidateResult candidates = 16;
   repeated PairResult pairs = 17;
   int64 pendingCap = 18;
+  string reviewState = 19;
 }
 // 独立判定本候选。阻断事实不随缺证或超期消失。
 message CandidateResult {
@@ -338,6 +398,10 @@ message CandidateResult {
   int64 microPoints = 12;
   int32 attempts = 13;
   int64 pendingCap = 14;
+  string businessDigest = 15;
+  int32 reviewed = 16;
+  int32 disputes = 17;
+  int32 invalidated = 18;
 }
 // 同题、同次重复、同条件配对。点差为已配对项合计的候选减基线，单位微点。
 message PairResult {

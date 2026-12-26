@@ -863,7 +863,7 @@ message GetShopCollectionRequest {
   string paymentMethod = 2 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
 }
 
-// 两个版本分别锁定本店当前绑定和平台核准的商户。
+// 启用须锁定门店、渠道和用途授权的修订，关闭只带门店配置修订。
 message SetShopCollectionRequest {
   string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string channelID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
@@ -875,6 +875,80 @@ message SetShopCollectionRequest {
   int64 sellerPartyRevision = 8 [(buf.validate.field).int64.gte = 0];
   string sellerBindingID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
   int64 sellerBindingRevision = 10 [(buf.validate.field).int64.gte = 0];
+  string useGrantID = 11 [(buf.validate.field).string = {max_bytes:15, pattern:"^[A-Za-z0-9_-]*$"}];
+  int64 useGrantRevision = 12 [(buf.validate.field).int64.gte = 0];
+}
+
+// 交易按当前门店核实销方，不接受客户端提供的主体证明或经办人。
+// 渠道、已办结申请、外部已签约微信商户号三选一；商户号仅内网转交支付核验。
+message SubmitMerchantUseRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes:1, max_bytes:15, pattern:"^[A-Za-z0-9_-]+$"}];
+  string paymentMethod = 2 [(buf.validate.field).string = {in:["wechat_pay_native","alipay_pc"]}];
+  string sellerPartyID = 3 [(buf.validate.field).string = {min_bytes:1, max_bytes:15, pattern:"^[A-Za-z0-9_-]+$"}];
+  int64 sellerPartyRevision = 4 [(buf.validate.field).int64.gt = 0];
+  string sellerBindingID = 5 [(buf.validate.field).string = {min_bytes:1, max_bytes:15, pattern:"^[A-Za-z0-9_-]+$"}];
+  int64 sellerBindingRevision = 6 [(buf.validate.field).int64.gt = 0];
+  string channelID = 7 [(buf.validate.field).string = {max_bytes:15, pattern:"^[A-Za-z0-9_-]*$"}];
+  string applicationID = 8 [(buf.validate.field).string = {max_bytes:15, pattern:"^[A-Za-z0-9_-]*$"}];
+  string subMchID = 9 [(buf.validate.field).string = {max_bytes:15, pattern:"^([0-9]{8,15})?$"}];
+}
+
+message CollectionMerchant {
+  string channelID = 1;
+  string merchantSuffix = 2;
+  int64 maxAmount = 3;
+  bool enabled = 4;
+  int64 revision = 5;
+  string exitState = 6;
+  string paymentMethod = 7;
+  bool direct = 8;
+  string merchantRef = 9;
+  string sellerPartyID = 10;
+  string useGrantID = 11;
+  int64 useGrantRevision = 12;
+  int64 validUntil = 13;
+}
+
+message MerchantUseView {
+  string useGrantID = 1;
+  int64 useGrantRevision = 2;
+  string sellerPartyID = 3;
+  int64 sellerPartyRevision = 4;
+  string sellerName = 5;
+  string state = 6;
+  string applicationID = 7;
+  string channelID = 8;
+  string merchantSuffix = 9;
+  string paymentMethod = 10;
+  int64 validUntil = 11;
+}
+
+message MerchantApplication {
+  string applicationID = 1;
+  string paymentMethod = 2;
+  string merchantSuffix = 3;
+}
+
+message ShopCollectionView {
+  repeated CollectionMerchant merchants = 1;
+  string channelID = 2;
+  bool enabled = 3;
+  int64 revision = 4;
+  bool direct = 5;
+  string sellerPartyID = 6;
+  string sellerName = 7;
+  int64 sellerPartyRevision = 8;
+  string sellerBindingID = 9;
+  int64 sellerBindingRevision = 10;
+  bool sellerEnabled = 11;
+  // 原始开关与当前收款能力分开，已过期的绑定也可按原修订关闭。
+  bool bindingActive = 12;
+  bool bindingCurrent = 13;
+  // 正在按原号核对在途尝试，禁止立即重新启用。
+  bool draining = 14;
+  repeated MerchantUseView uses = 15;
+  repeated MerchantApplication applications = 16;
+  bool wechatExternalEnabled = 17;
 }
 
 // 仅独立售后 mTLS 身份可递交。sellerTenantID 是资源归属，actorTenantID 是当前办事账号归属。

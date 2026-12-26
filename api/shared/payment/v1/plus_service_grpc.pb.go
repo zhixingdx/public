@@ -22,9 +22,9 @@ const (
 	SharedPaymentManagePlus_ConfirmPartnerExit_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit"
 	SharedPaymentManagePlus_ListPartnerMerchants_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants"
 	SharedPaymentManagePlus_ApprovePartnerMerchant_FullMethodName      = "/api.shared.payment.SharedPaymentManagePlus/ApprovePartnerMerchant"
-	SharedPaymentManagePlus_GetShopCollection_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/GetShopCollection"
-	SharedPaymentManagePlus_ListShopPaymentMethods_FullMethodName      = "/api.shared.payment.SharedPaymentManagePlus/ListShopPaymentMethods"
-	SharedPaymentManagePlus_SetShopCollection_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/SetShopCollection"
+	SharedPaymentManagePlus_SubmitMerchantUse_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/SubmitMerchantUse"
+	SharedPaymentManagePlus_ListMerchantUses_FullMethodName            = "/api.shared.payment.SharedPaymentManagePlus/ListMerchantUses"
+	SharedPaymentManagePlus_ReviewMerchantUse_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/ReviewMerchantUse"
 	SharedPaymentManagePlus_CreateTradePayment_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/CreateTradePayment"
 	SharedPaymentManagePlus_GetTradePayment_FullMethodName             = "/api.shared.payment.SharedPaymentManagePlus/GetTradePayment"
 	SharedPaymentManagePlus_CloseTradePayment_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/CloseTradePayment"
@@ -32,10 +32,6 @@ const (
 	SharedPaymentManagePlus_GetOrderStatus_FullMethodName              = "/api.shared.payment.SharedPaymentManagePlus/GetOrderStatus"
 	SharedPaymentManagePlus_CancelOrder_FullMethodName                 = "/api.shared.payment.SharedPaymentManagePlus/CancelOrder"
 	SharedPaymentManagePlus_RequestRefund_FullMethodName               = "/api.shared.payment.SharedPaymentManagePlus/RequestRefund"
-	SharedPaymentManagePlus_OpenSubscription_FullMethodName            = "/api.shared.payment.SharedPaymentManagePlus/OpenSubscription"
-	SharedPaymentManagePlus_CheckSubscription_FullMethodName           = "/api.shared.payment.SharedPaymentManagePlus/CheckSubscription"
-	SharedPaymentManagePlus_CancelSubscription_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/CancelSubscription"
-	SharedPaymentManagePlus_ToggleAutoRenew_FullMethodName             = "/api.shared.payment.SharedPaymentManagePlus/ToggleAutoRenew"
 	SharedPaymentManagePlus_InspectOrder_FullMethodName                = "/api.shared.payment.SharedPaymentManagePlus/InspectOrder"
 	SharedPaymentManagePlus_RequestTradeRefund_FullMethodName          = "/api.shared.payment.SharedPaymentManagePlus/RequestTradeRefund"
 	SharedPaymentManagePlus_GetTradeRefund_FullMethodName              = "/api.shared.payment.SharedPaymentManagePlus/GetTradeRefund"
@@ -58,12 +54,12 @@ type SharedPaymentManagePlusClient interface {
 	ListPartnerMerchants(ctx context.Context, in *PartnerTarget, opts ...grpc.CallOption) (*PartnerMerchants, error)
 	// 平台员工核准或停用特约商户
 	ApprovePartnerMerchant(ctx context.Context, in *PartnerApproval, opts ...grpc.CallOption) (*PartnerMerchant, error)
-	// 仅由交易服务核验店铺经营权后调用
-	GetShopCollection(ctx context.Context, in *CollectionShop, opts ...grpc.CallOption) (*ShopCollectionView, error)
-	// [内网 gRPC] 仅交易服务按卖方店铺、订单币种和金额获取可用方式
-	ListShopPaymentMethods(ctx context.Context, in *ShopPaymentMethodsRequest, opts ...grpc.CallOption) (*ShopPaymentMethodsReply, error)
-	// 绑定店铺或变更指定支付方式收款开关
-	SetShopCollection(ctx context.Context, in *CollectionBinding, opts ...grpc.CallOption) (*ShopCollectionView, error)
+	// [内网 gRPC] 授权交易服务提交经目录核验的销方收款用途
+	SubmitMerchantUse(ctx context.Context, in *MerchantUseSubmission, opts ...grpc.CallOption) (*MerchantUses, error)
+	// [内网 gRPC] 授权交易服务按原销方及其核验修订查可用商户
+	ListMerchantUses(ctx context.Context, in *MerchantUseQuery, opts ...grpc.CallOption) (*MerchantUses, error)
+	// 平台核准、拒绝或撤销商户收款用途
+	ReviewMerchantUse(ctx context.Context, in *MerchantUseReview, opts ...grpc.CallOption) (*MerchantUseView, error)
 	// [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
 	CreateTradePayment(ctx context.Context, in *CreateTradePaymentRequest, opts ...grpc.CallOption) (*CreateTradePaymentReply, error)
 	// [内网 gRPC] 按原交易尝试查询主库资金事实
@@ -78,14 +74,6 @@ type SharedPaymentManagePlusClient interface {
 	CancelOrder(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*OrderView, error)
 	// [内网 gRPC] 业务所有者代表付款人申请订单退款
 	RequestRefund(ctx context.Context, in *OwnerRefundRequest, opts ...grpc.CallOption) (*RefundView, error)
-	// [内网 gRPC] 业务所有者开立付款人计费订阅
-	OpenSubscription(ctx context.Context, in *OpenSubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// [内网 gRPC] 业务所有者读取付款人计费订阅
-	CheckSubscription(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// [内网 gRPC] 业务所有者取消付款人计费订阅
-	CancelSubscription(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// [内网 gRPC] 业务所有者设置付款人计费订阅续期意愿
-	ToggleAutoRenew(ctx context.Context, in *OwnerChoice, opts ...grpc.CallOption) (*SubscriptionView, error)
 	// [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(ctx context.Context, in *SupportQuery, opts ...grpc.CallOption) (*OrderView, error)
 	// [内网 gRPC] 按原付款及业务审核结论发起托管退款
@@ -146,30 +134,30 @@ func (c *sharedPaymentManagePlusClient) ApprovePartnerMerchant(ctx context.Conte
 	return out, nil
 }
 
-func (c *sharedPaymentManagePlusClient) GetShopCollection(ctx context.Context, in *CollectionShop, opts ...grpc.CallOption) (*ShopCollectionView, error) {
+func (c *sharedPaymentManagePlusClient) SubmitMerchantUse(ctx context.Context, in *MerchantUseSubmission, opts ...grpc.CallOption) (*MerchantUses, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ShopCollectionView)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_GetShopCollection_FullMethodName, in, out, cOpts...)
+	out := new(MerchantUses)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_SubmitMerchantUse_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedPaymentManagePlusClient) ListShopPaymentMethods(ctx context.Context, in *ShopPaymentMethodsRequest, opts ...grpc.CallOption) (*ShopPaymentMethodsReply, error) {
+func (c *sharedPaymentManagePlusClient) ListMerchantUses(ctx context.Context, in *MerchantUseQuery, opts ...grpc.CallOption) (*MerchantUses, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ShopPaymentMethodsReply)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ListShopPaymentMethods_FullMethodName, in, out, cOpts...)
+	out := new(MerchantUses)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ListMerchantUses_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedPaymentManagePlusClient) SetShopCollection(ctx context.Context, in *CollectionBinding, opts ...grpc.CallOption) (*ShopCollectionView, error) {
+func (c *sharedPaymentManagePlusClient) ReviewMerchantUse(ctx context.Context, in *MerchantUseReview, opts ...grpc.CallOption) (*MerchantUseView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ShopCollectionView)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_SetShopCollection_FullMethodName, in, out, cOpts...)
+	out := new(MerchantUseView)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ReviewMerchantUse_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -240,46 +228,6 @@ func (c *sharedPaymentManagePlusClient) RequestRefund(ctx context.Context, in *O
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RefundView)
 	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_RequestRefund_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentManagePlusClient) OpenSubscription(ctx context.Context, in *OpenSubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionView)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_OpenSubscription_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentManagePlusClient) CheckSubscription(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*SubscriptionView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionView)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_CheckSubscription_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentManagePlusClient) CancelSubscription(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*SubscriptionView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionView)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_CancelSubscription_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentManagePlusClient) ToggleAutoRenew(ctx context.Context, in *OwnerChoice, opts ...grpc.CallOption) (*SubscriptionView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionView)
-	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ToggleAutoRenew_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -396,12 +344,12 @@ type SharedPaymentManagePlusServer interface {
 	ListPartnerMerchants(context.Context, *PartnerTarget) (*PartnerMerchants, error)
 	// 平台员工核准或停用特约商户
 	ApprovePartnerMerchant(context.Context, *PartnerApproval) (*PartnerMerchant, error)
-	// 仅由交易服务核验店铺经营权后调用
-	GetShopCollection(context.Context, *CollectionShop) (*ShopCollectionView, error)
-	// [内网 gRPC] 仅交易服务按卖方店铺、订单币种和金额获取可用方式
-	ListShopPaymentMethods(context.Context, *ShopPaymentMethodsRequest) (*ShopPaymentMethodsReply, error)
-	// 绑定店铺或变更指定支付方式收款开关
-	SetShopCollection(context.Context, *CollectionBinding) (*ShopCollectionView, error)
+	// [内网 gRPC] 授权交易服务提交经目录核验的销方收款用途
+	SubmitMerchantUse(context.Context, *MerchantUseSubmission) (*MerchantUses, error)
+	// [内网 gRPC] 授权交易服务按原销方及其核验修订查可用商户
+	ListMerchantUses(context.Context, *MerchantUseQuery) (*MerchantUses, error)
+	// 平台核准、拒绝或撤销商户收款用途
+	ReviewMerchantUse(context.Context, *MerchantUseReview) (*MerchantUseView, error)
 	// [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
 	CreateTradePayment(context.Context, *CreateTradePaymentRequest) (*CreateTradePaymentReply, error)
 	// [内网 gRPC] 按原交易尝试查询主库资金事实
@@ -416,14 +364,6 @@ type SharedPaymentManagePlusServer interface {
 	CancelOrder(context.Context, *OwnerKey) (*OrderView, error)
 	// [内网 gRPC] 业务所有者代表付款人申请订单退款
 	RequestRefund(context.Context, *OwnerRefundRequest) (*RefundView, error)
-	// [内网 gRPC] 业务所有者开立付款人计费订阅
-	OpenSubscription(context.Context, *OpenSubscriptionRequest) (*SubscriptionView, error)
-	// [内网 gRPC] 业务所有者读取付款人计费订阅
-	CheckSubscription(context.Context, *OwnerKey) (*SubscriptionView, error)
-	// [内网 gRPC] 业务所有者取消付款人计费订阅
-	CancelSubscription(context.Context, *OwnerKey) (*SubscriptionView, error)
-	// [内网 gRPC] 业务所有者设置付款人计费订阅续期意愿
-	ToggleAutoRenew(context.Context, *OwnerChoice) (*SubscriptionView, error)
 	// [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(context.Context, *SupportQuery) (*OrderView, error)
 	// [内网 gRPC] 按原付款及业务审核结论发起托管退款
@@ -463,14 +403,14 @@ func (UnimplementedSharedPaymentManagePlusServer) ListPartnerMerchants(context.C
 func (UnimplementedSharedPaymentManagePlusServer) ApprovePartnerMerchant(context.Context, *PartnerApproval) (*PartnerMerchant, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApprovePartnerMerchant not implemented")
 }
-func (UnimplementedSharedPaymentManagePlusServer) GetShopCollection(context.Context, *CollectionShop) (*ShopCollectionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetShopCollection not implemented")
+func (UnimplementedSharedPaymentManagePlusServer) SubmitMerchantUse(context.Context, *MerchantUseSubmission) (*MerchantUses, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMerchantUse not implemented")
 }
-func (UnimplementedSharedPaymentManagePlusServer) ListShopPaymentMethods(context.Context, *ShopPaymentMethodsRequest) (*ShopPaymentMethodsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListShopPaymentMethods not implemented")
+func (UnimplementedSharedPaymentManagePlusServer) ListMerchantUses(context.Context, *MerchantUseQuery) (*MerchantUses, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMerchantUses not implemented")
 }
-func (UnimplementedSharedPaymentManagePlusServer) SetShopCollection(context.Context, *CollectionBinding) (*ShopCollectionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetShopCollection not implemented")
+func (UnimplementedSharedPaymentManagePlusServer) ReviewMerchantUse(context.Context, *MerchantUseReview) (*MerchantUseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewMerchantUse not implemented")
 }
 func (UnimplementedSharedPaymentManagePlusServer) CreateTradePayment(context.Context, *CreateTradePaymentRequest) (*CreateTradePaymentReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateTradePayment not implemented")
@@ -492,18 +432,6 @@ func (UnimplementedSharedPaymentManagePlusServer) CancelOrder(context.Context, *
 }
 func (UnimplementedSharedPaymentManagePlusServer) RequestRefund(context.Context, *OwnerRefundRequest) (*RefundView, error) {
 	return nil, status.Error(codes.Unimplemented, "method RequestRefund not implemented")
-}
-func (UnimplementedSharedPaymentManagePlusServer) OpenSubscription(context.Context, *OpenSubscriptionRequest) (*SubscriptionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method OpenSubscription not implemented")
-}
-func (UnimplementedSharedPaymentManagePlusServer) CheckSubscription(context.Context, *OwnerKey) (*SubscriptionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckSubscription not implemented")
-}
-func (UnimplementedSharedPaymentManagePlusServer) CancelSubscription(context.Context, *OwnerKey) (*SubscriptionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method CancelSubscription not implemented")
-}
-func (UnimplementedSharedPaymentManagePlusServer) ToggleAutoRenew(context.Context, *OwnerChoice) (*SubscriptionView, error) {
-	return nil, status.Error(codes.Unimplemented, "method ToggleAutoRenew not implemented")
 }
 func (UnimplementedSharedPaymentManagePlusServer) InspectOrder(context.Context, *SupportQuery) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method InspectOrder not implemented")
@@ -611,56 +539,56 @@ func _SharedPaymentManagePlus_ApprovePartnerMerchant_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedPaymentManagePlus_GetShopCollection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CollectionShop)
+func _SharedPaymentManagePlus_SubmitMerchantUse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MerchantUseSubmission)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).GetShopCollection(ctx, in)
+		return srv.(SharedPaymentManagePlusServer).SubmitMerchantUse(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_GetShopCollection_FullMethodName,
+		FullMethod: SharedPaymentManagePlus_SubmitMerchantUse_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).GetShopCollection(ctx, req.(*CollectionShop))
+		return srv.(SharedPaymentManagePlusServer).SubmitMerchantUse(ctx, req.(*MerchantUseSubmission))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedPaymentManagePlus_ListShopPaymentMethods_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ShopPaymentMethodsRequest)
+func _SharedPaymentManagePlus_ListMerchantUses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MerchantUseQuery)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).ListShopPaymentMethods(ctx, in)
+		return srv.(SharedPaymentManagePlusServer).ListMerchantUses(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_ListShopPaymentMethods_FullMethodName,
+		FullMethod: SharedPaymentManagePlus_ListMerchantUses_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).ListShopPaymentMethods(ctx, req.(*ShopPaymentMethodsRequest))
+		return srv.(SharedPaymentManagePlusServer).ListMerchantUses(ctx, req.(*MerchantUseQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedPaymentManagePlus_SetShopCollection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CollectionBinding)
+func _SharedPaymentManagePlus_ReviewMerchantUse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MerchantUseReview)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).SetShopCollection(ctx, in)
+		return srv.(SharedPaymentManagePlusServer).ReviewMerchantUse(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_SetShopCollection_FullMethodName,
+		FullMethod: SharedPaymentManagePlus_ReviewMerchantUse_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).SetShopCollection(ctx, req.(*CollectionBinding))
+		return srv.(SharedPaymentManagePlusServer).ReviewMerchantUse(ctx, req.(*MerchantUseReview))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -787,78 +715,6 @@ func _SharedPaymentManagePlus_RequestRefund_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedPaymentManagePlusServer).RequestRefund(ctx, req.(*OwnerRefundRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentManagePlus_OpenSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OpenSubscriptionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).OpenSubscription(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_OpenSubscription_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).OpenSubscription(ctx, req.(*OpenSubscriptionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentManagePlus_CheckSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OwnerKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).CheckSubscription(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_CheckSubscription_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).CheckSubscription(ctx, req.(*OwnerKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentManagePlus_CancelSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OwnerKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).CancelSubscription(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_CancelSubscription_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).CancelSubscription(ctx, req.(*OwnerKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentManagePlus_ToggleAutoRenew_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OwnerChoice)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentManagePlusServer).ToggleAutoRenew(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentManagePlus_ToggleAutoRenew_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentManagePlusServer).ToggleAutoRenew(ctx, req.(*OwnerChoice))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1063,16 +919,16 @@ var SharedPaymentManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedPaymentManagePlus_ApprovePartnerMerchant_Handler,
 		},
 		{
-			MethodName: "GetShopCollection",
-			Handler:    _SharedPaymentManagePlus_GetShopCollection_Handler,
+			MethodName: "SubmitMerchantUse",
+			Handler:    _SharedPaymentManagePlus_SubmitMerchantUse_Handler,
 		},
 		{
-			MethodName: "ListShopPaymentMethods",
-			Handler:    _SharedPaymentManagePlus_ListShopPaymentMethods_Handler,
+			MethodName: "ListMerchantUses",
+			Handler:    _SharedPaymentManagePlus_ListMerchantUses_Handler,
 		},
 		{
-			MethodName: "SetShopCollection",
-			Handler:    _SharedPaymentManagePlus_SetShopCollection_Handler,
+			MethodName: "ReviewMerchantUse",
+			Handler:    _SharedPaymentManagePlus_ReviewMerchantUse_Handler,
 		},
 		{
 			MethodName: "CreateTradePayment",
@@ -1101,22 +957,6 @@ var SharedPaymentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RequestRefund",
 			Handler:    _SharedPaymentManagePlus_RequestRefund_Handler,
-		},
-		{
-			MethodName: "OpenSubscription",
-			Handler:    _SharedPaymentManagePlus_OpenSubscription_Handler,
-		},
-		{
-			MethodName: "CheckSubscription",
-			Handler:    _SharedPaymentManagePlus_CheckSubscription_Handler,
-		},
-		{
-			MethodName: "CancelSubscription",
-			Handler:    _SharedPaymentManagePlus_CancelSubscription_Handler,
-		},
-		{
-			MethodName: "ToggleAutoRenew",
-			Handler:    _SharedPaymentManagePlus_ToggleAutoRenew_Handler,
 		},
 		{
 			MethodName: "InspectOrder",

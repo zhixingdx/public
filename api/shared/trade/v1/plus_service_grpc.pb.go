@@ -8,7 +8,6 @@ package trade
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -58,6 +57,7 @@ const (
 	SharedTradeManagePlus_DecideExtension_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/DecideExtension"
 	SharedTradeManagePlus_GetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
 	SharedTradeManagePlus_SetShopCollection_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
+	SharedTradeManagePlus_SubmitMerchantUse_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/SubmitMerchantUse"
 	SharedTradeManagePlus_GetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
 	SharedTradeManagePlus_SetShopGate_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
 	SharedTradeManagePlus_ListSalesOrders_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
@@ -161,9 +161,11 @@ type SharedTradeManagePlusClient interface {
 	// 答复未交付份额延期提议
 	DecideExtension(ctx context.Context, in *DecideExtensionRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 按支付方式查看本店收款绑定与可用商户
-	GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error)
+	GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*ShopCollectionView, error)
 	// 按支付方式绑定本店商户或启停收款
-	SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error)
+	SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...grpc.CallOption) (*ShopCollectionView, error)
+	// 按本店当前销方向支付申请商户用途授权
+	SubmitMerchantUse(ctx context.Context, in *SubmitMerchantUseRequest, opts ...grpc.CallOption) (*ShopCollectionView, error)
 	// 查看店铺交易开关
 	GetShopGate(ctx context.Context, in *GetShopGateRequest, opts ...grpc.CallOption) (*ShopGateView, error)
 	// 变更整店交易开关
@@ -610,9 +612,9 @@ func (c *sharedTradeManagePlusClient) DecideExtension(ctx context.Context, in *D
 	return out, nil
 }
 
-func (c *sharedTradeManagePlusClient) GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error) {
+func (c *sharedTradeManagePlusClient) GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*ShopCollectionView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ShopCollectionView)
+	out := new(ShopCollectionView)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetShopCollection_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -620,10 +622,20 @@ func (c *sharedTradeManagePlusClient) GetShopCollection(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *sharedTradeManagePlusClient) SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error) {
+func (c *sharedTradeManagePlusClient) SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...grpc.CallOption) (*ShopCollectionView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ShopCollectionView)
+	out := new(ShopCollectionView)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SetShopCollection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) SubmitMerchantUse(ctx context.Context, in *SubmitMerchantUseRequest, opts ...grpc.CallOption) (*ShopCollectionView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopCollectionView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SubmitMerchantUse_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1073,9 +1085,11 @@ type SharedTradeManagePlusServer interface {
 	// 答复未交付份额延期提议
 	DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error)
 	// 按支付方式查看本店收款绑定与可用商户
-	GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error)
+	GetShopCollection(context.Context, *GetShopCollectionRequest) (*ShopCollectionView, error)
 	// 按支付方式绑定本店商户或启停收款
-	SetShopCollection(context.Context, *SetShopCollectionRequest) (*v1.ShopCollectionView, error)
+	SetShopCollection(context.Context, *SetShopCollectionRequest) (*ShopCollectionView, error)
+	// 按本店当前销方向支付申请商户用途授权
+	SubmitMerchantUse(context.Context, *SubmitMerchantUseRequest) (*ShopCollectionView, error)
 	// 查看店铺交易开关
 	GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error)
 	// 变更整店交易开关
@@ -1270,11 +1284,14 @@ func (UnimplementedSharedTradeManagePlusServer) RevokePickupPass(context.Context
 func (UnimplementedSharedTradeManagePlusServer) DecideExtension(context.Context, *DecideExtensionRequest) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method DecideExtension not implemented")
 }
-func (UnimplementedSharedTradeManagePlusServer) GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error) {
+func (UnimplementedSharedTradeManagePlusServer) GetShopCollection(context.Context, *GetShopCollectionRequest) (*ShopCollectionView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetShopCollection not implemented")
 }
-func (UnimplementedSharedTradeManagePlusServer) SetShopCollection(context.Context, *SetShopCollectionRequest) (*v1.ShopCollectionView, error) {
+func (UnimplementedSharedTradeManagePlusServer) SetShopCollection(context.Context, *SetShopCollectionRequest) (*ShopCollectionView, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetShopCollection not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) SubmitMerchantUse(context.Context, *SubmitMerchantUseRequest) (*ShopCollectionView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMerchantUse not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetShopGate not implemented")
@@ -2091,6 +2108,24 @@ func _SharedTradeManagePlus_SetShopCollection_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).SetShopCollection(ctx, req.(*SetShopCollectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_SubmitMerchantUse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitMerchantUseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).SubmitMerchantUse(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_SubmitMerchantUse_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).SubmitMerchantUse(ctx, req.(*SubmitMerchantUseRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2937,6 +2972,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetShopCollection",
 			Handler:    _SharedTradeManagePlus_SetShopCollection_Handler,
+		},
+		{
+			MethodName: "SubmitMerchantUse",
+			Handler:    _SharedTradeManagePlus_SubmitMerchantUse_Handler,
 		},
 		{
 			MethodName: "GetShopGate",

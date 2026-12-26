@@ -2109,6 +2109,8 @@ message EvalTarget {
   string deploymentVersionID = 12;
   string source = 13;
   AgentTrialDefinition definition = 14;
+  bool review = 15;
+  bool holdout = 16;
 }
 message EvalPlan {
   repeated EvalTarget targets = 1;
@@ -2128,6 +2130,31 @@ message EvalPlan {
   int64 maxSeconds = 15;
   int32 maxCalls = 16;
   int32 maxTools = 17;
+  bool review = 18;
+  bool holdout = 19;
+  int32 materialHours = 20;
+  int64 reviewUntil = 21;
+}
+// 仅接受当前受派员工的短时单次票据，不按条目、候选或运行标识查阅。
+message OpenReviewMaterialRequest {
+  string ticket = 1 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+}
+message ReviewFact {
+  string id = 1;
+  string kind = 2;
+  string title = 3;
+  string content = 4;
+  string criteria = 5;
+  string status = 6;
+  int64 dueAt = 7;
+}
+// 只含合成题面的有序选材和已解析的首答，不传递执行身份、模型和预期。
+message ReviewMaterialView {
+  string goal = 1;
+  string criteria = 2;
+  repeated ReviewFact facts = 3;
+  string text = 4;
+  repeated string sources = 5;
 }
 message StartEvalBatchRequest {
   string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32768}];
@@ -2576,4 +2603,40 @@ message RunEvidenceItem {
   string reason = 4;
   string revision = 5;
   string alias = 6;
+}
+
+// 仅 shared-project 的内部批量核账。只认原受理租户、渠道和员工，且限 draftProgress/v1。
+// origin 与 target 均从来源原单构造。target 必须固定版本并包含目标摘要，不重新解析当前发布指针。
+message ProjectChargeRef {
+  LookupRunByCommandRequest origin = 1 [(buf.validate.field).required = true];
+  BoundAgentKey target = 2 [(buf.validate.field).required = true];
+  // 原单已保存的回执仅用来做一致性校验，不能单独作为查询条件。
+  string aiRunID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string callID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string source = 5 [(buf.validate.field).string = {in:["PLATFORM","TENANT"]}];
+  // 来源受理时材料摘要前 48 位，与原 BoundTurn 完全一致。
+  string authorizationRevision = 6 [(buf.validate.field).string.pattern = "^[a-f0-9]{48}$"];
+}
+message ProjectChargesRequest {
+  repeated ProjectChargeRef data = 1 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+message ProjectChargesReply {
+  repeated ProjectCharge data = 1;
+}
+message ProjectCharge {
+  string commandID = 1;
+  string aiRunID = 2;
+  string callID = 3;
+  string source = 4;
+  // COMMITTED、PENDING、RELEASED、REJECTED、PLATFORM_COVERED、ZERO、EXTERNAL、UNKNOWN。
+  // 无法核实的命令只回原 commandID 与 UNKNOWN。ZERO 限获准零价，EXTERNAL 限租户自配。
+  string state = 5;
+  // COMMITTED 才可填实扣。未取得有效冲正时省略 reversedMicros，不可按零计算净额。
+  optional int64 chargedMicros = 6;
+  optional int64 reversedMicros = 7;
+  // 仅 PENDING 且已核实上限时填入。缺少任一上限时汇总不提供总上界。
+  optional int64 pendingMicros = 8;
+  // 未决为 1 至 3，终态为 4，每笔有效冲正累加 1。实扣已证但冲正缺证时修订为 0 并省略冲正额。
+  int64 revision = 9;
+  int64 observedAt = 10;
 }

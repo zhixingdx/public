@@ -610,6 +610,31 @@ message CreditReservation {
   int64 usedMicros = 19;
 }
 
+// 已有平台点数预占的只读复核。消费单位只取自点数专用双向认证调用的 metadata。
+message CreditChargesRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string realm = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  repeated CreditChargeRef data = 3 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+message CreditChargeRef {
+  string callID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string reservationID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string requestDigest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string actorID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+message CreditChargesReply {
+  repeated CreditCharge data = 1;
+}
+// 与输入顺序一致。缺少原始凭据时只回调用号，缺冲正凭据保留实扣，不得推断净额。
+message CreditCharge {
+  string callID = 1;
+  CreditReservation reservation = 2;
+  optional int64 reversedMicros = 3;
+  // 预占为 1，终态为 2，每个独立冲正事件加 1。未能核实完整修订时为 0。
+  int64 revision = 4;
+  int64 observedAt = 5;
+}
+
 message CreditBalance {
   string tenantID = 1;
   // 不限额时仅展示实际在途、已用，limitMicros、availableMicros 均为 0。

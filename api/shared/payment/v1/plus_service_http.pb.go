@@ -21,6 +21,7 @@ const OperationSharedPaymentManagePlusApprovePartnerMerchant = "/api.shared.paym
 const OperationSharedPaymentManagePlusConfirmPartnerExit = "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit"
 const OperationSharedPaymentManagePlusInspectOrder = "/api.shared.payment.SharedPaymentManagePlus/InspectOrder"
 const OperationSharedPaymentManagePlusListPartnerMerchants = "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants"
+const OperationSharedPaymentManagePlusReviewMerchantUse = "/api.shared.payment.SharedPaymentManagePlus/ReviewMerchantUse"
 
 type SharedPaymentManagePlusHTTPServer interface {
 	// ApprovePartnerMerchant 平台员工核准或停用特约商户
@@ -31,6 +32,8 @@ type SharedPaymentManagePlusHTTPServer interface {
 	InspectOrder(context.Context, *SupportQuery) (*OrderView, error)
 	// ListPartnerMerchants 平台员工按租户查看已核准的特约商户
 	ListPartnerMerchants(context.Context, *PartnerTarget) (*PartnerMerchants, error)
+	// ReviewMerchantUse 平台核准、拒绝或撤销商户收款用途
+	ReviewMerchantUse(context.Context, *MerchantUseReview) (*MerchantUseView, error)
 }
 
 func RegisterSharedPaymentManagePlusHTTPServer(s *http.Server, srv SharedPaymentManagePlusHTTPServer) {
@@ -38,6 +41,7 @@ func RegisterSharedPaymentManagePlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/manage/partner/exit", _SharedPaymentManagePlus_ConfirmPartnerExit0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/manage/partner/list", _SharedPaymentManagePlus_ListPartnerMerchants0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/manage/partner/approve", _SharedPaymentManagePlus_ApprovePartnerMerchant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/manage/merchant/use/review", _SharedPaymentManagePlus_ReviewMerchantUse0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/manage/order/inspect", _SharedPaymentManagePlus_InspectOrder0_HTTP_Handler(srv))
 }
 
@@ -98,6 +102,25 @@ func _SharedPaymentManagePlus_ApprovePartnerMerchant0_HTTP_Handler(srv SharedPay
 	}
 }
 
+func _SharedPaymentManagePlus_ReviewMerchantUse0_HTTP_Handler(srv SharedPaymentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MerchantUseReview
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentManagePlusReviewMerchantUse)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReviewMerchantUse(ctx, req.(*MerchantUseReview))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MerchantUseView)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedPaymentManagePlus_InspectOrder0_HTTP_Handler(srv SharedPaymentManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in SupportQuery
@@ -126,6 +149,8 @@ type SharedPaymentManagePlusHTTPClient interface {
 	InspectOrder(ctx context.Context, req *SupportQuery, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ListPartnerMerchants 平台员工按租户查看已核准的特约商户
 	ListPartnerMerchants(ctx context.Context, req *PartnerTarget, opts ...http.CallOption) (rsp *PartnerMerchants, err error)
+	// ReviewMerchantUse 平台核准、拒绝或撤销商户收款用途
+	ReviewMerchantUse(ctx context.Context, req *MerchantUseReview, opts ...http.CallOption) (rsp *MerchantUseView, err error)
 }
 
 type SharedPaymentManagePlusHTTPClientImpl struct {
@@ -199,6 +224,24 @@ func (c *SharedPaymentManagePlusHTTPClientImpl) ListPartnerMerchants(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentManagePlusListPartnerMerchants),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReviewMerchantUse 平台核准、拒绝或撤销商户收款用途
+func (c *SharedPaymentManagePlusHTTPClientImpl) ReviewMerchantUse(ctx context.Context, in *MerchantUseReview, opts ...http.CallOption) (*MerchantUseView, error) {
+	var out MerchantUseView
+	pattern := "/api/shared/payment/manage/merchant/use/review"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentManagePlusReviewMerchantUse),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

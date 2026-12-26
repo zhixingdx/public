@@ -173,7 +173,7 @@ func (x *OwnerKey) GetId() string {
 	return ""
 }
 
-// Page 定义订单、退款、计费订阅与渠道的分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
+// Page 定义订单、退款与渠道的分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
 type Page struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
@@ -313,21 +313,20 @@ func (x *WorkflowTarget) GetQueue() string {
 
 // CreateOrderRequest 由受信业务服务按已确认报价幂等创建支付单并申请调起参数。
 type CreateOrderRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	RequestID      string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
-	Payer          *Payer                 `protobuf:"bytes,2,opt,name=payer,proto3" json:"payer,omitempty"`
-	ProductID      string                 `protobuf:"bytes,3,opt,name=productID,proto3" json:"productID,omitempty"`
-	Subject        string                 `protobuf:"bytes,4,opt,name=subject,proto3" json:"subject,omitempty"`
-	Amount         int64                  `protobuf:"varint,5,opt,name=amount,proto3" json:"amount,omitempty"`
-	Currency       string                 `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`
-	Quantity       int32                  `protobuf:"varint,7,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	ChannelID      string                 `protobuf:"bytes,8,opt,name=channelID,proto3" json:"channelID,omitempty"`
-	SubscriptionID string                 `protobuf:"bytes,9,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
-	Workflow       *WorkflowTarget        `protobuf:"bytes,10,opt,name=workflow,proto3" json:"workflow,omitempty"`
-	OpenID         string                 `protobuf:"bytes,11,opt,name=openID,proto3" json:"openID,omitempty"`
-	ClientIP       string                 `protobuf:"bytes,12,opt,name=clientIP,proto3" json:"clientIP,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RequestID     string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
+	Payer         *Payer                 `protobuf:"bytes,2,opt,name=payer,proto3" json:"payer,omitempty"`
+	ProductID     string                 `protobuf:"bytes,3,opt,name=productID,proto3" json:"productID,omitempty"`
+	Subject       string                 `protobuf:"bytes,4,opt,name=subject,proto3" json:"subject,omitempty"`
+	Amount        int64                  `protobuf:"varint,5,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency      string                 `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`
+	Quantity      int32                  `protobuf:"varint,7,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	ChannelID     string                 `protobuf:"bytes,8,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	Workflow      *WorkflowTarget        `protobuf:"bytes,10,opt,name=workflow,proto3" json:"workflow,omitempty"`
+	OpenID        string                 `protobuf:"bytes,11,opt,name=openID,proto3" json:"openID,omitempty"`
+	ClientIP      string                 `protobuf:"bytes,12,opt,name=clientIP,proto3" json:"clientIP,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateOrderRequest) Reset() {
@@ -416,13 +415,6 @@ func (x *CreateOrderRequest) GetChannelID() string {
 	return ""
 }
 
-func (x *CreateOrderRequest) GetSubscriptionID() string {
-	if x != nil {
-		return x.SubscriptionID
-	}
-	return ""
-}
-
 func (x *CreateOrderRequest) GetWorkflow() *WorkflowTarget {
 	if x != nil {
 		return x.Workflow
@@ -458,7 +450,6 @@ type OrderView struct {
 	PaidAt         int64                  `protobuf:"varint,9,opt,name=paidAt,proto3" json:"paidAt,omitempty"`
 	ExpiresAt      int64                  `protobuf:"varint,10,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
 	RefundedAmount int64                  `protobuf:"varint,11,opt,name=refundedAmount,proto3" json:"refundedAmount,omitempty"`
-	SubscriptionID string                 `protobuf:"bytes,12,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
 	ChannelID      string                 `protobuf:"bytes,13,opt,name=channelID,proto3" json:"channelID,omitempty"`
 	Reconcile      string                 `protobuf:"bytes,14,opt,name=reconcile,proto3" json:"reconcile,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -570,13 +561,6 @@ func (x *OrderView) GetRefundedAmount() int64 {
 		return x.RefundedAmount
 	}
 	return 0
-}
-
-func (x *OrderView) GetSubscriptionID() string {
-	if x != nil {
-		return x.SubscriptionID
-	}
-	return ""
 }
 
 func (x *OrderView) GetChannelID() string {
@@ -1036,391 +1020,6 @@ func (x *RefundPage) GetHasMore() bool {
 	return false
 }
 
-// OpenSubscriptionRequest 由受信业务服务幂等开立付款人计费订阅。
-type OpenSubscriptionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RequestID     string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
-	Payer         *Payer                 `protobuf:"bytes,2,opt,name=payer,proto3" json:"payer,omitempty"`
-	ProductID     string                 `protobuf:"bytes,3,opt,name=productID,proto3" json:"productID,omitempty"`
-	ProductName   string                 `protobuf:"bytes,4,opt,name=productName,proto3" json:"productName,omitempty"`
-	BillingCycle  string                 `protobuf:"bytes,5,opt,name=billingCycle,proto3" json:"billingCycle,omitempty"`
-	StartAt       int64                  `protobuf:"varint,6,opt,name=startAt,proto3" json:"startAt,omitempty"`
-	EndAt         int64                  `protobuf:"varint,7,opt,name=endAt,proto3" json:"endAt,omitempty"`
-	AutoRenew     bool                   `protobuf:"varint,8,opt,name=autoRenew,proto3" json:"autoRenew,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OpenSubscriptionRequest) Reset() {
-	*x = OpenSubscriptionRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OpenSubscriptionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OpenSubscriptionRequest) ProtoMessage() {}
-
-func (x *OpenSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OpenSubscriptionRequest.ProtoReflect.Descriptor instead.
-func (*OpenSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *OpenSubscriptionRequest) GetRequestID() string {
-	if x != nil {
-		return x.RequestID
-	}
-	return ""
-}
-
-func (x *OpenSubscriptionRequest) GetPayer() *Payer {
-	if x != nil {
-		return x.Payer
-	}
-	return nil
-}
-
-func (x *OpenSubscriptionRequest) GetProductID() string {
-	if x != nil {
-		return x.ProductID
-	}
-	return ""
-}
-
-func (x *OpenSubscriptionRequest) GetProductName() string {
-	if x != nil {
-		return x.ProductName
-	}
-	return ""
-}
-
-func (x *OpenSubscriptionRequest) GetBillingCycle() string {
-	if x != nil {
-		return x.BillingCycle
-	}
-	return ""
-}
-
-func (x *OpenSubscriptionRequest) GetStartAt() int64 {
-	if x != nil {
-		return x.StartAt
-	}
-	return 0
-}
-
-func (x *OpenSubscriptionRequest) GetEndAt() int64 {
-	if x != nil {
-		return x.EndAt
-	}
-	return 0
-}
-
-func (x *OpenSubscriptionRequest) GetAutoRenew() bool {
-	if x != nil {
-		return x.AutoRenew
-	}
-	return false
-}
-
-// SubscriptionView 返回付款人计费订阅视图。
-type SubscriptionView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ProductID     string                 `protobuf:"bytes,2,opt,name=productID,proto3" json:"productID,omitempty"`
-	ProductName   string                 `protobuf:"bytes,3,opt,name=productName,proto3" json:"productName,omitempty"`
-	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
-	StartAt       int64                  `protobuf:"varint,5,opt,name=startAt,proto3" json:"startAt,omitempty"`
-	EndAt         int64                  `protobuf:"varint,6,opt,name=endAt,proto3" json:"endAt,omitempty"`
-	BillingCycle  string                 `protobuf:"bytes,7,opt,name=billingCycle,proto3" json:"billingCycle,omitempty"`
-	AutoRenew     bool                   `protobuf:"varint,8,opt,name=autoRenew,proto3" json:"autoRenew,omitempty"`
-	RenewCount    int64                  `protobuf:"varint,9,opt,name=renewCount,proto3" json:"renewCount,omitempty"`
-	LatestOrderID string                 `protobuf:"bytes,10,opt,name=latestOrderID,proto3" json:"latestOrderID,omitempty"`
-	NextRenewAt   int64                  `protobuf:"varint,11,opt,name=nextRenewAt,proto3" json:"nextRenewAt,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubscriptionView) Reset() {
-	*x = SubscriptionView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubscriptionView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubscriptionView) ProtoMessage() {}
-
-func (x *SubscriptionView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubscriptionView.ProtoReflect.Descriptor instead.
-func (*SubscriptionView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *SubscriptionView) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *SubscriptionView) GetProductID() string {
-	if x != nil {
-		return x.ProductID
-	}
-	return ""
-}
-
-func (x *SubscriptionView) GetProductName() string {
-	if x != nil {
-		return x.ProductName
-	}
-	return ""
-}
-
-func (x *SubscriptionView) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *SubscriptionView) GetStartAt() int64 {
-	if x != nil {
-		return x.StartAt
-	}
-	return 0
-}
-
-func (x *SubscriptionView) GetEndAt() int64 {
-	if x != nil {
-		return x.EndAt
-	}
-	return 0
-}
-
-func (x *SubscriptionView) GetBillingCycle() string {
-	if x != nil {
-		return x.BillingCycle
-	}
-	return ""
-}
-
-func (x *SubscriptionView) GetAutoRenew() bool {
-	if x != nil {
-		return x.AutoRenew
-	}
-	return false
-}
-
-func (x *SubscriptionView) GetRenewCount() int64 {
-	if x != nil {
-		return x.RenewCount
-	}
-	return 0
-}
-
-func (x *SubscriptionView) GetLatestOrderID() string {
-	if x != nil {
-		return x.LatestOrderID
-	}
-	return ""
-}
-
-func (x *SubscriptionView) GetNextRenewAt() int64 {
-	if x != nil {
-		return x.NextRenewAt
-	}
-	return 0
-}
-
-// SubscriptionPage 返回计费订阅分页结果。
-type SubscriptionPage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*SubscriptionView    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	HasMore       bool                   `protobuf:"varint,2,opt,name=hasMore,proto3" json:"hasMore,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubscriptionPage) Reset() {
-	*x = SubscriptionPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubscriptionPage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubscriptionPage) ProtoMessage() {}
-
-func (x *SubscriptionPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubscriptionPage.ProtoReflect.Descriptor instead.
-func (*SubscriptionPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *SubscriptionPage) GetData() []*SubscriptionView {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *SubscriptionPage) GetHasMore() bool {
-	if x != nil {
-		return x.HasMore
-	}
-	return false
-}
-
-// SubscriptionChoice 更新本人计费订阅续期意愿。
-type SubscriptionChoice struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	AutoRenew     bool                   `protobuf:"varint,2,opt,name=autoRenew,proto3" json:"autoRenew,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubscriptionChoice) Reset() {
-	*x = SubscriptionChoice{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubscriptionChoice) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubscriptionChoice) ProtoMessage() {}
-
-func (x *SubscriptionChoice) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubscriptionChoice.ProtoReflect.Descriptor instead.
-func (*SubscriptionChoice) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *SubscriptionChoice) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *SubscriptionChoice) GetAutoRenew() bool {
-	if x != nil {
-		return x.AutoRenew
-	}
-	return false
-}
-
-// OwnerChoice 由受信业务服务更新付款人计费订阅续期意愿。
-type OwnerChoice struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Payer         *Payer                 `protobuf:"bytes,1,opt,name=payer,proto3" json:"payer,omitempty"`
-	Choice        *SubscriptionChoice    `protobuf:"bytes,2,opt,name=choice,proto3" json:"choice,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OwnerChoice) Reset() {
-	*x = OwnerChoice{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OwnerChoice) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OwnerChoice) ProtoMessage() {}
-
-func (x *OwnerChoice) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OwnerChoice.ProtoReflect.Descriptor instead.
-func (*OwnerChoice) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *OwnerChoice) GetPayer() *Payer {
-	if x != nil {
-		return x.Payer
-	}
-	return nil
-}
-
-func (x *OwnerChoice) GetChoice() *SubscriptionChoice {
-	if x != nil {
-		return x.Choice
-	}
-	return nil
-}
-
 // StatsWindow 定义财务收支统计的起止秒级时间窗口（单次跨度上限 366 天）。
 type StatsWindow struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1432,7 +1031,7 @@ type StatsWindow struct {
 
 func (x *StatsWindow) Reset() {
 	*x = StatsWindow{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1444,7 +1043,7 @@ func (x *StatsWindow) String() string {
 func (*StatsWindow) ProtoMessage() {}
 
 func (x *StatsWindow) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1457,7 +1056,7 @@ func (x *StatsWindow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatsWindow.ProtoReflect.Descriptor instead.
 func (*StatsWindow) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *StatsWindow) GetFrom() int64 {
@@ -1488,7 +1087,7 @@ type CurrencyStats struct {
 
 func (x *CurrencyStats) Reset() {
 	*x = CurrencyStats{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1500,7 +1099,7 @@ func (x *CurrencyStats) String() string {
 func (*CurrencyStats) ProtoMessage() {}
 
 func (x *CurrencyStats) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1513,7 +1112,7 @@ func (x *CurrencyStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CurrencyStats.ProtoReflect.Descriptor instead.
 func (*CurrencyStats) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CurrencyStats) GetCurrency() string {
@@ -1551,18 +1150,17 @@ func (x *CurrencyStats) GetRefunded() int64 {
 	return 0
 }
 
-// StatsReply 返回分币种收支汇总与当前有效计费订阅数。
+// StatsReply 返回分币种收支汇总。
 type StatsReply struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Data                []*CurrencyStats       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	ActiveSubscriptions int64                  `protobuf:"varint,2,opt,name=activeSubscriptions,proto3" json:"activeSubscriptions,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CurrencyStats       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StatsReply) Reset() {
 	*x = StatsReply{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1574,7 +1172,7 @@ func (x *StatsReply) String() string {
 func (*StatsReply) ProtoMessage() {}
 
 func (x *StatsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1587,7 +1185,7 @@ func (x *StatsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatsReply.ProtoReflect.Descriptor instead.
 func (*StatsReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *StatsReply) GetData() []*CurrencyStats {
@@ -1595,13 +1193,6 @@ func (x *StatsReply) GetData() []*CurrencyStats {
 		return x.Data
 	}
 	return nil
-}
-
-func (x *StatsReply) GetActiveSubscriptions() int64 {
-	if x != nil {
-		return x.ActiveSubscriptions
-	}
-	return 0
 }
 
 // SupportQuery 由授权平台员工按显式目标租户与排障用途查询脱敏订单。
@@ -1616,7 +1207,7 @@ type SupportQuery struct {
 
 func (x *SupportQuery) Reset() {
 	*x = SupportQuery{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1628,7 +1219,7 @@ func (x *SupportQuery) String() string {
 func (*SupportQuery) ProtoMessage() {}
 
 func (x *SupportQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1641,7 +1232,7 @@ func (x *SupportQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupportQuery.ProtoReflect.Descriptor instead.
 func (*SupportQuery) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SupportQuery) GetTenantID() string {
@@ -1687,7 +1278,7 @@ type TradePaymentKey struct {
 
 func (x *TradePaymentKey) Reset() {
 	*x = TradePaymentKey{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1699,7 +1290,7 @@ func (x *TradePaymentKey) String() string {
 func (*TradePaymentKey) ProtoMessage() {}
 
 func (x *TradePaymentKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1712,7 +1303,7 @@ func (x *TradePaymentKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradePaymentKey.ProtoReflect.Descriptor instead.
 func (*TradePaymentKey) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *TradePaymentKey) GetRealm() string {
@@ -1801,21 +1392,22 @@ func (x *TradePaymentKey) GetSellerBindingID() string {
 
 // CreateTradePaymentRequest 限人民币分，截止时间为销售单承诺的 Unix 秒。
 type CreateTradePaymentRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	Key       *TradePaymentKey       `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	Amount    int64                  `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
-	Currency  string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	ExpiresAt int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
-	// 必须显式指定店铺已开通的支付方式。
-	ExpectedCandidate *PaymentCandidate `protobuf:"bytes,6,opt,name=expectedCandidate,proto3" json:"expectedCandidate,omitempty"`
-	PaymentMethod     string            `protobuf:"bytes,5,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Key               *TradePaymentKey       `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Amount            int64                  `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency          string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
+	ExpiresAt         int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	PaymentMethod     string                 `protobuf:"bytes,5,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	ExpectedCandidate *PaymentCandidate      `protobuf:"bytes,6,opt,name=expectedCandidate,proto3" json:"expectedCandidate,omitempty"`
+	// 原尝试首次受理的排他截止秒。重放不能续期。
+	AcceptUntil   int64 `protobuf:"varint,7,opt,name=acceptUntil,proto3" json:"acceptUntil,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateTradePaymentRequest) Reset() {
 	*x = CreateTradePaymentRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[24]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1827,7 +1419,7 @@ func (x *CreateTradePaymentRequest) String() string {
 func (*CreateTradePaymentRequest) ProtoMessage() {}
 
 func (x *CreateTradePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[24]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1840,7 +1432,7 @@ func (x *CreateTradePaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTradePaymentRequest.ProtoReflect.Descriptor instead.
 func (*CreateTradePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateTradePaymentRequest) GetKey() *TradePaymentKey {
@@ -1871,6 +1463,13 @@ func (x *CreateTradePaymentRequest) GetExpiresAt() int64 {
 	return 0
 }
 
+func (x *CreateTradePaymentRequest) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
 func (x *CreateTradePaymentRequest) GetExpectedCandidate() *PaymentCandidate {
 	if x != nil {
 		return x.ExpectedCandidate
@@ -1878,11 +1477,11 @@ func (x *CreateTradePaymentRequest) GetExpectedCandidate() *PaymentCandidate {
 	return nil
 }
 
-func (x *CreateTradePaymentRequest) GetPaymentMethod() string {
+func (x *CreateTradePaymentRequest) GetAcceptUntil() int64 {
 	if x != nil {
-		return x.PaymentMethod
+		return x.AcceptUntil
 	}
-	return ""
+	return 0
 }
 
 // TradePaymentView 返回尝试关联的资金事实，不携带调起令牌、渠道密钥或用户支付凭证。
@@ -1909,7 +1508,7 @@ type TradePaymentView struct {
 
 func (x *TradePaymentView) Reset() {
 	*x = TradePaymentView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[25]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1921,7 +1520,7 @@ func (x *TradePaymentView) String() string {
 func (*TradePaymentView) ProtoMessage() {}
 
 func (x *TradePaymentView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[25]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1934,7 +1533,7 @@ func (x *TradePaymentView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradePaymentView.ProtoReflect.Descriptor instead.
 func (*TradePaymentView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *TradePaymentView) GetKey() *TradePaymentKey {
@@ -2054,7 +1653,7 @@ type CreateTradePaymentReply struct {
 
 func (x *CreateTradePaymentReply) Reset() {
 	*x = CreateTradePaymentReply{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[26]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2066,7 +1665,7 @@ func (x *CreateTradePaymentReply) String() string {
 func (*CreateTradePaymentReply) ProtoMessage() {}
 
 func (x *CreateTradePaymentReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[26]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2079,7 +1678,7 @@ func (x *CreateTradePaymentReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTradePaymentReply.ProtoReflect.Descriptor instead.
 func (*CreateTradePaymentReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CreateTradePaymentReply) GetPayment() *TradePaymentView {
@@ -2133,7 +1732,7 @@ type RequestTradeRefundRequest struct {
 
 func (x *RequestTradeRefundRequest) Reset() {
 	*x = RequestTradeRefundRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[27]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2145,7 +1744,7 @@ func (x *RequestTradeRefundRequest) String() string {
 func (*RequestTradeRefundRequest) ProtoMessage() {}
 
 func (x *RequestTradeRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[27]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2158,7 +1757,7 @@ func (x *RequestTradeRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestTradeRefundRequest.ProtoReflect.Descriptor instead.
 func (*RequestTradeRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *RequestTradeRefundRequest) GetKey() *TradePaymentKey {
@@ -2304,7 +1903,7 @@ type GetTradeRefundRequest struct {
 
 func (x *GetTradeRefundRequest) Reset() {
 	*x = GetTradeRefundRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[28]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2316,7 +1915,7 @@ func (x *GetTradeRefundRequest) String() string {
 func (*GetTradeRefundRequest) ProtoMessage() {}
 
 func (x *GetTradeRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[28]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2329,7 +1928,7 @@ func (x *GetTradeRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTradeRefundRequest.ProtoReflect.Descriptor instead.
 func (*GetTradeRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetTradeRefundRequest) GetKey() *TradePaymentKey {
@@ -2371,7 +1970,7 @@ type TradeRefundView struct {
 
 func (x *TradeRefundView) Reset() {
 	*x = TradeRefundView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[29]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2383,7 +1982,7 @@ func (x *TradeRefundView) String() string {
 func (*TradeRefundView) ProtoMessage() {}
 
 func (x *TradeRefundView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[29]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2396,7 +1995,7 @@ func (x *TradeRefundView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeRefundView.ProtoReflect.Descriptor instead.
 func (*TradeRefundView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *TradeRefundView) GetKey() *TradePaymentKey {
@@ -2528,7 +2127,7 @@ type ListTradeFundsRequest struct {
 
 func (x *ListTradeFundsRequest) Reset() {
 	*x = ListTradeFundsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[30]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2540,7 +2139,7 @@ func (x *ListTradeFundsRequest) String() string {
 func (*ListTradeFundsRequest) ProtoMessage() {}
 
 func (x *ListTradeFundsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[30]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2553,7 +2152,7 @@ func (x *ListTradeFundsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTradeFundsRequest.ProtoReflect.Descriptor instead.
 func (*ListTradeFundsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListTradeFundsRequest) GetRealm() string {
@@ -2631,7 +2230,7 @@ type TradeFundsDay struct {
 
 func (x *TradeFundsDay) Reset() {
 	*x = TradeFundsDay{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[31]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2643,7 +2242,7 @@ func (x *TradeFundsDay) String() string {
 func (*TradeFundsDay) ProtoMessage() {}
 
 func (x *TradeFundsDay) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[31]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2656,7 +2255,7 @@ func (x *TradeFundsDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeFundsDay.ProtoReflect.Descriptor instead.
 func (*TradeFundsDay) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *TradeFundsDay) GetBillDate() string {
@@ -2711,7 +2310,7 @@ type TradeFundsEntry struct {
 
 func (x *TradeFundsEntry) Reset() {
 	*x = TradeFundsEntry{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[32]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2723,7 +2322,7 @@ func (x *TradeFundsEntry) String() string {
 func (*TradeFundsEntry) ProtoMessage() {}
 
 func (x *TradeFundsEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[32]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2736,7 +2335,7 @@ func (x *TradeFundsEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeFundsEntry.ProtoReflect.Descriptor instead.
 func (*TradeFundsEntry) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *TradeFundsEntry) GetKey() *TradePaymentKey {
@@ -2856,7 +2455,7 @@ type TradeFundsPage struct {
 
 func (x *TradeFundsPage) Reset() {
 	*x = TradeFundsPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[33]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2868,7 +2467,7 @@ func (x *TradeFundsPage) String() string {
 func (*TradeFundsPage) ProtoMessage() {}
 
 func (x *TradeFundsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[33]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2881,7 +2480,7 @@ func (x *TradeFundsPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeFundsPage.ProtoReflect.Descriptor instead.
 func (*TradeFundsPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *TradeFundsPage) GetDays() []*TradeFundsDay {
@@ -2928,7 +2527,7 @@ type ListTradePaymentsRequest struct {
 
 func (x *ListTradePaymentsRequest) Reset() {
 	*x = ListTradePaymentsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[34]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2940,7 +2539,7 @@ func (x *ListTradePaymentsRequest) String() string {
 func (*ListTradePaymentsRequest) ProtoMessage() {}
 
 func (x *ListTradePaymentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[34]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2953,7 +2552,7 @@ func (x *ListTradePaymentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTradePaymentsRequest.ProtoReflect.Descriptor instead.
 func (*ListTradePaymentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListTradePaymentsRequest) GetRealm() string {
@@ -3033,7 +2632,7 @@ type TradePaymentDetail struct {
 
 func (x *TradePaymentDetail) Reset() {
 	*x = TradePaymentDetail{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[35]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3045,7 +2644,7 @@ func (x *TradePaymentDetail) String() string {
 func (*TradePaymentDetail) ProtoMessage() {}
 
 func (x *TradePaymentDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[35]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3058,7 +2657,7 @@ func (x *TradePaymentDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradePaymentDetail.ProtoReflect.Descriptor instead.
 func (*TradePaymentDetail) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *TradePaymentDetail) GetPaymentID() string {
@@ -3162,7 +2761,7 @@ type TradePaymentsPage struct {
 
 func (x *TradePaymentsPage) Reset() {
 	*x = TradePaymentsPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[36]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3174,7 +2773,7 @@ func (x *TradePaymentsPage) String() string {
 func (*TradePaymentsPage) ProtoMessage() {}
 
 func (x *TradePaymentsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[36]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3187,7 +2786,7 @@ func (x *TradePaymentsPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradePaymentsPage.ProtoReflect.Descriptor instead.
 func (*TradePaymentsPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *TradePaymentsPage) GetData() []*TradePaymentDetail {
@@ -3221,7 +2820,7 @@ type ListTradeRefundsRequest struct {
 
 func (x *ListTradeRefundsRequest) Reset() {
 	*x = ListTradeRefundsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[37]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3233,7 +2832,7 @@ func (x *ListTradeRefundsRequest) String() string {
 func (*ListTradeRefundsRequest) ProtoMessage() {}
 
 func (x *ListTradeRefundsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[37]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3246,7 +2845,7 @@ func (x *ListTradeRefundsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTradeRefundsRequest.ProtoReflect.Descriptor instead.
 func (*ListTradeRefundsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListTradeRefundsRequest) GetRealm() string {
@@ -3355,7 +2954,7 @@ type TradeRefundDetail struct {
 
 func (x *TradeRefundDetail) Reset() {
 	*x = TradeRefundDetail{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[38]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3367,7 +2966,7 @@ func (x *TradeRefundDetail) String() string {
 func (*TradeRefundDetail) ProtoMessage() {}
 
 func (x *TradeRefundDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[38]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3380,7 +2979,7 @@ func (x *TradeRefundDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeRefundDetail.ProtoReflect.Descriptor instead.
 func (*TradeRefundDetail) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *TradeRefundDetail) GetPaymentID() string {
@@ -3624,7 +3223,7 @@ type TradeRefundsPage struct {
 
 func (x *TradeRefundsPage) Reset() {
 	*x = TradeRefundsPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[39]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3636,7 +3235,7 @@ func (x *TradeRefundsPage) String() string {
 func (*TradeRefundsPage) ProtoMessage() {}
 
 func (x *TradeRefundsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[39]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3649,7 +3248,7 @@ func (x *TradeRefundsPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeRefundsPage.ProtoReflect.Descriptor instead.
 func (*TradeRefundsPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *TradeRefundsPage) GetData() []*TradeRefundDetail {
@@ -3682,7 +3281,7 @@ type ReviewTradeRefundRequest struct {
 
 func (x *ReviewTradeRefundRequest) Reset() {
 	*x = ReviewTradeRefundRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[40]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3694,7 +3293,7 @@ func (x *ReviewTradeRefundRequest) String() string {
 func (*ReviewTradeRefundRequest) ProtoMessage() {}
 
 func (x *ReviewTradeRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[40]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3707,7 +3306,7 @@ func (x *ReviewTradeRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTradeRefundRequest.ProtoReflect.Descriptor instead.
 func (*ReviewTradeRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ReviewTradeRefundRequest) GetRealm() string {
@@ -3775,7 +3374,7 @@ type ListTradeDifferencesRequest struct {
 
 func (x *ListTradeDifferencesRequest) Reset() {
 	*x = ListTradeDifferencesRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[41]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3787,7 +3386,7 @@ func (x *ListTradeDifferencesRequest) String() string {
 func (*ListTradeDifferencesRequest) ProtoMessage() {}
 
 func (x *ListTradeDifferencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[41]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3800,7 +3399,7 @@ func (x *ListTradeDifferencesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTradeDifferencesRequest.ProtoReflect.Descriptor instead.
 func (*ListTradeDifferencesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListTradeDifferencesRequest) GetScope() string {
@@ -3884,7 +3483,7 @@ type TradeDifferenceView struct {
 
 func (x *TradeDifferenceView) Reset() {
 	*x = TradeDifferenceView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3896,7 +3495,7 @@ func (x *TradeDifferenceView) String() string {
 func (*TradeDifferenceView) ProtoMessage() {}
 
 func (x *TradeDifferenceView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3909,7 +3508,7 @@ func (x *TradeDifferenceView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeDifferenceView.ProtoReflect.Descriptor instead.
 func (*TradeDifferenceView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TradeDifferenceView) GetDifferenceID() string {
@@ -4049,7 +3648,7 @@ type TradeDifferencesPage struct {
 
 func (x *TradeDifferencesPage) Reset() {
 	*x = TradeDifferencesPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4061,7 +3660,7 @@ func (x *TradeDifferencesPage) String() string {
 func (*TradeDifferencesPage) ProtoMessage() {}
 
 func (x *TradeDifferencesPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4074,7 +3673,7 @@ func (x *TradeDifferencesPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeDifferencesPage.ProtoReflect.Descriptor instead.
 func (*TradeDifferencesPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *TradeDifferencesPage) GetData() []*TradeDifferenceView {
@@ -4164,7 +3763,7 @@ type ReviewTradeDifferenceRequest struct {
 
 func (x *ReviewTradeDifferenceRequest) Reset() {
 	*x = ReviewTradeDifferenceRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4176,7 +3775,7 @@ func (x *ReviewTradeDifferenceRequest) String() string {
 func (*ReviewTradeDifferenceRequest) ProtoMessage() {}
 
 func (x *ReviewTradeDifferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4189,7 +3788,7 @@ func (x *ReviewTradeDifferenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTradeDifferenceRequest.ProtoReflect.Descriptor instead.
 func (*ReviewTradeDifferenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ReviewTradeDifferenceRequest) GetScope() string {
@@ -4271,7 +3870,7 @@ type TradeStatementSummary struct {
 
 func (x *TradeStatementSummary) Reset() {
 	*x = TradeStatementSummary{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4283,7 +3882,7 @@ func (x *TradeStatementSummary) String() string {
 func (*TradeStatementSummary) ProtoMessage() {}
 
 func (x *TradeStatementSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4296,7 +3895,7 @@ func (x *TradeStatementSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeStatementSummary.ProtoReflect.Descriptor instead.
 func (*TradeStatementSummary) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *TradeStatementSummary) GetStatus() string {
@@ -4366,7 +3965,7 @@ type PartnerTarget struct {
 
 func (x *PartnerTarget) Reset() {
 	*x = PartnerTarget{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4378,7 +3977,7 @@ func (x *PartnerTarget) String() string {
 func (*PartnerTarget) ProtoMessage() {}
 
 func (x *PartnerTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4391,7 +3990,7 @@ func (x *PartnerTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerTarget.ProtoReflect.Descriptor instead.
 func (*PartnerTarget) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PartnerTarget) GetTenantID() string {
@@ -4408,6 +4007,553 @@ func (x *PartnerTarget) GetRealm() string {
 	return ""
 }
 
+type MerchantUseQuery struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Realm               string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	SellerPartyID       string                 `protobuf:"bytes,2,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerPartyRevision int64                  `protobuf:"varint,3,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	// 仅管理收款时查阅待办、可提交的渠道和已完成进件。
+	IncludeApplications bool `protobuf:"varint,4,opt,name=includeApplications,proto3" json:"includeApplications,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *MerchantUseQuery) Reset() {
+	*x = MerchantUseQuery{}
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantUseQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantUseQuery) ProtoMessage() {}
+
+func (x *MerchantUseQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantUseQuery.ProtoReflect.Descriptor instead.
+func (*MerchantUseQuery) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *MerchantUseQuery) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *MerchantUseQuery) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *MerchantUseQuery) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *MerchantUseQuery) GetIncludeApplications() bool {
+	if x != nil {
+		return x.IncludeApplications
+	}
+	return false
+}
+
+type MerchantUseSubmission struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Subject       *MerchantUseQuery      `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
+	StaffID       string                 `protobuf:"bytes,2,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	SellerName    string                 `protobuf:"bytes,3,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	EvidenceID    string                 `protobuf:"bytes,4,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
+	VerifiedAt    int64                  `protobuf:"varint,5,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
+	PaymentMethod string                 `protobuf:"bytes,6,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	// 三选一。外部微信商户号仅用于核对商户身份，不存入申请。
+	ChannelID     string `protobuf:"bytes,7,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	ApplicationID string `protobuf:"bytes,8,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	SubMchID      string `protobuf:"bytes,9,opt,name=subMchID,proto3" json:"subMchID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MerchantUseSubmission) Reset() {
+	*x = MerchantUseSubmission{}
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantUseSubmission) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantUseSubmission) ProtoMessage() {}
+
+func (x *MerchantUseSubmission) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantUseSubmission.ProtoReflect.Descriptor instead.
+func (*MerchantUseSubmission) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *MerchantUseSubmission) GetSubject() *MerchantUseQuery {
+	if x != nil {
+		return x.Subject
+	}
+	return nil
+}
+
+func (x *MerchantUseSubmission) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *MerchantUseSubmission) GetSellerName() string {
+	if x != nil {
+		return x.SellerName
+	}
+	return ""
+}
+
+func (x *MerchantUseSubmission) GetEvidenceID() string {
+	if x != nil {
+		return x.EvidenceID
+	}
+	return ""
+}
+
+func (x *MerchantUseSubmission) GetVerifiedAt() int64 {
+	if x != nil {
+		return x.VerifiedAt
+	}
+	return 0
+}
+
+func (x *MerchantUseSubmission) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+func (x *MerchantUseSubmission) GetChannelID() string {
+	if x != nil {
+		return x.ChannelID
+	}
+	return ""
+}
+
+func (x *MerchantUseSubmission) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *MerchantUseSubmission) GetSubMchID() string {
+	if x != nil {
+		return x.SubMchID
+	}
+	return ""
+}
+
+type MerchantUseReview struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Target           *PartnerTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	UseGrantID       string                 `protobuf:"bytes,2,opt,name=useGrantID,proto3" json:"useGrantID,omitempty"`
+	UseGrantRevision int64                  `protobuf:"varint,3,opt,name=useGrantRevision,proto3" json:"useGrantRevision,omitempty"`
+	Action           string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	EvidenceRef      string                 `protobuf:"bytes,5,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	ValidUntil       int64                  `protobuf:"varint,6,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *MerchantUseReview) Reset() {
+	*x = MerchantUseReview{}
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantUseReview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantUseReview) ProtoMessage() {}
+
+func (x *MerchantUseReview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantUseReview.ProtoReflect.Descriptor instead.
+func (*MerchantUseReview) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *MerchantUseReview) GetTarget() *PartnerTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *MerchantUseReview) GetUseGrantID() string {
+	if x != nil {
+		return x.UseGrantID
+	}
+	return ""
+}
+
+func (x *MerchantUseReview) GetUseGrantRevision() int64 {
+	if x != nil {
+		return x.UseGrantRevision
+	}
+	return 0
+}
+
+func (x *MerchantUseReview) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *MerchantUseReview) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *MerchantUseReview) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+type MerchantUseView struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	UseGrantID          string                 `protobuf:"bytes,1,opt,name=useGrantID,proto3" json:"useGrantID,omitempty"`
+	SellerPartyID       string                 `protobuf:"bytes,2,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerName          string                 `protobuf:"bytes,3,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
+	State               string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	ApplicationID       string                 `protobuf:"bytes,5,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	ChannelID           string                 `protobuf:"bytes,6,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	MerchantSuffix      string                 `protobuf:"bytes,7,opt,name=merchantSuffix,proto3" json:"merchantSuffix,omitempty"`
+	PaymentMethod       string                 `protobuf:"bytes,8,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	UseGrantRevision    int64                  `protobuf:"varint,9,opt,name=useGrantRevision,proto3" json:"useGrantRevision,omitempty"`
+	SellerPartyRevision int64                  `protobuf:"varint,10,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	ValidUntil          int64                  `protobuf:"varint,11,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	// 以下字段只供平台核准界面。
+	EvidenceID    string `protobuf:"bytes,12,opt,name=evidenceID,proto3" json:"evidenceID,omitempty"`
+	VerifiedAt    int64  `protobuf:"varint,13,opt,name=verifiedAt,proto3" json:"verifiedAt,omitempty"`
+	EvidenceRef   string `protobuf:"bytes,14,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	StaffID       string `protobuf:"bytes,15,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MerchantUseView) Reset() {
+	*x = MerchantUseView{}
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantUseView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantUseView) ProtoMessage() {}
+
+func (x *MerchantUseView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantUseView.ProtoReflect.Descriptor instead.
+func (*MerchantUseView) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *MerchantUseView) GetUseGrantID() string {
+	if x != nil {
+		return x.UseGrantID
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetSellerName() string {
+	if x != nil {
+		return x.SellerName
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetChannelID() string {
+	if x != nil {
+		return x.ChannelID
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetMerchantSuffix() string {
+	if x != nil {
+		return x.MerchantSuffix
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetUseGrantRevision() int64 {
+	if x != nil {
+		return x.UseGrantRevision
+	}
+	return 0
+}
+
+func (x *MerchantUseView) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *MerchantUseView) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+func (x *MerchantUseView) GetEvidenceID() string {
+	if x != nil {
+		return x.EvidenceID
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetVerifiedAt() int64 {
+	if x != nil {
+		return x.VerifiedAt
+	}
+	return 0
+}
+
+func (x *MerchantUseView) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *MerchantUseView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+type MerchantApplication struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ApplicationID  string                 `protobuf:"bytes,1,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
+	PaymentMethod  string                 `protobuf:"bytes,2,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	MerchantSuffix string                 `protobuf:"bytes,3,opt,name=merchantSuffix,proto3" json:"merchantSuffix,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *MerchantApplication) Reset() {
+	*x = MerchantApplication{}
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantApplication) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantApplication) ProtoMessage() {}
+
+func (x *MerchantApplication) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantApplication.ProtoReflect.Descriptor instead.
+func (*MerchantApplication) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *MerchantApplication) GetApplicationID() string {
+	if x != nil {
+		return x.ApplicationID
+	}
+	return ""
+}
+
+func (x *MerchantApplication) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+func (x *MerchantApplication) GetMerchantSuffix() string {
+	if x != nil {
+		return x.MerchantSuffix
+	}
+	return ""
+}
+
+type MerchantUses struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Merchants             []*PartnerMerchant     `protobuf:"bytes,1,rep,name=merchants,proto3" json:"merchants,omitempty"`
+	Uses                  []*MerchantUseView     `protobuf:"bytes,2,rep,name=uses,proto3" json:"uses,omitempty"`
+	Applications          []*MerchantApplication `protobuf:"bytes,3,rep,name=applications,proto3" json:"applications,omitempty"`
+	WechatExternalEnabled bool                   `protobuf:"varint,4,opt,name=wechatExternalEnabled,proto3" json:"wechatExternalEnabled,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *MerchantUses) Reset() {
+	*x = MerchantUses{}
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantUses) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantUses) ProtoMessage() {}
+
+func (x *MerchantUses) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantUses.ProtoReflect.Descriptor instead.
+func (*MerchantUses) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *MerchantUses) GetMerchants() []*PartnerMerchant {
+	if x != nil {
+		return x.Merchants
+	}
+	return nil
+}
+
+func (x *MerchantUses) GetUses() []*MerchantUseView {
+	if x != nil {
+		return x.Uses
+	}
+	return nil
+}
+
+func (x *MerchantUses) GetApplications() []*MerchantApplication {
+	if x != nil {
+		return x.Applications
+	}
+	return nil
+}
+
+func (x *MerchantUses) GetWechatExternalEnabled() bool {
+	if x != nil {
+		return x.WechatExternalEnabled
+	}
+	return false
+}
+
 type PartnerApproval struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Target        *PartnerTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
@@ -4418,15 +4564,18 @@ type PartnerApproval struct {
 	ApplicationID string                 `protobuf:"bytes,6,opt,name=applicationID,proto3" json:"applicationID,omitempty"`
 	ChannelID     string                 `protobuf:"bytes,7,opt,name=channelID,proto3" json:"channelID,omitempty"`
 	PaymentMethod string                 `protobuf:"bytes,8,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
-	SellerPartyID string                 `protobuf:"bytes,9,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
-	EvidenceRef   string                 `protobuf:"bytes,10,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// 首次核准必选尚未绑定渠道的待审用途，后续启停调限按原渠道办理。
+	UseGrantID       string `protobuf:"bytes,9,opt,name=useGrantID,proto3" json:"useGrantID,omitempty"`
+	EvidenceRef      string `protobuf:"bytes,10,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	UseGrantRevision int64  `protobuf:"varint,11,opt,name=useGrantRevision,proto3" json:"useGrantRevision,omitempty"`
+	ValidUntil       int64  `protobuf:"varint,12,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PartnerApproval) Reset() {
 	*x = PartnerApproval{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4438,7 +4587,7 @@ func (x *PartnerApproval) String() string {
 func (*PartnerApproval) ProtoMessage() {}
 
 func (x *PartnerApproval) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4451,7 +4600,7 @@ func (x *PartnerApproval) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerApproval.ProtoReflect.Descriptor instead.
 func (*PartnerApproval) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PartnerApproval) GetTarget() *PartnerTarget {
@@ -4510,9 +4659,9 @@ func (x *PartnerApproval) GetPaymentMethod() string {
 	return ""
 }
 
-func (x *PartnerApproval) GetSellerPartyID() string {
+func (x *PartnerApproval) GetUseGrantID() string {
 	if x != nil {
-		return x.SellerPartyID
+		return x.UseGrantID
 	}
 	return ""
 }
@@ -4522,6 +4671,20 @@ func (x *PartnerApproval) GetEvidenceRef() string {
 		return x.EvidenceRef
 	}
 	return ""
+}
+
+func (x *PartnerApproval) GetUseGrantRevision() int64 {
+	if x != nil {
+		return x.UseGrantRevision
+	}
+	return 0
+}
+
+func (x *PartnerApproval) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
 }
 
 type PartnerMerchant struct {
@@ -4536,13 +4699,18 @@ type PartnerMerchant struct {
 	Direct         bool                   `protobuf:"varint,8,opt,name=direct,proto3" json:"direct,omitempty"`
 	MerchantRef    string                 `protobuf:"bytes,9,opt,name=merchantRef,proto3" json:"merchantRef,omitempty"`
 	SellerPartyID  string                 `protobuf:"bytes,10,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 以下仅供已授权交易服务查询当前有效用途。
+	UseGrantID       string `protobuf:"bytes,11,opt,name=useGrantID,proto3" json:"useGrantID,omitempty"`
+	MerchantKey      string `protobuf:"bytes,12,opt,name=merchantKey,proto3" json:"merchantKey,omitempty"`
+	UseGrantRevision int64  `protobuf:"varint,13,opt,name=useGrantRevision,proto3" json:"useGrantRevision,omitempty"`
+	ValidUntil       int64  `protobuf:"varint,14,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PartnerMerchant) Reset() {
 	*x = PartnerMerchant{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4554,7 +4722,7 @@ func (x *PartnerMerchant) String() string {
 func (*PartnerMerchant) ProtoMessage() {}
 
 func (x *PartnerMerchant) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4567,7 +4735,7 @@ func (x *PartnerMerchant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerMerchant.ProtoReflect.Descriptor instead.
 func (*PartnerMerchant) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *PartnerMerchant) GetChannelID() string {
@@ -4640,19 +4808,47 @@ func (x *PartnerMerchant) GetSellerPartyID() string {
 	return ""
 }
 
+func (x *PartnerMerchant) GetUseGrantID() string {
+	if x != nil {
+		return x.UseGrantID
+	}
+	return ""
+}
+
+func (x *PartnerMerchant) GetMerchantKey() string {
+	if x != nil {
+		return x.MerchantKey
+	}
+	return ""
+}
+
+func (x *PartnerMerchant) GetUseGrantRevision() int64 {
+	if x != nil {
+		return x.UseGrantRevision
+	}
+	return 0
+}
+
+func (x *PartnerMerchant) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
 type PartnerMerchants struct {
-	state        protoimpl.MessageState `protogen:"open.v1"`
-	Merchants    []*PartnerMerchant     `protobuf:"bytes,1,rep,name=merchants,proto3" json:"merchants,omitempty"`
-	Applications []*PartnerProgress     `protobuf:"bytes,2,rep,name=applications,proto3" json:"applications,omitempty"`
-	// 当前可发起进件或授权的服务商支付方式。店铺实际可用方式由交易接口单独判定。
-	OnboardingMethods []string `protobuf:"bytes,3,rep,name=onboardingMethods,proto3" json:"onboardingMethods,omitempty"`
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Merchants         []*PartnerMerchant     `protobuf:"bytes,1,rep,name=merchants,proto3" json:"merchants,omitempty"`
+	Applications      []*PartnerProgress     `protobuf:"bytes,2,rep,name=applications,proto3" json:"applications,omitempty"`
+	OnboardingMethods []string               `protobuf:"bytes,3,rep,name=onboardingMethods,proto3" json:"onboardingMethods,omitempty"`
+	Uses              []*MerchantUseView     `protobuf:"bytes,4,rep,name=uses,proto3" json:"uses,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *PartnerMerchants) Reset() {
 	*x = PartnerMerchants{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4664,7 +4860,7 @@ func (x *PartnerMerchants) String() string {
 func (*PartnerMerchants) ProtoMessage() {}
 
 func (x *PartnerMerchants) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4677,7 +4873,7 @@ func (x *PartnerMerchants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerMerchants.ProtoReflect.Descriptor instead.
 func (*PartnerMerchants) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *PartnerMerchants) GetMerchants() []*PartnerMerchant {
@@ -4701,182 +4897,36 @@ func (x *PartnerMerchants) GetOnboardingMethods() []string {
 	return nil
 }
 
-type CollectionShop struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Realm         string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
-	ShopID        string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	StaffID       string                 `protobuf:"bytes,3,opt,name=staffID,proto3" json:"staffID,omitempty"`
-	PaymentMethod string                 `protobuf:"bytes,4,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CollectionShop) Reset() {
-	*x = CollectionShop{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[50]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CollectionShop) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CollectionShop) ProtoMessage() {}
-
-func (x *CollectionShop) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[50]
+func (x *PartnerMerchants) GetUses() []*MerchantUseView {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+		return x.Uses
 	}
-	return mi.MessageOf(x)
+	return nil
 }
 
-// Deprecated: Use CollectionShop.ProtoReflect.Descriptor instead.
-func (*CollectionShop) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{50}
-}
-
-func (x *CollectionShop) GetRealm() string {
-	if x != nil {
-		return x.Realm
-	}
-	return ""
-}
-
-func (x *CollectionShop) GetShopID() string {
-	if x != nil {
-		return x.ShopID
-	}
-	return ""
-}
-
-func (x *CollectionShop) GetStaffID() string {
-	if x != nil {
-		return x.StaffID
-	}
-	return ""
-}
-
-func (x *CollectionShop) GetPaymentMethod() string {
-	if x != nil {
-		return x.PaymentMethod
-	}
-	return ""
-}
-
-type ShopPaymentMethodsRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Realm           string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
-	ShopID          string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	Currency        string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	Amount          int64                  `protobuf:"varint,4,opt,name=amount,proto3" json:"amount,omitempty"`
-	SellerPartyID   string                 `protobuf:"bytes,5,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
-	SellerBindingID string                 `protobuf:"bytes,6,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
-	// 启售只询问当前店铺是否具备经营和收款资格，不指定订单、金额或候选。
-	CheckActivation bool `protobuf:"varint,7,opt,name=checkActivation,proto3" json:"checkActivation,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *ShopPaymentMethodsRequest) Reset() {
-	*x = ShopPaymentMethodsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[51]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ShopPaymentMethodsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ShopPaymentMethodsRequest) ProtoMessage() {}
-
-func (x *ShopPaymentMethodsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[51]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ShopPaymentMethodsRequest.ProtoReflect.Descriptor instead.
-func (*ShopPaymentMethodsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{51}
-}
-
-func (x *ShopPaymentMethodsRequest) GetRealm() string {
-	if x != nil {
-		return x.Realm
-	}
-	return ""
-}
-
-func (x *ShopPaymentMethodsRequest) GetShopID() string {
-	if x != nil {
-		return x.ShopID
-	}
-	return ""
-}
-
-func (x *ShopPaymentMethodsRequest) GetCurrency() string {
-	if x != nil {
-		return x.Currency
-	}
-	return ""
-}
-
-func (x *ShopPaymentMethodsRequest) GetAmount() int64 {
-	if x != nil {
-		return x.Amount
-	}
-	return 0
-}
-
-func (x *ShopPaymentMethodsRequest) GetSellerPartyID() string {
-	if x != nil {
-		return x.SellerPartyID
-	}
-	return ""
-}
-
-func (x *ShopPaymentMethodsRequest) GetSellerBindingID() string {
-	if x != nil {
-		return x.SellerBindingID
-	}
-	return ""
-}
-
-func (x *ShopPaymentMethodsRequest) GetCheckActivation() bool {
-	if x != nil {
-		return x.CheckActivation
-	}
-	return false
-}
-
-// 仅供交易服务留存和对比，不含可轮换的证书、授权资料和商户号全文。
+// 授权依据只供受信交易服务落单，与买方收银选项分开。
 type PaymentCandidate struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	PaymentMethod   string                 `protobuf:"bytes,1,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
-	MerchantRef     string                 `protobuf:"bytes,2,opt,name=merchantRef,proto3" json:"merchantRef,omitempty"`
-	MerchantSuffix  string                 `protobuf:"bytes,3,opt,name=merchantSuffix,proto3" json:"merchantSuffix,omitempty"`
-	BindingRevision int64                  `protobuf:"varint,4,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
-	GrantRevision   int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	PaymentMethod         string                 `protobuf:"bytes,1,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	MerchantRef           string                 `protobuf:"bytes,2,opt,name=merchantRef,proto3" json:"merchantRef,omitempty"`
+	MerchantSuffix        string                 `protobuf:"bytes,3,opt,name=merchantSuffix,proto3" json:"merchantSuffix,omitempty"`
+	BindingRevision       int64                  `protobuf:"varint,4,opt,name=bindingRevision,proto3" json:"bindingRevision,omitempty"`
+	GrantRevision         int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	ChannelID             string                 `protobuf:"bytes,6,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	UseGrantID            string                 `protobuf:"bytes,7,opt,name=useGrantID,proto3" json:"useGrantID,omitempty"`
+	MerchantKey           string                 `protobuf:"bytes,8,opt,name=merchantKey,proto3" json:"merchantKey,omitempty"`
+	UseGrantRevision      int64                  `protobuf:"varint,9,opt,name=useGrantRevision,proto3" json:"useGrantRevision,omitempty"`
+	SellerPartyRevision   int64                  `protobuf:"varint,10,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
+	SellerBindingRevision int64                  `protobuf:"varint,11,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
+	BindingUntil          int64                  `protobuf:"varint,12,opt,name=bindingUntil,proto3" json:"bindingUntil,omitempty"`
+	ValidUntil            int64                  `protobuf:"varint,13,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *PaymentCandidate) Reset() {
 	*x = PaymentCandidate{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4888,7 +4938,7 @@ func (x *PaymentCandidate) String() string {
 func (*PaymentCandidate) ProtoMessage() {}
 
 func (x *PaymentCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4901,7 +4951,7 @@ func (x *PaymentCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentCandidate.ProtoReflect.Descriptor instead.
 func (*PaymentCandidate) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *PaymentCandidate) GetPaymentMethod() string {
@@ -4939,56 +4989,60 @@ func (x *PaymentCandidate) GetGrantRevision() int64 {
 	return 0
 }
 
-type ShopPaymentMethodsReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Candidates    []*PaymentCandidate    `protobuf:"bytes,1,rep,name=candidates,proto3" json:"candidates,omitempty"`
-	CanOpen       bool                   `protobuf:"varint,2,opt,name=canOpen,proto3" json:"canOpen,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ShopPaymentMethodsReply) Reset() {
-	*x = ShopPaymentMethodsReply{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[53]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ShopPaymentMethodsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ShopPaymentMethodsReply) ProtoMessage() {}
-
-func (x *ShopPaymentMethodsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[53]
+func (x *PaymentCandidate) GetChannelID() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+		return x.ChannelID
 	}
-	return mi.MessageOf(x)
+	return ""
 }
 
-// Deprecated: Use ShopPaymentMethodsReply.ProtoReflect.Descriptor instead.
-func (*ShopPaymentMethodsReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{53}
-}
-
-func (x *ShopPaymentMethodsReply) GetCandidates() []*PaymentCandidate {
+func (x *PaymentCandidate) GetUseGrantID() string {
 	if x != nil {
-		return x.Candidates
+		return x.UseGrantID
 	}
-	return nil
+	return ""
 }
 
-func (x *ShopPaymentMethodsReply) GetCanOpen() bool {
+func (x *PaymentCandidate) GetMerchantKey() string {
 	if x != nil {
-		return x.CanOpen
+		return x.MerchantKey
 	}
-	return false
+	return ""
+}
+
+func (x *PaymentCandidate) GetUseGrantRevision() int64 {
+	if x != nil {
+		return x.UseGrantRevision
+	}
+	return 0
+}
+
+func (x *PaymentCandidate) GetSellerPartyRevision() int64 {
+	if x != nil {
+		return x.SellerPartyRevision
+	}
+	return 0
+}
+
+func (x *PaymentCandidate) GetSellerBindingRevision() int64 {
+	if x != nil {
+		return x.SellerBindingRevision
+	}
+	return 0
+}
+
+func (x *PaymentCandidate) GetBindingUntil() int64 {
+	if x != nil {
+		return x.BindingUntil
+	}
+	return 0
+}
+
+func (x *PaymentCandidate) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
 }
 
 type MerchantGrantKey struct {
@@ -5001,7 +5055,7 @@ type MerchantGrantKey struct {
 
 func (x *MerchantGrantKey) Reset() {
 	*x = MerchantGrantKey{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5013,7 +5067,7 @@ func (x *MerchantGrantKey) String() string {
 func (*MerchantGrantKey) ProtoMessage() {}
 
 func (x *MerchantGrantKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5026,7 +5080,7 @@ func (x *MerchantGrantKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MerchantGrantKey.ProtoReflect.Descriptor instead.
 func (*MerchantGrantKey) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *MerchantGrantKey) GetChannelID() string {
@@ -5054,7 +5108,7 @@ type MerchantGrantInput struct {
 
 func (x *MerchantGrantInput) Reset() {
 	*x = MerchantGrantInput{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5066,7 +5120,7 @@ func (x *MerchantGrantInput) String() string {
 func (*MerchantGrantInput) ProtoMessage() {}
 
 func (x *MerchantGrantInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5079,7 +5133,7 @@ func (x *MerchantGrantInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MerchantGrantInput.ProtoReflect.Descriptor instead.
 func (*MerchantGrantInput) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *MerchantGrantInput) GetKey() *MerchantGrantKey {
@@ -5103,255 +5157,6 @@ func (x *MerchantGrantInput) GetRevision() int64 {
 	return 0
 }
 
-type CollectionBinding struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	Shop                  *CollectionShop        `protobuf:"bytes,1,opt,name=shop,proto3" json:"shop,omitempty"`
-	ChannelID             string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
-	Enabled               bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Revision              int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	GrantRevision         int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
-	SellerPartyID         string                 `protobuf:"bytes,6,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
-	SellerPartyRevision   int64                  `protobuf:"varint,7,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
-	SellerBindingID       string                 `protobuf:"bytes,8,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
-	SellerBindingRevision int64                  `protobuf:"varint,9,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
-}
-
-func (x *CollectionBinding) Reset() {
-	*x = CollectionBinding{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[56]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CollectionBinding) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CollectionBinding) ProtoMessage() {}
-
-func (x *CollectionBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[56]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CollectionBinding.ProtoReflect.Descriptor instead.
-func (*CollectionBinding) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{56}
-}
-
-func (x *CollectionBinding) GetShop() *CollectionShop {
-	if x != nil {
-		return x.Shop
-	}
-	return nil
-}
-
-func (x *CollectionBinding) GetChannelID() string {
-	if x != nil {
-		return x.ChannelID
-	}
-	return ""
-}
-
-func (x *CollectionBinding) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *CollectionBinding) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *CollectionBinding) GetGrantRevision() int64 {
-	if x != nil {
-		return x.GrantRevision
-	}
-	return 0
-}
-
-func (x *CollectionBinding) GetSellerPartyID() string {
-	if x != nil {
-		return x.SellerPartyID
-	}
-	return ""
-}
-
-func (x *CollectionBinding) GetSellerPartyRevision() int64 {
-	if x != nil {
-		return x.SellerPartyRevision
-	}
-	return 0
-}
-
-func (x *CollectionBinding) GetSellerBindingID() string {
-	if x != nil {
-		return x.SellerBindingID
-	}
-	return ""
-}
-
-func (x *CollectionBinding) GetSellerBindingRevision() int64 {
-	if x != nil {
-		return x.SellerBindingRevision
-	}
-	return 0
-}
-
-type ShopCollectionView struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	Merchants             []*PartnerMerchant     `protobuf:"bytes,1,rep,name=merchants,proto3" json:"merchants,omitempty"`
-	ChannelID             string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
-	Enabled               bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Revision              int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	Direct                bool                   `protobuf:"varint,5,opt,name=direct,proto3" json:"direct,omitempty"`
-	SellerPartyID         string                 `protobuf:"bytes,6,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
-	SellerName            string                 `protobuf:"bytes,7,opt,name=sellerName,proto3" json:"sellerName,omitempty"`
-	SellerPartyRevision   int64                  `protobuf:"varint,8,opt,name=sellerPartyRevision,proto3" json:"sellerPartyRevision,omitempty"`
-	SellerBindingID       string                 `protobuf:"bytes,9,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
-	SellerBindingRevision int64                  `protobuf:"varint,10,opt,name=sellerBindingRevision,proto3" json:"sellerBindingRevision,omitempty"`
-	SellerEnabled         bool                   `protobuf:"varint,11,opt,name=sellerEnabled,proto3" json:"sellerEnabled,omitempty"`
-	// 原始开关与当前收款能力分开，已过期的绑定也可以按原修订关闭。
-	BindingActive  bool `protobuf:"varint,12,opt,name=bindingActive,proto3" json:"bindingActive,omitempty"`
-	BindingCurrent bool `protobuf:"varint,13,opt,name=bindingCurrent,proto3" json:"bindingCurrent,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ShopCollectionView) Reset() {
-	*x = ShopCollectionView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[57]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ShopCollectionView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ShopCollectionView) ProtoMessage() {}
-
-func (x *ShopCollectionView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[57]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ShopCollectionView.ProtoReflect.Descriptor instead.
-func (*ShopCollectionView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{57}
-}
-
-func (x *ShopCollectionView) GetMerchants() []*PartnerMerchant {
-	if x != nil {
-		return x.Merchants
-	}
-	return nil
-}
-
-func (x *ShopCollectionView) GetChannelID() string {
-	if x != nil {
-		return x.ChannelID
-	}
-	return ""
-}
-
-func (x *ShopCollectionView) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *ShopCollectionView) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *ShopCollectionView) GetDirect() bool {
-	if x != nil {
-		return x.Direct
-	}
-	return false
-}
-
-func (x *ShopCollectionView) GetSellerPartyID() string {
-	if x != nil {
-		return x.SellerPartyID
-	}
-	return ""
-}
-
-func (x *ShopCollectionView) GetSellerName() string {
-	if x != nil {
-		return x.SellerName
-	}
-	return ""
-}
-
-func (x *ShopCollectionView) GetSellerPartyRevision() int64 {
-	if x != nil {
-		return x.SellerPartyRevision
-	}
-	return 0
-}
-
-func (x *ShopCollectionView) GetSellerBindingID() string {
-	if x != nil {
-		return x.SellerBindingID
-	}
-	return ""
-}
-
-func (x *ShopCollectionView) GetSellerBindingRevision() int64 {
-	if x != nil {
-		return x.SellerBindingRevision
-	}
-	return 0
-}
-
-func (x *ShopCollectionView) GetSellerEnabled() bool {
-	if x != nil {
-		return x.SellerEnabled
-	}
-	return false
-}
-
-func (x *ShopCollectionView) GetBindingActive() bool {
-	if x != nil {
-		return x.BindingActive
-	}
-	return false
-}
-
-func (x *ShopCollectionView) GetBindingCurrent() bool {
-	if x != nil {
-		return x.BindingCurrent
-	}
-	return false
-}
-
 // 图片仅经受控服务转传微信，返回同租户、同员工短期可用的资料引用。
 type PartnerImage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -5362,7 +5167,7 @@ type PartnerImage struct {
 
 func (x *PartnerImage) Reset() {
 	*x = PartnerImage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5374,7 +5179,7 @@ func (x *PartnerImage) String() string {
 func (*PartnerImage) ProtoMessage() {}
 
 func (x *PartnerImage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5387,7 +5192,7 @@ func (x *PartnerImage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerImage.ProtoReflect.Descriptor instead.
 func (*PartnerImage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *PartnerImage) GetContent() []byte {
@@ -5406,7 +5211,7 @@ type PartnerImageRef struct {
 
 func (x *PartnerImageRef) Reset() {
 	*x = PartnerImageRef{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5418,7 +5223,7 @@ func (x *PartnerImageRef) String() string {
 func (*PartnerImageRef) ProtoMessage() {}
 
 func (x *PartnerImageRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5431,7 +5236,7 @@ func (x *PartnerImageRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerImageRef.ProtoReflect.Descriptor instead.
 func (*PartnerImageRef) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *PartnerImageRef) GetToken() string {
@@ -5456,7 +5261,7 @@ type EnterprisePerson struct {
 
 func (x *EnterprisePerson) Reset() {
 	*x = EnterprisePerson{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[60]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5468,7 +5273,7 @@ func (x *EnterprisePerson) String() string {
 func (*EnterprisePerson) ProtoMessage() {}
 
 func (x *EnterprisePerson) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[60]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5481,7 +5286,7 @@ func (x *EnterprisePerson) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterprisePerson.ProtoReflect.Descriptor instead.
 func (*EnterprisePerson) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{60}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *EnterprisePerson) GetName() string {
@@ -5563,7 +5368,7 @@ type EnterpriseApplication struct {
 
 func (x *EnterpriseApplication) Reset() {
 	*x = EnterpriseApplication{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[61]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5575,7 +5380,7 @@ func (x *EnterpriseApplication) String() string {
 func (*EnterpriseApplication) ProtoMessage() {}
 
 func (x *EnterpriseApplication) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[61]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5588,7 +5393,7 @@ func (x *EnterpriseApplication) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterpriseApplication.ProtoReflect.Descriptor instead.
 func (*EnterpriseApplication) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{61}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *EnterpriseApplication) GetCommandID() string {
@@ -5762,7 +5567,7 @@ type PartnerProgress struct {
 
 func (x *PartnerProgress) Reset() {
 	*x = PartnerProgress{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[62]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5774,7 +5579,7 @@ func (x *PartnerProgress) String() string {
 func (*PartnerProgress) ProtoMessage() {}
 
 func (x *PartnerProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[62]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5787,7 +5592,7 @@ func (x *PartnerProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerProgress.ProtoReflect.Descriptor instead.
 func (*PartnerProgress) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{62}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *PartnerProgress) GetApplicationID() string {
@@ -5862,7 +5667,7 @@ type PartnerApplicationKey struct {
 
 func (x *PartnerApplicationKey) Reset() {
 	*x = PartnerApplicationKey{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[63]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5874,7 +5679,7 @@ func (x *PartnerApplicationKey) String() string {
 func (*PartnerApplicationKey) ProtoMessage() {}
 
 func (x *PartnerApplicationKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[63]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5887,7 +5692,7 @@ func (x *PartnerApplicationKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerApplicationKey.ProtoReflect.Descriptor instead.
 func (*PartnerApplicationKey) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *PartnerApplicationKey) GetApplicationID() string {
@@ -5907,7 +5712,7 @@ type PartnerExit struct {
 
 func (x *PartnerExit) Reset() {
 	*x = PartnerExit{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[64]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5919,7 +5724,7 @@ func (x *PartnerExit) String() string {
 func (*PartnerExit) ProtoMessage() {}
 
 func (x *PartnerExit) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[64]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5932,7 +5737,7 @@ func (x *PartnerExit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerExit.ProtoReflect.Descriptor instead.
 func (*PartnerExit) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PartnerExit) GetChannelID() string {
@@ -5960,7 +5765,7 @@ type PartnerExitConfirmation struct {
 
 func (x *PartnerExitConfirmation) Reset() {
 	*x = PartnerExitConfirmation{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[65]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5972,7 +5777,7 @@ func (x *PartnerExitConfirmation) String() string {
 func (*PartnerExitConfirmation) ProtoMessage() {}
 
 func (x *PartnerExitConfirmation) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[65]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5985,7 +5790,7 @@ func (x *PartnerExitConfirmation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerExitConfirmation.ProtoReflect.Descriptor instead.
 func (*PartnerExitConfirmation) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *PartnerExitConfirmation) GetTarget() *PartnerTarget {
@@ -6017,7 +5822,7 @@ type PartnerListRequest struct {
 
 func (x *PartnerListRequest) Reset() {
 	*x = PartnerListRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[66]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6029,7 +5834,7 @@ func (x *PartnerListRequest) String() string {
 func (*PartnerListRequest) ProtoMessage() {}
 
 func (x *PartnerListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[66]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6042,7 +5847,7 @@ func (x *PartnerListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartnerListRequest.ProtoReflect.Descriptor instead.
 func (*PartnerListRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{62}
 }
 
 // 渠道仅作定位，原支付机构、环境和实际商户相同的所有店铺共用上限。
@@ -6055,7 +5860,7 @@ type RefundLimitKey struct {
 
 func (x *RefundLimitKey) Reset() {
 	*x = RefundLimitKey{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[67]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6067,7 +5872,7 @@ func (x *RefundLimitKey) String() string {
 func (*RefundLimitKey) ProtoMessage() {}
 
 func (x *RefundLimitKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[67]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6080,7 +5885,7 @@ func (x *RefundLimitKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundLimitKey.ProtoReflect.Descriptor instead.
 func (*RefundLimitKey) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *RefundLimitKey) GetChannelID() string {
@@ -6103,7 +5908,7 @@ type RefundLimitInput struct {
 
 func (x *RefundLimitInput) Reset() {
 	*x = RefundLimitInput{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[68]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6115,7 +5920,7 @@ func (x *RefundLimitInput) String() string {
 func (*RefundLimitInput) ProtoMessage() {}
 
 func (x *RefundLimitInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[68]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6128,7 +5933,7 @@ func (x *RefundLimitInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundLimitInput.ProtoReflect.Descriptor instead.
 func (*RefundLimitInput) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *RefundLimitInput) GetKey() *RefundLimitKey {
@@ -6184,7 +5989,7 @@ type RefundLimitView struct {
 
 func (x *RefundLimitView) Reset() {
 	*x = RefundLimitView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[69]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6196,7 +6001,7 @@ func (x *RefundLimitView) String() string {
 func (*RefundLimitView) ProtoMessage() {}
 
 func (x *RefundLimitView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[69]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6209,7 +6014,7 @@ func (x *RefundLimitView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundLimitView.ProtoReflect.Descriptor instead.
 func (*RefundLimitView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *RefundLimitView) GetKey() *RefundLimitKey {
@@ -6287,7 +6092,7 @@ type ShopRefundOwnerKey struct {
 
 func (x *ShopRefundOwnerKey) Reset() {
 	*x = ShopRefundOwnerKey{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[70]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6299,7 +6104,7 @@ func (x *ShopRefundOwnerKey) String() string {
 func (*ShopRefundOwnerKey) ProtoMessage() {}
 
 func (x *ShopRefundOwnerKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[70]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6312,7 +6117,7 @@ func (x *ShopRefundOwnerKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRefundOwnerKey.ProtoReflect.Descriptor instead.
 func (*ShopRefundOwnerKey) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ShopRefundOwnerKey) GetRealm() string {
@@ -6354,7 +6159,7 @@ type ShopRefundOwnerInput struct {
 
 func (x *ShopRefundOwnerInput) Reset() {
 	*x = ShopRefundOwnerInput{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[71]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6366,7 +6171,7 @@ func (x *ShopRefundOwnerInput) String() string {
 func (*ShopRefundOwnerInput) ProtoMessage() {}
 
 func (x *ShopRefundOwnerInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[71]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6379,7 +6184,7 @@ func (x *ShopRefundOwnerInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRefundOwnerInput.ProtoReflect.Descriptor instead.
 func (*ShopRefundOwnerInput) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ShopRefundOwnerInput) GetKey() *ShopRefundOwnerKey {
@@ -6414,7 +6219,7 @@ type ShopRefundOwnerView struct {
 
 func (x *ShopRefundOwnerView) Reset() {
 	*x = ShopRefundOwnerView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[72]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6426,7 +6231,7 @@ func (x *ShopRefundOwnerView) String() string {
 func (*ShopRefundOwnerView) ProtoMessage() {}
 
 func (x *ShopRefundOwnerView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[72]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6439,7 +6244,7 @@ func (x *ShopRefundOwnerView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRefundOwnerView.ProtoReflect.Descriptor instead.
 func (*ShopRefundOwnerView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ShopRefundOwnerView) GetKey() *ShopRefundOwnerKey {
@@ -6479,7 +6284,7 @@ type ExternalPayoutKey struct {
 
 func (x *ExternalPayoutKey) Reset() {
 	*x = ExternalPayoutKey{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[73]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6491,7 +6296,7 @@ func (x *ExternalPayoutKey) String() string {
 func (*ExternalPayoutKey) ProtoMessage() {}
 
 func (x *ExternalPayoutKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[73]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6504,7 +6309,7 @@ func (x *ExternalPayoutKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutKey.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutKey) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ExternalPayoutKey) GetShop() *ShopRefundOwnerKey {
@@ -6567,7 +6372,7 @@ type OpenExternalPayoutReviewRequest struct {
 
 func (x *OpenExternalPayoutReviewRequest) Reset() {
 	*x = OpenExternalPayoutReviewRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[74]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6579,7 +6384,7 @@ func (x *OpenExternalPayoutReviewRequest) String() string {
 func (*OpenExternalPayoutReviewRequest) ProtoMessage() {}
 
 func (x *OpenExternalPayoutReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[74]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6592,7 +6397,7 @@ func (x *OpenExternalPayoutReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenExternalPayoutReviewRequest.ProtoReflect.Descriptor instead.
 func (*OpenExternalPayoutReviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *OpenExternalPayoutReviewRequest) GetKey() *ExternalPayoutKey {
@@ -6676,7 +6481,7 @@ type CloseExternalPayoutReviewRequest struct {
 
 func (x *CloseExternalPayoutReviewRequest) Reset() {
 	*x = CloseExternalPayoutReviewRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[75]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6688,7 +6493,7 @@ func (x *CloseExternalPayoutReviewRequest) String() string {
 func (*CloseExternalPayoutReviewRequest) ProtoMessage() {}
 
 func (x *CloseExternalPayoutReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[75]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6701,7 +6506,7 @@ func (x *CloseExternalPayoutReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseExternalPayoutReviewRequest.ProtoReflect.Descriptor instead.
 func (*CloseExternalPayoutReviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CloseExternalPayoutReviewRequest) GetKey() *ExternalPayoutKey {
@@ -6739,7 +6544,7 @@ type ExternalPayoutResult struct {
 
 func (x *ExternalPayoutResult) Reset() {
 	*x = ExternalPayoutResult{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[76]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6751,7 +6556,7 @@ func (x *ExternalPayoutResult) String() string {
 func (*ExternalPayoutResult) ProtoMessage() {}
 
 func (x *ExternalPayoutResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[76]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6764,7 +6569,7 @@ func (x *ExternalPayoutResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutResult.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutResult) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ExternalPayoutResult) GetAllocationID() string {
@@ -6830,7 +6635,7 @@ type ExternalPayoutReview struct {
 
 func (x *ExternalPayoutReview) Reset() {
 	*x = ExternalPayoutReview{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[77]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6842,7 +6647,7 @@ func (x *ExternalPayoutReview) String() string {
 func (*ExternalPayoutReview) ProtoMessage() {}
 
 func (x *ExternalPayoutReview) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[77]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6855,7 +6660,7 @@ func (x *ExternalPayoutReview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutReview.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutReview) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ExternalPayoutReview) GetKey() *ExternalPayoutKey {
@@ -6960,7 +6765,7 @@ type ListExternalPayoutChangesRequest struct {
 
 func (x *ListExternalPayoutChangesRequest) Reset() {
 	*x = ListExternalPayoutChangesRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[78]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6972,7 +6777,7 @@ func (x *ListExternalPayoutChangesRequest) String() string {
 func (*ListExternalPayoutChangesRequest) ProtoMessage() {}
 
 func (x *ListExternalPayoutChangesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[78]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6985,7 +6790,7 @@ func (x *ListExternalPayoutChangesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExternalPayoutChangesRequest.ProtoReflect.Descriptor instead.
 func (*ListExternalPayoutChangesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{78}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListExternalPayoutChangesRequest) GetAfter() int64 {
@@ -7023,7 +6828,7 @@ type ExternalPayoutChange struct {
 
 func (x *ExternalPayoutChange) Reset() {
 	*x = ExternalPayoutChange{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[79]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7035,7 +6840,7 @@ func (x *ExternalPayoutChange) String() string {
 func (*ExternalPayoutChange) ProtoMessage() {}
 
 func (x *ExternalPayoutChange) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[79]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7048,7 +6853,7 @@ func (x *ExternalPayoutChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutChange.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutChange) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{79}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ExternalPayoutChange) GetSequence() int64 {
@@ -7105,7 +6910,7 @@ type ExternalPayoutChangesPage struct {
 
 func (x *ExternalPayoutChangesPage) Reset() {
 	*x = ExternalPayoutChangesPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[80]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7117,7 +6922,7 @@ func (x *ExternalPayoutChangesPage) String() string {
 func (*ExternalPayoutChangesPage) ProtoMessage() {}
 
 func (x *ExternalPayoutChangesPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[80]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7130,7 +6935,7 @@ func (x *ExternalPayoutChangesPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutChangesPage.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutChangesPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{80}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ExternalPayoutChangesPage) GetItems() []*ExternalPayoutChange {
@@ -7175,7 +6980,7 @@ type ListExternalPayoutReviewsRequest struct {
 
 func (x *ListExternalPayoutReviewsRequest) Reset() {
 	*x = ListExternalPayoutReviewsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[81]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7187,7 +6992,7 @@ func (x *ListExternalPayoutReviewsRequest) String() string {
 func (*ListExternalPayoutReviewsRequest) ProtoMessage() {}
 
 func (x *ListExternalPayoutReviewsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[81]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7200,7 +7005,7 @@ func (x *ListExternalPayoutReviewsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExternalPayoutReviewsRequest.ProtoReflect.Descriptor instead.
 func (*ListExternalPayoutReviewsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{81}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListExternalPayoutReviewsRequest) GetRealm() string {
@@ -7255,7 +7060,7 @@ type ExternalPayoutReviewsPage struct {
 
 func (x *ExternalPayoutReviewsPage) Reset() {
 	*x = ExternalPayoutReviewsPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[82]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7267,7 +7072,7 @@ func (x *ExternalPayoutReviewsPage) String() string {
 func (*ExternalPayoutReviewsPage) ProtoMessage() {}
 
 func (x *ExternalPayoutReviewsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[82]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7280,7 +7085,7 @@ func (x *ExternalPayoutReviewsPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutReviewsPage.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutReviewsPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{82}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ExternalPayoutReviewsPage) GetItems() []*ExternalPayoutReview {
@@ -7308,7 +7113,7 @@ type ExternalPayoutRef struct {
 
 func (x *ExternalPayoutRef) Reset() {
 	*x = ExternalPayoutRef{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[83]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7320,7 +7125,7 @@ func (x *ExternalPayoutRef) String() string {
 func (*ExternalPayoutRef) ProtoMessage() {}
 
 func (x *ExternalPayoutRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[83]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7333,7 +7138,7 @@ func (x *ExternalPayoutRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutRef.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutRef) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{83}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ExternalPayoutRef) GetRealm() string {
@@ -7371,7 +7176,7 @@ type PayoutFileRequest struct {
 
 func (x *PayoutFileRequest) Reset() {
 	*x = PayoutFileRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7383,7 +7188,7 @@ func (x *PayoutFileRequest) String() string {
 func (*PayoutFileRequest) ProtoMessage() {}
 
 func (x *PayoutFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7396,7 +7201,7 @@ func (x *PayoutFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutFileRequest.ProtoReflect.Descriptor instead.
 func (*PayoutFileRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *PayoutFileRequest) GetReview() *ExternalPayoutRef {
@@ -7453,7 +7258,7 @@ type PayoutUpload struct {
 
 func (x *PayoutUpload) Reset() {
 	*x = PayoutUpload{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7465,7 +7270,7 @@ func (x *PayoutUpload) String() string {
 func (*PayoutUpload) ProtoMessage() {}
 
 func (x *PayoutUpload) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7478,7 +7283,7 @@ func (x *PayoutUpload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutUpload.ProtoReflect.Descriptor instead.
 func (*PayoutUpload) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *PayoutUpload) GetId() string {
@@ -7523,7 +7328,7 @@ type PayoutFile struct {
 
 func (x *PayoutFile) Reset() {
 	*x = PayoutFile{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7535,7 +7340,7 @@ func (x *PayoutFile) String() string {
 func (*PayoutFile) ProtoMessage() {}
 
 func (x *PayoutFile) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7548,7 +7353,7 @@ func (x *PayoutFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutFile.ProtoReflect.Descriptor instead.
 func (*PayoutFile) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *PayoutFile) GetId() string {
@@ -7603,7 +7408,7 @@ type PayoutPreviewRequest struct {
 
 func (x *PayoutPreviewRequest) Reset() {
 	*x = PayoutPreviewRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7615,7 +7420,7 @@ func (x *PayoutPreviewRequest) String() string {
 func (*PayoutPreviewRequest) ProtoMessage() {}
 
 func (x *PayoutPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7628,7 +7433,7 @@ func (x *PayoutPreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutPreviewRequest.ProtoReflect.Descriptor instead.
 func (*PayoutPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *PayoutPreviewRequest) GetReview() *ExternalPayoutRef {
@@ -7655,7 +7460,7 @@ type PayoutPreview struct {
 
 func (x *PayoutPreview) Reset() {
 	*x = PayoutPreview{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[88]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7667,7 +7472,7 @@ func (x *PayoutPreview) String() string {
 func (*PayoutPreview) ProtoMessage() {}
 
 func (x *PayoutPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[88]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7680,7 +7485,7 @@ func (x *PayoutPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutPreview.ProtoReflect.Descriptor instead.
 func (*PayoutPreview) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{88}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *PayoutPreview) GetUrl() string {
@@ -7718,7 +7523,7 @@ type SubmitPayoutEvidenceRequest struct {
 
 func (x *SubmitPayoutEvidenceRequest) Reset() {
 	*x = SubmitPayoutEvidenceRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[89]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7730,7 +7535,7 @@ func (x *SubmitPayoutEvidenceRequest) String() string {
 func (*SubmitPayoutEvidenceRequest) ProtoMessage() {}
 
 func (x *SubmitPayoutEvidenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[89]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7743,7 +7548,7 @@ func (x *SubmitPayoutEvidenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitPayoutEvidenceRequest.ProtoReflect.Descriptor instead.
 func (*SubmitPayoutEvidenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{89}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *SubmitPayoutEvidenceRequest) GetReview() *ExternalPayoutRef {
@@ -7852,7 +7657,7 @@ type ReviewPayoutEvidenceRequest struct {
 
 func (x *ReviewPayoutEvidenceRequest) Reset() {
 	*x = ReviewPayoutEvidenceRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[90]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7864,7 +7669,7 @@ func (x *ReviewPayoutEvidenceRequest) String() string {
 func (*ReviewPayoutEvidenceRequest) ProtoMessage() {}
 
 func (x *ReviewPayoutEvidenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[90]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7877,7 +7682,7 @@ func (x *ReviewPayoutEvidenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewPayoutEvidenceRequest.ProtoReflect.Descriptor instead.
 func (*ReviewPayoutEvidenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{90}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ReviewPayoutEvidenceRequest) GetReview() *ExternalPayoutRef {
@@ -7954,7 +7759,7 @@ type PayoutAllocationView struct {
 
 func (x *PayoutAllocationView) Reset() {
 	*x = PayoutAllocationView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[91]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7966,7 +7771,7 @@ func (x *PayoutAllocationView) String() string {
 func (*PayoutAllocationView) ProtoMessage() {}
 
 func (x *PayoutAllocationView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[91]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7979,7 +7784,7 @@ func (x *PayoutAllocationView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutAllocationView.ProtoReflect.Descriptor instead.
 func (*PayoutAllocationView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{91}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *PayoutAllocationView) GetAllocationID() string {
@@ -8112,7 +7917,7 @@ type ExternalPayoutDetail struct {
 
 func (x *ExternalPayoutDetail) Reset() {
 	*x = ExternalPayoutDetail{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[92]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8124,7 +7929,7 @@ func (x *ExternalPayoutDetail) String() string {
 func (*ExternalPayoutDetail) ProtoMessage() {}
 
 func (x *ExternalPayoutDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[92]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8137,7 +7942,7 @@ func (x *ExternalPayoutDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExternalPayoutDetail.ProtoReflect.Descriptor instead.
 func (*ExternalPayoutDetail) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{92}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ExternalPayoutDetail) GetReview() *ExternalPayoutReview {
@@ -8183,7 +7988,7 @@ type ListFinancialFactsRequest struct {
 
 func (x *ListFinancialFactsRequest) Reset() {
 	*x = ListFinancialFactsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[93]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8195,7 +8000,7 @@ func (x *ListFinancialFactsRequest) String() string {
 func (*ListFinancialFactsRequest) ProtoMessage() {}
 
 func (x *ListFinancialFactsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[93]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8208,7 +8013,7 @@ func (x *ListFinancialFactsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFinancialFactsRequest.ProtoReflect.Descriptor instead.
 func (*ListFinancialFactsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{93}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListFinancialFactsRequest) GetTenantID() string {
@@ -8342,7 +8147,7 @@ type FinancialFactView struct {
 
 func (x *FinancialFactView) Reset() {
 	*x = FinancialFactView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[94]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8354,7 +8159,7 @@ func (x *FinancialFactView) String() string {
 func (*FinancialFactView) ProtoMessage() {}
 
 func (x *FinancialFactView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[94]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8367,7 +8172,7 @@ func (x *FinancialFactView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinancialFactView.ProtoReflect.Descriptor instead.
 func (*FinancialFactView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{94}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *FinancialFactView) GetSource() string {
@@ -8653,7 +8458,7 @@ type FinancialControlTotal struct {
 
 func (x *FinancialControlTotal) Reset() {
 	*x = FinancialControlTotal{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[95]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8665,7 +8470,7 @@ func (x *FinancialControlTotal) String() string {
 func (*FinancialControlTotal) ProtoMessage() {}
 
 func (x *FinancialControlTotal) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[95]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8678,7 +8483,7 @@ func (x *FinancialControlTotal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinancialControlTotal.ProtoReflect.Descriptor instead.
 func (*FinancialControlTotal) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{95}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *FinancialControlTotal) GetKind() string {
@@ -8752,7 +8557,7 @@ type FinancialFactsPage struct {
 
 func (x *FinancialFactsPage) Reset() {
 	*x = FinancialFactsPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[96]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8764,7 +8569,7 @@ func (x *FinancialFactsPage) String() string {
 func (*FinancialFactsPage) ProtoMessage() {}
 
 func (x *FinancialFactsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[96]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8777,7 +8582,7 @@ func (x *FinancialFactsPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinancialFactsPage.ProtoReflect.Descriptor instead.
 func (*FinancialFactsPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{96}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *FinancialFactsPage) GetFacts() []*FinancialFactView {
@@ -8843,7 +8648,7 @@ type ResolveMerchantFinanceScopeRequest struct {
 
 func (x *ResolveMerchantFinanceScopeRequest) Reset() {
 	*x = ResolveMerchantFinanceScopeRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[97]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8855,7 +8660,7 @@ func (x *ResolveMerchantFinanceScopeRequest) String() string {
 func (*ResolveMerchantFinanceScopeRequest) ProtoMessage() {}
 
 func (x *ResolveMerchantFinanceScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[97]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8868,7 +8673,7 @@ func (x *ResolveMerchantFinanceScopeRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ResolveMerchantFinanceScopeRequest.ProtoReflect.Descriptor instead.
 func (*ResolveMerchantFinanceScopeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{97}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ResolveMerchantFinanceScopeRequest) GetTenantID() string {
@@ -8926,7 +8731,7 @@ type MerchantFinanceScope struct {
 
 func (x *MerchantFinanceScope) Reset() {
 	*x = MerchantFinanceScope{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[98]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8938,7 +8743,7 @@ func (x *MerchantFinanceScope) String() string {
 func (*MerchantFinanceScope) ProtoMessage() {}
 
 func (x *MerchantFinanceScope) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[98]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8951,7 +8756,7 @@ func (x *MerchantFinanceScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MerchantFinanceScope.ProtoReflect.Descriptor instead.
 func (*MerchantFinanceScope) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{98}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *MerchantFinanceScope) GetAllowed() bool {
@@ -9003,7 +8808,7 @@ type ChannelBillUploadRequest struct {
 
 func (x *ChannelBillUploadRequest) Reset() {
 	*x = ChannelBillUploadRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9015,7 +8820,7 @@ func (x *ChannelBillUploadRequest) String() string {
 func (*ChannelBillUploadRequest) ProtoMessage() {}
 
 func (x *ChannelBillUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9028,7 +8833,7 @@ func (x *ChannelBillUploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelBillUploadRequest.ProtoReflect.Descriptor instead.
 func (*ChannelBillUploadRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{99}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ChannelBillUploadRequest) GetMerchantRef() string {
@@ -9076,7 +8881,7 @@ type PrecheckChannelBillRequest struct {
 
 func (x *PrecheckChannelBillRequest) Reset() {
 	*x = PrecheckChannelBillRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9088,7 +8893,7 @@ func (x *PrecheckChannelBillRequest) String() string {
 func (*PrecheckChannelBillRequest) ProtoMessage() {}
 
 func (x *PrecheckChannelBillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9101,7 +8906,7 @@ func (x *PrecheckChannelBillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrecheckChannelBillRequest.ProtoReflect.Descriptor instead.
 func (*PrecheckChannelBillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{100}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *PrecheckChannelBillRequest) GetFile() *ChannelBillUploadRequest {
@@ -9131,7 +8936,7 @@ type ConfirmChannelBillRequest struct {
 
 func (x *ConfirmChannelBillRequest) Reset() {
 	*x = ConfirmChannelBillRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[101]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9143,7 +8948,7 @@ func (x *ConfirmChannelBillRequest) String() string {
 func (*ConfirmChannelBillRequest) ProtoMessage() {}
 
 func (x *ConfirmChannelBillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[101]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9156,7 +8961,7 @@ func (x *ConfirmChannelBillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmChannelBillRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmChannelBillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{101}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *ConfirmChannelBillRequest) GetMerchantRef() string {
@@ -9199,7 +9004,7 @@ type ListChannelBillsRequest struct {
 
 func (x *ListChannelBillsRequest) Reset() {
 	*x = ListChannelBillsRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[102]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9211,7 +9016,7 @@ func (x *ListChannelBillsRequest) String() string {
 func (*ListChannelBillsRequest) ProtoMessage() {}
 
 func (x *ListChannelBillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[102]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9224,7 +9029,7 @@ func (x *ListChannelBillsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChannelBillsRequest.ProtoReflect.Descriptor instead.
 func (*ListChannelBillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{102}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *ListChannelBillsRequest) GetMerchantRef() string {
@@ -9267,7 +9072,7 @@ type GetChannelBillRequest struct {
 
 func (x *GetChannelBillRequest) Reset() {
 	*x = GetChannelBillRequest{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[103]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9279,7 +9084,7 @@ func (x *GetChannelBillRequest) String() string {
 func (*GetChannelBillRequest) ProtoMessage() {}
 
 func (x *GetChannelBillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[103]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9292,7 +9097,7 @@ func (x *GetChannelBillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChannelBillRequest.ProtoReflect.Descriptor instead.
 func (*GetChannelBillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{103}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *GetChannelBillRequest) GetMerchantRef() string {
@@ -9334,7 +9139,7 @@ type ChannelBillsPage struct {
 
 func (x *ChannelBillsPage) Reset() {
 	*x = ChannelBillsPage{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[104]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9346,7 +9151,7 @@ func (x *ChannelBillsPage) String() string {
 func (*ChannelBillsPage) ProtoMessage() {}
 
 func (x *ChannelBillsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[104]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9359,7 +9164,7 @@ func (x *ChannelBillsPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelBillsPage.ProtoReflect.Descriptor instead.
 func (*ChannelBillsPage) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{104}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ChannelBillsPage) GetItems() []*ChannelBillView {
@@ -9414,7 +9219,7 @@ type ChannelBillView struct {
 
 func (x *ChannelBillView) Reset() {
 	*x = ChannelBillView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[105]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9426,7 +9231,7 @@ func (x *ChannelBillView) String() string {
 func (*ChannelBillView) ProtoMessage() {}
 
 func (x *ChannelBillView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[105]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9439,7 +9244,7 @@ func (x *ChannelBillView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelBillView.ProtoReflect.Descriptor instead.
 func (*ChannelBillView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{105}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *ChannelBillView) GetBatchID() string {
@@ -9621,7 +9426,7 @@ type ChannelBillLineView struct {
 
 func (x *ChannelBillLineView) Reset() {
 	*x = ChannelBillLineView{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[106]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9633,7 +9438,7 @@ func (x *ChannelBillLineView) String() string {
 func (*ChannelBillLineView) ProtoMessage() {}
 
 func (x *ChannelBillLineView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[106]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9646,7 +9451,7 @@ func (x *ChannelBillLineView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelBillLineView.ProtoReflect.Descriptor instead.
 func (*ChannelBillLineView) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{106}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ChannelBillLineView) GetRow() int32 {
@@ -9729,7 +9534,7 @@ type ChannelBillDetail struct {
 
 func (x *ChannelBillDetail) Reset() {
 	*x = ChannelBillDetail{}
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[107]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9741,7 +9546,7 @@ func (x *ChannelBillDetail) String() string {
 func (*ChannelBillDetail) ProtoMessage() {}
 
 func (x *ChannelBillDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[107]
+	mi := &file_shared_payment_v1_plus_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9754,7 +9559,7 @@ func (x *ChannelBillDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelBillDetail.ProtoReflect.Descriptor instead.
 func (*ChannelBillDetail) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{107}
+	return file_shared_payment_v1_plus_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ChannelBillDetail) GetBill() *ChannelBillView {
@@ -9794,7 +9599,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x02id\x12\x1f\n" +
 	"\x06signal\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x06signal\x12\x1b\n" +
 	"\x04type\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x04type\x12\x1f\n" +
-	"\x05queue\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x05queue\"\xd4\x04\n" +
+	"\x05queue\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x05queue\"\x99\x04\n" +
 	"\x12CreateOrderRequest\x12'\n" +
 	"\trequestID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\trequestID\x127\n" +
 	"\x05payer\x18\x02 \x01(\v2\x19.api.shared.payment.PayerB\x06\xbaH\x03\xc8\x01\x01R\x05payer\x12'\n" +
@@ -9804,12 +9609,11 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\bcurrency\x18\x06 \x01(\tB\x14\xbaH\x11r\x0f2\n" +
 	"^[A-Z]{3}$\x98\x01\x03R\bcurrency\x12'\n" +
 	"\bquantity\x18\a \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\bquantity\x121\n" +
-	"\tchannelID\x18\b \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tchannelID\x129\n" +
-	"\x0esubscriptionID\x18\t \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\x0esubscriptionID\x12>\n" +
+	"\tchannelID\x18\b \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tchannelID\x12>\n" +
 	"\bworkflow\x18\n" +
 	" \x01(\v2\".api.shared.payment.WorkflowTargetR\bworkflow\x12 \n" +
 	"\x06openID\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x06openID\x12#\n" +
-	"\bclientIP\x18\f \x01(\tB\a\xbaH\x04r\x02(@R\bclientIP\"\x97\x03\n" +
+	"\bclientIP\x18\f \x01(\tB\a\xbaH\x04r\x02(@R\bclientIP\"\xef\x02\n" +
 	"\tOrderView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aorderNo\x18\x02 \x01(\tR\aorderNo\x12\x1c\n" +
@@ -9822,8 +9626,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x06paidAt\x18\t \x01(\x03R\x06paidAt\x12\x1c\n" +
 	"\texpiresAt\x18\n" +
 	" \x01(\x03R\texpiresAt\x12&\n" +
-	"\x0erefundedAmount\x18\v \x01(\x03R\x0erefundedAmount\x12&\n" +
-	"\x0esubscriptionID\x18\f \x01(\tR\x0esubscriptionID\x12\x1c\n" +
+	"\x0erefundedAmount\x18\v \x01(\x03R\x0erefundedAmount\x12\x1c\n" +
 	"\tchannelID\x18\r \x01(\tR\tchannelID\x12\x1c\n" +
 	"\treconcile\x18\x0e \x01(\tR\treconcile\"\xd0\x01\n" +
 	"\fCreatedOrder\x123\n" +
@@ -9862,41 +9665,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"RefundPage\x122\n" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.payment.RefundViewR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xda\x03\n" +
-	"\x17OpenSubscriptionRequest\x12'\n" +
-	"\trequestID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\trequestID\x127\n" +
-	"\x05payer\x18\x02 \x01(\v2\x19.api.shared.payment.PayerB\x06\xbaH\x03\xc8\x01\x01R\x05payer\x12'\n" +
-	"\tproductID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tproductID\x12)\n" +
-	"\vproductName\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\vproductName\x12E\n" +
-	"\fbillingCycle\x18\x05 \x01(\tB!\xbaH\x1er\x1cR\amonthlyR\tquarterlyR\x06yearlyR\fbillingCycle\x12!\n" +
-	"\astartAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\astartAt\x12\x1d\n" +
-	"\x05endAt\x18\a \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x05endAt\x12\x1c\n" +
-	"\tautoRenew\x18\b \x01(\bR\tautoRenew:b\xbaH_\x1a]\n" +
-	"\x1csubscription_end_after_start\x12\"endAt must be greater than startAt\x1a\x19this.endAt > this.startAt\"\xd4\x02\n" +
-	"\x10SubscriptionView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tproductID\x18\x02 \x01(\tR\tproductID\x12 \n" +
-	"\vproductName\x18\x03 \x01(\tR\vproductName\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06status\x12\x18\n" +
-	"\astartAt\x18\x05 \x01(\x03R\astartAt\x12\x14\n" +
-	"\x05endAt\x18\x06 \x01(\x03R\x05endAt\x12\"\n" +
-	"\fbillingCycle\x18\a \x01(\tR\fbillingCycle\x12\x1c\n" +
-	"\tautoRenew\x18\b \x01(\bR\tautoRenew\x12\x1e\n" +
-	"\n" +
-	"renewCount\x18\t \x01(\x03R\n" +
-	"renewCount\x12$\n" +
-	"\rlatestOrderID\x18\n" +
-	" \x01(\tR\rlatestOrderID\x12 \n" +
-	"\vnextRenewAt\x18\v \x01(\x03R\vnextRenewAt\"f\n" +
-	"\x10SubscriptionPage\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.shared.payment.SubscriptionViewR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"W\n" +
-	"\x12SubscriptionChoice\x12#\n" +
-	"\x02id\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x02id\x12\x1c\n" +
-	"\tautoRenew\x18\x02 \x01(\bR\tautoRenew\"\x8e\x01\n" +
-	"\vOwnerChoice\x127\n" +
-	"\x05payer\x18\x01 \x01(\v2\x19.api.shared.payment.PayerB\x06\xbaH\x03\xc8\x01\x01R\x05payer\x12F\n" +
-	"\x06choice\x18\x02 \x01(\v2&.api.shared.payment.SubscriptionChoiceB\x06\xbaH\x03\xc8\x01\x01R\x06choice\"\xdf\x01\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xdf\x01\n" +
 	"\vStatsWindow\x12\"\n" +
 	"\x04from\x18\x01 \x01(\x03B\x0e\xbaH\v\"\t\x18\xfe\x82\xd1\xff\xaf\a \x00R\x04from\x12$\n" +
 	"\x05until\x18\x02 \x01(\x03B\x0e\xbaH\v\"\t\x18\xfe\x82\xd1\xff\xaf\a \x00R\x05until:\x85\x01\xbaH\x81\x01\x1a\x7f\n" +
@@ -9908,11 +9677,10 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"orderCount\x12\x1c\n" +
 	"\tpaidCount\x18\x03 \x01(\x03R\tpaidCount\x12\x1a\n" +
 	"\breceived\x18\x04 \x01(\x03R\breceived\x12\x1a\n" +
-	"\brefunded\x18\x05 \x01(\x03R\brefunded\"u\n" +
+	"\brefunded\x18\x05 \x01(\x03R\brefunded\"C\n" +
 	"\n" +
 	"StatsReply\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.shared.payment.CurrencyStatsR\x04data\x120\n" +
-	"\x13activeSubscriptions\x18\x02 \x01(\x03R\x13activeSubscriptions\"\xad\x01\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.payment.CurrencyStatsR\x04data\"\xad\x01\n" +
 	"\fSupportQuery\x12/\n" +
 	"\btenantID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\btenantID\x12-\n" +
 	"\aorderNo\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(?2\b^[!-~]+$R\aorderNo\x12=\n" +
@@ -9930,7 +9698,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\apurpose\x18\n" +
 	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\x13tenant_subscriptionR\apurpose\x12A\n" +
 	"\rsellerPartyID\x18\v \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[A-Za-z0-9_-]+$R\rsellerPartyID\x12E\n" +
-	"\x0fsellerBindingID\x18\f \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[A-Za-z0-9_-]+$R\x0fsellerBindingID\"\xf7\x02\n" +
+	"\x0fsellerBindingID\x18\f \x01(\tB\x1b\xbaH\x18r\x16 \x01(\x0f2\x10^[A-Za-z0-9_-]+$R\x0fsellerBindingID\"\xa2\x03\n" +
 	"\x19CreateTradePaymentRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12%\n" +
 	"\x06amount\x18\x02 \x01(\x03B\r\xbaH\n" +
@@ -9938,9 +9706,10 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\bcurrency\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
 	"\x03CNYR\bcurrency\x12%\n" +
-	"\texpiresAt\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\texpiresAt\x12Z\n" +
-	"\x11expectedCandidate\x18\x06 \x01(\v2$.api.shared.payment.PaymentCandidateB\x06\xbaH\x03\xc8\x01\x01R\x11expectedCandidate\x12I\n" +
-	"\rpaymentMethod\x18\x05 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"\x99\x04\n" +
+	"\texpiresAt\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\texpiresAt\x12I\n" +
+	"\rpaymentMethod\x18\x05 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\x12Z\n" +
+	"\x11expectedCandidate\x18\x06 \x01(\v2$.api.shared.payment.PaymentCandidateB\x06\xbaH\x03\xc8\x01\x01R\x11expectedCandidate\x12)\n" +
+	"\vacceptUntil\x18\a \x01(\x03B\a\xbaH\x04\"\x02 \x00R\vacceptUntil\"\x99\x04\n" +
 	"\x10TradePaymentView\x125\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyR\x03key\x12\x1c\n" +
 	"\tpaymentID\x18\x02 \x01(\tR\tpaymentID\x12\x18\n" +
@@ -10237,7 +10006,75 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\b \x01(\x03R\brevision\"A\n" +
 	"\rPartnerTarget\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
-	"\x05realm\x18\x02 \x01(\tR\x05realm\"\xa5\x03\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\"\xb2\x01\n" +
+	"\x10MerchantUseQuery\x12\x14\n" +
+	"\x05realm\x18\x01 \x01(\tR\x05realm\x12$\n" +
+	"\rsellerPartyID\x18\x02 \x01(\tR\rsellerPartyID\x120\n" +
+	"\x13sellerPartyRevision\x18\x03 \x01(\x03R\x13sellerPartyRevision\x120\n" +
+	"\x13includeApplications\x18\x04 \x01(\bR\x13includeApplications\"\xd7\x02\n" +
+	"\x15MerchantUseSubmission\x12>\n" +
+	"\asubject\x18\x01 \x01(\v2$.api.shared.payment.MerchantUseQueryR\asubject\x12\x18\n" +
+	"\astaffID\x18\x02 \x01(\tR\astaffID\x12\x1e\n" +
+	"\n" +
+	"sellerName\x18\x03 \x01(\tR\n" +
+	"sellerName\x12\x1e\n" +
+	"\n" +
+	"evidenceID\x18\x04 \x01(\tR\n" +
+	"evidenceID\x12\x1e\n" +
+	"\n" +
+	"verifiedAt\x18\x05 \x01(\x03R\n" +
+	"verifiedAt\x12$\n" +
+	"\rpaymentMethod\x18\x06 \x01(\tR\rpaymentMethod\x12\x1c\n" +
+	"\tchannelID\x18\a \x01(\tR\tchannelID\x12$\n" +
+	"\rapplicationID\x18\b \x01(\tR\rapplicationID\x12\x1a\n" +
+	"\bsubMchID\x18\t \x01(\tR\bsubMchID\"\xf4\x01\n" +
+	"\x11MerchantUseReview\x129\n" +
+	"\x06target\x18\x01 \x01(\v2!.api.shared.payment.PartnerTargetR\x06target\x12\x1e\n" +
+	"\n" +
+	"useGrantID\x18\x02 \x01(\tR\n" +
+	"useGrantID\x12*\n" +
+	"\x10useGrantRevision\x18\x03 \x01(\x03R\x10useGrantRevision\x12\x16\n" +
+	"\x06action\x18\x04 \x01(\tR\x06action\x12 \n" +
+	"\vevidenceRef\x18\x05 \x01(\tR\vevidenceRef\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\x06 \x01(\x03R\n" +
+	"validUntil\"\x99\x04\n" +
+	"\x0fMerchantUseView\x12\x1e\n" +
+	"\n" +
+	"useGrantID\x18\x01 \x01(\tR\n" +
+	"useGrantID\x12$\n" +
+	"\rsellerPartyID\x18\x02 \x01(\tR\rsellerPartyID\x12\x1e\n" +
+	"\n" +
+	"sellerName\x18\x03 \x01(\tR\n" +
+	"sellerName\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12$\n" +
+	"\rapplicationID\x18\x05 \x01(\tR\rapplicationID\x12\x1c\n" +
+	"\tchannelID\x18\x06 \x01(\tR\tchannelID\x12&\n" +
+	"\x0emerchantSuffix\x18\a \x01(\tR\x0emerchantSuffix\x12$\n" +
+	"\rpaymentMethod\x18\b \x01(\tR\rpaymentMethod\x12*\n" +
+	"\x10useGrantRevision\x18\t \x01(\x03R\x10useGrantRevision\x120\n" +
+	"\x13sellerPartyRevision\x18\n" +
+	" \x01(\x03R\x13sellerPartyRevision\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\v \x01(\x03R\n" +
+	"validUntil\x12\x1e\n" +
+	"\n" +
+	"evidenceID\x18\f \x01(\tR\n" +
+	"evidenceID\x12\x1e\n" +
+	"\n" +
+	"verifiedAt\x18\r \x01(\x03R\n" +
+	"verifiedAt\x12 \n" +
+	"\vevidenceRef\x18\x0e \x01(\tR\vevidenceRef\x12\x18\n" +
+	"\astaffID\x18\x0f \x01(\tR\astaffID\"\x89\x01\n" +
+	"\x13MerchantApplication\x12$\n" +
+	"\rapplicationID\x18\x01 \x01(\tR\rapplicationID\x12$\n" +
+	"\rpaymentMethod\x18\x02 \x01(\tR\rpaymentMethod\x12&\n" +
+	"\x0emerchantSuffix\x18\x03 \x01(\tR\x0emerchantSuffix\"\x8d\x02\n" +
+	"\fMerchantUses\x12A\n" +
+	"\tmerchants\x18\x01 \x03(\v2#.api.shared.payment.PartnerMerchantR\tmerchants\x127\n" +
+	"\x04uses\x18\x02 \x03(\v2#.api.shared.payment.MerchantUseViewR\x04uses\x12K\n" +
+	"\fapplications\x18\x03 \x03(\v2'.api.shared.payment.MerchantApplicationR\fapplications\x124\n" +
+	"\x15wechatExternalEnabled\x18\x04 \x01(\bR\x15wechatExternalEnabled\"\xb4\x03\n" +
 	"\x0fPartnerApproval\x129\n" +
 	"\x06target\x18\x01 \x01(\v2!.api.shared.payment.PartnerTargetR\x06target\x12\x1a\n" +
 	"\bsubMchID\x18\x02 \x01(\tR\bsubMchID\x12\x1c\n" +
@@ -10246,10 +10083,16 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\x05 \x01(\x03R\brevision\x12$\n" +
 	"\rapplicationID\x18\x06 \x01(\tR\rapplicationID\x12\x1c\n" +
 	"\tchannelID\x18\a \x01(\tR\tchannelID\x12$\n" +
-	"\rpaymentMethod\x18\b \x01(\tR\rpaymentMethod\x12?\n" +
-	"\rsellerPartyID\x18\t \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID\x12<\n" +
+	"\rpaymentMethod\x18\b \x01(\tR\rpaymentMethod\x12\x1e\n" +
+	"\n" +
+	"useGrantID\x18\t \x01(\tR\n" +
+	"useGrantID\x12 \n" +
 	"\vevidenceRef\x18\n" +
-	" \x01(\tB\x1a\xbaH\x17r\x15(\x7f2\x11^[A-Za-z0-9_.-]*$R\vevidenceRef\"\xcf\x02\n" +
+	" \x01(\tR\vevidenceRef\x12*\n" +
+	"\x10useGrantRevision\x18\v \x01(\x03R\x10useGrantRevision\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\f \x01(\x03R\n" +
+	"validUntil\"\xdd\x03\n" +
 	"\x0fPartnerMerchant\x12\x1c\n" +
 	"\tchannelID\x18\x01 \x01(\tR\tchannelID\x12&\n" +
 	"\x0emerchantSuffix\x18\x02 \x01(\tR\x0emerchantSuffix\x12\x1c\n" +
@@ -10261,40 +10104,40 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x06direct\x18\b \x01(\bR\x06direct\x12 \n" +
 	"\vmerchantRef\x18\t \x01(\tR\vmerchantRef\x12$\n" +
 	"\rsellerPartyID\x18\n" +
-	" \x01(\tR\rsellerPartyID\"\xcc\x01\n" +
+	" \x01(\tR\rsellerPartyID\x12\x1e\n" +
+	"\n" +
+	"useGrantID\x18\v \x01(\tR\n" +
+	"useGrantID\x12 \n" +
+	"\vmerchantKey\x18\f \x01(\tR\vmerchantKey\x12*\n" +
+	"\x10useGrantRevision\x18\r \x01(\x03R\x10useGrantRevision\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\x0e \x01(\x03R\n" +
+	"validUntil\"\x85\x02\n" +
 	"\x10PartnerMerchants\x12A\n" +
 	"\tmerchants\x18\x01 \x03(\v2#.api.shared.payment.PartnerMerchantR\tmerchants\x12G\n" +
 	"\fapplications\x18\x02 \x03(\v2#.api.shared.payment.PartnerProgressR\fapplications\x12,\n" +
-	"\x11onboardingMethods\x18\x03 \x03(\tR\x11onboardingMethods\"~\n" +
-	"\x0eCollectionShop\x12\x14\n" +
-	"\x05realm\x18\x01 \x01(\tR\x05realm\x12\x16\n" +
-	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x18\n" +
-	"\astaffID\x18\x03 \x01(\tR\astaffID\x12$\n" +
-	"\rpaymentMethod\x18\x04 \x01(\tR\rpaymentMethod\"\xd4\x04\n" +
-	"\x19ShopPaymentMethodsRequest\x12\x1f\n" +
-	"\x05realm\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x02(\x1fR\x05realm\x12+\n" +
-	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12&\n" +
-	"\bcurrency\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\n" +
-	"\x03CNYR\bcurrency\x12%\n" +
-	"\x06amount\x18\x04 \x01(\x03B\r\xbaH\n" +
-	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\x06amount\x12?\n" +
-	"\rsellerPartyID\x18\x05 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID\x12C\n" +
-	"\x0fsellerBindingID\x18\x06 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x0fsellerBindingID\x12(\n" +
-	"\x0fcheckActivation\x18\a \x01(\bR\x0fcheckActivation:\xe9\x01\xbaH\xe5\x01\x1a\xe2\x01\n" +
-	"\x13shop_payment_seller\x12\x17incomplete seller scope\x1a\xb1\x01this.checkActivation ? (this.amount == 0 && this.sellerPartyID == '' && this.sellerBindingID == '') : (this.amount > 0 && this.sellerPartyID != '' && this.sellerBindingID != '')\"\xb9\x02\n" +
+	"\x11onboardingMethods\x18\x03 \x03(\tR\x11onboardingMethods\x127\n" +
+	"\x04uses\x18\x04 \x03(\v2#.api.shared.payment.MerchantUseViewR\x04uses\"\xcb\x05\n" +
 	"\x10PaymentCandidate\x12I\n" +
 	"\rpaymentMethod\x18\x01 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\x12=\n" +
 	"\vmerchantRef\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16 \x01(?2\x10^[A-Za-z0-9_-]+$R\vmerchantRef\x129\n" +
 	"\x0emerchantSuffix\x18\x03 \x01(\tB\x11\xbaH\x0er\f2\n" +
 	"^[0-9]{4}$R\x0emerchantSuffix\x121\n" +
 	"\x0fbindingRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0fbindingRevision\x12-\n" +
-	"\rgrantRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\rgrantRevision\"y\n" +
-	"\x17ShopPaymentMethodsReply\x12D\n" +
+	"\rgrantRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\rgrantRevision\x12'\n" +
+	"\tchannelID\x18\x06 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tchannelID\x12)\n" +
 	"\n" +
-	"candidates\x18\x01 \x03(\v2$.api.shared.payment.PaymentCandidateR\n" +
-	"candidates\x12\x18\n" +
-	"\acanOpen\x18\x02 \x01(\bR\acanOpen\"J\n" +
+	"useGrantID\x18\a \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"useGrantID\x127\n" +
+	"\vmerchantKey\x18\b \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\vmerchantKey\x123\n" +
+	"\x10useGrantRevision\x18\t \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10useGrantRevision\x129\n" +
+	"\x13sellerPartyRevision\x18\n" +
+	" \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x13sellerPartyRevision\x12=\n" +
+	"\x15sellerBindingRevision\x18\v \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x15sellerBindingRevision\x12+\n" +
+	"\fbindingUntil\x18\f \x01(\x03B\a\xbaH\x04\"\x02(\x00R\fbindingUntil\x12'\n" +
+	"\n" +
+	"validUntil\x18\r \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
+	"validUntil\"J\n" +
 	"\x10MerchantGrantKey\x12\x1c\n" +
 	"\tchannelID\x18\x01 \x01(\tR\tchannelID\x12\x18\n" +
 	"\astaffID\x18\x02 \x01(\tR\astaffID\"\x88\x01\n" +
@@ -10303,34 +10146,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"operations\x18\x02 \x03(\tR\n" +
 	"operations\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\x03R\brevision\"\xc5\x03\n" +
-	"\x11CollectionBinding\x126\n" +
-	"\x04shop\x18\x01 \x01(\v2\".api.shared.payment.CollectionShopR\x04shop\x12\x1c\n" +
-	"\tchannelID\x18\x02 \x01(\tR\tchannelID\x12\x18\n" +
-	"\aenabled\x18\x03 \x01(\bR\aenabled\x12\x1a\n" +
-	"\brevision\x18\x04 \x01(\x03R\brevision\x12$\n" +
-	"\rgrantRevision\x18\x05 \x01(\x03R\rgrantRevision\x12?\n" +
-	"\rsellerPartyID\x18\x06 \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\rsellerPartyID\x129\n" +
-	"\x13sellerPartyRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x13sellerPartyRevision\x12C\n" +
-	"\x0fsellerBindingID\x18\b \x01(\tB\x19\xbaH\x16r\x14(\x0f2\x10^[A-Za-z0-9_-]*$R\x0fsellerBindingID\x12=\n" +
-	"\x15sellerBindingRevision\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15sellerBindingRevision\"\x8f\x04\n" +
-	"\x12ShopCollectionView\x12A\n" +
-	"\tmerchants\x18\x01 \x03(\v2#.api.shared.payment.PartnerMerchantR\tmerchants\x12\x1c\n" +
-	"\tchannelID\x18\x02 \x01(\tR\tchannelID\x12\x18\n" +
-	"\aenabled\x18\x03 \x01(\bR\aenabled\x12\x1a\n" +
-	"\brevision\x18\x04 \x01(\x03R\brevision\x12\x16\n" +
-	"\x06direct\x18\x05 \x01(\bR\x06direct\x12$\n" +
-	"\rsellerPartyID\x18\x06 \x01(\tR\rsellerPartyID\x12\x1e\n" +
-	"\n" +
-	"sellerName\x18\a \x01(\tR\n" +
-	"sellerName\x120\n" +
-	"\x13sellerPartyRevision\x18\b \x01(\x03R\x13sellerPartyRevision\x12(\n" +
-	"\x0fsellerBindingID\x18\t \x01(\tR\x0fsellerBindingID\x124\n" +
-	"\x15sellerBindingRevision\x18\n" +
-	" \x01(\x03R\x15sellerBindingRevision\x12$\n" +
-	"\rsellerEnabled\x18\v \x01(\bR\rsellerEnabled\x12$\n" +
-	"\rbindingActive\x18\f \x01(\bR\rbindingActive\x12&\n" +
-	"\x0ebindingCurrent\x18\r \x01(\bR\x0ebindingCurrent\"(\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"(\n" +
 	"\fPartnerImage\x12\x18\n" +
 	"\acontent\x18\x01 \x01(\fR\acontent\"'\n" +
 	"\x0fPartnerImageRef\x12\x14\n" +
@@ -10790,7 +10606,7 @@ func file_shared_payment_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_payment_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_payment_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 109)
+var file_shared_payment_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 105)
 var file_shared_payment_v1_plus_message_proto_goTypes = []any{
 	(*Payer)(nil),                              // 0: api.shared.payment.Payer
 	(*Key)(nil),                                // 1: api.shared.payment.Key
@@ -10806,174 +10622,169 @@ var file_shared_payment_v1_plus_message_proto_goTypes = []any{
 	(*RefundReview)(nil),                       // 11: api.shared.payment.RefundReview
 	(*RefundView)(nil),                         // 12: api.shared.payment.RefundView
 	(*RefundPage)(nil),                         // 13: api.shared.payment.RefundPage
-	(*OpenSubscriptionRequest)(nil),            // 14: api.shared.payment.OpenSubscriptionRequest
-	(*SubscriptionView)(nil),                   // 15: api.shared.payment.SubscriptionView
-	(*SubscriptionPage)(nil),                   // 16: api.shared.payment.SubscriptionPage
-	(*SubscriptionChoice)(nil),                 // 17: api.shared.payment.SubscriptionChoice
-	(*OwnerChoice)(nil),                        // 18: api.shared.payment.OwnerChoice
-	(*StatsWindow)(nil),                        // 19: api.shared.payment.StatsWindow
-	(*CurrencyStats)(nil),                      // 20: api.shared.payment.CurrencyStats
-	(*StatsReply)(nil),                         // 21: api.shared.payment.StatsReply
-	(*SupportQuery)(nil),                       // 22: api.shared.payment.SupportQuery
-	(*TradePaymentKey)(nil),                    // 23: api.shared.payment.TradePaymentKey
-	(*CreateTradePaymentRequest)(nil),          // 24: api.shared.payment.CreateTradePaymentRequest
-	(*TradePaymentView)(nil),                   // 25: api.shared.payment.TradePaymentView
-	(*CreateTradePaymentReply)(nil),            // 26: api.shared.payment.CreateTradePaymentReply
-	(*RequestTradeRefundRequest)(nil),          // 27: api.shared.payment.RequestTradeRefundRequest
-	(*GetTradeRefundRequest)(nil),              // 28: api.shared.payment.GetTradeRefundRequest
-	(*TradeRefundView)(nil),                    // 29: api.shared.payment.TradeRefundView
-	(*ListTradeFundsRequest)(nil),              // 30: api.shared.payment.ListTradeFundsRequest
-	(*TradeFundsDay)(nil),                      // 31: api.shared.payment.TradeFundsDay
-	(*TradeFundsEntry)(nil),                    // 32: api.shared.payment.TradeFundsEntry
-	(*TradeFundsPage)(nil),                     // 33: api.shared.payment.TradeFundsPage
-	(*ListTradePaymentsRequest)(nil),           // 34: api.shared.payment.ListTradePaymentsRequest
-	(*TradePaymentDetail)(nil),                 // 35: api.shared.payment.TradePaymentDetail
-	(*TradePaymentsPage)(nil),                  // 36: api.shared.payment.TradePaymentsPage
-	(*ListTradeRefundsRequest)(nil),            // 37: api.shared.payment.ListTradeRefundsRequest
-	(*TradeRefundDetail)(nil),                  // 38: api.shared.payment.TradeRefundDetail
-	(*TradeRefundsPage)(nil),                   // 39: api.shared.payment.TradeRefundsPage
-	(*ReviewTradeRefundRequest)(nil),           // 40: api.shared.payment.ReviewTradeRefundRequest
-	(*ListTradeDifferencesRequest)(nil),        // 41: api.shared.payment.ListTradeDifferencesRequest
-	(*TradeDifferenceView)(nil),                // 42: api.shared.payment.TradeDifferenceView
-	(*TradeDifferencesPage)(nil),               // 43: api.shared.payment.TradeDifferencesPage
-	(*ReviewTradeDifferenceRequest)(nil),       // 44: api.shared.payment.ReviewTradeDifferenceRequest
-	(*TradeStatementSummary)(nil),              // 45: api.shared.payment.TradeStatementSummary
-	(*PartnerTarget)(nil),                      // 46: api.shared.payment.PartnerTarget
-	(*PartnerApproval)(nil),                    // 47: api.shared.payment.PartnerApproval
-	(*PartnerMerchant)(nil),                    // 48: api.shared.payment.PartnerMerchant
-	(*PartnerMerchants)(nil),                   // 49: api.shared.payment.PartnerMerchants
-	(*CollectionShop)(nil),                     // 50: api.shared.payment.CollectionShop
-	(*ShopPaymentMethodsRequest)(nil),          // 51: api.shared.payment.ShopPaymentMethodsRequest
-	(*PaymentCandidate)(nil),                   // 52: api.shared.payment.PaymentCandidate
-	(*ShopPaymentMethodsReply)(nil),            // 53: api.shared.payment.ShopPaymentMethodsReply
-	(*MerchantGrantKey)(nil),                   // 54: api.shared.payment.MerchantGrantKey
-	(*MerchantGrantInput)(nil),                 // 55: api.shared.payment.MerchantGrantInput
-	(*CollectionBinding)(nil),                  // 56: api.shared.payment.CollectionBinding
-	(*ShopCollectionView)(nil),                 // 57: api.shared.payment.ShopCollectionView
-	(*PartnerImage)(nil),                       // 58: api.shared.payment.PartnerImage
-	(*PartnerImageRef)(nil),                    // 59: api.shared.payment.PartnerImageRef
-	(*EnterprisePerson)(nil),                   // 60: api.shared.payment.EnterprisePerson
-	(*EnterpriseApplication)(nil),              // 61: api.shared.payment.EnterpriseApplication
-	(*PartnerProgress)(nil),                    // 62: api.shared.payment.PartnerProgress
-	(*PartnerApplicationKey)(nil),              // 63: api.shared.payment.PartnerApplicationKey
-	(*PartnerExit)(nil),                        // 64: api.shared.payment.PartnerExit
-	(*PartnerExitConfirmation)(nil),            // 65: api.shared.payment.PartnerExitConfirmation
-	(*PartnerListRequest)(nil),                 // 66: api.shared.payment.PartnerListRequest
-	(*RefundLimitKey)(nil),                     // 67: api.shared.payment.RefundLimitKey
-	(*RefundLimitInput)(nil),                   // 68: api.shared.payment.RefundLimitInput
-	(*RefundLimitView)(nil),                    // 69: api.shared.payment.RefundLimitView
-	(*ShopRefundOwnerKey)(nil),                 // 70: api.shared.payment.ShopRefundOwnerKey
-	(*ShopRefundOwnerInput)(nil),               // 71: api.shared.payment.ShopRefundOwnerInput
-	(*ShopRefundOwnerView)(nil),                // 72: api.shared.payment.ShopRefundOwnerView
-	(*ExternalPayoutKey)(nil),                  // 73: api.shared.payment.ExternalPayoutKey
-	(*OpenExternalPayoutReviewRequest)(nil),    // 74: api.shared.payment.OpenExternalPayoutReviewRequest
-	(*CloseExternalPayoutReviewRequest)(nil),   // 75: api.shared.payment.CloseExternalPayoutReviewRequest
-	(*ExternalPayoutResult)(nil),               // 76: api.shared.payment.ExternalPayoutResult
-	(*ExternalPayoutReview)(nil),               // 77: api.shared.payment.ExternalPayoutReview
-	(*ListExternalPayoutChangesRequest)(nil),   // 78: api.shared.payment.ListExternalPayoutChangesRequest
-	(*ExternalPayoutChange)(nil),               // 79: api.shared.payment.ExternalPayoutChange
-	(*ExternalPayoutChangesPage)(nil),          // 80: api.shared.payment.ExternalPayoutChangesPage
-	(*ListExternalPayoutReviewsRequest)(nil),   // 81: api.shared.payment.ListExternalPayoutReviewsRequest
-	(*ExternalPayoutReviewsPage)(nil),          // 82: api.shared.payment.ExternalPayoutReviewsPage
-	(*ExternalPayoutRef)(nil),                  // 83: api.shared.payment.ExternalPayoutRef
-	(*PayoutFileRequest)(nil),                  // 84: api.shared.payment.PayoutFileRequest
-	(*PayoutUpload)(nil),                       // 85: api.shared.payment.PayoutUpload
-	(*PayoutFile)(nil),                         // 86: api.shared.payment.PayoutFile
-	(*PayoutPreviewRequest)(nil),               // 87: api.shared.payment.PayoutPreviewRequest
-	(*PayoutPreview)(nil),                      // 88: api.shared.payment.PayoutPreview
-	(*SubmitPayoutEvidenceRequest)(nil),        // 89: api.shared.payment.SubmitPayoutEvidenceRequest
-	(*ReviewPayoutEvidenceRequest)(nil),        // 90: api.shared.payment.ReviewPayoutEvidenceRequest
-	(*PayoutAllocationView)(nil),               // 91: api.shared.payment.PayoutAllocationView
-	(*ExternalPayoutDetail)(nil),               // 92: api.shared.payment.ExternalPayoutDetail
-	(*ListFinancialFactsRequest)(nil),          // 93: api.shared.payment.ListFinancialFactsRequest
-	(*FinancialFactView)(nil),                  // 94: api.shared.payment.FinancialFactView
-	(*FinancialControlTotal)(nil),              // 95: api.shared.payment.FinancialControlTotal
-	(*FinancialFactsPage)(nil),                 // 96: api.shared.payment.FinancialFactsPage
-	(*ResolveMerchantFinanceScopeRequest)(nil), // 97: api.shared.payment.ResolveMerchantFinanceScopeRequest
-	(*MerchantFinanceScope)(nil),               // 98: api.shared.payment.MerchantFinanceScope
-	(*ChannelBillUploadRequest)(nil),           // 99: api.shared.payment.ChannelBillUploadRequest
-	(*PrecheckChannelBillRequest)(nil),         // 100: api.shared.payment.PrecheckChannelBillRequest
-	(*ConfirmChannelBillRequest)(nil),          // 101: api.shared.payment.ConfirmChannelBillRequest
-	(*ListChannelBillsRequest)(nil),            // 102: api.shared.payment.ListChannelBillsRequest
-	(*GetChannelBillRequest)(nil),              // 103: api.shared.payment.GetChannelBillRequest
-	(*ChannelBillsPage)(nil),                   // 104: api.shared.payment.ChannelBillsPage
-	(*ChannelBillView)(nil),                    // 105: api.shared.payment.ChannelBillView
-	(*ChannelBillLineView)(nil),                // 106: api.shared.payment.ChannelBillLineView
-	(*ChannelBillDetail)(nil),                  // 107: api.shared.payment.ChannelBillDetail
-	nil,                                        // 108: api.shared.payment.CreatedOrder.PayParamsEntry
+	(*StatsWindow)(nil),                        // 14: api.shared.payment.StatsWindow
+	(*CurrencyStats)(nil),                      // 15: api.shared.payment.CurrencyStats
+	(*StatsReply)(nil),                         // 16: api.shared.payment.StatsReply
+	(*SupportQuery)(nil),                       // 17: api.shared.payment.SupportQuery
+	(*TradePaymentKey)(nil),                    // 18: api.shared.payment.TradePaymentKey
+	(*CreateTradePaymentRequest)(nil),          // 19: api.shared.payment.CreateTradePaymentRequest
+	(*TradePaymentView)(nil),                   // 20: api.shared.payment.TradePaymentView
+	(*CreateTradePaymentReply)(nil),            // 21: api.shared.payment.CreateTradePaymentReply
+	(*RequestTradeRefundRequest)(nil),          // 22: api.shared.payment.RequestTradeRefundRequest
+	(*GetTradeRefundRequest)(nil),              // 23: api.shared.payment.GetTradeRefundRequest
+	(*TradeRefundView)(nil),                    // 24: api.shared.payment.TradeRefundView
+	(*ListTradeFundsRequest)(nil),              // 25: api.shared.payment.ListTradeFundsRequest
+	(*TradeFundsDay)(nil),                      // 26: api.shared.payment.TradeFundsDay
+	(*TradeFundsEntry)(nil),                    // 27: api.shared.payment.TradeFundsEntry
+	(*TradeFundsPage)(nil),                     // 28: api.shared.payment.TradeFundsPage
+	(*ListTradePaymentsRequest)(nil),           // 29: api.shared.payment.ListTradePaymentsRequest
+	(*TradePaymentDetail)(nil),                 // 30: api.shared.payment.TradePaymentDetail
+	(*TradePaymentsPage)(nil),                  // 31: api.shared.payment.TradePaymentsPage
+	(*ListTradeRefundsRequest)(nil),            // 32: api.shared.payment.ListTradeRefundsRequest
+	(*TradeRefundDetail)(nil),                  // 33: api.shared.payment.TradeRefundDetail
+	(*TradeRefundsPage)(nil),                   // 34: api.shared.payment.TradeRefundsPage
+	(*ReviewTradeRefundRequest)(nil),           // 35: api.shared.payment.ReviewTradeRefundRequest
+	(*ListTradeDifferencesRequest)(nil),        // 36: api.shared.payment.ListTradeDifferencesRequest
+	(*TradeDifferenceView)(nil),                // 37: api.shared.payment.TradeDifferenceView
+	(*TradeDifferencesPage)(nil),               // 38: api.shared.payment.TradeDifferencesPage
+	(*ReviewTradeDifferenceRequest)(nil),       // 39: api.shared.payment.ReviewTradeDifferenceRequest
+	(*TradeStatementSummary)(nil),              // 40: api.shared.payment.TradeStatementSummary
+	(*PartnerTarget)(nil),                      // 41: api.shared.payment.PartnerTarget
+	(*MerchantUseQuery)(nil),                   // 42: api.shared.payment.MerchantUseQuery
+	(*MerchantUseSubmission)(nil),              // 43: api.shared.payment.MerchantUseSubmission
+	(*MerchantUseReview)(nil),                  // 44: api.shared.payment.MerchantUseReview
+	(*MerchantUseView)(nil),                    // 45: api.shared.payment.MerchantUseView
+	(*MerchantApplication)(nil),                // 46: api.shared.payment.MerchantApplication
+	(*MerchantUses)(nil),                       // 47: api.shared.payment.MerchantUses
+	(*PartnerApproval)(nil),                    // 48: api.shared.payment.PartnerApproval
+	(*PartnerMerchant)(nil),                    // 49: api.shared.payment.PartnerMerchant
+	(*PartnerMerchants)(nil),                   // 50: api.shared.payment.PartnerMerchants
+	(*PaymentCandidate)(nil),                   // 51: api.shared.payment.PaymentCandidate
+	(*MerchantGrantKey)(nil),                   // 52: api.shared.payment.MerchantGrantKey
+	(*MerchantGrantInput)(nil),                 // 53: api.shared.payment.MerchantGrantInput
+	(*PartnerImage)(nil),                       // 54: api.shared.payment.PartnerImage
+	(*PartnerImageRef)(nil),                    // 55: api.shared.payment.PartnerImageRef
+	(*EnterprisePerson)(nil),                   // 56: api.shared.payment.EnterprisePerson
+	(*EnterpriseApplication)(nil),              // 57: api.shared.payment.EnterpriseApplication
+	(*PartnerProgress)(nil),                    // 58: api.shared.payment.PartnerProgress
+	(*PartnerApplicationKey)(nil),              // 59: api.shared.payment.PartnerApplicationKey
+	(*PartnerExit)(nil),                        // 60: api.shared.payment.PartnerExit
+	(*PartnerExitConfirmation)(nil),            // 61: api.shared.payment.PartnerExitConfirmation
+	(*PartnerListRequest)(nil),                 // 62: api.shared.payment.PartnerListRequest
+	(*RefundLimitKey)(nil),                     // 63: api.shared.payment.RefundLimitKey
+	(*RefundLimitInput)(nil),                   // 64: api.shared.payment.RefundLimitInput
+	(*RefundLimitView)(nil),                    // 65: api.shared.payment.RefundLimitView
+	(*ShopRefundOwnerKey)(nil),                 // 66: api.shared.payment.ShopRefundOwnerKey
+	(*ShopRefundOwnerInput)(nil),               // 67: api.shared.payment.ShopRefundOwnerInput
+	(*ShopRefundOwnerView)(nil),                // 68: api.shared.payment.ShopRefundOwnerView
+	(*ExternalPayoutKey)(nil),                  // 69: api.shared.payment.ExternalPayoutKey
+	(*OpenExternalPayoutReviewRequest)(nil),    // 70: api.shared.payment.OpenExternalPayoutReviewRequest
+	(*CloseExternalPayoutReviewRequest)(nil),   // 71: api.shared.payment.CloseExternalPayoutReviewRequest
+	(*ExternalPayoutResult)(nil),               // 72: api.shared.payment.ExternalPayoutResult
+	(*ExternalPayoutReview)(nil),               // 73: api.shared.payment.ExternalPayoutReview
+	(*ListExternalPayoutChangesRequest)(nil),   // 74: api.shared.payment.ListExternalPayoutChangesRequest
+	(*ExternalPayoutChange)(nil),               // 75: api.shared.payment.ExternalPayoutChange
+	(*ExternalPayoutChangesPage)(nil),          // 76: api.shared.payment.ExternalPayoutChangesPage
+	(*ListExternalPayoutReviewsRequest)(nil),   // 77: api.shared.payment.ListExternalPayoutReviewsRequest
+	(*ExternalPayoutReviewsPage)(nil),          // 78: api.shared.payment.ExternalPayoutReviewsPage
+	(*ExternalPayoutRef)(nil),                  // 79: api.shared.payment.ExternalPayoutRef
+	(*PayoutFileRequest)(nil),                  // 80: api.shared.payment.PayoutFileRequest
+	(*PayoutUpload)(nil),                       // 81: api.shared.payment.PayoutUpload
+	(*PayoutFile)(nil),                         // 82: api.shared.payment.PayoutFile
+	(*PayoutPreviewRequest)(nil),               // 83: api.shared.payment.PayoutPreviewRequest
+	(*PayoutPreview)(nil),                      // 84: api.shared.payment.PayoutPreview
+	(*SubmitPayoutEvidenceRequest)(nil),        // 85: api.shared.payment.SubmitPayoutEvidenceRequest
+	(*ReviewPayoutEvidenceRequest)(nil),        // 86: api.shared.payment.ReviewPayoutEvidenceRequest
+	(*PayoutAllocationView)(nil),               // 87: api.shared.payment.PayoutAllocationView
+	(*ExternalPayoutDetail)(nil),               // 88: api.shared.payment.ExternalPayoutDetail
+	(*ListFinancialFactsRequest)(nil),          // 89: api.shared.payment.ListFinancialFactsRequest
+	(*FinancialFactView)(nil),                  // 90: api.shared.payment.FinancialFactView
+	(*FinancialControlTotal)(nil),              // 91: api.shared.payment.FinancialControlTotal
+	(*FinancialFactsPage)(nil),                 // 92: api.shared.payment.FinancialFactsPage
+	(*ResolveMerchantFinanceScopeRequest)(nil), // 93: api.shared.payment.ResolveMerchantFinanceScopeRequest
+	(*MerchantFinanceScope)(nil),               // 94: api.shared.payment.MerchantFinanceScope
+	(*ChannelBillUploadRequest)(nil),           // 95: api.shared.payment.ChannelBillUploadRequest
+	(*PrecheckChannelBillRequest)(nil),         // 96: api.shared.payment.PrecheckChannelBillRequest
+	(*ConfirmChannelBillRequest)(nil),          // 97: api.shared.payment.ConfirmChannelBillRequest
+	(*ListChannelBillsRequest)(nil),            // 98: api.shared.payment.ListChannelBillsRequest
+	(*GetChannelBillRequest)(nil),              // 99: api.shared.payment.GetChannelBillRequest
+	(*ChannelBillsPage)(nil),                   // 100: api.shared.payment.ChannelBillsPage
+	(*ChannelBillView)(nil),                    // 101: api.shared.payment.ChannelBillView
+	(*ChannelBillLineView)(nil),                // 102: api.shared.payment.ChannelBillLineView
+	(*ChannelBillDetail)(nil),                  // 103: api.shared.payment.ChannelBillDetail
+	nil,                                        // 104: api.shared.payment.CreatedOrder.PayParamsEntry
 }
 var file_shared_payment_v1_plus_message_proto_depIdxs = []int32{
 	0,   // 0: api.shared.payment.OwnerKey.payer:type_name -> api.shared.payment.Payer
 	0,   // 1: api.shared.payment.CreateOrderRequest.payer:type_name -> api.shared.payment.Payer
 	4,   // 2: api.shared.payment.CreateOrderRequest.workflow:type_name -> api.shared.payment.WorkflowTarget
 	6,   // 3: api.shared.payment.CreatedOrder.order:type_name -> api.shared.payment.OrderView
-	108, // 4: api.shared.payment.CreatedOrder.payParams:type_name -> api.shared.payment.CreatedOrder.PayParamsEntry
+	104, // 4: api.shared.payment.CreatedOrder.payParams:type_name -> api.shared.payment.CreatedOrder.PayParamsEntry
 	6,   // 5: api.shared.payment.OrderPage.data:type_name -> api.shared.payment.OrderView
 	0,   // 6: api.shared.payment.OwnerRefundRequest.payer:type_name -> api.shared.payment.Payer
 	9,   // 7: api.shared.payment.OwnerRefundRequest.refund:type_name -> api.shared.payment.RefundApplication
 	12,  // 8: api.shared.payment.RefundPage.data:type_name -> api.shared.payment.RefundView
-	0,   // 9: api.shared.payment.OpenSubscriptionRequest.payer:type_name -> api.shared.payment.Payer
-	15,  // 10: api.shared.payment.SubscriptionPage.data:type_name -> api.shared.payment.SubscriptionView
-	0,   // 11: api.shared.payment.OwnerChoice.payer:type_name -> api.shared.payment.Payer
-	17,  // 12: api.shared.payment.OwnerChoice.choice:type_name -> api.shared.payment.SubscriptionChoice
-	20,  // 13: api.shared.payment.StatsReply.data:type_name -> api.shared.payment.CurrencyStats
-	23,  // 14: api.shared.payment.CreateTradePaymentRequest.key:type_name -> api.shared.payment.TradePaymentKey
-	52,  // 15: api.shared.payment.CreateTradePaymentRequest.expectedCandidate:type_name -> api.shared.payment.PaymentCandidate
-	23,  // 16: api.shared.payment.TradePaymentView.key:type_name -> api.shared.payment.TradePaymentKey
-	25,  // 17: api.shared.payment.CreateTradePaymentReply.payment:type_name -> api.shared.payment.TradePaymentView
-	23,  // 18: api.shared.payment.RequestTradeRefundRequest.key:type_name -> api.shared.payment.TradePaymentKey
-	23,  // 19: api.shared.payment.GetTradeRefundRequest.key:type_name -> api.shared.payment.TradePaymentKey
-	23,  // 20: api.shared.payment.TradeRefundView.key:type_name -> api.shared.payment.TradePaymentKey
-	23,  // 21: api.shared.payment.TradeFundsEntry.key:type_name -> api.shared.payment.TradePaymentKey
-	31,  // 22: api.shared.payment.TradeFundsPage.days:type_name -> api.shared.payment.TradeFundsDay
-	32,  // 23: api.shared.payment.TradeFundsPage.data:type_name -> api.shared.payment.TradeFundsEntry
-	35,  // 24: api.shared.payment.TradePaymentsPage.data:type_name -> api.shared.payment.TradePaymentDetail
-	38,  // 25: api.shared.payment.TradeRefundsPage.data:type_name -> api.shared.payment.TradeRefundDetail
-	42,  // 26: api.shared.payment.TradeDifferencesPage.data:type_name -> api.shared.payment.TradeDifferenceView
-	45,  // 27: api.shared.payment.TradeDifferencesPage.statement:type_name -> api.shared.payment.TradeStatementSummary
-	46,  // 28: api.shared.payment.PartnerApproval.target:type_name -> api.shared.payment.PartnerTarget
-	48,  // 29: api.shared.payment.PartnerMerchants.merchants:type_name -> api.shared.payment.PartnerMerchant
-	62,  // 30: api.shared.payment.PartnerMerchants.applications:type_name -> api.shared.payment.PartnerProgress
-	52,  // 31: api.shared.payment.ShopPaymentMethodsReply.candidates:type_name -> api.shared.payment.PaymentCandidate
-	54,  // 32: api.shared.payment.MerchantGrantInput.key:type_name -> api.shared.payment.MerchantGrantKey
-	50,  // 33: api.shared.payment.CollectionBinding.shop:type_name -> api.shared.payment.CollectionShop
-	48,  // 34: api.shared.payment.ShopCollectionView.merchants:type_name -> api.shared.payment.PartnerMerchant
-	60,  // 35: api.shared.payment.EnterpriseApplication.legal:type_name -> api.shared.payment.EnterprisePerson
-	60,  // 36: api.shared.payment.EnterpriseApplication.owners:type_name -> api.shared.payment.EnterprisePerson
-	60,  // 37: api.shared.payment.EnterpriseApplication.agent:type_name -> api.shared.payment.EnterprisePerson
-	46,  // 38: api.shared.payment.PartnerExitConfirmation.target:type_name -> api.shared.payment.PartnerTarget
-	64,  // 39: api.shared.payment.PartnerExitConfirmation.request:type_name -> api.shared.payment.PartnerExit
-	67,  // 40: api.shared.payment.RefundLimitInput.key:type_name -> api.shared.payment.RefundLimitKey
-	67,  // 41: api.shared.payment.RefundLimitView.key:type_name -> api.shared.payment.RefundLimitKey
-	70,  // 42: api.shared.payment.ShopRefundOwnerInput.key:type_name -> api.shared.payment.ShopRefundOwnerKey
-	70,  // 43: api.shared.payment.ShopRefundOwnerView.key:type_name -> api.shared.payment.ShopRefundOwnerKey
-	70,  // 44: api.shared.payment.ExternalPayoutKey.shop:type_name -> api.shared.payment.ShopRefundOwnerKey
-	73,  // 45: api.shared.payment.OpenExternalPayoutReviewRequest.key:type_name -> api.shared.payment.ExternalPayoutKey
-	23,  // 46: api.shared.payment.OpenExternalPayoutReviewRequest.payment:type_name -> api.shared.payment.TradePaymentKey
-	73,  // 47: api.shared.payment.CloseExternalPayoutReviewRequest.key:type_name -> api.shared.payment.ExternalPayoutKey
-	73,  // 48: api.shared.payment.ExternalPayoutReview.key:type_name -> api.shared.payment.ExternalPayoutKey
-	76,  // 49: api.shared.payment.ExternalPayoutReview.results:type_name -> api.shared.payment.ExternalPayoutResult
-	73,  // 50: api.shared.payment.ExternalPayoutChange.key:type_name -> api.shared.payment.ExternalPayoutKey
-	79,  // 51: api.shared.payment.ExternalPayoutChangesPage.items:type_name -> api.shared.payment.ExternalPayoutChange
-	77,  // 52: api.shared.payment.ExternalPayoutReviewsPage.items:type_name -> api.shared.payment.ExternalPayoutReview
-	83,  // 53: api.shared.payment.PayoutFileRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
-	83,  // 54: api.shared.payment.PayoutPreviewRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
-	83,  // 55: api.shared.payment.SubmitPayoutEvidenceRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
-	86,  // 56: api.shared.payment.SubmitPayoutEvidenceRequest.file:type_name -> api.shared.payment.PayoutFile
-	83,  // 57: api.shared.payment.ReviewPayoutEvidenceRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
-	77,  // 58: api.shared.payment.ExternalPayoutDetail.review:type_name -> api.shared.payment.ExternalPayoutReview
-	91,  // 59: api.shared.payment.ExternalPayoutDetail.allocations:type_name -> api.shared.payment.PayoutAllocationView
-	94,  // 60: api.shared.payment.FinancialFactsPage.facts:type_name -> api.shared.payment.FinancialFactView
-	95,  // 61: api.shared.payment.FinancialFactsPage.controlTotals:type_name -> api.shared.payment.FinancialControlTotal
-	99,  // 62: api.shared.payment.PrecheckChannelBillRequest.file:type_name -> api.shared.payment.ChannelBillUploadRequest
-	105, // 63: api.shared.payment.ChannelBillsPage.items:type_name -> api.shared.payment.ChannelBillView
-	105, // 64: api.shared.payment.ChannelBillDetail.bill:type_name -> api.shared.payment.ChannelBillView
-	106, // 65: api.shared.payment.ChannelBillDetail.items:type_name -> api.shared.payment.ChannelBillLineView
-	66,  // [66:66] is the sub-list for method output_type
-	66,  // [66:66] is the sub-list for method input_type
-	66,  // [66:66] is the sub-list for extension type_name
-	66,  // [66:66] is the sub-list for extension extendee
-	0,   // [0:66] is the sub-list for field type_name
+	15,  // 9: api.shared.payment.StatsReply.data:type_name -> api.shared.payment.CurrencyStats
+	18,  // 10: api.shared.payment.CreateTradePaymentRequest.key:type_name -> api.shared.payment.TradePaymentKey
+	51,  // 11: api.shared.payment.CreateTradePaymentRequest.expectedCandidate:type_name -> api.shared.payment.PaymentCandidate
+	18,  // 12: api.shared.payment.TradePaymentView.key:type_name -> api.shared.payment.TradePaymentKey
+	20,  // 13: api.shared.payment.CreateTradePaymentReply.payment:type_name -> api.shared.payment.TradePaymentView
+	18,  // 14: api.shared.payment.RequestTradeRefundRequest.key:type_name -> api.shared.payment.TradePaymentKey
+	18,  // 15: api.shared.payment.GetTradeRefundRequest.key:type_name -> api.shared.payment.TradePaymentKey
+	18,  // 16: api.shared.payment.TradeRefundView.key:type_name -> api.shared.payment.TradePaymentKey
+	18,  // 17: api.shared.payment.TradeFundsEntry.key:type_name -> api.shared.payment.TradePaymentKey
+	26,  // 18: api.shared.payment.TradeFundsPage.days:type_name -> api.shared.payment.TradeFundsDay
+	27,  // 19: api.shared.payment.TradeFundsPage.data:type_name -> api.shared.payment.TradeFundsEntry
+	30,  // 20: api.shared.payment.TradePaymentsPage.data:type_name -> api.shared.payment.TradePaymentDetail
+	33,  // 21: api.shared.payment.TradeRefundsPage.data:type_name -> api.shared.payment.TradeRefundDetail
+	37,  // 22: api.shared.payment.TradeDifferencesPage.data:type_name -> api.shared.payment.TradeDifferenceView
+	40,  // 23: api.shared.payment.TradeDifferencesPage.statement:type_name -> api.shared.payment.TradeStatementSummary
+	42,  // 24: api.shared.payment.MerchantUseSubmission.subject:type_name -> api.shared.payment.MerchantUseQuery
+	41,  // 25: api.shared.payment.MerchantUseReview.target:type_name -> api.shared.payment.PartnerTarget
+	49,  // 26: api.shared.payment.MerchantUses.merchants:type_name -> api.shared.payment.PartnerMerchant
+	45,  // 27: api.shared.payment.MerchantUses.uses:type_name -> api.shared.payment.MerchantUseView
+	46,  // 28: api.shared.payment.MerchantUses.applications:type_name -> api.shared.payment.MerchantApplication
+	41,  // 29: api.shared.payment.PartnerApproval.target:type_name -> api.shared.payment.PartnerTarget
+	49,  // 30: api.shared.payment.PartnerMerchants.merchants:type_name -> api.shared.payment.PartnerMerchant
+	58,  // 31: api.shared.payment.PartnerMerchants.applications:type_name -> api.shared.payment.PartnerProgress
+	45,  // 32: api.shared.payment.PartnerMerchants.uses:type_name -> api.shared.payment.MerchantUseView
+	52,  // 33: api.shared.payment.MerchantGrantInput.key:type_name -> api.shared.payment.MerchantGrantKey
+	56,  // 34: api.shared.payment.EnterpriseApplication.legal:type_name -> api.shared.payment.EnterprisePerson
+	56,  // 35: api.shared.payment.EnterpriseApplication.owners:type_name -> api.shared.payment.EnterprisePerson
+	56,  // 36: api.shared.payment.EnterpriseApplication.agent:type_name -> api.shared.payment.EnterprisePerson
+	41,  // 37: api.shared.payment.PartnerExitConfirmation.target:type_name -> api.shared.payment.PartnerTarget
+	60,  // 38: api.shared.payment.PartnerExitConfirmation.request:type_name -> api.shared.payment.PartnerExit
+	63,  // 39: api.shared.payment.RefundLimitInput.key:type_name -> api.shared.payment.RefundLimitKey
+	63,  // 40: api.shared.payment.RefundLimitView.key:type_name -> api.shared.payment.RefundLimitKey
+	66,  // 41: api.shared.payment.ShopRefundOwnerInput.key:type_name -> api.shared.payment.ShopRefundOwnerKey
+	66,  // 42: api.shared.payment.ShopRefundOwnerView.key:type_name -> api.shared.payment.ShopRefundOwnerKey
+	66,  // 43: api.shared.payment.ExternalPayoutKey.shop:type_name -> api.shared.payment.ShopRefundOwnerKey
+	69,  // 44: api.shared.payment.OpenExternalPayoutReviewRequest.key:type_name -> api.shared.payment.ExternalPayoutKey
+	18,  // 45: api.shared.payment.OpenExternalPayoutReviewRequest.payment:type_name -> api.shared.payment.TradePaymentKey
+	69,  // 46: api.shared.payment.CloseExternalPayoutReviewRequest.key:type_name -> api.shared.payment.ExternalPayoutKey
+	69,  // 47: api.shared.payment.ExternalPayoutReview.key:type_name -> api.shared.payment.ExternalPayoutKey
+	72,  // 48: api.shared.payment.ExternalPayoutReview.results:type_name -> api.shared.payment.ExternalPayoutResult
+	69,  // 49: api.shared.payment.ExternalPayoutChange.key:type_name -> api.shared.payment.ExternalPayoutKey
+	75,  // 50: api.shared.payment.ExternalPayoutChangesPage.items:type_name -> api.shared.payment.ExternalPayoutChange
+	73,  // 51: api.shared.payment.ExternalPayoutReviewsPage.items:type_name -> api.shared.payment.ExternalPayoutReview
+	79,  // 52: api.shared.payment.PayoutFileRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
+	79,  // 53: api.shared.payment.PayoutPreviewRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
+	79,  // 54: api.shared.payment.SubmitPayoutEvidenceRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
+	82,  // 55: api.shared.payment.SubmitPayoutEvidenceRequest.file:type_name -> api.shared.payment.PayoutFile
+	79,  // 56: api.shared.payment.ReviewPayoutEvidenceRequest.review:type_name -> api.shared.payment.ExternalPayoutRef
+	73,  // 57: api.shared.payment.ExternalPayoutDetail.review:type_name -> api.shared.payment.ExternalPayoutReview
+	87,  // 58: api.shared.payment.ExternalPayoutDetail.allocations:type_name -> api.shared.payment.PayoutAllocationView
+	90,  // 59: api.shared.payment.FinancialFactsPage.facts:type_name -> api.shared.payment.FinancialFactView
+	91,  // 60: api.shared.payment.FinancialFactsPage.controlTotals:type_name -> api.shared.payment.FinancialControlTotal
+	95,  // 61: api.shared.payment.PrecheckChannelBillRequest.file:type_name -> api.shared.payment.ChannelBillUploadRequest
+	101, // 62: api.shared.payment.ChannelBillsPage.items:type_name -> api.shared.payment.ChannelBillView
+	101, // 63: api.shared.payment.ChannelBillDetail.bill:type_name -> api.shared.payment.ChannelBillView
+	102, // 64: api.shared.payment.ChannelBillDetail.items:type_name -> api.shared.payment.ChannelBillLineView
+	65,  // [65:65] is the sub-list for method output_type
+	65,  // [65:65] is the sub-list for method input_type
+	65,  // [65:65] is the sub-list for extension type_name
+	65,  // [65:65] is the sub-list for extension extendee
+	0,   // [0:65] is the sub-list for field type_name
 }
 
 func init() { file_shared_payment_v1_plus_message_proto_init() }
@@ -10981,18 +10792,18 @@ func file_shared_payment_v1_plus_message_proto_init() {
 	if File_shared_payment_v1_plus_message_proto != nil {
 		return
 	}
-	file_shared_payment_v1_plus_message_proto_msgTypes[30].OneofWrappers = []any{}
-	file_shared_payment_v1_plus_message_proto_msgTypes[40].OneofWrappers = []any{}
-	file_shared_payment_v1_plus_message_proto_msgTypes[42].OneofWrappers = []any{}
-	file_shared_payment_v1_plus_message_proto_msgTypes[94].OneofWrappers = []any{}
-	file_shared_payment_v1_plus_message_proto_msgTypes[95].OneofWrappers = []any{}
+	file_shared_payment_v1_plus_message_proto_msgTypes[25].OneofWrappers = []any{}
+	file_shared_payment_v1_plus_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_shared_payment_v1_plus_message_proto_msgTypes[37].OneofWrappers = []any{}
+	file_shared_payment_v1_plus_message_proto_msgTypes[90].OneofWrappers = []any{}
+	file_shared_payment_v1_plus_message_proto_msgTypes[91].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_payment_v1_plus_message_proto_rawDesc), len(file_shared_payment_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   109,
+			NumMessages:   105,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

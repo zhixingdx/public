@@ -31,6 +31,7 @@ trade:
       - seller/check/retry
       - seller/collection/detail
       - seller/collection/set
+      - seller/collection/submit
       - seller/gate/detail
       - seller/gate/set
       - seller/issue/detail
@@ -396,6 +397,7 @@ payment:
   manage: # 平台排障、核准特约商户和确认解约
     listener: manage
     paths:
+      - merchant/use/review
       - order/inspect
       - partner/approve
       - partner/exit
@@ -408,7 +410,6 @@ payment:
       - finance/refunds/reconcile
       - finance/refunds/review
       - finance/stats
-      - finance/subscriptions
       - merchant/bill/confirm
       - merchant/bill/get
       - merchant/bill/list
@@ -431,9 +432,6 @@ payment:
       - refund/owner/set
       - refunds/mine
       - refunds/request
-      - subscriptions/cancel
-      - subscriptions/mine
-      - subscriptions/renewal
       - trade/differences/list
       - trade/differences/review
       - trade/payments/list
@@ -568,6 +566,7 @@ ai:
       - eval/start
       - eval/detail
       - eval/stop
+      - eval/material/open
       - message/my/feedback
       - message/my/list
       - ontologyAgentBinding/del
@@ -1367,6 +1366,7 @@ project:
       - project/postComment
       - project/prepareRelease
       - project/previewPlan
+      - project/readProgressEffects
       - project/readTenantSetting
       - project/recordHandover
       - project/recordMilestone

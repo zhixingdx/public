@@ -165,6 +165,11 @@ message BindingPreview {
   int64 validUntil = 4;
   string reason = 5;
   bool allowed = 6;
+  bool proofRequired = 7; // 当前办理需要在线核验组织证明
+  bool proofVerified = 8; // 已通过本次在线核验，不代表已办理
+  int64 proofRevision = 9; // 确认成功后拟追加的回执修订
+  string policyRev = 10;
+  int64 acceptedUntil = 11; // 该版本最近已办理回执的最早截止
 }
 message BusinessEligibility {
   string agentVersionID = 1;

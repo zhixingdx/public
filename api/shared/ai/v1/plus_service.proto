@@ -94,6 +94,13 @@ service SharedAiManagePlus {
       body: "*"
     };
   }
+  // 打开本人获派的合成盲评材料
+  rpc OpenReviewMaterial(OpenReviewMaterialRequest) returns (ReviewMaterialView) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/eval/material/open"
+      body: "*"
+    };
+  }
   // 预览本人有权执行的合成评测与最坏消耗。
   rpc PrepareEvalBatch(EvalSpec) returns (EvalPlan) {
     option (google.api.http) = {
@@ -292,6 +299,8 @@ service SharedAiManagePlus {
   rpc RunBoundAgent(BoundTurn) returns (BoundAnswer);
   // 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
   rpc LookupRunByCommand(LookupRunByCommandRequest) returns (BoundRunEvidence);
+  // 仅项目服务通过双向认证专口按受理命令批量核对项目进展费用。无 HTTP，不授予执行或个人详情权限。
+  rpc BatchProjectCharges(ProjectChargesRequest) returns (ProjectChargesReply);
   // 内网受信服务按租户与主体签发受限 AI 运行令牌
   rpc IssueAccessToken(IssueAccessTokenRequest) returns (AccessTokenReply);
   // [免权限] 修改本人会话名称

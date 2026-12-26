@@ -1171,7 +1171,7 @@ message CollectionSellerRequest {
   string sellerPartyID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[A-Za-z0-9_-]*$"}];
 }
 
-// 只返回核准结论和修订。按销方查询省略绑定和店铺字段，店铺无当前绑定时仅返回 shopEnabled。
+// 按销方查询省略绑定和店铺字段，店铺无当前绑定时仅返回 shopEnabled。
 message CollectionSellerReply {
   string sellerPartyID = 1;
   string sellerName = 2;
@@ -1183,6 +1183,9 @@ message CollectionSellerReply {
   bool sellerEnabled = 7;
   // 店铺已启用且未临时打烊，独立于销方核准状态。
   bool shopEnabled = 8;
+  // 仅按销方核实有效资格时提供凭证引用和此次目录查询的数据库时间（Unix 秒）。
+  string evidenceID = 9;
+  int64 verifiedAt = 10;
 }
 
 // 一个卖方店点的实物供货核验。行号唯一，同一销售规格可出现在多行。

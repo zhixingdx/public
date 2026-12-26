@@ -10,6 +10,45 @@ option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
 option java_multiple_files = true;
 option java_package = "api.base.eval";
 
+message AttestationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message AttestationMultiReply {
+  repeated AttestationDetailReply data = 1;
+}
+
+message AttestationListReply {
+  // 数据
+  repeated AttestationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAttestationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAttestationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
 message EvaluatorDetailReply {
   // ID
   string id = 1;
@@ -799,6 +838,47 @@ message OneReportRequest {
 }
 
 message MultiReportRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message ReviewDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message ReviewMultiReply {
+  repeated ReviewDetailReply data = 1;
+}
+
+message ReviewListReply {
+  // 数据
+  repeated ReviewDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneReviewRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiReviewRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }

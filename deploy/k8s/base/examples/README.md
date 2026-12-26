@@ -8,7 +8,7 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|base-eval|shared-ai-eval|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-promotion|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
+  $2 ~ /^(base-static-usage|base-subscription-overview|base-subscription-budgets|shared-ai-models|shared-ai-agents|shared-ai-runs|base-eval|base-eval-review|shared-ai-eval|project-settings|personal-catalog|personal-subscription|shared-catalog|shared-catalog-scope|shared-inventory-items|shared-inventory|shared-promotion|shared-fulfillment|shared-trade|trade-finance|payment-partner)$/ &&
   $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
@@ -29,7 +29,8 @@ awk -F"'" '
 | 模型管理 `shared-ai-models` | 读取余额需 `MyCreditBalance`，翻译测试单独授予 `TranslateText`。按职责授予模型配置、凭据轮换、归档、恢复、发布、试用或平台资源消费明细。 |
 | 智能体管理 `shared-ai-agents` | 查询和维护业务授权分别为 `ListAgentGrants`、`UpsertAgentGrant`。隔离试验要求单独授予 `shared-ai-agents-manage-DebugAgent`。业务绑定的查询、历史、候选、预检、存稿、发布、启停和单版资格均按方法分别授权。 |
 | 项目管理 `project-settings` | 使用 `ListAssistantBindings` 查询本单位当前操作的候选绑定和可固定的发布版，另授 `ReadTenantSetting` 读取设置、`UpdateTenantSetting` 修改配置。个人办理仍按当前项目资格核验。 |
-| 评测资产 `base-eval` | 单独授权 `ListAssets`、`GetAsset`、`ListSamples` 查询与 `SaveDraft`、`WriteSample` 编写。发布、激活、启用、停用与查阅标注分别为 `PublishAsset`、`ActivateAsset`、`EnableAsset`、`DisableAsset`、`ReadExpectation`。查看本人报告另授 `ReadReport`。 |
+| 我的评阅 `base-eval-review` | 需同时部署 `base-eval` 和 `shared-ai`。独立评阅员工仅获 `ClaimReview`、`OpenReviewMaterial`、`SubmitReview`、`WithdrawReview` 和 `DecideReview`，并登记到单位及渠道的评阅名单。不可兼授实验、标注、调试、报告和审计读取权限。 |
+| 评测资产 `base-eval` | 单独授权 `ListAssets`、`GetAsset`、`ListSamples` 查询与 `SaveDraft`、`WriteSample` 编写。发布、激活、启用、停用与查阅标注分别为 `PublishAsset`、`ActivateAsset`、`EnableAsset`、`DisableAsset`、`ReadExpectation`。查看本人报告另授 `ReadReport`。组织证明需独立授权 `GetAttestation`、`NominateAttestation`、`RevokeAttestation`。消费单位只核验指定证明。 |
 | 评测实验 `shared-ai-eval` | 需同时部署 `base-eval` 与 `shared-ai`。授权 `ListPublished` 选版，`PrepareEvalBatch` 和 `DetailAgent` 预览。后者单列为 `shared-ai-eval-read-DetailAgent`，只绑定 `/api.shared.ai.SharedAiManage/DetailAgent`，不必授予智能体管理整组读取权限。允许执行时另授 `StartEvalBatch`、`GetEvalBatch`、`StopEvalBatch`。读取本人报告需 `ReadReport`。单独执行无需资产维护或读标注权。另按[评测授权](../../../../backend/shared/ai/docs/evaluation.md)配置目标、合成语料与费用上限。 |
 | 运行诊断 `shared-ai-runs` | 分别授予 `ListRuns`、`GetRun`、`ListSteps`、`GetEvidence`。菜单与智能体维护权独立。员工只能查当前单位治理范围内的摘要，证据每次读取均需来源授权。 |
 | 仅检索 `shared-ai-runs` | 独立分配 `PrepareKnowledgeTrial`、`StartKnowledgeTrial`、`GetKnowledgeTrial`。另需 `DebugAgent`，预览和查看报告需要 `DetailAgent`，取消需要 `CancelRun`。按[有限员工批次](../../../../backend/shared/ai/docs/knowledge-trials.md)和知识侧登记共同放行。 |
@@ -52,7 +53,7 @@ awk -F"'" '
 | 收款管理 `payment-partner` | 查看商户与进度用 `ListMyPartners`。微信进件另授 `RefreshPartnerApplication`、`UploadPartnerImage`、`SubmitPartnerApplication`。支付宝授权另授 `StartAlipayAuthorization`、`RefreshAlipayAuthorization`。申请解约用 `RequestPartnerExit`。查看和调整商户单人退款限额分别授予 `GetRefundLimit`、`SetRefundLimit`。商户总账授权管理员另需 `GetMerchantGrant`、`SetMerchantGrant` |
 | 单位采购 `personal-purchases` | `GetDeliveryBatches`、`AcceptServiceBatch`、`DecideExtension` 分别授权续查交付批次、整批查收和延期决定。在「我的订单」查看本人下单不含这些单位动作。 |
 | 人工服务 `shared-trade` | `SetServicePolicy` 配置本店接单和服务期限。按原销方范围授予 `AcceptOrder`、`RejectOrder`、`ProposeExtension`、`GetSalesBatches` 办理接单、拒单、延期申请及交付批次查询。开工和举证只在「履约工单」办理。 |
-| 销售订单 `shared-trade` | 启停交易用 `GetShopGate`、`SetShopGate`。按支付方式查看与绑定店铺商户用 `GetShopCollection`、`SetShopCollection`。订单与售后查询用 `ListSalesOrders`、`GetSalesOrder`、`ListAfterSales`、`GetSalesAfterSale`。订阅客服试算和代录用 `PreviewSalesSubscriptionRefund`、`RecordSubscriptionRefund`，复核与特批分别用 `ReviewSubscriptionRefund`、`ApproveSubscriptionException` |
+| 销售订单 `shared-trade` | 启停交易用 `GetShopGate`、`SetShopGate`。申请授权用 `SubmitMerchantUse`，按支付方式查看与绑定店铺商户用 `GetShopCollection`、`SetShopCollection`。订单与售后查询用 `ListSalesOrders`、`GetSalesOrder`、`ListAfterSales`、`GetSalesAfterSale`。订阅客服试算和代录用 `PreviewSalesSubscriptionRefund`、`RecordSubscriptionRefund`，复核与特批分别用 `ReviewSubscriptionRefund`、`ApproveSubscriptionException` |
 | 交易财务 `trade-finance` | 收退款查询用 `ListTradePayments`、`ListTradeRefunds`，退款审核用 `ReviewTradeRefund`。商户另付按原绑定期查看，独立授予 `ListExternalPayoutReviews`、`GetExternalPayoutDetail` 和 `PreviewPayoutEvidence`。上传及登记另授 `PreparePayoutEvidence`、`SubmitPayoutEvidence`，独立复核授 `ReviewPayoutEvidence`。渠道账单另核原商户权限。授予 `billRead` 后可按需分配 `ListChannelBills` 和 `GetChannelBill`，导入另授 `billImport` 和 `PrepareChannelBillUpload`、`PrecheckChannelBill`、`ConfirmChannelBill`。财务中心查看、导出单独赋予 `financeRead`、`financeExport`。账单差异用 `ListTradeDifferences`、`ReviewTradeDifference`。退款店主的查看和指定按原销售方绑定期另授 `GetShopRefundOwner`、`SetShopRefundOwner`。独立复核账号须与经办、复核、特批账号分离，店主例外仍须指定、业务证据及额度校验 |
 
 IAM 授予菜单与操作后，还需按[商品目录](../../../../backend/shared/catalog/README.md)逐店授权销方绑定（`sellerBinding`）、启停（`catalog`）、选品（`selection`）、价格（`price`）、上架（`listing`）、陈列（`display`）、网点关联（`location`）、普通销售（`trade`）、收款绑定（`collection`）、业务复核（`review`）及本店财务动作。换绑前的旧单按[原绑定期](../../../../backend/shared/catalog/README.md#换绑后的原单权限)另授。交易和支付分别通过内网 mTLS 调用目录的 `ListTradeShopGrants` 和 `CheckShopFinance`，两者都不分配给员工。商户总账由「收款管理」按商户与员工独立授权。

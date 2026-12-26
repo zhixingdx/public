@@ -10,7 +10,7 @@ import yaml
 CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
-MODEL = ("base-eval", "shared-ai-eval", "base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
+MODEL = ("base-eval-review", "base-eval", "shared-ai-eval", "base-subscription-budgets", "shared-ai-runs", "shared-ai-models", "shared-ai-agents", "project-settings")
 PURCHASE = ("personal-catalog", "personal-subscription", "shared-catalog", "shared-catalog-scope", "shared-inventory-items", "shared-inventory", "shared-promotion", "shared-fulfillment", "shared-trade", "trade-finance", "payment-partner")
 
 
@@ -58,7 +58,7 @@ class StaffMenusTest(unittest.TestCase):
         self.assertEqual(list(tenant), ["scoped"])
         for name, listener, methods, expected in [
             ("plus_service", "manage", platform["manage"], 7),
-            ("plus_portal_service", "portal", tenant["scoped"], 12),
+            ("plus_portal_service", "portal", tenant["scoped"], 19),
         ]:
             proto = (ROOT / f"backend/api/base/eval/v1/{name}.proto").read_text()
             bound = dict(re.findall(
@@ -77,7 +77,7 @@ class StaffMenusTest(unittest.TestCase):
                 self.assertCountEqual(urls, methods["POST"])
                 continue
             self.assertCountEqual(staff["base-eval-post"]["paths"], methods["POST"])
-            operations = re.findall(r"\('base-eval', '\w+', '/api.base.eval.BaseEvalPortalPlus/(\w+)'", sql)
+            operations = re.findall(r"\('base-eval(?:-review)?', '\w+', '/api.base.eval.BaseEvalPortalPlus/(\w+)'", sql)
             self.assertCountEqual(bound, operations)
             for file in ("site.local.conf", "nginx.conf.template"):
                 proxy = (docker / "tenant-web" / file).read_text()
@@ -97,7 +97,7 @@ class StaffMenusTest(unittest.TestCase):
         self.assertCountEqual([row[0] for row in detail], ["shared-ai-agents", "shared-ai-eval"])
         self.assertEqual(len({row[1] for row in detail}), 1)
         shared = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())["ai"]
-        expected = ["eval/prepare", "eval/start", "eval/detail", "eval/stop"]
+        expected = ["eval/prepare", "eval/start", "eval/detail", "eval/stop", "eval/material/open"]
         for routes in (shared["manage"], staff["shared-ai-post"]):
             self.assertCountEqual([path for path in routes["paths"] if path.startswith("eval/")], expected)
         self.assertFalse(any(path.startswith("eval/") for path in shared["portal"]["paths"]))
@@ -132,12 +132,13 @@ class StaffMenusTest(unittest.TestCase):
         self.assertIn("'project-settings'", next(line for line in sql.splitlines() if 'policy VARCHAR' in line))
         grants = re.findall(
             r"\('([^']+)', '([^']*)', '/api\.shared\.project\.SharedProjectManagePlus/"
-            r"(ListAssistantBindings|ReadTenantSetting|UpdateTenantSetting)'", sql)
+            r"(ListAssistantBindings|ReadProgressEffects|ReadTenantSetting|UpdateTenantSetting)'", sql)
         self.assertCountEqual(grants, [('project-settings', 'read', 'ListAssistantBindings'),
+                                       ('project-settings', 'read', 'ReadProgressEffects'),
                                        ('project-settings', 'read', 'ReadTenantSetting'),
                                        ('project-settings', 'write', 'UpdateTenantSetting')])
         routes = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())["project"]
-        private = {"project/listAssistantBindings", "project/readTenantSetting", "project/updateTenantSetting",
+        private = {"project/listAssistantBindings", "project/readProgressEffects", "project/readTenantSetting", "project/updateTenantSetting",
                    "project/draftProgress"}
         public = {"project/previewPlan", "project/askProject", "project/recordProgress"}
         self.assertTrue(private | public <= set(routes["manage"]["paths"]))

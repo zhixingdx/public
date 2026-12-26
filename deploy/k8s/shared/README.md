@@ -145,7 +145,7 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 
 Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 按员工操作授权。图片上传 `UploadCredential` 复用普通或订阅草稿权限，不另授予。
 
-启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易或同一 release 开启库存、履约、购物车之一时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询，`shared-payment` 专用收款销方查询和店铺财务权限核验。内网方法禁止通过公网网关转发。
+启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易或同一 release 开启库存、履约、购物车之一时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询、收款销方查询，`shared-payment` 专用店铺财务权限核验。内网方法禁止通过公网网关转发。
 
 ## 营销部署
 
@@ -204,10 +204,10 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 
 | 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 同一命名空间、同一 release 的内网工作负载 |
 | --- | --- | --- |
-| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权，`shared-payment` 经 10116 核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主。`shared-fulfillment` 核验员工履约经营范围，`shared-cart` 仅核验本次选品 |
+| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权、核验销方与店铺绑定，`shared-payment` 经 10116 核验店铺财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主。`shared-fulfillment` 核验员工履约经营范围，`shared-cart` 仅核验本次选品 |
 | shared-cart | 11120、12120 | `shared-trade` 经 10120 调用 `ResolveSelection`、`HoldSelection`、`GetSelectionHold`、`ConsumeSelection`、`ReleaseSelection` |
 | shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作、登记退回或查证流水 |
-| shared-payment | 11111、12111 | `shared-trade` 经 10111 查验收款方式、绑定商户和支付 |
+| shared-payment | 11111、12111 | `shared-trade` 经 10111 提交与核验商户用途授权、发起与查证付款 |
 | shared-trade | 11117、12117 | 启用售后后，同 release 的 `shared-aftersale` 经 10117 核验原单、办理分项处置和查询回执 |
 | shared-aftersale | 11122、12122 | 10122 仅探测 |
 | shared-finance | 11124 | 10124 仅探测。财务经 10116、10111 核实权限，经 10117、10111、10118、10123 读取所授权的经营事实 |

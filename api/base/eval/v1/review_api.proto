@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package api.base.eval;
+
+option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
+option java_multiple_files = true;
+option java_package = "api.base.eval";
+
+import "base/eval/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+
+// 不指定任务时优先重开本人已领席位。代号仅在本人授权范围内有效。
+message ReviewClaimRequest {
+  string task = 1 [(buf.validate.field).string.max_bytes = 64];
+}
+// 无可领任务时返回空对象。票据仅供本人向 shared-ai 申请一次匿名材料。
+message ReviewTask {
+  string task = 1;
+  int64 revision = 2;
+  string ticket = 3;
+  int64 leaseUntil = 4;
+  ReviewRubric rubric = 5;
+  // 仅仲裁人独立交卷后显示两份匿名分歧。裁决仍须提交完整结论。
+  repeated ReviewMarks opinions = 6;
+  // 仅仲裁员本人在独立提交后可见，不允许修改已提交的判断。
+  ReviewMarks own = 7;
+}
+message ReviewSubmission {
+  string task = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  int64 revision = 2 [(buf.validate.field).int64.gt = 0];
+  ReviewMarks marks = 3 [(buf.validate.field).required = true];
+  // 独立交卷留空。裁决时明确采用原判断、依据资料纠正或仍有疑点。
+  string reason = 4 [(buf.validate.field).string = {in:["","confirm","correct","unresolved"]}];
+}
+message ReviewWithdrawal {
+  string task = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  int64 revision = 2 [(buf.validate.field).int64.gt = 0];
+  string reason = 3 [(buf.validate.field).string = {in:["recused","unblinded"]}];
+}
+
+// 仅允许受托服务以本次阅卷员工身份申请核销。
+message ReviewTicketRequest {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  string ticket = 2 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+}
+// 仅在受托服务内使用，不得透传给浏览器。
+message ReviewGrant {
+  string experimentID = 1;
+  string itemID = 2;
+  string runID = 3;
+  string materialDigest = 4;
+  int64 expiresAt = 5;
+}
+message ReviewMaterialKey {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string runID = 3 [(buf.validate.field).string.max_bytes = 96];
+  string materialDigest = 4 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+}
+// 仅以原实验归属员工身份核实是否已可清退，未知绑定不视作已关闭。
+message ReviewMaterialsRequest {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  repeated ReviewMaterialKey data = 2 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+message ReviewMaterialsReply {
+  repeated string closedItemIDs = 1;
+}

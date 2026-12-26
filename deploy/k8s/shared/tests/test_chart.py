@@ -455,7 +455,7 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 59),
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 60),
                                                  ("portal", "_portal", "member.test", 12117, 16)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
@@ -749,7 +749,7 @@ class SharedChartTest(unittest.TestCase):
                 gateway = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
                 pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
                 self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
-                for action in ("readTenantSetting", "updateTenantSetting", "listGovernance", "appointReplacement"):
+                for action in ("readTenantSetting", "readProgressEffects", "updateTenantSetting", "listGovernance", "appointReplacement"):
                     self.assertIsNone(re.fullmatch(pattern, prefix + action))
         manage = (api / "plus_service.proto").read_text()
         protected = {rpc for note, rpc in re.findall(r"// (.+)\n\s+rpc (\w+)\(", manage) if "[免权限]" not in note}

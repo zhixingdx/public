@@ -7,7 +7,6 @@ option java_multiple_files = true;
 option java_package = "api.shared.trade";
 
 import "google/api/annotations.proto";
-import "shared/payment/v1/plus_message.proto";
 import "shared/trade/v1/plus_message.proto";
 
 service SharedTradeManagePlus {
@@ -109,12 +108,16 @@ service SharedTradeManagePlus {
     option (google.api.http) = {post: "/api/shared/trade/manage/buyer/service/extension" body: "*"};
   }
   // 按支付方式查看本店收款绑定与可用商户
-  rpc GetShopCollection(GetShopCollectionRequest) returns (.api.shared.payment.ShopCollectionView) {
+  rpc GetShopCollection(GetShopCollectionRequest) returns (ShopCollectionView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/collection/detail" body: "*"};
   }
   // 按支付方式绑定本店商户或启停收款
-  rpc SetShopCollection(SetShopCollectionRequest) returns (.api.shared.payment.ShopCollectionView) {
+  rpc SetShopCollection(SetShopCollectionRequest) returns (ShopCollectionView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/collection/set" body: "*"};
+  }
+  // 按本店当前销方向支付申请商户用途授权
+  rpc SubmitMerchantUse(SubmitMerchantUseRequest) returns (ShopCollectionView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/collection/submit" body: "*"};
   }
   // 查看店铺交易开关
   rpc GetShopGate(GetShopGateRequest) returns (ShopGateView) {

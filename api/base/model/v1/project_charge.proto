@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package api.base.model;
+
+option go_package = "github.com/zhixingdx/public/api/base/model/v1;model";
+option java_multiple_files = true;
+option java_package = "api.base.model";
+
+import "base/model/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+
+// 仅从 shared-ai 的正式进展运行和冻结模型步骤构造。调用号、操作号、步骤和原身份都必须匹配。
+message ProjectChargeRef {
+  CallKey key = 1 [(buf.validate.field).required = true];
+  string source = 2 [(buf.validate.field).string = {in:["PLATFORM","TENANT"]}];
+  string deploymentVersionID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string planDigest = 4 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string chargeMode = 5 [(buf.validate.field).string = {in:["CREDITS","PILOT","NOT_APPLICABLE"]}];
+  int64 capMicros = 6 [(buf.validate.field).int64.gte = 0];
+}
+message ProjectChargesRequest {
+  repeated ProjectChargeRef data = 1 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+message ProjectChargesReply {
+  repeated ProjectCharge data = 1;
+}
+
+// 按请求顺序返回。未知仅回传入调用号和 UNKNOWN。金额单位均为微点，不返回用量、供应商信息或原单正文。
+message ProjectCharge {
+  string callID = 1;
+  string source = 2;
+  // COMMITTED、PENDING、RELEASED、REJECTED、PLATFORM_COVERED、ZERO、EXTERNAL、UNKNOWN。
+  string state = 3;
+  optional int64 chargedMicros = 4;
+  optional int64 reversedMicros = 5;
+  optional int64 pendingMicros = 6;
+  // 终态为 4，每笔有效冲正加 1。冲正未核清时保留实扣，修订为 0。
+  int64 revision = 7;
+  int64 observedAt = 8;
+}

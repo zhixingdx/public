@@ -18,41 +18,62 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseEvalPortalPlusActivateAsset = "/api.base.eval.BaseEvalPortalPlus/ActivateAsset"
+const OperationBaseEvalPortalPlusClaimReview = "/api.base.eval.BaseEvalPortalPlus/ClaimReview"
+const OperationBaseEvalPortalPlusDecideReview = "/api.base.eval.BaseEvalPortalPlus/DecideReview"
 const OperationBaseEvalPortalPlusDisableAsset = "/api.base.eval.BaseEvalPortalPlus/DisableAsset"
 const OperationBaseEvalPortalPlusEnableAsset = "/api.base.eval.BaseEvalPortalPlus/EnableAsset"
 const OperationBaseEvalPortalPlusGetAsset = "/api.base.eval.BaseEvalPortalPlus/GetAsset"
+const OperationBaseEvalPortalPlusGetAttestation = "/api.base.eval.BaseEvalPortalPlus/GetAttestation"
 const OperationBaseEvalPortalPlusListAssets = "/api.base.eval.BaseEvalPortalPlus/ListAssets"
 const OperationBaseEvalPortalPlusListPublished = "/api.base.eval.BaseEvalPortalPlus/ListPublished"
 const OperationBaseEvalPortalPlusListSamples = "/api.base.eval.BaseEvalPortalPlus/ListSamples"
+const OperationBaseEvalPortalPlusNominateAttestation = "/api.base.eval.BaseEvalPortalPlus/NominateAttestation"
 const OperationBaseEvalPortalPlusPublishAsset = "/api.base.eval.BaseEvalPortalPlus/PublishAsset"
 const OperationBaseEvalPortalPlusReadExpectation = "/api.base.eval.BaseEvalPortalPlus/ReadExpectation"
 const OperationBaseEvalPortalPlusReadReport = "/api.base.eval.BaseEvalPortalPlus/ReadReport"
+const OperationBaseEvalPortalPlusRevokeAttestation = "/api.base.eval.BaseEvalPortalPlus/RevokeAttestation"
 const OperationBaseEvalPortalPlusSaveDraft = "/api.base.eval.BaseEvalPortalPlus/SaveDraft"
+const OperationBaseEvalPortalPlusSubmitReview = "/api.base.eval.BaseEvalPortalPlus/SubmitReview"
+const OperationBaseEvalPortalPlusWithdrawReview = "/api.base.eval.BaseEvalPortalPlus/WithdrawReview"
 const OperationBaseEvalPortalPlusWriteSample = "/api.base.eval.BaseEvalPortalPlus/WriteSample"
 
 type BaseEvalPortalPlusHTTPServer interface {
 	// ActivateAsset 激活已发布的资产版本。
 	ActivateAsset(context.Context, *AssetCommand) (*AssetView, error)
+	// ClaimReview 领取或重开本人受派的匿名任务，签发短期单次票据。
+	ClaimReview(context.Context, *ReviewClaimRequest) (*ReviewTask, error)
+	// DecideReview 提交独立判断后，裁决初评分歧。
+	DecideReview(context.Context, *ReviewSubmission) (*Receipt, error)
 	// DisableAsset 停用评测资产。
 	DisableAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// EnableAsset 启用评测资产。
 	EnableAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// GetAsset 查看评测资产版本。
 	GetAsset(context.Context, *AssetKey) (*AssetView, error)
+	// GetAttestation 按报告修订和候选重开本人提名的证明。
+	GetAttestation(context.Context, *AttestationKey) (*AttestationView, error)
 	// ListAssets 查询评测资产及发布历史。
 	ListAssets(context.Context, *AssetFilter) (*AssetPage, error)
 	// ListPublished 列出执行时可选的已发布版本。
 	ListPublished(context.Context, *AssetFilter) (*AssetPage, error)
 	// ListSamples 查询本人制题修订。
 	ListSamples(context.Context, *SampleKey) (*SamplePage, error)
+	// NominateAttestation 提名本人当前报告中的一个合格候选。
+	NominateAttestation(context.Context, *AttestationNomination) (*AttestationView, error)
 	// PublishAsset 发布指定资产草稿。
 	PublishAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// ReadExpectation 审计后读取单题判分依据。
 	ReadExpectation(context.Context, *SampleKey) (*GoldSpec, error)
 	// ReadReport 查看本人评测报告。
 	ReadReport(context.Context, *ReportKey) (*EvaluationReport, error)
+	// RevokeAttestation 追加本人提名的证明撤销修订。
+	RevokeAttestation(context.Context, *AttestationRevocation) (*AttestationView, error)
 	// SaveDraft 新建资产或保存草稿。
 	SaveDraft(context.Context, *SaveDraftRequest) (*AssetView, error)
+	// SubmitReview 提交本人独立判断。
+	SubmitReview(context.Context, *ReviewSubmission) (*Receipt, error)
+	// WithdrawReview 本人回避或报告破盲。
+	WithdrawReview(context.Context, *ReviewWithdrawal) (*Receipt, error)
 	// WriteSample 编写合成样本并确认标注。
 	WriteSample(context.Context, *WriteSampleRequest) (*SampleView, error)
 }
@@ -71,6 +92,13 @@ func RegisterBaseEvalPortalPlusHTTPServer(s *http.Server, srv BaseEvalPortalPlus
 	r.Handle("POST", "/api/base/eval/portal/sample/list", _BaseEvalPortalPlus_ListSamples0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/sample/readExpectation", _BaseEvalPortalPlus_ReadExpectation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/experiment/report", _BaseEvalPortalPlus_ReadReport0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/attestation/nominate", _BaseEvalPortalPlus_NominateAttestation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/attestation/get", _BaseEvalPortalPlus_GetAttestation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/attestation/revoke", _BaseEvalPortalPlus_RevokeAttestation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/review/claim", _BaseEvalPortalPlus_ClaimReview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/review/submit", _BaseEvalPortalPlus_SubmitReview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/review/decide", _BaseEvalPortalPlus_DecideReview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/review/withdraw", _BaseEvalPortalPlus_WithdrawReview0_HTTP_Handler(srv))
 }
 
 func _BaseEvalPortalPlus_ListAssets0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -301,29 +329,176 @@ func _BaseEvalPortalPlus_ReadReport0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServ
 	}
 }
 
+func _BaseEvalPortalPlus_NominateAttestation0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AttestationNomination
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusNominateAttestation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.NominateAttestation(ctx, req.(*AttestationNomination))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttestationView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_GetAttestation0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AttestationKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusGetAttestation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAttestation(ctx, req.(*AttestationKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttestationView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_RevokeAttestation0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AttestationRevocation
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusRevokeAttestation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RevokeAttestation(ctx, req.(*AttestationRevocation))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttestationView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_ClaimReview0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewClaimRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusClaimReview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ClaimReview(ctx, req.(*ReviewClaimRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReviewTask)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_SubmitReview0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewSubmission
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusSubmitReview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitReview(ctx, req.(*ReviewSubmission))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*Receipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_DecideReview0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewSubmission
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusDecideReview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DecideReview(ctx, req.(*ReviewSubmission))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*Receipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_WithdrawReview0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewWithdrawal
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusWithdrawReview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.WithdrawReview(ctx, req.(*ReviewWithdrawal))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*Receipt)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseEvalPortalPlusHTTPClient interface {
 	// ActivateAsset 激活已发布的资产版本。
 	ActivateAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
+	// ClaimReview 领取或重开本人受派的匿名任务，签发短期单次票据。
+	ClaimReview(ctx context.Context, req *ReviewClaimRequest, opts ...http.CallOption) (rsp *ReviewTask, err error)
+	// DecideReview 提交独立判断后，裁决初评分歧。
+	DecideReview(ctx context.Context, req *ReviewSubmission, opts ...http.CallOption) (rsp *Receipt, err error)
 	// DisableAsset 停用评测资产。
 	DisableAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// EnableAsset 启用评测资产。
 	EnableAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// GetAsset 查看评测资产版本。
 	GetAsset(ctx context.Context, req *AssetKey, opts ...http.CallOption) (rsp *AssetView, err error)
+	// GetAttestation 按报告修订和候选重开本人提名的证明。
+	GetAttestation(ctx context.Context, req *AttestationKey, opts ...http.CallOption) (rsp *AttestationView, err error)
 	// ListAssets 查询评测资产及发布历史。
 	ListAssets(ctx context.Context, req *AssetFilter, opts ...http.CallOption) (rsp *AssetPage, err error)
 	// ListPublished 列出执行时可选的已发布版本。
 	ListPublished(ctx context.Context, req *AssetFilter, opts ...http.CallOption) (rsp *AssetPage, err error)
 	// ListSamples 查询本人制题修订。
 	ListSamples(ctx context.Context, req *SampleKey, opts ...http.CallOption) (rsp *SamplePage, err error)
+	// NominateAttestation 提名本人当前报告中的一个合格候选。
+	NominateAttestation(ctx context.Context, req *AttestationNomination, opts ...http.CallOption) (rsp *AttestationView, err error)
 	// PublishAsset 发布指定资产草稿。
 	PublishAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// ReadExpectation 审计后读取单题判分依据。
 	ReadExpectation(ctx context.Context, req *SampleKey, opts ...http.CallOption) (rsp *GoldSpec, err error)
 	// ReadReport 查看本人评测报告。
 	ReadReport(ctx context.Context, req *ReportKey, opts ...http.CallOption) (rsp *EvaluationReport, err error)
+	// RevokeAttestation 追加本人提名的证明撤销修订。
+	RevokeAttestation(ctx context.Context, req *AttestationRevocation, opts ...http.CallOption) (rsp *AttestationView, err error)
 	// SaveDraft 新建资产或保存草稿。
 	SaveDraft(ctx context.Context, req *SaveDraftRequest, opts ...http.CallOption) (rsp *AssetView, err error)
+	// SubmitReview 提交本人独立判断。
+	SubmitReview(ctx context.Context, req *ReviewSubmission, opts ...http.CallOption) (rsp *Receipt, err error)
+	// WithdrawReview 本人回避或报告破盲。
+	WithdrawReview(ctx context.Context, req *ReviewWithdrawal, opts ...http.CallOption) (rsp *Receipt, err error)
 	// WriteSample 编写合成样本并确认标注。
 	WriteSample(ctx context.Context, req *WriteSampleRequest, opts ...http.CallOption) (rsp *SampleView, err error)
 }
@@ -345,6 +520,42 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) ActivateAsset(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalPortalPlusActivateAsset),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ClaimReview 领取或重开本人受派的匿名任务，签发短期单次票据。
+func (c *BaseEvalPortalPlusHTTPClientImpl) ClaimReview(ctx context.Context, in *ReviewClaimRequest, opts ...http.CallOption) (*ReviewTask, error) {
+	var out ReviewTask
+	pattern := "/api/base/eval/portal/review/claim"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusClaimReview),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DecideReview 提交独立判断后，裁决初评分歧。
+func (c *BaseEvalPortalPlusHTTPClientImpl) DecideReview(ctx context.Context, in *ReviewSubmission, opts ...http.CallOption) (*Receipt, error) {
+	var out Receipt
+	pattern := "/api/base/eval/portal/review/decide"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusDecideReview),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -408,6 +619,24 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) GetAsset(ctx context.Context, in *Ass
 	return &out, nil
 }
 
+// GetAttestation 按报告修订和候选重开本人提名的证明。
+func (c *BaseEvalPortalPlusHTTPClientImpl) GetAttestation(ctx context.Context, in *AttestationKey, opts ...http.CallOption) (*AttestationView, error) {
+	var out AttestationView
+	pattern := "/api/base/eval/portal/attestation/get"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusGetAttestation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListAssets 查询评测资产及发布历史。
 func (c *BaseEvalPortalPlusHTTPClientImpl) ListAssets(ctx context.Context, in *AssetFilter, opts ...http.CallOption) (*AssetPage, error) {
 	var out AssetPage
@@ -453,6 +682,24 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) ListSamples(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalPortalPlusListSamples),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// NominateAttestation 提名本人当前报告中的一个合格候选。
+func (c *BaseEvalPortalPlusHTTPClientImpl) NominateAttestation(ctx context.Context, in *AttestationNomination, opts ...http.CallOption) (*AttestationView, error) {
+	var out AttestationView
+	pattern := "/api/base/eval/portal/attestation/nominate"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusNominateAttestation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -516,6 +763,24 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) ReadReport(ctx context.Context, in *R
 	return &out, nil
 }
 
+// RevokeAttestation 追加本人提名的证明撤销修订。
+func (c *BaseEvalPortalPlusHTTPClientImpl) RevokeAttestation(ctx context.Context, in *AttestationRevocation, opts ...http.CallOption) (*AttestationView, error) {
+	var out AttestationView
+	pattern := "/api/base/eval/portal/attestation/revoke"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusRevokeAttestation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SaveDraft 新建资产或保存草稿。
 func (c *BaseEvalPortalPlusHTTPClientImpl) SaveDraft(ctx context.Context, in *SaveDraftRequest, opts ...http.CallOption) (*AssetView, error) {
 	var out AssetView
@@ -525,6 +790,42 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) SaveDraft(ctx context.Context, in *Sa
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalPortalPlusSaveDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitReview 提交本人独立判断。
+func (c *BaseEvalPortalPlusHTTPClientImpl) SubmitReview(ctx context.Context, in *ReviewSubmission, opts ...http.CallOption) (*Receipt, error) {
+	var out Receipt
+	pattern := "/api/base/eval/portal/review/submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusSubmitReview),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// WithdrawReview 本人回避或报告破盲。
+func (c *BaseEvalPortalPlusHTTPClientImpl) WithdrawReview(ctx context.Context, in *ReviewWithdrawal, opts ...http.CallOption) (*Receipt, error) {
+	var out Receipt
+	pattern := "/api/base/eval/portal/review/withdraw"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusWithdrawReview),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

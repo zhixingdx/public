@@ -19,27 +19,38 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseEvalPortalPlus_ListAssets_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/ListAssets"
-	BaseEvalPortalPlus_GetAsset_FullMethodName         = "/api.base.eval.BaseEvalPortalPlus/GetAsset"
-	BaseEvalPortalPlus_SaveDraft_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/SaveDraft"
-	BaseEvalPortalPlus_PublishAsset_FullMethodName     = "/api.base.eval.BaseEvalPortalPlus/PublishAsset"
-	BaseEvalPortalPlus_ActivateAsset_FullMethodName    = "/api.base.eval.BaseEvalPortalPlus/ActivateAsset"
-	BaseEvalPortalPlus_EnableAsset_FullMethodName      = "/api.base.eval.BaseEvalPortalPlus/EnableAsset"
-	BaseEvalPortalPlus_DisableAsset_FullMethodName     = "/api.base.eval.BaseEvalPortalPlus/DisableAsset"
-	BaseEvalPortalPlus_ListPublished_FullMethodName    = "/api.base.eval.BaseEvalPortalPlus/ListPublished"
-	BaseEvalPortalPlus_WriteSample_FullMethodName      = "/api.base.eval.BaseEvalPortalPlus/WriteSample"
-	BaseEvalPortalPlus_ListSamples_FullMethodName      = "/api.base.eval.BaseEvalPortalPlus/ListSamples"
-	BaseEvalPortalPlus_ReadExpectation_FullMethodName  = "/api.base.eval.BaseEvalPortalPlus/ReadExpectation"
-	BaseEvalPortalPlus_ReadReport_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/ReadReport"
-	BaseEvalPortalPlus_DescribeSuite_FullMethodName    = "/api.base.eval.BaseEvalPortalPlus/DescribeSuite"
-	BaseEvalPortalPlus_CreateExperiment_FullMethodName = "/api.base.eval.BaseEvalPortalPlus/CreateExperiment"
-	BaseEvalPortalPlus_FindExperiment_FullMethodName   = "/api.base.eval.BaseEvalPortalPlus/FindExperiment"
-	BaseEvalPortalPlus_ClaimItem_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/ClaimItem"
-	BaseEvalPortalPlus_CheckItem_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/CheckItem"
-	BaseEvalPortalPlus_SubmitEvidence_FullMethodName   = "/api.base.eval.BaseEvalPortalPlus/SubmitEvidence"
-	BaseEvalPortalPlus_ReconcileItem_FullMethodName    = "/api.base.eval.BaseEvalPortalPlus/ReconcileItem"
-	BaseEvalPortalPlus_StopExperiment_FullMethodName   = "/api.base.eval.BaseEvalPortalPlus/StopExperiment"
-	BaseEvalPortalPlus_GetReport_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/GetReport"
+	BaseEvalPortalPlus_ListAssets_FullMethodName           = "/api.base.eval.BaseEvalPortalPlus/ListAssets"
+	BaseEvalPortalPlus_GetAsset_FullMethodName             = "/api.base.eval.BaseEvalPortalPlus/GetAsset"
+	BaseEvalPortalPlus_SaveDraft_FullMethodName            = "/api.base.eval.BaseEvalPortalPlus/SaveDraft"
+	BaseEvalPortalPlus_PublishAsset_FullMethodName         = "/api.base.eval.BaseEvalPortalPlus/PublishAsset"
+	BaseEvalPortalPlus_ActivateAsset_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/ActivateAsset"
+	BaseEvalPortalPlus_EnableAsset_FullMethodName          = "/api.base.eval.BaseEvalPortalPlus/EnableAsset"
+	BaseEvalPortalPlus_DisableAsset_FullMethodName         = "/api.base.eval.BaseEvalPortalPlus/DisableAsset"
+	BaseEvalPortalPlus_ListPublished_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/ListPublished"
+	BaseEvalPortalPlus_WriteSample_FullMethodName          = "/api.base.eval.BaseEvalPortalPlus/WriteSample"
+	BaseEvalPortalPlus_ListSamples_FullMethodName          = "/api.base.eval.BaseEvalPortalPlus/ListSamples"
+	BaseEvalPortalPlus_ReadExpectation_FullMethodName      = "/api.base.eval.BaseEvalPortalPlus/ReadExpectation"
+	BaseEvalPortalPlus_ReadReport_FullMethodName           = "/api.base.eval.BaseEvalPortalPlus/ReadReport"
+	BaseEvalPortalPlus_NominateAttestation_FullMethodName  = "/api.base.eval.BaseEvalPortalPlus/NominateAttestation"
+	BaseEvalPortalPlus_GetAttestation_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/GetAttestation"
+	BaseEvalPortalPlus_RevokeAttestation_FullMethodName    = "/api.base.eval.BaseEvalPortalPlus/RevokeAttestation"
+	BaseEvalPortalPlus_VerifyAttestation_FullMethodName    = "/api.base.eval.BaseEvalPortalPlus/VerifyAttestation"
+	BaseEvalPortalPlus_ClaimReview_FullMethodName          = "/api.base.eval.BaseEvalPortalPlus/ClaimReview"
+	BaseEvalPortalPlus_SubmitReview_FullMethodName         = "/api.base.eval.BaseEvalPortalPlus/SubmitReview"
+	BaseEvalPortalPlus_DecideReview_FullMethodName         = "/api.base.eval.BaseEvalPortalPlus/DecideReview"
+	BaseEvalPortalPlus_WithdrawReview_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/WithdrawReview"
+	BaseEvalPortalPlus_PreviewReviewTicket_FullMethodName  = "/api.base.eval.BaseEvalPortalPlus/PreviewReviewTicket"
+	BaseEvalPortalPlus_ConsumeReviewTicket_FullMethodName  = "/api.base.eval.BaseEvalPortalPlus/ConsumeReviewTicket"
+	BaseEvalPortalPlus_CheckReviewMaterials_FullMethodName = "/api.base.eval.BaseEvalPortalPlus/CheckReviewMaterials"
+	BaseEvalPortalPlus_DescribeSuite_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/DescribeSuite"
+	BaseEvalPortalPlus_CreateExperiment_FullMethodName     = "/api.base.eval.BaseEvalPortalPlus/CreateExperiment"
+	BaseEvalPortalPlus_FindExperiment_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/FindExperiment"
+	BaseEvalPortalPlus_ClaimItem_FullMethodName            = "/api.base.eval.BaseEvalPortalPlus/ClaimItem"
+	BaseEvalPortalPlus_CheckItem_FullMethodName            = "/api.base.eval.BaseEvalPortalPlus/CheckItem"
+	BaseEvalPortalPlus_SubmitEvidence_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/SubmitEvidence"
+	BaseEvalPortalPlus_ReconcileItem_FullMethodName        = "/api.base.eval.BaseEvalPortalPlus/ReconcileItem"
+	BaseEvalPortalPlus_StopExperiment_FullMethodName       = "/api.base.eval.BaseEvalPortalPlus/StopExperiment"
+	BaseEvalPortalPlus_GetReport_FullMethodName            = "/api.base.eval.BaseEvalPortalPlus/GetReport"
 )
 
 // BaseEvalPortalPlusClient is the client API for BaseEvalPortalPlus service.
@@ -70,6 +81,28 @@ type BaseEvalPortalPlusClient interface {
 	ReadExpectation(ctx context.Context, in *SampleKey, opts ...grpc.CallOption) (*GoldSpec, error)
 	// 查看本人评测报告。
 	ReadReport(ctx context.Context, in *ReportKey, opts ...grpc.CallOption) (*EvaluationReport, error)
+	// 提名本人当前报告中的一个合格候选。
+	NominateAttestation(ctx context.Context, in *AttestationNomination, opts ...grpc.CallOption) (*AttestationView, error)
+	// 按报告修订和候选重开本人提名的证明。
+	GetAttestation(ctx context.Context, in *AttestationKey, opts ...grpc.CallOption) (*AttestationView, error)
+	// 追加本人提名的证明撤销修订。
+	RevokeAttestation(ctx context.Context, in *AttestationRevocation, opts ...grpc.CallOption) (*AttestationView, error)
+	// 按单一用途和目标核真。仅允许经双向认证的 shared-ai 按受托办理员工调用。
+	VerifyAttestation(ctx context.Context, in *AttestationCheck, opts ...grpc.CallOption) (*AttestationResult, error)
+	// 领取或重开本人受派的匿名任务，签发短期单次票据。
+	ClaimReview(ctx context.Context, in *ReviewClaimRequest, opts ...grpc.CallOption) (*ReviewTask, error)
+	// 提交本人独立判断。
+	SubmitReview(ctx context.Context, in *ReviewSubmission, opts ...grpc.CallOption) (*Receipt, error)
+	// 提交独立判断后，裁决初评分歧。
+	DecideReview(ctx context.Context, in *ReviewSubmission, opts ...grpc.CallOption) (*Receipt, error)
+	// 本人回避或报告破盲。
+	WithdrawReview(ctx context.Context, in *ReviewWithdrawal, opts ...grpc.CallOption) (*Receipt, error)
+	// 只读核对材料绑定，允许本地解密及审计，不能据此交付。仅允许经双向认证的 shared-ai 按受托评阅员工调用。
+	PreviewReviewTicket(ctx context.Context, in *ReviewTicketRequest, opts ...grpc.CallOption) (*ReviewGrant, error)
+	// 一次性核销材料查看授权。仅允许经双向认证的 shared-ai 按受托评阅员工调用。
+	ConsumeReviewTicket(ctx context.Context, in *ReviewTicketRequest, opts ...grpc.CallOption) (*ReviewGrant, error)
+	// 核实材料清退范围。仅允许经双向认证的 shared-ai 按原实验归属员工调用。
+	CheckReviewMaterials(ctx context.Context, in *ReviewMaterialsRequest, opts ...grpc.CallOption) (*ReviewMaterialsReply, error)
 	// 核对题集、版本和执行要求。仅允许经双向认证的 shared-ai 按受托员工调用。
 	DescribeSuite(ctx context.Context, in *Blueprint, opts ...grpc.CallOption) (*Requirements, error)
 	// 按已确认请求锁定实验计划。仅允许经双向认证的 shared-ai 按受托员工调用。
@@ -218,6 +251,116 @@ func (c *baseEvalPortalPlusClient) ReadReport(ctx context.Context, in *ReportKey
 	return out, nil
 }
 
+func (c *baseEvalPortalPlusClient) NominateAttestation(ctx context.Context, in *AttestationNomination, opts ...grpc.CallOption) (*AttestationView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AttestationView)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_NominateAttestation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) GetAttestation(ctx context.Context, in *AttestationKey, opts ...grpc.CallOption) (*AttestationView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AttestationView)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_GetAttestation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) RevokeAttestation(ctx context.Context, in *AttestationRevocation, opts ...grpc.CallOption) (*AttestationView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AttestationView)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_RevokeAttestation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) VerifyAttestation(ctx context.Context, in *AttestationCheck, opts ...grpc.CallOption) (*AttestationResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AttestationResult)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_VerifyAttestation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) ClaimReview(ctx context.Context, in *ReviewClaimRequest, opts ...grpc.CallOption) (*ReviewTask, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewTask)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_ClaimReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) SubmitReview(ctx context.Context, in *ReviewSubmission, opts ...grpc.CallOption) (*Receipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Receipt)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_SubmitReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) DecideReview(ctx context.Context, in *ReviewSubmission, opts ...grpc.CallOption) (*Receipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Receipt)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_DecideReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) WithdrawReview(ctx context.Context, in *ReviewWithdrawal, opts ...grpc.CallOption) (*Receipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Receipt)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_WithdrawReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) PreviewReviewTicket(ctx context.Context, in *ReviewTicketRequest, opts ...grpc.CallOption) (*ReviewGrant, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewGrant)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_PreviewReviewTicket_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) ConsumeReviewTicket(ctx context.Context, in *ReviewTicketRequest, opts ...grpc.CallOption) (*ReviewGrant, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewGrant)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_ConsumeReviewTicket_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalPortalPlusClient) CheckReviewMaterials(ctx context.Context, in *ReviewMaterialsRequest, opts ...grpc.CallOption) (*ReviewMaterialsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewMaterialsReply)
+	err := c.cc.Invoke(ctx, BaseEvalPortalPlus_CheckReviewMaterials_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseEvalPortalPlusClient) DescribeSuite(ctx context.Context, in *Blueprint, opts ...grpc.CallOption) (*Requirements, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Requirements)
@@ -336,6 +479,28 @@ type BaseEvalPortalPlusServer interface {
 	ReadExpectation(context.Context, *SampleKey) (*GoldSpec, error)
 	// 查看本人评测报告。
 	ReadReport(context.Context, *ReportKey) (*EvaluationReport, error)
+	// 提名本人当前报告中的一个合格候选。
+	NominateAttestation(context.Context, *AttestationNomination) (*AttestationView, error)
+	// 按报告修订和候选重开本人提名的证明。
+	GetAttestation(context.Context, *AttestationKey) (*AttestationView, error)
+	// 追加本人提名的证明撤销修订。
+	RevokeAttestation(context.Context, *AttestationRevocation) (*AttestationView, error)
+	// 按单一用途和目标核真。仅允许经双向认证的 shared-ai 按受托办理员工调用。
+	VerifyAttestation(context.Context, *AttestationCheck) (*AttestationResult, error)
+	// 领取或重开本人受派的匿名任务，签发短期单次票据。
+	ClaimReview(context.Context, *ReviewClaimRequest) (*ReviewTask, error)
+	// 提交本人独立判断。
+	SubmitReview(context.Context, *ReviewSubmission) (*Receipt, error)
+	// 提交独立判断后，裁决初评分歧。
+	DecideReview(context.Context, *ReviewSubmission) (*Receipt, error)
+	// 本人回避或报告破盲。
+	WithdrawReview(context.Context, *ReviewWithdrawal) (*Receipt, error)
+	// 只读核对材料绑定，允许本地解密及审计，不能据此交付。仅允许经双向认证的 shared-ai 按受托评阅员工调用。
+	PreviewReviewTicket(context.Context, *ReviewTicketRequest) (*ReviewGrant, error)
+	// 一次性核销材料查看授权。仅允许经双向认证的 shared-ai 按受托评阅员工调用。
+	ConsumeReviewTicket(context.Context, *ReviewTicketRequest) (*ReviewGrant, error)
+	// 核实材料清退范围。仅允许经双向认证的 shared-ai 按原实验归属员工调用。
+	CheckReviewMaterials(context.Context, *ReviewMaterialsRequest) (*ReviewMaterialsReply, error)
 	// 核对题集、版本和执行要求。仅允许经双向认证的 shared-ai 按受托员工调用。
 	DescribeSuite(context.Context, *Blueprint) (*Requirements, error)
 	// 按已确认请求锁定实验计划。仅允许经双向认证的 shared-ai 按受托员工调用。
@@ -399,6 +564,39 @@ func (UnimplementedBaseEvalPortalPlusServer) ReadExpectation(context.Context, *S
 }
 func (UnimplementedBaseEvalPortalPlusServer) ReadReport(context.Context, *ReportKey) (*EvaluationReport, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadReport not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) NominateAttestation(context.Context, *AttestationNomination) (*AttestationView, error) {
+	return nil, status.Error(codes.Unimplemented, "method NominateAttestation not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) GetAttestation(context.Context, *AttestationKey) (*AttestationView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAttestation not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) RevokeAttestation(context.Context, *AttestationRevocation) (*AttestationView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokeAttestation not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) VerifyAttestation(context.Context, *AttestationCheck) (*AttestationResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method VerifyAttestation not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) ClaimReview(context.Context, *ReviewClaimRequest) (*ReviewTask, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClaimReview not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) SubmitReview(context.Context, *ReviewSubmission) (*Receipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitReview not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) DecideReview(context.Context, *ReviewSubmission) (*Receipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method DecideReview not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) WithdrawReview(context.Context, *ReviewWithdrawal) (*Receipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawReview not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) PreviewReviewTicket(context.Context, *ReviewTicketRequest) (*ReviewGrant, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewReviewTicket not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) ConsumeReviewTicket(context.Context, *ReviewTicketRequest) (*ReviewGrant, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConsumeReviewTicket not implemented")
+}
+func (UnimplementedBaseEvalPortalPlusServer) CheckReviewMaterials(context.Context, *ReviewMaterialsRequest) (*ReviewMaterialsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckReviewMaterials not implemented")
 }
 func (UnimplementedBaseEvalPortalPlusServer) DescribeSuite(context.Context, *Blueprint) (*Requirements, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeSuite not implemented")
@@ -664,6 +862,204 @@ func _BaseEvalPortalPlus_ReadReport_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseEvalPortalPlus_NominateAttestation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttestationNomination)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).NominateAttestation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_NominateAttestation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).NominateAttestation(ctx, req.(*AttestationNomination))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_GetAttestation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttestationKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).GetAttestation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_GetAttestation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).GetAttestation(ctx, req.(*AttestationKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_RevokeAttestation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttestationRevocation)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).RevokeAttestation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_RevokeAttestation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).RevokeAttestation(ctx, req.(*AttestationRevocation))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_VerifyAttestation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttestationCheck)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).VerifyAttestation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_VerifyAttestation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).VerifyAttestation(ctx, req.(*AttestationCheck))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_ClaimReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewClaimRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).ClaimReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_ClaimReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).ClaimReview(ctx, req.(*ReviewClaimRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_SubmitReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewSubmission)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).SubmitReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_SubmitReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).SubmitReview(ctx, req.(*ReviewSubmission))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_DecideReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewSubmission)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).DecideReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_DecideReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).DecideReview(ctx, req.(*ReviewSubmission))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_WithdrawReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewWithdrawal)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).WithdrawReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_WithdrawReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).WithdrawReview(ctx, req.(*ReviewWithdrawal))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_PreviewReviewTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewTicketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).PreviewReviewTicket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_PreviewReviewTicket_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).PreviewReviewTicket(ctx, req.(*ReviewTicketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_ConsumeReviewTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewTicketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).ConsumeReviewTicket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_ConsumeReviewTicket_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).ConsumeReviewTicket(ctx, req.(*ReviewTicketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalPortalPlus_CheckReviewMaterials_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewMaterialsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalPortalPlusServer).CheckReviewMaterials(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalPortalPlus_CheckReviewMaterials_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalPortalPlusServer).CheckReviewMaterials(ctx, req.(*ReviewMaterialsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseEvalPortalPlus_DescribeSuite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Blueprint)
 	if err := dec(in); err != nil {
@@ -880,6 +1276,50 @@ var BaseEvalPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReadReport",
 			Handler:    _BaseEvalPortalPlus_ReadReport_Handler,
+		},
+		{
+			MethodName: "NominateAttestation",
+			Handler:    _BaseEvalPortalPlus_NominateAttestation_Handler,
+		},
+		{
+			MethodName: "GetAttestation",
+			Handler:    _BaseEvalPortalPlus_GetAttestation_Handler,
+		},
+		{
+			MethodName: "RevokeAttestation",
+			Handler:    _BaseEvalPortalPlus_RevokeAttestation_Handler,
+		},
+		{
+			MethodName: "VerifyAttestation",
+			Handler:    _BaseEvalPortalPlus_VerifyAttestation_Handler,
+		},
+		{
+			MethodName: "ClaimReview",
+			Handler:    _BaseEvalPortalPlus_ClaimReview_Handler,
+		},
+		{
+			MethodName: "SubmitReview",
+			Handler:    _BaseEvalPortalPlus_SubmitReview_Handler,
+		},
+		{
+			MethodName: "DecideReview",
+			Handler:    _BaseEvalPortalPlus_DecideReview_Handler,
+		},
+		{
+			MethodName: "WithdrawReview",
+			Handler:    _BaseEvalPortalPlus_WithdrawReview_Handler,
+		},
+		{
+			MethodName: "PreviewReviewTicket",
+			Handler:    _BaseEvalPortalPlus_PreviewReviewTicket_Handler,
+		},
+		{
+			MethodName: "ConsumeReviewTicket",
+			Handler:    _BaseEvalPortalPlus_ConsumeReviewTicket_Handler,
+		},
+		{
+			MethodName: "CheckReviewMaterials",
+			Handler:    _BaseEvalPortalPlus_CheckReviewMaterials_Handler,
 		},
 		{
 			MethodName: "DescribeSuite",

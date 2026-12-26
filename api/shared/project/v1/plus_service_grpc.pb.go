@@ -29,6 +29,7 @@ const (
 	SharedProjectManagePlus_CheckClosure_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/CheckClosure"
 	SharedProjectManagePlus_Capabilities_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/Capabilities"
 	SharedProjectManagePlus_ListAssistantBindings_FullMethodName      = "/api.shared.project.SharedProjectManagePlus/ListAssistantBindings"
+	SharedProjectManagePlus_ReadProgressEffects_FullMethodName        = "/api.shared.project.SharedProjectManagePlus/ReadProgressEffects"
 	SharedProjectManagePlus_ReadTenantSetting_FullMethodName          = "/api.shared.project.SharedProjectManagePlus/ReadTenantSetting"
 	SharedProjectManagePlus_UpdateTenantSetting_FullMethodName        = "/api.shared.project.SharedProjectManagePlus/UpdateTenantSetting"
 	SharedProjectManagePlus_AppointReplacement_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/AppointReplacement"
@@ -124,6 +125,8 @@ type SharedProjectManagePlusClient interface {
 	Capabilities(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
 	// 查询本单位和当前渠道可选的项目助手绑定
 	ListAssistantBindings(ctx context.Context, in *ListAssistantBindingsRequest, opts ...grpc.CallOption) (*BindingChoices, error)
+	// 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
+	ReadProgressEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...grpc.CallOption) (*ProgressEffects, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
 	// 更新本单位项目设置
@@ -366,6 +369,16 @@ func (c *sharedProjectManagePlusClient) ListAssistantBindings(ctx context.Contex
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BindingChoices)
 	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ListAssistantBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedProjectManagePlusClient) ReadProgressEffects(ctx context.Context, in *ProgressEffectsRequest, opts ...grpc.CallOption) (*ProgressEffects, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProgressEffects)
+	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ReadProgressEffects_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1086,6 +1099,8 @@ type SharedProjectManagePlusServer interface {
 	Capabilities(context.Context, *ProjectQuery) (*SettingView, error)
 	// 查询本单位和当前渠道可选的项目助手绑定
 	ListAssistantBindings(context.Context, *ListAssistantBindingsRequest) (*BindingChoices, error)
+	// 独立的治理读动作。仅提供员工起草进展的固定日匿名汇总，不返回业务原单或模型明细。
+	ReadProgressEffects(context.Context, *ProgressEffectsRequest) (*ProgressEffects, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error)
 	// 更新本单位项目设置
@@ -1263,6 +1278,9 @@ func (UnimplementedSharedProjectManagePlusServer) Capabilities(context.Context, 
 }
 func (UnimplementedSharedProjectManagePlusServer) ListAssistantBindings(context.Context, *ListAssistantBindingsRequest) (*BindingChoices, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAssistantBindings not implemented")
+}
+func (UnimplementedSharedProjectManagePlusServer) ReadProgressEffects(context.Context, *ProgressEffectsRequest) (*ProgressEffects, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadProgressEffects not implemented")
 }
 func (UnimplementedSharedProjectManagePlusServer) ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadTenantSetting not implemented")
@@ -1669,6 +1687,24 @@ func _SharedProjectManagePlus_ListAssistantBindings_Handler(srv interface{}, ctx
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedProjectManagePlusServer).ListAssistantBindings(ctx, req.(*ListAssistantBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedProjectManagePlus_ReadProgressEffects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProgressEffectsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedProjectManagePlusServer).ReadProgressEffects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedProjectManagePlus_ReadProgressEffects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedProjectManagePlusServer).ReadProgressEffects(ctx, req.(*ProgressEffectsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2961,6 +2997,10 @@ var SharedProjectManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAssistantBindings",
 			Handler:    _SharedProjectManagePlus_ListAssistantBindings_Handler,
+		},
+		{
+			MethodName: "ReadProgressEffects",
+			Handler:    _SharedProjectManagePlus_ReadProgressEffects_Handler,
 		},
 		{
 			MethodName: "ReadTenantSetting",

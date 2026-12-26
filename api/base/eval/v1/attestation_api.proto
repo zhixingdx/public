@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package api.base.eval;
+
+option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
+option java_multiple_files = true;
+option java_package = "api.base.eval";
+
+import "base/eval/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+
+// 仅实验本人按指定报告和候选查询，不支持遍历其他员工的报告。
+message AttestationKey {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 reportRev = 2 [(buf.validate.field).int64.gt = 0];
+  string targetKey = 3 [(buf.validate.field).string.max_bytes = 32];
+}
+// 用途和受众限定本单位、本渠道、员工项目进展，目标及有效期从受托计划与报告导出。
+message AttestationNomination {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 reportRev = 2 [(buf.validate.field).int64.gt = 0];
+  string reportDigest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string targetKey = 4 [(buf.validate.field).string.max_bytes = 32];
+}
+message AttestationRevocation {
+  string ref = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  int64 revision = 2 [(buf.validate.field).int64.gt = 0];
+  string digest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string reason = 4 [(buf.validate.field).string = {in:["withdrawn","risk","invalid"]}];
+}
+// 提名记录状态不能替代核验结论。未提名返回空对象。
+message AttestationView {
+  string ref = 1;
+  int64 revision = 2;
+  string digest = 3;
+  string status = 4;
+  int64 validUntil = 5;
+}
+
+// 仅允许受托办理人按单一引用和已装配的正式业务目标核验。
+message AttestationCheck {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  string ref = 2 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string targetDigest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string baselineDigest = 4 [(buf.validate.field).string.max_bytes = 64];
+  string operation = 5 [(buf.validate.field).string.max_bytes = 96];
+  string audience = 6 [(buf.validate.field).string.max_bytes = 32];
+  string assetTenantID = 7 [(buf.validate.field).string.max_bytes = 63];
+  // 当前绑定仍指向同一目标。首发与切换目标时均不得设置。
+  bool reuse = 8;
+}
+// 不含员工、报告、候选分数、题集或派题明细。核验时间与稳定摘要独立。
+message AttestationResult {
+  bool valid = 1;
+  string digest = 2;
+  int64 revision = 3;
+  int64 validUntil = 4;
+  string policyRev = 5;
+  string reason = 6;
+  int64 checkedAt = 7;
+}

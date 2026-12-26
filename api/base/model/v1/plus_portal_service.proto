@@ -7,6 +7,7 @@ option java_multiple_files = true;
 option java_package = "api.base.model";
 
 import "base/model/v1/plus_message.proto";
+import "base/model/v1/project_charge.proto";
 import "google/api/annotations.proto";
 
 service BaseModelPortalPlus {
@@ -94,6 +95,8 @@ service BaseModelPortalPlus {
   rpc StreamGenerate(GenerateRequest) returns (stream GenerateEvent);
   // 回查执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
   rpc GetCall(CallKey) returns (Receipt);
+  // 按正式项目进展原单复核平台点数和冲正，仅允许双向认证的 shared-ai 调用。
+  rpc ProjectCharges(ProjectChargesRequest) returns (ProjectChargesReply);
   // 申请取消执行，仅允许双向认证的 shared-ai 代表当前消费身份调用。
   rpc CancelCall(CallKey) returns (Receipt);
 }

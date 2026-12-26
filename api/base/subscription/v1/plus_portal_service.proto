@@ -63,6 +63,8 @@ service BaseSubscriptionPortalPlus {
   rpc ReserveCredits(ReserveCreditsRequest) returns (CreditReservation);
   // 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
   rpc GetCreditReservation(GetCreditReservationRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
+  rpc CheckCreditCharges(CreditChargesRequest) returns (CreditChargesReply);
   // 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
   rpc CommitCredits(CommitCreditsRequest) returns (CreditReservation);
   // 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。

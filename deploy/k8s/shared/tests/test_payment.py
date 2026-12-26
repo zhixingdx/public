@@ -155,7 +155,7 @@ class PaymentTest(unittest.TestCase):
         api = CHART.parents[2] / "backend/api/shared/payment/v1"
         paths = [p for file in api.glob("*service.proto") for p in re.findall(r'post\s*:\s*"([^"]+)"', file.read_text())]
         self.assertCountEqual(paths, routes["shared-payment-portal"]["uris"] + routes["shared-payment-manage"]["uris"])
-        self.assertEqual(routes["shared-payment-manage"]["uris"], ["/api/shared/payment/manage/" + path for path in ("order/inspect", "partner/approve", "partner/exit", "partner/list")])
+        self.assertEqual(routes["shared-payment-manage"]["uris"], ["/api/shared/payment/manage/" + path for path in ("merchant/use/review", "order/inspect", "partner/approve", "partner/exit", "partner/list")])
         for role, host, port in (("manage", "platform.test", 11111), ("portal", "tenant.test", 12111), ("callback", "pay.test", 12111)):
             route = routes["shared-payment-" + role]
             self.assertEqual(route["hosts"], [host])

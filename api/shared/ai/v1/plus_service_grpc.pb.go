@@ -34,6 +34,7 @@ const (
 	SharedAiManagePlus_PrepareAgentTrial_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/PrepareAgentTrial"
 	SharedAiManagePlus_StartAgentTrial_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/StartAgentTrial"
 	SharedAiManagePlus_GetAgentTrial_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/GetAgentTrial"
+	SharedAiManagePlus_OpenReviewMaterial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/OpenReviewMaterial"
 	SharedAiManagePlus_PrepareEvalBatch_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
 	SharedAiManagePlus_StartEvalBatch_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/StartEvalBatch"
 	SharedAiManagePlus_GetEvalBatch_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/GetEvalBatch"
@@ -66,6 +67,7 @@ const (
 	SharedAiManagePlus_CheckBoundAgent_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/CheckBoundAgent"
 	SharedAiManagePlus_RunBoundAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RunBoundAgent"
 	SharedAiManagePlus_LookupRunByCommand_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/LookupRunByCommand"
+	SharedAiManagePlus_BatchProjectCharges_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/BatchProjectCharges"
 	SharedAiManagePlus_IssueAccessToken_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/IssueAccessToken"
 	SharedAiManagePlus_RenameMyConversation_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/RenameMyConversation"
 	SharedAiManagePlus_SetMyConversationFavorite_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
@@ -170,6 +172,8 @@ type SharedAiManagePlusClient interface {
 	StartAgentTrial(ctx context.Context, in *StartAgentTrialRequest, opts ...grpc.CallOption) (*AgentTrialRun, error)
 	// 复核本人真实 Agent 运行与对照证据，不恢复回答。
 	GetAgentTrial(ctx context.Context, in *AgentTrialKey, opts ...grpc.CallOption) (*AgentTrialRun, error)
+	// 打开本人获派的合成盲评材料
+	OpenReviewMaterial(ctx context.Context, in *OpenReviewMaterialRequest, opts ...grpc.CallOption) (*ReviewMaterialView, error)
 	// 预览本人有权执行的合成评测与最坏消耗。
 	PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error)
 	// 确认清单后按命令号受理，执行在后台推进。
@@ -240,6 +244,8 @@ type SharedAiManagePlusClient interface {
 	RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error)
 	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
 	LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error)
+	// 仅项目服务通过双向认证专口按受理命令批量核对项目进展费用。无 HTTP，不授予执行或个人详情权限。
+	BatchProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
 	// [免权限] 修改本人会话名称
@@ -518,6 +524,16 @@ func (c *sharedAiManagePlusClient) GetAgentTrial(ctx context.Context, in *AgentT
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AgentTrialRun)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) OpenReviewMaterial(ctx context.Context, in *OpenReviewMaterialRequest, opts ...grpc.CallOption) (*ReviewMaterialView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewMaterialView)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_OpenReviewMaterial_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -838,6 +854,16 @@ func (c *sharedAiManagePlusClient) LookupRunByCommand(ctx context.Context, in *L
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BoundRunEvidence)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_LookupRunByCommand_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) BatchProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectChargesReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_BatchProjectCharges_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1594,6 +1620,8 @@ type SharedAiManagePlusServer interface {
 	StartAgentTrial(context.Context, *StartAgentTrialRequest) (*AgentTrialRun, error)
 	// 复核本人真实 Agent 运行与对照证据，不恢复回答。
 	GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error)
+	// 打开本人获派的合成盲评材料
+	OpenReviewMaterial(context.Context, *OpenReviewMaterialRequest) (*ReviewMaterialView, error)
 	// 预览本人有权执行的合成评测与最坏消耗。
 	PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error)
 	// 确认清单后按命令号受理，执行在后台推进。
@@ -1664,6 +1692,8 @@ type SharedAiManagePlusServer interface {
 	RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error)
 	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
 	LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error)
+	// 仅项目服务通过双向认证专口按受理命令批量核对项目进展费用。无 HTTP，不授予执行或个人详情权限。
+	BatchProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error)
 	// [免权限] 修改本人会话名称
@@ -1857,6 +1887,9 @@ func (UnimplementedSharedAiManagePlusServer) StartAgentTrial(context.Context, *S
 func (UnimplementedSharedAiManagePlusServer) GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAgentTrial not implemented")
 }
+func (UnimplementedSharedAiManagePlusServer) OpenReviewMaterial(context.Context, *OpenReviewMaterialRequest) (*ReviewMaterialView, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpenReviewMaterial not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error) {
 	return nil, status.Error(codes.Unimplemented, "method PrepareEvalBatch not implemented")
 }
@@ -1952,6 +1985,9 @@ func (UnimplementedSharedAiManagePlusServer) RunBoundAgent(context.Context, *Bou
 }
 func (UnimplementedSharedAiManagePlusServer) LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error) {
 	return nil, status.Error(codes.Unimplemented, "method LookupRunByCommand not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) BatchProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchProjectCharges not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method IssueAccessToken not implemented")
@@ -2420,6 +2456,24 @@ func _SharedAiManagePlus_GetAgentTrial_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).GetAgentTrial(ctx, req.(*AgentTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_OpenReviewMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpenReviewMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).OpenReviewMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_OpenReviewMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).OpenReviewMaterial(ctx, req.(*OpenReviewMaterialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2996,6 +3050,24 @@ func _SharedAiManagePlus_LookupRunByCommand_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).LookupRunByCommand(ctx, req.(*LookupRunByCommandRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_BatchProjectCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProjectChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).BatchProjectCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_BatchProjectCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).BatchProjectCharges(ctx, req.(*ProjectChargesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4356,6 +4428,10 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedAiManagePlus_GetAgentTrial_Handler,
 		},
 		{
+			MethodName: "OpenReviewMaterial",
+			Handler:    _SharedAiManagePlus_OpenReviewMaterial_Handler,
+		},
+		{
 			MethodName: "PrepareEvalBatch",
 			Handler:    _SharedAiManagePlus_PrepareEvalBatch_Handler,
 		},
@@ -4482,6 +4558,10 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LookupRunByCommand",
 			Handler:    _SharedAiManagePlus_LookupRunByCommand_Handler,
+		},
+		{
+			MethodName: "BatchProjectCharges",
+			Handler:    _SharedAiManagePlus_BatchProjectCharges_Handler,
 		},
 		{
 			MethodName: "IssueAccessToken",

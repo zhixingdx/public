@@ -309,3 +309,54 @@ message AgentRunOutcome {
   int64 revision = 5;
   int64 observedAt = 6;
 }
+
+// 北京时间完整受理日。首期仅汇总本单位当前渠道的员工项目进展，禁止自选项目或成员。
+message ProgressEffectsRequest {
+  string day = 1 [(buf.validate.field).string = {pattern:"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
+}
+message ProgressEffects {
+  string day = 1;
+  int64 cutoff = 2;
+  int32 windowDays = 3;
+  // 任一组不足独立项目门槛时，同步隐藏其他分组和总量。
+  bool withheld = 4;
+  repeated ProgressGroup groups = 5;
+}
+message ProgressGroup {
+  string bindingVersionID = 1;
+  int64 bindingRevision = 2;
+  string agentVersionID = 3;
+  string targetDigest = 4;
+  string source = 5;
+  int32 projects = 6;
+  int32 observing = 7;
+  int32 mature = 8;
+  int32 ready = 9;
+  int32 adopted = 10;
+  int32 lateAdopted = 11;
+  int32 unknown = 12;
+  int32 materialChanged = 13;
+  int32 authorizationChanged = 14;
+  int32 bindingChanged = 15;
+  int32 invalidOutput = 16;
+  ProgressCosts costs = 17;
+}
+message ProgressCosts {
+  // 仅完整结算、获准零价、自配免点、拒绝预占、释放或平台承担记为已核实。
+  int32 verified = 1;
+  int32 unknown = 2;
+  int32 pending = 3;
+  int32 external = 4;
+  int32 free = 5;
+  int32 released = 6;
+  int32 rejected = 7;
+  int32 covered = 8;
+  // 各微点合计超出 int64 时省略对应字段，保留其余合计与笔数。
+  // 已核实的平台毛点。冲正凭据不完整时不提供冲正合计，也不得据此推断净额。
+  optional int64 chargedMicros = 9;
+  optional int64 reversedMicros = 10;
+  // 有未决且每笔上界已知时才提供。
+  optional int64 pendingMicros = 11;
+  int64 firstCheckedAt = 12;
+  int64 lastCheckedAt = 13;
+}

@@ -25,7 +25,7 @@ var File_base_eval_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_eval_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"&base/eval/v1/plus_portal_service.proto\x12\rapi.base.eval\x1a\x1fbase/eval/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\xd5\x10\n" +
+	"&base/eval/v1/plus_portal_service.proto\x12\rapi.base.eval\x1a\"base/eval/v1/attestation_api.proto\x1a\x1fbase/eval/v1/plus_message.proto\x1a\x1dbase/eval/v1/review_api.proto\x1a\x1cgoogle/api/annotations.proto2\xdc\x1a\n" +
 	"\x12BaseEvalPortalPlus\x12o\n" +
 	"\n" +
 	"ListAssets\x12\x1a.api.base.eval.AssetFilter\x1a\x18.api.base.eval.AssetPage\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/eval/portal/asset/list\x12i\n" +
@@ -40,7 +40,18 @@ const file_base_eval_v1_plus_portal_service_proto_rawDesc = "" +
 	"\vListSamples\x12\x18.api.base.eval.SampleKey\x1a\x19.api.base.eval.SamplePage\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/eval/portal/sample/list\x12}\n" +
 	"\x0fReadExpectation\x12\x18.api.base.eval.SampleKey\x1a\x17.api.base.eval.GoldSpec\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/eval/portal/sample/readExpectation\x12{\n" +
 	"\n" +
-	"ReadReport\x12\x18.api.base.eval.ReportKey\x1a\x1f.api.base.eval.EvaluationReport\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/eval/portal/experiment/report\x12H\n" +
+	"ReadReport\x12\x18.api.base.eval.ReportKey\x1a\x1f.api.base.eval.EvaluationReport\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/eval/portal/experiment/report\x12\x92\x01\n" +
+	"\x13NominateAttestation\x12$.api.base.eval.AttestationNomination\x1a\x1e.api.base.eval.AttestationView\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/eval/portal/attestation/nominate\x12\x81\x01\n" +
+	"\x0eGetAttestation\x12\x1d.api.base.eval.AttestationKey\x1a\x1e.api.base.eval.AttestationView\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/eval/portal/attestation/get\x12\x8e\x01\n" +
+	"\x11RevokeAttestation\x12$.api.base.eval.AttestationRevocation\x1a\x1e.api.base.eval.AttestationView\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/eval/portal/attestation/revoke\x12X\n" +
+	"\x11VerifyAttestation\x12\x1f.api.base.eval.AttestationCheck\x1a .api.base.eval.AttestationResult\"\x00\x12z\n" +
+	"\vClaimReview\x12!.api.base.eval.ReviewClaimRequest\x1a\x19.api.base.eval.ReviewTask\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/eval/portal/review/claim\x12w\n" +
+	"\fSubmitReview\x12\x1f.api.base.eval.ReviewSubmission\x1a\x16.api.base.eval.Receipt\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/eval/portal/review/submit\x12w\n" +
+	"\fDecideReview\x12\x1f.api.base.eval.ReviewSubmission\x1a\x16.api.base.eval.Receipt\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/eval/portal/review/decide\x12{\n" +
+	"\x0eWithdrawReview\x12\x1f.api.base.eval.ReviewWithdrawal\x1a\x16.api.base.eval.Receipt\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/eval/portal/review/withdraw\x12W\n" +
+	"\x13PreviewReviewTicket\x12\".api.base.eval.ReviewTicketRequest\x1a\x1a.api.base.eval.ReviewGrant\"\x00\x12W\n" +
+	"\x13ConsumeReviewTicket\x12\".api.base.eval.ReviewTicketRequest\x1a\x1a.api.base.eval.ReviewGrant\"\x00\x12d\n" +
+	"\x14CheckReviewMaterials\x12%.api.base.eval.ReviewMaterialsRequest\x1a#.api.base.eval.ReviewMaterialsReply\"\x00\x12H\n" +
 	"\rDescribeSuite\x12\x18.api.base.eval.Blueprint\x1a\x1b.api.base.eval.Requirements\"\x00\x12S\n" +
 	"\x10CreateExperiment\x12\x1d.api.base.eval.ExperimentPlan\x1a\x1e.api.base.eval.ExperimentState\"\x00\x12Q\n" +
 	"\x0eFindExperiment\x12\x1d.api.base.eval.ExperimentPlan\x1a\x1e.api.base.eval.ExperimentState\"\x00\x12E\n" +
@@ -53,29 +64,43 @@ const file_base_eval_v1_plus_portal_service_proto_rawDesc = "" +
 	"\rapi.base.evalP\x01Z1github.com/zhixingdx/public/api/base/eval/v1;evalb\x06proto3"
 
 var file_base_eval_v1_plus_portal_service_proto_goTypes = []any{
-	(*AssetFilter)(nil),        // 0: api.base.eval.AssetFilter
-	(*AssetKey)(nil),           // 1: api.base.eval.AssetKey
-	(*SaveDraftRequest)(nil),   // 2: api.base.eval.SaveDraftRequest
-	(*AssetCommand)(nil),       // 3: api.base.eval.AssetCommand
-	(*WriteSampleRequest)(nil), // 4: api.base.eval.WriteSampleRequest
-	(*SampleKey)(nil),          // 5: api.base.eval.SampleKey
-	(*ReportKey)(nil),          // 6: api.base.eval.ReportKey
-	(*Blueprint)(nil),          // 7: api.base.eval.Blueprint
-	(*ExperimentPlan)(nil),     // 8: api.base.eval.ExperimentPlan
-	(*ExperimentKey)(nil),      // 9: api.base.eval.ExperimentKey
-	(*LeaseCheck)(nil),         // 10: api.base.eval.LeaseCheck
-	(*Submission)(nil),         // 11: api.base.eval.Submission
-	(*Settlement)(nil),         // 12: api.base.eval.Settlement
-	(*AssetPage)(nil),          // 13: api.base.eval.AssetPage
-	(*AssetView)(nil),          // 14: api.base.eval.AssetView
-	(*SampleView)(nil),         // 15: api.base.eval.SampleView
-	(*SamplePage)(nil),         // 16: api.base.eval.SamplePage
-	(*GoldSpec)(nil),           // 17: api.base.eval.GoldSpec
-	(*EvaluationReport)(nil),   // 18: api.base.eval.EvaluationReport
-	(*Requirements)(nil),       // 19: api.base.eval.Requirements
-	(*ExperimentState)(nil),    // 20: api.base.eval.ExperimentState
-	(*ItemInput)(nil),          // 21: api.base.eval.ItemInput
-	(*Receipt)(nil),            // 22: api.base.eval.Receipt
+	(*AssetFilter)(nil),            // 0: api.base.eval.AssetFilter
+	(*AssetKey)(nil),               // 1: api.base.eval.AssetKey
+	(*SaveDraftRequest)(nil),       // 2: api.base.eval.SaveDraftRequest
+	(*AssetCommand)(nil),           // 3: api.base.eval.AssetCommand
+	(*WriteSampleRequest)(nil),     // 4: api.base.eval.WriteSampleRequest
+	(*SampleKey)(nil),              // 5: api.base.eval.SampleKey
+	(*ReportKey)(nil),              // 6: api.base.eval.ReportKey
+	(*AttestationNomination)(nil),  // 7: api.base.eval.AttestationNomination
+	(*AttestationKey)(nil),         // 8: api.base.eval.AttestationKey
+	(*AttestationRevocation)(nil),  // 9: api.base.eval.AttestationRevocation
+	(*AttestationCheck)(nil),       // 10: api.base.eval.AttestationCheck
+	(*ReviewClaimRequest)(nil),     // 11: api.base.eval.ReviewClaimRequest
+	(*ReviewSubmission)(nil),       // 12: api.base.eval.ReviewSubmission
+	(*ReviewWithdrawal)(nil),       // 13: api.base.eval.ReviewWithdrawal
+	(*ReviewTicketRequest)(nil),    // 14: api.base.eval.ReviewTicketRequest
+	(*ReviewMaterialsRequest)(nil), // 15: api.base.eval.ReviewMaterialsRequest
+	(*Blueprint)(nil),              // 16: api.base.eval.Blueprint
+	(*ExperimentPlan)(nil),         // 17: api.base.eval.ExperimentPlan
+	(*ExperimentKey)(nil),          // 18: api.base.eval.ExperimentKey
+	(*LeaseCheck)(nil),             // 19: api.base.eval.LeaseCheck
+	(*Submission)(nil),             // 20: api.base.eval.Submission
+	(*Settlement)(nil),             // 21: api.base.eval.Settlement
+	(*AssetPage)(nil),              // 22: api.base.eval.AssetPage
+	(*AssetView)(nil),              // 23: api.base.eval.AssetView
+	(*SampleView)(nil),             // 24: api.base.eval.SampleView
+	(*SamplePage)(nil),             // 25: api.base.eval.SamplePage
+	(*GoldSpec)(nil),               // 26: api.base.eval.GoldSpec
+	(*EvaluationReport)(nil),       // 27: api.base.eval.EvaluationReport
+	(*AttestationView)(nil),        // 28: api.base.eval.AttestationView
+	(*AttestationResult)(nil),      // 29: api.base.eval.AttestationResult
+	(*ReviewTask)(nil),             // 30: api.base.eval.ReviewTask
+	(*Receipt)(nil),                // 31: api.base.eval.Receipt
+	(*ReviewGrant)(nil),            // 32: api.base.eval.ReviewGrant
+	(*ReviewMaterialsReply)(nil),   // 33: api.base.eval.ReviewMaterialsReply
+	(*Requirements)(nil),           // 34: api.base.eval.Requirements
+	(*ExperimentState)(nil),        // 35: api.base.eval.ExperimentState
+	(*ItemInput)(nil),              // 36: api.base.eval.ItemInput
 }
 var file_base_eval_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.eval.BaseEvalPortalPlus.ListAssets:input_type -> api.base.eval.AssetFilter
@@ -90,38 +115,60 @@ var file_base_eval_v1_plus_portal_service_proto_depIdxs = []int32{
 	5,  // 9: api.base.eval.BaseEvalPortalPlus.ListSamples:input_type -> api.base.eval.SampleKey
 	5,  // 10: api.base.eval.BaseEvalPortalPlus.ReadExpectation:input_type -> api.base.eval.SampleKey
 	6,  // 11: api.base.eval.BaseEvalPortalPlus.ReadReport:input_type -> api.base.eval.ReportKey
-	7,  // 12: api.base.eval.BaseEvalPortalPlus.DescribeSuite:input_type -> api.base.eval.Blueprint
-	8,  // 13: api.base.eval.BaseEvalPortalPlus.CreateExperiment:input_type -> api.base.eval.ExperimentPlan
-	8,  // 14: api.base.eval.BaseEvalPortalPlus.FindExperiment:input_type -> api.base.eval.ExperimentPlan
-	9,  // 15: api.base.eval.BaseEvalPortalPlus.ClaimItem:input_type -> api.base.eval.ExperimentKey
-	10, // 16: api.base.eval.BaseEvalPortalPlus.CheckItem:input_type -> api.base.eval.LeaseCheck
-	11, // 17: api.base.eval.BaseEvalPortalPlus.SubmitEvidence:input_type -> api.base.eval.Submission
-	12, // 18: api.base.eval.BaseEvalPortalPlus.ReconcileItem:input_type -> api.base.eval.Settlement
-	9,  // 19: api.base.eval.BaseEvalPortalPlus.StopExperiment:input_type -> api.base.eval.ExperimentKey
-	9,  // 20: api.base.eval.BaseEvalPortalPlus.GetReport:input_type -> api.base.eval.ExperimentKey
-	13, // 21: api.base.eval.BaseEvalPortalPlus.ListAssets:output_type -> api.base.eval.AssetPage
-	14, // 22: api.base.eval.BaseEvalPortalPlus.GetAsset:output_type -> api.base.eval.AssetView
-	14, // 23: api.base.eval.BaseEvalPortalPlus.SaveDraft:output_type -> api.base.eval.AssetView
-	14, // 24: api.base.eval.BaseEvalPortalPlus.PublishAsset:output_type -> api.base.eval.AssetView
-	14, // 25: api.base.eval.BaseEvalPortalPlus.ActivateAsset:output_type -> api.base.eval.AssetView
-	14, // 26: api.base.eval.BaseEvalPortalPlus.EnableAsset:output_type -> api.base.eval.AssetView
-	14, // 27: api.base.eval.BaseEvalPortalPlus.DisableAsset:output_type -> api.base.eval.AssetView
-	13, // 28: api.base.eval.BaseEvalPortalPlus.ListPublished:output_type -> api.base.eval.AssetPage
-	15, // 29: api.base.eval.BaseEvalPortalPlus.WriteSample:output_type -> api.base.eval.SampleView
-	16, // 30: api.base.eval.BaseEvalPortalPlus.ListSamples:output_type -> api.base.eval.SamplePage
-	17, // 31: api.base.eval.BaseEvalPortalPlus.ReadExpectation:output_type -> api.base.eval.GoldSpec
-	18, // 32: api.base.eval.BaseEvalPortalPlus.ReadReport:output_type -> api.base.eval.EvaluationReport
-	19, // 33: api.base.eval.BaseEvalPortalPlus.DescribeSuite:output_type -> api.base.eval.Requirements
-	20, // 34: api.base.eval.BaseEvalPortalPlus.CreateExperiment:output_type -> api.base.eval.ExperimentState
-	20, // 35: api.base.eval.BaseEvalPortalPlus.FindExperiment:output_type -> api.base.eval.ExperimentState
-	21, // 36: api.base.eval.BaseEvalPortalPlus.ClaimItem:output_type -> api.base.eval.ItemInput
-	22, // 37: api.base.eval.BaseEvalPortalPlus.CheckItem:output_type -> api.base.eval.Receipt
-	22, // 38: api.base.eval.BaseEvalPortalPlus.SubmitEvidence:output_type -> api.base.eval.Receipt
-	22, // 39: api.base.eval.BaseEvalPortalPlus.ReconcileItem:output_type -> api.base.eval.Receipt
-	20, // 40: api.base.eval.BaseEvalPortalPlus.StopExperiment:output_type -> api.base.eval.ExperimentState
-	18, // 41: api.base.eval.BaseEvalPortalPlus.GetReport:output_type -> api.base.eval.EvaluationReport
-	21, // [21:42] is the sub-list for method output_type
-	0,  // [0:21] is the sub-list for method input_type
+	7,  // 12: api.base.eval.BaseEvalPortalPlus.NominateAttestation:input_type -> api.base.eval.AttestationNomination
+	8,  // 13: api.base.eval.BaseEvalPortalPlus.GetAttestation:input_type -> api.base.eval.AttestationKey
+	9,  // 14: api.base.eval.BaseEvalPortalPlus.RevokeAttestation:input_type -> api.base.eval.AttestationRevocation
+	10, // 15: api.base.eval.BaseEvalPortalPlus.VerifyAttestation:input_type -> api.base.eval.AttestationCheck
+	11, // 16: api.base.eval.BaseEvalPortalPlus.ClaimReview:input_type -> api.base.eval.ReviewClaimRequest
+	12, // 17: api.base.eval.BaseEvalPortalPlus.SubmitReview:input_type -> api.base.eval.ReviewSubmission
+	12, // 18: api.base.eval.BaseEvalPortalPlus.DecideReview:input_type -> api.base.eval.ReviewSubmission
+	13, // 19: api.base.eval.BaseEvalPortalPlus.WithdrawReview:input_type -> api.base.eval.ReviewWithdrawal
+	14, // 20: api.base.eval.BaseEvalPortalPlus.PreviewReviewTicket:input_type -> api.base.eval.ReviewTicketRequest
+	14, // 21: api.base.eval.BaseEvalPortalPlus.ConsumeReviewTicket:input_type -> api.base.eval.ReviewTicketRequest
+	15, // 22: api.base.eval.BaseEvalPortalPlus.CheckReviewMaterials:input_type -> api.base.eval.ReviewMaterialsRequest
+	16, // 23: api.base.eval.BaseEvalPortalPlus.DescribeSuite:input_type -> api.base.eval.Blueprint
+	17, // 24: api.base.eval.BaseEvalPortalPlus.CreateExperiment:input_type -> api.base.eval.ExperimentPlan
+	17, // 25: api.base.eval.BaseEvalPortalPlus.FindExperiment:input_type -> api.base.eval.ExperimentPlan
+	18, // 26: api.base.eval.BaseEvalPortalPlus.ClaimItem:input_type -> api.base.eval.ExperimentKey
+	19, // 27: api.base.eval.BaseEvalPortalPlus.CheckItem:input_type -> api.base.eval.LeaseCheck
+	20, // 28: api.base.eval.BaseEvalPortalPlus.SubmitEvidence:input_type -> api.base.eval.Submission
+	21, // 29: api.base.eval.BaseEvalPortalPlus.ReconcileItem:input_type -> api.base.eval.Settlement
+	18, // 30: api.base.eval.BaseEvalPortalPlus.StopExperiment:input_type -> api.base.eval.ExperimentKey
+	18, // 31: api.base.eval.BaseEvalPortalPlus.GetReport:input_type -> api.base.eval.ExperimentKey
+	22, // 32: api.base.eval.BaseEvalPortalPlus.ListAssets:output_type -> api.base.eval.AssetPage
+	23, // 33: api.base.eval.BaseEvalPortalPlus.GetAsset:output_type -> api.base.eval.AssetView
+	23, // 34: api.base.eval.BaseEvalPortalPlus.SaveDraft:output_type -> api.base.eval.AssetView
+	23, // 35: api.base.eval.BaseEvalPortalPlus.PublishAsset:output_type -> api.base.eval.AssetView
+	23, // 36: api.base.eval.BaseEvalPortalPlus.ActivateAsset:output_type -> api.base.eval.AssetView
+	23, // 37: api.base.eval.BaseEvalPortalPlus.EnableAsset:output_type -> api.base.eval.AssetView
+	23, // 38: api.base.eval.BaseEvalPortalPlus.DisableAsset:output_type -> api.base.eval.AssetView
+	22, // 39: api.base.eval.BaseEvalPortalPlus.ListPublished:output_type -> api.base.eval.AssetPage
+	24, // 40: api.base.eval.BaseEvalPortalPlus.WriteSample:output_type -> api.base.eval.SampleView
+	25, // 41: api.base.eval.BaseEvalPortalPlus.ListSamples:output_type -> api.base.eval.SamplePage
+	26, // 42: api.base.eval.BaseEvalPortalPlus.ReadExpectation:output_type -> api.base.eval.GoldSpec
+	27, // 43: api.base.eval.BaseEvalPortalPlus.ReadReport:output_type -> api.base.eval.EvaluationReport
+	28, // 44: api.base.eval.BaseEvalPortalPlus.NominateAttestation:output_type -> api.base.eval.AttestationView
+	28, // 45: api.base.eval.BaseEvalPortalPlus.GetAttestation:output_type -> api.base.eval.AttestationView
+	28, // 46: api.base.eval.BaseEvalPortalPlus.RevokeAttestation:output_type -> api.base.eval.AttestationView
+	29, // 47: api.base.eval.BaseEvalPortalPlus.VerifyAttestation:output_type -> api.base.eval.AttestationResult
+	30, // 48: api.base.eval.BaseEvalPortalPlus.ClaimReview:output_type -> api.base.eval.ReviewTask
+	31, // 49: api.base.eval.BaseEvalPortalPlus.SubmitReview:output_type -> api.base.eval.Receipt
+	31, // 50: api.base.eval.BaseEvalPortalPlus.DecideReview:output_type -> api.base.eval.Receipt
+	31, // 51: api.base.eval.BaseEvalPortalPlus.WithdrawReview:output_type -> api.base.eval.Receipt
+	32, // 52: api.base.eval.BaseEvalPortalPlus.PreviewReviewTicket:output_type -> api.base.eval.ReviewGrant
+	32, // 53: api.base.eval.BaseEvalPortalPlus.ConsumeReviewTicket:output_type -> api.base.eval.ReviewGrant
+	33, // 54: api.base.eval.BaseEvalPortalPlus.CheckReviewMaterials:output_type -> api.base.eval.ReviewMaterialsReply
+	34, // 55: api.base.eval.BaseEvalPortalPlus.DescribeSuite:output_type -> api.base.eval.Requirements
+	35, // 56: api.base.eval.BaseEvalPortalPlus.CreateExperiment:output_type -> api.base.eval.ExperimentState
+	35, // 57: api.base.eval.BaseEvalPortalPlus.FindExperiment:output_type -> api.base.eval.ExperimentState
+	36, // 58: api.base.eval.BaseEvalPortalPlus.ClaimItem:output_type -> api.base.eval.ItemInput
+	31, // 59: api.base.eval.BaseEvalPortalPlus.CheckItem:output_type -> api.base.eval.Receipt
+	31, // 60: api.base.eval.BaseEvalPortalPlus.SubmitEvidence:output_type -> api.base.eval.Receipt
+	31, // 61: api.base.eval.BaseEvalPortalPlus.ReconcileItem:output_type -> api.base.eval.Receipt
+	35, // 62: api.base.eval.BaseEvalPortalPlus.StopExperiment:output_type -> api.base.eval.ExperimentState
+	27, // 63: api.base.eval.BaseEvalPortalPlus.GetReport:output_type -> api.base.eval.EvaluationReport
+	32, // [32:64] is the sub-list for method output_type
+	0,  // [0:32] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -132,7 +179,9 @@ func file_base_eval_v1_plus_portal_service_proto_init() {
 	if File_base_eval_v1_plus_portal_service_proto != nil {
 		return
 	}
+	file_base_eval_v1_attestation_api_proto_init()
 	file_base_eval_v1_plus_message_proto_init()
+	file_base_eval_v1_review_api_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

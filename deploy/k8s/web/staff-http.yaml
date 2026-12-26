@@ -31,6 +31,13 @@ base-eval-post:
     - sample/list
     - sample/readExpectation
     - experiment/report
+    - attestation/nominate
+    - attestation/get
+    - attestation/revoke
+    - review/claim
+    - review/submit
+    - review/decide
+    - review/withdraw
 base-model-post:
   port: 12021
   paths:
@@ -54,7 +61,7 @@ base-model-post:
     - usage/list
 shared-ai-post:
   port: 11105
-  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/readonly/prepare, run/readonly/start, run/readonly/detail, run/knowledge/prepare, run/knowledge/start, run/knowledge/detail, run/grounded/prepare, run/grounded/detail, run/agent/prepare, run/agent/detail, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, eval/prepare, eval/start, eval/detail, eval/stop, binding/list, binding/history, binding/assets, binding/preview, binding/draft, binding/publish, binding/manage, binding/eligibility, listAgentGrants, upsertAgentGrant, translation/translate]
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, run/my/detail, run/list, run/detail, run/steps, run/evidence, run/readonly/prepare, run/readonly/start, run/readonly/detail, run/knowledge/prepare, run/knowledge/start, run/knowledge/detail, run/grounded/prepare, run/grounded/detail, run/agent/prepare, run/agent/detail, run/trial/prepare, run/trial/start, run/trial/detail, run/trial/cancel, run/trial/compare, run/trial/nominate, run/trial/apply, eval/prepare, eval/start, eval/detail, eval/stop, eval/material/open, binding/list, binding/history, binding/assets, binding/preview, binding/draft, binding/publish, binding/manage, binding/eligibility, listAgentGrants, upsertAgentGrant, translation/translate]
 shared-ai-trial-post:
   port: 11105
   paths: [run/grounded/start, run/agent/start]
@@ -72,6 +79,7 @@ shared-project-post:
     - project/listAssistantBindings
     - project/listMyProjects
     - project/previewPlan
+    - project/readProgressEffects
     - project/readTenantSetting
     - project/recordProgress
     - project/startProject

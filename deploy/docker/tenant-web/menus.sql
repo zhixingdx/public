@@ -76,6 +76,7 @@ INSERT INTO menu_seed VALUES
   ('shared-ai-providers', '供应商管理', 'shared-ai', 'app-console', '/system/ai/providers', 380, 1),
   ('shared-ai-agents', '智能体管理', 'shared-ai', 'app-console', '/system/ai/agents', 390, 1),
   ('shared-ai-runs', '运行诊断', 'shared-ai', 'app-console', '/system/ai/runs', 395, 1),
+  ('base-eval-review', '我的评阅', 'base-eval', 'app-console', '/system/ai/reviews', 399, 1),
   ('base-eval', '评测资产', 'base-eval', 'app-console', '/system/ai/evaluations', 397, 1),
   ('shared-ai-eval', '评测实验', 'shared-ai', 'app-console', '/system/ai/experiments', 398, 1),
   ('shared-ai-skills', '技能管理', 'shared-ai', 'app-console', '/system/ai/skills', 400, 1),
@@ -92,7 +93,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent','/api.shared.ai.SharedAiManagePlus/QueryAgentBindings','/api.shared.ai.SharedAiManagePlus/AgentBindingHistory','/api.shared.ai.SharedAiManagePlus/AgentBindingAssets','/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding','/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft','/api.shared.ai.SharedAiManagePlus/PublishAgentBinding','/api.shared.ai.SharedAiManagePlus/ManageAgentBinding','/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-eval','shared-ai-eval','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-finance','shared-promotion','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent','/api.shared.ai.SharedAiManagePlus/QueryAgentBindings','/api.shared.ai.SharedAiManagePlus/AgentBindingHistory','/api.shared.ai.SharedAiManagePlus/AgentBindingAssets','/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding','/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft','/api.shared.ai.SharedAiManagePlus/PublishAgentBinding','/api.shared.ai.SharedAiManagePlus/ManageAgentBinding','/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-eval','base-eval-review','shared-ai-eval','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-finance','shared-promotion','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -212,8 +213,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill', '确认商户渠道账单'),
   ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences', '查询账单差异'),
   ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference', '处理账单差异'),
-  ('payment-admin', 'read', '/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions', '财务查询本租户计费订阅'),
-  ('payment-admin', 'read', '/api.shared.payment.SharedPaymentPortalPlus/OrderStats', '财务按币种统计收支与有效订阅'),
+  ('payment-admin', 'read', '/api.shared.payment.SharedPaymentPortalPlus/OrderStats', '财务按币种统计收支'),
   ('payment-partner', 'write', '/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization', '发起支付宝商家授权'),
   ('payment-partner', 'read', '/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization', '核实支付宝商家授权'),
   ('payment-partner', 'read', '/api.shared.payment.SharedPaymentPortalPlus/GetRefundLimit', '查看收款商户单人退款限额'),
@@ -524,6 +524,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('personal-agents', '', '/api.shared.ai.SharedAiManagePlus/RunPlazaAgent', '与广场智能体对话'),
   ('personal-agents', '', '/api.shared.ai.SharedAiManagePlus/ListMyConversations', '查询本人会话'),
   ('personal-agents', '', '/api.shared.ai.SharedAiManagePlus/ListMyMessages', '查询本人会话消息'),
+  ('project-settings', 'read', '/api.shared.project.SharedProjectManagePlus/ReadProgressEffects', '查看本单位项目进展起草效果汇总'),
   ('project-settings', 'read', '/api.shared.project.SharedProjectManagePlus/ListAssistantBindings', '查询项目操作可选的业务绑定及版本'),
   ('personal-projects', '', '/api.shared.project.SharedProjectManagePlus/ListMyProjects', '查询我加入的项目'),
   ('project-settings', 'read', '/api.shared.project.SharedProjectManagePlus/ListGovernance', '查询组织治理待办'),
@@ -1008,6 +1009,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('personal-purchases', 'read', '/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders', '查看单位采购列表'),
   ('personal-purchases', 'read', '/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder', '查看单位采购详情'),
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetShopCollection', '查看店铺收款'),
+  ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/SubmitMerchantUse', '申请商户收款用途授权'),
   ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/SetShopCollection', '绑定和启停店铺收款'),
   ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetShopGate', '查看店铺交易开关'),
   ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/SetShopGate', '启停店铺交易'),
@@ -1204,6 +1206,11 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-content-tag', 'manage', '/api.shared.content.SharedContentManage/DisableTag', '批量停用标签'),
   ('shared-content-tag', 'manage', '/api.shared.content.SharedContentManage/DelTag', '批量删除标签'),
   ('shared-content-tag', 'manage', '/api.shared.content.SharedContentManage/RestoreTag', '恢复标签归档'),
+  ('base-eval-review', 'read', '/api.base.eval.BaseEvalPortalPlus/ClaimReview', '领取本人独立评阅'),
+  ('base-eval-review', 'read', '/api.shared.ai.SharedAiManagePlus/OpenReviewMaterial', '打开本人匿名材料'),
+  ('base-eval-review', 'write', '/api.base.eval.BaseEvalPortalPlus/SubmitReview', '提交本人独立判断'),
+  ('base-eval-review', 'write', '/api.base.eval.BaseEvalPortalPlus/WithdrawReview', '回避任务或报告破盲'),
+  ('base-eval-review', 'manage', '/api.base.eval.BaseEvalPortalPlus/DecideReview', '裁决本人受派的分歧'),
   ('base-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/ListAssets', '查询评测资产及发布历史'),
   ('base-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/ListPublished', '查询已启用的评测发布版'),
   ('base-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/GetAsset', '查看评测资产版本'),
@@ -1215,6 +1222,9 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('base-eval', 'write', '/api.base.eval.BaseEvalPortalPlus/WriteSample', '编写合成样本并确认标注'),
   ('base-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/ListSamples', '查询本人制题修订'),
   ('base-eval', 'manage', '/api.base.eval.BaseEvalPortalPlus/ReadExpectation', '审计后读取单题判分依据'),
+  ('base-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/GetAttestation', '核对本人指定候选的组织证明'),
+  ('base-eval', 'manage', '/api.base.eval.BaseEvalPortalPlus/NominateAttestation', '为本人指定候选提名组织证明'),
+  ('base-eval', 'manage', '/api.base.eval.BaseEvalPortalPlus/RevokeAttestation', '撤销本人提名的组织证明'),
   ('base-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/ReadReport', '查看本人评测报告'),
   ('shared-ai-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/ListPublished', '查询已启用的评测发布版'),
   ('shared-ai-eval', 'read', '/api.base.eval.BaseEvalPortalPlus/ReadReport', '查看本人评测报告'),
@@ -1461,6 +1471,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
 
 DELETE FROM menu_seed WHERE NOT FIND_IN_SET(service,@services);
 -- 发起实验还需独立的评测服务提供发布清单和报告，单独安装 shared-ai 时不登记该菜单。
+DELETE FROM menu_seed WHERE name='base-eval-review' AND NOT FIND_IN_SET('shared-ai',@services);
 DELETE FROM menu_seed WHERE name='shared-ai-eval' AND NOT FIND_IN_SET('base-eval',@services);
 -- 选购菜单归目录。未部署购物车时仍保留原有目录入口，不登记购物车操作。
 DELETE FROM action_seed WHERE package='api.shared.invoice' AND NOT FIND_IN_SET('shared-invoice',@services);
@@ -1489,7 +1500,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
        CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent','/api.shared.ai.SharedAiManagePlus/QueryAgentBindings','/api.shared.ai.SharedAiManagePlus/AgentBindingHistory','/api.shared.ai.SharedAiManagePlus/AgentBindingAssets','/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding','/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft','/api.shared.ai.SharedAiManagePlus/PublishAgentBinding','/api.shared.ai.SharedAiManagePlus/ManageAgentBinding','/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-eval','shared-ai-eval','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-finance','shared-promotion','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR (menu='shared-ai-agents' AND name IN ('/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant','/api.shared.ai.SharedAiManagePlus/ListAgentGrants','/api.shared.ai.SharedAiManagePlus/DebugAgent','/api.shared.ai.SharedAiManagePlus/QueryAgentBindings','/api.shared.ai.SharedAiManagePlus/AgentBindingHistory','/api.shared.ai.SharedAiManagePlus/AgentBindingAssets','/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding','/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft','/api.shared.ai.SharedAiManagePlus/PublishAgentBinding','/api.shared.ai.SharedAiManagePlus/ManageAgentBinding','/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility')) OR menu IN ('base-subscription-budgets','shared-ai-models','shared-ai-runs','base-eval','base-eval-review','shared-ai-eval','base-knowledge','workspace-knowledge','payment-partner','project-settings','personal-projects','shared-catalog','shared-inventory','shared-finance','shared-promotion','shared-fulfillment','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

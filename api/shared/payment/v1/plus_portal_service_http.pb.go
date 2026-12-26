@@ -17,11 +17,9 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedPaymentPortalPlusCancelMySubscription = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
 const OperationSharedPaymentPortalPlusConfirmChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill"
 const OperationSharedPaymentPortalPlusFinanceOrders = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
 const OperationSharedPaymentPortalPlusFinanceRefunds = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
-const OperationSharedPaymentPortalPlusFinanceSubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
 const OperationSharedPaymentPortalPlusGetChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/GetChannelBill"
 const OperationSharedPaymentPortalPlusGetExternalPayoutDetail = "/api.shared.payment.SharedPaymentPortalPlus/GetExternalPayoutDetail"
 const OperationSharedPaymentPortalPlusGetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
@@ -32,7 +30,6 @@ const OperationSharedPaymentPortalPlusListExternalPayoutReviews = "/api.shared.p
 const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
 const OperationSharedPaymentPortalPlusListMyPartners = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
 const OperationSharedPaymentPortalPlusListMyRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
-const OperationSharedPaymentPortalPlusListMySubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
 const OperationSharedPaymentPortalPlusListTradeDifferences = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
 const OperationSharedPaymentPortalPlusListTradePayments = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
 const OperationSharedPaymentPortalPlusListTradeRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
@@ -52,7 +49,6 @@ const OperationSharedPaymentPortalPlusReviewRefund = "/api.shared.payment.Shared
 const OperationSharedPaymentPortalPlusReviewTradeDifference = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
 const OperationSharedPaymentPortalPlusReviewTradeRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
 const OperationSharedPaymentPortalPlusSetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant"
-const OperationSharedPaymentPortalPlusSetMyAutoRenew = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
 const OperationSharedPaymentPortalPlusSetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/SetRefundLimit"
 const OperationSharedPaymentPortalPlusSetShopRefundOwner = "/api.shared.payment.SharedPaymentPortalPlus/SetShopRefundOwner"
 const OperationSharedPaymentPortalPlusStartAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
@@ -61,16 +57,12 @@ const OperationSharedPaymentPortalPlusSubmitPayoutEvidence = "/api.shared.paymen
 const OperationSharedPaymentPortalPlusUploadPartnerImage = "/api.shared.payment.SharedPaymentPortalPlus/UploadPartnerImage"
 
 type SharedPaymentPortalPlusHTTPServer interface {
-	// CancelMySubscription 取消本人计费订阅
-	CancelMySubscription(context.Context, *Key) (*SubscriptionView, error)
 	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
 	ConfirmChannelBill(context.Context, *ConfirmChannelBillRequest) (*ChannelBillView, error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(context.Context, *Page) (*OrderPage, error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(context.Context, *Page) (*RefundPage, error)
-	// FinanceSubscriptions 财务查询本租户计费订阅
-	FinanceSubscriptions(context.Context, *Page) (*SubscriptionPage, error)
 	// GetChannelBill 分页查看本商户账单预检与更正依据
 	GetChannelBill(context.Context, *GetChannelBillRequest) (*ChannelBillDetail, error)
 	// GetExternalPayoutDetail 查看核验单和出款分配
@@ -91,15 +83,13 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	ListMyPartners(context.Context, *PartnerListRequest) (*PartnerMerchants, error)
 	// ListMyRefunds 查询本人退款列表
 	ListMyRefunds(context.Context, *Page) (*RefundPage, error)
-	// ListMySubscriptions 查询本人计费订阅列表
-	ListMySubscriptions(context.Context, *Page) (*SubscriptionPage, error)
 	// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
 	ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error)
 	// ListTradePayments 按员工获权店铺查询托管支付
 	ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error)
 	// ListTradeRefunds 查询本店退款及待审核明细
 	ListTradeRefunds(context.Context, *ListTradeRefundsRequest) (*TradeRefundsPage, error)
-	// OrderStats 财务按币种统计收支与有效订阅
+	// OrderStats 财务按币种统计收支
 	OrderStats(context.Context, *StatsWindow) (*StatsReply, error)
 	// PrecheckChannelBill 归档私有原件并整批预检
 	PrecheckChannelBill(context.Context, *PrecheckChannelBillRequest) (*ChannelBillView, error)
@@ -131,8 +121,6 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	ReviewTradeRefund(context.Context, *ReviewTradeRefundRequest) (*TradeRefundDetail, error)
 	// SetMerchantGrant 授予或撤销本单位商户总账动作
 	SetMerchantGrant(context.Context, *MerchantGrantInput) (*MerchantGrantInput, error)
-	// SetMyAutoRenew 更新本人计费订阅续期意愿
-	SetMyAutoRenew(context.Context, *SubscriptionChoice) (*SubscriptionView, error)
 	// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
 	SetRefundLimit(context.Context, *RefundLimitInput) (*RefundLimitView, error)
 	// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
@@ -166,12 +154,8 @@ func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/portal/orders/detail", _SharedPaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/refunds/request", _SharedPaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/refunds/mine", _SharedPaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/subscriptions/mine", _SharedPaymentPortalPlus_ListMySubscriptions0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/subscriptions/cancel", _SharedPaymentPortalPlus_CancelMySubscription0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/subscriptions/renewal", _SharedPaymentPortalPlus_SetMyAutoRenew0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/orders", _SharedPaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds", _SharedPaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/finance/subscriptions", _SharedPaymentPortalPlus_FinanceSubscriptions0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/review", _SharedPaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/reconcile", _SharedPaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/stats", _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv))
@@ -516,63 +500,6 @@ func _SharedPaymentPortalPlus_ListMyRefunds0_HTTP_Handler(srv SharedPaymentPorta
 	}
 }
 
-func _SharedPaymentPortalPlus_ListMySubscriptions0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in Page
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMySubscriptions)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMySubscriptions(ctx, req.(*Page))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SubscriptionPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_CancelMySubscription0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in Key
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusCancelMySubscription)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CancelMySubscription(ctx, req.(*Key))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SubscriptionView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_SetMyAutoRenew0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in SubscriptionChoice
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetMyAutoRenew)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetMyAutoRenew(ctx, req.(*SubscriptionChoice))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SubscriptionView)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedPaymentPortalPlus_FinanceOrders0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in Page
@@ -607,25 +534,6 @@ func _SharedPaymentPortalPlus_FinanceRefunds0_HTTP_Handler(srv SharedPaymentPort
 			return err
 		}
 		reply := out.(*RefundPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_FinanceSubscriptions0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in Page
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusFinanceSubscriptions)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.FinanceSubscriptions(ctx, req.(*Page))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SubscriptionPage)
 		return ctx.Result(200, reply)
 	}
 }
@@ -992,16 +900,12 @@ func _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv SharedPaymentPort
 }
 
 type SharedPaymentPortalPlusHTTPClient interface {
-	// CancelMySubscription 取消本人计费订阅
-	CancelMySubscription(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *SubscriptionView, err error)
 	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
 	ConfirmChannelBill(ctx context.Context, req *ConfirmChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
-	// FinanceSubscriptions 财务查询本租户计费订阅
-	FinanceSubscriptions(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *SubscriptionPage, err error)
 	// GetChannelBill 分页查看本商户账单预检与更正依据
 	GetChannelBill(ctx context.Context, req *GetChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillDetail, err error)
 	// GetExternalPayoutDetail 查看核验单和出款分配
@@ -1022,15 +926,13 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	ListMyPartners(ctx context.Context, req *PartnerListRequest, opts ...http.CallOption) (rsp *PartnerMerchants, err error)
 	// ListMyRefunds 查询本人退款列表
 	ListMyRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
-	// ListMySubscriptions 查询本人计费订阅列表
-	ListMySubscriptions(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *SubscriptionPage, err error)
 	// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
 	ListTradeDifferences(ctx context.Context, req *ListTradeDifferencesRequest, opts ...http.CallOption) (rsp *TradeDifferencesPage, err error)
 	// ListTradePayments 按员工获权店铺查询托管支付
 	ListTradePayments(ctx context.Context, req *ListTradePaymentsRequest, opts ...http.CallOption) (rsp *TradePaymentsPage, err error)
 	// ListTradeRefunds 查询本店退款及待审核明细
 	ListTradeRefunds(ctx context.Context, req *ListTradeRefundsRequest, opts ...http.CallOption) (rsp *TradeRefundsPage, err error)
-	// OrderStats 财务按币种统计收支与有效订阅
+	// OrderStats 财务按币种统计收支
 	OrderStats(ctx context.Context, req *StatsWindow, opts ...http.CallOption) (rsp *StatsReply, err error)
 	// PrecheckChannelBill 归档私有原件并整批预检
 	PrecheckChannelBill(ctx context.Context, req *PrecheckChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
@@ -1062,8 +964,6 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	ReviewTradeRefund(ctx context.Context, req *ReviewTradeRefundRequest, opts ...http.CallOption) (rsp *TradeRefundDetail, err error)
 	// SetMerchantGrant 授予或撤销本单位商户总账动作
 	SetMerchantGrant(ctx context.Context, req *MerchantGrantInput, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
-	// SetMyAutoRenew 更新本人计费订阅续期意愿
-	SetMyAutoRenew(ctx context.Context, req *SubscriptionChoice, opts ...http.CallOption) (rsp *SubscriptionView, err error)
 	// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
 	SetRefundLimit(ctx context.Context, req *RefundLimitInput, opts ...http.CallOption) (rsp *RefundLimitView, err error)
 	// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
@@ -1084,24 +984,6 @@ type SharedPaymentPortalPlusHTTPClientImpl struct {
 
 func NewSharedPaymentPortalPlusHTTPClient(client *http.Client) SharedPaymentPortalPlusHTTPClient {
 	return &SharedPaymentPortalPlusHTTPClientImpl{client}
-}
-
-// CancelMySubscription 取消本人计费订阅
-func (c *SharedPaymentPortalPlusHTTPClientImpl) CancelMySubscription(ctx context.Context, in *Key, opts ...http.CallOption) (*SubscriptionView, error) {
-	var out SubscriptionView
-	pattern := "/api/shared/payment/portal/subscriptions/cancel"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusCancelMySubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
 }
 
 // ConfirmChannelBill 核对预检摘要，追加渠道账单证据
@@ -1149,24 +1031,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceRefunds(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusFinanceRefunds),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// FinanceSubscriptions 财务查询本租户计费订阅
-func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceSubscriptions(ctx context.Context, in *Page, opts ...http.CallOption) (*SubscriptionPage, error) {
-	var out SubscriptionPage
-	pattern := "/api/shared/payment/portal/finance/subscriptions"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusFinanceSubscriptions),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1356,24 +1220,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyRefunds(ctx context.Contex
 	return &out, nil
 }
 
-// ListMySubscriptions 查询本人计费订阅列表
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMySubscriptions(ctx context.Context, in *Page, opts ...http.CallOption) (*SubscriptionPage, error) {
-	var out SubscriptionPage
-	pattern := "/api/shared/payment/portal/subscriptions/mine"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListMySubscriptions),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListTradeDifferences 按店铺或独立的商户总账权限查看差异
 func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...http.CallOption) (*TradeDifferencesPage, error) {
 	var out TradeDifferencesPage
@@ -1428,7 +1274,7 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradeRefunds(ctx context.Con
 	return &out, nil
 }
 
-// OrderStats 财务按币种统计收支与有效订阅
+// OrderStats 财务按币种统计收支
 func (c *SharedPaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, in *StatsWindow, opts ...http.CallOption) (*StatsReply, error) {
 	var out StatsReply
 	pattern := "/api/shared/payment/portal/finance/stats"
@@ -1707,24 +1553,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMerchantGrant(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusSetMerchantGrant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetMyAutoRenew 更新本人计费订阅续期意愿
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMyAutoRenew(ctx context.Context, in *SubscriptionChoice, opts ...http.CallOption) (*SubscriptionView, error) {
-	var out SubscriptionView
-	pattern := "/api/shared/payment/portal/subscriptions/renewal"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSetMyAutoRenew),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

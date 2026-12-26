@@ -97,7 +97,7 @@ type SharedCatalogManagePlusClient interface {
 	ListTradeShopGrants(ctx context.Context, in *TradeShopGrantsRequest, opts ...grpc.CallOption) (*TradeShopGrantsReply, error)
 	// 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
 	CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error)
-	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
+	// 仅限内网 shared-trade 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(ctx context.Context, in *CollectionSellerRequest, opts ...grpc.CallOption) (*CollectionSellerReply, error)
 	// 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
 	ResolveOperatingScope(ctx context.Context, in *OperatingScopeRequest, opts ...grpc.CallOption) (*OperatingScopeReply, error)
@@ -771,7 +771,7 @@ type SharedCatalogManagePlusServer interface {
 	ListTradeShopGrants(context.Context, *TradeShopGrantsRequest) (*TradeShopGrantsReply, error)
 	// 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
 	CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error)
-	// 仅限内网 shared-payment 以工作负载身份查询收款对应的销方，不传员工或买方身份
+	// 仅限内网 shared-trade 以工作负载身份查询收款对应的销方，不传员工或买方身份
 	ResolveCollectionSeller(context.Context, *CollectionSellerRequest) (*CollectionSellerReply, error)
 	// 内网按动作核验库存、履约或营销的店铺、销方和执行点范围，调用方不能互用
 	ResolveOperatingScope(context.Context, *OperatingScopeRequest) (*OperatingScopeReply, error)

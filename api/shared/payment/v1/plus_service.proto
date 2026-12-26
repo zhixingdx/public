@@ -23,12 +23,14 @@ service SharedPaymentManagePlus {
   rpc ApprovePartnerMerchant(PartnerApproval) returns (PartnerMerchant) {
     option (google.api.http) = {post: "/api/shared/payment/manage/partner/approve" body: "*"};
   }
-  // 仅由交易服务核验店铺经营权后调用
-  rpc GetShopCollection(CollectionShop) returns (ShopCollectionView);
-  // [内网 gRPC] 仅交易服务按卖方店铺、订单币种和金额获取可用方式
-  rpc ListShopPaymentMethods(ShopPaymentMethodsRequest) returns (ShopPaymentMethodsReply);
-  // 绑定店铺或变更指定支付方式收款开关
-  rpc SetShopCollection(CollectionBinding) returns (ShopCollectionView);
+  // [内网 gRPC] 授权交易服务提交经目录核验的销方收款用途
+  rpc SubmitMerchantUse(MerchantUseSubmission) returns (MerchantUses);
+  // [内网 gRPC] 授权交易服务按原销方及其核验修订查可用商户
+  rpc ListMerchantUses(MerchantUseQuery) returns (MerchantUses);
+  // 平台核准、拒绝或撤销商户收款用途
+  rpc ReviewMerchantUse(MerchantUseReview) returns (MerchantUseView) {
+    option (google.api.http) = {post: "/api/shared/payment/manage/merchant/use/review" body: "*"};
+  }
 
   // [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
   rpc CreateTradePayment(CreateTradePaymentRequest) returns (CreateTradePaymentReply);
@@ -44,14 +46,6 @@ service SharedPaymentManagePlus {
   rpc CancelOrder(OwnerKey) returns (OrderView);
   // [内网 gRPC] 业务所有者代表付款人申请订单退款
   rpc RequestRefund(OwnerRefundRequest) returns (RefundView);
-  // [内网 gRPC] 业务所有者开立付款人计费订阅
-  rpc OpenSubscription(OpenSubscriptionRequest) returns (SubscriptionView);
-  // [内网 gRPC] 业务所有者读取付款人计费订阅
-  rpc CheckSubscription(OwnerKey) returns (SubscriptionView);
-  // [内网 gRPC] 业务所有者取消付款人计费订阅
-  rpc CancelSubscription(OwnerKey) returns (SubscriptionView);
-  // [内网 gRPC] 业务所有者设置付款人计费订阅续期意愿
-  rpc ToggleAutoRenew(OwnerChoice) returns (SubscriptionView);
   // [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
   rpc InspectOrder(SupportQuery) returns (OrderView) {
     option (google.api.http) = {

@@ -12,3 +12,10 @@ scoped:
   - sample/list
   - sample/readExpectation
   - experiment/report
+  - attestation/nominate
+  - attestation/get
+  - attestation/revoke
+  - review/claim
+  - review/submit
+  - review/decide
+  - review/withdraw

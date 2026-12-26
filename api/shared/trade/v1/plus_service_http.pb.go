@@ -9,7 +9,6 @@ package trade
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -76,6 +75,7 @@ const OperationSharedTradeManagePlusSetShopCollection = "/api.shared.trade.Share
 const OperationSharedTradeManagePlusSetShopGate = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
 const OperationSharedTradeManagePlusStartPayment = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
 const OperationSharedTradeManagePlusStartSubscriptionPayment = "/api.shared.trade.SharedTradeManagePlus/StartSubscriptionPayment"
+const OperationSharedTradeManagePlusSubmitMerchantUse = "/api.shared.trade.SharedTradeManagePlus/SubmitMerchantUse"
 const OperationSharedTradeManagePlusWithdrawSubscriptionAfterSale = "/api.shared.trade.SharedTradeManagePlus/WithdrawSubscriptionAfterSale"
 
 type SharedTradeManagePlusHTTPServer interface {
@@ -128,7 +128,7 @@ type SharedTradeManagePlusHTTPServer interface {
 	// GetSalesOrder 读取本店销售明细
 	GetSalesOrder(context.Context, *OrderKey) (*OrderView, error)
 	// GetShopCollection 按支付方式查看本店收款绑定与可用商户
-	GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error)
+	GetShopCollection(context.Context, *GetShopCollectionRequest) (*ShopCollectionView, error)
 	// GetShopGate 查看店铺交易开关
 	GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error)
 	// GetSubscriptionAfterSale 查看本单位订阅售后
@@ -188,13 +188,15 @@ type SharedTradeManagePlusHTTPServer interface {
 	// SetServicePolicy 设置本店人工服务接单和交付时限
 	SetServicePolicy(context.Context, *SetServicePolicyRequest) (*ShopGateView, error)
 	// SetShopCollection 按支付方式绑定本店商户或启停收款
-	SetShopCollection(context.Context, *SetShopCollectionRequest) (*v1.ShopCollectionView, error)
+	SetShopCollection(context.Context, *SetShopCollectionRequest) (*ShopCollectionView, error)
 	// SetShopGate 变更整店交易开关
 	SetShopGate(context.Context, *SetShopGateRequest) (*ShopGateView, error)
 	// StartPayment 为待付订单发起付款
 	StartPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
 	// StartSubscriptionPayment 发起本单位订阅付款
 	StartSubscriptionPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
+	// SubmitMerchantUse 按本店当前销方向支付申请商户用途授权
+	SubmitMerchantUse(context.Context, *SubmitMerchantUseRequest) (*ShopCollectionView, error)
 	// WithdrawSubscriptionAfterSale 撤回订阅售后申请
 	WithdrawSubscriptionAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
 }
@@ -222,6 +224,7 @@ func RegisterSharedTradeManagePlusHTTPServer(s *http.Server, srv SharedTradeMana
 	r.Handle("POST", "/api/shared/trade/manage/buyer/service/extension", _SharedTradeManagePlus_DecideExtension1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/detail", _SharedTradeManagePlus_GetShopCollection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/collection/set", _SharedTradeManagePlus_SetShopCollection0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/trade/manage/seller/collection/submit", _SharedTradeManagePlus_SubmitMerchantUse0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/gate/detail", _SharedTradeManagePlus_GetShopGate0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/gate/set", _SharedTradeManagePlus_SetShopGate0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/trade/manage/seller/order/list", _SharedTradeManagePlus_ListSalesOrders0_HTTP_Handler(srv))
@@ -637,7 +640,7 @@ func _SharedTradeManagePlus_GetShopCollection0_HTTP_Handler(srv SharedTradeManag
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ShopCollectionView)
+		reply := out.(*ShopCollectionView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -656,7 +659,26 @@ func _SharedTradeManagePlus_SetShopCollection0_HTTP_Handler(srv SharedTradeManag
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ShopCollectionView)
+		reply := out.(*ShopCollectionView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTradeManagePlus_SubmitMerchantUse0_HTTP_Handler(srv SharedTradeManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SubmitMerchantUseRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTradeManagePlusSubmitMerchantUse)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitMerchantUse(ctx, req.(*SubmitMerchantUseRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopCollectionView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1433,7 +1455,7 @@ type SharedTradeManagePlusHTTPClient interface {
 	// GetSalesOrder 读取本店销售明细
 	GetSalesOrder(ctx context.Context, req *OrderKey, opts ...http.CallOption) (rsp *OrderView, err error)
 	// GetShopCollection 按支付方式查看本店收款绑定与可用商户
-	GetShopCollection(ctx context.Context, req *GetShopCollectionRequest, opts ...http.CallOption) (rsp *v1.ShopCollectionView, err error)
+	GetShopCollection(ctx context.Context, req *GetShopCollectionRequest, opts ...http.CallOption) (rsp *ShopCollectionView, err error)
 	// GetShopGate 查看店铺交易开关
 	GetShopGate(ctx context.Context, req *GetShopGateRequest, opts ...http.CallOption) (rsp *ShopGateView, err error)
 	// GetSubscriptionAfterSale 查看本单位订阅售后
@@ -1493,13 +1515,15 @@ type SharedTradeManagePlusHTTPClient interface {
 	// SetServicePolicy 设置本店人工服务接单和交付时限
 	SetServicePolicy(ctx context.Context, req *SetServicePolicyRequest, opts ...http.CallOption) (rsp *ShopGateView, err error)
 	// SetShopCollection 按支付方式绑定本店商户或启停收款
-	SetShopCollection(ctx context.Context, req *SetShopCollectionRequest, opts ...http.CallOption) (rsp *v1.ShopCollectionView, err error)
+	SetShopCollection(ctx context.Context, req *SetShopCollectionRequest, opts ...http.CallOption) (rsp *ShopCollectionView, err error)
 	// SetShopGate 变更整店交易开关
 	SetShopGate(ctx context.Context, req *SetShopGateRequest, opts ...http.CallOption) (rsp *ShopGateView, err error)
 	// StartPayment 为待付订单发起付款
 	StartPayment(ctx context.Context, req *StartPaymentRequest, opts ...http.CallOption) (rsp *PaymentAction, err error)
 	// StartSubscriptionPayment 发起本单位订阅付款
 	StartSubscriptionPayment(ctx context.Context, req *StartPaymentRequest, opts ...http.CallOption) (rsp *PaymentAction, err error)
+	// SubmitMerchantUse 按本店当前销方向支付申请商户用途授权
+	SubmitMerchantUse(ctx context.Context, req *SubmitMerchantUseRequest, opts ...http.CallOption) (rsp *ShopCollectionView, err error)
 	// WithdrawSubscriptionAfterSale 撤回订阅售后申请
 	WithdrawSubscriptionAfterSale(ctx context.Context, req *WithdrawAfterSaleRequest, opts ...http.CallOption) (rsp *CaseView, err error)
 }
@@ -1945,8 +1969,8 @@ func (c *SharedTradeManagePlusHTTPClientImpl) GetSalesOrder(ctx context.Context,
 }
 
 // GetShopCollection 按支付方式查看本店收款绑定与可用商户
-func (c *SharedTradeManagePlusHTTPClientImpl) GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...http.CallOption) (*v1.ShopCollectionView, error) {
-	var out v1.ShopCollectionView
+func (c *SharedTradeManagePlusHTTPClientImpl) GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...http.CallOption) (*ShopCollectionView, error) {
+	var out ShopCollectionView
 	pattern := "/api/shared/trade/manage/seller/collection/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -2485,8 +2509,8 @@ func (c *SharedTradeManagePlusHTTPClientImpl) SetServicePolicy(ctx context.Conte
 }
 
 // SetShopCollection 按支付方式绑定本店商户或启停收款
-func (c *SharedTradeManagePlusHTTPClientImpl) SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...http.CallOption) (*v1.ShopCollectionView, error) {
-	var out v1.ShopCollectionView
+func (c *SharedTradeManagePlusHTTPClientImpl) SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...http.CallOption) (*ShopCollectionView, error) {
+	var out ShopCollectionView
 	pattern := "/api/shared/trade/manage/seller/collection/set"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -2547,6 +2571,24 @@ func (c *SharedTradeManagePlusHTTPClientImpl) StartSubscriptionPayment(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedTradeManagePlusStartSubscriptionPayment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitMerchantUse 按本店当前销方向支付申请商户用途授权
+func (c *SharedTradeManagePlusHTTPClientImpl) SubmitMerchantUse(ctx context.Context, in *SubmitMerchantUseRequest, opts ...http.CallOption) (*ShopCollectionView, error) {
+	var out ShopCollectionView
+	pattern := "/api/shared/trade/manage/seller/collection/submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTradeManagePlusSubmitMerchantUse),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

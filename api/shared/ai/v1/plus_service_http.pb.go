@@ -78,6 +78,7 @@ const OperationSharedAiManagePlusListSteps = "/api.shared.ai.SharedAiManagePlus/
 const OperationSharedAiManagePlusManageAgentBinding = "/api.shared.ai.SharedAiManagePlus/ManageAgentBinding"
 const OperationSharedAiManagePlusMyTextToSpeech = "/api.shared.ai.SharedAiManagePlus/MyTextToSpeech"
 const OperationSharedAiManagePlusNominateSample = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+const OperationSharedAiManagePlusOpenReviewMaterial = "/api.shared.ai.SharedAiManagePlus/OpenReviewMaterial"
 const OperationSharedAiManagePlusPrepareAgentTrial = "/api.shared.ai.SharedAiManagePlus/PrepareAgentTrial"
 const OperationSharedAiManagePlusPrepareEvalBatch = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
 const OperationSharedAiManagePlusPrepareGroundedTrial = "/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial"
@@ -247,6 +248,8 @@ type SharedAiManagePlusHTTPServer interface {
 	MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// OpenReviewMaterial 打开本人获派的合成盲评材料
+	OpenReviewMaterial(context.Context, *OpenReviewMaterialRequest) (*ReviewMaterialView, error)
 	// PrepareAgentTrial 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
 	PrepareAgentTrial(context.Context, *AgentTrialSpec) (*AgentTrialPlan, error)
 	// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
@@ -360,6 +363,7 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/run/agent/prepare", _SharedAiManagePlus_PrepareAgentTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/agent/start", _SharedAiManagePlus_StartAgentTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/run/agent/detail", _SharedAiManagePlus_GetAgentTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/eval/material/open", _SharedAiManagePlus_OpenReviewMaterial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/eval/prepare", _SharedAiManagePlus_PrepareEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/eval/start", _SharedAiManagePlus_StartEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/eval/detail", _SharedAiManagePlus_GetEvalBatch0_HTTP_Handler(srv))
@@ -664,6 +668,25 @@ func _SharedAiManagePlus_GetAgentTrial0_HTTP_Handler(srv SharedAiManagePlusHTTPS
 			return err
 		}
 		reply := out.(*AgentTrialRun)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_OpenReviewMaterial0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OpenReviewMaterialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusOpenReviewMaterial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.OpenReviewMaterial(ctx, req.(*OpenReviewMaterialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReviewMaterialView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2630,6 +2653,8 @@ type SharedAiManagePlusHTTPClient interface {
 	MyTextToSpeech(ctx context.Context, req *MyTextToSpeechRequest, opts ...http.CallOption) (rsp *TextToSpeechReply, err error)
 	// NominateSample 生成脱敏样本提名。
 	NominateSample(ctx context.Context, req *TrialKey, opts ...http.CallOption) (rsp *SamplePreview, err error)
+	// OpenReviewMaterial 打开本人获派的合成盲评材料
+	OpenReviewMaterial(ctx context.Context, req *OpenReviewMaterialRequest, opts ...http.CallOption) (rsp *ReviewMaterialView, err error)
 	// PrepareAgentTrial 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
 	PrepareAgentTrial(ctx context.Context, req *AgentTrialSpec, opts ...http.CallOption) (rsp *AgentTrialPlan, err error)
 	// PrepareEvalBatch 预览本人有权执行的合成评测与最坏消耗。
@@ -3791,6 +3816,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) NominateSample(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusNominateSample),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// OpenReviewMaterial 打开本人获派的合成盲评材料
+func (c *SharedAiManagePlusHTTPClientImpl) OpenReviewMaterial(ctx context.Context, in *OpenReviewMaterialRequest, opts ...http.CallOption) (*ReviewMaterialView, error) {
+	var out ReviewMaterialView
+	pattern := "/api/shared/ai/manage/eval/material/open"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusOpenReviewMaterial),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

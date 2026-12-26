@@ -406,6 +406,45 @@ message MultiMerchantGrantRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message MerchantUseDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message MerchantUseMultiReply {
+  repeated MerchantUseDetailReply data = 1;
+}
+
+message MerchantUseListReply {
+  // 数据
+  repeated MerchantUseDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneMerchantUseRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiMerchantUseRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message OrderDetailReply {
   // ID
   string id = 1;
@@ -431,8 +470,6 @@ message OrderDetailReply {
   string status = 15;
   // 已完成退款累计
   int64 refundedAmount = 19;
-  // 计费订阅
-  optional string subscriptionID = 20;
   // 实际到账时间
   int64 paidAt = 21;
   // 支付截止时间
@@ -721,49 +758,6 @@ message MultiRefundLimitRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message ShopCollectionDetailReply {
-  // ID
-  string id = 1;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 开关
-  bool switch = 213;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // 边
-}
-
-message ShopCollectionMultiReply {
-  repeated ShopCollectionDetailReply data = 1;
-}
-
-message ShopCollectionListReply {
-  // 数据
-  repeated ShopCollectionDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneShopCollectionRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiShopCollectionRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
 message ShopRefundOwnerDetailReply {
   // ID
   string id = 1;
@@ -839,67 +833,6 @@ message OneStatementRequest {
 }
 
 message MultiStatementRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message SubscriptionDetailReply {
-  // ID
-  string id = 1;
-  // 业务服务
-  string source = 2;
-  // 付款主体类型
-  string payerType = 4;
-  // 商品引用
-  string productID = 6;
-  // 最近续期订单
-  optional string latestOrderID = 8;
-  // 计费状态
-  string status = 9;
-  // 起始时间
-  int64 startAt = 10;
-  // 截止时间
-  int64 endAt = 11;
-  // 续期意愿
-  bool autoRenew = 12;
-  // 计费周期
-  string billingCycle = 13;
-  // 已入账续期次数
-  int64 renewCount = 14;
-  // 下次续期时间
-  int64 nextRenewAt = 15;
-  // 取消时间
-  int64 cancelledAt = 16;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-
-  // 边
-}
-
-message SubscriptionMultiReply {
-  repeated SubscriptionDetailReply data = 1;
-}
-
-message SubscriptionListReply {
-  // 数据
-  repeated SubscriptionDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneSubscriptionRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiSubscriptionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

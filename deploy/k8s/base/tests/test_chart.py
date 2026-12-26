@@ -220,8 +220,8 @@ class BaseChartTest(unittest.TestCase):
         # 平台站点的特约商户路由由 shared chart 在 platformHost 上登记，不能在 base 重复注册。
         shared = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())
         partner = {("POST", "/api/shared/payment/manage/" + path)
-                   for path in shared["payment"]["manage"]["paths"] if path.startswith("partner/")}
-        self.assertEqual(len(partner), 3)
+                   for path in shared["payment"]["manage"]["paths"] if path.startswith("partner/") or path == "merchant/use/review"}
+        self.assertEqual(len(partner), 4)
         self.assertFalse(partner.intersection(matches))
         self.assertEqual(expected, {key for key in matches if "/manage/" in key[1]} | partner)
         for method, action in [("GET", "settings"), ("POST", "edit")]:
