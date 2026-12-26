@@ -11,6 +11,8 @@ import "shared/payment/v1/plus_message.proto";
 import "shared/trade/v1/plus_message.proto";
 
 service SharedTradeManagePlus {
+  // 仅限 shared-invoice。开票资格按原单和已交份额核验。
+  rpc PreviewInvoice(PreviewInvoiceRequest) returns (InvoicePreview);
   // 仅独立售后内网工作负载查询原商单。预览不占用份额。
   rpc ResolveReturnScope(ReturnScopeRequest) returns (ReturnScope);
   rpc AuthorizeReverse(ReturnApproval) returns (ReturnProgress);

@@ -994,11 +994,11 @@ message SetShopGrantRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string staffID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 28, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 29, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_-]{1,63}$"}}}];
   int64 expectedRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
   bool revoke = 6;
   repeated LocationGrant scopedOperations = 7 [(buf.validate.field).repeated = {max_items: 9}];
-  repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 17}];
+  repeated HistoricalGrant historicalGrants = 8 [(buf.validate.field).repeated = {max_items: 18}];
 }
 
 message ListMyShopScopesRequest {
@@ -1068,12 +1068,12 @@ message OperatingCandidate {
   string locationID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{0,15}$"}];
 }
 
-// 库存与履约按各自允许的动作查证，员工与租户必须与经认证的调用元数据一致。
+// 按服务允许的动作查证，员工与租户必须与经认证的调用元数据一致。
 message OperatingScopeRequest {
   string tenantID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
   string realm = 2 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
   string staffID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
-  string operation = 4 [(buf.validate.field).string = {in: ["promotion", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve", "serviceStart", "serviceSubmit"]}];
+  string operation = 4 [(buf.validate.field).string = {in: ["promotion", "stockBind", "stockRead", "fulfillRead", "pickupPrepare", "pickupRedeem", "fulfillReceive", "fulfillResolve", "serviceStart", "serviceSubmit", "invoice"]}];
   repeated OperatingCandidate candidates = 5 [(buf.validate.field).repeated = {max_items: 100}];
   int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string cursor = 7 [(buf.validate.field).string = {max_bytes: 512}];
@@ -1130,6 +1130,19 @@ message FulfillmentScope {
   bool active = 8;
 }
 
+// 开票按原店、销方、绑定期核验。仅返回授权范围和已核实的经营名称，不包含核验凭证。
+message SellerOperatingScope {
+  string shopID = 1;
+  string shopName = 2;
+  int64 grantRevision = 3;
+  string sellerPartyID = 4;
+  string sellerName = 5;
+  int64 sellerPartyRevision = 6;
+  string sellerBindingID = 7;
+  bool historical = 8;
+  bool sellerActive = 9;
+}
+
 message OperatingScopeReply {
   string tenantID = 1;
   string realm = 2;
@@ -1143,6 +1156,7 @@ message OperatingScopeReply {
   repeated FulfillmentScope fulfillmentScopes = 8;
   // 营销仅按店翻页，区分整店授权和指定网点。
   repeated PromotionScope promotionScopes = 9;
+  repeated SellerOperatingScope sellerScopes = 10;
 }
 
 // 租户由受信元数据指定。按店取当前绑定，或按销方编号单独核实主体。

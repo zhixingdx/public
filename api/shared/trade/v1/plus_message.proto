@@ -1039,3 +1039,74 @@ message Redelivery {
   int64 acceptedAt = 3;
   string priorBatchID = 4;
 }
+
+// 发票内网原单用途。员工仅限采购单位或已取得该销方绑定期开票经营权的卖方。
+// 工作负载通过客户端证书确认，实际经办账号单独核对，不转发 HTTP 身份或令牌。
+message InvoiceOrigin {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1, max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {pattern:"^[a-z][a-z0-9-]{1,30}$"}];
+  string sellerTenantID = 3 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string orderID = 4 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string actorTenantID = 5 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string actorID = 6 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string access = 7 [(buf.validate.field).string = {in:["member","purchase","sales"]}];
+  bool subscription = 8;
+}
+
+message PreviewInvoiceRequest {
+  InvoiceOrigin origin = 1 [(buf.validate.field).required = true];
+}
+
+// 区间包括两端。下列金额均为每个原销售单位的分值，合计须乘区间件数。
+// 状态与金额都相同的相邻原件可以合并，whole 服务必须整行选择。
+message InvoicePortion {
+  int32 first = 1;
+  int32 last = 2;
+  int64 agreed = 3;
+  int64 reduction = 4;
+  int64 held = 5;
+  int64 invoiced = 6;
+  int64 available = 7;
+  bool delivered = 8;
+  string blocked = 9;
+  int64 autoReduction = 10;
+  int64 couponReduction = 11;
+}
+
+message InvoiceBasisLine {
+  string lineID = 1;
+  int32 lineNo = 2;
+  string productID = 3;
+  string productVersionID = 4;
+  string skuID = 5;
+  string title = 6;
+  string skuCode = 7;
+  string kind = 8;
+  string deliveryMode = 9;
+  string salesUnit = 10;
+  string invoiceUnit = 11;
+  string taxCategory = 12;
+  int32 quantity = 13;
+  repeated InvoicePortion portions = 14;
+}
+
+// 只给本次开票的成交依据，不返回付款人、支付凭证、提货码、税号或交付附件。
+// orderRevision 与 workRevision 分别对应交易、履约。预览不授权外部办理。
+message InvoicePreview {
+  string orderID = 1;
+  string sellerTenantID = 2;
+  string shopID = 3;
+  SellerSnapshot seller = 4;
+  string buyerTenantID = 5;
+  string buyerType = 6;
+  string memberID = 7;
+  int64 memberEpoch = 8;
+  bool subscription = 9;
+  string currency = 10;
+  int64 confirmedAt = 11;
+  int64 orderRevision = 12;
+  int64 workRevision = 13;
+  repeated InvoiceBasisLine lines = 14;
+  int64 checkedAt = 15;
+  string workID = 16;
+}

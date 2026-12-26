@@ -8935,6 +8935,592 @@ func (x *Redelivery) GetPriorBatchID() string {
 	return ""
 }
 
+// 发票内网原单用途。员工仅限采购单位或已取得该销方绑定期开票经营权的卖方。
+// 工作负载通过客户端证书确认，实际经办账号单独核对，不转发 HTTP 身份或令牌。
+type InvoiceOrigin struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Project        string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Realm          string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	SellerTenantID string                 `protobuf:"bytes,3,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	OrderID        string                 `protobuf:"bytes,4,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ActorTenantID  string                 `protobuf:"bytes,5,opt,name=actorTenantID,proto3" json:"actorTenantID,omitempty"`
+	ActorID        string                 `protobuf:"bytes,6,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	Access         string                 `protobuf:"bytes,7,opt,name=access,proto3" json:"access,omitempty"`
+	Subscription   bool                   `protobuf:"varint,8,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *InvoiceOrigin) Reset() {
+	*x = InvoiceOrigin{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceOrigin) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceOrigin) ProtoMessage() {}
+
+func (x *InvoiceOrigin) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceOrigin.ProtoReflect.Descriptor instead.
+func (*InvoiceOrigin) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{97}
+}
+
+func (x *InvoiceOrigin) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetActorTenantID() string {
+	if x != nil {
+		return x.ActorTenantID
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetAccess() string {
+	if x != nil {
+		return x.Access
+	}
+	return ""
+}
+
+func (x *InvoiceOrigin) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+type PreviewInvoiceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        *InvoiceOrigin         `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewInvoiceRequest) Reset() {
+	*x = PreviewInvoiceRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewInvoiceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewInvoiceRequest) ProtoMessage() {}
+
+func (x *PreviewInvoiceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewInvoiceRequest.ProtoReflect.Descriptor instead.
+func (*PreviewInvoiceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{98}
+}
+
+func (x *PreviewInvoiceRequest) GetOrigin() *InvoiceOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+// 区间包括两端。下列金额均为每个原销售单位的分值，合计须乘区间件数。
+// 状态与金额都相同的相邻原件可以合并，whole 服务必须整行选择。
+type InvoicePortion struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	First           int32                  `protobuf:"varint,1,opt,name=first,proto3" json:"first,omitempty"`
+	Last            int32                  `protobuf:"varint,2,opt,name=last,proto3" json:"last,omitempty"`
+	Agreed          int64                  `protobuf:"varint,3,opt,name=agreed,proto3" json:"agreed,omitempty"`
+	Reduction       int64                  `protobuf:"varint,4,opt,name=reduction,proto3" json:"reduction,omitempty"`
+	Held            int64                  `protobuf:"varint,5,opt,name=held,proto3" json:"held,omitempty"`
+	Invoiced        int64                  `protobuf:"varint,6,opt,name=invoiced,proto3" json:"invoiced,omitempty"`
+	Available       int64                  `protobuf:"varint,7,opt,name=available,proto3" json:"available,omitempty"`
+	Delivered       bool                   `protobuf:"varint,8,opt,name=delivered,proto3" json:"delivered,omitempty"`
+	Blocked         string                 `protobuf:"bytes,9,opt,name=blocked,proto3" json:"blocked,omitempty"`
+	AutoReduction   int64                  `protobuf:"varint,10,opt,name=autoReduction,proto3" json:"autoReduction,omitempty"`
+	CouponReduction int64                  `protobuf:"varint,11,opt,name=couponReduction,proto3" json:"couponReduction,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *InvoicePortion) Reset() {
+	*x = InvoicePortion{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoicePortion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoicePortion) ProtoMessage() {}
+
+func (x *InvoicePortion) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoicePortion.ProtoReflect.Descriptor instead.
+func (*InvoicePortion) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *InvoicePortion) GetFirst() int32 {
+	if x != nil {
+		return x.First
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetLast() int32 {
+	if x != nil {
+		return x.Last
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetAgreed() int64 {
+	if x != nil {
+		return x.Agreed
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetReduction() int64 {
+	if x != nil {
+		return x.Reduction
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetHeld() int64 {
+	if x != nil {
+		return x.Held
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetInvoiced() int64 {
+	if x != nil {
+		return x.Invoiced
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetAvailable() int64 {
+	if x != nil {
+		return x.Available
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetDelivered() bool {
+	if x != nil {
+		return x.Delivered
+	}
+	return false
+}
+
+func (x *InvoicePortion) GetBlocked() string {
+	if x != nil {
+		return x.Blocked
+	}
+	return ""
+}
+
+func (x *InvoicePortion) GetAutoReduction() int64 {
+	if x != nil {
+		return x.AutoReduction
+	}
+	return 0
+}
+
+func (x *InvoicePortion) GetCouponReduction() int64 {
+	if x != nil {
+		return x.CouponReduction
+	}
+	return 0
+}
+
+type InvoiceBasisLine struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	LineID           string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	LineNo           int32                  `protobuf:"varint,2,opt,name=lineNo,proto3" json:"lineNo,omitempty"`
+	ProductID        string                 `protobuf:"bytes,3,opt,name=productID,proto3" json:"productID,omitempty"`
+	ProductVersionID string                 `protobuf:"bytes,4,opt,name=productVersionID,proto3" json:"productVersionID,omitempty"`
+	SkuID            string                 `protobuf:"bytes,5,opt,name=skuID,proto3" json:"skuID,omitempty"`
+	Title            string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
+	SkuCode          string                 `protobuf:"bytes,7,opt,name=skuCode,proto3" json:"skuCode,omitempty"`
+	Kind             string                 `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`
+	DeliveryMode     string                 `protobuf:"bytes,9,opt,name=deliveryMode,proto3" json:"deliveryMode,omitempty"`
+	SalesUnit        string                 `protobuf:"bytes,10,opt,name=salesUnit,proto3" json:"salesUnit,omitempty"`
+	InvoiceUnit      string                 `protobuf:"bytes,11,opt,name=invoiceUnit,proto3" json:"invoiceUnit,omitempty"`
+	TaxCategory      string                 `protobuf:"bytes,12,opt,name=taxCategory,proto3" json:"taxCategory,omitempty"`
+	Quantity         int32                  `protobuf:"varint,13,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	Portions         []*InvoicePortion      `protobuf:"bytes,14,rep,name=portions,proto3" json:"portions,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *InvoiceBasisLine) Reset() {
+	*x = InvoiceBasisLine{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceBasisLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceBasisLine) ProtoMessage() {}
+
+func (x *InvoiceBasisLine) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceBasisLine.ProtoReflect.Descriptor instead.
+func (*InvoiceBasisLine) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *InvoiceBasisLine) GetLineID() string {
+	if x != nil {
+		return x.LineID
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetLineNo() int32 {
+	if x != nil {
+		return x.LineNo
+	}
+	return 0
+}
+
+func (x *InvoiceBasisLine) GetProductID() string {
+	if x != nil {
+		return x.ProductID
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetProductVersionID() string {
+	if x != nil {
+		return x.ProductVersionID
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetSkuID() string {
+	if x != nil {
+		return x.SkuID
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetSkuCode() string {
+	if x != nil {
+		return x.SkuCode
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetDeliveryMode() string {
+	if x != nil {
+		return x.DeliveryMode
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetSalesUnit() string {
+	if x != nil {
+		return x.SalesUnit
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetInvoiceUnit() string {
+	if x != nil {
+		return x.InvoiceUnit
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetTaxCategory() string {
+	if x != nil {
+		return x.TaxCategory
+	}
+	return ""
+}
+
+func (x *InvoiceBasisLine) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *InvoiceBasisLine) GetPortions() []*InvoicePortion {
+	if x != nil {
+		return x.Portions
+	}
+	return nil
+}
+
+// 只给本次开票的成交依据，不返回付款人、支付凭证、提货码、税号或交付附件。
+// orderRevision 与 workRevision 分别对应交易、履约。预览不授权外部办理。
+type InvoicePreview struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrderID        string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	SellerTenantID string                 `protobuf:"bytes,2,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Seller         *SellerSnapshot        `protobuf:"bytes,4,opt,name=seller,proto3" json:"seller,omitempty"`
+	BuyerTenantID  string                 `protobuf:"bytes,5,opt,name=buyerTenantID,proto3" json:"buyerTenantID,omitempty"`
+	BuyerType      string                 `protobuf:"bytes,6,opt,name=buyerType,proto3" json:"buyerType,omitempty"`
+	MemberID       string                 `protobuf:"bytes,7,opt,name=memberID,proto3" json:"memberID,omitempty"`
+	MemberEpoch    int64                  `protobuf:"varint,8,opt,name=memberEpoch,proto3" json:"memberEpoch,omitempty"`
+	Subscription   bool                   `protobuf:"varint,9,opt,name=subscription,proto3" json:"subscription,omitempty"`
+	Currency       string                 `protobuf:"bytes,10,opt,name=currency,proto3" json:"currency,omitempty"`
+	ConfirmedAt    int64                  `protobuf:"varint,11,opt,name=confirmedAt,proto3" json:"confirmedAt,omitempty"`
+	OrderRevision  int64                  `protobuf:"varint,12,opt,name=orderRevision,proto3" json:"orderRevision,omitempty"`
+	WorkRevision   int64                  `protobuf:"varint,13,opt,name=workRevision,proto3" json:"workRevision,omitempty"`
+	Lines          []*InvoiceBasisLine    `protobuf:"bytes,14,rep,name=lines,proto3" json:"lines,omitempty"`
+	CheckedAt      int64                  `protobuf:"varint,15,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	WorkID         string                 `protobuf:"bytes,16,opt,name=workID,proto3" json:"workID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *InvoicePreview) Reset() {
+	*x = InvoicePreview{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoicePreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoicePreview) ProtoMessage() {}
+
+func (x *InvoicePreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoicePreview.ProtoReflect.Descriptor instead.
+func (*InvoicePreview) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{101}
+}
+
+func (x *InvoicePreview) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetSeller() *SellerSnapshot {
+	if x != nil {
+		return x.Seller
+	}
+	return nil
+}
+
+func (x *InvoicePreview) GetBuyerTenantID() string {
+	if x != nil {
+		return x.BuyerTenantID
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetBuyerType() string {
+	if x != nil {
+		return x.BuyerType
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetMemberID() string {
+	if x != nil {
+		return x.MemberID
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetMemberEpoch() int64 {
+	if x != nil {
+		return x.MemberEpoch
+	}
+	return 0
+}
+
+func (x *InvoicePreview) GetSubscription() bool {
+	if x != nil {
+		return x.Subscription
+	}
+	return false
+}
+
+func (x *InvoicePreview) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *InvoicePreview) GetConfirmedAt() int64 {
+	if x != nil {
+		return x.ConfirmedAt
+	}
+	return 0
+}
+
+func (x *InvoicePreview) GetOrderRevision() int64 {
+	if x != nil {
+		return x.OrderRevision
+	}
+	return 0
+}
+
+func (x *InvoicePreview) GetWorkRevision() int64 {
+	if x != nil {
+		return x.WorkRevision
+	}
+	return 0
+}
+
+func (x *InvoicePreview) GetLines() []*InvoiceBasisLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *InvoicePreview) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *InvoicePreview) GetWorkID() string {
+	if x != nil {
+		return x.WorkID
+	}
+	return ""
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -9848,7 +10434,65 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"acceptedAt\x18\x03 \x01(\x03R\n" +
 	"acceptedAt\x12\"\n" +
-	"\fpriorBatchID\x18\x04 \x01(\tR\fpriorBatchIDBK\n" +
+	"\fpriorBatchID\x18\x04 \x01(\tR\fpriorBatchID\"\xbf\x03\n" +
+	"\rInvoiceOrigin\x12#\n" +
+	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x123\n" +
+	"\x05realm\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12D\n" +
+	"\x0esellerTenantID\x18\x03 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x0esellerTenantID\x126\n" +
+	"\aorderID\x18\x04 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\aorderID\x12B\n" +
+	"\ractorTenantID\x18\x05 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\ractorTenantID\x126\n" +
+	"\aactorID\x18\x06 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\aactorID\x126\n" +
+	"\x06access\x18\a \x01(\tB\x1e\xbaH\x1br\x19R\x06memberR\bpurchaseR\x05salesR\x06access\x12\"\n" +
+	"\fsubscription\x18\b \x01(\bR\fsubscription\"X\n" +
+	"\x15PreviewInvoiceRequest\x12?\n" +
+	"\x06origin\x18\x01 \x01(\v2\x1f.api.shared.trade.InvoiceOriginB\x06\xbaH\x03\xc8\x01\x01R\x06origin\"\xc6\x02\n" +
+	"\x0eInvoicePortion\x12\x14\n" +
+	"\x05first\x18\x01 \x01(\x05R\x05first\x12\x12\n" +
+	"\x04last\x18\x02 \x01(\x05R\x04last\x12\x16\n" +
+	"\x06agreed\x18\x03 \x01(\x03R\x06agreed\x12\x1c\n" +
+	"\treduction\x18\x04 \x01(\x03R\treduction\x12\x12\n" +
+	"\x04held\x18\x05 \x01(\x03R\x04held\x12\x1a\n" +
+	"\binvoiced\x18\x06 \x01(\x03R\binvoiced\x12\x1c\n" +
+	"\tavailable\x18\a \x01(\x03R\tavailable\x12\x1c\n" +
+	"\tdelivered\x18\b \x01(\bR\tdelivered\x12\x18\n" +
+	"\ablocked\x18\t \x01(\tR\ablocked\x12$\n" +
+	"\rautoReduction\x18\n" +
+	" \x01(\x03R\rautoReduction\x12(\n" +
+	"\x0fcouponReduction\x18\v \x01(\x03R\x0fcouponReduction\"\xc6\x03\n" +
+	"\x10InvoiceBasisLine\x12\x16\n" +
+	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x16\n" +
+	"\x06lineNo\x18\x02 \x01(\x05R\x06lineNo\x12\x1c\n" +
+	"\tproductID\x18\x03 \x01(\tR\tproductID\x12*\n" +
+	"\x10productVersionID\x18\x04 \x01(\tR\x10productVersionID\x12\x14\n" +
+	"\x05skuID\x18\x05 \x01(\tR\x05skuID\x12\x14\n" +
+	"\x05title\x18\x06 \x01(\tR\x05title\x12\x18\n" +
+	"\askuCode\x18\a \x01(\tR\askuCode\x12\x12\n" +
+	"\x04kind\x18\b \x01(\tR\x04kind\x12\"\n" +
+	"\fdeliveryMode\x18\t \x01(\tR\fdeliveryMode\x12\x1c\n" +
+	"\tsalesUnit\x18\n" +
+	" \x01(\tR\tsalesUnit\x12 \n" +
+	"\vinvoiceUnit\x18\v \x01(\tR\vinvoiceUnit\x12 \n" +
+	"\vtaxCategory\x18\f \x01(\tR\vtaxCategory\x12\x1a\n" +
+	"\bquantity\x18\r \x01(\x05R\bquantity\x12<\n" +
+	"\bportions\x18\x0e \x03(\v2 .api.shared.trade.InvoicePortionR\bportions\"\xc2\x04\n" +
+	"\x0eInvoicePreview\x12\x18\n" +
+	"\aorderID\x18\x01 \x01(\tR\aorderID\x12&\n" +
+	"\x0esellerTenantID\x18\x02 \x01(\tR\x0esellerTenantID\x12\x16\n" +
+	"\x06shopID\x18\x03 \x01(\tR\x06shopID\x128\n" +
+	"\x06seller\x18\x04 \x01(\v2 .api.shared.trade.SellerSnapshotR\x06seller\x12$\n" +
+	"\rbuyerTenantID\x18\x05 \x01(\tR\rbuyerTenantID\x12\x1c\n" +
+	"\tbuyerType\x18\x06 \x01(\tR\tbuyerType\x12\x1a\n" +
+	"\bmemberID\x18\a \x01(\tR\bmemberID\x12 \n" +
+	"\vmemberEpoch\x18\b \x01(\x03R\vmemberEpoch\x12\"\n" +
+	"\fsubscription\x18\t \x01(\bR\fsubscription\x12\x1a\n" +
+	"\bcurrency\x18\n" +
+	" \x01(\tR\bcurrency\x12 \n" +
+	"\vconfirmedAt\x18\v \x01(\x03R\vconfirmedAt\x12$\n" +
+	"\rorderRevision\x18\f \x01(\x03R\rorderRevision\x12\"\n" +
+	"\fworkRevision\x18\r \x01(\x03R\fworkRevision\x128\n" +
+	"\x05lines\x18\x0e \x03(\v2\".api.shared.trade.InvoiceBasisLineR\x05lines\x12\x1c\n" +
+	"\tcheckedAt\x18\x0f \x01(\x03R\tcheckedAt\x12\x16\n" +
+	"\x06workID\x18\x10 \x01(\tR\x06workIDBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -9863,7 +10507,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 98)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 103)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -9962,87 +10606,96 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*ReturnProgress)(nil),                       // 94: api.shared.trade.ReturnProgress
 	(*ReturnApproval)(nil),                       // 95: api.shared.trade.ReturnApproval
 	(*Redelivery)(nil),                           // 96: api.shared.trade.Redelivery
-	nil,                                          // 97: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*InvoiceOrigin)(nil),                        // 97: api.shared.trade.InvoiceOrigin
+	(*PreviewInvoiceRequest)(nil),                // 98: api.shared.trade.PreviewInvoiceRequest
+	(*InvoicePortion)(nil),                       // 99: api.shared.trade.InvoicePortion
+	(*InvoiceBasisLine)(nil),                     // 100: api.shared.trade.InvoiceBasisLine
+	(*InvoicePreview)(nil),                       // 101: api.shared.trade.InvoicePreview
+	nil,                                          // 102: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
-	1,  // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
-	0,  // 1: api.shared.trade.CreateQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
-	2,  // 2: api.shared.trade.CreateQuoteRequest.cart:type_name -> api.shared.trade.CartChoice
-	3,  // 3: api.shared.trade.CreateQuoteRequest.coupon:type_name -> api.shared.trade.CouponChoice
-	0,  // 4: api.shared.trade.CreateMemberQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
-	2,  // 5: api.shared.trade.CreateMemberQuoteRequest.cart:type_name -> api.shared.trade.CartChoice
-	3,  // 6: api.shared.trade.CreateMemberQuoteRequest.coupon:type_name -> api.shared.trade.CouponChoice
-	14, // 7: api.shared.trade.SetServicePolicyRequest.policy:type_name -> api.shared.trade.ServicePolicy
-	20, // 8: api.shared.trade.DeliveryRequest.ranges:type_name -> api.shared.trade.ServiceRange
-	20, // 9: api.shared.trade.ServiceBatch.ranges:type_name -> api.shared.trade.ServiceRange
-	22, // 10: api.shared.trade.ServiceBatch.pickup:type_name -> api.shared.trade.PickupBatch
-	25, // 11: api.shared.trade.ServiceWork.batches:type_name -> api.shared.trade.ServiceBatch
-	31, // 12: api.shared.trade.LinePricing.sources:type_name -> api.shared.trade.SelectionSource
-	32, // 13: api.shared.trade.LinePricing.units:type_name -> api.shared.trade.UnitShare
-	30, // 14: api.shared.trade.ItemSnapshot.specs:type_name -> api.shared.trade.Spec
-	69, // 15: api.shared.trade.ItemSnapshot.subscription:type_name -> api.shared.trade.SubscriptionPlan
-	33, // 16: api.shared.trade.ItemSnapshot.pricing:type_name -> api.shared.trade.LinePricing
-	34, // 17: api.shared.trade.QuoteLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
-	3,  // 18: api.shared.trade.QuoteDiscounts.choice:type_name -> api.shared.trade.CouponChoice
-	38, // 19: api.shared.trade.QuoteDiscounts.applied:type_name -> api.shared.trade.AppliedDiscount
-	39, // 20: api.shared.trade.QuoteDiscounts.options:type_name -> api.shared.trade.CouponEstimate
-	35, // 21: api.shared.trade.QuoteView.lines:type_name -> api.shared.trade.QuoteLineView
-	74, // 22: api.shared.trade.QuoteView.subscription:type_name -> api.shared.trade.SubscriptionPreview
-	36, // 23: api.shared.trade.QuoteView.seller:type_name -> api.shared.trade.SellerSnapshot
-	37, // 24: api.shared.trade.QuoteView.paymentCandidates:type_name -> api.shared.trade.PaymentOption
-	14, // 25: api.shared.trade.QuoteView.servicePolicy:type_name -> api.shared.trade.ServicePolicy
-	2,  // 26: api.shared.trade.QuoteView.cart:type_name -> api.shared.trade.CartChoice
-	40, // 27: api.shared.trade.QuoteView.discounts:type_name -> api.shared.trade.QuoteDiscounts
-	41, // 28: api.shared.trade.QuoteView.pickup:type_name -> api.shared.trade.PickupPoint
-	36, // 29: api.shared.trade.OrderSummary.seller:type_name -> api.shared.trade.SellerSnapshot
-	14, // 30: api.shared.trade.OrderSummary.servicePolicy:type_name -> api.shared.trade.ServicePolicy
-	41, // 31: api.shared.trade.OrderSummary.pickup:type_name -> api.shared.trade.PickupPoint
-	43, // 32: api.shared.trade.OrderPage.data:type_name -> api.shared.trade.OrderSummary
-	34, // 33: api.shared.trade.OrderLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
-	50, // 34: api.shared.trade.OrderLineView.delivery:type_name -> api.shared.trade.DeliveryView
-	43, // 35: api.shared.trade.OrderView.summary:type_name -> api.shared.trade.OrderSummary
-	48, // 36: api.shared.trade.OrderView.activePayment:type_name -> api.shared.trade.PaymentView
-	45, // 37: api.shared.trade.OrderView.lines:type_name -> api.shared.trade.OrderLineView
-	46, // 38: api.shared.trade.OrderView.activities:type_name -> api.shared.trade.Activity
-	37, // 39: api.shared.trade.OrderView.paymentCandidates:type_name -> api.shared.trade.PaymentOption
-	26, // 40: api.shared.trade.OrderView.serviceWork:type_name -> api.shared.trade.ServiceWork
-	27, // 41: api.shared.trade.OrderView.extension:type_name -> api.shared.trade.ServiceExtension
-	38, // 42: api.shared.trade.OrderView.discounts:type_name -> api.shared.trade.AppliedDiscount
-	48, // 43: api.shared.trade.PaymentAction.payment:type_name -> api.shared.trade.PaymentView
-	14, // 44: api.shared.trade.ShopGateView.servicePolicy:type_name -> api.shared.trade.ServicePolicy
-	14, // 45: api.shared.trade.ShopGateView.pickupPolicy:type_name -> api.shared.trade.ServicePolicy
-	61, // 46: api.shared.trade.CaseView.lines:type_name -> api.shared.trade.CaseLine
-	62, // 47: api.shared.trade.CasePage.data:type_name -> api.shared.trade.CaseView
-	64, // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
-	65, // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
-	67, // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	97, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
-	34, // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
-	71, // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
-	76, // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
-	82, // 55: api.shared.trade.ReturnScope.source:type_name -> api.shared.trade.ReturnScopeRequest
-	83, // 56: api.shared.trade.ReturnScope.bindings:type_name -> api.shared.trade.ReturnBinding
-	85, // 57: api.shared.trade.PreviewReturnRequest.origin:type_name -> api.shared.trade.ReturnOrigin
-	20, // 58: api.shared.trade.ReturnShare.range:type_name -> api.shared.trade.ServiceRange
-	43, // 59: api.shared.trade.ReturnPreview.summary:type_name -> api.shared.trade.OrderSummary
-	45, // 60: api.shared.trade.ReturnPreview.lines:type_name -> api.shared.trade.OrderLineView
-	26, // 61: api.shared.trade.ReturnPreview.work:type_name -> api.shared.trade.ServiceWork
-	87, // 62: api.shared.trade.ReturnPreview.shares:type_name -> api.shared.trade.ReturnShare
-	96, // 63: api.shared.trade.ReturnPreview.redeliveries:type_name -> api.shared.trade.Redelivery
-	89, // 64: api.shared.trade.ReturnPreview.balances:type_name -> api.shared.trade.ReturnBalance
-	20, // 65: api.shared.trade.ReturnBalance.units:type_name -> api.shared.trade.ServiceRange
-	20, // 66: api.shared.trade.ReturnPart.units:type_name -> api.shared.trade.ServiceRange
-	85, // 67: api.shared.trade.ReturnCommand.origin:type_name -> api.shared.trade.ReturnOrigin
-	90, // 68: api.shared.trade.ReturnCommand.parts:type_name -> api.shared.trade.ReturnPart
-	85, // 69: api.shared.trade.ReturnLookup.origin:type_name -> api.shared.trade.ReturnOrigin
-	93, // 70: api.shared.trade.ReturnProgress.positions:type_name -> api.shared.trade.ReturnPositionView
-	85, // 71: api.shared.trade.ReturnApproval.origin:type_name -> api.shared.trade.ReturnOrigin
-	20, // 72: api.shared.trade.Redelivery.units:type_name -> api.shared.trade.ServiceRange
-	73, // [73:73] is the sub-list for method output_type
-	73, // [73:73] is the sub-list for method input_type
-	73, // [73:73] is the sub-list for extension type_name
-	73, // [73:73] is the sub-list for extension extendee
-	0,  // [0:73] is the sub-list for field type_name
+	1,   // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
+	0,   // 1: api.shared.trade.CreateQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
+	2,   // 2: api.shared.trade.CreateQuoteRequest.cart:type_name -> api.shared.trade.CartChoice
+	3,   // 3: api.shared.trade.CreateQuoteRequest.coupon:type_name -> api.shared.trade.CouponChoice
+	0,   // 4: api.shared.trade.CreateMemberQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
+	2,   // 5: api.shared.trade.CreateMemberQuoteRequest.cart:type_name -> api.shared.trade.CartChoice
+	3,   // 6: api.shared.trade.CreateMemberQuoteRequest.coupon:type_name -> api.shared.trade.CouponChoice
+	14,  // 7: api.shared.trade.SetServicePolicyRequest.policy:type_name -> api.shared.trade.ServicePolicy
+	20,  // 8: api.shared.trade.DeliveryRequest.ranges:type_name -> api.shared.trade.ServiceRange
+	20,  // 9: api.shared.trade.ServiceBatch.ranges:type_name -> api.shared.trade.ServiceRange
+	22,  // 10: api.shared.trade.ServiceBatch.pickup:type_name -> api.shared.trade.PickupBatch
+	25,  // 11: api.shared.trade.ServiceWork.batches:type_name -> api.shared.trade.ServiceBatch
+	31,  // 12: api.shared.trade.LinePricing.sources:type_name -> api.shared.trade.SelectionSource
+	32,  // 13: api.shared.trade.LinePricing.units:type_name -> api.shared.trade.UnitShare
+	30,  // 14: api.shared.trade.ItemSnapshot.specs:type_name -> api.shared.trade.Spec
+	69,  // 15: api.shared.trade.ItemSnapshot.subscription:type_name -> api.shared.trade.SubscriptionPlan
+	33,  // 16: api.shared.trade.ItemSnapshot.pricing:type_name -> api.shared.trade.LinePricing
+	34,  // 17: api.shared.trade.QuoteLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
+	3,   // 18: api.shared.trade.QuoteDiscounts.choice:type_name -> api.shared.trade.CouponChoice
+	38,  // 19: api.shared.trade.QuoteDiscounts.applied:type_name -> api.shared.trade.AppliedDiscount
+	39,  // 20: api.shared.trade.QuoteDiscounts.options:type_name -> api.shared.trade.CouponEstimate
+	35,  // 21: api.shared.trade.QuoteView.lines:type_name -> api.shared.trade.QuoteLineView
+	74,  // 22: api.shared.trade.QuoteView.subscription:type_name -> api.shared.trade.SubscriptionPreview
+	36,  // 23: api.shared.trade.QuoteView.seller:type_name -> api.shared.trade.SellerSnapshot
+	37,  // 24: api.shared.trade.QuoteView.paymentCandidates:type_name -> api.shared.trade.PaymentOption
+	14,  // 25: api.shared.trade.QuoteView.servicePolicy:type_name -> api.shared.trade.ServicePolicy
+	2,   // 26: api.shared.trade.QuoteView.cart:type_name -> api.shared.trade.CartChoice
+	40,  // 27: api.shared.trade.QuoteView.discounts:type_name -> api.shared.trade.QuoteDiscounts
+	41,  // 28: api.shared.trade.QuoteView.pickup:type_name -> api.shared.trade.PickupPoint
+	36,  // 29: api.shared.trade.OrderSummary.seller:type_name -> api.shared.trade.SellerSnapshot
+	14,  // 30: api.shared.trade.OrderSummary.servicePolicy:type_name -> api.shared.trade.ServicePolicy
+	41,  // 31: api.shared.trade.OrderSummary.pickup:type_name -> api.shared.trade.PickupPoint
+	43,  // 32: api.shared.trade.OrderPage.data:type_name -> api.shared.trade.OrderSummary
+	34,  // 33: api.shared.trade.OrderLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
+	50,  // 34: api.shared.trade.OrderLineView.delivery:type_name -> api.shared.trade.DeliveryView
+	43,  // 35: api.shared.trade.OrderView.summary:type_name -> api.shared.trade.OrderSummary
+	48,  // 36: api.shared.trade.OrderView.activePayment:type_name -> api.shared.trade.PaymentView
+	45,  // 37: api.shared.trade.OrderView.lines:type_name -> api.shared.trade.OrderLineView
+	46,  // 38: api.shared.trade.OrderView.activities:type_name -> api.shared.trade.Activity
+	37,  // 39: api.shared.trade.OrderView.paymentCandidates:type_name -> api.shared.trade.PaymentOption
+	26,  // 40: api.shared.trade.OrderView.serviceWork:type_name -> api.shared.trade.ServiceWork
+	27,  // 41: api.shared.trade.OrderView.extension:type_name -> api.shared.trade.ServiceExtension
+	38,  // 42: api.shared.trade.OrderView.discounts:type_name -> api.shared.trade.AppliedDiscount
+	48,  // 43: api.shared.trade.PaymentAction.payment:type_name -> api.shared.trade.PaymentView
+	14,  // 44: api.shared.trade.ShopGateView.servicePolicy:type_name -> api.shared.trade.ServicePolicy
+	14,  // 45: api.shared.trade.ShopGateView.pickupPolicy:type_name -> api.shared.trade.ServicePolicy
+	61,  // 46: api.shared.trade.CaseView.lines:type_name -> api.shared.trade.CaseLine
+	62,  // 47: api.shared.trade.CasePage.data:type_name -> api.shared.trade.CaseView
+	64,  // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
+	65,  // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
+	67,  // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
+	102, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	34,  // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
+	71,  // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
+	76,  // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
+	82,  // 55: api.shared.trade.ReturnScope.source:type_name -> api.shared.trade.ReturnScopeRequest
+	83,  // 56: api.shared.trade.ReturnScope.bindings:type_name -> api.shared.trade.ReturnBinding
+	85,  // 57: api.shared.trade.PreviewReturnRequest.origin:type_name -> api.shared.trade.ReturnOrigin
+	20,  // 58: api.shared.trade.ReturnShare.range:type_name -> api.shared.trade.ServiceRange
+	43,  // 59: api.shared.trade.ReturnPreview.summary:type_name -> api.shared.trade.OrderSummary
+	45,  // 60: api.shared.trade.ReturnPreview.lines:type_name -> api.shared.trade.OrderLineView
+	26,  // 61: api.shared.trade.ReturnPreview.work:type_name -> api.shared.trade.ServiceWork
+	87,  // 62: api.shared.trade.ReturnPreview.shares:type_name -> api.shared.trade.ReturnShare
+	96,  // 63: api.shared.trade.ReturnPreview.redeliveries:type_name -> api.shared.trade.Redelivery
+	89,  // 64: api.shared.trade.ReturnPreview.balances:type_name -> api.shared.trade.ReturnBalance
+	20,  // 65: api.shared.trade.ReturnBalance.units:type_name -> api.shared.trade.ServiceRange
+	20,  // 66: api.shared.trade.ReturnPart.units:type_name -> api.shared.trade.ServiceRange
+	85,  // 67: api.shared.trade.ReturnCommand.origin:type_name -> api.shared.trade.ReturnOrigin
+	90,  // 68: api.shared.trade.ReturnCommand.parts:type_name -> api.shared.trade.ReturnPart
+	85,  // 69: api.shared.trade.ReturnLookup.origin:type_name -> api.shared.trade.ReturnOrigin
+	93,  // 70: api.shared.trade.ReturnProgress.positions:type_name -> api.shared.trade.ReturnPositionView
+	85,  // 71: api.shared.trade.ReturnApproval.origin:type_name -> api.shared.trade.ReturnOrigin
+	20,  // 72: api.shared.trade.Redelivery.units:type_name -> api.shared.trade.ServiceRange
+	97,  // 73: api.shared.trade.PreviewInvoiceRequest.origin:type_name -> api.shared.trade.InvoiceOrigin
+	99,  // 74: api.shared.trade.InvoiceBasisLine.portions:type_name -> api.shared.trade.InvoicePortion
+	36,  // 75: api.shared.trade.InvoicePreview.seller:type_name -> api.shared.trade.SellerSnapshot
+	100, // 76: api.shared.trade.InvoicePreview.lines:type_name -> api.shared.trade.InvoiceBasisLine
+	77,  // [77:77] is the sub-list for method output_type
+	77,  // [77:77] is the sub-list for method input_type
+	77,  // [77:77] is the sub-list for extension type_name
+	77,  // [77:77] is the sub-list for extension extendee
+	0,   // [0:77] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -10057,7 +10710,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   98,
+			NumMessages:   103,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
