@@ -8,17 +8,17 @@ option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
 option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
-// Payer 声明由受信业务服务核验的付款主体类型与标识。
+// Payer 由受信来源按目标租户和已核验会话确定。member 是本站成员，staff 是租户员工，禁止平台通行证。
 message Payer {
   string type = 1 [(buf.validate.field).string = {
     in: [
       "staff",
-      "user"
+      "member"
     ]
   }];
   string id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 15
   }];
 }
 

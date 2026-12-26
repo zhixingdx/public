@@ -56,6 +56,8 @@ helm upgrade --install web-acme deploy/k8s/web -n dev-web -f acme.yaml --reset-v
 | `staffSite.passwordChange` | 员工修改密码 |
 | `staffSite.thirdPartyLogin` | 已有 IAM 第三方登录授权和授权码换票 |
 
+员工站的 `env.json` 由同一组站点开关写入 `extensions.staffSeller` 与 `extensions.staffFinance`。独立员工站默认以 `extensions.tenantValidity=local` 读取有效期，也可选择 `header`。页面仅在值为布尔真时显示对应入口，缺省关闭。手工设置与路由冲突时拒绝渲染。页面可见性不授予员工权限，IAM、店铺范围及原经营期仍由服务逐次核实。
+
 后四项默认关闭。网关只接受 HTTPS，在同一域名下按方法和路径转发，保留原 Host，清理外来身份头并写入绑定的租户和渠道。请求 Cookie 和响应 Set-Cookie 会被清除，租户有效期采用默认本地模式或 Header。员工身份、经营范围和分岗审批仍由后端核验。
 
 两个独立站只允许同源页面嵌入。网关全局 `security` 规则会重写上游响应头，独立站在页面路由和 Nginx 使用相同的来源策略。部署后从浏览器检查首页、登录页和深链的最终 `Referrer-Policy`。员工站应为 `no-referrer`，成员站应为 `same-origin`，两站仍保留网关的 HSTS 等其他防护。

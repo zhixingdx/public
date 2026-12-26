@@ -8,7 +8,7 @@ staffSite:
   tenantID: "" # 字符串，须与 hosts 唯一域名的首段对应，大小写敏感。
   realm: "" # base-tenant 中该单位所属的渠道。
   seller: false # 订阅商品上架与卖方售后入口，仍需官方店、经营范围与 IAM 授权。
-  finance: false # 支付 Portal 中的交易收款查询、退款查询和财务审核。
+  finance: false # 交易收退查询与复核，支付员工入口签发和查询本人确认。
   thirdPartyLogin: false # IAM 发布第三方登录服务商前，先配置回调与日志脱敏并开启授权和换票。
   passwordChange: false # 由允许员工自助修改密码的站点显式开启。
 # 成员站使用 web-member-web 镜像，与员工站分开安装。页面和网关使用同一组绑定。

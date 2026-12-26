@@ -103,6 +103,24 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual((len(apply), len(remove), apply[0]["template"]), (1, 1, "web-s3"))
         self.assertNotIn("value", apply[0])
 
+    def test_finance_and_seller_menus_follow_the_site_routes(self):
+        for seller, finance in [(False, False), (True, False), (False, True), (True, True)]:
+            site = dict(STAFF, seller=seller, finance=finance)
+            config = objects(site, nginx={"image": "example:test", "env": {"extensions": {"tenantValidity": "header"}}})
+            env = json.loads(config["web-acme-nginx"]["data"]["env.json"])
+            self.assertEqual(env["extensions"], {
+                "staffSeller": seller, "staffFinance": finance, "tenantValidity": "header",
+            })
+            routes = paths(plans(site)[0])
+            self.assertEqual("/api/shared/trade/manage/subscription/seller/preview" in routes, seller)
+            self.assertEqual("/api/shared/payment/portal/finance/confirmation/confirm" in routes, finance)
+        env = json.loads(objects(STAFF, nginx={"image": "example:test"})["web-acme-nginx"]["data"]["env.json"])
+        self.assertEqual(env["extensions"], {"staffSeller": False, "staffFinance": False, "tenantValidity": "local"})
+        for invalid in ({"staffSeller": True}, {"staffFinance": "true"}, "enabled"):
+            result = render(STAFF, nginx={"image": "example:test", "env": {"extensions": invalid}})
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("extensions", result.stderr)
+
     def test_exact_methods_services_and_headers(self):
         rules, remove = plans(SELLER)
         self.assertEqual(len(rules), 16)

@@ -18,7 +18,16 @@
 {{- end }}
 {{- if and (hasKey $env "tenantValidity") (not (has $env.tenantValidity (list "local" "header"))) }}{{ fail "成员站 tenantValidity 仅支持 local 或 header" }}{{ end }}
 {{- else if $staff }}
-{{- $config := $env | default dict }}
+{{- $env = deepCopy ($env | default dict) }}
+{{- $config := $env }}
+{{- if and (hasKey $env "extensions") (not (kindIs "map" $env.extensions)) }}{{ fail "员工站 extensions 需要公开配置对象" }}{{ end }}
+{{- $extensions := $env.extensions | default dict }}
+{{- range $key, $value := dict "staffSeller" .Values.staffSite.seller "staffFinance" .Values.staffSite.finance }}
+{{- if and (hasKey $extensions $key) (not (deepEqual (get $extensions $key) $value)) }}{{ fail (printf "nginx.env.extensions.%s 与员工站路由冲突" $key) }}{{ end }}
+{{- $_ := set $extensions $key $value }}
+{{- end }}
+{{- if not (hasKey $extensions "tenantValidity") }}{{ $_ := set $extensions "tenantValidity" "local" }}{{ end }}
+{{- $_ := set $env "extensions" $extensions }}
 {{- range $key, $value := dict "apiBaseURL" "/api" "realm" .Values.staffSite.realm "tenantID" .Values.staffSite.tenantID }}
 {{- if and (hasKey $config $key) (ne (get $config $key) $value) }}{{ fail (printf "nginx.env.%s 与员工站绑定冲突" $key) }}{{ end }}
 {{- end }}

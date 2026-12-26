@@ -272,6 +272,10 @@ subscriptionPurchase:
 
 在 `shared-payment-runtime` Secret 的 `config.yaml` 中按[支付示例](../../../backend/shared/payment/configs/examples/zz-deployment.yaml.example)提供 32 字节 `data.secret`、MySQL DSN、Redis 密码、审计配置及必要的证书路径和授权。文件引用改用只读挂载目录 `/run/service-secret/`。Secret 最后加载，勿覆盖 Chart 的认证、回调和存储地址。
 
+通用直联可独立部署。仅给明确核准的业务服务提供 `extra.owners`，逐一限制目标租户、动作、`payerTypes` 和 `directChannelIDs`。只为原单查退保留的凭据不得重新开放新收。无需目录、交易或额外交易唤醒配置。
+
+使用交易联动时单独登记 `extra.owners.shared-trade`，对照交易的实际 Temporal 配置按需填写 `wake`。默认队列为 `shared-trade`、工作流 ID 为 `shared-trade/drain-work`、类型为 `DrainWork`、信号为 `payment-changed`。消息仅提示交易按原键查证，丢失时由交易巡检补查。
+
 交易服务核验销方、收款绑定与原经营期的店铺财务权限。支付只接受经过交易服务核权的内网请求，退款等关键结论还需支付员工入口的单次本人确认。支付无需目录客户端证书和 10116 网络准入。
 
 支付的整个 gRPC 监听（含历史业务 RPC）强制双向 TLS。Secret 同时提供 `service.crt`、`service.key` 和用于验证客户端证书的 `ca.crt`，调用方使用匹配 SPIFFE 服务名的证书。Chart 固定设置 `OIPIVOT_REQUIRE_GRPC_MTLS=true`，合并配置后若证书缺失、不可读或失效配置导致监听无法校验客户端，进程拒绝启动。`services.payment.config` 仅接受 `data.noCreateSchema` 布尔值。保留原密钥，更新 Secret 后滚动重启。

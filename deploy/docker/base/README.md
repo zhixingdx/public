@@ -138,7 +138,7 @@ extra:
 
 扩展组的[发票](../../../backend/shared/invoice/README.md)独立建库，依赖交易、目录、私有存储、成员、租户授权、Redis、审计和 Temporal。初始化为发票签发单独的 `trade-invoice-tls` 与 `commerce-tls/invoice-client-tls`。容器仅挂载自己的客户端证书。员工使用 Manage 11123，单站成员使用 Portal 12123，10123 仅探测。先配置销方员工的店铺开票经营授权、菜单操作和主体岗位，再核实销售主体与原分类税目。发票入口随交易订单页面挂载，不能通过店铺开关替代分工。
 
-交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 查询收款销方、店铺绑定并按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。主 Compose 已为目录强制双向 TLS，这个覆盖层为支付启用相同校验，已有明文支付调用方需先准备客户端证书。
+交易与履约各使用独立数据库。`commerce-tls/` 为目录和支付提供服务端证书。交易凭自己的客户端证书访问两者，访问履约另用独立证书。交易向目录核验收款销方、经营期和店铺财务权限，再向支付提交本次受权的资金操作。支付不连接目录。联调时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。打开支付工作负载授权前须启用支付 gRPC 双向 TLS。
 
 **可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。
 
@@ -150,7 +150,7 @@ extra:
 
 初始化生成 `subscription-server-tls` 和 `subscription-{catalog,trade,fulfillment}-tls`，每个容器只读自己的叶证书和同组 CA 公钥。生成过程不持久化 CA 私钥，材料缺失时拒绝部分重签。不同环境必须独立签发，禁止将本机材料复制到集群。订阅仅登记店铺准入，仍需在线授权员工并为店铺绑定已核准的收款商户。停卖时先关闭套餐销售或移除店铺登记，核对待付、待交付和退款中的原单后再关闭整条商业链路。
 
-目录、履约和交易使用各自的通信凭据。`commerce-tls/fulfillment-client-tls` 单独签发履约查询目录的客户端身份。目录沿用 `/catalog/clients.pem`，同时信任原交易与支付、库存和履约的公开根。更换该文件后应重启目录使信任生效。履约证书只允许核验该员工当前获授的履约动作，不可查库存映射或核价。
+目录、履约和交易使用各自的通信凭据。`commerce-tls/fulfillment-client-tls` 单独签发履约查询目录的客户端身份。目录沿用 `/catalog/clients.pem`，按调用方信任交易、库存和履约的公开根。更换该文件后应重启目录使信任生效。履约证书只允许核验该员工当前获授的履约动作，不可查库存映射或核价。
 
 启动 `shared-trade` 会带上 `shared-fulfillment`。履约依赖 MySQL、审计、目录、租户和动态 IAM。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。10118 默认只接受经证书核实的 `shared-trade`，信任文件为 `/fulfillment/clients.pem`。入站密钥挂载在 `/fulfillment`，访问目录 10116 的独立客户端密钥挂载在 `/catalog-client`。不同角色不得共用私钥。
 

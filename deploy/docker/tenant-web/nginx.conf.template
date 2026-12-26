@@ -350,10 +350,12 @@ server {
         set $service shared-payment:12111;
         proxy_pass http://$service;
     }
-    location /api/shared/payment/portal/ {
+    location ~ ^/api/shared/payment/portal/(?:finance/(?:orders|refunds(?:/(?:review|reconcile))?|stats)|orders/(?:detail|mine)|refunds/(?:mine|request))$ {
+        limit_except POST { deny all; }
         set $service shared-payment:12111;
         proxy_pass http://$service;
     }
+    location /api/shared/payment/portal/ { return 404; }
     location /api/shared/payment/callback/ {
         if ($payment_callback_allowed = 0) { return 404; }
         error_log /dev/stderr crit;

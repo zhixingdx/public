@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Payer 声明由受信业务服务核验的付款主体类型与标识。
+// Payer 由受信来源按目标租户和已核验会话确定。member 是本站成员，staff 是租户员工，禁止平台通行证。
 type Payer struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -10476,10 +10476,10 @@ var File_shared_payment_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"$shared/payment/v1/plus_message.proto\x12\x12api.shared.payment\x1a\x1bbuf/validate/validate.proto\"J\n" +
-	"\x05Payer\x12&\n" +
-	"\x04type\x18\x01 \x01(\tB\x12\xbaH\x0fr\rR\x05staffR\x04userR\x04type\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"*\n" +
+	"$shared/payment/v1/plus_message.proto\x12\x12api.shared.payment\x1a\x1bbuf/validate/validate.proto\"L\n" +
+	"\x05Payer\x12(\n" +
+	"\x04type\x18\x01 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\x04type\x12\x19\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"*\n" +
 	"\x03Key\x12#\n" +
 	"\x02id\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x02id\"h\n" +
 	"\bOwnerKey\x127\n" +
