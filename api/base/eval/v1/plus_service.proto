@@ -10,6 +10,18 @@ import "base/eval/v1/plus_message.proto";
 import "google/api/annotations.proto";
 
 service BaseEvalManagePlus {
+  // 查看平台最低要求。
+  rpc GetPolicy(PolicyKey) returns (PolicyView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/policy/get" body: "*" };
+  }
+  // 预览变更平台最低要求。
+  rpc PreviewPolicy(PolicyCommand) returns (PolicyView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/policy/preview" body: "*" };
+  }
+  // 确认变更平台最低要求。
+  rpc ApplyPolicy(PolicyCommand) returns (PolicyView) {
+    option (google.api.http) = { post: "/api/base/eval/manage/policy/apply" body: "*" };
+  }
   // 查询评测资产及发布历史。
   rpc ListAssets(AssetFilter) returns (AssetPage) {
     option (google.api.http) = { post: "/api/base/eval/manage/asset/list" body: "*" };

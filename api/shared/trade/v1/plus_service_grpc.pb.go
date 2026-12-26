@@ -48,6 +48,7 @@ const (
 	SharedTradeManagePlus_ApproveReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ApproveReturn"
 	SharedTradeManagePlus_HoldReturn_FullMethodName                      = "/api.shared.trade.SharedTradeManagePlus/HoldReturn"
 	SharedTradeManagePlus_ReleaseReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ReleaseReturn"
+	SharedTradeManagePlus_ListReturnChanges_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/ListReturnChanges"
 	SharedTradeManagePlus_GetReturnProgress_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetReturnProgress"
 	SharedTradeManagePlus_PreviewReturn_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/PreviewReturn"
 	SharedTradeManagePlus_CreateQuote_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
@@ -160,6 +161,9 @@ type SharedTradeManagePlusClient interface {
 	ApproveReturn(ctx context.Context, in *ReturnApproval, opts ...grpc.CallOption) (*ReturnProgress, error)
 	HoldReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error)
 	ReleaseReturn(ctx context.Context, in *ReturnCommand, opts ...grpc.CallOption) (*ReturnProgress, error)
+	// 仅售后内网工作负载按卖方租户追踪已登记的处置修订。
+	ListReturnChanges(ctx context.Context, in *ReturnChangesRequest, opts ...grpc.CallOption) (*ReturnChanges, error)
+	// 仅售后内网工作负载核对指定案件和方案的进度。
 	GetReturnProgress(ctx context.Context, in *ReturnLookup, opts ...grpc.CallOption) (*ReturnProgress, error)
 	PreviewReturn(ctx context.Context, in *PreviewReturnRequest, opts ...grpc.CallOption) (*ReturnPreview, error)
 	// 报价并核对所选规格
@@ -566,6 +570,16 @@ func (c *sharedTradeManagePlusClient) ReleaseReturn(ctx context.Context, in *Ret
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ReturnProgress)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReleaseReturn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListReturnChanges(ctx context.Context, in *ReturnChangesRequest, opts ...grpc.CallOption) (*ReturnChanges, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReturnChanges)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListReturnChanges_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1240,6 +1254,9 @@ type SharedTradeManagePlusServer interface {
 	ApproveReturn(context.Context, *ReturnApproval) (*ReturnProgress, error)
 	HoldReturn(context.Context, *ReturnCommand) (*ReturnProgress, error)
 	ReleaseReturn(context.Context, *ReturnCommand) (*ReturnProgress, error)
+	// 仅售后内网工作负载按卖方租户追踪已登记的处置修订。
+	ListReturnChanges(context.Context, *ReturnChangesRequest) (*ReturnChanges, error)
+	// 仅售后内网工作负载核对指定案件和方案的进度。
 	GetReturnProgress(context.Context, *ReturnLookup) (*ReturnProgress, error)
 	PreviewReturn(context.Context, *PreviewReturnRequest) (*ReturnPreview, error)
 	// 报价并核对所选规格
@@ -1455,6 +1472,9 @@ func (UnimplementedSharedTradeManagePlusServer) HoldReturn(context.Context, *Ret
 }
 func (UnimplementedSharedTradeManagePlusServer) ReleaseReturn(context.Context, *ReturnCommand) (*ReturnProgress, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReleaseReturn not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListReturnChanges(context.Context, *ReturnChangesRequest) (*ReturnChanges, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReturnChanges not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) GetReturnProgress(context.Context, *ReturnLookup) (*ReturnProgress, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetReturnProgress not implemented")
@@ -2163,6 +2183,24 @@ func _SharedTradeManagePlus_ReleaseReturn_Handler(srv interface{}, ctx context.C
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).ReleaseReturn(ctx, req.(*ReturnCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListReturnChanges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnChangesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListReturnChanges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListReturnChanges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListReturnChanges(ctx, req.(*ReturnChangesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3401,6 +3439,10 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReleaseReturn",
 			Handler:    _SharedTradeManagePlus_ReleaseReturn_Handler,
+		},
+		{
+			MethodName: "ListReturnChanges",
+			Handler:    _SharedTradeManagePlus_ListReturnChanges_Handler,
 		},
 		{
 			MethodName: "GetReturnProgress",

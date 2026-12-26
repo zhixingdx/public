@@ -7,6 +7,9 @@ scoped:
   - asset/activate
   - asset/enable
   - asset/disable
+  - policy/get
+  - policy/preview
+  - policy/apply
   - asset/listPublished
   - sample/write
   - sample/list

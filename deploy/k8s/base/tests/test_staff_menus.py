@@ -57,8 +57,8 @@ class StaffMenusTest(unittest.TestCase):
         self.assertEqual(list(platform), ["manage"])
         self.assertEqual(list(tenant), ["scoped"])
         for name, listener, methods, expected in [
-            ("plus_service", "manage", platform["manage"], 7),
-            ("plus_portal_service", "portal", tenant["scoped"], 19),
+            ("plus_service", "manage", platform["manage"], 10),
+            ("plus_portal_service", "portal", tenant["scoped"], 22),
         ]:
             proto = (ROOT / f"backend/api/base/eval/v1/{name}.proto").read_text()
             bound = dict(re.findall(

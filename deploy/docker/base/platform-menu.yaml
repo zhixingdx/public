@@ -595,6 +595,9 @@ extra:
         - {"name": "/api.base.eval.BaseEvalManagePlus/ActivateAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "激活公共评测版本"}
         - {"name": "/api.base.eval.BaseEvalManagePlus/EnableAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "启用公共评测资产"}
         - {"name": "/api.base.eval.BaseEvalManagePlus/DisableAsset", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "停用公共评测资产"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/GetPolicy", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "查看平台评测最低要求"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/PreviewPolicy", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "预览变更平台评测最低要求"}
+        - {"name": "/api.base.eval.BaseEvalManagePlus/ApplyPolicy", "package": "api.base.eval", "service": "BaseEvalManagePlus", "title": "确认变更平台评测最低要求"}
         - {"name": "/api.base.model.BaseModelManagePlus/ListResources", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "查询资源与历史版本"}
         - {"name": "/api.base.model.BaseModelManagePlus/GetResource", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "读取受控配置详情"}
         - {"name": "/api.base.model.BaseModelManagePlus/SaveDraft", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "新建或保存配置草稿"}

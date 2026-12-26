@@ -19,6 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseEvalManagePlus_GetPolicy_FullMethodName     = "/api.base.eval.BaseEvalManagePlus/GetPolicy"
+	BaseEvalManagePlus_PreviewPolicy_FullMethodName = "/api.base.eval.BaseEvalManagePlus/PreviewPolicy"
+	BaseEvalManagePlus_ApplyPolicy_FullMethodName   = "/api.base.eval.BaseEvalManagePlus/ApplyPolicy"
 	BaseEvalManagePlus_ListAssets_FullMethodName    = "/api.base.eval.BaseEvalManagePlus/ListAssets"
 	BaseEvalManagePlus_GetAsset_FullMethodName      = "/api.base.eval.BaseEvalManagePlus/GetAsset"
 	BaseEvalManagePlus_SaveDraft_FullMethodName     = "/api.base.eval.BaseEvalManagePlus/SaveDraft"
@@ -32,6 +35,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseEvalManagePlusClient interface {
+	// 查看平台最低要求。
+	GetPolicy(ctx context.Context, in *PolicyKey, opts ...grpc.CallOption) (*PolicyView, error)
+	// 预览变更平台最低要求。
+	PreviewPolicy(ctx context.Context, in *PolicyCommand, opts ...grpc.CallOption) (*PolicyView, error)
+	// 确认变更平台最低要求。
+	ApplyPolicy(ctx context.Context, in *PolicyCommand, opts ...grpc.CallOption) (*PolicyView, error)
 	// 查询评测资产及发布历史。
 	ListAssets(ctx context.Context, in *AssetFilter, opts ...grpc.CallOption) (*AssetPage, error)
 	// 查看评测资产版本。
@@ -54,6 +63,36 @@ type baseEvalManagePlusClient struct {
 
 func NewBaseEvalManagePlusClient(cc grpc.ClientConnInterface) BaseEvalManagePlusClient {
 	return &baseEvalManagePlusClient{cc}
+}
+
+func (c *baseEvalManagePlusClient) GetPolicy(ctx context.Context, in *PolicyKey, opts ...grpc.CallOption) (*PolicyView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PolicyView)
+	err := c.cc.Invoke(ctx, BaseEvalManagePlus_GetPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalManagePlusClient) PreviewPolicy(ctx context.Context, in *PolicyCommand, opts ...grpc.CallOption) (*PolicyView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PolicyView)
+	err := c.cc.Invoke(ctx, BaseEvalManagePlus_PreviewPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseEvalManagePlusClient) ApplyPolicy(ctx context.Context, in *PolicyCommand, opts ...grpc.CallOption) (*PolicyView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PolicyView)
+	err := c.cc.Invoke(ctx, BaseEvalManagePlus_ApplyPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseEvalManagePlusClient) ListAssets(ctx context.Context, in *AssetFilter, opts ...grpc.CallOption) (*AssetPage, error) {
@@ -130,6 +169,12 @@ func (c *baseEvalManagePlusClient) DisableAsset(ctx context.Context, in *AssetCo
 // All implementations must embed UnimplementedBaseEvalManagePlusServer
 // for forward compatibility.
 type BaseEvalManagePlusServer interface {
+	// 查看平台最低要求。
+	GetPolicy(context.Context, *PolicyKey) (*PolicyView, error)
+	// 预览变更平台最低要求。
+	PreviewPolicy(context.Context, *PolicyCommand) (*PolicyView, error)
+	// 确认变更平台最低要求。
+	ApplyPolicy(context.Context, *PolicyCommand) (*PolicyView, error)
 	// 查询评测资产及发布历史。
 	ListAssets(context.Context, *AssetFilter) (*AssetPage, error)
 	// 查看评测资产版本。
@@ -154,6 +199,15 @@ type BaseEvalManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseEvalManagePlusServer struct{}
 
+func (UnimplementedBaseEvalManagePlusServer) GetPolicy(context.Context, *PolicyKey) (*PolicyView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPolicy not implemented")
+}
+func (UnimplementedBaseEvalManagePlusServer) PreviewPolicy(context.Context, *PolicyCommand) (*PolicyView, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewPolicy not implemented")
+}
+func (UnimplementedBaseEvalManagePlusServer) ApplyPolicy(context.Context, *PolicyCommand) (*PolicyView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyPolicy not implemented")
+}
 func (UnimplementedBaseEvalManagePlusServer) ListAssets(context.Context, *AssetFilter) (*AssetPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAssets not implemented")
 }
@@ -194,6 +248,60 @@ func RegisterBaseEvalManagePlusServer(s grpc.ServiceRegistrar, srv BaseEvalManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseEvalManagePlus_ServiceDesc, srv)
+}
+
+func _BaseEvalManagePlus_GetPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PolicyKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalManagePlusServer).GetPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalManagePlus_GetPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalManagePlusServer).GetPolicy(ctx, req.(*PolicyKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalManagePlus_PreviewPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PolicyCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalManagePlusServer).PreviewPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalManagePlus_PreviewPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalManagePlusServer).PreviewPolicy(ctx, req.(*PolicyCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseEvalManagePlus_ApplyPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PolicyCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseEvalManagePlusServer).ApplyPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseEvalManagePlus_ApplyPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseEvalManagePlusServer).ApplyPolicy(ctx, req.(*PolicyCommand))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseEvalManagePlus_ListAssets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -329,6 +437,18 @@ var BaseEvalManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.eval.BaseEvalManagePlus",
 	HandlerType: (*BaseEvalManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetPolicy",
+			Handler:    _BaseEvalManagePlus_GetPolicy_Handler,
+		},
+		{
+			MethodName: "PreviewPolicy",
+			Handler:    _BaseEvalManagePlus_PreviewPolicy_Handler,
+		},
+		{
+			MethodName: "ApplyPolicy",
+			Handler:    _BaseEvalManagePlus_ApplyPolicy_Handler,
+		},
 		{
 			MethodName: "ListAssets",
 			Handler:    _BaseEvalManagePlus_ListAssets_Handler,

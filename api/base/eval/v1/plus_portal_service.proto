@@ -12,6 +12,18 @@ import "base/eval/v1/review_api.proto";
 import "google/api/annotations.proto";
 
 service BaseEvalPortalPlus {
+  // 查看本单位正式方案。
+  rpc GetPolicy(PolicyKey) returns (PolicyView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/policy/get" body: "*" };
+  }
+  // 预览变更本单位正式方案。
+  rpc PreviewPolicy(PolicyCommand) returns (PolicyView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/policy/preview" body: "*" };
+  }
+  // 确认变更本单位正式方案。
+  rpc ApplyPolicy(PolicyCommand) returns (PolicyView) {
+    option (google.api.http) = { post: "/api/base/eval/portal/policy/apply" body: "*" };
+  }
   // 查询评测资产及发布历史。
   rpc ListAssets(AssetFilter) returns (AssetPage) {
     option (google.api.http) = { post: "/api/base/eval/portal/asset/list" body: "*" };

@@ -546,6 +546,16 @@ message ProfileDetailReply {
   string code = 3;
   // 评价阶段
   string mode = 4;
+  // 普通、平台最低或租户正式方案
+  string role = 5;
+  // 受管业务契约
+  string contract = 6;
+  // 业务受众
+  string audience = 7;
+  // 每次正式生效、切换或启停递增
+  int64 releaseRev = 8;
+  // 生效动作、差异类别与依据摘要
+  string releaseBasis = 9;
   // 当前草稿版本 ID
   optional string draftVersionID = 30;
   // 当前发布版本 ID
@@ -584,6 +594,16 @@ message ProfileRowsItem {
   string code = 3;
   // 评价阶段
   string mode = 4;
+  // 普通、平台最低或租户正式方案
+  string role = 5;
+  // 受管业务契约
+  string contract = 6;
+  // 业务受众
+  string audience = 7;
+  // 每次正式生效、切换或启停递增
+  int64 releaseRev = 8;
+  // 生效动作、差异类别与依据摘要
+  string releaseBasis = 9;
   // 当前草稿版本 ID
   optional string draftVersionID = 30;
   // 当前发布版本 ID
@@ -638,6 +658,12 @@ message MultiProfileRequest {
 }
 
 message ProfileDraftInput {
+  // 最低版内容摘要
+  string baseHash = 5;
+  // 采用时最低方案的生效修订
+  int64 baseRev = 6;
+  // 采用的平台最低版本
+  string baseVersionID = 4;
   // [必填] 冻结评价规则
   string rules = 3 [(buf.validate.field).required = true];
   // [必填] 标题
@@ -654,6 +680,16 @@ message AddProfileRequest {
   string code = 3 [(buf.validate.field).required = true];
   // [必填] 评价阶段
   string mode = 4 [(buf.validate.field).required = true];
+  // 普通、平台最低或租户正式方案
+  string role = 5;
+  // 受管业务契约
+  string contract = 6;
+  // 业务受众
+  string audience = 7;
+  // 每次正式生效、切换或启停递增
+  int64 releaseRev = 8;
+  // 生效动作、差异类别与依据摘要
+  string releaseBasis = 9;
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
@@ -704,6 +740,12 @@ message ProfileVersionDetailReply {
   string id = 1;
   // 资源号
   string profileID = 2;
+  // 采用的平台最低版本
+  string baseVersionID = 4;
+  // 最低版内容摘要
+  string baseHash = 5;
+  // 采用时最低方案的生效修订
+  int64 baseRev = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -737,6 +779,12 @@ message ProfileVersionMultiReply {
 message ProfileVersionRowsItem {
   // ID
   string id = 1;
+  // 采用的平台最低版本
+  string baseVersionID = 4;
+  // 最低版内容摘要
+  string baseHash = 5;
+  // 采用时最低方案的生效修订
+  int64 baseRev = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间

@@ -18,16 +18,19 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseEvalPortalPlusActivateAsset = "/api.base.eval.BaseEvalPortalPlus/ActivateAsset"
+const OperationBaseEvalPortalPlusApplyPolicy = "/api.base.eval.BaseEvalPortalPlus/ApplyPolicy"
 const OperationBaseEvalPortalPlusClaimReview = "/api.base.eval.BaseEvalPortalPlus/ClaimReview"
 const OperationBaseEvalPortalPlusDecideReview = "/api.base.eval.BaseEvalPortalPlus/DecideReview"
 const OperationBaseEvalPortalPlusDisableAsset = "/api.base.eval.BaseEvalPortalPlus/DisableAsset"
 const OperationBaseEvalPortalPlusEnableAsset = "/api.base.eval.BaseEvalPortalPlus/EnableAsset"
 const OperationBaseEvalPortalPlusGetAsset = "/api.base.eval.BaseEvalPortalPlus/GetAsset"
 const OperationBaseEvalPortalPlusGetAttestation = "/api.base.eval.BaseEvalPortalPlus/GetAttestation"
+const OperationBaseEvalPortalPlusGetPolicy = "/api.base.eval.BaseEvalPortalPlus/GetPolicy"
 const OperationBaseEvalPortalPlusListAssets = "/api.base.eval.BaseEvalPortalPlus/ListAssets"
 const OperationBaseEvalPortalPlusListPublished = "/api.base.eval.BaseEvalPortalPlus/ListPublished"
 const OperationBaseEvalPortalPlusListSamples = "/api.base.eval.BaseEvalPortalPlus/ListSamples"
 const OperationBaseEvalPortalPlusNominateAttestation = "/api.base.eval.BaseEvalPortalPlus/NominateAttestation"
+const OperationBaseEvalPortalPlusPreviewPolicy = "/api.base.eval.BaseEvalPortalPlus/PreviewPolicy"
 const OperationBaseEvalPortalPlusPublishAsset = "/api.base.eval.BaseEvalPortalPlus/PublishAsset"
 const OperationBaseEvalPortalPlusReadExpectation = "/api.base.eval.BaseEvalPortalPlus/ReadExpectation"
 const OperationBaseEvalPortalPlusReadReport = "/api.base.eval.BaseEvalPortalPlus/ReadReport"
@@ -40,6 +43,8 @@ const OperationBaseEvalPortalPlusWriteSample = "/api.base.eval.BaseEvalPortalPlu
 type BaseEvalPortalPlusHTTPServer interface {
 	// ActivateAsset 激活已发布的资产版本。
 	ActivateAsset(context.Context, *AssetCommand) (*AssetView, error)
+	// ApplyPolicy 确认变更本单位正式方案。
+	ApplyPolicy(context.Context, *PolicyCommand) (*PolicyView, error)
 	// ClaimReview 领取或重开本人受派的匿名任务，签发短期单次票据。
 	ClaimReview(context.Context, *ReviewClaimRequest) (*ReviewTask, error)
 	// DecideReview 提交独立判断后，裁决初评分歧。
@@ -52,6 +57,8 @@ type BaseEvalPortalPlusHTTPServer interface {
 	GetAsset(context.Context, *AssetKey) (*AssetView, error)
 	// GetAttestation 按报告修订和候选重开本人提名的证明。
 	GetAttestation(context.Context, *AttestationKey) (*AttestationView, error)
+	// GetPolicy 查看本单位正式方案。
+	GetPolicy(context.Context, *PolicyKey) (*PolicyView, error)
 	// ListAssets 查询评测资产及发布历史。
 	ListAssets(context.Context, *AssetFilter) (*AssetPage, error)
 	// ListPublished 列出执行时可选的已发布版本。
@@ -60,6 +67,8 @@ type BaseEvalPortalPlusHTTPServer interface {
 	ListSamples(context.Context, *SampleKey) (*SamplePage, error)
 	// NominateAttestation 提名本人当前报告中的一个合格候选。
 	NominateAttestation(context.Context, *AttestationNomination) (*AttestationView, error)
+	// PreviewPolicy 预览变更本单位正式方案。
+	PreviewPolicy(context.Context, *PolicyCommand) (*PolicyView, error)
 	// PublishAsset 发布指定资产草稿。
 	PublishAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// ReadExpectation 审计后读取单题判分依据。
@@ -80,6 +89,9 @@ type BaseEvalPortalPlusHTTPServer interface {
 
 func RegisterBaseEvalPortalPlusHTTPServer(s *http.Server, srv BaseEvalPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/eval/portal/policy/get", _BaseEvalPortalPlus_GetPolicy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/policy/preview", _BaseEvalPortalPlus_PreviewPolicy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/portal/policy/apply", _BaseEvalPortalPlus_ApplyPolicy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/asset/list", _BaseEvalPortalPlus_ListAssets0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/asset/get", _BaseEvalPortalPlus_GetAsset0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/asset/saveDraft", _BaseEvalPortalPlus_SaveDraft0_HTTP_Handler(srv))
@@ -99,6 +111,63 @@ func RegisterBaseEvalPortalPlusHTTPServer(s *http.Server, srv BaseEvalPortalPlus
 	r.Handle("POST", "/api/base/eval/portal/review/submit", _BaseEvalPortalPlus_SubmitReview0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/review/decide", _BaseEvalPortalPlus_DecideReview0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/portal/review/withdraw", _BaseEvalPortalPlus_WithdrawReview0_HTTP_Handler(srv))
+}
+
+func _BaseEvalPortalPlus_GetPolicy0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PolicyKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusGetPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetPolicy(ctx, req.(*PolicyKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PolicyView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_PreviewPolicy0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PolicyCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusPreviewPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewPolicy(ctx, req.(*PolicyCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PolicyView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalPortalPlus_ApplyPolicy0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PolicyCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalPortalPlusApplyPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ApplyPolicy(ctx, req.(*PolicyCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PolicyView)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseEvalPortalPlus_ListAssets0_HTTP_Handler(srv BaseEvalPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -465,6 +534,8 @@ func _BaseEvalPortalPlus_WithdrawReview0_HTTP_Handler(srv BaseEvalPortalPlusHTTP
 type BaseEvalPortalPlusHTTPClient interface {
 	// ActivateAsset 激活已发布的资产版本。
 	ActivateAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
+	// ApplyPolicy 确认变更本单位正式方案。
+	ApplyPolicy(ctx context.Context, req *PolicyCommand, opts ...http.CallOption) (rsp *PolicyView, err error)
 	// ClaimReview 领取或重开本人受派的匿名任务，签发短期单次票据。
 	ClaimReview(ctx context.Context, req *ReviewClaimRequest, opts ...http.CallOption) (rsp *ReviewTask, err error)
 	// DecideReview 提交独立判断后，裁决初评分歧。
@@ -477,6 +548,8 @@ type BaseEvalPortalPlusHTTPClient interface {
 	GetAsset(ctx context.Context, req *AssetKey, opts ...http.CallOption) (rsp *AssetView, err error)
 	// GetAttestation 按报告修订和候选重开本人提名的证明。
 	GetAttestation(ctx context.Context, req *AttestationKey, opts ...http.CallOption) (rsp *AttestationView, err error)
+	// GetPolicy 查看本单位正式方案。
+	GetPolicy(ctx context.Context, req *PolicyKey, opts ...http.CallOption) (rsp *PolicyView, err error)
 	// ListAssets 查询评测资产及发布历史。
 	ListAssets(ctx context.Context, req *AssetFilter, opts ...http.CallOption) (rsp *AssetPage, err error)
 	// ListPublished 列出执行时可选的已发布版本。
@@ -485,6 +558,8 @@ type BaseEvalPortalPlusHTTPClient interface {
 	ListSamples(ctx context.Context, req *SampleKey, opts ...http.CallOption) (rsp *SamplePage, err error)
 	// NominateAttestation 提名本人当前报告中的一个合格候选。
 	NominateAttestation(ctx context.Context, req *AttestationNomination, opts ...http.CallOption) (rsp *AttestationView, err error)
+	// PreviewPolicy 预览变更本单位正式方案。
+	PreviewPolicy(ctx context.Context, req *PolicyCommand, opts ...http.CallOption) (rsp *PolicyView, err error)
 	// PublishAsset 发布指定资产草稿。
 	PublishAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// ReadExpectation 审计后读取单题判分依据。
@@ -520,6 +595,24 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) ActivateAsset(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalPortalPlusActivateAsset),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ApplyPolicy 确认变更本单位正式方案。
+func (c *BaseEvalPortalPlusHTTPClientImpl) ApplyPolicy(ctx context.Context, in *PolicyCommand, opts ...http.CallOption) (*PolicyView, error) {
+	var out PolicyView
+	pattern := "/api/base/eval/portal/policy/apply"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusApplyPolicy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -637,6 +730,24 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) GetAttestation(ctx context.Context, i
 	return &out, nil
 }
 
+// GetPolicy 查看本单位正式方案。
+func (c *BaseEvalPortalPlusHTTPClientImpl) GetPolicy(ctx context.Context, in *PolicyKey, opts ...http.CallOption) (*PolicyView, error) {
+	var out PolicyView
+	pattern := "/api/base/eval/portal/policy/get"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusGetPolicy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListAssets 查询评测资产及发布历史。
 func (c *BaseEvalPortalPlusHTTPClientImpl) ListAssets(ctx context.Context, in *AssetFilter, opts ...http.CallOption) (*AssetPage, error) {
 	var out AssetPage
@@ -700,6 +811,24 @@ func (c *BaseEvalPortalPlusHTTPClientImpl) NominateAttestation(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalPortalPlusNominateAttestation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewPolicy 预览变更本单位正式方案。
+func (c *BaseEvalPortalPlusHTTPClientImpl) PreviewPolicy(ctx context.Context, in *PolicyCommand, opts ...http.CallOption) (*PolicyView, error) {
+	var out PolicyView
+	pattern := "/api/base/eval/portal/policy/preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalPortalPlusPreviewPolicy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

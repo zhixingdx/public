@@ -84,6 +84,9 @@ service SharedTradeManagePlus {
   rpc ApproveReturn(ReturnApproval) returns (ReturnProgress);
   rpc HoldReturn(ReturnCommand) returns (ReturnProgress);
   rpc ReleaseReturn(ReturnCommand) returns (ReturnProgress);
+  // 仅售后内网工作负载按卖方租户追踪已登记的处置修订。
+  rpc ListReturnChanges(ReturnChangesRequest) returns (ReturnChanges);
+  // 仅售后内网工作负载核对指定案件和方案的进度。
   rpc GetReturnProgress(ReturnLookup) returns (ReturnProgress);
   rpc PreviewReturn(PreviewReturnRequest) returns (ReturnPreview);
   // 报价并核对所选规格

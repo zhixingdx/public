@@ -143,6 +143,13 @@ message Rule {
 message ProfileSpec {
   string mode = 1 [(buf.validate.field).string.max_bytes = 16];
   repeated Rule rules = 2 [(buf.validate.field).repeated.max_items = 24];
+  // 服务端给定 general、floor、release 及来源，普通编辑不得指定正式角色。
+  string role = 3 [(buf.validate.field).string.max_bytes = 16];
+  string contract = 4 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 5 [(buf.validate.field).string.max_bytes = 16];
+  string baseVersionID = 6 [(buf.validate.field).string.max_bytes = 15];
+  string baseHash = 7 [(buf.validate.field).string.max_bytes = 64];
+  int64 baseRev = 8;
 }
 message AssetKey {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -156,6 +163,9 @@ message AssetFilter {
   string id = 3 [(buf.validate.field).string.max_bytes = 15];
   string cursor = 4 [(buf.validate.field).string.max_bytes = 15];
   bool publishedOnly = 5;
+  // 仅员工的已发布目录支持按受管用途查询，返回至多一个当前正式版本。
+  string contract = 6 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 7 [(buf.validate.field).string.max_bytes = 16];
 }
 message AssetCommand {
   AssetKey key = 1;
@@ -184,6 +194,35 @@ message AssetView {
   bool published = 8;
   repeated MetricDefinition outputs = 9;
   int32 sampleCount = 10;
+  int64 releaseRev = 11;
+}
+message PolicyKey {
+  string contract = 1 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 2 [(buf.validate.field).string.max_bytes = 16];
+}
+// 保存草稿时可按底版补齐规则。其余动作仅指定既存版本，确认时原样提交预览摘要。
+message PolicyCommand {
+  string contract = 1 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 2 [(buf.validate.field).string.max_bytes = 16];
+  string action = 3 [(buf.validate.field).string.max_bytes = 16];
+  string versionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string title = 5 [(buf.validate.field).string.max_bytes = 120];
+  repeated Rule rules = 6 [(buf.validate.field).repeated.max_items = 24];
+  string reason = 7 [(buf.validate.field).string.max_bytes = 240];
+  string digest = 8 [(buf.validate.field).string.max_bytes = 64];
+  string expectedHash = 9 [(buf.validate.field).string.max_bytes = 64];
+  int64 expectedRev = 10;
+}
+message PolicyView {
+  AssetView floor = 1;
+  AssetView current = 2;
+  AssetView draft = 3;
+  AssetView proposal = 4;
+  bool eligible = 5;
+  string reason = 6;
+  string policyRev = 7;
+  string digest = 8;
+  int32 affected = 9;
 }
 message AssetPage {
   repeated AssetView data = 1;
@@ -213,6 +252,9 @@ message Requirements {
   // 受托预检只返回用途，不下发评阅员工或判断规则。
   bool review = 8;
   bool holdout = 9;
+  // 只有当前已核准的正式方案返回用途与策略修订。诊断不具备提名资格。
+  string policyRev = 10;
+  string audience = 11;
 }
 message TargetSpec {
   string key = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -381,6 +423,8 @@ message EvaluationReport {
   repeated PairResult pairs = 17;
   int64 pendingCap = 18;
   string reviewState = 19;
+  // 正式实验冻结的策略修订，仅供追溯。当下资格在提名和核验时重新判断。
+  string policyRev = 20 [(buf.validate.field).string.max_bytes = 64];
 }
 // 独立判定本候选。阻断事实不随缺证或超期消失。
 message CandidateResult {

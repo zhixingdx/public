@@ -471,7 +471,7 @@ class SharedChartTest(unittest.TestCase):
                 internal = re.findall(r"rpc (\w+)\([^)]+\)\s+returns\s+\([^)]+\)\s*;", proto)
                 self.assertCountEqual(internal, [
                     "PreviewReturn", "ResolveReturnScope", "HoldReturn", "ReleaseReturn",
-                    "GetReturnProgress", "AuthorizeReverse", "ApproveReturn",
+                    "GetReturnProgress", "ListReturnChanges", "AuthorizeReverse", "ApproveReturn",
                     "PreviewInvoice", "HoldInvoice", "GetInvoiceHold", "BeginInvoiceIssue",
                     "CommitInvoice", "ReleaseInvoice", "ListInvoiceAdjustments",
                     "BeginInvoiceAdjustment", "AcknowledgeInvoiceAdjustment", "ListFinancialFacts",

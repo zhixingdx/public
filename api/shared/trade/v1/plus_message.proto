@@ -980,10 +980,15 @@ message ReturnOrigin {
   string realm = 2 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
   string sellerTenantID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string orderID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string actorTenantID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string actorID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string access = 7 [(buf.validate.field).string = {in: ["member", "staff", "purchase", "sales", "review"]}];
+  string actorTenantID = 5 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
+  string actorID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
+  string access = 7 [(buf.validate.field).string = {in: ["member", "staff", "purchase", "sales", "review", "observe"]}];
   bool subscription = 8;
+  option (buf.validate.message).cel = {
+    id: "ReturnOrigin_actor"
+    message: "observe requires a service identity only, other operations require a tenant actor"
+    expression: "this.access == 'observe' ? this.actorTenantID == '' && this.actorID == '' && !this.subscription : this.actorTenantID != '' && this.actorID != ''"
+  };
 }
 
 message PreviewReturnRequest {
@@ -1044,6 +1049,11 @@ message ReturnLookup {
   ReturnOrigin origin = 1;
   string claimID = 2;
   repeated string resolutionIDs = 3;
+  // 仅后台查证使用。按原店、销方和逐项方案指纹绑定，不能用于提交新命令。
+  string shopID = 4;
+  string sellerPartyID = 5;
+  string sellerBindingID = 6;
+  repeated string fingerprints = 7;
 }
 message ReturnPositionView {
   string resolutionID = 1;
@@ -1073,6 +1083,27 @@ message ReturnPositionView {
   int64 expenseAmount = 25;
   int64 expensePaid = 26;
   string expenseStatus = 27;
+  bool exhaustsPrincipal = 28;
+}
+message ReturnChangesRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+  string sellerTenantID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 after = 4 [(buf.validate.field).int64 = {gte: 0}];
+  int64 upper = 5 [(buf.validate.field).int64 = {gte: 0}];
+  int32 limit = 6 [(buf.validate.field).int32 = {gte: 1, lte: 100}];
+}
+message ReturnChange {
+  int64 sequence = 1;
+  string orderID = 2;
+  string claimID = 3;
+  string resolutionID = 4;
+  int64 revision = 5;
+}
+message ReturnChanges {
+  int64 next = 1;
+  int64 upper = 2;
+  repeated ReturnChange data = 3;
 }
 message ReturnProgress {
   string sellerTenantID = 1;

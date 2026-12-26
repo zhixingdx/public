@@ -3442,6 +3442,16 @@ type ProfileDetailReply struct {
 	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	// 评价阶段
 	Mode string `protobuf:"bytes,4,opt,name=mode,proto3" json:"mode,omitempty"`
+	// 普通、平台最低或租户正式方案
+	Role string `protobuf:"bytes,5,opt,name=role,proto3" json:"role,omitempty"`
+	// 受管业务契约
+	Contract string `protobuf:"bytes,6,opt,name=contract,proto3" json:"contract,omitempty"`
+	// 业务受众
+	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 每次正式生效、切换或启停递增
+	ReleaseRev int64 `protobuf:"varint,8,opt,name=releaseRev,proto3" json:"releaseRev,omitempty"`
+	// 生效动作、差异类别与依据摘要
+	ReleaseBasis string `protobuf:"bytes,9,opt,name=releaseBasis,proto3" json:"releaseBasis,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版本 ID
@@ -3520,6 +3530,41 @@ func (x *ProfileDetailReply) GetCode() string {
 func (x *ProfileDetailReply) GetMode() string {
 	if x != nil {
 		return x.Mode
+	}
+	return ""
+}
+
+func (x *ProfileDetailReply) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
+}
+
+func (x *ProfileDetailReply) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ProfileDetailReply) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *ProfileDetailReply) GetReleaseRev() int64 {
+	if x != nil {
+		return x.ReleaseRev
+	}
+	return 0
+}
+
+func (x *ProfileDetailReply) GetReleaseBasis() string {
+	if x != nil {
+		return x.ReleaseBasis
 	}
 	return ""
 }
@@ -3648,6 +3693,16 @@ type ProfileRowsItem struct {
 	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	// 评价阶段
 	Mode string `protobuf:"bytes,4,opt,name=mode,proto3" json:"mode,omitempty"`
+	// 普通、平台最低或租户正式方案
+	Role string `protobuf:"bytes,5,opt,name=role,proto3" json:"role,omitempty"`
+	// 受管业务契约
+	Contract string `protobuf:"bytes,6,opt,name=contract,proto3" json:"contract,omitempty"`
+	// 业务受众
+	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 每次正式生效、切换或启停递增
+	ReleaseRev int64 `protobuf:"varint,8,opt,name=releaseRev,proto3" json:"releaseRev,omitempty"`
+	// 生效动作、差异类别与依据摘要
+	ReleaseBasis string `protobuf:"bytes,9,opt,name=releaseBasis,proto3" json:"releaseBasis,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,30,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版本 ID
@@ -3726,6 +3781,41 @@ func (x *ProfileRowsItem) GetCode() string {
 func (x *ProfileRowsItem) GetMode() string {
 	if x != nil {
 		return x.Mode
+	}
+	return ""
+}
+
+func (x *ProfileRowsItem) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
+}
+
+func (x *ProfileRowsItem) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ProfileRowsItem) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *ProfileRowsItem) GetReleaseRev() int64 {
+	if x != nil {
+		return x.ReleaseRev
+	}
+	return 0
+}
+
+func (x *ProfileRowsItem) GetReleaseBasis() string {
+	if x != nil {
+		return x.ReleaseBasis
 	}
 	return ""
 }
@@ -4032,6 +4122,12 @@ func (x *MultiProfileRequest) GetTenantID() string {
 
 type ProfileDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// 最低版内容摘要
+	BaseHash string `protobuf:"bytes,5,opt,name=baseHash,proto3" json:"baseHash,omitempty"`
+	// 采用时最低方案的生效修订
+	BaseRev int64 `protobuf:"varint,6,opt,name=baseRev,proto3" json:"baseRev,omitempty"`
+	// 采用的平台最低版本
+	BaseVersionID string `protobuf:"bytes,4,opt,name=baseVersionID,proto3" json:"baseVersionID,omitempty"`
 	// [必填] 冻结评价规则
 	Rules string `protobuf:"bytes,3,opt,name=rules,proto3" json:"rules,omitempty"`
 	// [必填] 标题
@@ -4070,6 +4166,27 @@ func (*ProfileDraftInput) Descriptor() ([]byte, []int) {
 	return file_base_eval_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
+func (x *ProfileDraftInput) GetBaseHash() string {
+	if x != nil {
+		return x.BaseHash
+	}
+	return ""
+}
+
+func (x *ProfileDraftInput) GetBaseRev() int64 {
+	if x != nil {
+		return x.BaseRev
+	}
+	return 0
+}
+
+func (x *ProfileDraftInput) GetBaseVersionID() string {
+	if x != nil {
+		return x.BaseVersionID
+	}
+	return ""
+}
+
 func (x *ProfileDraftInput) GetRules() string {
 	if x != nil {
 		return x.Rules
@@ -4092,6 +4209,16 @@ type AddProfileRequest struct {
 	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	// [必填] 评价阶段
 	Mode string `protobuf:"bytes,4,opt,name=mode,proto3" json:"mode,omitempty"`
+	// 普通、平台最低或租户正式方案
+	Role string `protobuf:"bytes,5,opt,name=role,proto3" json:"role,omitempty"`
+	// 受管业务契约
+	Contract string `protobuf:"bytes,6,opt,name=contract,proto3" json:"contract,omitempty"`
+	// 业务受众
+	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 每次正式生效、切换或启停递增
+	ReleaseRev int64 `protobuf:"varint,8,opt,name=releaseRev,proto3" json:"releaseRev,omitempty"`
+	// 生效动作、差异类别与依据摘要
+	ReleaseBasis string `protobuf:"bytes,9,opt,name=releaseBasis,proto3" json:"releaseBasis,omitempty"`
 	// [必填] 租户 ID
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
@@ -4149,6 +4276,41 @@ func (x *AddProfileRequest) GetCode() string {
 func (x *AddProfileRequest) GetMode() string {
 	if x != nil {
 		return x.Mode
+	}
+	return ""
+}
+
+func (x *AddProfileRequest) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
+}
+
+func (x *AddProfileRequest) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *AddProfileRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *AddProfileRequest) GetReleaseRev() int64 {
+	if x != nil {
+		return x.ReleaseRev
+	}
+	return 0
+}
+
+func (x *AddProfileRequest) GetReleaseBasis() string {
+	if x != nil {
+		return x.ReleaseBasis
 	}
 	return ""
 }
@@ -4458,6 +4620,12 @@ type ProfileVersionDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 资源号
 	ProfileID string `protobuf:"bytes,2,opt,name=profileID,proto3" json:"profileID,omitempty"`
+	// 采用的平台最低版本
+	BaseVersionID string `protobuf:"bytes,4,opt,name=baseVersionID,proto3" json:"baseVersionID,omitempty"`
+	// 最低版内容摘要
+	BaseHash string `protobuf:"bytes,5,opt,name=baseHash,proto3" json:"baseHash,omitempty"`
+	// 采用时最低方案的生效修订
+	BaseRev int64 `protobuf:"varint,6,opt,name=baseRev,proto3" json:"baseRev,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -4526,6 +4694,27 @@ func (x *ProfileVersionDetailReply) GetProfileID() string {
 		return x.ProfileID
 	}
 	return ""
+}
+
+func (x *ProfileVersionDetailReply) GetBaseVersionID() string {
+	if x != nil {
+		return x.BaseVersionID
+	}
+	return ""
+}
+
+func (x *ProfileVersionDetailReply) GetBaseHash() string {
+	if x != nil {
+		return x.BaseHash
+	}
+	return ""
+}
+
+func (x *ProfileVersionDetailReply) GetBaseRev() int64 {
+	if x != nil {
+		return x.BaseRev
+	}
+	return 0
 }
 
 func (x *ProfileVersionDetailReply) GetCreateTime() int64 {
@@ -4653,6 +4842,12 @@ type ProfileVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 采用的平台最低版本
+	BaseVersionID string `protobuf:"bytes,4,opt,name=baseVersionID,proto3" json:"baseVersionID,omitempty"`
+	// 最低版内容摘要
+	BaseHash string `protobuf:"bytes,5,opt,name=baseHash,proto3" json:"baseHash,omitempty"`
+	// 采用时最低方案的生效修订
+	BaseRev int64 `protobuf:"varint,6,opt,name=baseRev,proto3" json:"baseRev,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -4714,6 +4909,27 @@ func (x *ProfileVersionRowsItem) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+func (x *ProfileVersionRowsItem) GetBaseVersionID() string {
+	if x != nil {
+		return x.BaseVersionID
+	}
+	return ""
+}
+
+func (x *ProfileVersionRowsItem) GetBaseHash() string {
+	if x != nil {
+		return x.BaseHash
+	}
+	return ""
+}
+
+func (x *ProfileVersionRowsItem) GetBaseRev() int64 {
+	if x != nil {
+		return x.BaseRev
+	}
+	return 0
 }
 
 func (x *ProfileVersionRowsItem) GetCreateTime() int64 {
@@ -8712,12 +8928,19 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"X\n" +
 	"\x14MultiItemCallRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xbc\x05\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xcc\x06\n" +
 	"\x12ProfileDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x12\n" +
-	"\x04mode\x18\x04 \x01(\tR\x04mode\x12+\n" +
+	"\x04mode\x18\x04 \x01(\tR\x04mode\x12\x12\n" +
+	"\x04role\x18\x05 \x01(\tR\x04role\x12\x1a\n" +
+	"\bcontract\x18\x06 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1e\n" +
+	"\n" +
+	"releaseRev\x18\b \x01(\x03R\n" +
+	"releaseRev\x12\"\n" +
+	"\freleaseBasis\x18\t \x01(\tR\freleaseBasis\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -8739,12 +8962,19 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"J\n" +
 	"\x11ProfileMultiReply\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.eval.ProfileDetailReplyR\x04data\"\xb3\x05\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.eval.ProfileDetailReplyR\x04data\"\xc3\x06\n" +
 	"\x0fProfileRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x12\n" +
-	"\x04mode\x18\x04 \x01(\tR\x04mode\x12+\n" +
+	"\x04mode\x18\x04 \x01(\tR\x04mode\x12\x12\n" +
+	"\x04role\x18\x05 \x01(\tR\x04role\x12\x1a\n" +
+	"\bcontract\x18\x06 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1e\n" +
+	"\n" +
+	"releaseRev\x18\b \x01(\x03R\n" +
+	"releaseRev\x12\"\n" +
+	"\freleaseBasis\x18\t \x01(\tR\freleaseBasis\x12+\n" +
 	"\x0edraftVersionID\x18\x1e \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
 	"\x12publishedVersionID\x18\x1f \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
@@ -8780,14 +9010,24 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"W\n" +
 	"\x13MultiProfileRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
-	"\x11ProfileDraftInput\x12\x1c\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb1\x01\n" +
+	"\x11ProfileDraftInput\x12\x1a\n" +
+	"\bbaseHash\x18\x05 \x01(\tR\bbaseHash\x12\x18\n" +
+	"\abaseRev\x18\x06 \x01(\x03R\abaseRev\x12$\n" +
+	"\rbaseVersionID\x18\x04 \x01(\tR\rbaseVersionID\x12\x1c\n" +
 	"\x05rules\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05rules\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\x84\x02\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\x94\x03\n" +
 	"\x11AddProfileRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x1a\n" +
-	"\x04mode\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04mode\x12@\n" +
+	"\x04mode\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04mode\x12\x12\n" +
+	"\x04role\x18\x05 \x01(\tR\x04role\x12\x1a\n" +
+	"\bcontract\x18\x06 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1e\n" +
+	"\n" +
+	"releaseRev\x18\b \x01(\x03R\n" +
+	"releaseRev\x12\"\n" +
+	"\freleaseBasis\x18\t \x01(\tR\freleaseBasis\x12@\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12>\n" +
 	"\x05draft\x18\x14 \x01(\v2 .api.base.eval.ProfileDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb5\x01\n" +
@@ -8808,10 +9048,13 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x81\x01\n" +
 	"\x1dActivateProfileVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\x9f\x04\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xfb\x04\n" +
 	"\x19ProfileVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tprofileID\x18\x02 \x01(\tR\tprofileID\x12\x1f\n" +
+	"\tprofileID\x18\x02 \x01(\tR\tprofileID\x12$\n" +
+	"\rbaseVersionID\x18\x04 \x01(\tR\rbaseVersionID\x12\x1a\n" +
+	"\bbaseHash\x18\x05 \x01(\tR\bbaseHash\x12\x18\n" +
+	"\abaseRev\x18\x06 \x01(\x03R\abaseRev\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -8832,9 +9075,12 @@ const file_base_eval_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_publishedTimeB\x13\n" +
 	"\x11_publishedByStaff\"X\n" +
 	"\x18ProfileVersionMultiReply\x12<\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.eval.ProfileVersionDetailReplyR\x04data\"\xfe\x03\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.eval.ProfileVersionDetailReplyR\x04data\"\xda\x04\n" +
 	"\x16ProfileVersionRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12$\n" +
+	"\rbaseVersionID\x18\x04 \x01(\tR\rbaseVersionID\x12\x1a\n" +
+	"\bbaseHash\x18\x05 \x01(\tR\bbaseHash\x12\x18\n" +
+	"\abaseRev\x18\x06 \x01(\x03R\abaseRev\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +

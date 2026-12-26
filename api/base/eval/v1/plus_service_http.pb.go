@@ -18,24 +18,33 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseEvalManagePlusActivateAsset = "/api.base.eval.BaseEvalManagePlus/ActivateAsset"
+const OperationBaseEvalManagePlusApplyPolicy = "/api.base.eval.BaseEvalManagePlus/ApplyPolicy"
 const OperationBaseEvalManagePlusDisableAsset = "/api.base.eval.BaseEvalManagePlus/DisableAsset"
 const OperationBaseEvalManagePlusEnableAsset = "/api.base.eval.BaseEvalManagePlus/EnableAsset"
 const OperationBaseEvalManagePlusGetAsset = "/api.base.eval.BaseEvalManagePlus/GetAsset"
+const OperationBaseEvalManagePlusGetPolicy = "/api.base.eval.BaseEvalManagePlus/GetPolicy"
 const OperationBaseEvalManagePlusListAssets = "/api.base.eval.BaseEvalManagePlus/ListAssets"
+const OperationBaseEvalManagePlusPreviewPolicy = "/api.base.eval.BaseEvalManagePlus/PreviewPolicy"
 const OperationBaseEvalManagePlusPublishAsset = "/api.base.eval.BaseEvalManagePlus/PublishAsset"
 const OperationBaseEvalManagePlusSaveDraft = "/api.base.eval.BaseEvalManagePlus/SaveDraft"
 
 type BaseEvalManagePlusHTTPServer interface {
 	// ActivateAsset 激活已发布的资产版本。
 	ActivateAsset(context.Context, *AssetCommand) (*AssetView, error)
+	// ApplyPolicy 确认变更平台最低要求。
+	ApplyPolicy(context.Context, *PolicyCommand) (*PolicyView, error)
 	// DisableAsset 停用评测资产。
 	DisableAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// EnableAsset 启用评测资产。
 	EnableAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// GetAsset 查看评测资产版本。
 	GetAsset(context.Context, *AssetKey) (*AssetView, error)
+	// GetPolicy 查看平台最低要求。
+	GetPolicy(context.Context, *PolicyKey) (*PolicyView, error)
 	// ListAssets 查询评测资产及发布历史。
 	ListAssets(context.Context, *AssetFilter) (*AssetPage, error)
+	// PreviewPolicy 预览变更平台最低要求。
+	PreviewPolicy(context.Context, *PolicyCommand) (*PolicyView, error)
 	// PublishAsset 发布指定资产草稿。
 	PublishAsset(context.Context, *AssetCommand) (*AssetView, error)
 	// SaveDraft 新建资产或保存草稿。
@@ -44,6 +53,9 @@ type BaseEvalManagePlusHTTPServer interface {
 
 func RegisterBaseEvalManagePlusHTTPServer(s *http.Server, srv BaseEvalManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/eval/manage/policy/get", _BaseEvalManagePlus_GetPolicy1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/manage/policy/preview", _BaseEvalManagePlus_PreviewPolicy1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/eval/manage/policy/apply", _BaseEvalManagePlus_ApplyPolicy1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/manage/asset/list", _BaseEvalManagePlus_ListAssets1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/manage/asset/get", _BaseEvalManagePlus_GetAsset1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/manage/asset/saveDraft", _BaseEvalManagePlus_SaveDraft1_HTTP_Handler(srv))
@@ -51,6 +63,63 @@ func RegisterBaseEvalManagePlusHTTPServer(s *http.Server, srv BaseEvalManagePlus
 	r.Handle("POST", "/api/base/eval/manage/asset/activate", _BaseEvalManagePlus_ActivateAsset1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/manage/asset/enable", _BaseEvalManagePlus_EnableAsset1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/eval/manage/asset/disable", _BaseEvalManagePlus_DisableAsset1_HTTP_Handler(srv))
+}
+
+func _BaseEvalManagePlus_GetPolicy1_HTTP_Handler(srv BaseEvalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PolicyKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalManagePlusGetPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetPolicy(ctx, req.(*PolicyKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PolicyView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalManagePlus_PreviewPolicy1_HTTP_Handler(srv BaseEvalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PolicyCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalManagePlusPreviewPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewPolicy(ctx, req.(*PolicyCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PolicyView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseEvalManagePlus_ApplyPolicy1_HTTP_Handler(srv BaseEvalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PolicyCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseEvalManagePlusApplyPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ApplyPolicy(ctx, req.(*PolicyCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PolicyView)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseEvalManagePlus_ListAssets1_HTTP_Handler(srv BaseEvalManagePlusHTTPServer) func(ctx http.Context) error {
@@ -189,14 +258,20 @@ func _BaseEvalManagePlus_DisableAsset1_HTTP_Handler(srv BaseEvalManagePlusHTTPSe
 type BaseEvalManagePlusHTTPClient interface {
 	// ActivateAsset 激活已发布的资产版本。
 	ActivateAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
+	// ApplyPolicy 确认变更平台最低要求。
+	ApplyPolicy(ctx context.Context, req *PolicyCommand, opts ...http.CallOption) (rsp *PolicyView, err error)
 	// DisableAsset 停用评测资产。
 	DisableAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// EnableAsset 启用评测资产。
 	EnableAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// GetAsset 查看评测资产版本。
 	GetAsset(ctx context.Context, req *AssetKey, opts ...http.CallOption) (rsp *AssetView, err error)
+	// GetPolicy 查看平台最低要求。
+	GetPolicy(ctx context.Context, req *PolicyKey, opts ...http.CallOption) (rsp *PolicyView, err error)
 	// ListAssets 查询评测资产及发布历史。
 	ListAssets(ctx context.Context, req *AssetFilter, opts ...http.CallOption) (rsp *AssetPage, err error)
+	// PreviewPolicy 预览变更平台最低要求。
+	PreviewPolicy(ctx context.Context, req *PolicyCommand, opts ...http.CallOption) (rsp *PolicyView, err error)
 	// PublishAsset 发布指定资产草稿。
 	PublishAsset(ctx context.Context, req *AssetCommand, opts ...http.CallOption) (rsp *AssetView, err error)
 	// SaveDraft 新建资产或保存草稿。
@@ -220,6 +295,24 @@ func (c *BaseEvalManagePlusHTTPClientImpl) ActivateAsset(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalManagePlusActivateAsset),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ApplyPolicy 确认变更平台最低要求。
+func (c *BaseEvalManagePlusHTTPClientImpl) ApplyPolicy(ctx context.Context, in *PolicyCommand, opts ...http.CallOption) (*PolicyView, error) {
+	var out PolicyView
+	pattern := "/api/base/eval/manage/policy/apply"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalManagePlusApplyPolicy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -283,6 +376,24 @@ func (c *BaseEvalManagePlusHTTPClientImpl) GetAsset(ctx context.Context, in *Ass
 	return &out, nil
 }
 
+// GetPolicy 查看平台最低要求。
+func (c *BaseEvalManagePlusHTTPClientImpl) GetPolicy(ctx context.Context, in *PolicyKey, opts ...http.CallOption) (*PolicyView, error) {
+	var out PolicyView
+	pattern := "/api/base/eval/manage/policy/get"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalManagePlusGetPolicy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListAssets 查询评测资产及发布历史。
 func (c *BaseEvalManagePlusHTTPClientImpl) ListAssets(ctx context.Context, in *AssetFilter, opts ...http.CallOption) (*AssetPage, error) {
 	var out AssetPage
@@ -292,6 +403,24 @@ func (c *BaseEvalManagePlusHTTPClientImpl) ListAssets(ctx context.Context, in *A
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseEvalManagePlusListAssets),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewPolicy 预览变更平台最低要求。
+func (c *BaseEvalManagePlusHTTPClientImpl) PreviewPolicy(ctx context.Context, in *PolicyCommand, opts ...http.CallOption) (*PolicyView, error) {
+	var out PolicyView
+	pattern := "/api/base/eval/manage/policy/preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseEvalManagePlusPreviewPolicy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
