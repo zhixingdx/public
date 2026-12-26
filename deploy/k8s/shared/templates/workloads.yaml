@@ -45,7 +45,6 @@
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
 {{- if and (not $projectAI) (eq $dep $peerName) }}{{ continue }}{{ end }}
-{{- if and (eq $key "payment") (eq $dep "shared-catalog") (not $commerce) }}{{ continue }}{{ end }}
 {{- $namespace := ternary $.Release.Namespace $base (hasPrefix "shared-" $dep) }}
 {{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $namespace $.Values.clusterDomain $port) }}
 {{- end }}
@@ -85,7 +84,7 @@
 {{- end }}
 {{- $_ := set $cfg.server "httpManage" (dict "addr" (printf "0.0.0.0:%v" $ports.manage) "timeout" "15s") }}
 {{- end }}
-{{- if or (eq $key "inventory") (and $commerce (eq $key "payment")) (eq $key "fulfillment") }}
+{{- if or (eq $key "inventory") (eq $key "fulfillment") }}
 {{- $extra := $cfg.extra | default dict }}
 {{- $_ := set $extra "commerceTLS" (dict "certFile" "/run/service-secret/catalog-client.crt" "keyFile" "/run/service-secret/catalog-client.key" "caFile" "/run/service-secret/catalog-ca.crt" "serverNames" (dict "shared-catalog" "shared-catalog")) }}
 {{- $_ := set $cfg "extra" $extra }}
@@ -420,10 +419,6 @@ spec:
         {{- if eq $key "inventory" }}
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-fulfillment}
-        {{- end }}
-        {{- if and $commerce (eq $key "catalog") }}
-        - podSelector:
-            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-payment}
         {{- end }}
         {{- if and $cart (eq $key "catalog") }}
         - podSelector:

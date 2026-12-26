@@ -71,4 +71,26 @@ service SharedPaymentManagePlus {
   rpc ListFinancialFacts(ListFinancialFactsRequest) returns (FinancialFactsPage);
   // [内网 gRPC] 核实本租户当前员工对原商户的财务查看或导出权限。
   rpc ResolveMerchantFinanceScope(ResolveMerchantFinanceScopeRequest) returns (MerchantFinanceScope);
+  // [内网 gRPC] 交易服务核实的店铺资金范围。仅原经营期内授权，不授予商户总账。
+  rpc ListTradePayments(ShopListTradePaymentsRequest) returns (TradePaymentsPage);
+  // [内网 gRPC] 查询员工获权绑定期内的退款及复核状态
+  rpc ListTradeRefunds(ShopListTradeRefundsRequest) returns (TradeRefundsPage);
+  // [内网 gRPC] 按店铺范围和本人确认办理原款复核
+  rpc ReviewTradeRefund(ShopReviewTradeRefundRequest) returns (TradeRefundDetail);
+  // [内网 gRPC] 列出已关联获权店铺及原支付的账务差异
+  rpc ListTradeDifferences(ShopListTradeDifferencesRequest) returns (TradeDifferencesPage);
+  // [内网 gRPC] 经办或复核原支付差异，复核核对本人确认
+  rpc ReviewTradeDifference(ShopReviewTradeDifferenceRequest) returns (TradeDifferenceView);
+  // [内网 gRPC] 查询获权店铺的商户另付核验单
+  rpc ListExternalPayoutReviews(ShopListExternalPayoutReviewsRequest) returns (ExternalPayoutReviewsPage);
+  // [内网 gRPC] 返回获权商户另付核验单及明细
+  rpc GetExternalPayoutDetail(ShopGetExternalPayoutDetailRequest) returns (ExternalPayoutDetail);
+  // [内网 gRPC] 按本次授权签发私有回单上传凭据
+  rpc PreparePayoutEvidence(ShopPreparePayoutEvidenceRequest) returns (PayoutUpload);
+  // [内网 gRPC] 核对单据及明细范围后签发短时预览
+  rpc PreviewPayoutEvidence(ShopPreviewPayoutEvidenceRequest) returns (PayoutPreview);
+  // [内网 gRPC] 按原交易登记商户另付或退汇证据
+  rpc SubmitPayoutEvidence(ShopSubmitPayoutEvidenceRequest) returns (ExternalPayoutDetail);
+  // [内网 gRPC] 核实商户另付或退汇，核对独立员工的本人确认
+  rpc ReviewPayoutEvidence(ShopReviewPayoutEvidenceRequest) returns (ExternalPayoutDetail);
 }

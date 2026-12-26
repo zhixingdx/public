@@ -66,7 +66,6 @@ def prepare_trade_tls(root):
     directory = root / "commerce-tls"
     directory.mkdir(mode=0o700, exist_ok=True)
     prepare_identities(directory, {
-        "payment-client-tls": ("shared-payment", "URI:spiffe://oipivot.local/service/shared-payment", "clientAuth"),
         "catalog-server-tls": ("shared-catalog", "DNS:shared-catalog", "serverAuth"),
         "payment-server-tls": ("shared-payment", "DNS:shared-payment", "serverAuth"),
         "trade-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),

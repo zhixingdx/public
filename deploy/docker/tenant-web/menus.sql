@@ -195,24 +195,28 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('base-wechat-miniprograms', 'manage', '/api.base.wechat.BaseWechatPortal/DelMiniprogram', '批量删除小程序配置'),
   ('payment-admin', 'read', '/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders', '财务查询本租户收款订单'),
   ('payment-admin', 'read', '/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds', '财务查询本租户退款记录'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments', '查询交易收款'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds', '查询交易退款'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/GetShopRefundOwner', '查看原销售方绑定期的退款店主'),
-  ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/SetShopRefundOwner', '指定或撤销原销售方绑定期的退款店主'),
-  ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund', '审核交易退款'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListExternalPayoutReviews', '查看商户另付核验列表'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/GetExternalPayoutDetail', '查看商户另付核验明细'),
-  ('trade-finance', 'write', '/api.shared.payment.SharedPaymentPortalPlus/PreparePayoutEvidence', '申请上传商户另付回单'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/PreviewPayoutEvidence', '预览商户另付回单'),
-  ('trade-finance', 'write', '/api.shared.payment.SharedPaymentPortalPlus/SubmitPayoutEvidence', '登记商户另付或退汇依据'),
-  ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ReviewPayoutEvidence', '独立核实商户另付或退汇依据'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/ListTradePayments', '查询交易收款'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/ListTradeRefunds', '查询交易退款'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/GetShopRefundOwner', '查看原销售方绑定期的退款店主'),
+  ('trade-finance', 'manage', '/api.shared.trade.SharedTradeManagePlus/SetShopRefundOwner', '指定或撤销原销售方绑定期的退款店主'),
+  ('trade-finance', 'manage', '/api.shared.trade.SharedTradeManagePlus/ReviewTradeRefund', '审核交易退款'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/ListExternalPayoutReviews', '查看商户另付核验列表'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/GetExternalPayoutDetail', '查看商户另付核验明细'),
+  ('trade-finance', 'write', '/api.shared.trade.SharedTradeManagePlus/PreparePayoutEvidence', '申请上传商户另付回单'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/PreviewPayoutEvidence', '预览商户另付回单'),
+  ('trade-finance', 'write', '/api.shared.trade.SharedTradeManagePlus/SubmitPayoutEvidence', '登记商户另付或退汇依据'),
+  ('trade-finance', 'manage', '/api.shared.trade.SharedTradeManagePlus/ReviewPayoutEvidence', '独立核实商户另付或退汇依据'),
+  ('trade-finance', 'read', '/api.shared.trade.SharedTradeManagePlus/ListTradeDifferences', '查询店铺账单差异'),
+  ('trade-finance', 'manage', '/api.shared.trade.SharedTradeManagePlus/ReviewTradeDifference', '处理店铺账单差异'),
+  ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ConfirmShopFinance', '确认本次门店财务操作'),
+  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/GetShopFinanceConfirmation', '查看本人门店财务操作的确认状态'),
   ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListChannelBills', '查询原商户渠道账单历史'),
   ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/GetChannelBill', '查看原商户渠道账单详情'),
   ('trade-finance', 'write', '/api.shared.payment.SharedPaymentPortalPlus/PrepareChannelBillUpload', '申请上传渠道原始账单'),
   ('trade-finance', 'write', '/api.shared.payment.SharedPaymentPortalPlus/PrecheckChannelBill', '预检商户渠道账单'),
   ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill', '确认商户渠道账单'),
-  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences', '查询账单差异'),
-  ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference', '处理账单差异'),
+  ('trade-finance', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListMerchantDifferences', '查询商户总账差异'),
+  ('trade-finance', 'manage', '/api.shared.payment.SharedPaymentPortalPlus/ReviewMerchantDifference', '处理商户总账差异'),
   ('payment-admin', 'read', '/api.shared.payment.SharedPaymentPortalPlus/OrderStats', '财务按币种统计收支'),
   ('payment-partner', 'write', '/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization', '发起支付宝商家授权'),
   ('payment-partner', 'read', '/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization', '核实支付宝商家授权'),
@@ -1477,6 +1481,9 @@ DELETE FROM menu_seed WHERE name='shared-ai-eval' AND NOT FIND_IN_SET('base-eval
 DELETE FROM action_seed WHERE package='api.shared.invoice' AND NOT FIND_IN_SET('shared-invoice',@services);
 DELETE FROM action_seed WHERE package='api.shared.aftersale' AND NOT FIND_IN_SET('shared-aftersale',@services);
 DELETE FROM action_seed WHERE package='api.shared.cart' AND NOT FIND_IN_SET('shared-cart',@services);
+-- 商户总账与账单可独立使用。未安装交易时不登记门店财务动作。
+DELETE FROM action_seed WHERE menu='trade-finance' AND NOT FIND_IN_SET('shared-trade',@services)
+  AND (package='api.shared.trade' OR SUBSTRING_INDEX(name,'/',-1) IN ('ConfirmShopFinance','GetShopFinanceConfirmation'));
 DELETE a FROM action_seed a LEFT JOIN menu_seed m ON m.name=a.menu WHERE m.name IS NULL;
 
 START TRANSACTION;

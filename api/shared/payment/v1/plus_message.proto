@@ -448,6 +448,8 @@ message TradePaymentDetail {
   int64 createdAt = 11;
   string sellerPartyID = 12;
   string sellerBindingID = 13;
+  // 收款时冻结的商户末四位。
+  string merchantSuffix = 14;
 }
 
 message TradePaymentsPage {
@@ -519,6 +521,10 @@ message TradeRefundDetail {
   string ownerEvidence = 34;
   // 只表明当前账号与本笔业务经办账号互斥，另需财务审核授权。
   bool canReviewIndependently = 35;
+  // 原支付金额（分），本次退款额为 amount。
+  int64 paymentAmount = 36;
+  // 收款时冻结的商户末四位。
+  string merchantSuffix = 37;
 }
 
 message TradeRefundsPage {
@@ -535,6 +541,7 @@ message ReviewTradeRefundRequest {
   string decisionCode = 6 [(buf.validate.field).string = {in: ["approved", "rejected", "provider_check"]}];
   // 独立复核、店主限额内另行确认，或仅按原号核实服务商结果。
   string reviewPath = 7 [(buf.validate.field).string = {in: ["independent", "owner", "provider"]}];
+  ShopFinanceIntent intent = 8;
 }
 
 message ListTradeDifferencesRequest {
@@ -591,6 +598,7 @@ message ReviewTradeDifferenceRequest {
   string action = 7 [(buf.validate.field).string = {in: ["submit", "resolve", "recheck", "reject"]}];
   string resolutionCode = 8 [(buf.validate.field).string = {in: ["matched", "corrected", "external", "investigate"]}];
   string evidenceRef = 9 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[A-Za-z0-9][A-Za-z0-9_.-]{0,126}$"}];
+  ShopFinanceIntent intent = 10;
 }
 
 message TradeStatementSummary {
@@ -800,27 +808,17 @@ message RefundLimitView {
   int64 effectiveDailyLimit = 8;
   bool inherit = 9;
 }
-message ShopRefundOwnerKey {
+message ShopSellerReference {
   string realm = 1;
   string shopID = 2;
   string sellerPartyID = 3;
   string sellerBindingID = 4;
 }
-message ShopRefundOwnerInput {
-  ShopRefundOwnerKey key = 1;
-  string staffID = 2; // 空表示撤销指派。
-  int64 expectedRevision = 3;
-}
-message ShopRefundOwnerView {
-  ShopRefundOwnerKey key = 1;
-  string staffID = 2;
-  int64 revision = 3;
-}
 
 // 商户自行在原渠道之外承担的付款。机构及卖方租户来自已认证调用方。
 // 销方绑定沿用成交时快照。责任号区分同一处置内的原货款与独立费用。
 message ExternalPayoutKey {
-  ShopRefundOwnerKey shop = 1;
+  ShopSellerReference shop = 1;
   string orderID = 2;
   string decisionID = 3;
   string obligationID = 4;
@@ -957,6 +955,7 @@ message ReviewPayoutEvidenceRequest {
   string verificationRef = 5;
   bool verifiedParties = 6;
   bool verifiedTransfer = 7;
+  ShopFinanceIntent intent = 8;
 }
 message PayoutAllocationView {
   string allocationID = 1;
@@ -1154,4 +1153,89 @@ message ChannelBillLineView {
 message ChannelBillDetail {
   ChannelBillView bill = 1;
   repeated ChannelBillLineView items = 2;
+}
+
+// 交易验证员工授权修订及绑定期，支付核对本次原单和本人确认。
+message ShopFinanceContext {
+  string staffID = 1;
+  string realm = 2;
+  string shopID = 3;
+  int64 revision = 4 [(buf.validate.field).int64.gt = 0];
+  repeated ShopFinanceSeller sellers = 5 [(buf.validate.field).repeated.min_items = 1];
+  repeated ShopFinanceSeller extraSellers = 6;
+}
+message ShopFinanceSeller {
+  string sellerPartyID = 1;
+  string sellerBindingID = 2;
+  int64 ownerRevision = 3 [(buf.validate.field).int64.gte = 0];
+}
+message ShopFinanceIntent {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_.-]+$"}];
+  string confirmationID = 2;
+  optional int64 amount = 3;
+  string currency = 4 [(buf.validate.field).string.const = "CNY"];
+  optional int64 remoteAmount = 5;
+}
+message ShopFinanceConfirmationRequest {
+  option (buf.validate.message).cel = {
+    id: "one_shop_finance_command"
+    message: "exactly one finance command must be specified"
+    expression: "(has(this.refund) ? 1 : 0) + (has(this.difference) ? 1 : 0) + (has(this.payout) ? 1 : 0) == 1"
+  };
+  ReviewTradeRefundRequest refund = 1;
+  ReviewTradeDifferenceRequest difference = 2;
+  ReviewPayoutEvidenceRequest payout = 3;
+}
+message ShopFinanceConfirmationKey {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[A-Za-z0-9_.-]+$"}];
+}
+message ShopFinanceConfirmation {
+  string commandID = 1;
+  string confirmationID = 2;
+  int64 expiresAt = 3;
+  string state = 4;
+}
+message ShopListTradePaymentsRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ListTradePaymentsRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopListTradeRefundsRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ListTradeRefundsRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopReviewTradeRefundRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ReviewTradeRefundRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopListTradeDifferencesRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ListTradeDifferencesRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopReviewTradeDifferenceRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ReviewTradeDifferenceRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopListExternalPayoutReviewsRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ListExternalPayoutReviewsRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopGetExternalPayoutDetailRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ExternalPayoutRef request = 2 [(buf.validate.field).required = true];
+}
+message ShopPreparePayoutEvidenceRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  PayoutFileRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopPreviewPayoutEvidenceRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  PayoutPreviewRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopSubmitPayoutEvidenceRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  SubmitPayoutEvidenceRequest request = 2 [(buf.validate.field).required = true];
+}
+message ShopReviewPayoutEvidenceRequest {
+  ShopFinanceContext access = 1 [(buf.validate.field).required = true];
+  ReviewPayoutEvidenceRequest request = 2 [(buf.validate.field).required = true];
 }

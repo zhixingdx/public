@@ -10,6 +10,14 @@ option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
 service SharedPaymentPortalPlus {
+  // 本人确认一次店铺财务命令，不执行资金操作。
+  rpc ConfirmShopFinance(ShopFinanceConfirmationRequest) returns (ShopFinanceConfirmation) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/finance/confirmation/confirm" body: "*"};
+  }
+  // 仅查本人命令的确认或消费状态，不返回单据详情。
+  rpc GetShopFinanceConfirmation(ShopFinanceConfirmationKey) returns (ShopFinanceConfirmation) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/finance/confirmation/get" body: "*"};
+  }
   // 查看本单位实际商户的单人退款上限
   rpc GetRefundLimit(RefundLimitKey) returns (RefundLimitView) {
     option (google.api.http) = {post: "/api/shared/payment/portal/refund/limit/detail" body: "*"};
@@ -17,14 +25,6 @@ service SharedPaymentPortalPlus {
   // 调低、停用或恢复本单位实际商户的单人退款上限
   rpc SetRefundLimit(RefundLimitInput) returns (RefundLimitView) {
     option (google.api.http) = {post: "/api/shared/payment/portal/refund/limit/set" body: "*"};
-  }
-  // 按销售主体和绑定期查询退款店主
-  rpc GetShopRefundOwner(ShopRefundOwnerKey) returns (ShopRefundOwnerView) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/refund/owner/detail" body: "*"};
-  }
-  // 按销售主体和绑定期指定或撤销退款店主
-  rpc SetShopRefundOwner(ShopRefundOwnerInput) returns (ShopRefundOwnerView) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/refund/owner/set" body: "*"};
   }
 
   // 为本单位签发支付宝商家授权邀请
@@ -127,51 +127,15 @@ service SharedPaymentPortalPlus {
       body: "*"
     };
   }
-  // 按员工获权店铺查询托管支付
-  rpc ListTradePayments(ListTradePaymentsRequest) returns (TradePaymentsPage) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payments/list" body: "*"};
-  }
-  // 查询本店退款及待审核明细
-  rpc ListTradeRefunds(ListTradeRefundsRequest) returns (TradeRefundsPage) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/refunds/list" body: "*"};
-  }
-  // 由独立财务员工审核托管退款
-  rpc ReviewTradeRefund(ReviewTradeRefundRequest) returns (TradeRefundDetail) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/refunds/review" body: "*"};
-  }
-  // 按店铺或独立的商户总账权限查看差异
-  rpc ListTradeDifferences(ListTradeDifferencesRequest) returns (TradeDifferencesPage) {
+  // 按独立的商户总账权限查看差异
+  rpc ListMerchantDifferences(ListTradeDifferencesRequest) returns (TradeDifferencesPage) {
     option (google.api.http) = {post: "/api/shared/payment/portal/trade/differences/list" body: "*"};
   }
   // 登记差异证据或由另一人复核
-  rpc ReviewTradeDifference(ReviewTradeDifferenceRequest) returns (TradeDifferenceView) {
+  rpc ReviewMerchantDifference(ReviewTradeDifferenceRequest) returns (TradeDifferenceView) {
     option (google.api.http) = {post: "/api/shared/payment/portal/trade/differences/review" body: "*"};
   }
-  // 查看原销方授权范围内的商户另付核验单
-  rpc ListExternalPayoutReviews(ListExternalPayoutReviewsRequest) returns (ExternalPayoutReviewsPage) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/list" body: "*"};
-  }
-  // 查看核验单和出款分配
-  rpc GetExternalPayoutDetail(ExternalPayoutRef) returns (ExternalPayoutDetail) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/detail" body: "*"};
-  }
-  // 签发私有回单上传凭证
-  rpc PreparePayoutEvidence(PayoutFileRequest) returns (PayoutUpload) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/prepare" body: "*"};
-  }
-  // 查看授权范围内的私有回单
-  rpc PreviewPayoutEvidence(PayoutPreviewRequest) returns (PayoutPreview) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/preview" body: "*"};
-  }
-  // 登记商户出款或退汇，不能执行资金操作
-  rpc SubmitPayoutEvidence(SubmitPayoutEvidenceRequest) returns (ExternalPayoutDetail) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/submit" body: "*"};
-  }
-  // 按原分配独立核实商户出款或退汇
-  rpc ReviewPayoutEvidence(ReviewPayoutEvidenceRequest) returns (ExternalPayoutDetail) {
-    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payouts/review" body: "*"};
-  }
-// 商户账单原件限时私有上传
+  // 商户账单原件限时私有上传
   rpc PrepareChannelBillUpload(ChannelBillUploadRequest) returns (PayoutUpload) {
     option (google.api.http) = {post: "/api/shared/payment/portal/merchant/bill/upload" body: "*"};
   }

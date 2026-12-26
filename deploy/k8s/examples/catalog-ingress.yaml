@@ -16,6 +16,4 @@ spec:
     - from:
         - podSelector:
             matchLabels: {app.kubernetes.io/name: shared-trade}
-        - podSelector:
-            matchLabels: {app.kubernetes.io/name: shared-payment}
       ports: [{protocol: TCP, port: 10116}]

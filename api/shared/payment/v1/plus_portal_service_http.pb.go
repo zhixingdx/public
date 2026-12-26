@@ -18,87 +18,68 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedPaymentPortalPlusConfirmChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmChannelBill"
+const OperationSharedPaymentPortalPlusConfirmShopFinance = "/api.shared.payment.SharedPaymentPortalPlus/ConfirmShopFinance"
 const OperationSharedPaymentPortalPlusFinanceOrders = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
 const OperationSharedPaymentPortalPlusFinanceRefunds = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
 const OperationSharedPaymentPortalPlusGetChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/GetChannelBill"
-const OperationSharedPaymentPortalPlusGetExternalPayoutDetail = "/api.shared.payment.SharedPaymentPortalPlus/GetExternalPayoutDetail"
 const OperationSharedPaymentPortalPlusGetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
 const OperationSharedPaymentPortalPlusGetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/GetRefundLimit"
-const OperationSharedPaymentPortalPlusGetShopRefundOwner = "/api.shared.payment.SharedPaymentPortalPlus/GetShopRefundOwner"
+const OperationSharedPaymentPortalPlusGetShopFinanceConfirmation = "/api.shared.payment.SharedPaymentPortalPlus/GetShopFinanceConfirmation"
 const OperationSharedPaymentPortalPlusListChannelBills = "/api.shared.payment.SharedPaymentPortalPlus/ListChannelBills"
-const OperationSharedPaymentPortalPlusListExternalPayoutReviews = "/api.shared.payment.SharedPaymentPortalPlus/ListExternalPayoutReviews"
+const OperationSharedPaymentPortalPlusListMerchantDifferences = "/api.shared.payment.SharedPaymentPortalPlus/ListMerchantDifferences"
 const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
 const OperationSharedPaymentPortalPlusListMyPartners = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
 const OperationSharedPaymentPortalPlusListMyRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
-const OperationSharedPaymentPortalPlusListTradeDifferences = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
-const OperationSharedPaymentPortalPlusListTradePayments = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
-const OperationSharedPaymentPortalPlusListTradeRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
 const OperationSharedPaymentPortalPlusOrderStats = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
 const OperationSharedPaymentPortalPlusPrecheckChannelBill = "/api.shared.payment.SharedPaymentPortalPlus/PrecheckChannelBill"
 const OperationSharedPaymentPortalPlusPrepareChannelBillUpload = "/api.shared.payment.SharedPaymentPortalPlus/PrepareChannelBillUpload"
-const OperationSharedPaymentPortalPlusPreparePayoutEvidence = "/api.shared.payment.SharedPaymentPortalPlus/PreparePayoutEvidence"
-const OperationSharedPaymentPortalPlusPreviewPayoutEvidence = "/api.shared.payment.SharedPaymentPortalPlus/PreviewPayoutEvidence"
 const OperationSharedPaymentPortalPlusReadMyOrder = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
 const OperationSharedPaymentPortalPlusReconcileRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
 const OperationSharedPaymentPortalPlusRefreshAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization"
 const OperationSharedPaymentPortalPlusRefreshPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/RefreshPartnerApplication"
 const OperationSharedPaymentPortalPlusRequestMyRefund = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
 const OperationSharedPaymentPortalPlusRequestPartnerExit = "/api.shared.payment.SharedPaymentPortalPlus/RequestPartnerExit"
-const OperationSharedPaymentPortalPlusReviewPayoutEvidence = "/api.shared.payment.SharedPaymentPortalPlus/ReviewPayoutEvidence"
+const OperationSharedPaymentPortalPlusReviewMerchantDifference = "/api.shared.payment.SharedPaymentPortalPlus/ReviewMerchantDifference"
 const OperationSharedPaymentPortalPlusReviewRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
-const OperationSharedPaymentPortalPlusReviewTradeDifference = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
-const OperationSharedPaymentPortalPlusReviewTradeRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
 const OperationSharedPaymentPortalPlusSetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant"
 const OperationSharedPaymentPortalPlusSetRefundLimit = "/api.shared.payment.SharedPaymentPortalPlus/SetRefundLimit"
-const OperationSharedPaymentPortalPlusSetShopRefundOwner = "/api.shared.payment.SharedPaymentPortalPlus/SetShopRefundOwner"
 const OperationSharedPaymentPortalPlusStartAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
 const OperationSharedPaymentPortalPlusSubmitPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPartnerApplication"
-const OperationSharedPaymentPortalPlusSubmitPayoutEvidence = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPayoutEvidence"
 const OperationSharedPaymentPortalPlusUploadPartnerImage = "/api.shared.payment.SharedPaymentPortalPlus/UploadPartnerImage"
 
 type SharedPaymentPortalPlusHTTPServer interface {
 	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
 	ConfirmChannelBill(context.Context, *ConfirmChannelBillRequest) (*ChannelBillView, error)
+	// ConfirmShopFinance 本人确认一次店铺财务命令，不执行资金操作。
+	ConfirmShopFinance(context.Context, *ShopFinanceConfirmationRequest) (*ShopFinanceConfirmation, error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(context.Context, *Page) (*OrderPage, error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(context.Context, *Page) (*RefundPage, error)
 	// GetChannelBill 分页查看本商户账单预检与更正依据
 	GetChannelBill(context.Context, *GetChannelBillRequest) (*ChannelBillDetail, error)
-	// GetExternalPayoutDetail 查看核验单和出款分配
-	GetExternalPayoutDetail(context.Context, *ExternalPayoutRef) (*ExternalPayoutDetail, error)
 	// GetMerchantGrant 查看本单位商户总账授权
 	GetMerchantGrant(context.Context, *MerchantGrantKey) (*MerchantGrantInput, error)
 	// GetRefundLimit 查看本单位实际商户的单人退款上限
 	GetRefundLimit(context.Context, *RefundLimitKey) (*RefundLimitView, error)
-	// GetShopRefundOwner 按销售主体和绑定期查询退款店主
-	GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error)
+	// GetShopFinanceConfirmation 仅查本人命令的确认或消费状态，不返回单据详情。
+	GetShopFinanceConfirmation(context.Context, *ShopFinanceConfirmationKey) (*ShopFinanceConfirmation, error)
 	// ListChannelBills 查看本商户账单历史
 	ListChannelBills(context.Context, *ListChannelBillsRequest) (*ChannelBillsPage, error)
-	// ListExternalPayoutReviews 查看原销方授权范围内的商户另付核验单
-	ListExternalPayoutReviews(context.Context, *ListExternalPayoutReviewsRequest) (*ExternalPayoutReviewsPage, error)
+	// ListMerchantDifferences 按独立的商户总账权限查看差异
+	ListMerchantDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error)
 	// ListMyOrders 查询本人订单列表
 	ListMyOrders(context.Context, *Page) (*OrderPage, error)
 	// ListMyPartners 查看本单位商户签约及解约进度
 	ListMyPartners(context.Context, *PartnerListRequest) (*PartnerMerchants, error)
 	// ListMyRefunds 查询本人退款列表
 	ListMyRefunds(context.Context, *Page) (*RefundPage, error)
-	// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
-	ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error)
-	// ListTradePayments 按员工获权店铺查询托管支付
-	ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error)
-	// ListTradeRefunds 查询本店退款及待审核明细
-	ListTradeRefunds(context.Context, *ListTradeRefundsRequest) (*TradeRefundsPage, error)
 	// OrderStats 财务按币种统计收支
 	OrderStats(context.Context, *StatsWindow) (*StatsReply, error)
 	// PrecheckChannelBill 归档私有原件并整批预检
 	PrecheckChannelBill(context.Context, *PrecheckChannelBillRequest) (*ChannelBillView, error)
 	// PrepareChannelBillUpload 商户账单原件限时私有上传
 	PrepareChannelBillUpload(context.Context, *ChannelBillUploadRequest) (*PayoutUpload, error)
-	// PreparePayoutEvidence 签发私有回单上传凭证
-	PreparePayoutEvidence(context.Context, *PayoutFileRequest) (*PayoutUpload, error)
-	// PreviewPayoutEvidence 查看授权范围内的私有回单
-	PreviewPayoutEvidence(context.Context, *PayoutPreviewRequest) (*PayoutPreview, error)
 	// ReadMyOrder 读取本人订单详情
 	ReadMyOrder(context.Context, *Key) (*OrderView, error)
 	// ReconcileRefund 财务向渠道核对处理中退款
@@ -111,36 +92,28 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	RequestMyRefund(context.Context, *RefundApplication) (*RefundView, error)
 	// RequestPartnerExit 申请解约并停止全部绑定店铺的新收款
 	RequestPartnerExit(context.Context, *PartnerExit) (*PartnerMerchant, error)
-	// ReviewPayoutEvidence 按原分配独立核实商户出款或退汇
-	ReviewPayoutEvidence(context.Context, *ReviewPayoutEvidenceRequest) (*ExternalPayoutDetail, error)
+	// ReviewMerchantDifference 登记差异证据或由另一人复核
+	ReviewMerchantDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error)
 	// ReviewRefund 财务审批本租户退款申请
 	ReviewRefund(context.Context, *RefundReview) (*RefundView, error)
-	// ReviewTradeDifference 登记差异证据或由另一人复核
-	ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error)
-	// ReviewTradeRefund 由独立财务员工审核托管退款
-	ReviewTradeRefund(context.Context, *ReviewTradeRefundRequest) (*TradeRefundDetail, error)
 	// SetMerchantGrant 授予或撤销本单位商户总账动作
 	SetMerchantGrant(context.Context, *MerchantGrantInput) (*MerchantGrantInput, error)
 	// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
 	SetRefundLimit(context.Context, *RefundLimitInput) (*RefundLimitView, error)
-	// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
-	SetShopRefundOwner(context.Context, *ShopRefundOwnerInput) (*ShopRefundOwnerView, error)
 	// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
 	StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error)
 	// SubmitPartnerApplication 提交或补充企业进件申请
 	SubmitPartnerApplication(context.Context, *EnterpriseApplication) (*PartnerProgress, error)
-	// SubmitPayoutEvidence 登记商户出款或退汇，不能执行资金操作
-	SubmitPayoutEvidence(context.Context, *SubmitPayoutEvidenceRequest) (*ExternalPayoutDetail, error)
 	// UploadPartnerImage 转传企业进件材料
 	UploadPartnerImage(context.Context, *PartnerImage) (*PartnerImageRef, error)
 }
 
 func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPaymentPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/payment/portal/finance/confirmation/confirm", _SharedPaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/finance/confirmation/get", _SharedPaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/refund/limit/detail", _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/refund/limit/set", _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/refund/owner/detail", _SharedPaymentPortalPlus_GetShopRefundOwner0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/refund/owner/set", _SharedPaymentPortalPlus_SetShopRefundOwner0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/start", _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/refresh", _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/grant/detail", _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv))
@@ -159,22 +132,51 @@ func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/review", _SharedPaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/reconcile", _SharedPaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/stats", _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payments/list", _SharedPaymentPortalPlus_ListTradePayments0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/list", _SharedPaymentPortalPlus_ListTradeRefunds0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/review", _SharedPaymentPortalPlus_ReviewTradeRefund0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/differences/list", _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/differences/review", _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/list", _SharedPaymentPortalPlus_ListExternalPayoutReviews0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/detail", _SharedPaymentPortalPlus_GetExternalPayoutDetail0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/prepare", _SharedPaymentPortalPlus_PreparePayoutEvidence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/preview", _SharedPaymentPortalPlus_PreviewPayoutEvidence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/submit", _SharedPaymentPortalPlus_SubmitPayoutEvidence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/trade/payouts/review", _SharedPaymentPortalPlus_ReviewPayoutEvidence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/differences/list", _SharedPaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/differences/review", _SharedPaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/upload", _SharedPaymentPortalPlus_PrepareChannelBillUpload0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/precheck", _SharedPaymentPortalPlus_PrecheckChannelBill0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/confirm", _SharedPaymentPortalPlus_ConfirmChannelBill0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/list", _SharedPaymentPortalPlus_ListChannelBills0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/merchant/bill/get", _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv))
+}
+
+func _SharedPaymentPortalPlus_ConfirmShopFinance0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ShopFinanceConfirmationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusConfirmShopFinance)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ConfirmShopFinance(ctx, req.(*ShopFinanceConfirmationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopFinanceConfirmation)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_GetShopFinanceConfirmation0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ShopFinanceConfirmationKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetShopFinanceConfirmation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetShopFinanceConfirmation(ctx, req.(*ShopFinanceConfirmationKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopFinanceConfirmation)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedPaymentPortalPlus_GetRefundLimit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -211,44 +213,6 @@ func _SharedPaymentPortalPlus_SetRefundLimit0_HTTP_Handler(srv SharedPaymentPort
 			return err
 		}
 		reply := out.(*RefundLimitView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_GetShopRefundOwner0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ShopRefundOwnerKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetShopRefundOwner)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetShopRefundOwner(ctx, req.(*ShopRefundOwnerKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ShopRefundOwnerView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_SetShopRefundOwner0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ShopRefundOwnerInput
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetShopRefundOwner)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetShopRefundOwner(ctx, req.(*ShopRefundOwnerInput))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ShopRefundOwnerView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -595,72 +559,15 @@ func _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv SharedPaymentPortalPl
 	}
 }
 
-func _SharedPaymentPortalPlus_ListTradePayments0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListTradePaymentsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListTradePayments)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTradePayments(ctx, req.(*ListTradePaymentsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TradePaymentsPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_ListTradeRefunds0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListTradeRefundsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListTradeRefunds)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTradeRefunds(ctx, req.(*ListTradeRefundsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TradeRefundsPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_ReviewTradeRefund0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ReviewTradeRefundRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewTradeRefund)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReviewTradeRefund(ctx, req.(*ReviewTradeRefundRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TradeRefundDetail)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedPaymentPortalPlus_ListMerchantDifferences0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListTradeDifferencesRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListTradeDifferences)
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMerchantDifferences)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTradeDifferences(ctx, req.(*ListTradeDifferencesRequest))
+			return srv.ListMerchantDifferences(ctx, req.(*ListTradeDifferencesRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -671,135 +578,21 @@ func _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv SharedPayme
 	}
 }
 
-func _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedPaymentPortalPlus_ReviewMerchantDifference0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ReviewTradeDifferenceRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewTradeDifference)
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewMerchantDifference)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReviewTradeDifference(ctx, req.(*ReviewTradeDifferenceRequest))
+			return srv.ReviewMerchantDifference(ctx, req.(*ReviewTradeDifferenceRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
 		reply := out.(*TradeDifferenceView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_ListExternalPayoutReviews0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListExternalPayoutReviewsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListExternalPayoutReviews)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListExternalPayoutReviews(ctx, req.(*ListExternalPayoutReviewsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ExternalPayoutReviewsPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_GetExternalPayoutDetail0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ExternalPayoutRef
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetExternalPayoutDetail)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetExternalPayoutDetail(ctx, req.(*ExternalPayoutRef))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ExternalPayoutDetail)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_PreparePayoutEvidence0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PayoutFileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusPreparePayoutEvidence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.PreparePayoutEvidence(ctx, req.(*PayoutFileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PayoutUpload)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_PreviewPayoutEvidence0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PayoutPreviewRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusPreviewPayoutEvidence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.PreviewPayoutEvidence(ctx, req.(*PayoutPreviewRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PayoutPreview)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_SubmitPayoutEvidence0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in SubmitPayoutEvidenceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSubmitPayoutEvidence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SubmitPayoutEvidence(ctx, req.(*SubmitPayoutEvidenceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ExternalPayoutDetail)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_ReviewPayoutEvidence0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ReviewPayoutEvidenceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewPayoutEvidence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReviewPayoutEvidence(ctx, req.(*ReviewPayoutEvidenceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ExternalPayoutDetail)
 		return ctx.Result(200, reply)
 	}
 }
@@ -902,46 +695,36 @@ func _SharedPaymentPortalPlus_GetChannelBill0_HTTP_Handler(srv SharedPaymentPort
 type SharedPaymentPortalPlusHTTPClient interface {
 	// ConfirmChannelBill 核对预检摘要，追加渠道账单证据
 	ConfirmChannelBill(ctx context.Context, req *ConfirmChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
+	// ConfirmShopFinance 本人确认一次店铺财务命令，不执行资金操作。
+	ConfirmShopFinance(ctx context.Context, req *ShopFinanceConfirmationRequest, opts ...http.CallOption) (rsp *ShopFinanceConfirmation, err error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
 	// GetChannelBill 分页查看本商户账单预检与更正依据
 	GetChannelBill(ctx context.Context, req *GetChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillDetail, err error)
-	// GetExternalPayoutDetail 查看核验单和出款分配
-	GetExternalPayoutDetail(ctx context.Context, req *ExternalPayoutRef, opts ...http.CallOption) (rsp *ExternalPayoutDetail, err error)
 	// GetMerchantGrant 查看本单位商户总账授权
 	GetMerchantGrant(ctx context.Context, req *MerchantGrantKey, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
 	// GetRefundLimit 查看本单位实际商户的单人退款上限
 	GetRefundLimit(ctx context.Context, req *RefundLimitKey, opts ...http.CallOption) (rsp *RefundLimitView, err error)
-	// GetShopRefundOwner 按销售主体和绑定期查询退款店主
-	GetShopRefundOwner(ctx context.Context, req *ShopRefundOwnerKey, opts ...http.CallOption) (rsp *ShopRefundOwnerView, err error)
+	// GetShopFinanceConfirmation 仅查本人命令的确认或消费状态，不返回单据详情。
+	GetShopFinanceConfirmation(ctx context.Context, req *ShopFinanceConfirmationKey, opts ...http.CallOption) (rsp *ShopFinanceConfirmation, err error)
 	// ListChannelBills 查看本商户账单历史
 	ListChannelBills(ctx context.Context, req *ListChannelBillsRequest, opts ...http.CallOption) (rsp *ChannelBillsPage, err error)
-	// ListExternalPayoutReviews 查看原销方授权范围内的商户另付核验单
-	ListExternalPayoutReviews(ctx context.Context, req *ListExternalPayoutReviewsRequest, opts ...http.CallOption) (rsp *ExternalPayoutReviewsPage, err error)
+	// ListMerchantDifferences 按独立的商户总账权限查看差异
+	ListMerchantDifferences(ctx context.Context, req *ListTradeDifferencesRequest, opts ...http.CallOption) (rsp *TradeDifferencesPage, err error)
 	// ListMyOrders 查询本人订单列表
 	ListMyOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
 	// ListMyPartners 查看本单位商户签约及解约进度
 	ListMyPartners(ctx context.Context, req *PartnerListRequest, opts ...http.CallOption) (rsp *PartnerMerchants, err error)
 	// ListMyRefunds 查询本人退款列表
 	ListMyRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
-	// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
-	ListTradeDifferences(ctx context.Context, req *ListTradeDifferencesRequest, opts ...http.CallOption) (rsp *TradeDifferencesPage, err error)
-	// ListTradePayments 按员工获权店铺查询托管支付
-	ListTradePayments(ctx context.Context, req *ListTradePaymentsRequest, opts ...http.CallOption) (rsp *TradePaymentsPage, err error)
-	// ListTradeRefunds 查询本店退款及待审核明细
-	ListTradeRefunds(ctx context.Context, req *ListTradeRefundsRequest, opts ...http.CallOption) (rsp *TradeRefundsPage, err error)
 	// OrderStats 财务按币种统计收支
 	OrderStats(ctx context.Context, req *StatsWindow, opts ...http.CallOption) (rsp *StatsReply, err error)
 	// PrecheckChannelBill 归档私有原件并整批预检
 	PrecheckChannelBill(ctx context.Context, req *PrecheckChannelBillRequest, opts ...http.CallOption) (rsp *ChannelBillView, err error)
 	// PrepareChannelBillUpload 商户账单原件限时私有上传
 	PrepareChannelBillUpload(ctx context.Context, req *ChannelBillUploadRequest, opts ...http.CallOption) (rsp *PayoutUpload, err error)
-	// PreparePayoutEvidence 签发私有回单上传凭证
-	PreparePayoutEvidence(ctx context.Context, req *PayoutFileRequest, opts ...http.CallOption) (rsp *PayoutUpload, err error)
-	// PreviewPayoutEvidence 查看授权范围内的私有回单
-	PreviewPayoutEvidence(ctx context.Context, req *PayoutPreviewRequest, opts ...http.CallOption) (rsp *PayoutPreview, err error)
 	// ReadMyOrder 读取本人订单详情
 	ReadMyOrder(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ReconcileRefund 财务向渠道核对处理中退款
@@ -954,26 +737,18 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	RequestMyRefund(ctx context.Context, req *RefundApplication, opts ...http.CallOption) (rsp *RefundView, err error)
 	// RequestPartnerExit 申请解约并停止全部绑定店铺的新收款
 	RequestPartnerExit(ctx context.Context, req *PartnerExit, opts ...http.CallOption) (rsp *PartnerMerchant, err error)
-	// ReviewPayoutEvidence 按原分配独立核实商户出款或退汇
-	ReviewPayoutEvidence(ctx context.Context, req *ReviewPayoutEvidenceRequest, opts ...http.CallOption) (rsp *ExternalPayoutDetail, err error)
+	// ReviewMerchantDifference 登记差异证据或由另一人复核
+	ReviewMerchantDifference(ctx context.Context, req *ReviewTradeDifferenceRequest, opts ...http.CallOption) (rsp *TradeDifferenceView, err error)
 	// ReviewRefund 财务审批本租户退款申请
 	ReviewRefund(ctx context.Context, req *RefundReview, opts ...http.CallOption) (rsp *RefundView, err error)
-	// ReviewTradeDifference 登记差异证据或由另一人复核
-	ReviewTradeDifference(ctx context.Context, req *ReviewTradeDifferenceRequest, opts ...http.CallOption) (rsp *TradeDifferenceView, err error)
-	// ReviewTradeRefund 由独立财务员工审核托管退款
-	ReviewTradeRefund(ctx context.Context, req *ReviewTradeRefundRequest, opts ...http.CallOption) (rsp *TradeRefundDetail, err error)
 	// SetMerchantGrant 授予或撤销本单位商户总账动作
 	SetMerchantGrant(ctx context.Context, req *MerchantGrantInput, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
 	// SetRefundLimit 调低、停用或恢复本单位实际商户的单人退款上限
 	SetRefundLimit(ctx context.Context, req *RefundLimitInput, opts ...http.CallOption) (rsp *RefundLimitView, err error)
-	// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
-	SetShopRefundOwner(ctx context.Context, req *ShopRefundOwnerInput, opts ...http.CallOption) (rsp *ShopRefundOwnerView, err error)
 	// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
 	StartAlipayAuthorization(ctx context.Context, req *PartnerListRequest, opts ...http.CallOption) (rsp *PartnerProgress, err error)
 	// SubmitPartnerApplication 提交或补充企业进件申请
 	SubmitPartnerApplication(ctx context.Context, req *EnterpriseApplication, opts ...http.CallOption) (rsp *PartnerProgress, err error)
-	// SubmitPayoutEvidence 登记商户出款或退汇，不能执行资金操作
-	SubmitPayoutEvidence(ctx context.Context, req *SubmitPayoutEvidenceRequest, opts ...http.CallOption) (rsp *ExternalPayoutDetail, err error)
 	// UploadPartnerImage 转传企业进件材料
 	UploadPartnerImage(ctx context.Context, req *PartnerImage, opts ...http.CallOption) (rsp *PartnerImageRef, err error)
 }
@@ -995,6 +770,24 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmChannelBill(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusConfirmChannelBill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ConfirmShopFinance 本人确认一次店铺财务命令，不执行资金操作。
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ConfirmShopFinance(ctx context.Context, in *ShopFinanceConfirmationRequest, opts ...http.CallOption) (*ShopFinanceConfirmation, error) {
+	var out ShopFinanceConfirmation
+	pattern := "/api/shared/payment/portal/finance/confirmation/confirm"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusConfirmShopFinance),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1058,24 +851,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetChannelBill(ctx context.Conte
 	return &out, nil
 }
 
-// GetExternalPayoutDetail 查看核验单和出款分配
-func (c *SharedPaymentPortalPlusHTTPClientImpl) GetExternalPayoutDetail(ctx context.Context, in *ExternalPayoutRef, opts ...http.CallOption) (*ExternalPayoutDetail, error) {
-	var out ExternalPayoutDetail
-	pattern := "/api/shared/payment/portal/trade/payouts/detail"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusGetExternalPayoutDetail),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // GetMerchantGrant 查看本单位商户总账授权
 func (c *SharedPaymentPortalPlusHTTPClientImpl) GetMerchantGrant(ctx context.Context, in *MerchantGrantKey, opts ...http.CallOption) (*MerchantGrantInput, error) {
 	var out MerchantGrantInput
@@ -1112,15 +887,15 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) GetRefundLimit(ctx context.Conte
 	return &out, nil
 }
 
-// GetShopRefundOwner 按销售主体和绑定期查询退款店主
-func (c *SharedPaymentPortalPlusHTTPClientImpl) GetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerKey, opts ...http.CallOption) (*ShopRefundOwnerView, error) {
-	var out ShopRefundOwnerView
-	pattern := "/api/shared/payment/portal/refund/owner/detail"
+// GetShopFinanceConfirmation 仅查本人命令的确认或消费状态，不返回单据详情。
+func (c *SharedPaymentPortalPlusHTTPClientImpl) GetShopFinanceConfirmation(ctx context.Context, in *ShopFinanceConfirmationKey, opts ...http.CallOption) (*ShopFinanceConfirmation, error) {
+	var out ShopFinanceConfirmation
+	pattern := "/api/shared/payment/portal/finance/confirmation/get"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusGetShopRefundOwner),
+		http.Operation(OperationSharedPaymentPortalPlusGetShopFinanceConfirmation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1148,15 +923,15 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListChannelBills(ctx context.Con
 	return &out, nil
 }
 
-// ListExternalPayoutReviews 查看原销方授权范围内的商户另付核验单
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListExternalPayoutReviews(ctx context.Context, in *ListExternalPayoutReviewsRequest, opts ...http.CallOption) (*ExternalPayoutReviewsPage, error) {
-	var out ExternalPayoutReviewsPage
-	pattern := "/api/shared/payment/portal/trade/payouts/list"
+// ListMerchantDifferences 按独立的商户总账权限查看差异
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMerchantDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...http.CallOption) (*TradeDifferencesPage, error) {
+	var out TradeDifferencesPage
+	pattern := "/api/shared/payment/portal/trade/differences/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListExternalPayoutReviews),
+		http.Operation(OperationSharedPaymentPortalPlusListMerchantDifferences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1220,60 +995,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyRefunds(ctx context.Contex
 	return &out, nil
 }
 
-// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...http.CallOption) (*TradeDifferencesPage, error) {
-	var out TradeDifferencesPage
-	pattern := "/api/shared/payment/portal/trade/differences/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListTradeDifferences),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListTradePayments 按员工获权店铺查询托管支付
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...http.CallOption) (*TradePaymentsPage, error) {
-	var out TradePaymentsPage
-	pattern := "/api/shared/payment/portal/trade/payments/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListTradePayments),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListTradeRefunds 查询本店退款及待审核明细
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradeRefunds(ctx context.Context, in *ListTradeRefundsRequest, opts ...http.CallOption) (*TradeRefundsPage, error) {
-	var out TradeRefundsPage
-	pattern := "/api/shared/payment/portal/trade/refunds/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListTradeRefunds),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // OrderStats 财务按币种统计收支
 func (c *SharedPaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, in *StatsWindow, opts ...http.CallOption) (*StatsReply, error) {
 	var out StatsReply
@@ -1319,42 +1040,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) PrepareChannelBillUpload(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusPrepareChannelBillUpload),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// PreparePayoutEvidence 签发私有回单上传凭证
-func (c *SharedPaymentPortalPlusHTTPClientImpl) PreparePayoutEvidence(ctx context.Context, in *PayoutFileRequest, opts ...http.CallOption) (*PayoutUpload, error) {
-	var out PayoutUpload
-	pattern := "/api/shared/payment/portal/trade/payouts/prepare"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusPreparePayoutEvidence),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// PreviewPayoutEvidence 查看授权范围内的私有回单
-func (c *SharedPaymentPortalPlusHTTPClientImpl) PreviewPayoutEvidence(ctx context.Context, in *PayoutPreviewRequest, opts ...http.CallOption) (*PayoutPreview, error) {
-	var out PayoutPreview
-	pattern := "/api/shared/payment/portal/trade/payouts/preview"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusPreviewPayoutEvidence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1472,15 +1157,15 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestPartnerExit(ctx context.C
 	return &out, nil
 }
 
-// ReviewPayoutEvidence 按原分配独立核实商户出款或退汇
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewPayoutEvidence(ctx context.Context, in *ReviewPayoutEvidenceRequest, opts ...http.CallOption) (*ExternalPayoutDetail, error) {
-	var out ExternalPayoutDetail
-	pattern := "/api/shared/payment/portal/trade/payouts/review"
+// ReviewMerchantDifference 登记差异证据或由另一人复核
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewMerchantDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...http.CallOption) (*TradeDifferenceView, error) {
+	var out TradeDifferenceView
+	pattern := "/api/shared/payment/portal/trade/differences/review"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReviewPayoutEvidence),
+		http.Operation(OperationSharedPaymentPortalPlusReviewMerchantDifference),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1499,42 +1184,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewRefund(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusReviewRefund),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ReviewTradeDifference 登记差异证据或由另一人复核
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...http.CallOption) (*TradeDifferenceView, error) {
-	var out TradeDifferenceView
-	pattern := "/api/shared/payment/portal/trade/differences/review"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReviewTradeDifference),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ReviewTradeRefund 由独立财务员工审核托管退款
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewTradeRefund(ctx context.Context, in *ReviewTradeRefundRequest, opts ...http.CallOption) (*TradeRefundDetail, error) {
-	var out TradeRefundDetail
-	pattern := "/api/shared/payment/portal/trade/refunds/review"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusReviewTradeRefund),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1580,24 +1229,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SetRefundLimit(ctx context.Conte
 	return &out, nil
 }
 
-// SetShopRefundOwner 按销售主体和绑定期指定或撤销退款店主
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerInput, opts ...http.CallOption) (*ShopRefundOwnerView, error) {
-	var out ShopRefundOwnerView
-	pattern := "/api/shared/payment/portal/refund/owner/set"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSetShopRefundOwner),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
 func (c *SharedPaymentPortalPlusHTTPClientImpl) StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerProgress, error) {
 	var out PartnerProgress
@@ -1625,24 +1256,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SubmitPartnerApplication(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusSubmitPartnerApplication),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SubmitPayoutEvidence 登记商户出款或退汇，不能执行资金操作
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SubmitPayoutEvidence(ctx context.Context, in *SubmitPayoutEvidenceRequest, opts ...http.CallOption) (*ExternalPayoutDetail, error) {
-	var out ExternalPayoutDetail
-	pattern := "/api/shared/payment/portal/trade/payouts/submit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSubmitPayoutEvidence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

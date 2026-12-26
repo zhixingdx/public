@@ -74,7 +74,7 @@ payment:
     manage: 11111
     portal: 12111
   employeeListener: portal
-  dependencies: {base-audit: 10012, base-iam: 10006, platform-base-iam: 10006, base-tenant: 10017, base-static: 10004, shared-catalog: 10116}
+  dependencies: {base-audit: 10012, base-iam: 10006, platform-base-iam: 10006, base-tenant: 10017, base-static: 10004}
 project:
   tenantValidity: true
   ports: {grpc: 10115, manage: 11115, portal: 12115}

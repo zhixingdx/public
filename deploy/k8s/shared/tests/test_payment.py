@@ -80,48 +80,43 @@ class PaymentTest(unittest.TestCase):
         self.assertEqual({m["mountPath"] for m in mounts if m["name"] == "credentials"},
                          {"/run/service-secret", "/etc/oipivot/payment/zz-90-secret.yaml"})
 
-    def test_trade_finance_is_staff_only(self):
-        root = CHART.parents[2]
-        proto = (root / "backend/api/shared/payment/v1/plus_portal_service.proto").read_text()
-        prefix = "/api/shared/payment/portal/trade/"
-        paths = [s for s in re.findall(r'post\s*:\s*"([^"]+)"', proto) if s.startswith(prefix)]
-        self.assertEqual(len(paths), 11)
-        for name in ("nginx.conf.template", "site.local.conf"):
-            source = (root / "deploy/docker/tenant-web" / name).read_text()
-            regex = next(line.split()[2] for line in source.splitlines() if "location ~ ^" + prefix in line)
-            for path in paths:
-                enabled = name == "nginx.conf.template" or "/payouts/" not in path
-                self.assertEqual(bool(re.fullmatch(regex, path)), enabled, path)
-            self.assertIn("limit_except POST { deny all; }", source.split(regex)[1].split("set $")[0])
-            self.assertIn("location " + prefix + " { return 404; }", source)
-            self.assertIsNone(re.fullmatch(regex, prefix + "refunds/create"))
-            self.assertIsNone(re.fullmatch(regex, prefix + "payouts/execute"))
-        self.assertNotIn("trade/payouts/", (root / "deploy/k8s/web/staff-http.yaml").read_text())
-        self.assertNotIn("/api/shared/payment/", (root / "deploy/docker/member-web/nginx.conf.template").read_text())
-        policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
-        for method in ("ListTradePayments", "ListTradeRefunds", "ReviewTradeRefund", "ListTradeDifferences", "ReviewTradeDifference",
-                       "ListExternalPayoutReviews", "GetExternalPayoutDetail", "PreparePayoutEvidence", "PreviewPayoutEvidence",
-                       "SubmitPayoutEvidence", "ReviewPayoutEvidence"):
-            self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
-
-    def test_refund_settings_are_console_only(self):
+    def test_shop_finance_and_merchant_rights_are_separate(self):
         root = CHART.parents[2]
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         staff = (root / "deploy/k8s/web/staff-http.yaml").read_text()
-        prefix = "/api/shared/payment/portal/refund/"
-        for name in ("nginx.conf.template", "site.local.conf"):
-            source = (root / "deploy/docker/tenant-web" / name).read_text()
-            regex = next(line.split()[2] for line in source.splitlines() if "location ~ ^" + prefix in line)
-            self.assertIn("limit_except POST { deny all; }", source.split(regex)[1].split("set $")[0])
-            self.assertIn("location " + prefix + " { return 404; }", source)
-            for item, menu, resource in (("owner", "trade-finance", "ShopRefundOwner"), ("limit", "payment-partner", "RefundLimit")):
-                self.assertNotIn("refund/" + item + "/", staff)
-                for action, level, operation in (("detail", "read", "Get"), ("set", "manage", "Set")):
-                    path = prefix + item + "/" + action
-                    self.assertTrue(re.fullmatch(regex, path), path)
-                    method = "/api.shared.payment.SharedPaymentPortalPlus/" + operation + resource
-                    self.assertEqual(policies.count(f"('{menu}', '{level}', '{method}'"), 1)
-                self.assertFalse(re.fullmatch(regex, prefix + item + "/list"))
+        member = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
+        self.assertNotIn("/api/shared/payment/", member)
+        self.assertNotIn("/api/shared/trade/manage/finance/", member)
+        for route in ("finance/payouts/", "refund/owner/", "refund/limit/", "trade/differences/"):
+            self.assertNotIn(route, staff)
+        for service, filename, rpc, prefixes, count in (
+            ("trade", "plus_service.proto", "/api.shared.trade.SharedTradeManagePlus/", ("finance/",), 13),
+            ("payment", "plus_portal_service.proto", "/api.shared.payment.SharedPaymentPortalPlus/",
+             ("trade/", "refund/", "finance/confirmation/"), 6),
+        ):
+            proto = (root / f"backend/api/shared/{service}/v1" / filename).read_text()
+            role = "manage" if service == "trade" else "portal"
+            base = f"/api/shared/{service}/{role}/"
+            methods = [(method, path) for method, path in re.findall(
+                r'rpc (\w+)\([^\n]+\{\s*option [^\n]+post:\s*"([^"]+)"', proto)
+                       if path.startswith(tuple(base + p for p in prefixes))]
+            self.assertEqual(len(methods), count)
+            for method, path in methods:
+                self.assertIn(rpc + method + "'", policies)
+            for name in ("nginx.conf.template", "site.local.conf"):
+                source = (root / "deploy/docker/tenant-web" / name).read_text()
+                rules = [line.split()[2] for line in source.splitlines() if "location ~ ^" + base in line]
+                for _, path in methods:
+                    matches = [rule for rule in rules if re.fullmatch(rule, path)]
+                    registered = yaml.safe_load(staff)["shared-" + service + "-post"]["finance"]
+                    enabled = name == "nginx.conf.template" or path.removeprefix(base) in registered
+                    self.assertEqual(len(matches), int(enabled), path)
+                    if enabled:
+                        block = source.split(matches[0])[1].split("set $")[0]
+                        self.assertIn("limit_except POST { deny all; }", block)
+                for denied in ("trade/refunds/review", "refund/owner/detail", "finance/payouts/execute",
+                               "finance/refunds/create", "finance/confirmation/reuse"):
+                    self.assertFalse(any(re.fullmatch(rule, base + denied) for rule in rules))
 
     def test_partner_and_merchant_grants_are_staff_only(self):
         root = CHART.parents[2]
@@ -139,7 +134,7 @@ class PaymentTest(unittest.TestCase):
                 patterns = [line.split()[2] for line in source.splitlines()
                             if "location ~ ^/api/shared/payment/portal/" in line]
                 matches = "location = " + path + " {" in source or any(re.fullmatch(pattern, path) for pattern in patterns)
-                self.assertEqual(matches, name == "nginx.conf.template" or path not in bills, path)
+                self.assertEqual(matches, name == "nginx.conf.template", path)
                 if name == "nginx.conf.template" and path in bills:
                     bill = "/api/shared/payment/portal/merchant/bill/"
                     regex = next(pattern for pattern in patterns if pattern.startswith("^" + bill))

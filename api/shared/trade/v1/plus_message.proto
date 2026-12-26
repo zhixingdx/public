@@ -6,6 +6,8 @@ option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
 option java_multiple_files = true;
 option java_package = "api.shared.trade";
 
+import "shared/payment/v1/plus_message.proto";
+
 import "buf/validate/validate.proto";
 
 // 写请求按本次操作生成稳定命令号，主体与资金均取服务侧核验结果。
@@ -1391,4 +1393,43 @@ message FinancialFactsPage {
   repeated FinancialControlTotal controlTotals = 5;
   repeated string coverage = 6;
   int64 changeCount = 7;
+}
+
+message ShopRefundOwnerKey {
+  string realm = 1;
+  string shopID = 2;
+  string sellerPartyID = 3;
+  string sellerBindingID = 4;
+}
+
+message ShopRefundOwnerInput {
+  ShopRefundOwnerKey key = 1;
+  string staffID = 2; // 空表示撤销指派。
+  int64 expectedRevision = 3;
+}
+
+message ShopRefundOwnerView {
+  ShopRefundOwnerKey key = 1;
+  string staffID = 2;
+  int64 revision = 3;
+}
+
+message ListTradeDifferencesRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31, pattern: "^[!-~]*$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]*$"}];
+  string billDate = 3 [(buf.validate.field).string = {len_bytes: 10, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
+  string status = 4 [(buf.validate.field).string = {in: ["", "open", "submitted", "resolved"]}];
+  string cursor = 5 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
+  int32 pageSize = 6 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message ReviewTradeDifferenceRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31, pattern: "^[!-~]*$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]*$"}];
+  string differenceID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 1];
+  string action = 5 [(buf.validate.field).string = {in: ["submit", "resolve", "recheck", "reject"]}];
+  string resolutionCode = 6 [(buf.validate.field).string = {in: ["matched", "corrected", "external", "investigate"]}];
+  string evidenceRef = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[A-Za-z0-9][A-Za-z0-9_.-]{0,126}$"}];
+  api.shared.payment.ShopFinanceIntent intent = 8;
 }

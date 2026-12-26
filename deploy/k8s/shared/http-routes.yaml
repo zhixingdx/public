@@ -24,6 +24,19 @@ trade:
       - buyer/quote/detail
       - buyer/service/batches
       - buyer/service/extension
+      - finance/differences/list
+      - finance/differences/review
+      - finance/payments/list
+      - finance/payouts/detail
+      - finance/payouts/list
+      - finance/payouts/prepare
+      - finance/payouts/preview
+      - finance/payouts/review
+      - finance/payouts/submit
+      - finance/refund/owner/detail
+      - finance/refund/owner/set
+      - finance/refunds/list
+      - finance/refunds/review
       - seller/afterSale/detail
       - seller/afterSale/list
       - seller/afterSale/review
@@ -406,6 +419,8 @@ payment:
     listener: portal
     paths:
       - finance/orders
+      - finance/confirmation/confirm
+      - finance/confirmation/get
       - finance/refunds
       - finance/refunds/reconcile
       - finance/refunds/review
@@ -428,21 +443,10 @@ payment:
       - partner/upload
       - refund/limit/detail
       - refund/limit/set
-      - refund/owner/detail
-      - refund/owner/set
       - refunds/mine
       - refunds/request
       - trade/differences/list
       - trade/differences/review
-      - trade/payments/list
-      - trade/payouts/detail
-      - trade/payouts/list
-      - trade/payouts/prepare
-      - trade/payouts/preview
-      - trade/payouts/review
-      - trade/payouts/submit
-      - trade/refunds/list
-      - trade/refunds/review
   callback: # POST 通知与 GET 授权回跳分开，模板在整个分组外锚定路径。
     listener: portal
     pattern: '(?:[A-Za-z0-9_-]{1,15}/[1-9][0-9]{0,18}|wechat/partner-applyment|alipay/revoke)'

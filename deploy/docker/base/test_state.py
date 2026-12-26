@@ -295,7 +295,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             self.assertTrue((root / "commerce-tls/fulfillment-client-tls/cert.pem").is_file())
             server = root / "subscription-server-tls"
             ca = (server / "ca.pem").read_bytes()
-            for other in ("commerce-tls/trade-client-tls", "commerce-tls/payment-client-tls", "fulfillment-client-tls"):
+            for other in ("commerce-tls/trade-client-tls", "fulfillment-client-tls"):
                 self.assertNotEqual(ca, (root / other / "ca.pem").read_bytes())
             keys = {}
             for peer in ("server", "catalog", "trade", "fulfillment"):
@@ -365,7 +365,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             cert = worker / "cert.pem"
             san = subprocess.check_output(["openssl", "x509", "-in", cert, "-noout", "-ext", "subjectAltName"], text=True)
             self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-fulfillment")
-            for caller in ("trade", "payment", "inventory", "fulfillment"):
+            for caller in ("trade", "inventory", "fulfillment"):
                 leaf = directory / (caller + "-client-tls/cert.pem")
                 subprocess.check_output(["openssl", "verify", "-purpose", "sslclient", "-CAfile", bundle, leaf])
             subprocess.check_output(["openssl", "verify", "-purpose", "sslserver", "-CAfile", worker / "catalog-ca.pem",
@@ -874,18 +874,15 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             keys = {(client / "key.pem").read_bytes()}
             overlay = Path(__file__).with_name("compose.trade.yaml").read_text()
             self.assertIn("/commerce-tls/trade-client-tls:/trade:ro", compose)
-            self.assertIn("shared-catalog: shared-catalog:10116", overlay)
-            self.assertIn("serverNames: {shared-catalog: shared-catalog}", overlay)
-            for peer in ("catalog-server-tls", "payment-server-tls", "payment-client-tls"):
+            self.assertNotIn("payment-catalog", overlay)
+            self.assertNotIn("/catalog-client", overlay)
+            for peer in ("catalog-server-tls", "payment-server-tls"):
                 self.assertIn(f"/commerce-tls/{peer}:", compose if peer == "catalog-server-tls" else overlay)
                 self.assertEqual((client / "ca.pem").read_bytes(), (commerce / peer / "ca.pem").read_bytes())
                 keys.add((commerce / peer / "key.pem").read_bytes())
                 self.assertFalse((commerce / peer / "ca.key").exists())
-            self.assertEqual(len(keys), 4)
-            payment_client = commerce / "payment-client-tls"
-            san = subprocess.check_output(["openssl", "x509", "-in", payment_client / "cert.pem", "-noout",
-                                           "-ext", "subjectAltName"], text=True)
-            self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-payment")
+            self.assertEqual(len(keys), 3)
+            self.assertFalse((commerce / "payment-client-tls").exists())
             device_cfg = json.loads((root / "extended/device/config.yaml").read_text())
             self.assertEqual(device_cfg["extra"]["callers"], ["shared-facility"])
             ai_cfg = json.loads((root / "extended/shared-ai/config.yaml").read_text())

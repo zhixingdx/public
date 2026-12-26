@@ -8,6 +8,7 @@ package trade
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -11905,11 +11906,383 @@ func (x *FinancialFactsPage) GetChangeCount() int64 {
 	return 0
 }
 
+type ShopRefundOwnerKey struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Realm           string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID          string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SellerPartyID   string                 `protobuf:"bytes,3,opt,name=sellerPartyID,proto3" json:"sellerPartyID,omitempty"`
+	SellerBindingID string                 `protobuf:"bytes,4,opt,name=sellerBindingID,proto3" json:"sellerBindingID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ShopRefundOwnerKey) Reset() {
+	*x = ShopRefundOwnerKey{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[119]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopRefundOwnerKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopRefundOwnerKey) ProtoMessage() {}
+
+func (x *ShopRefundOwnerKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[119]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopRefundOwnerKey.ProtoReflect.Descriptor instead.
+func (*ShopRefundOwnerKey) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{119}
+}
+
+func (x *ShopRefundOwnerKey) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ShopRefundOwnerKey) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ShopRefundOwnerKey) GetSellerPartyID() string {
+	if x != nil {
+		return x.SellerPartyID
+	}
+	return ""
+}
+
+func (x *ShopRefundOwnerKey) GetSellerBindingID() string {
+	if x != nil {
+		return x.SellerBindingID
+	}
+	return ""
+}
+
+type ShopRefundOwnerInput struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Key              *ShopRefundOwnerKey    `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	StaffID          string                 `protobuf:"bytes,2,opt,name=staffID,proto3" json:"staffID,omitempty"` // 空表示撤销指派。
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ShopRefundOwnerInput) Reset() {
+	*x = ShopRefundOwnerInput{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[120]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopRefundOwnerInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopRefundOwnerInput) ProtoMessage() {}
+
+func (x *ShopRefundOwnerInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[120]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopRefundOwnerInput.ProtoReflect.Descriptor instead.
+func (*ShopRefundOwnerInput) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{120}
+}
+
+func (x *ShopRefundOwnerInput) GetKey() *ShopRefundOwnerKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ShopRefundOwnerInput) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *ShopRefundOwnerInput) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+type ShopRefundOwnerView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *ShopRefundOwnerKey    `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	StaffID       string                 `protobuf:"bytes,2,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopRefundOwnerView) Reset() {
+	*x = ShopRefundOwnerView{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[121]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopRefundOwnerView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopRefundOwnerView) ProtoMessage() {}
+
+func (x *ShopRefundOwnerView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[121]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopRefundOwnerView.ProtoReflect.Descriptor instead.
+func (*ShopRefundOwnerView) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{121}
+}
+
+func (x *ShopRefundOwnerView) GetKey() *ShopRefundOwnerKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ShopRefundOwnerView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *ShopRefundOwnerView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type ListTradeDifferencesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Realm         string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID        string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	BillDate      string                 `protobuf:"bytes,3,opt,name=billDate,proto3" json:"billDate,omitempty"`
+	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Cursor        string                 `protobuf:"bytes,5,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,6,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTradeDifferencesRequest) Reset() {
+	*x = ListTradeDifferencesRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[122]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTradeDifferencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTradeDifferencesRequest) ProtoMessage() {}
+
+func (x *ListTradeDifferencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[122]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTradeDifferencesRequest.ProtoReflect.Descriptor instead.
+func (*ListTradeDifferencesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{122}
+}
+
+func (x *ListTradeDifferencesRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ListTradeDifferencesRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ListTradeDifferencesRequest) GetBillDate() string {
+	if x != nil {
+		return x.BillDate
+	}
+	return ""
+}
+
+func (x *ListTradeDifferencesRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ListTradeDifferencesRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListTradeDifferencesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ReviewTradeDifferenceRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Realm            string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	ShopID           string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	DifferenceID     string                 `protobuf:"bytes,3,opt,name=differenceID,proto3" json:"differenceID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Action           string                 `protobuf:"bytes,5,opt,name=action,proto3" json:"action,omitempty"`
+	ResolutionCode   string                 `protobuf:"bytes,6,opt,name=resolutionCode,proto3" json:"resolutionCode,omitempty"`
+	EvidenceRef      string                 `protobuf:"bytes,7,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	Intent           *v1.ShopFinanceIntent  `protobuf:"bytes,8,opt,name=intent,proto3" json:"intent,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReviewTradeDifferenceRequest) Reset() {
+	*x = ReviewTradeDifferenceRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewTradeDifferenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewTradeDifferenceRequest) ProtoMessage() {}
+
+func (x *ReviewTradeDifferenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewTradeDifferenceRequest.ProtoReflect.Descriptor instead.
+func (*ReviewTradeDifferenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *ReviewTradeDifferenceRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ReviewTradeDifferenceRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ReviewTradeDifferenceRequest) GetDifferenceID() string {
+	if x != nil {
+		return x.DifferenceID
+	}
+	return ""
+}
+
+func (x *ReviewTradeDifferenceRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReviewTradeDifferenceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ReviewTradeDifferenceRequest) GetResolutionCode() string {
+	if x != nil {
+		return x.ResolutionCode
+	}
+	return ""
+}
+
+func (x *ReviewTradeDifferenceRequest) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *ReviewTradeDifferenceRequest) GetIntent() *v1.ShopFinanceIntent {
+	if x != nil {
+		return x.Intent
+	}
+	return nil
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\"shared/trade/v1/plus_message.proto\x12\x10api.shared.trade\x1a\x1bbuf/validate/validate.proto\"\xd9\x01\n" +
+	"\"shared/trade/v1/plus_message.proto\x12\x10api.shared.trade\x1a$shared/payment/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\xd9\x01\n" +
 	"\tQuoteItem\x121\n" +
 	"\tlistingID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tlistingID\x12)\n" +
 	"\x05skuID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x05skuID\x12&\n" +
@@ -13164,7 +13537,37 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\ahasMore\x18\x04 \x01(\bR\ahasMore\x12M\n" +
 	"\rcontrolTotals\x18\x05 \x03(\v2'.api.shared.trade.FinancialControlTotalR\rcontrolTotals\x12\x1a\n" +
 	"\bcoverage\x18\x06 \x03(\tR\bcoverage\x12 \n" +
-	"\vchangeCount\x18\a \x01(\x03R\vchangeCountBK\n" +
+	"\vchangeCount\x18\a \x01(\x03R\vchangeCount\"\x92\x01\n" +
+	"\x12ShopRefundOwnerKey\x12\x14\n" +
+	"\x05realm\x18\x01 \x01(\tR\x05realm\x12\x16\n" +
+	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12$\n" +
+	"\rsellerPartyID\x18\x03 \x01(\tR\rsellerPartyID\x12(\n" +
+	"\x0fsellerBindingID\x18\x04 \x01(\tR\x0fsellerBindingID\"\x94\x01\n" +
+	"\x14ShopRefundOwnerInput\x126\n" +
+	"\x03key\x18\x01 \x01(\v2$.api.shared.trade.ShopRefundOwnerKeyR\x03key\x12\x18\n" +
+	"\astaffID\x18\x02 \x01(\tR\astaffID\x12*\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03R\x10expectedRevision\"\x83\x01\n" +
+	"\x13ShopRefundOwnerView\x126\n" +
+	"\x03key\x18\x01 \x01(\v2$.api.shared.trade.ShopRefundOwnerKeyR\x03key\x12\x18\n" +
+	"\astaffID\x18\x02 \x01(\tR\astaffID\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\xc8\x02\n" +
+	"\x1bListTradeDifferencesRequest\x12)\n" +
+	"\x05realm\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x1f2\b^[!-~]*$R\x05realm\x12+\n" +
+	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]*$R\x06shopID\x12B\n" +
+	"\bbillDate\x18\x03 \x01(\tB&\xbaH#r!2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$\xa0\x01\n" +
+	"R\bbillDate\x12:\n" +
+	"\x06status\x18\x04 \x01(\tB\"\xbaH\x1fr\x1dR\x00R\x04openR\tsubmittedR\bresolvedR\x06status\x12*\n" +
+	"\x06cursor\x18\x05 \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\x8f\x04\n" +
+	"\x1cReviewTradeDifferenceRequest\x12)\n" +
+	"\x05realm\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x1f2\b^[!-~]*$R\x05realm\x12+\n" +
+	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]*$R\x06shopID\x127\n" +
+	"\fdifferenceID\x18\x03 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\fdifferenceID\x123\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12?\n" +
+	"\x06action\x18\x05 \x01(\tB'\xbaH$r\"R\x06submitR\aresolveR\arecheckR\x06rejectR\x06action\x12X\n" +
+	"\x0eresolutionCode\x18\x06 \x01(\tB0\xbaH-r+R\amatchedR\tcorrectedR\bexternalR\vinvestigateR\x0eresolutionCode\x12O\n" +
+	"\vevidenceRef\x18\a \x01(\tB-\xbaH*r( \x01(\x7f2\"^[A-Za-z0-9][A-Za-z0-9_.-]{0,126}$R\vevidenceRef\x12=\n" +
+	"\x06intent\x18\b \x01(\v2%.api.shared.payment.ShopFinanceIntentR\x06intentBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -13179,7 +13582,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 120)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 125)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CartRow)(nil),                              // 1: api.shared.trade.CartRow
@@ -13300,7 +13703,13 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*FinancialFactView)(nil),                    // 116: api.shared.trade.FinancialFactView
 	(*FinancialControlTotal)(nil),                // 117: api.shared.trade.FinancialControlTotal
 	(*FinancialFactsPage)(nil),                   // 118: api.shared.trade.FinancialFactsPage
-	nil,                                          // 119: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*ShopRefundOwnerKey)(nil),                   // 119: api.shared.trade.ShopRefundOwnerKey
+	(*ShopRefundOwnerInput)(nil),                 // 120: api.shared.trade.ShopRefundOwnerInput
+	(*ShopRefundOwnerView)(nil),                  // 121: api.shared.trade.ShopRefundOwnerView
+	(*ListTradeDifferencesRequest)(nil),          // 122: api.shared.trade.ListTradeDifferencesRequest
+	(*ReviewTradeDifferenceRequest)(nil),         // 123: api.shared.trade.ReviewTradeDifferenceRequest
+	nil,                                          // 124: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*v1.ShopFinanceIntent)(nil),                 // 125: api.shared.payment.ShopFinanceIntent
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.trade.CartChoice.rows:type_name -> api.shared.trade.CartRow
@@ -13354,7 +13763,7 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	64,  // 48: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	65,  // 49: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	67,  // 50: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	119, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	124, // 51: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	34,  // 52: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	71,  // 53: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	76,  // 54: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
@@ -13393,11 +13802,14 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	107, // 87: api.shared.trade.FinancialFactView.allocations:type_name -> api.shared.trade.InvoiceSlice
 	116, // 88: api.shared.trade.FinancialFactsPage.facts:type_name -> api.shared.trade.FinancialFactView
 	117, // 89: api.shared.trade.FinancialFactsPage.controlTotals:type_name -> api.shared.trade.FinancialControlTotal
-	90,  // [90:90] is the sub-list for method output_type
-	90,  // [90:90] is the sub-list for method input_type
-	90,  // [90:90] is the sub-list for extension type_name
-	90,  // [90:90] is the sub-list for extension extendee
-	0,   // [0:90] is the sub-list for field type_name
+	119, // 90: api.shared.trade.ShopRefundOwnerInput.key:type_name -> api.shared.trade.ShopRefundOwnerKey
+	119, // 91: api.shared.trade.ShopRefundOwnerView.key:type_name -> api.shared.trade.ShopRefundOwnerKey
+	125, // 92: api.shared.trade.ReviewTradeDifferenceRequest.intent:type_name -> api.shared.payment.ShopFinanceIntent
+	93,  // [93:93] is the sub-list for method output_type
+	93,  // [93:93] is the sub-list for method input_type
+	93,  // [93:93] is the sub-list for extension type_name
+	93,  // [93:93] is the sub-list for extension extendee
+	0,   // [0:93] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -13412,7 +13824,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   120,
+			NumMessages:   125,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

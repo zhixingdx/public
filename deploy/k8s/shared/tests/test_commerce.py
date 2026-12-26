@@ -266,7 +266,6 @@ class CommerceChartTest(unittest.TestCase):
                         self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"},
                                       pod["spec"]["containers"][0]["env"])
                     if name == "catalog":
-                        rules[-1]["from"].append({"podSelector": {"matchLabels": {APP: "shared-payment", INSTANCE: "shop"}}})
                         rules[-1]["from"].append({"podSelector": {"matchLabels": {APP: "shared-fulfillment", INSTANCE: "shop"}}})
                     self.assertEqual(policy["ingress"], rules)
                     cfg = config(docs, name)
@@ -276,13 +275,8 @@ class CommerceChartTest(unittest.TestCase):
                         self.assertEqual(cfg["services"]["base-subscription-commerce"],
                                          "base-subscription.core.svc.cluster.example:13011")
                 payment = config(docs, "payment")
-                self.assertEqual(payment["services"]["shared-catalog"], "shared-catalog.sandbox-shared.svc.cluster.example:10116")
-                self.assertEqual(payment["extra"]["commerceTLS"], {
-                    "certFile": "/run/service-secret/catalog-client.crt",
-                    "keyFile": "/run/service-secret/catalog-client.key",
-                    "caFile": "/run/service-secret/catalog-ca.crt",
-                    "serverNames": {"shared-catalog": "shared-catalog"},
-                })
+                self.assertNotIn("shared-catalog", payment["services"])
+                self.assertNotIn("commerceTLS", payment.get("extra", {}))
                 trade = config(docs, "trade")
                 self.assertEqual(trade["services"]["shared-fulfillment"],
                                  "shared-fulfillment.sandbox-shared.svc.cluster.example:10118")
@@ -416,7 +410,7 @@ class CommerceChartTest(unittest.TestCase):
             clients = {p["podSelector"]["matchLabels"][APP] for p in policy[-1]["from"]}
             expected = {"shared-inventory"}
             if "trade" in names:
-                expected |= {"shared-trade", "shared-payment"}
+                expected.add("shared-trade")
             if "fulfillment" in names:
                 expected.add("shared-fulfillment")
             self.assertEqual(clients, expected)

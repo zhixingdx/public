@@ -6,10 +6,65 @@ option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
 option java_multiple_files = true;
 option java_package = "api.shared.trade";
 
+import "shared/payment/v1/plus_message.proto";
+
 import "google/api/annotations.proto";
 import "shared/trade/v1/plus_message.proto";
 
 service SharedTradeManagePlus {
+  // 按销售主体和绑定期查询退款店主
+  rpc GetShopRefundOwner(ShopRefundOwnerKey) returns (ShopRefundOwnerView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/refund/owner/detail" body: "*"};
+  }
+  // 按销售主体和绑定期指定或撤销退款店主
+  rpc SetShopRefundOwner(ShopRefundOwnerInput) returns (ShopRefundOwnerView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/refund/owner/set" body: "*"};
+  }
+  // 按员工获权店铺查询托管支付
+  rpc ListTradePayments(api.shared.payment.ListTradePaymentsRequest) returns (api.shared.payment.TradePaymentsPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payments/list" body: "*"};
+  }
+  // 查询本店退款及待审核明细
+  rpc ListTradeRefunds(api.shared.payment.ListTradeRefundsRequest) returns (api.shared.payment.TradeRefundsPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/refunds/list" body: "*"};
+  }
+  // 核实原单经营期及本次审核路径后提交退款复核
+  rpc ReviewTradeRefund(api.shared.payment.ReviewTradeRefundRequest) returns (api.shared.payment.TradeRefundDetail) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/refunds/review" body: "*"};
+  }
+  // 仅查看已关联本店支付的差异
+  rpc ListTradeDifferences(ListTradeDifferencesRequest) returns (api.shared.payment.TradeDifferencesPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/differences/list" body: "*"};
+  }
+  // 登记差异证据或由另一人复核
+  rpc ReviewTradeDifference(ReviewTradeDifferenceRequest) returns (api.shared.payment.TradeDifferenceView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/differences/review" body: "*"};
+  }
+  // 查看原销方授权范围内的商户另付核验单
+  rpc ListExternalPayoutReviews(api.shared.payment.ListExternalPayoutReviewsRequest) returns (api.shared.payment.ExternalPayoutReviewsPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payouts/list" body: "*"};
+  }
+  // 查看核验单和出款分配
+  rpc GetExternalPayoutDetail(api.shared.payment.ExternalPayoutRef) returns (api.shared.payment.ExternalPayoutDetail) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payouts/detail" body: "*"};
+  }
+  // 签发私有回单上传凭证
+  rpc PreparePayoutEvidence(api.shared.payment.PayoutFileRequest) returns (api.shared.payment.PayoutUpload) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payouts/prepare" body: "*"};
+  }
+  // 查看授权范围内的私有回单
+  rpc PreviewPayoutEvidence(api.shared.payment.PayoutPreviewRequest) returns (api.shared.payment.PayoutPreview) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payouts/preview" body: "*"};
+  }
+  // 登记商户出款或退汇，不能执行资金操作
+  rpc SubmitPayoutEvidence(api.shared.payment.SubmitPayoutEvidenceRequest) returns (api.shared.payment.ExternalPayoutDetail) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payouts/submit" body: "*"};
+  }
+  // 按原分配独立核实商户出款或退汇
+  rpc ReviewPayoutEvidence(api.shared.payment.ReviewPayoutEvidenceRequest) returns (api.shared.payment.ExternalPayoutDetail) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/finance/payouts/review" body: "*"};
+  }
+
   // 仅内网财务工作负载，禁止注册 HTTP。
   rpc ListFinancialFacts(ListFinancialFactsRequest) returns (FinancialFactsPage);
 

@@ -86,6 +86,7 @@ shared-project-post:
     - project/updateTenantSetting
 shared-trade-post:
   port: 11117
+  finance: [finance/payments/list, finance/refunds/list, finance/refunds/review]
   paths:
     - subscription/confirm
     - subscription/offers/list
@@ -139,4 +140,4 @@ shared-catalog-post:
     - uploadCredential
 shared-payment-post:
   port: 12111
-  finance: [trade/payments/list, trade/refunds/list, trade/refunds/review]
+  finance: [finance/confirmation/confirm, finance/confirmation/get]

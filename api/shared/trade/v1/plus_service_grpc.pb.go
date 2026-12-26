@@ -8,6 +8,7 @@ package trade
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -19,6 +20,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedTradeManagePlus_GetShopRefundOwner_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetShopRefundOwner"
+	SharedTradeManagePlus_SetShopRefundOwner_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/SetShopRefundOwner"
+	SharedTradeManagePlus_ListTradePayments_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/ListTradePayments"
+	SharedTradeManagePlus_ListTradeRefunds_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ListTradeRefunds"
+	SharedTradeManagePlus_ReviewTradeRefund_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/ReviewTradeRefund"
+	SharedTradeManagePlus_ListTradeDifferences_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/ListTradeDifferences"
+	SharedTradeManagePlus_ReviewTradeDifference_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/ReviewTradeDifference"
+	SharedTradeManagePlus_ListExternalPayoutReviews_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ListExternalPayoutReviews"
+	SharedTradeManagePlus_GetExternalPayoutDetail_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/GetExternalPayoutDetail"
+	SharedTradeManagePlus_PreparePayoutEvidence_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/PreparePayoutEvidence"
+	SharedTradeManagePlus_PreviewPayoutEvidence_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/PreviewPayoutEvidence"
+	SharedTradeManagePlus_SubmitPayoutEvidence_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/SubmitPayoutEvidence"
+	SharedTradeManagePlus_ReviewPayoutEvidence_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/ReviewPayoutEvidence"
 	SharedTradeManagePlus_ListFinancialFacts_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/ListFinancialFacts"
 	SharedTradeManagePlus_PreviewInvoice_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/PreviewInvoice"
 	SharedTradeManagePlus_HoldInvoice_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/HoldInvoice"
@@ -102,6 +116,32 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedTradeManagePlusClient interface {
+	// 按销售主体和绑定期查询退款店主
+	GetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerKey, opts ...grpc.CallOption) (*ShopRefundOwnerView, error)
+	// 按销售主体和绑定期指定或撤销退款店主
+	SetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerInput, opts ...grpc.CallOption) (*ShopRefundOwnerView, error)
+	// 按员工获权店铺查询托管支付
+	ListTradePayments(ctx context.Context, in *v1.ListTradePaymentsRequest, opts ...grpc.CallOption) (*v1.TradePaymentsPage, error)
+	// 查询本店退款及待审核明细
+	ListTradeRefunds(ctx context.Context, in *v1.ListTradeRefundsRequest, opts ...grpc.CallOption) (*v1.TradeRefundsPage, error)
+	// 核实原单经营期及本次审核路径后提交退款复核
+	ReviewTradeRefund(ctx context.Context, in *v1.ReviewTradeRefundRequest, opts ...grpc.CallOption) (*v1.TradeRefundDetail, error)
+	// 仅查看已关联本店支付的差异
+	ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...grpc.CallOption) (*v1.TradeDifferencesPage, error)
+	// 登记差异证据或由另一人复核
+	ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...grpc.CallOption) (*v1.TradeDifferenceView, error)
+	// 查看原销方授权范围内的商户另付核验单
+	ListExternalPayoutReviews(ctx context.Context, in *v1.ListExternalPayoutReviewsRequest, opts ...grpc.CallOption) (*v1.ExternalPayoutReviewsPage, error)
+	// 查看核验单和出款分配
+	GetExternalPayoutDetail(ctx context.Context, in *v1.ExternalPayoutRef, opts ...grpc.CallOption) (*v1.ExternalPayoutDetail, error)
+	// 签发私有回单上传凭证
+	PreparePayoutEvidence(ctx context.Context, in *v1.PayoutFileRequest, opts ...grpc.CallOption) (*v1.PayoutUpload, error)
+	// 查看授权范围内的私有回单
+	PreviewPayoutEvidence(ctx context.Context, in *v1.PayoutPreviewRequest, opts ...grpc.CallOption) (*v1.PayoutPreview, error)
+	// 登记商户出款或退汇，不能执行资金操作
+	SubmitPayoutEvidence(ctx context.Context, in *v1.SubmitPayoutEvidenceRequest, opts ...grpc.CallOption) (*v1.ExternalPayoutDetail, error)
+	// 按原分配独立核实商户出款或退汇
+	ReviewPayoutEvidence(ctx context.Context, in *v1.ReviewPayoutEvidenceRequest, opts ...grpc.CallOption) (*v1.ExternalPayoutDetail, error)
 	// 仅内网财务工作负载，禁止注册 HTTP。
 	ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error)
 	// 仅限 shared-invoice。开票资格按原单和已交份额核验。
@@ -250,6 +290,136 @@ type sharedTradeManagePlusClient struct {
 
 func NewSharedTradeManagePlusClient(cc grpc.ClientConnInterface) SharedTradeManagePlusClient {
 	return &sharedTradeManagePlusClient{cc}
+}
+
+func (c *sharedTradeManagePlusClient) GetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerKey, opts ...grpc.CallOption) (*ShopRefundOwnerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopRefundOwnerView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetShopRefundOwner_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) SetShopRefundOwner(ctx context.Context, in *ShopRefundOwnerInput, opts ...grpc.CallOption) (*ShopRefundOwnerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopRefundOwnerView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SetShopRefundOwner_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListTradePayments(ctx context.Context, in *v1.ListTradePaymentsRequest, opts ...grpc.CallOption) (*v1.TradePaymentsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.TradePaymentsPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListTradePayments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListTradeRefunds(ctx context.Context, in *v1.ListTradeRefundsRequest, opts ...grpc.CallOption) (*v1.TradeRefundsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.TradeRefundsPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListTradeRefunds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReviewTradeRefund(ctx context.Context, in *v1.ReviewTradeRefundRequest, opts ...grpc.CallOption) (*v1.TradeRefundDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.TradeRefundDetail)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReviewTradeRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...grpc.CallOption) (*v1.TradeDifferencesPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.TradeDifferencesPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListTradeDifferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...grpc.CallOption) (*v1.TradeDifferenceView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.TradeDifferenceView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReviewTradeDifference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListExternalPayoutReviews(ctx context.Context, in *v1.ListExternalPayoutReviewsRequest, opts ...grpc.CallOption) (*v1.ExternalPayoutReviewsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ExternalPayoutReviewsPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListExternalPayoutReviews_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetExternalPayoutDetail(ctx context.Context, in *v1.ExternalPayoutRef, opts ...grpc.CallOption) (*v1.ExternalPayoutDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ExternalPayoutDetail)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetExternalPayoutDetail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) PreparePayoutEvidence(ctx context.Context, in *v1.PayoutFileRequest, opts ...grpc.CallOption) (*v1.PayoutUpload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.PayoutUpload)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_PreparePayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) PreviewPayoutEvidence(ctx context.Context, in *v1.PayoutPreviewRequest, opts ...grpc.CallOption) (*v1.PayoutPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.PayoutPreview)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_PreviewPayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) SubmitPayoutEvidence(ctx context.Context, in *v1.SubmitPayoutEvidenceRequest, opts ...grpc.CallOption) (*v1.ExternalPayoutDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ExternalPayoutDetail)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SubmitPayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReviewPayoutEvidence(ctx context.Context, in *v1.ReviewPayoutEvidenceRequest, opts ...grpc.CallOption) (*v1.ExternalPayoutDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ExternalPayoutDetail)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReviewPayoutEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedTradeManagePlusClient) ListFinancialFacts(ctx context.Context, in *ListFinancialFactsRequest, opts ...grpc.CallOption) (*FinancialFactsPage, error) {
@@ -1026,6 +1196,32 @@ func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.C
 // All implementations must embed UnimplementedSharedTradeManagePlusServer
 // for forward compatibility.
 type SharedTradeManagePlusServer interface {
+	// 按销售主体和绑定期查询退款店主
+	GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error)
+	// 按销售主体和绑定期指定或撤销退款店主
+	SetShopRefundOwner(context.Context, *ShopRefundOwnerInput) (*ShopRefundOwnerView, error)
+	// 按员工获权店铺查询托管支付
+	ListTradePayments(context.Context, *v1.ListTradePaymentsRequest) (*v1.TradePaymentsPage, error)
+	// 查询本店退款及待审核明细
+	ListTradeRefunds(context.Context, *v1.ListTradeRefundsRequest) (*v1.TradeRefundsPage, error)
+	// 核实原单经营期及本次审核路径后提交退款复核
+	ReviewTradeRefund(context.Context, *v1.ReviewTradeRefundRequest) (*v1.TradeRefundDetail, error)
+	// 仅查看已关联本店支付的差异
+	ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*v1.TradeDifferencesPage, error)
+	// 登记差异证据或由另一人复核
+	ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*v1.TradeDifferenceView, error)
+	// 查看原销方授权范围内的商户另付核验单
+	ListExternalPayoutReviews(context.Context, *v1.ListExternalPayoutReviewsRequest) (*v1.ExternalPayoutReviewsPage, error)
+	// 查看核验单和出款分配
+	GetExternalPayoutDetail(context.Context, *v1.ExternalPayoutRef) (*v1.ExternalPayoutDetail, error)
+	// 签发私有回单上传凭证
+	PreparePayoutEvidence(context.Context, *v1.PayoutFileRequest) (*v1.PayoutUpload, error)
+	// 查看授权范围内的私有回单
+	PreviewPayoutEvidence(context.Context, *v1.PayoutPreviewRequest) (*v1.PayoutPreview, error)
+	// 登记商户出款或退汇，不能执行资金操作
+	SubmitPayoutEvidence(context.Context, *v1.SubmitPayoutEvidenceRequest) (*v1.ExternalPayoutDetail, error)
+	// 按原分配独立核实商户出款或退汇
+	ReviewPayoutEvidence(context.Context, *v1.ReviewPayoutEvidenceRequest) (*v1.ExternalPayoutDetail, error)
 	// 仅内网财务工作负载，禁止注册 HTTP。
 	ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error)
 	// 仅限 shared-invoice。开票资格按原单和已交份额核验。
@@ -1176,6 +1372,45 @@ type SharedTradeManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedTradeManagePlusServer struct{}
 
+func (UnimplementedSharedTradeManagePlusServer) GetShopRefundOwner(context.Context, *ShopRefundOwnerKey) (*ShopRefundOwnerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetShopRefundOwner not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) SetShopRefundOwner(context.Context, *ShopRefundOwnerInput) (*ShopRefundOwnerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetShopRefundOwner not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListTradePayments(context.Context, *v1.ListTradePaymentsRequest) (*v1.TradePaymentsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradePayments not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListTradeRefunds(context.Context, *v1.ListTradeRefundsRequest) (*v1.TradeRefundsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradeRefunds not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReviewTradeRefund(context.Context, *v1.ReviewTradeRefundRequest) (*v1.TradeRefundDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewTradeRefund not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*v1.TradeDifferencesPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradeDifferences not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*v1.TradeDifferenceView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewTradeDifference not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListExternalPayoutReviews(context.Context, *v1.ListExternalPayoutReviewsRequest) (*v1.ExternalPayoutReviewsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListExternalPayoutReviews not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetExternalPayoutDetail(context.Context, *v1.ExternalPayoutRef) (*v1.ExternalPayoutDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetExternalPayoutDetail not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) PreparePayoutEvidence(context.Context, *v1.PayoutFileRequest) (*v1.PayoutUpload, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreparePayoutEvidence not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) PreviewPayoutEvidence(context.Context, *v1.PayoutPreviewRequest) (*v1.PayoutPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewPayoutEvidence not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) SubmitPayoutEvidence(context.Context, *v1.SubmitPayoutEvidenceRequest) (*v1.ExternalPayoutDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitPayoutEvidence not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReviewPayoutEvidence(context.Context, *v1.ReviewPayoutEvidenceRequest) (*v1.ExternalPayoutDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewPayoutEvidence not implemented")
+}
 func (UnimplementedSharedTradeManagePlusServer) ListFinancialFacts(context.Context, *ListFinancialFactsRequest) (*FinancialFactsPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListFinancialFacts not implemented")
 }
@@ -1426,6 +1661,240 @@ func RegisterSharedTradeManagePlusServer(s grpc.ServiceRegistrar, srv SharedTrad
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedTradeManagePlus_ServiceDesc, srv)
+}
+
+func _SharedTradeManagePlus_GetShopRefundOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShopRefundOwnerKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetShopRefundOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetShopRefundOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetShopRefundOwner(ctx, req.(*ShopRefundOwnerKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_SetShopRefundOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShopRefundOwnerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).SetShopRefundOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_SetShopRefundOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).SetShopRefundOwner(ctx, req.(*ShopRefundOwnerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListTradePayments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ListTradePaymentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListTradePayments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListTradePayments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListTradePayments(ctx, req.(*v1.ListTradePaymentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListTradeRefunds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ListTradeRefundsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListTradeRefunds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListTradeRefunds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListTradeRefunds(ctx, req.(*v1.ListTradeRefundsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReviewTradeRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ReviewTradeRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReviewTradeRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReviewTradeRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReviewTradeRefund(ctx, req.(*v1.ReviewTradeRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListTradeDifferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTradeDifferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListTradeDifferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListTradeDifferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListTradeDifferences(ctx, req.(*ListTradeDifferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReviewTradeDifference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewTradeDifferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReviewTradeDifference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReviewTradeDifference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReviewTradeDifference(ctx, req.(*ReviewTradeDifferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListExternalPayoutReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ListExternalPayoutReviewsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListExternalPayoutReviews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListExternalPayoutReviews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListExternalPayoutReviews(ctx, req.(*v1.ListExternalPayoutReviewsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetExternalPayoutDetail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ExternalPayoutRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetExternalPayoutDetail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetExternalPayoutDetail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetExternalPayoutDetail(ctx, req.(*v1.ExternalPayoutRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_PreparePayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.PayoutFileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).PreparePayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_PreparePayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).PreparePayoutEvidence(ctx, req.(*v1.PayoutFileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_PreviewPayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.PayoutPreviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).PreviewPayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_PreviewPayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).PreviewPayoutEvidence(ctx, req.(*v1.PayoutPreviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_SubmitPayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitPayoutEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).SubmitPayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_SubmitPayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).SubmitPayoutEvidence(ctx, req.(*v1.SubmitPayoutEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReviewPayoutEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ReviewPayoutEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReviewPayoutEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReviewPayoutEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReviewPayoutEvidence(ctx, req.(*v1.ReviewPayoutEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedTradeManagePlus_ListFinancialFacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2821,6 +3290,58 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.trade.SharedTradeManagePlus",
 	HandlerType: (*SharedTradeManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetShopRefundOwner",
+			Handler:    _SharedTradeManagePlus_GetShopRefundOwner_Handler,
+		},
+		{
+			MethodName: "SetShopRefundOwner",
+			Handler:    _SharedTradeManagePlus_SetShopRefundOwner_Handler,
+		},
+		{
+			MethodName: "ListTradePayments",
+			Handler:    _SharedTradeManagePlus_ListTradePayments_Handler,
+		},
+		{
+			MethodName: "ListTradeRefunds",
+			Handler:    _SharedTradeManagePlus_ListTradeRefunds_Handler,
+		},
+		{
+			MethodName: "ReviewTradeRefund",
+			Handler:    _SharedTradeManagePlus_ReviewTradeRefund_Handler,
+		},
+		{
+			MethodName: "ListTradeDifferences",
+			Handler:    _SharedTradeManagePlus_ListTradeDifferences_Handler,
+		},
+		{
+			MethodName: "ReviewTradeDifference",
+			Handler:    _SharedTradeManagePlus_ReviewTradeDifference_Handler,
+		},
+		{
+			MethodName: "ListExternalPayoutReviews",
+			Handler:    _SharedTradeManagePlus_ListExternalPayoutReviews_Handler,
+		},
+		{
+			MethodName: "GetExternalPayoutDetail",
+			Handler:    _SharedTradeManagePlus_GetExternalPayoutDetail_Handler,
+		},
+		{
+			MethodName: "PreparePayoutEvidence",
+			Handler:    _SharedTradeManagePlus_PreparePayoutEvidence_Handler,
+		},
+		{
+			MethodName: "PreviewPayoutEvidence",
+			Handler:    _SharedTradeManagePlus_PreviewPayoutEvidence_Handler,
+		},
+		{
+			MethodName: "SubmitPayoutEvidence",
+			Handler:    _SharedTradeManagePlus_SubmitPayoutEvidence_Handler,
+		},
+		{
+			MethodName: "ReviewPayoutEvidence",
+			Handler:    _SharedTradeManagePlus_ReviewPayoutEvidence_Handler,
+		},
 		{
 			MethodName: "ListFinancialFacts",
 			Handler:    _SharedTradeManagePlus_ListFinancialFacts_Handler,

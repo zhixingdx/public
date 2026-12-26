@@ -64,7 +64,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | aftersale | 员工 Manage 11122（22 条）、成员 Portal 12122（12 条）。配置 `services.aftersale.memberSite` 时须与同 release 的交易一致。运行时 Secret 提供 `trade-client.crt`、`trade-client.key`、`trade-ca.crt`，交易端须信任售后身份。独立安装需显式配置交易地址并放行对应来源 |
 | finance | 员工 Manage 11124，仅 35 条 POST。无 Portal 或成员站绑定。[租户财务部署](#租户财务部署) |
 | invoice | 员工 Manage 11123（采购和销售共 42 条）、成员 Portal 12123（14 条）。`services.invoice.memberSite` 绑定时须与同 release 的交易一致。运行时 Secret 独立提供 `trade-client.crt`、`trade-client.key`、`trade-ca.crt` 与 `catalog-client.crt`、`catalog-client.key`、`catalog-ca.crt`。交易与目录须信任发票服务身份。私有存储放行发票服务，浏览器上传还需在存储侧配置对应宿主的 CORS。独立部署时显式配置两端服务地址和对应网络策略。 |
-| trade | 员工 Manage 11117（59 条业务路径），成员 Portal 12117（16 条本人路径）。启用售后后 10117 须配置双向认证。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
+| trade | 员工 Manage 11117 和成员 Portal 12117，路径按 [Manage](../../../backend/api/shared/trade/v1/plus_service.proto) 和 [Portal](../../../backend/api/shared/trade/v1/plus_portal_service.proto) 契约逐条核对。启用售后后 10117 须配置双向认证。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计配置及访问目录、支付与履约的双向 TLS 证书 |
 | inventory | 员工 Manage 11119 仅开放 35 个 POST 路径，含退回质检、盘点和调账复核。库存预留、发运和退回登记使用内网 gRPC 10119。依赖 IAM、租户、审计、有效期核验、私有存储和目录。库存经双向 TLS 核实配货、门店查看范围和规格耗量 |
 | fulfillment | 员工 Manage 11118，内网 gRPC 10118 默认仅放行交易，独立授权后财务可只读取数。工作台核验目录经营权，官方店订阅交付另需订阅商业入口 |
 | payment | 平台排障及商户核准用 Manage 11111，租户员工用 Portal 12111。签名通知、支付宝授权回跳使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
@@ -145,7 +145,7 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 
 Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 按员工操作授权。图片上传 `UploadCredential` 复用普通或订阅草稿权限，不另授予。
 
-启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易或同一 release 开启库存、履约、购物车之一时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询、收款销方查询，`shared-payment` 专用店铺财务权限核验。内网方法禁止通过公网网关转发。
+启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易或同一 release 开启库存、履约、购物车之一时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。`shared-trade` 专用核价和交易授权查询、收款销方查询和店铺财务权限核验。内网方法禁止通过公网网关转发。
 
 ## 营销部署
 
@@ -204,7 +204,7 @@ Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000"
 
 | 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 同一命名空间、同一 release 的内网工作负载 |
 | --- | --- | --- |
-| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权、核验销方与店铺绑定，`shared-payment` 经 10116 核验店铺财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主。`shared-fulfillment` 核验员工履约经营范围，`shared-cart` 仅核验本次选品 |
+| shared-catalog | 11116、12116 | `shared-trade` 经 10116 核价、查授权、核验销方、店铺绑定与财务权限，启用库存时 `shared-inventory` 经 10116 核验店点与货主。`shared-fulfillment` 核验员工履约经营范围，`shared-cart` 仅核验本次选品 |
 | shared-cart | 11120、12120 | `shared-trade` 经 10120 调用 `ResolveSelection`、`HoldSelection`、`GetSelectionHold`、`ConsumeSelection`、`ReleaseSelection` |
 | shared-inventory | 11119 | `shared-trade` 经 10119 查询可售、预留、查回、确认或释放。`shared-fulfillment` 经同一端口发运、封闭原动作、登记退回或查证流水 |
 | shared-payment | 11111、12111 | `shared-trade` 经 10111 提交与核验商户用途授权、发起与查证付款 |
@@ -272,7 +272,7 @@ subscriptionPurchase:
 
 在 `shared-payment-runtime` Secret 的 `config.yaml` 中按[支付示例](../../../backend/shared/payment/configs/examples/zz-deployment.yaml.example)提供 32 字节 `data.secret`、MySQL DSN、Redis 密码、审计配置及必要的证书路径和授权。文件引用改用只读挂载目录 `/run/service-secret/`。Secret 最后加载，勿覆盖 Chart 的认证、回调和存储地址。
 
-启用[交易入站策略](#交易入站策略)时，Chart 为支付注入同命名空间的 `services.shared-catalog` 和 `extra.commerceTLS`。在 `shared-payment-runtime` 增加客户端证书 `catalog-client.crt`、私钥 `catalog-client.key` 和目录服务端 CA `catalog-ca.crt`。客户端证书须包含唯一服务身份 `spiffe://oipivot.local/service/shared-payment`，与交易服务分开签发。目录端应信任这两种来源，服务端证书 DNS 名为 `shared-catalog`。拆分部署时在运行 Secret 覆盖目录地址和对应的 `serverNames.shared-catalog`，在目标命名空间按实际来源单独放行 10116。
+交易服务核验销方、收款绑定与原经营期的店铺财务权限。支付只接受经过交易服务核权的内网请求，退款等关键结论还需支付员工入口的单次本人确认。支付无需目录客户端证书和 10116 网络准入。
 
 支付的整个 gRPC 监听（含历史业务 RPC）强制双向 TLS。Secret 同时提供 `service.crt`、`service.key` 和用于验证客户端证书的 `ca.crt`，调用方使用匹配 SPIFFE 服务名的证书。Chart 固定设置 `OIPIVOT_REQUIRE_GRPC_MTLS=true`，合并配置后若证书缺失、不可读或失效配置导致监听无法校验客户端，进程拒绝启动。`services.payment.config` 仅接受 `data.noCreateSchema` 布尔值。保留原密钥，更新 Secret 后滚动重启。
 

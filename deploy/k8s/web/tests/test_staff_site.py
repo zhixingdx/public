@@ -108,7 +108,7 @@ class StaffSiteTest(unittest.TestCase):
         self.assertEqual(len(rules), 16)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 162)
+        self.assertEqual(len(paths(rules)), 164)
         starts = {f"/api/shared/ai/manage/run/{mode}/start" for mode in ("agent", "grounded")}
         long_rules = [r["value"] for r in rules if starts.intersection(r.get("value", {}).get("uris", []))]
         self.assertEqual(len(long_rules), 1)
@@ -211,7 +211,9 @@ class StaffSiteTest(unittest.TestCase):
         self.assertNotIn(trade + "seller/gate/set", paths(seller))
         self.assertFalse(any("/payment/portal/" in p for p in paths(seller)))
         self.assertEqual(paths(finance) - paths(buyer), {catalog + "shop/scope/list"} | {
-            "/api/shared/payment/portal/trade/" + p for p in ("payments/list", "refunds/list", "refunds/review")
+            trade + "finance/" + p for p in ("payments/list", "refunds/list", "refunds/review")
+        } | {
+            "/api/shared/payment/portal/finance/confirmation/" + p for p in ("confirm", "get")
         })
         self.assertEqual(paths(full) - (paths(seller) | paths(finance)), {"/api/base/iam/portal/password/change"})
 

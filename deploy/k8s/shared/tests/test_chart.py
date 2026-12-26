@@ -455,7 +455,7 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 60),
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 73),
                                                  ("portal", "_portal", "member.test", 12117, 16)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
@@ -491,7 +491,10 @@ class SharedChartTest(unittest.TestCase):
                 prefix = "/api/shared/trade/" + role + "/"
                 regex = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
                 self.assertIn("limit_except POST { deny all; }", gateway.split(regex)[1].split("set $")[0])
-                self.assertTrue(all(re.fullmatch(regex, path) for path in paths))
+                for path in paths:
+                    restricted = filename.endswith("site.local.conf") and any(
+                        segment in path for segment in ("/finance/payouts/", "/finance/refund/owner/", "/finance/differences/"))
+                    self.assertEqual(bool(re.fullmatch(regex, path)), not restricted, path)
                 self.assertIsNone(re.fullmatch(regex, prefix + "health"))
                 if role == "portal":
                     self.assertIsNone(re.fullmatch(regex, prefix + "seller/gate/detail"))
@@ -588,7 +591,7 @@ class SharedChartTest(unittest.TestCase):
         self.assertCountEqual([p["port"] for p in http["ports"]], [11116, 12116])
         self.assertEqual(grpc["ports"], [{"protocol": "TCP", "port": 10116}])
         self.assertCountEqual(grpc["from"], [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": peer}}}
-                                             for peer in ("shared-trade", "shared-payment")])
+                                             for peer in ("shared-trade",)])
         ports = docs["Service", "shared-catalog"]["spec"]["ports"]
         self.assertCountEqual([p["port"] for p in ports], [10116, 11116, 12116])
         rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]

@@ -37,7 +37,7 @@ service SharedCatalogManagePlus {
   }
   // 仅限内网 shared-trade 查询可信员工的经营、收款和复核范围
   rpc ListTradeShopGrants(TradeShopGrantsRequest) returns (TradeShopGrantsReply);
-  // 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
+  // 仅限内网 shared-trade 核验可信员工在单店的一项财务权限
   rpc CheckShopFinance(ShopFinanceRequest) returns (ShopFinanceReply);
   // 仅限内网 shared-trade 以工作负载身份查询收款对应的销方，不传员工或买方身份
   rpc ResolveCollectionSeller(CollectionSellerRequest) returns (CollectionSellerReply);

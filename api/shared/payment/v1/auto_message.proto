@@ -254,6 +254,43 @@ message MultiDifferenceDecisionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message FinanceConfirmationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message FinanceConfirmationMultiReply {
+  repeated FinanceConfirmationDetailReply data = 1;
+}
+
+message FinanceConfirmationListReply {
+  // 数据
+  repeated FinanceConfirmationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneFinanceConfirmationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFinanceConfirmationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message FinanceSequenceDetailReply {
   // ID
   string id = 1;
@@ -755,47 +792,6 @@ message OneRefundLimitRequest {
 }
 
 message MultiRefundLimitRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message ShopRefundOwnerDetailReply {
-  // ID
-  string id = 1;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // 边
-}
-
-message ShopRefundOwnerMultiReply {
-  repeated ShopRefundOwnerDetailReply data = 1;
-}
-
-message ShopRefundOwnerListReply {
-  // 数据
-  repeated ShopRefundOwnerDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneShopRefundOwnerRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiShopRefundOwnerRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
