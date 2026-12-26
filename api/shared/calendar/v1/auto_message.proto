@@ -422,6 +422,8 @@ message EventAttendeeDetailReply {
   string responseStatus = 7;
   // 主体可见字段级别
   string visibility = 8;
+  // 受邀账号所属租户，空表示日程所属租户
+  string subjectTenantID = 9;
   // 创建时间
   int64 createTime = 201;
   // 更新时间

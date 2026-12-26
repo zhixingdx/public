@@ -15,6 +15,28 @@ import (
 	"google.golang.org/grpc"
 )
 
+type permissionAliasKey struct{}
+
+type permissionAlias struct {
+	operation string
+	target    string
+}
+
+// WithPermissionAlias 仅为指定入口复用一条已声明的 IAM 操作权限。
+// 业务端必须从固定操作清单选择目标，禁止传入客户端提供的任意路径。
+// 它不影响登录、匿名白名单、强制改密、租户检查、原始操作名或审计。
+func WithPermissionAlias(ctx context.Context, operation, target string) context.Context {
+	return context.WithValue(ctx, permissionAliasKey{}, permissionAlias{operation: operation, target: target})
+}
+
+func permissionPath(ctx context.Context, operation string) string {
+	alias, ok := ctx.Value(permissionAliasKey{}).(permissionAlias)
+	if ok && alias.operation == operation && alias.target != "" {
+		return alias.target
+	}
+	return operation
+}
+
 func AuthMiddle(
 	// 获取用户信息
 	getInfo func(ctx context.Context, req *iam.StaffInfoRequest, opts ...grpc.CallOption) (*iam.AuthReply, error),
@@ -137,7 +159,7 @@ func AuthMiddleWithTenant(
 				return handler(ctx, req)
 			}
 			if !someList(operation, permissionWhiteList) {
-				has, err := checkStaffPermission(authCtx, &iam.CheckStaffPermissionRequest{Path: t.Operation(), StaffID: staff.Id})
+				has, err := checkStaffPermission(authCtx, &iam.CheckStaffPermissionRequest{Path: permissionPath(ctx, operation), StaffID: staff.Id})
 				if err != nil {
 					return nil, err
 				}

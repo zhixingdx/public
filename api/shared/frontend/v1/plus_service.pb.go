@@ -26,8 +26,11 @@ var File_shared_frontend_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_frontend_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/frontend/v1/plus_service.proto\x12\x13api.shared.frontend\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto\x1a%shared/frontend/v1/plus_message.proto\x1a%shared/frontend/v1/auto_message.proto2\xaa\r\n" +
-	"\x18SharedFrontendManagePlus\x12v\n" +
+	"%shared/frontend/v1/plus_service.proto\x12\x13api.shared.frontend\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto\x1a%shared/frontend/v1/plus_message.proto\x1a%shared/frontend/v1/auto_message.proto2\xbc\x10\n" +
+	"\x18SharedFrontendManagePlus\x12|\n" +
+	"\x0eGetSiteDomains\x12\x12.api.apicommon.Str\x1a%.api.shared.frontend.SiteDomainsReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/shared/frontend/manage/app/domains\x12\x85\x01\n" +
+	"\x0eBindSiteDomain\x12&.api.shared.frontend.SiteDomainRequest\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/app/domain/bind\x12\x89\x01\n" +
+	"\x10UnbindSiteDomain\x12&.api.shared.frontend.SiteDomainRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/frontend/manage/app/domain/unbind\x12v\n" +
 	"\vGetAppByKey\x12\x12.api.apicommon.Str\x1a$.api.shared.frontend.AppContentReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/shared/frontend/manage/app/byKey\x12\x95\x01\n" +
 	"\x0eGetViewContent\x12*.api.shared.frontend.AppViewContentRequest\x1a%.api.shared.frontend.ViewContentReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/frontend/manage/view/content\x12\xa7\x01\n" +
 	"\x14GetViewEntityContent\x12*.api.shared.frontend.AppViewContentRequest\x1a+.api.shared.frontend.ViewEntityContentReply\"6\x82\xd3\xe4\x93\x020\x12./api/shared/frontend/manage/view/entityContent\x12\xa5\x01\n" +
@@ -43,49 +46,57 @@ const file_shared_frontend_v1_plus_service_proto_rawDesc = "" +
 
 var file_shared_frontend_v1_plus_service_proto_goTypes = []any{
 	(*v1.Str)(nil),                       // 0: api.apicommon.Str
-	(*AppViewContentRequest)(nil),        // 1: api.shared.frontend.AppViewContentRequest
-	(*NamedContentRequest)(nil),          // 2: api.shared.frontend.NamedContentRequest
-	(*GenerateQRCodeRequest)(nil),        // 3: api.shared.frontend.GenerateQRCodeRequest
-	(*ResourceAccessRequest)(nil),        // 4: api.shared.frontend.ResourceAccessRequest
-	(*AddAppRequest)(nil),                // 5: api.shared.frontend.AddAppRequest
-	(*BindableSchemaVersionRequest)(nil), // 6: api.shared.frontend.BindableSchemaVersionRequest
-	(*OneObjectRequest)(nil),             // 7: api.shared.frontend.OneObjectRequest
-	(*SaveObjectDataRequest)(nil),        // 8: api.shared.frontend.SaveObjectDataRequest
-	(*AppContentReply)(nil),              // 9: api.shared.frontend.AppContentReply
-	(*ViewContentReply)(nil),             // 10: api.shared.frontend.ViewContentReply
-	(*ViewEntityContentReply)(nil),       // 11: api.shared.frontend.ViewEntityContentReply
-	(*DictionaryOptionsReply)(nil),       // 12: api.shared.frontend.DictionaryOptionsReply
-	(*ObjectContentReply)(nil),           // 13: api.shared.frontend.ObjectContentReply
-	(*v1.Bool)(nil),                      // 14: api.apicommon.Bool
-	(*AppDetailReply)(nil),               // 15: api.shared.frontend.AppDetailReply
-	(*BindableSchemaVersions)(nil),       // 16: api.shared.frontend.BindableSchemaVersions
-	(*ObjectDataReply)(nil),              // 17: api.shared.frontend.ObjectDataReply
+	(*SiteDomainRequest)(nil),            // 1: api.shared.frontend.SiteDomainRequest
+	(*AppViewContentRequest)(nil),        // 2: api.shared.frontend.AppViewContentRequest
+	(*NamedContentRequest)(nil),          // 3: api.shared.frontend.NamedContentRequest
+	(*GenerateQRCodeRequest)(nil),        // 4: api.shared.frontend.GenerateQRCodeRequest
+	(*ResourceAccessRequest)(nil),        // 5: api.shared.frontend.ResourceAccessRequest
+	(*AddAppRequest)(nil),                // 6: api.shared.frontend.AddAppRequest
+	(*BindableSchemaVersionRequest)(nil), // 7: api.shared.frontend.BindableSchemaVersionRequest
+	(*OneObjectRequest)(nil),             // 8: api.shared.frontend.OneObjectRequest
+	(*SaveObjectDataRequest)(nil),        // 9: api.shared.frontend.SaveObjectDataRequest
+	(*SiteDomainsReply)(nil),             // 10: api.shared.frontend.SiteDomainsReply
+	(*v1.Bool)(nil),                      // 11: api.apicommon.Bool
+	(*AppContentReply)(nil),              // 12: api.shared.frontend.AppContentReply
+	(*ViewContentReply)(nil),             // 13: api.shared.frontend.ViewContentReply
+	(*ViewEntityContentReply)(nil),       // 14: api.shared.frontend.ViewEntityContentReply
+	(*DictionaryOptionsReply)(nil),       // 15: api.shared.frontend.DictionaryOptionsReply
+	(*ObjectContentReply)(nil),           // 16: api.shared.frontend.ObjectContentReply
+	(*AppDetailReply)(nil),               // 17: api.shared.frontend.AppDetailReply
+	(*BindableSchemaVersions)(nil),       // 18: api.shared.frontend.BindableSchemaVersions
+	(*ObjectDataReply)(nil),              // 19: api.shared.frontend.ObjectDataReply
 }
 var file_shared_frontend_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.frontend.SharedFrontendManagePlus.GetAppByKey:input_type -> api.apicommon.Str
-	1,  // 1: api.shared.frontend.SharedFrontendManagePlus.GetViewContent:input_type -> api.shared.frontend.AppViewContentRequest
-	1,  // 2: api.shared.frontend.SharedFrontendManagePlus.GetViewEntityContent:input_type -> api.shared.frontend.AppViewContentRequest
-	2,  // 3: api.shared.frontend.SharedFrontendManagePlus.GetDictionaryOptions:input_type -> api.shared.frontend.NamedContentRequest
-	2,  // 4: api.shared.frontend.SharedFrontendManagePlus.GetObjectContent:input_type -> api.shared.frontend.NamedContentRequest
-	3,  // 5: api.shared.frontend.SharedFrontendManagePlus.GenerateQRCode:input_type -> api.shared.frontend.GenerateQRCodeRequest
-	4,  // 6: api.shared.frontend.SharedFrontendManagePlus.SetResourceAccess:input_type -> api.shared.frontend.ResourceAccessRequest
-	5,  // 7: api.shared.frontend.SharedFrontendManagePlus.AddDomainApp:input_type -> api.shared.frontend.AddAppRequest
-	6,  // 8: api.shared.frontend.SharedFrontendManagePlus.ListBindableSchemaVersion:input_type -> api.shared.frontend.BindableSchemaVersionRequest
-	7,  // 9: api.shared.frontend.SharedFrontendManagePlus.GetObjectData:input_type -> api.shared.frontend.OneObjectRequest
-	8,  // 10: api.shared.frontend.SharedFrontendManagePlus.SaveObjectData:input_type -> api.shared.frontend.SaveObjectDataRequest
-	9,  // 11: api.shared.frontend.SharedFrontendManagePlus.GetAppByKey:output_type -> api.shared.frontend.AppContentReply
-	10, // 12: api.shared.frontend.SharedFrontendManagePlus.GetViewContent:output_type -> api.shared.frontend.ViewContentReply
-	11, // 13: api.shared.frontend.SharedFrontendManagePlus.GetViewEntityContent:output_type -> api.shared.frontend.ViewEntityContentReply
-	12, // 14: api.shared.frontend.SharedFrontendManagePlus.GetDictionaryOptions:output_type -> api.shared.frontend.DictionaryOptionsReply
-	13, // 15: api.shared.frontend.SharedFrontendManagePlus.GetObjectContent:output_type -> api.shared.frontend.ObjectContentReply
-	0,  // 16: api.shared.frontend.SharedFrontendManagePlus.GenerateQRCode:output_type -> api.apicommon.Str
-	14, // 17: api.shared.frontend.SharedFrontendManagePlus.SetResourceAccess:output_type -> api.apicommon.Bool
-	15, // 18: api.shared.frontend.SharedFrontendManagePlus.AddDomainApp:output_type -> api.shared.frontend.AppDetailReply
-	16, // 19: api.shared.frontend.SharedFrontendManagePlus.ListBindableSchemaVersion:output_type -> api.shared.frontend.BindableSchemaVersions
-	17, // 20: api.shared.frontend.SharedFrontendManagePlus.GetObjectData:output_type -> api.shared.frontend.ObjectDataReply
-	17, // 21: api.shared.frontend.SharedFrontendManagePlus.SaveObjectData:output_type -> api.shared.frontend.ObjectDataReply
-	11, // [11:22] is the sub-list for method output_type
-	0,  // [0:11] is the sub-list for method input_type
+	0,  // 0: api.shared.frontend.SharedFrontendManagePlus.GetSiteDomains:input_type -> api.apicommon.Str
+	1,  // 1: api.shared.frontend.SharedFrontendManagePlus.BindSiteDomain:input_type -> api.shared.frontend.SiteDomainRequest
+	1,  // 2: api.shared.frontend.SharedFrontendManagePlus.UnbindSiteDomain:input_type -> api.shared.frontend.SiteDomainRequest
+	0,  // 3: api.shared.frontend.SharedFrontendManagePlus.GetAppByKey:input_type -> api.apicommon.Str
+	2,  // 4: api.shared.frontend.SharedFrontendManagePlus.GetViewContent:input_type -> api.shared.frontend.AppViewContentRequest
+	2,  // 5: api.shared.frontend.SharedFrontendManagePlus.GetViewEntityContent:input_type -> api.shared.frontend.AppViewContentRequest
+	3,  // 6: api.shared.frontend.SharedFrontendManagePlus.GetDictionaryOptions:input_type -> api.shared.frontend.NamedContentRequest
+	3,  // 7: api.shared.frontend.SharedFrontendManagePlus.GetObjectContent:input_type -> api.shared.frontend.NamedContentRequest
+	4,  // 8: api.shared.frontend.SharedFrontendManagePlus.GenerateQRCode:input_type -> api.shared.frontend.GenerateQRCodeRequest
+	5,  // 9: api.shared.frontend.SharedFrontendManagePlus.SetResourceAccess:input_type -> api.shared.frontend.ResourceAccessRequest
+	6,  // 10: api.shared.frontend.SharedFrontendManagePlus.AddDomainApp:input_type -> api.shared.frontend.AddAppRequest
+	7,  // 11: api.shared.frontend.SharedFrontendManagePlus.ListBindableSchemaVersion:input_type -> api.shared.frontend.BindableSchemaVersionRequest
+	8,  // 12: api.shared.frontend.SharedFrontendManagePlus.GetObjectData:input_type -> api.shared.frontend.OneObjectRequest
+	9,  // 13: api.shared.frontend.SharedFrontendManagePlus.SaveObjectData:input_type -> api.shared.frontend.SaveObjectDataRequest
+	10, // 14: api.shared.frontend.SharedFrontendManagePlus.GetSiteDomains:output_type -> api.shared.frontend.SiteDomainsReply
+	11, // 15: api.shared.frontend.SharedFrontendManagePlus.BindSiteDomain:output_type -> api.apicommon.Bool
+	11, // 16: api.shared.frontend.SharedFrontendManagePlus.UnbindSiteDomain:output_type -> api.apicommon.Bool
+	12, // 17: api.shared.frontend.SharedFrontendManagePlus.GetAppByKey:output_type -> api.shared.frontend.AppContentReply
+	13, // 18: api.shared.frontend.SharedFrontendManagePlus.GetViewContent:output_type -> api.shared.frontend.ViewContentReply
+	14, // 19: api.shared.frontend.SharedFrontendManagePlus.GetViewEntityContent:output_type -> api.shared.frontend.ViewEntityContentReply
+	15, // 20: api.shared.frontend.SharedFrontendManagePlus.GetDictionaryOptions:output_type -> api.shared.frontend.DictionaryOptionsReply
+	16, // 21: api.shared.frontend.SharedFrontendManagePlus.GetObjectContent:output_type -> api.shared.frontend.ObjectContentReply
+	0,  // 22: api.shared.frontend.SharedFrontendManagePlus.GenerateQRCode:output_type -> api.apicommon.Str
+	11, // 23: api.shared.frontend.SharedFrontendManagePlus.SetResourceAccess:output_type -> api.apicommon.Bool
+	17, // 24: api.shared.frontend.SharedFrontendManagePlus.AddDomainApp:output_type -> api.shared.frontend.AppDetailReply
+	18, // 25: api.shared.frontend.SharedFrontendManagePlus.ListBindableSchemaVersion:output_type -> api.shared.frontend.BindableSchemaVersions
+	19, // 26: api.shared.frontend.SharedFrontendManagePlus.GetObjectData:output_type -> api.shared.frontend.ObjectDataReply
+	19, // 27: api.shared.frontend.SharedFrontendManagePlus.SaveObjectData:output_type -> api.shared.frontend.ObjectDataReply
+	14, // [14:28] is the sub-list for method output_type
+	0,  // [0:14] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

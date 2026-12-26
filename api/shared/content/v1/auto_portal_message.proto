@@ -23,6 +23,13 @@ message EditArticlePortalRequest {
   optional bool isTop = 10;
   // 置顶层级,越大越靠前
   optional int32 topLevel = 11;
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
 }
 
 message QueryArticlePortalRequest {
@@ -42,6 +49,13 @@ message QueryArticlePortalRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
 
   // ID 不等于
   optional string idNot = 520;
@@ -94,6 +108,13 @@ message ListArticlePortalRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
 
   // ID 不等于
   optional string idNot = 520;
@@ -146,6 +167,8 @@ message ArticlePortalDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 本租户员工参与范围
+  optional string visibilityScope = 231;
 
   // 边
 }
@@ -393,14 +416,6 @@ message ArticleCategoryPortalTreeReply {
   // 数据
   repeated ArticleCategoryPortalTreeItem data = 1;
 }
-
-// 查询字段相同 使用 ArticleFavoriteQueryRequest
-
-// 查询字段相同 使用 ListArticleFavoriteRequest
-
-// 查询字段相同 使用 ArticleLikeQueryRequest
-
-// 查询字段相同 使用 ListArticleLikeRequest
 
 message QueryArticleVersionPortalRequest {
   // ID

@@ -34,7 +34,7 @@ type BaseRtcManageHTTPServer interface {
 	DetailRoom(context.Context, *OneRoomRequest) (*RoomDetailReply, error)
 	// DetailRoomParticipant 获取房间成员详情
 	DetailRoomParticipant(context.Context, *OneRoomParticipantRequest) (*RoomParticipantDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListRecording 获取云录制任务列表
 	ListRecording(context.Context, *ListRecordingRequest) (*RecordingListReply, error)
@@ -195,7 +195,7 @@ type BaseRtcManageHTTPClient interface {
 	DetailRoom(ctx context.Context, req *OneRoomRequest, opts ...http.CallOption) (rsp *RoomDetailReply, err error)
 	// DetailRoomParticipant 获取房间成员详情
 	DetailRoomParticipant(ctx context.Context, req *OneRoomParticipantRequest, opts ...http.CallOption) (rsp *RoomParticipantDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListRecording 获取云录制任务列表
 	ListRecording(ctx context.Context, req *ListRecordingRequest, opts ...http.CallOption) (rsp *RecordingListReply, err error)
@@ -264,7 +264,7 @@ func (c *BaseRtcManageHTTPClientImpl) DetailRoomParticipant(ctx context.Context,
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseRtcManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/rtc/manage/health"

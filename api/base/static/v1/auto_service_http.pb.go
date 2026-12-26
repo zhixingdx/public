@@ -246,7 +246,7 @@ type BaseStaticManageHTTPServer interface {
 	EditVideo(context.Context, *EditVideoRequest) (*VideoDetailReply, error)
 	// EditVideoCategory 编辑视频分类
 	EditVideoCategory(context.Context, *EditVideoCategoryRequest) (*VideoCategoryDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListAudio 获取音频列表
 	ListAudio(context.Context, *ListAudioRequest) (*AudioListReply, error)
@@ -2695,7 +2695,7 @@ type BaseStaticManageHTTPClient interface {
 	EditVideo(ctx context.Context, req *EditVideoRequest, opts ...http.CallOption) (rsp *VideoDetailReply, err error)
 	// EditVideoCategory 编辑视频分类
 	EditVideoCategory(ctx context.Context, req *EditVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListAudio 获取音频列表
 	ListAudio(ctx context.Context, req *ListAudioRequest, opts ...http.CallOption) (rsp *AudioListReply, err error)
@@ -3828,7 +3828,7 @@ func (c *BaseStaticManageHTTPClientImpl) EditVideoCategory(ctx context.Context, 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseStaticManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/static/manage/health"

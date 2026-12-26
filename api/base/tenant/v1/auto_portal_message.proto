@@ -1347,6 +1347,50 @@ message RealmVersionPortalListReply {
   int32 totalPages = 5;
 }
 
+message OneSitePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiSitePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message SitePortalDetailReply {
+  // ID
+  string id = 1;
+  // 站点标题
+  string title = 2;
+  // 站点 Logo
+  string logo = 3;
+  // 仅登记的自有域名
+  repeated string customDomains = 6;
+  // 继承单位名称
+  bool inheritTitle = 7;
+  // 继承单位 Logo
+  bool inheritLogo = 8;
+  // 站点 Web 主题覆盖项
+  google.protobuf.Struct theme = 9;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message SitePortalMultiReply {
+  repeated SitePortalDetailReply data = 1;
+}
+
+message SitePortalListReply {
+  repeated SitePortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
 message OneSupplierPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
@@ -1621,6 +1665,13 @@ message EditTenantPortalRequest {
   optional string regionID = 15 [(buf.validate.field).string = {max_bytes: 15}];
   // 国际化名称
   map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 63}
     }
@@ -1629,6 +1680,13 @@ message EditTenantPortalRequest {
   optional bool nameI18nIgnoreUpdateIfEmpty = 921;
   // 国际化公司名称
   map<string, string> companyI18n = 22 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 127}
     }
@@ -1637,6 +1695,13 @@ message EditTenantPortalRequest {
   optional bool companyI18nIgnoreUpdateIfEmpty = 941;
   // 国际化公司地址
   map<string, string> addressI18n = 23 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 511}
     }
@@ -1645,6 +1710,13 @@ message EditTenantPortalRequest {
   optional bool addressI18nIgnoreUpdateIfEmpty = 961;
   // 国际化联系人
   map<string, string> contactI18n = 24 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 63}
     }
@@ -1693,11 +1765,27 @@ message EditTenantPortalRequest {
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新；未传此标记时默认保留原值
   optional bool extraI18nIgnoreUpdateIfEmpty = 6501;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介 为空时忽略更新；未传此标记时默认保留原值
   optional bool summaryI18nIgnoreUpdateIfEmpty = 6541;
 }
@@ -2127,6 +2215,8 @@ message TenantPortalDetailReply {
   optional string summaryLocal = 302;
   // 国际化简介
   map<string, string> summaryI18n = 310;
+  // 员工入口生效的站点主题
+  google.protobuf.Struct siteTheme = 60;
 
   // 边
 }

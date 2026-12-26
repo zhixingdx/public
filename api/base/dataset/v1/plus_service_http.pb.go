@@ -9,7 +9,8 @@ package dataset
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,15 +20,38 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseDatasetManagePlusSetVisibility = "/api.base.dataset.BaseDatasetManagePlus/SetVisibility"
+const OperationBaseDatasetManagePlusUploadCredential = "/api.base.dataset.BaseDatasetManagePlus/UploadCredential"
 
 type BaseDatasetManagePlusHTTPServer interface {
 	// SetVisibility 设置当前 Realm 的公共数据开放范围
-	SetVisibility(context.Context, *SetVisibilityRequest) (*v1.Bool, error)
+	SetVisibility(context.Context, *SetVisibilityRequest) (*v11.Bool, error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 }
 
 func RegisterBaseDatasetManagePlusHTTPServer(s *http.Server, srv BaseDatasetManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/dataset/manage/uploadCredential", _BaseDatasetManagePlus_UploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/dataset/manage/visibility", _BaseDatasetManagePlus_SetVisibility0_HTTP_Handler(srv))
+}
+
+func _BaseDatasetManagePlus_UploadCredential0_HTTP_Handler(srv BaseDatasetManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ScopedUploadCredentialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseDatasetManagePlusUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseDatasetManagePlus_SetVisibility0_HTTP_Handler(srv BaseDatasetManagePlusHTTPServer) func(ctx http.Context) error {
@@ -44,14 +68,16 @@ func _BaseDatasetManagePlus_SetVisibility0_HTTP_Handler(srv BaseDatasetManagePlu
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
 
 type BaseDatasetManagePlusHTTPClient interface {
 	// SetVisibility 设置当前 Realm 的公共数据开放范围
-	SetVisibility(ctx context.Context, req *SetVisibilityRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	SetVisibility(ctx context.Context, req *SetVisibilityRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, req *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 }
 
 type BaseDatasetManagePlusHTTPClientImpl struct {
@@ -63,14 +89,32 @@ func NewBaseDatasetManagePlusHTTPClient(client *http.Client) BaseDatasetManagePl
 }
 
 // SetVisibility 设置当前 Realm 的公共数据开放范围
-func (c *BaseDatasetManagePlusHTTPClientImpl) SetVisibility(ctx context.Context, in *SetVisibilityRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseDatasetManagePlusHTTPClientImpl) SetVisibility(ctx context.Context, in *SetVisibilityRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/dataset/manage/visibility"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseDatasetManagePlusSetVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+func (c *BaseDatasetManagePlusHTTPClientImpl) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/base/dataset/manage/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseDatasetManagePlusUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

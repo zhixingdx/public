@@ -1,0 +1,41 @@
+syntax = "proto3";
+package api.shared.approval;
+option go_package = "github.com/zhixingdx/public/api/shared/approval/v1;approval";
+option java_multiple_files = true;
+option java_package = "api.shared.approval";
+import "google/api/annotations.proto";
+import "shared/approval/v1/plus_message.proto";
+service SharedApprovalPortalPlus {
+  // [免权限] 本站成员查询本人申请
+  rpc ListMyApprovals(ApprovalListRequest) returns (ApprovalListReply) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/list" body: "*"};
+  }
+  // [免权限] 本站成员读取本人申请详情
+  rpc ReadMyApproval(ApprovalDetailRequest) returns (ApprovalDetailView) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/detail" body: "*"};
+  }
+  // [免权限] 本站成员撤回本人申请或丢弃草稿
+  rpc ActOnApproval(ApprovalCommand) returns (ApprovalReceipt) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/action" body: "*"};
+  }
+  // [免权限] 本站成员读取允许本人发起的事项
+  rpc ListPublishedProcesses(ProcessCatalogRequest) returns (ProcessCatalogReply) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/processes" body: "*"};
+  }
+  // [免权限] 本站成员预览本人有权读取的附件
+  rpc PreviewAttachment(ApprovalAttachmentRequest) returns (ApprovalAttachmentPreview) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/attachment" body: "*"};
+  }
+  // [免权限] 本站成员保存本人原生申请草稿
+  rpc SaveMyDraft(ApplicationInput) returns (ApprovalReceipt) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/draft" body: "*"};
+  }
+  // [免权限] 本站成员提交或补正本人原生申请
+  rpc SubmitMyApplication(ApplicationInput) returns (ApprovalReceipt) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/submit" body: "*"};
+  }
+  // [免权限] 本站成员申请本次私有上传凭证
+  rpc PrepareMyAttachment(AttachmentUploadRequest) returns (AttachmentUploadReply) {
+    option (google.api.http) = {post: "/api/shared/approval/portal/my/upload" body: "*"};
+  }
+}

@@ -37,6 +37,7 @@ const OperationBaseUserPortalPlusGetMyInfo = "/api.base.user.BaseUserPortalPlus/
 const OperationBaseUserPortalPlusGetMyPhoneCaptcha = "/api.base.user.BaseUserPortalPlus/GetMyPhoneCaptcha"
 const OperationBaseUserPortalPlusGetPasswordKey = "/api.base.user.BaseUserPortalPlus/GetPasswordKey"
 const OperationBaseUserPortalPlusGetPhoneCaptcha = "/api.base.user.BaseUserPortalPlus/GetPhoneCaptcha"
+const OperationBaseUserPortalPlusGetThirdAuthURL = "/api.base.user.BaseUserPortalPlus/GetThirdAuthURL"
 const OperationBaseUserPortalPlusGetTimestamp = "/api.base.user.BaseUserPortalPlus/GetTimestamp"
 const OperationBaseUserPortalPlusGetUploadCredential = "/api.base.user.BaseUserPortalPlus/GetUploadCredential"
 const OperationBaseUserPortalPlusInitPassword = "/api.base.user.BaseUserPortalPlus/InitPassword"
@@ -94,6 +95,8 @@ type BaseUserPortalPlusHTTPServer interface {
 	GetPasswordKey(context.Context, *PasswordKeyRequest) (*PasswordKeyReply, error)
 	// GetPhoneCaptcha [免鉴权] 获取手机验证码
 	GetPhoneCaptcha(context.Context, *PhoneCaptchaRequest) (*v12.IssueChallengeResponse, error)
+	// GetThirdAuthURL [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(context.Context, *GetThirdAuthURLRequest) (*GetThirdAuthURLReply, error)
 	// GetTimestamp [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v1.Str, error)
 	// GetUploadCredential [免权限] 获取上传凭证
@@ -152,6 +155,7 @@ type BaseUserPortalPlusHTTPServer interface {
 
 func RegisterBaseUserPortalPlusHTTPServer(s *http.Server, srv BaseUserPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/user/portal/oauth/third/authorize", _BaseUserPortalPlus_GetThirdAuthURL0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/app/getCache", _BaseUserPortalPlus_GetAppDisplay0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/timestamp", _BaseUserPortalPlus_GetTimestamp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/id/create", _BaseUserPortalPlus_CreateID0_HTTP_Handler(srv))
@@ -192,6 +196,25 @@ func RegisterBaseUserPortalPlusHTTPServer(s *http.Server, srv BaseUserPortalPlus
 	r.Handle("POST", "/api/base/user/portal/oauth/third/loginByCode", _BaseUserPortalPlus_ThirdOAuthLoginByCode0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/oauth/accessToken", _BaseUserPortalPlus_OAuthGetAccessToken0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/oauth/user", _BaseUserPortalPlus_OAuthGetUserInfo0_HTTP_Handler(srv))
+}
+
+func _BaseUserPortalPlus_GetThirdAuthURL0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetThirdAuthURLRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserPortalPlusGetThirdAuthURL)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetThirdAuthURL(ctx, req.(*GetThirdAuthURLRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetThirdAuthURLReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseUserPortalPlus_GetAppDisplay0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -984,6 +1007,8 @@ type BaseUserPortalPlusHTTPClient interface {
 	GetPasswordKey(ctx context.Context, req *PasswordKeyRequest, opts ...http.CallOption) (rsp *PasswordKeyReply, err error)
 	// GetPhoneCaptcha [免鉴权] 获取手机验证码
 	GetPhoneCaptcha(ctx context.Context, req *PhoneCaptchaRequest, opts ...http.CallOption) (rsp *v12.IssueChallengeResponse, err error)
+	// GetThirdAuthURL [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(ctx context.Context, req *GetThirdAuthURLRequest, opts ...http.CallOption) (rsp *GetThirdAuthURLReply, err error)
 	// GetTimestamp [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Str, err error)
 	// GetUploadCredential [免权限] 获取上传凭证
@@ -1287,6 +1312,24 @@ func (c *BaseUserPortalPlusHTTPClientImpl) GetPhoneCaptcha(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseUserPortalPlusGetPhoneCaptcha),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetThirdAuthURL [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+func (c *BaseUserPortalPlusHTTPClientImpl) GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...http.CallOption) (*GetThirdAuthURLReply, error) {
+	var out GetThirdAuthURLReply
+	pattern := "/api/base/user/portal/oauth/third/authorize"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserPortalPlusGetThirdAuthURL),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

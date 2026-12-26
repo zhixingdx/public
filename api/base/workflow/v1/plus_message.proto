@@ -289,3 +289,38 @@ message StartInstanceRequest {
   }];
   string traceID = 9 [(buf.validate.field).string.max_bytes = 127];
 }
+
+// BindDefinitionRequest 仅允许受信服务绑定租户资源版本。原文用字节传输以检测重复键。
+message BindDefinitionRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string resourceVersionID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  bytes dsl = 3 [(buf.validate.field).bytes = {min_len: 1, max_len: 262144}];
+  // 技术时限须包含人工步骤与故障恢复余量。
+  int32 timeoutSeconds = 4 [(buf.validate.field).int32 = {gte: 1, lte: 31622400}];
+  repeated string routeFields = 5 [(buf.validate.field).repeated = {max_items: 64, items: {string: {min_bytes: 1, max_bytes: 63}}}];
+}
+
+message BindDefinitionReply {
+  string definitionVersionID = 1;
+  // 执行摘要包含编译器版本、函数目录、运行时限及允许参与路由的字段。
+  string contentHash = 2;
+  string sourceHash = 3;
+  string compilerVersion = 4;
+}
+
+// DeliverEventRequest 只接收关联标识。事件类型、来源与租户由平台派生，不接受决定载荷。
+message DeliverEventRequest {
+  string workflowInstanceID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string instanceID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  int32 round = 4 [(buf.validate.field).int32.gt = 0];
+  string roundID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string eventID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  string nodeKey = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string activationID = 8 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  int64 resultRevision = 9 [(buf.validate.field).int64.gt = 0];
+}
+
+message DeliverEventReply {
+  bool accepted = 1;
+}

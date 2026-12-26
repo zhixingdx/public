@@ -23,7 +23,7 @@ const OperationBaseAuditManagePlusReadPayload = "/api.base.audit.BaseAuditManage
 type BaseAuditManagePlusHTTPServer interface {
 	// QueryRecords 只允许平台HTTP索引查询。
 	QueryRecords(context.Context, *ManageQueryRecordsRequest) (*QueryRecordsReply, error)
-	// ReadPayload [免权限] 只允许平台HTTP经授权与访问留痕后读取。
+	// ReadPayload 校验平台员工操作权限并记录访问结果后回读审计正文。
 	ReadPayload(context.Context, *ManageReadPayloadRequest) (*PayloadReply, error)
 }
 
@@ -74,7 +74,7 @@ func _BaseAuditManagePlus_ReadPayload1_HTTP_Handler(srv BaseAuditManagePlusHTTPS
 type BaseAuditManagePlusHTTPClient interface {
 	// QueryRecords 只允许平台HTTP索引查询。
 	QueryRecords(ctx context.Context, req *ManageQueryRecordsRequest, opts ...http.CallOption) (rsp *QueryRecordsReply, err error)
-	// ReadPayload [免权限] 只允许平台HTTP经授权与访问留痕后读取。
+	// ReadPayload 校验平台员工操作权限并记录访问结果后回读审计正文。
 	ReadPayload(ctx context.Context, req *ManageReadPayloadRequest, opts ...http.CallOption) (rsp *PayloadReply, err error)
 }
 
@@ -104,7 +104,7 @@ func (c *BaseAuditManagePlusHTTPClientImpl) QueryRecords(ctx context.Context, in
 	return &out, nil
 }
 
-// ReadPayload [免权限] 只允许平台HTTP经授权与访问留痕后读取。
+// ReadPayload 校验平台员工操作权限并记录访问结果后回读审计正文。
 func (c *BaseAuditManagePlusHTTPClientImpl) ReadPayload(ctx context.Context, in *ManageReadPayloadRequest, opts ...http.CallOption) (*PayloadReply, error) {
 	var out PayloadReply
 	pattern := "/api/base/audit/manage/plus/record/readPayload"

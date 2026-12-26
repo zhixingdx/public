@@ -34,8 +34,32 @@ message Config {
   reserved 16;
   // 内部 gRPC 出站客户端工作负载证书配置；未配置时走受信内网明文连接
   ClientTLS grpcClientTLS = 17;
+  // 租户有效期只挂载在显式接入的 HTTP 入口，订阅服务地址取 services.base-subscription。
+  TenantValidity tenantValidity = 18;
+
+  // 部署项目标识，由 Docker 或 Helm 统一注入。同一项目的调用方和订阅服务必须一致。
+  string project = 19;
 
   google.protobuf.Struct extra = 20; // 扩展配置
+}
+
+// 租户服务期限校验。由业务服务在各 HTTP 入口显式接入，豁免操作在代码中声明。
+message TenantValidity {
+  // 默认启用。仅在显式接入的业务 HTTP 入口生效，平台 IAM 或精简部署可显式关闭。
+  bool disabled = 1;
+  // 默认关闭。开启后抽样核实并限频记录拒绝原因，不拦截业务、不下发凭证。
+  bool observeOnly = 2;
+  // 缺省或 local 使用进程内状态。header 和 cookie 使用无状态 JWT，每次请求完整验签。
+  // header 通过 X-Tenant-Validity 收发，cookie 使用租户专属安全 Cookie，须配合 HTTPS。
+  string mode = 3;
+  // 普通 HTTP 期限，单位秒。0 或未配置时取 600，最大 600。
+  // 本地模式在此基础上随机浮动 ±10%（取整秒）。两种模式都不超过实际服务截止，设备独立为 5 秒。
+  uint32 ttlSeconds = 4;
+  // JWT 凭据。业务服务使用验签公钥（轮换时可多把），仅 base-subscription 使用签发私钥。
+  // 各自与同一份独立范围密钥组合成 PEM，通过受保护配置、env:// 或 file:// 注入。
+  string key = 5;
+  // 仅 base-subscription 使用。仅允许清单内的服务核实期限或请求签发，空清单不提供内部核验。
+  repeated string allowedIssuers = 6;
 }
 
 // 为了区分 manage（管理后台）和 portal（门户/用户）接口

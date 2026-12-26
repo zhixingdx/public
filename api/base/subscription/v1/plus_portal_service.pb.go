@@ -7,8 +7,10 @@
 package subscription
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	unsafe "unsafe"
 )
@@ -24,29 +26,123 @@ var File_base_subscription_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_base_subscription_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".base/subscription/v1/plus_portal_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/plus_message.proto2\xe2\x01\n" +
-	"\x1aBaseSubscriptionPortalPlus\x12^\n" +
-	"\n" +
-	"CheckQuota\x12(.api.base.subscription.CheckQuotaRequest\x1a&.api.base.subscription.CheckQuotaReply\x12d\n" +
-	"\fConsumeQuota\x12*.api.base.subscription.ConsumeQuotaRequest\x1a(.api.base.subscription.ConsumeQuotaReplyB\\\n" +
+	".base/subscription/v1/plus_portal_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xee\x16\n" +
+	"\x1aBaseSubscriptionPortalPlus\x12m\n" +
+	"\x0fStorageCapacity\x12-.api.base.subscription.StorageCapacityRequest\x1a+.api.base.subscription.StorageCapacityReply\x12\xae\x01\n" +
+	"\x11ListResourcePacks\x121.api.base.subscription.ListMyResourcePacksRequest\x1a).api.base.subscription.ResourcePacksReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/portal/term/resourcePacks\x12\x8f\x01\n" +
+	"\vCurrentTerm\x12).api.base.subscription.CurrentTermRequest\x1a!.api.base.subscription.TermStatus\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/subscription/portal/term/current\x12y\n" +
+	"\x13IssueTenantValidity\x121.api.base.subscription.IssueTenantValidityRequest\x1a/.api.base.subscription.IssueTenantValidityReply\x12o\n" +
+	"\x11ListSellablePlans\x12/.api.base.subscription.ListSellablePlansRequest\x1a).api.base.subscription.SellablePlansReply\x12u\n" +
+	"\x14ResolveSellablePlans\x122.api.base.subscription.ResolveSellablePlansRequest\x1a).api.base.subscription.SellablePlansReply\x12q\n" +
+	"\x12PreviewFulfillment\x120.api.base.subscription.PreviewFulfillmentRequest\x1a).api.base.subscription.FulfillmentPreview\x12n\n" +
+	"\x12ReserveFulfillment\x120.api.base.subscription.ReserveFulfillmentRequest\x1a&.api.base.subscription.PurchaseReceipt\x12k\n" +
+	"\x1aCheckReservationForPayment\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12_\n" +
+	"\x0eGetReservation\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12c\n" +
+	"\x12ReleaseReservation\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12X\n" +
+	"\aFulfill\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12_\n" +
+	"\x0eGetFulfillment\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12e\n" +
+	"\x11PrepareRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12d\n" +
+	"\x10CommitRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12e\n" +
+	"\x11ReleaseRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12a\n" +
+	"\rGetRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12\x89\x01\n" +
+	"\x0fMyCreditBalance\x12\x16.google.protobuf.Empty\x1a$.api.base.subscription.CreditBalance\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/subscription/portal/credits/balance\x12\x97\x01\n" +
+	"\vListBudgets\x12).api.base.subscription.ListBudgetsRequest\x1a'.api.base.subscription.ListBudgetsReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/subscription/portal/budget/list\x12\x8c\x01\n" +
+	"\tSetBudget\x12'.api.base.subscription.SetBudgetRequest\x1a!.api.base.subscription.BudgetRule\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/portal/budget/set\x12h\n" +
+	"\x0eReserveCredits\x12,.api.base.subscription.ReserveCreditsRequest\x1a(.api.base.subscription.CreditReservation\x12t\n" +
+	"\x14GetCreditReservation\x122.api.base.subscription.GetCreditReservationRequest\x1a(.api.base.subscription.CreditReservation\x12l\n" +
+	"\x12CheckCreditCharges\x12+.api.base.subscription.CreditChargesRequest\x1a).api.base.subscription.CreditChargesReply\x12f\n" +
+	"\rCommitCredits\x12+.api.base.subscription.CommitCreditsRequest\x1a(.api.base.subscription.CreditReservation\x12h\n" +
+	"\x0eReleaseCredits\x12,.api.base.subscription.ReleaseCreditsRequest\x1a(.api.base.subscription.CreditReservationB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_plus_portal_service_proto_goTypes = []any{
-	(*CheckQuotaRequest)(nil),   // 0: api.base.subscription.CheckQuotaRequest
-	(*ConsumeQuotaRequest)(nil), // 1: api.base.subscription.ConsumeQuotaRequest
-	(*CheckQuotaReply)(nil),     // 2: api.base.subscription.CheckQuotaReply
-	(*ConsumeQuotaReply)(nil),   // 3: api.base.subscription.ConsumeQuotaReply
+	(*StorageCapacityRequest)(nil),      // 0: api.base.subscription.StorageCapacityRequest
+	(*ListMyResourcePacksRequest)(nil),  // 1: api.base.subscription.ListMyResourcePacksRequest
+	(*CurrentTermRequest)(nil),          // 2: api.base.subscription.CurrentTermRequest
+	(*IssueTenantValidityRequest)(nil),  // 3: api.base.subscription.IssueTenantValidityRequest
+	(*ListSellablePlansRequest)(nil),    // 4: api.base.subscription.ListSellablePlansRequest
+	(*ResolveSellablePlansRequest)(nil), // 5: api.base.subscription.ResolveSellablePlansRequest
+	(*PreviewFulfillmentRequest)(nil),   // 6: api.base.subscription.PreviewFulfillmentRequest
+	(*ReserveFulfillmentRequest)(nil),   // 7: api.base.subscription.ReserveFulfillmentRequest
+	(*ReservationRef)(nil),              // 8: api.base.subscription.ReservationRef
+	(*RevocationRequest)(nil),           // 9: api.base.subscription.RevocationRequest
+	(*emptypb.Empty)(nil),               // 10: google.protobuf.Empty
+	(*ListBudgetsRequest)(nil),          // 11: api.base.subscription.ListBudgetsRequest
+	(*SetBudgetRequest)(nil),            // 12: api.base.subscription.SetBudgetRequest
+	(*ReserveCreditsRequest)(nil),       // 13: api.base.subscription.ReserveCreditsRequest
+	(*GetCreditReservationRequest)(nil), // 14: api.base.subscription.GetCreditReservationRequest
+	(*CreditChargesRequest)(nil),        // 15: api.base.subscription.CreditChargesRequest
+	(*CommitCreditsRequest)(nil),        // 16: api.base.subscription.CommitCreditsRequest
+	(*ReleaseCreditsRequest)(nil),       // 17: api.base.subscription.ReleaseCreditsRequest
+	(*StorageCapacityReply)(nil),        // 18: api.base.subscription.StorageCapacityReply
+	(*ResourcePacksReply)(nil),          // 19: api.base.subscription.ResourcePacksReply
+	(*TermStatus)(nil),                  // 20: api.base.subscription.TermStatus
+	(*IssueTenantValidityReply)(nil),    // 21: api.base.subscription.IssueTenantValidityReply
+	(*SellablePlansReply)(nil),          // 22: api.base.subscription.SellablePlansReply
+	(*FulfillmentPreview)(nil),          // 23: api.base.subscription.FulfillmentPreview
+	(*PurchaseReceipt)(nil),             // 24: api.base.subscription.PurchaseReceipt
+	(*CreditBalance)(nil),               // 25: api.base.subscription.CreditBalance
+	(*ListBudgetsReply)(nil),            // 26: api.base.subscription.ListBudgetsReply
+	(*BudgetRule)(nil),                  // 27: api.base.subscription.BudgetRule
+	(*CreditReservation)(nil),           // 28: api.base.subscription.CreditReservation
+	(*CreditChargesReply)(nil),          // 29: api.base.subscription.CreditChargesReply
 }
 var file_base_subscription_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.base.subscription.BaseSubscriptionPortalPlus.CheckQuota:input_type -> api.base.subscription.CheckQuotaRequest
-	1, // 1: api.base.subscription.BaseSubscriptionPortalPlus.ConsumeQuota:input_type -> api.base.subscription.ConsumeQuotaRequest
-	2, // 2: api.base.subscription.BaseSubscriptionPortalPlus.CheckQuota:output_type -> api.base.subscription.CheckQuotaReply
-	3, // 3: api.base.subscription.BaseSubscriptionPortalPlus.ConsumeQuota:output_type -> api.base.subscription.ConsumeQuotaReply
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.base.subscription.BaseSubscriptionPortalPlus.StorageCapacity:input_type -> api.base.subscription.StorageCapacityRequest
+	1,  // 1: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:input_type -> api.base.subscription.ListMyResourcePacksRequest
+	2,  // 2: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:input_type -> api.base.subscription.CurrentTermRequest
+	3,  // 3: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:input_type -> api.base.subscription.IssueTenantValidityRequest
+	4,  // 4: api.base.subscription.BaseSubscriptionPortalPlus.ListSellablePlans:input_type -> api.base.subscription.ListSellablePlansRequest
+	5,  // 5: api.base.subscription.BaseSubscriptionPortalPlus.ResolveSellablePlans:input_type -> api.base.subscription.ResolveSellablePlansRequest
+	6,  // 6: api.base.subscription.BaseSubscriptionPortalPlus.PreviewFulfillment:input_type -> api.base.subscription.PreviewFulfillmentRequest
+	7,  // 7: api.base.subscription.BaseSubscriptionPortalPlus.ReserveFulfillment:input_type -> api.base.subscription.ReserveFulfillmentRequest
+	8,  // 8: api.base.subscription.BaseSubscriptionPortalPlus.CheckReservationForPayment:input_type -> api.base.subscription.ReservationRef
+	8,  // 9: api.base.subscription.BaseSubscriptionPortalPlus.GetReservation:input_type -> api.base.subscription.ReservationRef
+	8,  // 10: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseReservation:input_type -> api.base.subscription.ReservationRef
+	8,  // 11: api.base.subscription.BaseSubscriptionPortalPlus.Fulfill:input_type -> api.base.subscription.ReservationRef
+	8,  // 12: api.base.subscription.BaseSubscriptionPortalPlus.GetFulfillment:input_type -> api.base.subscription.ReservationRef
+	9,  // 13: api.base.subscription.BaseSubscriptionPortalPlus.PrepareRevocation:input_type -> api.base.subscription.RevocationRequest
+	9,  // 14: api.base.subscription.BaseSubscriptionPortalPlus.CommitRevocation:input_type -> api.base.subscription.RevocationRequest
+	9,  // 15: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseRevocation:input_type -> api.base.subscription.RevocationRequest
+	9,  // 16: api.base.subscription.BaseSubscriptionPortalPlus.GetRevocation:input_type -> api.base.subscription.RevocationRequest
+	10, // 17: api.base.subscription.BaseSubscriptionPortalPlus.MyCreditBalance:input_type -> google.protobuf.Empty
+	11, // 18: api.base.subscription.BaseSubscriptionPortalPlus.ListBudgets:input_type -> api.base.subscription.ListBudgetsRequest
+	12, // 19: api.base.subscription.BaseSubscriptionPortalPlus.SetBudget:input_type -> api.base.subscription.SetBudgetRequest
+	13, // 20: api.base.subscription.BaseSubscriptionPortalPlus.ReserveCredits:input_type -> api.base.subscription.ReserveCreditsRequest
+	14, // 21: api.base.subscription.BaseSubscriptionPortalPlus.GetCreditReservation:input_type -> api.base.subscription.GetCreditReservationRequest
+	15, // 22: api.base.subscription.BaseSubscriptionPortalPlus.CheckCreditCharges:input_type -> api.base.subscription.CreditChargesRequest
+	16, // 23: api.base.subscription.BaseSubscriptionPortalPlus.CommitCredits:input_type -> api.base.subscription.CommitCreditsRequest
+	17, // 24: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseCredits:input_type -> api.base.subscription.ReleaseCreditsRequest
+	18, // 25: api.base.subscription.BaseSubscriptionPortalPlus.StorageCapacity:output_type -> api.base.subscription.StorageCapacityReply
+	19, // 26: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePacksReply
+	20, // 27: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:output_type -> api.base.subscription.TermStatus
+	21, // 28: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:output_type -> api.base.subscription.IssueTenantValidityReply
+	22, // 29: api.base.subscription.BaseSubscriptionPortalPlus.ListSellablePlans:output_type -> api.base.subscription.SellablePlansReply
+	22, // 30: api.base.subscription.BaseSubscriptionPortalPlus.ResolveSellablePlans:output_type -> api.base.subscription.SellablePlansReply
+	23, // 31: api.base.subscription.BaseSubscriptionPortalPlus.PreviewFulfillment:output_type -> api.base.subscription.FulfillmentPreview
+	24, // 32: api.base.subscription.BaseSubscriptionPortalPlus.ReserveFulfillment:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 33: api.base.subscription.BaseSubscriptionPortalPlus.CheckReservationForPayment:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 34: api.base.subscription.BaseSubscriptionPortalPlus.GetReservation:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 35: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseReservation:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 36: api.base.subscription.BaseSubscriptionPortalPlus.Fulfill:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 37: api.base.subscription.BaseSubscriptionPortalPlus.GetFulfillment:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 38: api.base.subscription.BaseSubscriptionPortalPlus.PrepareRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 39: api.base.subscription.BaseSubscriptionPortalPlus.CommitRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 40: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	24, // 41: api.base.subscription.BaseSubscriptionPortalPlus.GetRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	25, // 42: api.base.subscription.BaseSubscriptionPortalPlus.MyCreditBalance:output_type -> api.base.subscription.CreditBalance
+	26, // 43: api.base.subscription.BaseSubscriptionPortalPlus.ListBudgets:output_type -> api.base.subscription.ListBudgetsReply
+	27, // 44: api.base.subscription.BaseSubscriptionPortalPlus.SetBudget:output_type -> api.base.subscription.BudgetRule
+	28, // 45: api.base.subscription.BaseSubscriptionPortalPlus.ReserveCredits:output_type -> api.base.subscription.CreditReservation
+	28, // 46: api.base.subscription.BaseSubscriptionPortalPlus.GetCreditReservation:output_type -> api.base.subscription.CreditReservation
+	29, // 47: api.base.subscription.BaseSubscriptionPortalPlus.CheckCreditCharges:output_type -> api.base.subscription.CreditChargesReply
+	28, // 48: api.base.subscription.BaseSubscriptionPortalPlus.CommitCredits:output_type -> api.base.subscription.CreditReservation
+	28, // 49: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseCredits:output_type -> api.base.subscription.CreditReservation
+	25, // [25:50] is the sub-list for method output_type
+	0,  // [0:25] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_plus_portal_service_proto_init() }

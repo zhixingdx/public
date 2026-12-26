@@ -36,9 +36,11 @@ type EditArticlePortalRequest struct {
 	// 是否置顶
 	IsTop *bool `protobuf:"varint,10,opt,name=isTop,proto3,oneof" json:"isTop,omitempty"`
 	// 置顶层级,越大越靠前
-	TopLevel      *int32 `protobuf:"varint,11,opt,name=topLevel,proto3,oneof" json:"topLevel,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	TopLevel *int32 `protobuf:"varint,11,opt,name=topLevel,proto3,oneof" json:"topLevel,omitempty"`
+	// 本租户员工参与范围 取值:none,internal
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EditArticlePortalRequest) Reset() {
@@ -99,6 +101,13 @@ func (x *EditArticlePortalRequest) GetTopLevel() int32 {
 	return 0
 }
 
+func (x *EditArticlePortalRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
 type QueryArticlePortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -115,6 +124,8 @@ type QueryArticlePortalRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 本租户员工参与范围 取值:none,internal
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -233,6 +244,13 @@ func (x *QueryArticlePortalRequest) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *QueryArticlePortalRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
 func (x *QueryArticlePortalRequest) GetIdNot() string {
 	if x != nil && x.IdNot != nil {
 		return *x.IdNot
@@ -347,6 +365,8 @@ type ListArticlePortalRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 本租户员工参与范围 取值:none,internal
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -465,6 +485,13 @@ func (x *ListArticlePortalRequest) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *ListArticlePortalRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
 func (x *ListArticlePortalRequest) GetIdNot() string {
 	if x != nil && x.IdNot != nil {
 		return *x.IdNot
@@ -578,9 +605,11 @@ type ArticlePortalDetailReply struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 本租户员工参与范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ArticlePortalDetailReply) Reset() {
@@ -667,6 +696,13 @@ func (x *ArticlePortalDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ArticlePortalDetailReply) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
 }
 
 type ArticlePortalMultiReply struct {
@@ -9322,16 +9358,18 @@ var File_shared_content_v1_auto_portal_message_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
-	"+shared/content/v1/auto_portal_message.proto\x12\x12api.shared.content\x1a\x19apicommon/v1/common.proto\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a$shared/content/v1/plus_message.proto\"\xba\x01\n" +
+	"+shared/content/v1/auto_portal_message.proto\x12\x12api.shared.content\x1a\x19apicommon/v1/common.proto\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a$shared/content/v1/plus_message.proto\"\x95\x02\n" +
 	"\x18EditArticlePortalRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
 	"\rallowComments\x18\x03 \x01(\bH\x00R\rallowComments\x88\x01\x01\x12\x19\n" +
 	"\x05isTop\x18\n" +
 	" \x01(\bH\x01R\x05isTop\x88\x01\x01\x12\x1f\n" +
-	"\btopLevel\x18\v \x01(\x05H\x02R\btopLevel\x88\x01\x01B\x10\n" +
+	"\btopLevel\x18\v \x01(\x05H\x02R\btopLevel\x88\x01\x01\x12E\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\x03R\x0fvisibilityScope\x88\x01\x01B\x10\n" +
 	"\x0e_allowCommentsB\b\n" +
 	"\x06_isTopB\v\n" +
-	"\t_topLevel\"\x91\t\n" +
+	"\t_topLevelB\x12\n" +
+	"\x10_visibilityScope\"\xec\t\n" +
 	"\x19QueryArticlePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12)\n" +
 	"\rallowComments\x18\x03 \x01(\bH\x01R\rallowComments\x88\x01\x01\x12\x19\n" +
@@ -9345,22 +9383,23 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"updateTime\x88\x01\x01\x12E\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\bR\x0fvisibilityScope\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
-	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x12R\x06offset\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x10\n" +
 	"\x0e_allowCommentsB\b\n" +
@@ -9369,7 +9408,8 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x0f_draftVersionIDB\x15\n" +
 	"\x13_publishedVersionIDB\r\n" +
 	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\b\n" +
+	"\v_updateTimeB\x12\n" +
+	"\x10_visibilityScopeB\b\n" +
 	"\x06_idNotB\x0f\n" +
 	"\r_createTimeGtB\x10\n" +
 	"\x0e_createTimeGteB\x0f\n" +
@@ -9380,7 +9420,7 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x93\t\n" +
+	"\a_offset\"\xee\t\n" +
 	"\x18ListArticlePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12)\n" +
 	"\rallowComments\x18\x03 \x01(\bH\x01R\rallowComments\x88\x01\x01\x12\x19\n" +
@@ -9394,22 +9434,23 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"updateTime\x88\x01\x01\x12E\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\bR\x0fvisibilityScope\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
-	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x11R\x04page\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x10\n" +
 	"\x0e_allowCommentsB\b\n" +
@@ -9418,7 +9459,8 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x0f_draftVersionIDB\x15\n" +
 	"\x13_publishedVersionIDB\r\n" +
 	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\b\n" +
+	"\v_updateTimeB\x12\n" +
+	"\x10_visibilityScopeB\b\n" +
 	"\x06_idNotB\x0f\n" +
 	"\r_createTimeGtB\x10\n" +
 	"\x0e_createTimeGteB\x0f\n" +
@@ -9429,7 +9471,7 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xd0\x02\n" +
+	"\t_pageSize\"\x94\x03\n" +
 	"\x18ArticlePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12$\n" +
 	"\rallowComments\x18\x03 \x01(\bR\rallowComments\x12\x14\n" +
@@ -9443,9 +9485,11 @@ const file_shared_content_v1_auto_portal_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\x11\n" +
+	"updateTime\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\x02R\x0fvisibilityScope\x88\x01\x01B\x11\n" +
 	"\x0f_draftVersionIDB\x15\n" +
-	"\x13_publishedVersionID\"[\n" +
+	"\x13_publishedVersionIDB\x12\n" +
+	"\x10_visibilityScope\"[\n" +
 	"\x17ArticlePortalMultiReply\x12@\n" +
 	"\x04data\x18\x01 \x03(\v2,.api.shared.content.ArticlePortalDetailReplyR\x04data\"\xc0\x01\n" +
 	"\x16ArticlePortalListReply\x12@\n" +

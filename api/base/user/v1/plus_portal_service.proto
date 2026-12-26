@@ -18,8 +18,13 @@ import "base/user/v1/plus_message.proto";
 import "base/user/v1/auto_message.proto";
 
 service BaseUserPortalPlus {
+  // [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+  rpc GetThirdAuthURL(GetThirdAuthURLRequest) returns (GetThirdAuthURLReply) {
+    option (google.api.http) = { post: "/api/base/user/portal/oauth/third/authorize" body: "*" };
+  }
+
   // 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
-  rpc QueryThirdOAuthAccountWithoutMask(AccountLookupRequest) returns (ThirdOAuthAccountMultiReply) {}
+  rpc QueryThirdAccountWithoutMask(AccountLookupRequest) returns (ThirdAccountMultiReply) {}
   // 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
   rpc QueryOneUser(UserLookupRequest) returns (UserDetailReply) {}
   // 内部租户选择器凭用户令牌取应用的供应商范围。

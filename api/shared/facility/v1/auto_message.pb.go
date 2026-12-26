@@ -5554,18 +5554,18 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiBuildingRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x8c\x05\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc8\x05\n" +
 	"\x12AddBuildingRequest\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12 \n" +
-	"\x04kind\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\x04kind\x88\x01\x01\x12_\n" +
-	"\bnameI18n\x18\x15 \x03(\v25.api.shared.facility.AddBuildingRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12\x19\n" +
+	"\x04kind\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\x04kind\x88\x01\x01\x12y\n" +
+	"\bnameI18n\x18\x15 \x03(\v25.api.shared.facility.AddBuildingRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\bnameI18n\x12\x19\n" +
 	"\aenabled\x18\xd5\x01 \x01(\bR\aenabled\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12U\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.facility.AddBuildingRequest.ExtraI18nEntryR\textraI18n\x1a;\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12w\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.facility.AddBuildingRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -5579,19 +5579,19 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\b_summary\"b\n" +
 	"\x17BatchAddBuildingRequest\x12G\n" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.facility.AddBuildingRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xc3\x06\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xff\x06\n" +
 	"\x13EditBuildingRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04name\x88\x01\x01\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12 \n" +
-	"\x04kind\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\x04kind\x88\x01\x01\x12`\n" +
-	"\bnameI18n\x18\x15 \x03(\v26.api.shared.facility.EditBuildingRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12A\n" +
+	"\x04kind\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\x04kind\x88\x01\x01\x12z\n" +
+	"\bnameI18n\x18\x15 \x03(\v26.api.shared.facility.EditBuildingRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1e\n" +
 	"\aenabled\x18\xd5\x01 \x01(\bH\x03R\aenabled\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12V\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v27.api.shared.facility.EditBuildingRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12x\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v27.api.shared.facility.EditBuildingRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -5609,13 +5609,13 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\b_summary\"d\n" +
 	"\x18BatchEditBuildingRequest\x12H\n" +
 	"\x04data\x18\x01 \x03(\v2(.api.shared.facility.EditBuildingRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xd4\x10\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xbc\x11\n" +
 	"\x13ListBuildingRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04kind\x18\x04 \x01(\tH\x03R\x04kind\x88\x01\x01\x12R\n" +
-	"\bnameI18n\x18\x15 \x03(\v26.api.shared.facility.ListBuildingRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\x04kind\x18\x04 \x01(\tH\x03R\x04kind\x88\x01\x01\x12t\n" +
+	"\bnameI18n\x18\x15 \x03(\v26.api.shared.facility.ListBuildingRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -5630,9 +5630,9 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\vR\bnameLike\x88\x01\x01\x12_\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v2:.api.shared.facility.ListBuildingRequest.NameI18nLikeEntryR\fnameI18nLike\x12h\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2=.api.shared.facility.ListBuildingRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\vR\bnameLike\x88\x01\x01\x12\x81\x01\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2:.api.shared.facility.ListBuildingRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x8a\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2=.api.shared.facility.ListBuildingRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -6045,7 +6045,7 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOneRoomRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x10MultiRoomRequest\x12\x1d\n" +
-	"\x03ids\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ids\"\x80\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ids\"\xa2\x05\n" +
 	"\x0eAddRoomRequest\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12-\n" +
@@ -6062,8 +6062,8 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\aenabled\x18\xd5\x01 \x01(\bR\aenabled\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12Q\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v22.api.shared.facility.AddRoomRequest.ExtraI18nEntryR\textraI18n\x1aU\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12s\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v22.api.shared.facility.AddRoomRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01B\b\n" +
@@ -6074,7 +6074,7 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_summary\"[\n" +
 	"\x13BatchAddRoomRequest\x12D\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.shared.facility.AddRoomRequestB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04data\"\xf3\x06\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.facility.AddRoomRequestB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04data\"\x95\a\n" +
 	"\x0fEditRoomRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04name\x88\x01\x01\x12-\n" +
@@ -6089,8 +6089,8 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\aenabled\x18\xd5\x01 \x01(\bH\x06R\aenabled\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12R\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v23.api.shared.facility.EditRoomRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12t\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v23.api.shared.facility.EditRoomRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12\x1e\n" +
 	"\n" +
 	"clearFloor\x18\x1e \x01(\bR\n" +

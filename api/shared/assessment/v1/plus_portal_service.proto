@@ -1,0 +1,120 @@
+syntax = "proto3";
+package api.shared.assessment;
+
+import "google/api/annotations.proto";
+import "shared/assessment/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/assessment/v1;assessment";
+option java_multiple_files = true;
+option java_package = "api.shared.assessment";
+service SharedAssessmentPortalPlus {
+  // [免权限] 查询本站可参加的测评
+  rpc AccessibleListAssignment(AssignmentFilter) returns (AssignmentPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/assignment/accessible/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本站测评安排
+  rpc AccessibleDetailAssignment(AssignmentKey) returns (AssignmentView) {
+    option (google.api.http) = {get: "/api/shared/assessment/portal/assignment/accessible/detail"};
+  }
+  // [免权限] 开始或恢复本人作答
+  rpc StartMyAttempt(StartMyAttemptRequest) returns (AttemptView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/attempt/my/start"
+      body: "*"
+    };
+  }
+  // [免权限] 读取本人的作答题面和进度
+  rpc GetMyAttempt(AttemptKey) returns (AttemptView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/attempt/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 批量保存本人答案
+  rpc SaveMyAnswers(SaveMyAnswersRequest) returns (SaveAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/attempt/my/save"
+      body: "*"
+    };
+  }
+  // [免权限] 提交本人答卷
+  rpc SubmitMyAttempt(SubmitMyAttemptRequest) returns (SubmissionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/attempt/my/submit"
+      body: "*"
+    };
+  }
+  // [免权限] 查询本人历次作答
+  rpc ListMyAttempts(AttemptFilter) returns (AttemptPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/attempt/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人交卷回执
+  rpc GetMyReceipt(AttemptKey) returns (SubmissionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/attempt/my/receipt"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人已公布结果
+  rpc GetMyResult(AttemptKey) returns (ReleasedView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/result/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 申请复核本人成绩
+  rpc RequestMyReview(RequestMyReviewRequest) returns (AppealView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/appeal/my/create"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人申诉进度
+  rpc GetMyAppeal(AppealKey) returns (AppealView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/appeal/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人错题本
+  rpc ListMyMistakes(MistakeFilter) returns (MistakePage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/mistake/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人错题证据
+  rpc GetMyMistake(MistakeKey) returns (MistakeView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/mistake/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 设置本人错题隐藏偏好
+  rpc SetMyMistakeHidden(MistakeHiddenInput) returns (Ack) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/mistake/my/hidden"
+      body: "*"
+    };
+  }
+  // [免权限] 通过错题证据开始独立订正
+  rpc StartMyPractice(StartMyPracticeRequest) returns (AttemptView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/mistake/my/practice"
+      body: "*"
+    };
+  }
+  // [免权限] 获取本人作答题位的短时媒体凭证
+  rpc SignMyMedia(MediaRequest) returns (MediaTicket) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/portal/media/my/sign"
+      body: "*"
+    };
+  }
+}

@@ -23,7 +23,7 @@ const OperationBaseImPortalHealth = "/api.base.im.BaseImPortal/Health"
 const OperationBaseImPortalMultiIMUser = "/api.base.im.BaseImPortal/MultiIMUser"
 
 type BaseImPortalHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// MultiIMUser 批量获取IM用户详情
 	MultiIMUser(context.Context, *MultiIMUserPortalRequest) (*IMUserPortalMultiReply, error)
@@ -74,7 +74,7 @@ func _BaseImPortal_MultiIMUser0_HTTP_Handler(srv BaseImPortalHTTPServer) func(ct
 }
 
 type BaseImPortalHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiIMUser 批量获取IM用户详情
 	MultiIMUser(ctx context.Context, req *MultiIMUserPortalRequest, opts ...http.CallOption) (rsp *IMUserPortalMultiReply, err error)
@@ -88,7 +88,7 @@ func NewBaseImPortalHTTPClient(client *http.Client) BaseImPortalHTTPClient {
 	return &BaseImPortalHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseImPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/im/portal/health"

@@ -29,6 +29,8 @@ message CommentDetailReply {
   string status = 9;
   // 乐观锁版本
   int64 version = 10;
+  // 作者所属租户
+  string creatorTenantID = 23;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -88,6 +90,8 @@ message IdempotencyRecordDetailReply {
   optional int64 leaseUntil = 11;
   // 终态保留截止时间
   int64 expireTime = 12;
+  // 作者所属租户
+  string creatorTenantID = 23;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -251,6 +255,8 @@ message ThreadDetailReply {
   optional int64 lastActiveTime = 7;
   // 聚合乐观锁版本
   int64 version = 8;
+  // 成员评论策略
+  string memberPolicy = 23;
   // 创建时间
   int64 createTime = 201;
   // 更新时间

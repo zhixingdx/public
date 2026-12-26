@@ -11,6 +11,7 @@ package task
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -26,75 +27,1993 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type TaskDetailReply struct {
+type AssignmentDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 归属渠道
-	Realm string `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
-	// 分配员工
-	CreatorID string `protobuf:"bytes,3,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
-	// 根任务
-	RootID string `protobuf:"bytes,4,opt,name=rootID,proto3" json:"rootID,omitempty"`
-	// 父任务
-	ParentID *string `protobuf:"bytes,5,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
-	// 派发命令
-	DispatchID string `protobuf:"bytes,6,opt,name=dispatchID,proto3" json:"dispatchID,omitempty"`
-	// 命令内稳定节点标识
-	DispatchSlot string `protobuf:"bytes,7,opt,name=dispatchSlot,proto3" json:"dispatchSlot,omitempty"`
-	// 派发请求摘要
-	CommandHash string `protobuf:"bytes,8,opt,name=commandHash,proto3" json:"commandHash,omitempty"`
-	// 当前处理人员
-	HandlerIDs []string `protobuf:"bytes,9,rep,name=handlerIDs,proto3" json:"handlerIDs,omitempty"`
-	// 处理人完成规则
-	HandlerCompleteRule string `protobuf:"bytes,10,opt,name=handlerCompleteRule,proto3" json:"handlerCompleteRule,omitempty"`
-	// 子节点完成规则
-	ChildCompleteRule string `protobuf:"bytes,11,opt,name=childCompleteRule,proto3" json:"childCompleteRule,omitempty"`
-	// 当前状态
-	Status string `protobuf:"bytes,12,opt,name=status,proto3" json:"status,omitempty"`
-	// 处理轮次
-	Round int64 `protobuf:"varint,13,opt,name=round,proto3" json:"round,omitempty"`
-	// 节点排序
-	Sort int32 `protobuf:"varint,14,opt,name=sort,proto3" json:"sort,omitempty"`
-	// 模板名称
-	Template *string `protobuf:"bytes,15,opt,name=template,proto3,oneof" json:"template,omitempty"`
-	// 生效时间秒
-	StartTime int64 `protobuf:"varint,16,opt,name=startTime,proto3" json:"startTime,omitempty"`
-	// 截止时间秒
-	EndTime int64 `protobuf:"varint,17,opt,name=endTime,proto3" json:"endTime,omitempty"`
-	// 完成时间秒
-	CompletedTime int64 `protobuf:"varint,18,opt,name=completedTime,proto3" json:"completedTime,omitempty"`
-	// 修改序号
-	Revision int64 `protobuf:"varint,19,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 同一删除事务的恢复组
-	ArchiveBatch *string `protobuf:"bytes,20,opt,name=archiveBatch,proto3,oneof" json:"archiveBatch,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 备注
-	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	// 扩展信息
-	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
-	// 简介
-	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 账号所属租户
+	RecipientTenantID string `protobuf:"bytes,254,opt,name=recipientTenantID,proto3" json:"recipientTenantID,omitempty"`
+	// 账号类型
+	RecipientType string `protobuf:"bytes,255,opt,name=recipientType,proto3" json:"recipientType,omitempty"`
+	// 账号 ID
+	RecipientID   string `protobuf:"bytes,256,opt,name=recipientID,proto3" json:"recipientID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignmentDetailReply) Reset() {
+	*x = AssignmentDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentDetailReply) ProtoMessage() {}
+
+func (x *AssignmentDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentDetailReply.ProtoReflect.Descriptor instead.
+func (*AssignmentDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *AssignmentDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AssignmentDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *AssignmentDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AssignmentDetailReply) GetRecipientTenantID() string {
+	if x != nil {
+		return x.RecipientTenantID
+	}
+	return ""
+}
+
+func (x *AssignmentDetailReply) GetRecipientType() string {
+	if x != nil {
+		return x.RecipientType
+	}
+	return ""
+}
+
+func (x *AssignmentDetailReply) GetRecipientID() string {
+	if x != nil {
+		return x.RecipientID
+	}
+	return ""
+}
+
+type AssignmentMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*AssignmentDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignmentMultiReply) Reset() {
+	*x = AssignmentMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentMultiReply) ProtoMessage() {}
+
+func (x *AssignmentMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentMultiReply.ProtoReflect.Descriptor instead.
+func (*AssignmentMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *AssignmentMultiReply) GetData() []*AssignmentDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AssignmentListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*AssignmentDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignmentListReply) Reset() {
+	*x = AssignmentListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentListReply) ProtoMessage() {}
+
+func (x *AssignmentListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentListReply.ProtoReflect.Descriptor instead.
+func (*AssignmentListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AssignmentListReply) GetData() []*AssignmentDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssignmentListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssignmentListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssignmentListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AssignmentListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneAssignmentRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneAssignmentRequest) Reset() {
+	*x = OneAssignmentRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneAssignmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneAssignmentRequest) ProtoMessage() {}
+
+func (x *OneAssignmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneAssignmentRequest.ProtoReflect.Descriptor instead.
+func (*OneAssignmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *OneAssignmentRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiAssignmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiAssignmentRequest) Reset() {
+	*x = MultiAssignmentRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiAssignmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiAssignmentRequest) ProtoMessage() {}
+
+func (x *MultiAssignmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiAssignmentRequest.ProtoReflect.Descriptor instead.
+func (*MultiAssignmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *MultiAssignmentRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type BatchDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchDetailReply) Reset() {
+	*x = BatchDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchDetailReply) ProtoMessage() {}
+
+func (x *BatchDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchDetailReply.ProtoReflect.Descriptor instead.
+func (*BatchDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *BatchDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BatchDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *BatchDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type BatchMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*BatchDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchMultiReply) Reset() {
+	*x = BatchMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchMultiReply) ProtoMessage() {}
+
+func (x *BatchMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchMultiReply.ProtoReflect.Descriptor instead.
+func (*BatchMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *BatchMultiReply) GetData() []*BatchDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type BatchListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*BatchDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchListReply) Reset() {
+	*x = BatchListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchListReply) ProtoMessage() {}
+
+func (x *BatchListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchListReply.ProtoReflect.Descriptor instead.
+func (*BatchListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *BatchListReply) GetData() []*BatchDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BatchListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *BatchListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *BatchListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *BatchListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneBatchRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneBatchRequest) Reset() {
+	*x = OneBatchRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneBatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneBatchRequest) ProtoMessage() {}
+
+func (x *OneBatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneBatchRequest.ProtoReflect.Descriptor instead.
+func (*OneBatchRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *OneBatchRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiBatchRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiBatchRequest) Reset() {
+	*x = MultiBatchRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiBatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiBatchRequest) ProtoMessage() {}
+
+func (x *MultiBatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiBatchRequest.ProtoReflect.Descriptor instead.
+func (*MultiBatchRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *MultiBatchRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type CommandReceiptDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandReceiptDetailReply) Reset() {
+	*x = CommandReceiptDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandReceiptDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandReceiptDetailReply) ProtoMessage() {}
+
+func (x *CommandReceiptDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandReceiptDetailReply.ProtoReflect.Descriptor instead.
+func (*CommandReceiptDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CommandReceiptDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CommandReceiptDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *CommandReceiptDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type CommandReceiptMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*CommandReceiptDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandReceiptMultiReply) Reset() {
+	*x = CommandReceiptMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandReceiptMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandReceiptMultiReply) ProtoMessage() {}
+
+func (x *CommandReceiptMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandReceiptMultiReply.ProtoReflect.Descriptor instead.
+func (*CommandReceiptMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *CommandReceiptMultiReply) GetData() []*CommandReceiptDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type CommandReceiptListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*CommandReceiptDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandReceiptListReply) Reset() {
+	*x = CommandReceiptListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandReceiptListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandReceiptListReply) ProtoMessage() {}
+
+func (x *CommandReceiptListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandReceiptListReply.ProtoReflect.Descriptor instead.
+func (*CommandReceiptListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CommandReceiptListReply) GetData() []*CommandReceiptDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CommandReceiptListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *CommandReceiptListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *CommandReceiptListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *CommandReceiptListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneCommandReceiptRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneCommandReceiptRequest) Reset() {
+	*x = OneCommandReceiptRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneCommandReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneCommandReceiptRequest) ProtoMessage() {}
+
+func (x *OneCommandReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneCommandReceiptRequest.ProtoReflect.Descriptor instead.
+func (*OneCommandReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *OneCommandReceiptRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiCommandReceiptRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiCommandReceiptRequest) Reset() {
+	*x = MultiCommandReceiptRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiCommandReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiCommandReceiptRequest) ProtoMessage() {}
+
+func (x *MultiCommandReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiCommandReceiptRequest.ProtoReflect.Descriptor instead.
+func (*MultiCommandReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *MultiCommandReceiptRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type EventDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventDetailReply) Reset() {
+	*x = EventDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventDetailReply) ProtoMessage() {}
+
+func (x *EventDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventDetailReply.ProtoReflect.Descriptor instead.
+func (*EventDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *EventDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EventDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *EventDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type EventMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EventDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventMultiReply) Reset() {
+	*x = EventMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventMultiReply) ProtoMessage() {}
+
+func (x *EventMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventMultiReply.ProtoReflect.Descriptor instead.
+func (*EventMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *EventMultiReply) GetData() []*EventDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EventListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*EventDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventListReply) Reset() {
+	*x = EventListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventListReply) ProtoMessage() {}
+
+func (x *EventListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventListReply.ProtoReflect.Descriptor instead.
+func (*EventListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *EventListReply) GetData() []*EventDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *EventListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *EventListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *EventListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *EventListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneEventRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneEventRequest) Reset() {
+	*x = OneEventRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneEventRequest) ProtoMessage() {}
+
+func (x *OneEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneEventRequest.ProtoReflect.Descriptor instead.
+func (*OneEventRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *OneEventRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiEventRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiEventRequest) Reset() {
+	*x = MultiEventRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiEventRequest) ProtoMessage() {}
+
+func (x *MultiEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiEventRequest.ProtoReflect.Descriptor instead.
+func (*MultiEventRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *MultiEventRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type FlowRunDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowRunDetailReply) Reset() {
+	*x = FlowRunDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowRunDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowRunDetailReply) ProtoMessage() {}
+
+func (x *FlowRunDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowRunDetailReply.ProtoReflect.Descriptor instead.
+func (*FlowRunDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *FlowRunDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FlowRunDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *FlowRunDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type FlowRunMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*FlowRunDetailReply  `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowRunMultiReply) Reset() {
+	*x = FlowRunMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowRunMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowRunMultiReply) ProtoMessage() {}
+
+func (x *FlowRunMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowRunMultiReply.ProtoReflect.Descriptor instead.
+func (*FlowRunMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *FlowRunMultiReply) GetData() []*FlowRunDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type FlowRunListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*FlowRunDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowRunListReply) Reset() {
+	*x = FlowRunListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowRunListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowRunListReply) ProtoMessage() {}
+
+func (x *FlowRunListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowRunListReply.ProtoReflect.Descriptor instead.
+func (*FlowRunListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *FlowRunListReply) GetData() []*FlowRunDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *FlowRunListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *FlowRunListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *FlowRunListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *FlowRunListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneFlowRunRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneFlowRunRequest) Reset() {
+	*x = OneFlowRunRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneFlowRunRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneFlowRunRequest) ProtoMessage() {}
+
+func (x *OneFlowRunRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneFlowRunRequest.ProtoReflect.Descriptor instead.
+func (*OneFlowRunRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *OneFlowRunRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiFlowRunRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiFlowRunRequest) Reset() {
+	*x = MultiFlowRunRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiFlowRunRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiFlowRunRequest) ProtoMessage() {}
+
+func (x *MultiFlowRunRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiFlowRunRequest.ProtoReflect.Descriptor instead.
+func (*MultiFlowRunRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *MultiFlowRunRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type OutboxDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OutboxDetailReply) Reset() {
+	*x = OutboxDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OutboxDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OutboxDetailReply) ProtoMessage() {}
+
+func (x *OutboxDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OutboxDetailReply.ProtoReflect.Descriptor instead.
+func (*OutboxDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *OutboxDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *OutboxDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *OutboxDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type OutboxMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*OutboxDetailReply   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OutboxMultiReply) Reset() {
+	*x = OutboxMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OutboxMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OutboxMultiReply) ProtoMessage() {}
+
+func (x *OutboxMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OutboxMultiReply.ProtoReflect.Descriptor instead.
+func (*OutboxMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *OutboxMultiReply) GetData() []*OutboxDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type OutboxListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*OutboxDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OutboxListReply) Reset() {
+	*x = OutboxListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OutboxListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OutboxListReply) ProtoMessage() {}
+
+func (x *OutboxListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OutboxListReply.ProtoReflect.Descriptor instead.
+func (*OutboxListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *OutboxListReply) GetData() []*OutboxDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *OutboxListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *OutboxListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *OutboxListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *OutboxListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneOutboxRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneOutboxRequest) Reset() {
+	*x = OneOutboxRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneOutboxRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneOutboxRequest) ProtoMessage() {}
+
+func (x *OneOutboxRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneOutboxRequest.ProtoReflect.Descriptor instead.
+func (*OneOutboxRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *OneOutboxRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiOutboxRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiOutboxRequest) Reset() {
+	*x = MultiOutboxRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiOutboxRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiOutboxRequest) ProtoMessage() {}
+
+func (x *MultiOutboxRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiOutboxRequest.ProtoReflect.Descriptor instead.
+func (*MultiOutboxRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *MultiOutboxRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type SubmissionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmissionDetailReply) Reset() {
+	*x = SubmissionDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmissionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmissionDetailReply) ProtoMessage() {}
+
+func (x *SubmissionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmissionDetailReply.ProtoReflect.Descriptor instead.
+func (*SubmissionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SubmissionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SubmissionDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *SubmissionDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type SubmissionMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*SubmissionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmissionMultiReply) Reset() {
+	*x = SubmissionMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmissionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmissionMultiReply) ProtoMessage() {}
+
+func (x *SubmissionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmissionMultiReply.ProtoReflect.Descriptor instead.
+func (*SubmissionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *SubmissionMultiReply) GetData() []*SubmissionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type SubmissionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*SubmissionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmissionListReply) Reset() {
+	*x = SubmissionListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmissionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmissionListReply) ProtoMessage() {}
+
+func (x *SubmissionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmissionListReply.ProtoReflect.Descriptor instead.
+func (*SubmissionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *SubmissionListReply) GetData() []*SubmissionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SubmissionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SubmissionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *SubmissionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *SubmissionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneSubmissionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneSubmissionRequest) Reset() {
+	*x = OneSubmissionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneSubmissionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneSubmissionRequest) ProtoMessage() {}
+
+func (x *OneSubmissionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneSubmissionRequest.ProtoReflect.Descriptor instead.
+func (*OneSubmissionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *OneSubmissionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiSubmissionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiSubmissionRequest) Reset() {
+	*x = MultiSubmissionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiSubmissionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiSubmissionRequest) ProtoMessage() {}
+
+func (x *MultiSubmissionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiSubmissionRequest.ProtoReflect.Descriptor instead.
+func (*MultiSubmissionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *MultiSubmissionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type TaskDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
 	// 服务
-	Service *string `protobuf:"bytes,227,opt,name=service,proto3,oneof" json:"service,omitempty"`
+	Service string `protobuf:"bytes,227,opt,name=service,proto3" json:"service,omitempty"`
 	// 操作
-	Action *string `protobuf:"bytes,228,opt,name=action,proto3,oneof" json:"action,omitempty"`
+	Action string `protobuf:"bytes,228,opt,name=action,proto3" json:"action,omitempty"`
 	// 业务 ID
-	BizID *string `protobuf:"bytes,229,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
-	// 国际化标题
-	TitleI18N     map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	BizID         *string `protobuf:"bytes,229,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TaskDetailReply) Reset() {
 	*x = TaskDetailReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[0]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -106,7 +2025,7 @@ func (x *TaskDetailReply) String() string {
 func (*TaskDetailReply) ProtoMessage() {}
 
 func (x *TaskDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[0]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -119,145 +2038,12 @@ func (x *TaskDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskDetailReply.ProtoReflect.Descriptor instead.
 func (*TaskDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{0}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *TaskDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetRealm() string {
-	if x != nil {
-		return x.Realm
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetCreatorID() string {
-	if x != nil {
-		return x.CreatorID
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetRootID() string {
-	if x != nil {
-		return x.RootID
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetParentID() string {
-	if x != nil && x.ParentID != nil {
-		return *x.ParentID
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetDispatchID() string {
-	if x != nil {
-		return x.DispatchID
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetDispatchSlot() string {
-	if x != nil {
-		return x.DispatchSlot
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetCommandHash() string {
-	if x != nil {
-		return x.CommandHash
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetHandlerIDs() []string {
-	if x != nil {
-		return x.HandlerIDs
-	}
-	return nil
-}
-
-func (x *TaskDetailReply) GetHandlerCompleteRule() string {
-	if x != nil {
-		return x.HandlerCompleteRule
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetChildCompleteRule() string {
-	if x != nil {
-		return x.ChildCompleteRule
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetRound() int64 {
-	if x != nil {
-		return x.Round
-	}
-	return 0
-}
-
-func (x *TaskDetailReply) GetSort() int32 {
-	if x != nil {
-		return x.Sort
-	}
-	return 0
-}
-
-func (x *TaskDetailReply) GetTemplate() string {
-	if x != nil && x.Template != nil {
-		return *x.Template
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetStartTime() int64 {
-	if x != nil {
-		return x.StartTime
-	}
-	return 0
-}
-
-func (x *TaskDetailReply) GetEndTime() int64 {
-	if x != nil {
-		return x.EndTime
-	}
-	return 0
-}
-
-func (x *TaskDetailReply) GetCompletedTime() int64 {
-	if x != nil {
-		return x.CompletedTime
-	}
-	return 0
-}
-
-func (x *TaskDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *TaskDetailReply) GetArchiveBatch() string {
-	if x != nil && x.ArchiveBatch != nil {
-		return *x.ArchiveBatch
 	}
 	return ""
 }
@@ -276,44 +2062,16 @@ func (x *TaskDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *TaskDetailReply) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetExtra() *structpb.Struct {
-	if x != nil {
-		return x.Extra
-	}
-	return nil
-}
-
-func (x *TaskDetailReply) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *TaskDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
 func (x *TaskDetailReply) GetService() string {
-	if x != nil && x.Service != nil {
-		return *x.Service
+	if x != nil {
+		return x.Service
 	}
 	return ""
 }
 
 func (x *TaskDetailReply) GetAction() string {
-	if x != nil && x.Action != nil {
-		return *x.Action
+	if x != nil {
+		return x.Action
 	}
 	return ""
 }
@@ -325,13 +2083,6 @@ func (x *TaskDetailReply) GetBizID() string {
 	return ""
 }
 
-func (x *TaskDetailReply) GetTitleI18N() map[string]string {
-	if x != nil {
-		return x.TitleI18N
-	}
-	return nil
-}
-
 type TaskMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*TaskDetailReply     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -341,7 +2092,7 @@ type TaskMultiReply struct {
 
 func (x *TaskMultiReply) Reset() {
 	*x = TaskMultiReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[1]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -353,7 +2104,7 @@ func (x *TaskMultiReply) String() string {
 func (*TaskMultiReply) ProtoMessage() {}
 
 func (x *TaskMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[1]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -366,7 +2117,7 @@ func (x *TaskMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskMultiReply.ProtoReflect.Descriptor instead.
 func (*TaskMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{1}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *TaskMultiReply) GetData() []*TaskDetailReply {
@@ -394,7 +2145,7 @@ type TaskListReply struct {
 
 func (x *TaskListReply) Reset() {
 	*x = TaskListReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[2]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -406,7 +2157,7 @@ func (x *TaskListReply) String() string {
 func (*TaskListReply) ProtoMessage() {}
 
 func (x *TaskListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[2]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -419,7 +2170,7 @@ func (x *TaskListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskListReply.ProtoReflect.Descriptor instead.
 func (*TaskListReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TaskListReply) GetData() []*TaskDetailReply {
@@ -467,7 +2218,7 @@ type OneTaskRequest struct {
 
 func (x *OneTaskRequest) Reset() {
 	*x = OneTaskRequest{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[3]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -479,7 +2230,7 @@ func (x *OneTaskRequest) String() string {
 func (*OneTaskRequest) ProtoMessage() {}
 
 func (x *OneTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[3]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -492,7 +2243,7 @@ func (x *OneTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTaskRequest.ProtoReflect.Descriptor instead.
 func (*OneTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OneTaskRequest) GetId() string {
@@ -511,7 +2262,7 @@ type MultiTaskRequest struct {
 
 func (x *MultiTaskRequest) Reset() {
 	*x = MultiTaskRequest{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[4]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -523,7 +2274,7 @@ func (x *MultiTaskRequest) String() string {
 func (*MultiTaskRequest) ProtoMessage() {}
 
 func (x *MultiTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[4]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -536,368 +2287,10 @@ func (x *MultiTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTaskRequest.ProtoReflect.Descriptor instead.
 func (*MultiTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiTaskRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type TaskOperateDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 归属渠道
-	Realm string `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
-	// 对应任务
-	TaskID string `protobuf:"bytes,3,opt,name=taskID,proto3" json:"taskID,omitempty"`
-	// 操作轮次
-	Round int64 `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
-	// 操作员工所在单位
-	ActorTenantID string `protobuf:"bytes,5,opt,name=actorTenantID,proto3" json:"actorTenantID,omitempty"`
-	// 真实操作人
-	ActorID string `protobuf:"bytes,6,opt,name=actorID,proto3" json:"actorID,omitempty"`
-	// 发起动作的服务
-	Source string `protobuf:"bytes,7,opt,name=source,proto3" json:"source,omitempty"`
-	// 操作类型
-	Operation string `protobuf:"bytes,8,opt,name=operation,proto3" json:"operation,omitempty"`
-	// 命令标识
-	RequestID string `protobuf:"bytes,9,opt,name=requestID,proto3" json:"requestID,omitempty"`
-	// 用于识别相同命令的不同内容
-	RequestHash *string `protobuf:"bytes,10,opt,name=requestHash,proto3,oneof" json:"requestHash,omitempty"`
-	// 创建时间
-	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskOperateDetailReply) Reset() {
-	*x = TaskOperateDetailReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskOperateDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskOperateDetailReply) ProtoMessage() {}
-
-func (x *TaskOperateDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskOperateDetailReply.ProtoReflect.Descriptor instead.
-func (*TaskOperateDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *TaskOperateDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetRealm() string {
-	if x != nil {
-		return x.Realm
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetTaskID() string {
-	if x != nil {
-		return x.TaskID
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetRound() int64 {
-	if x != nil {
-		return x.Round
-	}
-	return 0
-}
-
-func (x *TaskOperateDetailReply) GetActorTenantID() string {
-	if x != nil {
-		return x.ActorTenantID
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetActorID() string {
-	if x != nil {
-		return x.ActorID
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetSource() string {
-	if x != nil {
-		return x.Source
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetOperation() string {
-	if x != nil {
-		return x.Operation
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetRequestID() string {
-	if x != nil {
-		return x.RequestID
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetRequestHash() string {
-	if x != nil && x.RequestHash != nil {
-		return *x.RequestHash
-	}
-	return ""
-}
-
-func (x *TaskOperateDetailReply) GetCreateTime() int64 {
-	if x != nil {
-		return x.CreateTime
-	}
-	return 0
-}
-
-func (x *TaskOperateDetailReply) GetUpdateTime() int64 {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return 0
-}
-
-type TaskOperateMultiReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Data          []*TaskOperateDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskOperateMultiReply) Reset() {
-	*x = TaskOperateMultiReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskOperateMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskOperateMultiReply) ProtoMessage() {}
-
-func (x *TaskOperateMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskOperateMultiReply.ProtoReflect.Descriptor instead.
-func (*TaskOperateMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *TaskOperateMultiReply) GetData() []*TaskOperateDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type TaskOperateListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*TaskOperateDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskOperateListReply) Reset() {
-	*x = TaskOperateListReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskOperateListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskOperateListReply) ProtoMessage() {}
-
-func (x *TaskOperateListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskOperateListReply.ProtoReflect.Descriptor instead.
-func (*TaskOperateListReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *TaskOperateListReply) GetData() []*TaskOperateDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *TaskOperateListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *TaskOperateListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *TaskOperateListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *TaskOperateListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneTaskOperateRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneTaskOperateRequest) Reset() {
-	*x = OneTaskOperateRequest{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneTaskOperateRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneTaskOperateRequest) ProtoMessage() {}
-
-func (x *OneTaskOperateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneTaskOperateRequest.ProtoReflect.Descriptor instead.
-func (*OneTaskOperateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *OneTaskOperateRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiTaskOperateRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiTaskOperateRequest) Reset() {
-	*x = MultiTaskOperateRequest{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiTaskOperateRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiTaskOperateRequest) ProtoMessage() {}
-
-func (x *MultiTaskOperateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiTaskOperateRequest.ProtoReflect.Descriptor instead.
-func (*MultiTaskOperateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *MultiTaskOperateRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -908,31 +2301,37 @@ type TemplateDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 归属渠道
-	Realm string `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
-	// 模板编码
+	// 租户内模板编码
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	// 默认处理人完成规则
-	HandlerCompleteRule string `protobuf:"bytes,4,opt,name=handlerCompleteRule,proto3" json:"handlerCompleteRule,omitempty"`
-	// 默认子节点完成规则
-	ChildCompleteRule string `protobuf:"bytes,5,opt,name=childCompleteRule,proto3" json:"childCompleteRule,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 简介
-	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	// 标题
-	Title         string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 当前草稿版本
+	DraftVersion *TemplateVersionDetailReply `protobuf:"bytes,20,opt,name=draftVersion,proto3,oneof" json:"draftVersion,omitempty"`
+	// 当前发布版本
+	PublishedVersion *TemplateVersionDetailReply `protobuf:"bytes,21,opt,name=publishedVersion,proto3,oneof" json:"publishedVersion,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *TemplateDetailReply) Reset() {
 	*x = TemplateDetailReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -944,7 +2343,7 @@ func (x *TemplateDetailReply) String() string {
 func (*TemplateDetailReply) ProtoMessage() {}
 
 func (x *TemplateDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -957,19 +2356,12 @@ func (x *TemplateDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemplateDetailReply.ProtoReflect.Descriptor instead.
 func (*TemplateDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *TemplateDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
-	}
-	return ""
-}
-
-func (x *TemplateDetailReply) GetRealm() string {
-	if x != nil {
-		return x.Realm
 	}
 	return ""
 }
@@ -981,16 +2373,16 @@ func (x *TemplateDetailReply) GetName() string {
 	return ""
 }
 
-func (x *TemplateDetailReply) GetHandlerCompleteRule() string {
-	if x != nil {
-		return x.HandlerCompleteRule
+func (x *TemplateDetailReply) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
 	}
 	return ""
 }
 
-func (x *TemplateDetailReply) GetChildCompleteRule() string {
-	if x != nil {
-		return x.ChildCompleteRule
+func (x *TemplateDetailReply) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
 	}
 	return ""
 }
@@ -1016,18 +2408,46 @@ func (x *TemplateDetailReply) GetSwitch() bool {
 	return false
 }
 
-func (x *TemplateDetailReply) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
+func (x *TemplateDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
 	}
 	return ""
 }
 
-func (x *TemplateDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
+func (x *TemplateDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *TemplateDetailReply) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *TemplateDetailReply) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *TemplateDetailReply) GetDraftVersion() *TemplateVersionDetailReply {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return nil
+}
+
+func (x *TemplateDetailReply) GetPublishedVersion() *TemplateVersionDetailReply {
+	if x != nil {
+		return x.PublishedVersion
+	}
+	return nil
 }
 
 type TemplateMultiReply struct {
@@ -1039,7 +2459,7 @@ type TemplateMultiReply struct {
 
 func (x *TemplateMultiReply) Reset() {
 	*x = TemplateMultiReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1051,7 +2471,7 @@ func (x *TemplateMultiReply) String() string {
 func (*TemplateMultiReply) ProtoMessage() {}
 
 func (x *TemplateMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1064,7 +2484,7 @@ func (x *TemplateMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemplateMultiReply.ProtoReflect.Descriptor instead.
 func (*TemplateMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *TemplateMultiReply) GetData() []*TemplateDetailReply {
@@ -1074,10 +2494,207 @@ func (x *TemplateMultiReply) GetData() []*TemplateDetailReply {
 	return nil
 }
 
+type TemplateRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 租户内模板编码
+	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 开关
+	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 当前草稿版本
+	DraftVersion *TemplateVersionRowsItem `protobuf:"bytes,20,opt,name=draftVersion,proto3,oneof" json:"draftVersion,omitempty"`
+	// 当前发布版本
+	PublishedVersion *TemplateVersionRowsItem `protobuf:"bytes,21,opt,name=publishedVersion,proto3,oneof" json:"publishedVersion,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *TemplateRowsItem) Reset() {
+	*x = TemplateRowsItem{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateRowsItem) ProtoMessage() {}
+
+func (x *TemplateRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateRowsItem.ProtoReflect.Descriptor instead.
+func (*TemplateRowsItem) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *TemplateRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TemplateRowsItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *TemplateRowsItem) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *TemplateRowsItem) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *TemplateRowsItem) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *TemplateRowsItem) GetDraftVersion() *TemplateVersionRowsItem {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return nil
+}
+
+func (x *TemplateRowsItem) GetPublishedVersion() *TemplateVersionRowsItem {
+	if x != nil {
+		return x.PublishedVersion
+	}
+	return nil
+}
+
+type TemplateRowsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TemplateRowsItem    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateRowsReply) Reset() {
+	*x = TemplateRowsReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateRowsReply) ProtoMessage() {}
+
+func (x *TemplateRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateRowsReply.ProtoReflect.Descriptor instead.
+func (*TemplateRowsReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *TemplateRowsReply) GetData() []*TemplateRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type TemplateListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*TemplateDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*TemplateRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -1092,7 +2709,7 @@ type TemplateListReply struct {
 
 func (x *TemplateListReply) Reset() {
 	*x = TemplateListReply{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1104,7 +2721,7 @@ func (x *TemplateListReply) String() string {
 func (*TemplateListReply) ProtoMessage() {}
 
 func (x *TemplateListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1117,10 +2734,10 @@ func (x *TemplateListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemplateListReply.ProtoReflect.Descriptor instead.
 func (*TemplateListReply) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
-func (x *TemplateListReply) GetData() []*TemplateDetailReply {
+func (x *TemplateListReply) GetData() []*TemplateRowsItem {
 	if x != nil {
 		return x.Data
 	}
@@ -1165,7 +2782,7 @@ type OneTemplateRequest struct {
 
 func (x *OneTemplateRequest) Reset() {
 	*x = OneTemplateRequest{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1177,7 +2794,7 @@ func (x *OneTemplateRequest) String() string {
 func (*OneTemplateRequest) ProtoMessage() {}
 
 func (x *OneTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1190,7 +2807,7 @@ func (x *OneTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTemplateRequest.ProtoReflect.Descriptor instead.
 func (*OneTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *OneTemplateRequest) GetId() string {
@@ -1209,7 +2826,7 @@ type MultiTemplateRequest struct {
 
 func (x *MultiTemplateRequest) Reset() {
 	*x = MultiTemplateRequest{}
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1221,7 +2838,7 @@ func (x *MultiTemplateRequest) String() string {
 func (*MultiTemplateRequest) ProtoMessage() {}
 
 func (x *MultiTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1234,7 +2851,7 @@ func (x *MultiTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTemplateRequest.ProtoReflect.Descriptor instead.
 func (*MultiTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MultiTemplateRequest) GetIds() []string {
@@ -1244,63 +2861,3352 @@ func (x *MultiTemplateRequest) GetIds() []string {
 	return nil
 }
 
+type QueryTemplateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 租户内模板编码
+	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 租户内模板编码 包含
+	NameIn []string `protobuf:"bytes,561,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
+	// 当前草稿版本 ID 包含
+	DraftVersionIDIn []string `protobuf:"bytes,621,rep,name=draftVersionIDIn,proto3" json:"draftVersionIDIn,omitempty"`
+	// 当前发布版本 ID 包含
+	PublishedVersionIDIn []string `protobuf:"bytes,641,rep,name=publishedVersionIDIn,proto3" json:"publishedVersionIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryTemplateRequest) Reset() {
+	*x = QueryTemplateRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryTemplateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryTemplateRequest) ProtoMessage() {}
+
+func (x *QueryTemplateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryTemplateRequest.ProtoReflect.Descriptor instead.
+func (*QueryTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *QueryTemplateRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *QueryTemplateRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetNameIn() []string {
+	if x != nil {
+		return x.NameIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetDraftVersionIDIn() []string {
+	if x != nil {
+		return x.DraftVersionIDIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetPublishedVersionIDIn() []string {
+	if x != nil {
+		return x.PublishedVersionIDIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryTemplateRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
+func (x *QueryTemplateRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryTemplateRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListTemplateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 租户内模板编码
+	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 租户内模板编码 包含
+	NameIn []string `protobuf:"bytes,561,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
+	// 当前草稿版本 ID 包含
+	DraftVersionIDIn []string `protobuf:"bytes,621,rep,name=draftVersionIDIn,proto3" json:"draftVersionIDIn,omitempty"`
+	// 当前发布版本 ID 包含
+	PublishedVersionIDIn []string `protobuf:"bytes,641,rep,name=publishedVersionIDIn,proto3" json:"publishedVersionIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTemplateRequest) Reset() {
+	*x = ListTemplateRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTemplateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTemplateRequest) ProtoMessage() {}
+
+func (x *ListTemplateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTemplateRequest.ProtoReflect.Descriptor instead.
+func (*ListTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ListTemplateRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *ListTemplateRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetNameIn() []string {
+	if x != nil {
+		return x.NameIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetDraftVersionIDIn() []string {
+	if x != nil {
+		return x.DraftVersionIDIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetPublishedVersionIDIn() []string {
+	if x != nil {
+		return x.PublishedVersionIDIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
+func (x *ListTemplateRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type TemplateDraftInput struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 后续流程版本
+	After string `protobuf:"bytes,11,opt,name=after,proto3" json:"after,omitempty"`
+	// 后续流程编译摘要
+	AfterHash string `protobuf:"bytes,12,opt,name=afterHash,proto3" json:"afterHash,omitempty"`
+	// 任务说明
+	Description string `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	// JSON Schema 正文
+	FormSchema *structpb.Struct `protobuf:"bytes,5,opt,name=formSchema,proto3" json:"formSchema,omitempty"`
+	// 准备流程版本
+	Prepare string `protobuf:"bytes,9,opt,name=prepare,proto3" json:"prepare,omitempty"`
+	// 准备流程编译摘要
+	PrepareHash string `protobuf:"bytes,10,opt,name=prepareHash,proto3" json:"prepareHash,omitempty"`
+	// 默认优先级
+	Priority string `protobuf:"bytes,7,opt,name=priority,proto3" json:"priority,omitempty"`
+	// 流程结果枚举字段
+	ResultField string `protobuf:"bytes,8,opt,name=resultField,proto3" json:"resultField,omitempty"`
+	// [必填] 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 国际化标题
+	TitleI18N     map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateDraftInput) Reset() {
+	*x = TemplateDraftInput{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateDraftInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateDraftInput) ProtoMessage() {}
+
+func (x *TemplateDraftInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateDraftInput.ProtoReflect.Descriptor instead.
+func (*TemplateDraftInput) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *TemplateDraftInput) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetAfterHash() string {
+	if x != nil {
+		return x.AfterHash
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetFormSchema() *structpb.Struct {
+	if x != nil {
+		return x.FormSchema
+	}
+	return nil
+}
+
+func (x *TemplateDraftInput) GetPrepare() string {
+	if x != nil {
+		return x.Prepare
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetPrepareHash() string {
+	if x != nil {
+		return x.PrepareHash
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetResultField() string {
+	if x != nil {
+		return x.ResultField
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *TemplateDraftInput) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+type AddTemplateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 租户内模板编码
+	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	// 开关
+	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 首个草稿完整 payload
+	Draft *TemplateDraftInput `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
+	// 备注
+	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddTemplateRequest) Reset() {
+	*x = AddTemplateRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddTemplateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddTemplateRequest) ProtoMessage() {}
+
+func (x *AddTemplateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddTemplateRequest.ProtoReflect.Descriptor instead.
+func (*AddTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *AddTemplateRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AddTemplateRequest) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *AddTemplateRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *AddTemplateRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *AddTemplateRequest) GetDraft() *TemplateDraftInput {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+func (x *AddTemplateRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+type AddTemplateDraftRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	SourceVersionID *string                `protobuf:"bytes,2,opt,name=sourceVersionID,proto3,oneof" json:"sourceVersionID,omitempty"`
+	Draft           *TemplateDraftInput    `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
+	// 备注
+	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddTemplateDraftRequest) Reset() {
+	*x = AddTemplateDraftRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddTemplateDraftRequest) ProtoMessage() {}
+
+func (x *AddTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*AddTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *AddTemplateDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AddTemplateDraftRequest) GetSourceVersionID() string {
+	if x != nil && x.SourceVersionID != nil {
+		return *x.SourceVersionID
+	}
+	return ""
+}
+
+func (x *AddTemplateDraftRequest) GetDraft() *TemplateDraftInput {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+func (x *AddTemplateDraftRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+type EditTemplateDraftRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
+	Draft               *TemplateDraftInput    `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
+	// 备注
+	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditTemplateDraftRequest) Reset() {
+	*x = EditTemplateDraftRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditTemplateDraftRequest) ProtoMessage() {}
+
+func (x *EditTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*EditTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *EditTemplateDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditTemplateDraftRequest) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+func (x *EditTemplateDraftRequest) GetDraft() *TemplateDraftInput {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+func (x *EditTemplateDraftRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+type PublishTemplateDraftRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *PublishTemplateDraftRequest) Reset() {
+	*x = PublishTemplateDraftRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishTemplateDraftRequest) ProtoMessage() {}
+
+func (x *PublishTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*PublishTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *PublishTemplateDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PublishTemplateDraftRequest) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+type DelTemplateDraftRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *DelTemplateDraftRequest) Reset() {
+	*x = DelTemplateDraftRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DelTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DelTemplateDraftRequest) ProtoMessage() {}
+
+func (x *DelTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DelTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*DelTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *DelTemplateDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DelTemplateDraftRequest) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+type ActivateTemplateVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 目标历史版本 ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 操作开始时观察到的生效版本，防止并发覆盖。
+	ExpectedPublishedVersionID string `protobuf:"bytes,2,opt,name=expectedPublishedVersionID,proto3" json:"expectedPublishedVersionID,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *ActivateTemplateVersionRequest) Reset() {
+	*x = ActivateTemplateVersionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivateTemplateVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivateTemplateVersionRequest) ProtoMessage() {}
+
+func (x *ActivateTemplateVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivateTemplateVersionRequest.ProtoReflect.Descriptor instead.
+func (*ActivateTemplateVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *ActivateTemplateVersionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ActivateTemplateVersionRequest) GetExpectedPublishedVersionID() string {
+	if x != nil {
+		return x.ExpectedPublishedVersionID
+	}
+	return ""
+}
+
+type TemplateVersionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Template ID
+	TemplateID string `protobuf:"bytes,2,opt,name=templateID,proto3" json:"templateID,omitempty"`
+	// JSON Schema 正文
+	FormSchema *structpb.Struct `protobuf:"bytes,5,opt,name=formSchema,proto3" json:"formSchema,omitempty"`
+	// 任务说明
+	Description string `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	// 默认优先级
+	Priority string `protobuf:"bytes,7,opt,name=priority,proto3" json:"priority,omitempty"`
+	// 流程结果枚举字段
+	ResultField string `protobuf:"bytes,8,opt,name=resultField,proto3" json:"resultField,omitempty"`
+	// 准备流程版本
+	Prepare string `protobuf:"bytes,9,opt,name=prepare,proto3" json:"prepare,omitempty"`
+	// 准备流程编译摘要
+	PrepareHash string `protobuf:"bytes,10,opt,name=prepareHash,proto3" json:"prepareHash,omitempty"`
+	// 后续流程版本
+	After string `protobuf:"bytes,11,opt,name=after,proto3" json:"after,omitempty"`
+	// 后续流程编译摘要
+	AfterHash string `protobuf:"bytes,12,opt,name=afterHash,proto3" json:"afterHash,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleI18N     map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateVersionDetailReply) Reset() {
+	*x = TemplateVersionDetailReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateVersionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateVersionDetailReply) ProtoMessage() {}
+
+func (x *TemplateVersionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateVersionDetailReply.ProtoReflect.Descriptor instead.
+func (*TemplateVersionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *TemplateVersionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetTemplateID() string {
+	if x != nil {
+		return x.TemplateID
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetFormSchema() *structpb.Struct {
+	if x != nil {
+		return x.FormSchema
+	}
+	return nil
+}
+
+func (x *TemplateVersionDetailReply) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetResultField() string {
+	if x != nil {
+		return x.ResultField
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetPrepare() string {
+	if x != nil {
+		return x.Prepare
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetPrepareHash() string {
+	if x != nil {
+		return x.PrepareHash
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetAfterHash() string {
+	if x != nil {
+		return x.AfterHash
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TemplateVersionDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *TemplateVersionDetailReply) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TemplateVersionDetailReply) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *TemplateVersionDetailReply) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *TemplateVersionDetailReply) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+type TemplateVersionMultiReply struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	Data          []*TemplateVersionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateVersionMultiReply) Reset() {
+	*x = TemplateVersionMultiReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateVersionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateVersionMultiReply) ProtoMessage() {}
+
+func (x *TemplateVersionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateVersionMultiReply.ProtoReflect.Descriptor instead.
+func (*TemplateVersionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *TemplateVersionMultiReply) GetData() []*TemplateVersionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TemplateVersionRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Template ID
+	TemplateID string `protobuf:"bytes,2,opt,name=templateID,proto3" json:"templateID,omitempty"`
+	// 任务说明
+	Description string `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	// 默认优先级
+	Priority string `protobuf:"bytes,7,opt,name=priority,proto3" json:"priority,omitempty"`
+	// 流程结果枚举字段
+	ResultField string `protobuf:"bytes,8,opt,name=resultField,proto3" json:"resultField,omitempty"`
+	// 准备流程版本
+	Prepare string `protobuf:"bytes,9,opt,name=prepare,proto3" json:"prepare,omitempty"`
+	// 准备流程编译摘要
+	PrepareHash string `protobuf:"bytes,10,opt,name=prepareHash,proto3" json:"prepareHash,omitempty"`
+	// 后续流程版本
+	After string `protobuf:"bytes,11,opt,name=after,proto3" json:"after,omitempty"`
+	// 后续流程编译摘要
+	AfterHash string `protobuf:"bytes,12,opt,name=afterHash,proto3" json:"afterHash,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleI18N     map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateVersionRowsItem) Reset() {
+	*x = TemplateVersionRowsItem{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateVersionRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateVersionRowsItem) ProtoMessage() {}
+
+func (x *TemplateVersionRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateVersionRowsItem.ProtoReflect.Descriptor instead.
+func (*TemplateVersionRowsItem) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *TemplateVersionRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetTemplateID() string {
+	if x != nil {
+		return x.TemplateID
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetResultField() string {
+	if x != nil {
+		return x.ResultField
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetPrepare() string {
+	if x != nil {
+		return x.Prepare
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetPrepareHash() string {
+	if x != nil {
+		return x.PrepareHash
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetAfterHash() string {
+	if x != nil {
+		return x.AfterHash
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TemplateVersionRowsItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *TemplateVersionRowsItem) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TemplateVersionRowsItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *TemplateVersionRowsItem) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *TemplateVersionRowsItem) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+type TemplateVersionRowsReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*TemplateVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateVersionRowsReply) Reset() {
+	*x = TemplateVersionRowsReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateVersionRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateVersionRowsReply) ProtoMessage() {}
+
+func (x *TemplateVersionRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateVersionRowsReply.ProtoReflect.Descriptor instead.
+func (*TemplateVersionRowsReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *TemplateVersionRowsReply) GetData() []*TemplateVersionRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TemplateVersionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*TemplateVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateVersionListReply) Reset() {
+	*x = TemplateVersionListReply{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateVersionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateVersionListReply) ProtoMessage() {}
+
+func (x *TemplateVersionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateVersionListReply.ProtoReflect.Descriptor instead.
+func (*TemplateVersionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *TemplateVersionListReply) GetData() []*TemplateVersionRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TemplateVersionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TemplateVersionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TemplateVersionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TemplateVersionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTemplateVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTemplateVersionRequest) Reset() {
+	*x = OneTemplateVersionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTemplateVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTemplateVersionRequest) ProtoMessage() {}
+
+func (x *OneTemplateVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTemplateVersionRequest.ProtoReflect.Descriptor instead.
+func (*OneTemplateVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *OneTemplateVersionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiTemplateVersionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTemplateVersionRequest) Reset() {
+	*x = MultiTemplateVersionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTemplateVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTemplateVersionRequest) ProtoMessage() {}
+
+func (x *MultiTemplateVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTemplateVersionRequest.ProtoReflect.Descriptor instead.
+func (*MultiTemplateVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *MultiTemplateVersionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type QueryTemplateVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// Template ID
+	TemplateID *string `protobuf:"bytes,2,opt,name=templateID,proto3,oneof" json:"templateID,omitempty"`
+	// 任务说明
+	Description *string `protobuf:"bytes,6,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 默认优先级
+	Priority *string `protobuf:"bytes,7,opt,name=priority,proto3,oneof" json:"priority,omitempty"`
+	// 流程结果枚举字段
+	ResultField *string `protobuf:"bytes,8,opt,name=resultField,proto3,oneof" json:"resultField,omitempty"`
+	// 准备流程版本
+	Prepare *string `protobuf:"bytes,9,opt,name=prepare,proto3,oneof" json:"prepare,omitempty"`
+	// 准备流程编译摘要
+	PrepareHash *string `protobuf:"bytes,10,opt,name=prepareHash,proto3,oneof" json:"prepareHash,omitempty"`
+	// 后续流程版本
+	After *string `protobuf:"bytes,11,opt,name=after,proto3,oneof" json:"after,omitempty"`
+	// 后续流程编译摘要
+	AfterHash *string `protobuf:"bytes,12,opt,name=afterHash,proto3,oneof" json:"afterHash,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 资源内单调递增修订号
+	Revision *int64 `protobuf:"varint,239,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 版本生命周期 取值:draft,published,deprecated
+	Status *string `protobuf:"bytes,240,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash *string `protobuf:"bytes,241,opt,name=contentHash,proto3,oneof" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// Template ID 包含
+	TemplateIDIn []string `protobuf:"bytes,541,rep,name=templateIDIn,proto3" json:"templateIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 资源内单调递增修订号 包含
+	RevisionIn []int64 `protobuf:"varint,5281,rep,packed,name=revisionIn,proto3" json:"revisionIn,omitempty"`
+	// 资源内单调递增修订号 不包含
+	RevisionNotIn []int64 `protobuf:"varint,5282,rep,packed,name=revisionNotIn,proto3" json:"revisionNotIn,omitempty"`
+	// 资源内单调递增修订号 大于
+	RevisionGt *int64 `protobuf:"varint,5283,opt,name=revisionGt,proto3,oneof" json:"revisionGt,omitempty"`
+	// 资源内单调递增修订号 大于等于
+	RevisionGte *int64 `protobuf:"varint,5284,opt,name=revisionGte,proto3,oneof" json:"revisionGte,omitempty"`
+	// 资源内单调递增修订号 小于
+	RevisionLt *int64 `protobuf:"varint,5285,opt,name=revisionLt,proto3,oneof" json:"revisionLt,omitempty"`
+	// 资源内单调递增修订号 小于等于
+	RevisionLte *int64 `protobuf:"varint,5286,opt,name=revisionLte,proto3,oneof" json:"revisionLte,omitempty"`
+	// 版本生命周期 包含 单项取值:draft,published,deprecated
+	StatusIn []string `protobuf:"bytes,5301,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
+	// 版本生命周期 不包含 单项取值:draft,published,deprecated
+	StatusNotIn []string `protobuf:"bytes,5302,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
+	// 完整 payload 规范化 SHA-256 包含
+	ContentHashIn []string `protobuf:"bytes,5321,rep,name=contentHashIn,proto3" json:"contentHashIn,omitempty"`
+	// 发布时间 大于
+	PublishedTimeGt *int64 `protobuf:"varint,5343,opt,name=publishedTimeGt,proto3,oneof" json:"publishedTimeGt,omitempty"`
+	// 发布时间 大于等于
+	PublishedTimeGte *int64 `protobuf:"varint,5344,opt,name=publishedTimeGte,proto3,oneof" json:"publishedTimeGte,omitempty"`
+	// 发布时间 小于
+	PublishedTimeLt *int64 `protobuf:"varint,5345,opt,name=publishedTimeLt,proto3,oneof" json:"publishedTimeLt,omitempty"`
+	// 发布时间 小于等于
+	PublishedTimeLte *int64 `protobuf:"varint,5346,opt,name=publishedTimeLte,proto3,oneof" json:"publishedTimeLte,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化标题 模糊不匹配
+	TitleI18NNotLike map[string]string `protobuf:"bytes,6588,rep,name=titleI18nNotLike,proto3" json:"titleI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryTemplateVersionRequest) Reset() {
+	*x = QueryTemplateVersionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryTemplateVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryTemplateVersionRequest) ProtoMessage() {}
+
+func (x *QueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryTemplateVersionRequest.ProtoReflect.Descriptor instead.
+func (*QueryTemplateVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *QueryTemplateVersionRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetTemplateID() string {
+	if x != nil && x.TemplateID != nil {
+		return *x.TemplateID
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetPriority() string {
+	if x != nil && x.Priority != nil {
+		return *x.Priority
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetResultField() string {
+	if x != nil && x.ResultField != nil {
+		return *x.ResultField
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetPrepare() string {
+	if x != nil && x.Prepare != nil {
+		return *x.Prepare
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetPrepareHash() string {
+	if x != nil && x.PrepareHash != nil {
+		return *x.PrepareHash
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetAfter() string {
+	if x != nil && x.After != nil {
+		return *x.After
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetAfterHash() string {
+	if x != nil && x.AfterHash != nil {
+		return *x.AfterHash
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetContentHash() string {
+	if x != nil && x.ContentHash != nil {
+		return *x.ContentHash
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetTemplateIDIn() []string {
+	if x != nil {
+		return x.TemplateIDIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetRevisionIn() []int64 {
+	if x != nil {
+		return x.RevisionIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetRevisionNotIn() []int64 {
+	if x != nil {
+		return x.RevisionNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetRevisionGt() int64 {
+	if x != nil && x.RevisionGt != nil {
+		return *x.RevisionGt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetRevisionGte() int64 {
+	if x != nil && x.RevisionGte != nil {
+		return *x.RevisionGte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetRevisionLt() int64 {
+	if x != nil && x.RevisionLt != nil {
+		return *x.RevisionLt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetRevisionLte() int64 {
+	if x != nil && x.RevisionLte != nil {
+		return *x.RevisionLte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetStatusIn() []string {
+	if x != nil {
+		return x.StatusIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetStatusNotIn() []string {
+	if x != nil {
+		return x.StatusNotIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetContentHashIn() []string {
+	if x != nil {
+		return x.ContentHashIn
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetPublishedTimeGt() int64 {
+	if x != nil && x.PublishedTimeGt != nil {
+		return *x.PublishedTimeGt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetPublishedTimeGte() int64 {
+	if x != nil && x.PublishedTimeGte != nil {
+		return *x.PublishedTimeGte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetPublishedTimeLt() int64 {
+	if x != nil && x.PublishedTimeLt != nil {
+		return *x.PublishedTimeLt
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetPublishedTimeLte() int64 {
+	if x != nil && x.PublishedTimeLte != nil {
+		return *x.PublishedTimeLte
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetTitleI18NLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NLike
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetTitleI18NNotLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NNotLike
+	}
+	return nil
+}
+
+func (x *QueryTemplateVersionRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryTemplateVersionRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListTemplateVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// Template ID
+	TemplateID *string `protobuf:"bytes,2,opt,name=templateID,proto3,oneof" json:"templateID,omitempty"`
+	// 任务说明
+	Description *string `protobuf:"bytes,6,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 默认优先级
+	Priority *string `protobuf:"bytes,7,opt,name=priority,proto3,oneof" json:"priority,omitempty"`
+	// 流程结果枚举字段
+	ResultField *string `protobuf:"bytes,8,opt,name=resultField,proto3,oneof" json:"resultField,omitempty"`
+	// 准备流程版本
+	Prepare *string `protobuf:"bytes,9,opt,name=prepare,proto3,oneof" json:"prepare,omitempty"`
+	// 准备流程编译摘要
+	PrepareHash *string `protobuf:"bytes,10,opt,name=prepareHash,proto3,oneof" json:"prepareHash,omitempty"`
+	// 后续流程版本
+	After *string `protobuf:"bytes,11,opt,name=after,proto3,oneof" json:"after,omitempty"`
+	// 后续流程编译摘要
+	AfterHash *string `protobuf:"bytes,12,opt,name=afterHash,proto3,oneof" json:"afterHash,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 资源内单调递增修订号
+	Revision *int64 `protobuf:"varint,239,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 版本生命周期 取值:draft,published,deprecated
+	Status *string `protobuf:"bytes,240,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash *string `protobuf:"bytes,241,opt,name=contentHash,proto3,oneof" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// Template ID 包含
+	TemplateIDIn []string `protobuf:"bytes,541,rep,name=templateIDIn,proto3" json:"templateIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 资源内单调递增修订号 包含
+	RevisionIn []int64 `protobuf:"varint,5281,rep,packed,name=revisionIn,proto3" json:"revisionIn,omitempty"`
+	// 资源内单调递增修订号 不包含
+	RevisionNotIn []int64 `protobuf:"varint,5282,rep,packed,name=revisionNotIn,proto3" json:"revisionNotIn,omitempty"`
+	// 资源内单调递增修订号 大于
+	RevisionGt *int64 `protobuf:"varint,5283,opt,name=revisionGt,proto3,oneof" json:"revisionGt,omitempty"`
+	// 资源内单调递增修订号 大于等于
+	RevisionGte *int64 `protobuf:"varint,5284,opt,name=revisionGte,proto3,oneof" json:"revisionGte,omitempty"`
+	// 资源内单调递增修订号 小于
+	RevisionLt *int64 `protobuf:"varint,5285,opt,name=revisionLt,proto3,oneof" json:"revisionLt,omitempty"`
+	// 资源内单调递增修订号 小于等于
+	RevisionLte *int64 `protobuf:"varint,5286,opt,name=revisionLte,proto3,oneof" json:"revisionLte,omitempty"`
+	// 版本生命周期 包含 单项取值:draft,published,deprecated
+	StatusIn []string `protobuf:"bytes,5301,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
+	// 版本生命周期 不包含 单项取值:draft,published,deprecated
+	StatusNotIn []string `protobuf:"bytes,5302,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
+	// 完整 payload 规范化 SHA-256 包含
+	ContentHashIn []string `protobuf:"bytes,5321,rep,name=contentHashIn,proto3" json:"contentHashIn,omitempty"`
+	// 发布时间 大于
+	PublishedTimeGt *int64 `protobuf:"varint,5343,opt,name=publishedTimeGt,proto3,oneof" json:"publishedTimeGt,omitempty"`
+	// 发布时间 大于等于
+	PublishedTimeGte *int64 `protobuf:"varint,5344,opt,name=publishedTimeGte,proto3,oneof" json:"publishedTimeGte,omitempty"`
+	// 发布时间 小于
+	PublishedTimeLt *int64 `protobuf:"varint,5345,opt,name=publishedTimeLt,proto3,oneof" json:"publishedTimeLt,omitempty"`
+	// 发布时间 小于等于
+	PublishedTimeLte *int64 `protobuf:"varint,5346,opt,name=publishedTimeLte,proto3,oneof" json:"publishedTimeLte,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化标题 模糊不匹配
+	TitleI18NNotLike map[string]string `protobuf:"bytes,6588,rep,name=titleI18nNotLike,proto3" json:"titleI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTemplateVersionRequest) Reset() {
+	*x = ListTemplateVersionRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTemplateVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTemplateVersionRequest) ProtoMessage() {}
+
+func (x *ListTemplateVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTemplateVersionRequest.ProtoReflect.Descriptor instead.
+func (*ListTemplateVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *ListTemplateVersionRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetTemplateID() string {
+	if x != nil && x.TemplateID != nil {
+		return *x.TemplateID
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetPriority() string {
+	if x != nil && x.Priority != nil {
+		return *x.Priority
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetResultField() string {
+	if x != nil && x.ResultField != nil {
+		return *x.ResultField
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetPrepare() string {
+	if x != nil && x.Prepare != nil {
+		return *x.Prepare
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetPrepareHash() string {
+	if x != nil && x.PrepareHash != nil {
+		return *x.PrepareHash
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetAfter() string {
+	if x != nil && x.After != nil {
+		return *x.After
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetAfterHash() string {
+	if x != nil && x.AfterHash != nil {
+		return *x.AfterHash
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetContentHash() string {
+	if x != nil && x.ContentHash != nil {
+		return *x.ContentHash
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetTemplateIDIn() []string {
+	if x != nil {
+		return x.TemplateIDIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *ListTemplateVersionRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetRevisionIn() []int64 {
+	if x != nil {
+		return x.RevisionIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetRevisionNotIn() []int64 {
+	if x != nil {
+		return x.RevisionNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetRevisionGt() int64 {
+	if x != nil && x.RevisionGt != nil {
+		return *x.RevisionGt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetRevisionGte() int64 {
+	if x != nil && x.RevisionGte != nil {
+		return *x.RevisionGte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetRevisionLt() int64 {
+	if x != nil && x.RevisionLt != nil {
+		return *x.RevisionLt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetRevisionLte() int64 {
+	if x != nil && x.RevisionLte != nil {
+		return *x.RevisionLte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetStatusIn() []string {
+	if x != nil {
+		return x.StatusIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetStatusNotIn() []string {
+	if x != nil {
+		return x.StatusNotIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetContentHashIn() []string {
+	if x != nil {
+		return x.ContentHashIn
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetPublishedTimeGt() int64 {
+	if x != nil && x.PublishedTimeGt != nil {
+		return *x.PublishedTimeGt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetPublishedTimeGte() int64 {
+	if x != nil && x.PublishedTimeGte != nil {
+		return *x.PublishedTimeGte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetPublishedTimeLt() int64 {
+	if x != nil && x.PublishedTimeLt != nil {
+		return *x.PublishedTimeLt
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetPublishedTimeLte() int64 {
+	if x != nil && x.PublishedTimeLte != nil {
+		return *x.PublishedTimeLte
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetTitleI18NLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NLike
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetTitleI18NNotLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NNotLike
+	}
+	return nil
+}
+
+func (x *ListTemplateVersionRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListTemplateVersionRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type EditTemplateVersionMetadataRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Version ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 备注
+	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditTemplateVersionMetadataRequest) Reset() {
+	*x = EditTemplateVersionMetadataRequest{}
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditTemplateVersionMetadataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditTemplateVersionMetadataRequest) ProtoMessage() {}
+
+func (x *EditTemplateVersionMetadataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_auto_message_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditTemplateVersionMetadataRequest.ProtoReflect.Descriptor instead.
+func (*EditTemplateVersionMetadataRequest) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_auto_message_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *EditTemplateVersionMetadataRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditTemplateVersionMetadataRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
 var File_shared_task_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_task_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"!shared/task/v1/auto_message.proto\x12\x0fapi.shared.task\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x8c\t\n" +
-	"\x0fTaskDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1c\n" +
-	"\tcreatorID\x18\x03 \x01(\tR\tcreatorID\x12\x16\n" +
-	"\x06rootID\x18\x04 \x01(\tR\x06rootID\x12\x1f\n" +
-	"\bparentID\x18\x05 \x01(\tH\x00R\bparentID\x88\x01\x01\x12\x1e\n" +
-	"\n" +
-	"dispatchID\x18\x06 \x01(\tR\n" +
-	"dispatchID\x12\"\n" +
-	"\fdispatchSlot\x18\a \x01(\tR\fdispatchSlot\x12 \n" +
-	"\vcommandHash\x18\b \x01(\tR\vcommandHash\x12\x1e\n" +
-	"\n" +
-	"handlerIDs\x18\t \x03(\tR\n" +
-	"handlerIDs\x120\n" +
-	"\x13handlerCompleteRule\x18\n" +
-	" \x01(\tR\x13handlerCompleteRule\x12,\n" +
-	"\x11childCompleteRule\x18\v \x01(\tR\x11childCompleteRule\x12\x16\n" +
-	"\x06status\x18\f \x01(\tR\x06status\x12\x14\n" +
-	"\x05round\x18\r \x01(\x03R\x05round\x12\x12\n" +
-	"\x04sort\x18\x0e \x01(\x05R\x04sort\x12\x1f\n" +
-	"\btemplate\x18\x0f \x01(\tH\x01R\btemplate\x88\x01\x01\x12\x1c\n" +
-	"\tstartTime\x18\x10 \x01(\x03R\tstartTime\x12\x18\n" +
-	"\aendTime\x18\x11 \x01(\x03R\aendTime\x12$\n" +
-	"\rcompletedTime\x18\x12 \x01(\x03R\rcompletedTime\x12\x1a\n" +
-	"\brevision\x18\x13 \x01(\x03R\brevision\x12'\n" +
-	"\farchiveBatch\x18\x14 \x01(\tH\x02R\farchiveBatch\x88\x01\x01\x12\x1f\n" +
+	"!shared/task/v1/auto_message.proto\x12\x0fapi.shared.task\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xe2\x01\n" +
+	"\x15AssignmentDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x03R\x06remark\x88\x01\x01\x12.\n" +
-	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1e\n" +
-	"\aservice\x18\xe3\x01 \x01(\tH\x05R\aservice\x88\x01\x01\x12\x1c\n" +
-	"\x06action\x18\xe4\x01 \x01(\tH\x06R\x06action\x88\x01\x01\x12\x1a\n" +
-	"\x05bizID\x18\xe5\x01 \x01(\tH\aR\x05bizID\x88\x01\x01\x12N\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2/.api.shared.task.TaskDetailReply.TitleI18nEntryR\ttitleI18n\x1a<\n" +
-	"\x0eTitleI18nEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\v\n" +
-	"\t_parentIDB\v\n" +
-	"\t_templateB\x0f\n" +
-	"\r_archiveBatchB\t\n" +
-	"\a_remarkB\n" +
+	"updateTime\x12-\n" +
+	"\x11recipientTenantID\x18\xfe\x01 \x01(\tR\x11recipientTenantID\x12%\n" +
+	"\rrecipientType\x18\xff\x01 \x01(\tR\rrecipientType\x12!\n" +
+	"\vrecipientID\x18\x80\x02 \x01(\tR\vrecipientID\"R\n" +
+	"\x14AssignmentMultiReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.task.AssignmentDetailReplyR\x04data\"\xb7\x01\n" +
+	"\x13AssignmentListReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.task.AssignmentDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
-	"\b_summaryB\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"/\n" +
+	"\x14OneAssignmentRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiAssignmentRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"d\n" +
+	"\x10BatchDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
-	"\b_serviceB\t\n" +
-	"\a_actionB\b\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"H\n" +
+	"\x0fBatchMultiReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.task.BatchDetailReplyR\x04data\"\xad\x01\n" +
+	"\x0eBatchListReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.task.BatchDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"*\n" +
+	"\x0fOneBatchRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x11MultiBatchRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"m\n" +
+	"\x19CommandReceiptDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"Z\n" +
+	"\x18CommandReceiptMultiReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.task.CommandReceiptDetailReplyR\x04data\"\xbf\x01\n" +
+	"\x17CommandReceiptListReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.task.CommandReceiptDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OneCommandReceiptRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"d\n" +
+	"\x10EventDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"H\n" +
+	"\x0fEventMultiReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.task.EventDetailReplyR\x04data\"\xad\x01\n" +
+	"\x0eEventListReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.task.EventDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"*\n" +
+	"\x0fOneEventRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x11MultiEventRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"f\n" +
+	"\x12FlowRunDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"L\n" +
+	"\x11FlowRunMultiReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.task.FlowRunDetailReplyR\x04data\"\xb1\x01\n" +
+	"\x10FlowRunListReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.task.FlowRunDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\",\n" +
+	"\x11OneFlowRunRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
+	"\x13MultiFlowRunRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"e\n" +
+	"\x11OutboxDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"J\n" +
+	"\x10OutboxMultiReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.shared.task.OutboxDetailReplyR\x04data\"\xaf\x01\n" +
+	"\x0fOutboxListReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.shared.task.OutboxDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"+\n" +
+	"\x10OneOutboxRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
+	"\x12MultiOutboxRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"i\n" +
+	"\x15SubmissionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"R\n" +
+	"\x14SubmissionMultiReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.task.SubmissionDetailReplyR\x04data\"\xb7\x01\n" +
+	"\x13SubmissionListReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.task.SubmissionDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"/\n" +
+	"\x14OneSubmissionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiSubmissionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbd\x01\n" +
+	"\x0fTaskDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x19\n" +
+	"\aservice\x18\xe3\x01 \x01(\tR\aservice\x12\x17\n" +
+	"\x06action\x18\xe4\x01 \x01(\tR\x06action\x12\x1a\n" +
+	"\x05bizID\x18\xe5\x01 \x01(\tH\x00R\x05bizID\x88\x01\x01B\b\n" +
 	"\x06_bizID\"F\n" +
 	"\x0eTaskMultiReply\x124\n" +
 	"\x04data\x18\x01 \x03(\v2 .api.shared.task.TaskDetailReplyR\x04data\"\xab\x01\n" +
@@ -1313,65 +6219,65 @@ const file_shared_task_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\")\n" +
 	"\x0eOneTaskRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
-	"\x10MultiTaskRequest\x12\x1c\n" +
-	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xf9\x02\n" +
-	"\x16TaskOperateDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x16\n" +
-	"\x06taskID\x18\x03 \x01(\tR\x06taskID\x12\x14\n" +
-	"\x05round\x18\x04 \x01(\x03R\x05round\x12$\n" +
-	"\ractorTenantID\x18\x05 \x01(\tR\ractorTenantID\x12\x18\n" +
-	"\aactorID\x18\x06 \x01(\tR\aactorID\x12\x16\n" +
-	"\x06source\x18\a \x01(\tR\x06source\x12\x1c\n" +
-	"\toperation\x18\b \x01(\tR\toperation\x12\x1c\n" +
-	"\trequestID\x18\t \x01(\tR\trequestID\x12%\n" +
-	"\vrequestHash\x18\n" +
-	" \x01(\tH\x00R\vrequestHash\x88\x01\x01\x12\x1f\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x12\x1f\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\x0e\n" +
-	"\f_requestHash\"T\n" +
-	"\x15TaskOperateMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.shared.task.TaskOperateDetailReplyR\x04data\"\xb9\x01\n" +
-	"\x14TaskOperateListReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.shared.task.TaskOperateDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
-	"\n" +
-	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"0\n" +
-	"\x15OneTaskOperateRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
-	"\x17MultiTaskOperateRequest\x12\x1c\n" +
-	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xcd\x02\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
+	"\x10MultiTaskRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8b\x06\n" +
 	"\x13TemplateDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x120\n" +
-	"\x13handlerCompleteRule\x18\x04 \x01(\tR\x13handlerCompleteRule\x12,\n" +
-	"\x11childCompleteRule\x18\x05 \x01(\tR\x11childCompleteRule\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12+\n" +
+	"\x0edraftVersionID\x18\x06 \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\a \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\x00R\asummary\x88\x01\x01\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05titleB\n" +
-	"\n" +
-	"\b_summary\"N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12T\n" +
+	"\fdraftVersion\x18\x14 \x01(\v2+.api.shared.task.TemplateVersionDetailReplyH\x05R\fdraftVersion\x88\x01\x01\x12\\\n" +
+	"\x10publishedVersion\x18\x15 \x01(\v2+.api.shared.task.TemplateVersionDetailReplyH\x06R\x10publishedVersion\x88\x01\x01B\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0f\n" +
+	"\r_draftVersionB\x13\n" +
+	"\x11_publishedVersionJ\x04\b\x02\x10\x03J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x06\b\xd9\x01\x10\xda\x01J\x06\b\xdb\x01\x10\xdc\x01\"N\n" +
 	"\x12TemplateMultiReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.shared.task.TemplateDetailReplyR\x04data\"\xb3\x01\n" +
-	"\x11TemplateListReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.shared.task.TemplateDetailReplyR\x04data\x12\x12\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.task.TemplateDetailReplyR\x04data\"\x82\x06\n" +
+	"\x10TemplateRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12+\n" +
+	"\x0edraftVersionID\x18\x06 \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\a \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x17\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12Q\n" +
+	"\fdraftVersion\x18\x14 \x01(\v2(.api.shared.task.TemplateVersionRowsItemH\x05R\fdraftVersion\x88\x01\x01\x12Y\n" +
+	"\x10publishedVersion\x18\x15 \x01(\v2(.api.shared.task.TemplateVersionRowsItemH\x06R\x10publishedVersion\x88\x01\x01B\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0f\n" +
+	"\r_draftVersionB\x13\n" +
+	"\x11_publishedVersionJ\x04\b\x02\x10\x03J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x06\b\xd9\x01\x10\xda\x01J\x06\b\xdb\x01\x10\xdc\x01\"J\n" +
+	"\x11TemplateRowsReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.task.TemplateRowsItemR\x04data\"\xb0\x01\n" +
+	"\x11TemplateListReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.task.TemplateRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -1382,7 +6288,557 @@ const file_shared_task_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiTemplateRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03idsBH\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xbe\x0f\n" +
+	"\x14QueryTemplateRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x03 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
+	"\x0edraftVersionID\x18\x06 \x01(\tH\x02R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\a \x01(\tH\x03R\x12publishedVersionID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
+	"R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
+	"\x06nameIn\x18\xb1\x04 \x03(\tR\x06nameIn\x12+\n" +
+	"\x10draftVersionIDIn\x18\xed\x04 \x03(\tR\x10draftVersionIDIn\x123\n" +
+	"\x14publishedVersionIDIn\x18\x81\x05 \x03(\tR\x14publishedVersionIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\vR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\rR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0eR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x10R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x11R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x12R\rupdateTimeLte\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xc0\x0f\n" +
+	"\x13ListTemplateRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x03 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
+	"\x0edraftVersionID\x18\x06 \x01(\tH\x02R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\a \x01(\tH\x03R\x12publishedVersionID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
+	"R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
+	"\x06nameIn\x18\xb1\x04 \x03(\tR\x06nameIn\x12+\n" +
+	"\x10draftVersionIDIn\x18\xed\x04 \x03(\tR\x10draftVersionIDIn\x123\n" +
+	"\x14publishedVersionIDIn\x18\x81\x05 \x03(\tR\x14publishedVersionIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\vR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\rR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0eR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x10R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x11R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x12R\rupdateTimeLte\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\xbb\x04\n" +
+	"\x12TemplateDraftInput\x12\x1d\n" +
+	"\x05after\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05after\x12%\n" +
+	"\tafterHash\x18\f \x01(\tB\a\xbaH\x04r\x02(@R\tafterHash\x12*\n" +
+	"\vdescription\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\x80 R\vdescription\x127\n" +
+	"\n" +
+	"formSchema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\n" +
+	"formSchema\x12!\n" +
+	"\aprepare\x18\t \x01(\tB\a\xbaH\x04r\x02(\x0fR\aprepare\x12)\n" +
+	"\vprepareHash\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(@R\vprepareHash\x12#\n" +
+	"\bpriority\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\bpriority\x12)\n" +
+	"\vresultField\x18\b \x01(\tB\a\xbaH\x04r\x02(?R\vresultField\x12\"\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12z\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v22.api.shared.task.TemplateDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xff\x02\n" +
+	"\x12AddTemplateRequest\x12 \n" +
+	"\x04name\x18\x03 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(?R\x04name\x12\x17\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12A\n" +
+	"\x05draft\x18\x14 \x01(\v2#.api.shared.task.TemplateDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
+	"\x10_visibilityScopeB\t\n" +
+	"\a_remark\"\xec\x01\n" +
+	"\x17AddTemplateDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x126\n" +
+	"\x0fsourceVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\x0fsourceVersionID\x88\x01\x01\x129\n" +
+	"\x05draft\x18\x14 \x01(\v2#.api.shared.task.TemplateDraftInputR\x05draft\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
+	"\x10_sourceVersionIDB\t\n" +
+	"\a_remark\"\xe5\x01\n" +
+	"\x18EditTemplateDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12:\n" +
+	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12A\n" +
+	"\x05draft\x18\x14 \x01(\v2#.api.shared.task.TemplateDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
+	"\a_remark\"r\n" +
+	"\x1bPublishTemplateDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12:\n" +
+	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"n\n" +
+	"\x17DelTemplateDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12:\n" +
+	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x82\x01\n" +
+	"\x1eActivateTemplateVersionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xd0\a\n" +
+	"\x1aTemplateVersionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
+	"\n" +
+	"templateID\x18\x02 \x01(\tR\n" +
+	"templateID\x127\n" +
+	"\n" +
+	"formSchema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\n" +
+	"formSchema\x12 \n" +
+	"\vdescription\x18\x06 \x01(\tR\vdescription\x12\x1a\n" +
+	"\bpriority\x18\a \x01(\tR\bpriority\x12 \n" +
+	"\vresultField\x18\b \x01(\tR\vresultField\x12\x18\n" +
+	"\aprepare\x18\t \x01(\tR\aprepare\x12 \n" +
+	"\vprepareHash\x18\n" +
+	" \x01(\tR\vprepareHash\x12\x14\n" +
+	"\x05after\x18\v \x01(\tR\x05after\x12\x1c\n" +
+	"\tafterHash\x18\f \x01(\tR\tafterHash\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x02R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12!\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tR\vcontentHash\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x03R\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x04R\x10publishedByStaff\x88\x01\x01\x12Y\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.task.TemplateVersionDetailReply.TitleI18nEntryR\ttitleI18n\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaff\"\\\n" +
+	"\x19TemplateVersionMultiReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.shared.task.TemplateVersionDetailReplyR\x04data\"\x91\a\n" +
+	"\x17TemplateVersionRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
+	"\n" +
+	"templateID\x18\x02 \x01(\tR\n" +
+	"templateID\x12 \n" +
+	"\vdescription\x18\x06 \x01(\tR\vdescription\x12\x1a\n" +
+	"\bpriority\x18\a \x01(\tR\bpriority\x12 \n" +
+	"\vresultField\x18\b \x01(\tR\vresultField\x12\x18\n" +
+	"\aprepare\x18\t \x01(\tR\aprepare\x12 \n" +
+	"\vprepareHash\x18\n" +
+	" \x01(\tR\vprepareHash\x12\x14\n" +
+	"\x05after\x18\v \x01(\tR\x05after\x12\x1c\n" +
+	"\tafterHash\x18\f \x01(\tR\tafterHash\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x02R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12!\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tR\vcontentHash\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x03R\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x04R\x10publishedByStaff\x88\x01\x01\x12V\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v27.api.shared.task.TemplateVersionRowsItem.TitleI18nEntryR\ttitleI18n\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaff\"X\n" +
+	"\x18TemplateVersionRowsReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.shared.task.TemplateVersionRowsItemR\x04data\"\xbe\x01\n" +
+	"\x18TemplateVersionListReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.shared.task.TemplateVersionRowsItemR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"4\n" +
+	"\x19OneTemplateVersionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x1bMultiTemplateVersionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xa6\x1c\n" +
+	"\x1bQueryTemplateVersionRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
+	"\n" +
+	"templateID\x18\x02 \x01(\tH\x01R\n" +
+	"templateID\x88\x01\x01\x12%\n" +
+	"\vdescription\x18\x06 \x01(\tH\x02R\vdescription\x88\x01\x01\x12\x1f\n" +
+	"\bpriority\x18\a \x01(\tH\x03R\bpriority\x88\x01\x01\x12%\n" +
+	"\vresultField\x18\b \x01(\tH\x04R\vresultField\x88\x01\x01\x12\x1d\n" +
+	"\aprepare\x18\t \x01(\tH\x05R\aprepare\x88\x01\x01\x12%\n" +
+	"\vprepareHash\x18\n" +
+	" \x01(\tH\x06R\vprepareHash\x88\x01\x01\x12\x19\n" +
+	"\x05after\x18\v \x01(\tH\aR\x05after\x88\x01\x01\x12!\n" +
+	"\tafterHash\x18\f \x01(\tH\bR\tafterHash\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\vR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\fR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\rR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0eR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\x0fR\brevision\x88\x01\x01\x12A\n" +
+	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
+	"deprecatedH\x10R\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\x11R\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x12R\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x13R\x10publishedByStaff\x88\x01\x01\x12|\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2;.api.shared.task.QueryTemplateVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x14R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12#\n" +
+	"\ftemplateIDIn\x18\x9d\x04 \x03(\tR\ftemplateIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1dR\n" +
+	"remarkLike\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x1eR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x1fR\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH!R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1f\n" +
+	"\n" +
+	"revisionIn\x18\xa1) \x03(\x03R\n" +
+	"revisionIn\x12%\n" +
+	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
+	"\n" +
+	"revisionGt\x18\xa3) \x01(\x03H\"R\n" +
+	"revisionGt\x88\x01\x01\x12&\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H#R\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"revisionLt\x18\xa5) \x01(\x03H$R\n" +
+	"revisionLt\x88\x01\x01\x12&\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H%R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
+	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
+	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H&R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H'R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H(R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H)R\x10publishedTimeLte\x88\x01\x01\x12\x88\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2?.api.shared.task.QueryTemplateVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x91\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2B.api.shared.task.QueryTemplateVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H*R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H+R\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n" +
+	"\x12TitleI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aC\n" +
+	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\r\n" +
+	"\v_templateIDB\x0e\n" +
+	"\f_descriptionB\v\n" +
+	"\t_priorityB\x0e\n" +
+	"\f_resultFieldB\n" +
+	"\n" +
+	"\b_prepareB\x0e\n" +
+	"\f_prepareHashB\b\n" +
+	"\x06_afterB\f\n" +
+	"\n" +
+	"_afterHashB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\b\n" +
+	"\x06_titleB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\v\n" +
+	"\t_revisionB\t\n" +
+	"\a_statusB\x0e\n" +
+	"\f_contentHashB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaffB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\r\n" +
+	"\v_revisionGtB\x0e\n" +
+	"\f_revisionGteB\r\n" +
+	"\v_revisionLtB\x0e\n" +
+	"\f_revisionLteB\x12\n" +
+	"\x10_publishedTimeGtB\x13\n" +
+	"\x11_publishedTimeGteB\x12\n" +
+	"\x10_publishedTimeLtB\x13\n" +
+	"\x11_publishedTimeLteB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xa5\x1c\n" +
+	"\x1aListTemplateVersionRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
+	"\n" +
+	"templateID\x18\x02 \x01(\tH\x01R\n" +
+	"templateID\x88\x01\x01\x12%\n" +
+	"\vdescription\x18\x06 \x01(\tH\x02R\vdescription\x88\x01\x01\x12\x1f\n" +
+	"\bpriority\x18\a \x01(\tH\x03R\bpriority\x88\x01\x01\x12%\n" +
+	"\vresultField\x18\b \x01(\tH\x04R\vresultField\x88\x01\x01\x12\x1d\n" +
+	"\aprepare\x18\t \x01(\tH\x05R\aprepare\x88\x01\x01\x12%\n" +
+	"\vprepareHash\x18\n" +
+	" \x01(\tH\x06R\vprepareHash\x88\x01\x01\x12\x19\n" +
+	"\x05after\x18\v \x01(\tH\aR\x05after\x88\x01\x01\x12!\n" +
+	"\tafterHash\x18\f \x01(\tH\bR\tafterHash\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\vR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\fR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\rR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0eR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\x0fR\brevision\x88\x01\x01\x12A\n" +
+	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
+	"deprecatedH\x10R\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\x11R\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x12R\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x13R\x10publishedByStaff\x88\x01\x01\x12{\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.task.ListTemplateVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x14R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12#\n" +
+	"\ftemplateIDIn\x18\x9d\x04 \x03(\tR\ftemplateIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1dR\n" +
+	"remarkLike\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x1eR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x1fR\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH!R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1f\n" +
+	"\n" +
+	"revisionIn\x18\xa1) \x03(\x03R\n" +
+	"revisionIn\x12%\n" +
+	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
+	"\n" +
+	"revisionGt\x18\xa3) \x01(\x03H\"R\n" +
+	"revisionGt\x88\x01\x01\x12&\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H#R\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"revisionLt\x18\xa5) \x01(\x03H$R\n" +
+	"revisionLt\x88\x01\x01\x12&\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H%R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
+	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
+	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H&R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H'R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H(R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H)R\x10publishedTimeLte\x88\x01\x01\x12\x87\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.task.ListTemplateVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x90\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.task.ListTemplateVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H*R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H+R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n" +
+	"\x12TitleI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aC\n" +
+	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\r\n" +
+	"\v_templateIDB\x0e\n" +
+	"\f_descriptionB\v\n" +
+	"\t_priorityB\x0e\n" +
+	"\f_resultFieldB\n" +
+	"\n" +
+	"\b_prepareB\x0e\n" +
+	"\f_prepareHashB\b\n" +
+	"\x06_afterB\f\n" +
+	"\n" +
+	"_afterHashB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\b\n" +
+	"\x06_titleB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\v\n" +
+	"\t_revisionB\t\n" +
+	"\a_statusB\x0e\n" +
+	"\f_contentHashB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaffB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\r\n" +
+	"\v_revisionGtB\x0e\n" +
+	"\f_revisionGteB\r\n" +
+	"\v_revisionLtB\x0e\n" +
+	"\f_revisionLteB\x12\n" +
+	"\x10_publishedTimeGtB\x13\n" +
+	"\x11_publishedTimeGteB\x12\n" +
+	"\x10_publishedTimeLtB\x13\n" +
+	"\x11_publishedTimeLteB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"p\n" +
+	"\"EditTemplateVersionMetadataRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
+	"\a_remarkBH\n" +
 	"\x0fapi.shared.taskP\x01Z3github.com/zhixingdx/public/api/shared/task/v1;taskb\x06proto3"
 
 var (
@@ -1397,40 +6853,136 @@ func file_shared_task_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_task_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_task_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_shared_task_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 75)
 var file_shared_task_v1_auto_message_proto_goTypes = []any{
-	(*TaskDetailReply)(nil),         // 0: api.shared.task.TaskDetailReply
-	(*TaskMultiReply)(nil),          // 1: api.shared.task.TaskMultiReply
-	(*TaskListReply)(nil),           // 2: api.shared.task.TaskListReply
-	(*OneTaskRequest)(nil),          // 3: api.shared.task.OneTaskRequest
-	(*MultiTaskRequest)(nil),        // 4: api.shared.task.MultiTaskRequest
-	(*TaskOperateDetailReply)(nil),  // 5: api.shared.task.TaskOperateDetailReply
-	(*TaskOperateMultiReply)(nil),   // 6: api.shared.task.TaskOperateMultiReply
-	(*TaskOperateListReply)(nil),    // 7: api.shared.task.TaskOperateListReply
-	(*OneTaskOperateRequest)(nil),   // 8: api.shared.task.OneTaskOperateRequest
-	(*MultiTaskOperateRequest)(nil), // 9: api.shared.task.MultiTaskOperateRequest
-	(*TemplateDetailReply)(nil),     // 10: api.shared.task.TemplateDetailReply
-	(*TemplateMultiReply)(nil),      // 11: api.shared.task.TemplateMultiReply
-	(*TemplateListReply)(nil),       // 12: api.shared.task.TemplateListReply
-	(*OneTemplateRequest)(nil),      // 13: api.shared.task.OneTemplateRequest
-	(*MultiTemplateRequest)(nil),    // 14: api.shared.task.MultiTemplateRequest
-	nil,                             // 15: api.shared.task.TaskDetailReply.TitleI18nEntry
-	(*structpb.Struct)(nil),         // 16: google.protobuf.Struct
+	(*AssignmentDetailReply)(nil),              // 0: api.shared.task.AssignmentDetailReply
+	(*AssignmentMultiReply)(nil),               // 1: api.shared.task.AssignmentMultiReply
+	(*AssignmentListReply)(nil),                // 2: api.shared.task.AssignmentListReply
+	(*OneAssignmentRequest)(nil),               // 3: api.shared.task.OneAssignmentRequest
+	(*MultiAssignmentRequest)(nil),             // 4: api.shared.task.MultiAssignmentRequest
+	(*BatchDetailReply)(nil),                   // 5: api.shared.task.BatchDetailReply
+	(*BatchMultiReply)(nil),                    // 6: api.shared.task.BatchMultiReply
+	(*BatchListReply)(nil),                     // 7: api.shared.task.BatchListReply
+	(*OneBatchRequest)(nil),                    // 8: api.shared.task.OneBatchRequest
+	(*MultiBatchRequest)(nil),                  // 9: api.shared.task.MultiBatchRequest
+	(*CommandReceiptDetailReply)(nil),          // 10: api.shared.task.CommandReceiptDetailReply
+	(*CommandReceiptMultiReply)(nil),           // 11: api.shared.task.CommandReceiptMultiReply
+	(*CommandReceiptListReply)(nil),            // 12: api.shared.task.CommandReceiptListReply
+	(*OneCommandReceiptRequest)(nil),           // 13: api.shared.task.OneCommandReceiptRequest
+	(*MultiCommandReceiptRequest)(nil),         // 14: api.shared.task.MultiCommandReceiptRequest
+	(*EventDetailReply)(nil),                   // 15: api.shared.task.EventDetailReply
+	(*EventMultiReply)(nil),                    // 16: api.shared.task.EventMultiReply
+	(*EventListReply)(nil),                     // 17: api.shared.task.EventListReply
+	(*OneEventRequest)(nil),                    // 18: api.shared.task.OneEventRequest
+	(*MultiEventRequest)(nil),                  // 19: api.shared.task.MultiEventRequest
+	(*FlowRunDetailReply)(nil),                 // 20: api.shared.task.FlowRunDetailReply
+	(*FlowRunMultiReply)(nil),                  // 21: api.shared.task.FlowRunMultiReply
+	(*FlowRunListReply)(nil),                   // 22: api.shared.task.FlowRunListReply
+	(*OneFlowRunRequest)(nil),                  // 23: api.shared.task.OneFlowRunRequest
+	(*MultiFlowRunRequest)(nil),                // 24: api.shared.task.MultiFlowRunRequest
+	(*OutboxDetailReply)(nil),                  // 25: api.shared.task.OutboxDetailReply
+	(*OutboxMultiReply)(nil),                   // 26: api.shared.task.OutboxMultiReply
+	(*OutboxListReply)(nil),                    // 27: api.shared.task.OutboxListReply
+	(*OneOutboxRequest)(nil),                   // 28: api.shared.task.OneOutboxRequest
+	(*MultiOutboxRequest)(nil),                 // 29: api.shared.task.MultiOutboxRequest
+	(*SubmissionDetailReply)(nil),              // 30: api.shared.task.SubmissionDetailReply
+	(*SubmissionMultiReply)(nil),               // 31: api.shared.task.SubmissionMultiReply
+	(*SubmissionListReply)(nil),                // 32: api.shared.task.SubmissionListReply
+	(*OneSubmissionRequest)(nil),               // 33: api.shared.task.OneSubmissionRequest
+	(*MultiSubmissionRequest)(nil),             // 34: api.shared.task.MultiSubmissionRequest
+	(*TaskDetailReply)(nil),                    // 35: api.shared.task.TaskDetailReply
+	(*TaskMultiReply)(nil),                     // 36: api.shared.task.TaskMultiReply
+	(*TaskListReply)(nil),                      // 37: api.shared.task.TaskListReply
+	(*OneTaskRequest)(nil),                     // 38: api.shared.task.OneTaskRequest
+	(*MultiTaskRequest)(nil),                   // 39: api.shared.task.MultiTaskRequest
+	(*TemplateDetailReply)(nil),                // 40: api.shared.task.TemplateDetailReply
+	(*TemplateMultiReply)(nil),                 // 41: api.shared.task.TemplateMultiReply
+	(*TemplateRowsItem)(nil),                   // 42: api.shared.task.TemplateRowsItem
+	(*TemplateRowsReply)(nil),                  // 43: api.shared.task.TemplateRowsReply
+	(*TemplateListReply)(nil),                  // 44: api.shared.task.TemplateListReply
+	(*OneTemplateRequest)(nil),                 // 45: api.shared.task.OneTemplateRequest
+	(*MultiTemplateRequest)(nil),               // 46: api.shared.task.MultiTemplateRequest
+	(*QueryTemplateRequest)(nil),               // 47: api.shared.task.QueryTemplateRequest
+	(*ListTemplateRequest)(nil),                // 48: api.shared.task.ListTemplateRequest
+	(*TemplateDraftInput)(nil),                 // 49: api.shared.task.TemplateDraftInput
+	(*AddTemplateRequest)(nil),                 // 50: api.shared.task.AddTemplateRequest
+	(*AddTemplateDraftRequest)(nil),            // 51: api.shared.task.AddTemplateDraftRequest
+	(*EditTemplateDraftRequest)(nil),           // 52: api.shared.task.EditTemplateDraftRequest
+	(*PublishTemplateDraftRequest)(nil),        // 53: api.shared.task.PublishTemplateDraftRequest
+	(*DelTemplateDraftRequest)(nil),            // 54: api.shared.task.DelTemplateDraftRequest
+	(*ActivateTemplateVersionRequest)(nil),     // 55: api.shared.task.ActivateTemplateVersionRequest
+	(*TemplateVersionDetailReply)(nil),         // 56: api.shared.task.TemplateVersionDetailReply
+	(*TemplateVersionMultiReply)(nil),          // 57: api.shared.task.TemplateVersionMultiReply
+	(*TemplateVersionRowsItem)(nil),            // 58: api.shared.task.TemplateVersionRowsItem
+	(*TemplateVersionRowsReply)(nil),           // 59: api.shared.task.TemplateVersionRowsReply
+	(*TemplateVersionListReply)(nil),           // 60: api.shared.task.TemplateVersionListReply
+	(*OneTemplateVersionRequest)(nil),          // 61: api.shared.task.OneTemplateVersionRequest
+	(*MultiTemplateVersionRequest)(nil),        // 62: api.shared.task.MultiTemplateVersionRequest
+	(*QueryTemplateVersionRequest)(nil),        // 63: api.shared.task.QueryTemplateVersionRequest
+	(*ListTemplateVersionRequest)(nil),         // 64: api.shared.task.ListTemplateVersionRequest
+	(*EditTemplateVersionMetadataRequest)(nil), // 65: api.shared.task.EditTemplateVersionMetadataRequest
+	nil,                     // 66: api.shared.task.TemplateDraftInput.TitleI18nEntry
+	nil,                     // 67: api.shared.task.TemplateVersionDetailReply.TitleI18nEntry
+	nil,                     // 68: api.shared.task.TemplateVersionRowsItem.TitleI18nEntry
+	nil,                     // 69: api.shared.task.QueryTemplateVersionRequest.TitleI18nEntry
+	nil,                     // 70: api.shared.task.QueryTemplateVersionRequest.TitleI18nLikeEntry
+	nil,                     // 71: api.shared.task.QueryTemplateVersionRequest.TitleI18nNotLikeEntry
+	nil,                     // 72: api.shared.task.ListTemplateVersionRequest.TitleI18nEntry
+	nil,                     // 73: api.shared.task.ListTemplateVersionRequest.TitleI18nLikeEntry
+	nil,                     // 74: api.shared.task.ListTemplateVersionRequest.TitleI18nNotLikeEntry
+	(*v1.SortOrder)(nil),    // 75: api.apicommon.SortOrder
+	(*structpb.Struct)(nil), // 76: google.protobuf.Struct
 }
 var file_shared_task_v1_auto_message_proto_depIdxs = []int32{
-	16, // 0: api.shared.task.TaskDetailReply.extra:type_name -> google.protobuf.Struct
-	15, // 1: api.shared.task.TaskDetailReply.titleI18n:type_name -> api.shared.task.TaskDetailReply.TitleI18nEntry
-	0,  // 2: api.shared.task.TaskMultiReply.data:type_name -> api.shared.task.TaskDetailReply
-	0,  // 3: api.shared.task.TaskListReply.data:type_name -> api.shared.task.TaskDetailReply
-	5,  // 4: api.shared.task.TaskOperateMultiReply.data:type_name -> api.shared.task.TaskOperateDetailReply
-	5,  // 5: api.shared.task.TaskOperateListReply.data:type_name -> api.shared.task.TaskOperateDetailReply
-	10, // 6: api.shared.task.TemplateMultiReply.data:type_name -> api.shared.task.TemplateDetailReply
-	10, // 7: api.shared.task.TemplateListReply.data:type_name -> api.shared.task.TemplateDetailReply
-	8,  // [8:8] is the sub-list for method output_type
-	8,  // [8:8] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	0,  // 0: api.shared.task.AssignmentMultiReply.data:type_name -> api.shared.task.AssignmentDetailReply
+	0,  // 1: api.shared.task.AssignmentListReply.data:type_name -> api.shared.task.AssignmentDetailReply
+	5,  // 2: api.shared.task.BatchMultiReply.data:type_name -> api.shared.task.BatchDetailReply
+	5,  // 3: api.shared.task.BatchListReply.data:type_name -> api.shared.task.BatchDetailReply
+	10, // 4: api.shared.task.CommandReceiptMultiReply.data:type_name -> api.shared.task.CommandReceiptDetailReply
+	10, // 5: api.shared.task.CommandReceiptListReply.data:type_name -> api.shared.task.CommandReceiptDetailReply
+	15, // 6: api.shared.task.EventMultiReply.data:type_name -> api.shared.task.EventDetailReply
+	15, // 7: api.shared.task.EventListReply.data:type_name -> api.shared.task.EventDetailReply
+	20, // 8: api.shared.task.FlowRunMultiReply.data:type_name -> api.shared.task.FlowRunDetailReply
+	20, // 9: api.shared.task.FlowRunListReply.data:type_name -> api.shared.task.FlowRunDetailReply
+	25, // 10: api.shared.task.OutboxMultiReply.data:type_name -> api.shared.task.OutboxDetailReply
+	25, // 11: api.shared.task.OutboxListReply.data:type_name -> api.shared.task.OutboxDetailReply
+	30, // 12: api.shared.task.SubmissionMultiReply.data:type_name -> api.shared.task.SubmissionDetailReply
+	30, // 13: api.shared.task.SubmissionListReply.data:type_name -> api.shared.task.SubmissionDetailReply
+	35, // 14: api.shared.task.TaskMultiReply.data:type_name -> api.shared.task.TaskDetailReply
+	35, // 15: api.shared.task.TaskListReply.data:type_name -> api.shared.task.TaskDetailReply
+	56, // 16: api.shared.task.TemplateDetailReply.draftVersion:type_name -> api.shared.task.TemplateVersionDetailReply
+	56, // 17: api.shared.task.TemplateDetailReply.publishedVersion:type_name -> api.shared.task.TemplateVersionDetailReply
+	40, // 18: api.shared.task.TemplateMultiReply.data:type_name -> api.shared.task.TemplateDetailReply
+	58, // 19: api.shared.task.TemplateRowsItem.draftVersion:type_name -> api.shared.task.TemplateVersionRowsItem
+	58, // 20: api.shared.task.TemplateRowsItem.publishedVersion:type_name -> api.shared.task.TemplateVersionRowsItem
+	42, // 21: api.shared.task.TemplateRowsReply.data:type_name -> api.shared.task.TemplateRowsItem
+	42, // 22: api.shared.task.TemplateListReply.data:type_name -> api.shared.task.TemplateRowsItem
+	75, // 23: api.shared.task.QueryTemplateRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	75, // 24: api.shared.task.ListTemplateRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	76, // 25: api.shared.task.TemplateDraftInput.formSchema:type_name -> google.protobuf.Struct
+	66, // 26: api.shared.task.TemplateDraftInput.titleI18n:type_name -> api.shared.task.TemplateDraftInput.TitleI18nEntry
+	49, // 27: api.shared.task.AddTemplateRequest.draft:type_name -> api.shared.task.TemplateDraftInput
+	49, // 28: api.shared.task.AddTemplateDraftRequest.draft:type_name -> api.shared.task.TemplateDraftInput
+	49, // 29: api.shared.task.EditTemplateDraftRequest.draft:type_name -> api.shared.task.TemplateDraftInput
+	76, // 30: api.shared.task.TemplateVersionDetailReply.formSchema:type_name -> google.protobuf.Struct
+	67, // 31: api.shared.task.TemplateVersionDetailReply.titleI18n:type_name -> api.shared.task.TemplateVersionDetailReply.TitleI18nEntry
+	56, // 32: api.shared.task.TemplateVersionMultiReply.data:type_name -> api.shared.task.TemplateVersionDetailReply
+	68, // 33: api.shared.task.TemplateVersionRowsItem.titleI18n:type_name -> api.shared.task.TemplateVersionRowsItem.TitleI18nEntry
+	58, // 34: api.shared.task.TemplateVersionRowsReply.data:type_name -> api.shared.task.TemplateVersionRowsItem
+	58, // 35: api.shared.task.TemplateVersionListReply.data:type_name -> api.shared.task.TemplateVersionRowsItem
+	69, // 36: api.shared.task.QueryTemplateVersionRequest.titleI18n:type_name -> api.shared.task.QueryTemplateVersionRequest.TitleI18nEntry
+	70, // 37: api.shared.task.QueryTemplateVersionRequest.titleI18nLike:type_name -> api.shared.task.QueryTemplateVersionRequest.TitleI18nLikeEntry
+	71, // 38: api.shared.task.QueryTemplateVersionRequest.titleI18nNotLike:type_name -> api.shared.task.QueryTemplateVersionRequest.TitleI18nNotLikeEntry
+	75, // 39: api.shared.task.QueryTemplateVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	72, // 40: api.shared.task.ListTemplateVersionRequest.titleI18n:type_name -> api.shared.task.ListTemplateVersionRequest.TitleI18nEntry
+	73, // 41: api.shared.task.ListTemplateVersionRequest.titleI18nLike:type_name -> api.shared.task.ListTemplateVersionRequest.TitleI18nLikeEntry
+	74, // 42: api.shared.task.ListTemplateVersionRequest.titleI18nNotLike:type_name -> api.shared.task.ListTemplateVersionRequest.TitleI18nNotLikeEntry
+	75, // 43: api.shared.task.ListTemplateVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // [44:44] is the sub-list for method output_type
+	44, // [44:44] is the sub-list for method input_type
+	44, // [44:44] is the sub-list for extension type_name
+	44, // [44:44] is the sub-list for extension extendee
+	0,  // [0:44] is the sub-list for field type_name
 }
 
 func init() { file_shared_task_v1_auto_message_proto_init() }
@@ -1438,16 +6990,26 @@ func file_shared_task_v1_auto_message_proto_init() {
 	if File_shared_task_v1_auto_message_proto != nil {
 		return
 	}
-	file_shared_task_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_shared_task_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
-	file_shared_task_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[47].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[48].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[52].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[56].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[58].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[63].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
+	file_shared_task_v1_auto_message_proto_msgTypes[65].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_task_v1_auto_message_proto_rawDesc), len(file_shared_task_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   75,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

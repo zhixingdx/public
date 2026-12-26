@@ -2283,6 +2283,8 @@ type EventAttendeeDetailReply struct {
 	ResponseStatus string `protobuf:"bytes,7,opt,name=responseStatus,proto3" json:"responseStatus,omitempty"`
 	// 主体可见字段级别
 	Visibility string `protobuf:"bytes,8,opt,name=visibility,proto3" json:"visibility,omitempty"`
+	// 受邀账号所属租户，空表示日程所属租户
+	SubjectTenantID string `protobuf:"bytes,9,opt,name=subjectTenantID,proto3" json:"subjectTenantID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2373,6 +2375,13 @@ func (x *EventAttendeeDetailReply) GetResponseStatus() string {
 func (x *EventAttendeeDetailReply) GetVisibility() string {
 	if x != nil {
 		return x.Visibility
+	}
+	return ""
+}
+
+func (x *EventAttendeeDetailReply) GetSubjectTenantID() string {
+	if x != nil {
+		return x.SubjectTenantID
 	}
 	return ""
 }
@@ -5439,7 +5448,7 @@ const file_shared_calendar_v1_auto_message_proto_rawDesc = "" +
 	"\x19OneEventAttachmentRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x1bMultiEventAttachmentRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xca\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf4\x02\n" +
 	"\x18EventAttendeeDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aeventID\x18\x02 \x01(\tR\aeventID\x12 \n" +
@@ -5450,7 +5459,8 @@ const file_shared_calendar_v1_auto_message_proto_rawDesc = "" +
 	"\x0eresponseStatus\x18\a \x01(\tR\x0eresponseStatus\x12\x1e\n" +
 	"\n" +
 	"visibility\x18\b \x01(\tR\n" +
-	"visibility\x12\x1f\n" +
+	"visibility\x12(\n" +
+	"\x0fsubjectTenantID\x18\t \x01(\tR\x0fsubjectTenantID\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +

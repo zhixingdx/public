@@ -8,9 +8,25 @@ import "base/tenant/v1/auto_message.proto";
 import "base/tenant/v1/plus_message.proto";
 import "google/protobuf/empty.proto";
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "apicommon/v1/common.proto";
 
 service BaseTenantManagePlus {
+  // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+  rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {post: "/api/base/tenant/manage/uploadCredential" body: "*"};
+  }
+
+  // 获取单位站点品牌
+  rpc GetManagedSite(ManageSiteRequest) returns (SiteSettingsReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/site/settings"};
+  }
+
+  // 编辑单位站点品牌
+  rpc EditManagedSite(EditManagedSiteRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {post: "/api/base/tenant/manage/site/edit" body: "*"};
+  }
+
   // 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
   rpc EnsureInitTenant(InitTenantRequest) returns (api.apicommon.Bool);
 
@@ -28,6 +44,15 @@ service BaseTenantManagePlus {
 
   // [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
   rpc ResolveTenantRealm(OneTenantRequest) returns (api.apicommon.Str);
+
+  // [仅内部 gRPC] 仅供 base-subscription 核对单位存在性、官方身份和可用渠道。
+  rpc CheckSubscriptionTenant(OneTenantRequest) returns (SubscriptionTenantReply);
+
+  // [仅内部 gRPC] 仅供 base-subscription 创建、调整适用范围前批量确认渠道存在。
+  rpc CheckSubscriptionRealms(CheckSubscriptionRealmsRequest) returns (api.apicommon.Bool);
+
+  // [仅内部 gRPC] 仅供 base-subscription 在单位批量查询和按期限筛选时确认官方身份。
+  rpc ListOfficialSubscriptionTenants(ListOfficialSubscriptionTenantsRequest) returns (ListOfficialSubscriptionTenantsReply);
 
   // [免权限] 获取租户类型
   rpc GetKindsMap(google.protobuf.Empty) returns (api.apicommon.StrMap) {

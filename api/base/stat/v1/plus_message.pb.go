@@ -1411,10 +1411,12 @@ func (x *SyncProjectionReply) GetFailedKeys() []string {
 // EngagementPrincipal 是已由可信接入层验证的稳定账号主体引用。
 type EngagementPrincipal struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// authority 必须原样使用 BaseSafe ParseToken 返回的 service。
+	// 经业务服务核验的会话账号域，如 shared-member 或 base-iam。
 	Authority string `protobuf:"bytes,1,opt,name=authority,proto3" json:"authority,omitempty"`
 	// id 必须是该 authority 下跨 Token 换发不变的账号 ID。
-	Id            string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// 员工必传真实账号租户，成员只允许资源租户，省略时由服务端绑定。
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1463,6 +1465,202 @@ func (x *EngagementPrincipal) GetId() string {
 	return ""
 }
 
+func (x *EngagementPrincipal) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+// ListEngagementPrincipalProgressRequest 限定在当前资源租户与一个获准业务动作内。
+type ListEngagementPrincipalProgressRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Service       string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
+	Action        string                 `protobuf:"bytes,2,opt,name=action,proto3" json:"action,omitempty"`
+	Principal     *EngagementPrincipal   `protobuf:"bytes,3,opt,name=principal,proto3" json:"principal,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Cursor        string                 `protobuf:"bytes,5,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEngagementPrincipalProgressRequest) Reset() {
+	*x = ListEngagementPrincipalProgressRequest{}
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEngagementPrincipalProgressRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEngagementPrincipalProgressRequest) ProtoMessage() {}
+
+func (x *ListEngagementPrincipalProgressRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEngagementPrincipalProgressRequest.ProtoReflect.Descriptor instead.
+func (*ListEngagementPrincipalProgressRequest) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ListEngagementPrincipalProgressRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *ListEngagementPrincipalProgressRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ListEngagementPrincipalProgressRequest) GetPrincipal() *EngagementPrincipal {
+	if x != nil {
+		return x.Principal
+	}
+	return nil
+}
+
+func (x *ListEngagementPrincipalProgressRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListEngagementPrincipalProgressRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+type EngagementPrincipalProgress struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	BizID         string                      `protobuf:"bytes,1,opt,name=bizID,proto3" json:"bizID,omitempty"`
+	Revision      string                      `protobuf:"bytes,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	Progress      *EngagementProgressSnapshot `protobuf:"bytes,3,opt,name=progress,proto3" json:"progress,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EngagementPrincipalProgress) Reset() {
+	*x = EngagementPrincipalProgress{}
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EngagementPrincipalProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EngagementPrincipalProgress) ProtoMessage() {}
+
+func (x *EngagementPrincipalProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EngagementPrincipalProgress.ProtoReflect.Descriptor instead.
+func (*EngagementPrincipalProgress) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *EngagementPrincipalProgress) GetBizID() string {
+	if x != nil {
+		return x.BizID
+	}
+	return ""
+}
+
+func (x *EngagementPrincipalProgress) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
+func (x *EngagementPrincipalProgress) GetProgress() *EngagementProgressSnapshot {
+	if x != nil {
+		return x.Progress
+	}
+	return nil
+}
+
+type ListEngagementPrincipalProgressReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*EngagementPrincipalProgress `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                         `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEngagementPrincipalProgressReply) Reset() {
+	*x = ListEngagementPrincipalProgressReply{}
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEngagementPrincipalProgressReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEngagementPrincipalProgressReply) ProtoMessage() {}
+
+func (x *ListEngagementPrincipalProgressReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEngagementPrincipalProgressReply.ProtoReflect.Descriptor instead.
+func (*ListEngagementPrincipalProgressReply) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ListEngagementPrincipalProgressReply) GetData() []*EngagementPrincipalProgress {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListEngagementPrincipalProgressReply) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
 // EngagementContext 是可选的业务无关上下文引用。
 type EngagementContext struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1474,7 +1672,7 @@ type EngagementContext struct {
 
 func (x *EngagementContext) Reset() {
 	*x = EngagementContext{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1486,7 +1684,7 @@ func (x *EngagementContext) String() string {
 func (*EngagementContext) ProtoMessage() {}
 
 func (x *EngagementContext) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1499,7 +1697,7 @@ func (x *EngagementContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementContext.ProtoReflect.Descriptor instead.
 func (*EngagementContext) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *EngagementContext) GetType() string {
@@ -1527,7 +1725,7 @@ type EngagementRoute struct {
 
 func (x *EngagementRoute) Reset() {
 	*x = EngagementRoute{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1539,7 +1737,7 @@ func (x *EngagementRoute) String() string {
 func (*EngagementRoute) ProtoMessage() {}
 
 func (x *EngagementRoute) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1552,7 +1750,7 @@ func (x *EngagementRoute) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementRoute.ProtoReflect.Descriptor instead.
 func (*EngagementRoute) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *EngagementRoute) GetVersion() string {
@@ -1587,7 +1785,7 @@ type EngagementProgressSnapshot struct {
 
 func (x *EngagementProgressSnapshot) Reset() {
 	*x = EngagementProgressSnapshot{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1599,7 +1797,7 @@ func (x *EngagementProgressSnapshot) String() string {
 func (*EngagementProgressSnapshot) ProtoMessage() {}
 
 func (x *EngagementProgressSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1612,7 +1810,7 @@ func (x *EngagementProgressSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementProgressSnapshot.ProtoReflect.Descriptor instead.
 func (*EngagementProgressSnapshot) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *EngagementProgressSnapshot) GetAcceptedDurationMS() int64 {
@@ -1682,7 +1880,7 @@ type OpenEngagementSessionRequest struct {
 
 func (x *OpenEngagementSessionRequest) Reset() {
 	*x = OpenEngagementSessionRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1694,7 +1892,7 @@ func (x *OpenEngagementSessionRequest) String() string {
 func (*OpenEngagementSessionRequest) ProtoMessage() {}
 
 func (x *OpenEngagementSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1707,7 +1905,7 @@ func (x *OpenEngagementSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenEngagementSessionRequest.ProtoReflect.Descriptor instead.
 func (*OpenEngagementSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *OpenEngagementSessionRequest) GetBizCall() *v1.BizCall {
@@ -1781,7 +1979,7 @@ type OpenEngagementSessionReply struct {
 
 func (x *OpenEngagementSessionReply) Reset() {
 	*x = OpenEngagementSessionReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1793,7 +1991,7 @@ func (x *OpenEngagementSessionReply) String() string {
 func (*OpenEngagementSessionReply) ProtoMessage() {}
 
 func (x *OpenEngagementSessionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1806,7 +2004,7 @@ func (x *OpenEngagementSessionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenEngagementSessionReply.ProtoReflect.Descriptor instead.
 func (*OpenEngagementSessionReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *OpenEngagementSessionReply) GetSessionID() string {
@@ -1916,7 +2114,7 @@ type RefreshEngagementSessionRequest struct {
 
 func (x *RefreshEngagementSessionRequest) Reset() {
 	*x = RefreshEngagementSessionRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1928,7 +2126,7 @@ func (x *RefreshEngagementSessionRequest) String() string {
 func (*RefreshEngagementSessionRequest) ProtoMessage() {}
 
 func (x *RefreshEngagementSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1941,7 +2139,7 @@ func (x *RefreshEngagementSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshEngagementSessionRequest.ProtoReflect.Descriptor instead.
 func (*RefreshEngagementSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *RefreshEngagementSessionRequest) GetSessionID() string {
@@ -2009,7 +2207,7 @@ type RefreshEngagementSessionReply struct {
 
 func (x *RefreshEngagementSessionReply) Reset() {
 	*x = RefreshEngagementSessionReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2021,7 +2219,7 @@ func (x *RefreshEngagementSessionReply) String() string {
 func (*RefreshEngagementSessionReply) ProtoMessage() {}
 
 func (x *RefreshEngagementSessionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2034,7 +2232,7 @@ func (x *RefreshEngagementSessionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshEngagementSessionReply.ProtoReflect.Descriptor instead.
 func (*RefreshEngagementSessionReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *RefreshEngagementSessionReply) GetSessionID() string {
@@ -2103,7 +2301,7 @@ type ReportEngagementSignalRequest struct {
 
 func (x *ReportEngagementSignalRequest) Reset() {
 	*x = ReportEngagementSignalRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2115,7 +2313,7 @@ func (x *ReportEngagementSignalRequest) String() string {
 func (*ReportEngagementSignalRequest) ProtoMessage() {}
 
 func (x *ReportEngagementSignalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2128,7 +2326,7 @@ func (x *ReportEngagementSignalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportEngagementSignalRequest.ProtoReflect.Descriptor instead.
 func (*ReportEngagementSignalRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ReportEngagementSignalRequest) GetSessionID() string {
@@ -2203,7 +2401,7 @@ type ReportEngagementSignalReply struct {
 
 func (x *ReportEngagementSignalReply) Reset() {
 	*x = ReportEngagementSignalReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2215,7 +2413,7 @@ func (x *ReportEngagementSignalReply) String() string {
 func (*ReportEngagementSignalReply) ProtoMessage() {}
 
 func (x *ReportEngagementSignalReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2228,7 +2426,7 @@ func (x *ReportEngagementSignalReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportEngagementSignalReply.ProtoReflect.Descriptor instead.
 func (*ReportEngagementSignalReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{28}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ReportEngagementSignalReply) GetDecision() EngagementDecision {
@@ -2295,7 +2493,7 @@ type CloseEngagementSessionRequest struct {
 
 func (x *CloseEngagementSessionRequest) Reset() {
 	*x = CloseEngagementSessionRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2307,7 +2505,7 @@ func (x *CloseEngagementSessionRequest) String() string {
 func (*CloseEngagementSessionRequest) ProtoMessage() {}
 
 func (x *CloseEngagementSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2320,7 +2518,7 @@ func (x *CloseEngagementSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseEngagementSessionRequest.ProtoReflect.Descriptor instead.
 func (*CloseEngagementSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CloseEngagementSessionRequest) GetSessionID() string {
@@ -2379,7 +2577,7 @@ type CloseEngagementSessionReply struct {
 
 func (x *CloseEngagementSessionReply) Reset() {
 	*x = CloseEngagementSessionReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2391,7 +2589,7 @@ func (x *CloseEngagementSessionReply) String() string {
 func (*CloseEngagementSessionReply) ProtoMessage() {}
 
 func (x *CloseEngagementSessionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2404,7 +2602,7 @@ func (x *CloseEngagementSessionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseEngagementSessionReply.ProtoReflect.Descriptor instead.
 func (*CloseEngagementSessionReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CloseEngagementSessionReply) GetDecision() EngagementDecision {
@@ -2455,7 +2653,7 @@ type GetEngagementProgressRequest struct {
 
 func (x *GetEngagementProgressRequest) Reset() {
 	*x = GetEngagementProgressRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2467,7 +2665,7 @@ func (x *GetEngagementProgressRequest) String() string {
 func (*GetEngagementProgressRequest) ProtoMessage() {}
 
 func (x *GetEngagementProgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2480,7 +2678,7 @@ func (x *GetEngagementProgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEngagementProgressRequest.ProtoReflect.Descriptor instead.
 func (*GetEngagementProgressRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetEngagementProgressRequest) GetBizCall() *v1.BizCall {
@@ -2514,7 +2712,7 @@ type GetEngagementProgressReply struct {
 
 func (x *GetEngagementProgressReply) Reset() {
 	*x = GetEngagementProgressReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2526,7 +2724,7 @@ func (x *GetEngagementProgressReply) String() string {
 func (*GetEngagementProgressReply) ProtoMessage() {}
 
 func (x *GetEngagementProgressReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2539,7 +2737,7 @@ func (x *GetEngagementProgressReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEngagementProgressReply.ProtoReflect.Descriptor instead.
 func (*GetEngagementProgressReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetEngagementProgressReply) GetProgress() *EngagementProgressSnapshot {
@@ -2570,7 +2768,7 @@ type EngagementBizCallParticipant struct {
 
 func (x *EngagementBizCallParticipant) Reset() {
 	*x = EngagementBizCallParticipant{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2582,7 +2780,7 @@ func (x *EngagementBizCallParticipant) String() string {
 func (*EngagementBizCallParticipant) ProtoMessage() {}
 
 func (x *EngagementBizCallParticipant) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2595,7 +2793,7 @@ func (x *EngagementBizCallParticipant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementBizCallParticipant.ProtoReflect.Descriptor instead.
 func (*EngagementBizCallParticipant) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *EngagementBizCallParticipant) GetIdentityKind() EngagementIdentityKind {
@@ -2684,7 +2882,7 @@ type ListEngagementBizCallParticipantsRequest struct {
 
 func (x *ListEngagementBizCallParticipantsRequest) Reset() {
 	*x = ListEngagementBizCallParticipantsRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2696,7 +2894,7 @@ func (x *ListEngagementBizCallParticipantsRequest) String() string {
 func (*ListEngagementBizCallParticipantsRequest) ProtoMessage() {}
 
 func (x *ListEngagementBizCallParticipantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2709,7 +2907,7 @@ func (x *ListEngagementBizCallParticipantsRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ListEngagementBizCallParticipantsRequest.ProtoReflect.Descriptor instead.
 func (*ListEngagementBizCallParticipantsRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListEngagementBizCallParticipantsRequest) GetBizCall() *v1.BizCall {
@@ -2759,7 +2957,7 @@ type ListEngagementBizCallParticipantsReply struct {
 
 func (x *ListEngagementBizCallParticipantsReply) Reset() {
 	*x = ListEngagementBizCallParticipantsReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2771,7 +2969,7 @@ func (x *ListEngagementBizCallParticipantsReply) String() string {
 func (*ListEngagementBizCallParticipantsReply) ProtoMessage() {}
 
 func (x *ListEngagementBizCallParticipantsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2784,7 +2982,7 @@ func (x *ListEngagementBizCallParticipantsReply) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListEngagementBizCallParticipantsReply.ProtoReflect.Descriptor instead.
 func (*ListEngagementBizCallParticipantsReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{35}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListEngagementBizCallParticipantsReply) GetData() []*EngagementBizCallParticipant {
@@ -2813,7 +3011,7 @@ type GetEngagementBizCallSummaryRequest struct {
 
 func (x *GetEngagementBizCallSummaryRequest) Reset() {
 	*x = GetEngagementBizCallSummaryRequest{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2825,7 +3023,7 @@ func (x *GetEngagementBizCallSummaryRequest) String() string {
 func (*GetEngagementBizCallSummaryRequest) ProtoMessage() {}
 
 func (x *GetEngagementBizCallSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2838,7 +3036,7 @@ func (x *GetEngagementBizCallSummaryRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetEngagementBizCallSummaryRequest.ProtoReflect.Descriptor instead.
 func (*GetEngagementBizCallSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetEngagementBizCallSummaryRequest) GetBizCall() *v1.BizCall {
@@ -2875,13 +3073,15 @@ type GetEngagementBizCallSummaryReply struct {
 	TotalUniqueAcceptedDurationMS   int64  `protobuf:"varint,7,opt,name=totalUniqueAcceptedDurationMS,proto3" json:"totalUniqueAcceptedDurationMS,omitempty"`
 	AverageUniqueAcceptedDurationMS int64  `protobuf:"varint,8,opt,name=averageUniqueAcceptedDurationMS,proto3" json:"averageUniqueAcceptedDurationMS,omitempty"`
 	IncompleteParticipantCount      uint64 `protobuf:"varint,9,opt,name=incompleteParticipantCount,proto3" json:"incompleteParticipantCount,omitempty"`
-	unknownFields                   protoimpl.UnknownFields
-	sizeCache                       protoimpl.SizeCache
+	// 仅按已验证的账号来源归组，匿名设备不进入账号分组。
+	ByAuthority   map[string]*EngagementAuthoritySummary `protobuf:"bytes,10,rep,name=byAuthority,proto3" json:"byAuthority,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetEngagementBizCallSummaryReply) Reset() {
 	*x = GetEngagementBizCallSummaryReply{}
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2893,7 +3093,7 @@ func (x *GetEngagementBizCallSummaryReply) String() string {
 func (*GetEngagementBizCallSummaryReply) ProtoMessage() {}
 
 func (x *GetEngagementBizCallSummaryReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2906,7 +3106,7 @@ func (x *GetEngagementBizCallSummaryReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEngagementBizCallSummaryReply.ProtoReflect.Descriptor instead.
 func (*GetEngagementBizCallSummaryReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{37}
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetEngagementBizCallSummaryReply) GetParticipantCount() uint64 {
@@ -2968,6 +3168,65 @@ func (x *GetEngagementBizCallSummaryReply) GetAverageUniqueAcceptedDurationMS() 
 func (x *GetEngagementBizCallSummaryReply) GetIncompleteParticipantCount() uint64 {
 	if x != nil {
 		return x.IncompleteParticipantCount
+	}
+	return 0
+}
+
+func (x *GetEngagementBizCallSummaryReply) GetByAuthority() map[string]*EngagementAuthoritySummary {
+	if x != nil {
+		return x.ByAuthority
+	}
+	return nil
+}
+
+type EngagementAuthoritySummary struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	ParticipantCount         uint64                 `protobuf:"varint,1,opt,name=participantCount,proto3" json:"participantCount,omitempty"`
+	UniqueAcceptedDurationMS int64                  `protobuf:"varint,2,opt,name=uniqueAcceptedDurationMS,proto3" json:"uniqueAcceptedDurationMS,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *EngagementAuthoritySummary) Reset() {
+	*x = EngagementAuthoritySummary{}
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EngagementAuthoritySummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EngagementAuthoritySummary) ProtoMessage() {}
+
+func (x *EngagementAuthoritySummary) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EngagementAuthoritySummary.ProtoReflect.Descriptor instead.
+func (*EngagementAuthoritySummary) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *EngagementAuthoritySummary) GetParticipantCount() uint64 {
+	if x != nil {
+		return x.ParticipantCount
+	}
+	return 0
+}
+
+func (x *EngagementAuthoritySummary) GetUniqueAcceptedDurationMS() int64 {
+	if x != nil {
+		return x.UniqueAcceptedDurationMS
 	}
 	return 0
 }
@@ -3087,10 +3346,26 @@ const file_base_stat_v1_plus_message_proto_rawDesc = "" +
 	"\x06failed\x18\x02 \x01(\x05R\x06failed\x12\x1e\n" +
 	"\n" +
 	"failedKeys\x18\x03 \x03(\tR\n" +
-	"failedKeys\"C\n" +
+	"failedKeys\"_\n" +
 	"\x13EngagementPrincipal\x12\x1c\n" +
 	"\tauthority\x18\x01 \x01(\tR\tauthority\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\"7\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1a\n" +
+	"\btenantID\x18\x03 \x01(\tR\btenantID\"\xd0\x01\n" +
+	"&ListEngagementPrincipalProgressRequest\x12\x18\n" +
+	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
+	"\x06action\x18\x02 \x01(\tR\x06action\x12@\n" +
+	"\tprincipal\x18\x03 \x01(\v2\".api.base.stat.EngagementPrincipalR\tprincipal\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\x12\x16\n" +
+	"\x06cursor\x18\x05 \x01(\tR\x06cursor\"\x96\x01\n" +
+	"\x1bEngagementPrincipalProgress\x12\x14\n" +
+	"\x05bizID\x18\x01 \x01(\tR\x05bizID\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\tR\brevision\x12E\n" +
+	"\bprogress\x18\x03 \x01(\v2).api.base.stat.EngagementProgressSnapshotR\bprogress\"\x86\x01\n" +
+	"$ListEngagementPrincipalProgressReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.stat.EngagementPrincipalProgressR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"7\n" +
 	"\x11EngagementContext\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\"A\n" +
@@ -3213,7 +3488,7 @@ const file_base_stat_v1_plus_message_proto_rawDesc = "" +
 	"\"GetEngagementBizCallSummaryRequest\x120\n" +
 	"\abizCall\x18\x01 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\tR\brevision\x12I\n" +
-	"\fidentityKind\x18\x03 \x01(\x0e2%.api.base.stat.EngagementIdentityKindR\fidentityKind\"\xba\x04\n" +
+	"\fidentityKind\x18\x03 \x01(\x0e2%.api.base.stat.EngagementIdentityKindR\fidentityKind\"\x89\x06\n" +
 	" GetEngagementBizCallSummaryReply\x12*\n" +
 	"\x10participantCount\x18\x01 \x01(\x04R\x10participantCount\x12<\n" +
 	"\x19principalParticipantCount\x18\x02 \x01(\x04R\x19principalParticipantCount\x126\n" +
@@ -3223,7 +3498,15 @@ const file_base_stat_v1_plus_message_proto_rawDesc = "" +
 	"\x11totalSessionCount\x18\x06 \x01(\x04R\x11totalSessionCount\x12D\n" +
 	"\x1dtotalUniqueAcceptedDurationMS\x18\a \x01(\x03R\x1dtotalUniqueAcceptedDurationMS\x12H\n" +
 	"\x1faverageUniqueAcceptedDurationMS\x18\b \x01(\x03R\x1faverageUniqueAcceptedDurationMS\x12>\n" +
-	"\x1aincompleteParticipantCount\x18\t \x01(\x04R\x1aincompleteParticipantCount*\xd0\x01\n" +
+	"\x1aincompleteParticipantCount\x18\t \x01(\x04R\x1aincompleteParticipantCount\x12b\n" +
+	"\vbyAuthority\x18\n" +
+	" \x03(\v2@.api.base.stat.GetEngagementBizCallSummaryReply.ByAuthorityEntryR\vbyAuthority\x1ai\n" +
+	"\x10ByAuthorityEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12?\n" +
+	"\x05value\x18\x02 \x01(\v2).api.base.stat.EngagementAuthoritySummaryR\x05value:\x028\x01\"\x84\x01\n" +
+	"\x1aEngagementAuthoritySummary\x12*\n" +
+	"\x10participantCount\x18\x01 \x01(\x04R\x10participantCount\x12:\n" +
+	"\x18uniqueAcceptedDurationMS\x18\x02 \x01(\x03R\x18uniqueAcceptedDurationMS*\xd0\x01\n" +
 	"\x10EngagementSignal\x12!\n" +
 	"\x1dENGAGEMENT_SIGNAL_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18ENGAGEMENT_SIGNAL_ACTIVE\x10\x01\x12\x1f\n" +
@@ -3256,7 +3539,7 @@ func file_base_stat_v1_plus_message_proto_rawDescGZIP() []byte {
 }
 
 var file_base_stat_v1_plus_message_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_base_stat_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
+var file_base_stat_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
 var file_base_stat_v1_plus_message_proto_goTypes = []any{
 	(EngagementSignal)(0),                            // 0: api.base.stat.EngagementSignal
 	(EngagementDecision)(0),                          // 1: api.base.stat.EngagementDecision
@@ -3281,75 +3564,85 @@ var file_base_stat_v1_plus_message_proto_goTypes = []any{
 	(*SyncProjectionRequest)(nil),                    // 20: api.base.stat.SyncProjectionRequest
 	(*SyncProjectionReply)(nil),                      // 21: api.base.stat.SyncProjectionReply
 	(*EngagementPrincipal)(nil),                      // 22: api.base.stat.EngagementPrincipal
-	(*EngagementContext)(nil),                        // 23: api.base.stat.EngagementContext
-	(*EngagementRoute)(nil),                          // 24: api.base.stat.EngagementRoute
-	(*EngagementProgressSnapshot)(nil),               // 25: api.base.stat.EngagementProgressSnapshot
-	(*OpenEngagementSessionRequest)(nil),             // 26: api.base.stat.OpenEngagementSessionRequest
-	(*OpenEngagementSessionReply)(nil),               // 27: api.base.stat.OpenEngagementSessionReply
-	(*RefreshEngagementSessionRequest)(nil),          // 28: api.base.stat.RefreshEngagementSessionRequest
-	(*RefreshEngagementSessionReply)(nil),            // 29: api.base.stat.RefreshEngagementSessionReply
-	(*ReportEngagementSignalRequest)(nil),            // 30: api.base.stat.ReportEngagementSignalRequest
-	(*ReportEngagementSignalReply)(nil),              // 31: api.base.stat.ReportEngagementSignalReply
-	(*CloseEngagementSessionRequest)(nil),            // 32: api.base.stat.CloseEngagementSessionRequest
-	(*CloseEngagementSessionReply)(nil),              // 33: api.base.stat.CloseEngagementSessionReply
-	(*GetEngagementProgressRequest)(nil),             // 34: api.base.stat.GetEngagementProgressRequest
-	(*GetEngagementProgressReply)(nil),               // 35: api.base.stat.GetEngagementProgressReply
-	(*EngagementBizCallParticipant)(nil),             // 36: api.base.stat.EngagementBizCallParticipant
-	(*ListEngagementBizCallParticipantsRequest)(nil), // 37: api.base.stat.ListEngagementBizCallParticipantsRequest
-	(*ListEngagementBizCallParticipantsReply)(nil),   // 38: api.base.stat.ListEngagementBizCallParticipantsReply
-	(*GetEngagementBizCallSummaryRequest)(nil),       // 39: api.base.stat.GetEngagementBizCallSummaryRequest
-	(*GetEngagementBizCallSummaryReply)(nil),         // 40: api.base.stat.GetEngagementBizCallSummaryReply
-	nil,                                              // 41: api.base.stat.GetCountReply.DataEntry
-	nil,                                              // 42: api.base.stat.GetCountMapReply.DataEntry
-	nil,                                              // 43: api.base.stat.ProjectionConfig.FieldMappingEntry
-	(*structpb.Struct)(nil),                          // 44: google.protobuf.Struct
-	(*v1.BizCall)(nil),                               // 45: api.apicommon.BizCall
+	(*ListEngagementPrincipalProgressRequest)(nil),   // 23: api.base.stat.ListEngagementPrincipalProgressRequest
+	(*EngagementPrincipalProgress)(nil),              // 24: api.base.stat.EngagementPrincipalProgress
+	(*ListEngagementPrincipalProgressReply)(nil),     // 25: api.base.stat.ListEngagementPrincipalProgressReply
+	(*EngagementContext)(nil),                        // 26: api.base.stat.EngagementContext
+	(*EngagementRoute)(nil),                          // 27: api.base.stat.EngagementRoute
+	(*EngagementProgressSnapshot)(nil),               // 28: api.base.stat.EngagementProgressSnapshot
+	(*OpenEngagementSessionRequest)(nil),             // 29: api.base.stat.OpenEngagementSessionRequest
+	(*OpenEngagementSessionReply)(nil),               // 30: api.base.stat.OpenEngagementSessionReply
+	(*RefreshEngagementSessionRequest)(nil),          // 31: api.base.stat.RefreshEngagementSessionRequest
+	(*RefreshEngagementSessionReply)(nil),            // 32: api.base.stat.RefreshEngagementSessionReply
+	(*ReportEngagementSignalRequest)(nil),            // 33: api.base.stat.ReportEngagementSignalRequest
+	(*ReportEngagementSignalReply)(nil),              // 34: api.base.stat.ReportEngagementSignalReply
+	(*CloseEngagementSessionRequest)(nil),            // 35: api.base.stat.CloseEngagementSessionRequest
+	(*CloseEngagementSessionReply)(nil),              // 36: api.base.stat.CloseEngagementSessionReply
+	(*GetEngagementProgressRequest)(nil),             // 37: api.base.stat.GetEngagementProgressRequest
+	(*GetEngagementProgressReply)(nil),               // 38: api.base.stat.GetEngagementProgressReply
+	(*EngagementBizCallParticipant)(nil),             // 39: api.base.stat.EngagementBizCallParticipant
+	(*ListEngagementBizCallParticipantsRequest)(nil), // 40: api.base.stat.ListEngagementBizCallParticipantsRequest
+	(*ListEngagementBizCallParticipantsReply)(nil),   // 41: api.base.stat.ListEngagementBizCallParticipantsReply
+	(*GetEngagementBizCallSummaryRequest)(nil),       // 42: api.base.stat.GetEngagementBizCallSummaryRequest
+	(*GetEngagementBizCallSummaryReply)(nil),         // 43: api.base.stat.GetEngagementBizCallSummaryReply
+	(*EngagementAuthoritySummary)(nil),               // 44: api.base.stat.EngagementAuthoritySummary
+	nil,                                              // 45: api.base.stat.GetCountReply.DataEntry
+	nil,                                              // 46: api.base.stat.GetCountMapReply.DataEntry
+	nil,                                              // 47: api.base.stat.ProjectionConfig.FieldMappingEntry
+	nil,                                              // 48: api.base.stat.GetEngagementBizCallSummaryReply.ByAuthorityEntry
+	(*structpb.Struct)(nil),                          // 49: google.protobuf.Struct
+	(*v1.BizCall)(nil),                               // 50: api.apicommon.BizCall
 }
 var file_base_stat_v1_plus_message_proto_depIdxs = []int32{
-	41, // 0: api.base.stat.GetCountReply.data:type_name -> api.base.stat.GetCountReply.DataEntry
-	42, // 1: api.base.stat.GetCountMapReply.data:type_name -> api.base.stat.GetCountMapReply.DataEntry
+	45, // 0: api.base.stat.GetCountReply.data:type_name -> api.base.stat.GetCountReply.DataEntry
+	46, // 1: api.base.stat.GetCountMapReply.data:type_name -> api.base.stat.GetCountMapReply.DataEntry
 	5,  // 2: api.base.stat.CountKeyOpItem.ops:type_name -> api.base.stat.CountOpItem
-	44, // 3: api.base.stat.CountKeyOpItem.extra:type_name -> google.protobuf.Struct
+	49, // 3: api.base.stat.CountKeyOpItem.extra:type_name -> google.protobuf.Struct
 	6,  // 4: api.base.stat.CountOpRequest.ops:type_name -> api.base.stat.CountKeyOpItem
-	44, // 5: api.base.stat.CountOpRequest.extra:type_name -> google.protobuf.Struct
+	49, // 5: api.base.stat.CountOpRequest.extra:type_name -> google.protobuf.Struct
 	6,  // 6: api.base.stat.CountMapKeyOpItem.ops:type_name -> api.base.stat.CountKeyOpItem
 	8,  // 7: api.base.stat.CountMapOpRequest.ops:type_name -> api.base.stat.CountMapKeyOpItem
-	44, // 8: api.base.stat.CountMapOpRequest.extra:type_name -> google.protobuf.Struct
+	49, // 8: api.base.stat.CountMapOpRequest.extra:type_name -> google.protobuf.Struct
 	6,  // 9: api.base.stat.GetCountRequest.ops:type_name -> api.base.stat.CountKeyOpItem
 	8,  // 10: api.base.stat.GetCountMapRequest.ops:type_name -> api.base.stat.CountMapKeyOpItem
-	44, // 11: api.base.stat.ExecStatQueryRequest.params:type_name -> google.protobuf.Struct
-	44, // 12: api.base.stat.ExecStatQueryReply.data:type_name -> google.protobuf.Struct
-	43, // 13: api.base.stat.ProjectionConfig.fieldMapping:type_name -> api.base.stat.ProjectionConfig.FieldMappingEntry
+	49, // 11: api.base.stat.ExecStatQueryRequest.params:type_name -> google.protobuf.Struct
+	49, // 12: api.base.stat.ExecStatQueryReply.data:type_name -> google.protobuf.Struct
+	47, // 13: api.base.stat.ProjectionConfig.fieldMapping:type_name -> api.base.stat.ProjectionConfig.FieldMappingEntry
 	16, // 14: api.base.stat.EnsureProjectionRequest.projection:type_name -> api.base.stat.ProjectionConfig
 	16, // 15: api.base.stat.ProjectionReply.projection:type_name -> api.base.stat.ProjectionConfig
-	45, // 16: api.base.stat.OpenEngagementSessionRequest.bizCall:type_name -> api.apicommon.BizCall
-	22, // 17: api.base.stat.OpenEngagementSessionRequest.principal:type_name -> api.base.stat.EngagementPrincipal
-	23, // 18: api.base.stat.OpenEngagementSessionRequest.context:type_name -> api.base.stat.EngagementContext
-	24, // 19: api.base.stat.OpenEngagementSessionReply.route:type_name -> api.base.stat.EngagementRoute
-	25, // 20: api.base.stat.OpenEngagementSessionReply.progress:type_name -> api.base.stat.EngagementProgressSnapshot
-	24, // 21: api.base.stat.RefreshEngagementSessionRequest.route:type_name -> api.base.stat.EngagementRoute
-	24, // 22: api.base.stat.RefreshEngagementSessionReply.route:type_name -> api.base.stat.EngagementRoute
-	24, // 23: api.base.stat.ReportEngagementSignalRequest.route:type_name -> api.base.stat.EngagementRoute
-	0,  // 24: api.base.stat.ReportEngagementSignalRequest.signal:type_name -> api.base.stat.EngagementSignal
-	1,  // 25: api.base.stat.ReportEngagementSignalReply.decision:type_name -> api.base.stat.EngagementDecision
-	24, // 26: api.base.stat.CloseEngagementSessionRequest.route:type_name -> api.base.stat.EngagementRoute
-	1,  // 27: api.base.stat.CloseEngagementSessionReply.decision:type_name -> api.base.stat.EngagementDecision
-	45, // 28: api.base.stat.GetEngagementProgressRequest.bizCall:type_name -> api.apicommon.BizCall
-	22, // 29: api.base.stat.GetEngagementProgressRequest.principal:type_name -> api.base.stat.EngagementPrincipal
-	25, // 30: api.base.stat.GetEngagementProgressReply.progress:type_name -> api.base.stat.EngagementProgressSnapshot
-	2,  // 31: api.base.stat.EngagementBizCallParticipant.identityKind:type_name -> api.base.stat.EngagementIdentityKind
-	22, // 32: api.base.stat.EngagementBizCallParticipant.principal:type_name -> api.base.stat.EngagementPrincipal
-	45, // 33: api.base.stat.ListEngagementBizCallParticipantsRequest.bizCall:type_name -> api.apicommon.BizCall
-	2,  // 34: api.base.stat.ListEngagementBizCallParticipantsRequest.identityKind:type_name -> api.base.stat.EngagementIdentityKind
-	36, // 35: api.base.stat.ListEngagementBizCallParticipantsReply.data:type_name -> api.base.stat.EngagementBizCallParticipant
-	45, // 36: api.base.stat.GetEngagementBizCallSummaryRequest.bizCall:type_name -> api.apicommon.BizCall
-	2,  // 37: api.base.stat.GetEngagementBizCallSummaryRequest.identityKind:type_name -> api.base.stat.EngagementIdentityKind
-	3,  // 38: api.base.stat.GetCountMapReply.DataEntry.value:type_name -> api.base.stat.GetCountReply
-	39, // [39:39] is the sub-list for method output_type
-	39, // [39:39] is the sub-list for method input_type
-	39, // [39:39] is the sub-list for extension type_name
-	39, // [39:39] is the sub-list for extension extendee
-	0,  // [0:39] is the sub-list for field type_name
+	22, // 16: api.base.stat.ListEngagementPrincipalProgressRequest.principal:type_name -> api.base.stat.EngagementPrincipal
+	28, // 17: api.base.stat.EngagementPrincipalProgress.progress:type_name -> api.base.stat.EngagementProgressSnapshot
+	24, // 18: api.base.stat.ListEngagementPrincipalProgressReply.data:type_name -> api.base.stat.EngagementPrincipalProgress
+	50, // 19: api.base.stat.OpenEngagementSessionRequest.bizCall:type_name -> api.apicommon.BizCall
+	22, // 20: api.base.stat.OpenEngagementSessionRequest.principal:type_name -> api.base.stat.EngagementPrincipal
+	26, // 21: api.base.stat.OpenEngagementSessionRequest.context:type_name -> api.base.stat.EngagementContext
+	27, // 22: api.base.stat.OpenEngagementSessionReply.route:type_name -> api.base.stat.EngagementRoute
+	28, // 23: api.base.stat.OpenEngagementSessionReply.progress:type_name -> api.base.stat.EngagementProgressSnapshot
+	27, // 24: api.base.stat.RefreshEngagementSessionRequest.route:type_name -> api.base.stat.EngagementRoute
+	27, // 25: api.base.stat.RefreshEngagementSessionReply.route:type_name -> api.base.stat.EngagementRoute
+	27, // 26: api.base.stat.ReportEngagementSignalRequest.route:type_name -> api.base.stat.EngagementRoute
+	0,  // 27: api.base.stat.ReportEngagementSignalRequest.signal:type_name -> api.base.stat.EngagementSignal
+	1,  // 28: api.base.stat.ReportEngagementSignalReply.decision:type_name -> api.base.stat.EngagementDecision
+	27, // 29: api.base.stat.CloseEngagementSessionRequest.route:type_name -> api.base.stat.EngagementRoute
+	1,  // 30: api.base.stat.CloseEngagementSessionReply.decision:type_name -> api.base.stat.EngagementDecision
+	50, // 31: api.base.stat.GetEngagementProgressRequest.bizCall:type_name -> api.apicommon.BizCall
+	22, // 32: api.base.stat.GetEngagementProgressRequest.principal:type_name -> api.base.stat.EngagementPrincipal
+	28, // 33: api.base.stat.GetEngagementProgressReply.progress:type_name -> api.base.stat.EngagementProgressSnapshot
+	2,  // 34: api.base.stat.EngagementBizCallParticipant.identityKind:type_name -> api.base.stat.EngagementIdentityKind
+	22, // 35: api.base.stat.EngagementBizCallParticipant.principal:type_name -> api.base.stat.EngagementPrincipal
+	50, // 36: api.base.stat.ListEngagementBizCallParticipantsRequest.bizCall:type_name -> api.apicommon.BizCall
+	2,  // 37: api.base.stat.ListEngagementBizCallParticipantsRequest.identityKind:type_name -> api.base.stat.EngagementIdentityKind
+	39, // 38: api.base.stat.ListEngagementBizCallParticipantsReply.data:type_name -> api.base.stat.EngagementBizCallParticipant
+	50, // 39: api.base.stat.GetEngagementBizCallSummaryRequest.bizCall:type_name -> api.apicommon.BizCall
+	2,  // 40: api.base.stat.GetEngagementBizCallSummaryRequest.identityKind:type_name -> api.base.stat.EngagementIdentityKind
+	48, // 41: api.base.stat.GetEngagementBizCallSummaryReply.byAuthority:type_name -> api.base.stat.GetEngagementBizCallSummaryReply.ByAuthorityEntry
+	3,  // 42: api.base.stat.GetCountMapReply.DataEntry.value:type_name -> api.base.stat.GetCountReply
+	44, // 43: api.base.stat.GetEngagementBizCallSummaryReply.ByAuthorityEntry.value:type_name -> api.base.stat.EngagementAuthoritySummary
+	44, // [44:44] is the sub-list for method output_type
+	44, // [44:44] is the sub-list for method input_type
+	44, // [44:44] is the sub-list for extension type_name
+	44, // [44:44] is the sub-list for extension extendee
+	0,  // [0:44] is the sub-list for field type_name
 }
 
 func init() { file_base_stat_v1_plus_message_proto_init() }
@@ -3357,15 +3650,15 @@ func file_base_stat_v1_plus_message_proto_init() {
 	if File_base_stat_v1_plus_message_proto != nil {
 		return
 	}
-	file_base_stat_v1_plus_message_proto_msgTypes[23].OneofWrappers = []any{}
-	file_base_stat_v1_plus_message_proto_msgTypes[27].OneofWrappers = []any{}
+	file_base_stat_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
+	file_base_stat_v1_plus_message_proto_msgTypes[30].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_stat_v1_plus_message_proto_rawDesc), len(file_base_stat_v1_plus_message_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   41,
+			NumMessages:   46,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

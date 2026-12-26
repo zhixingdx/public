@@ -76,9 +76,9 @@ func (t ModelTool) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON 同时兼容标准 OpenAI function 包装与扁平工具描述的反序列化。
 func (t *ModelTool) UnmarshalJSON(data []byte) error {
 	var wrapped struct {
-		Type     string `json:"type"`
-		Name     string `json:"name"`
-		Desc     string `json:"description"`
+		Type     string          `json:"type"`
+		Name     string          `json:"name"`
+		Desc     string          `json:"description"`
 		Params   json.RawMessage `json:"parameters"`
 		Function *struct {
 			Name        string          `json:"name"`
@@ -270,10 +270,14 @@ type ModelStreamOptions struct {
 
 // ModelTurnResult 汇总单轮模型回复正文、按 index 组装完毕的 tool_calls、结束原因与 Token 用量。
 type ModelTurnResult struct {
-	Content      string
-	ToolCalls    []ModelToolCall
-	FinishReason string
-	Usage        Usage
+	// 非流式执行仅保留上游报告的标识，缺失时由调用方决定是否可接受。
+	RequestID         string
+	ModelName         string
+	DeploymentVersion string
+	Content           string
+	ToolCalls         []ModelToolCall
+	FinishReason      string
+	Usage             Usage
 }
 
 type ModelRequest struct {
@@ -537,9 +541,12 @@ func CompleteModelTurn(ctx context.Context, client *http.Client, endpoint, key s
 		return ModelTurnResult{}, ErrUpstream
 	}
 	var reply struct {
-		Error   json.RawMessage `json:"error"`
-		Usage   json.RawMessage `json:"usage"`
-		Choices []struct {
+		ID                string          `json:"id"`
+		Model             string          `json:"model"`
+		DeploymentVersion string          `json:"deployment_version"`
+		Error             json.RawMessage `json:"error"`
+		Usage             json.RawMessage `json:"usage"`
+		Choices           []struct {
 			FinishReason string `json:"finish_reason"`
 			Message      struct {
 				Content   *string        `json:"content"`
@@ -592,6 +599,7 @@ func CompleteModelTurn(ctx context.Context, client *http.Client, endpoint, key s
 		}
 	}
 	return ModelTurnResult{
+		RequestID: reply.ID, ModelName: reply.Model, DeploymentVersion: reply.DeploymentVersion,
 		Content:      content,
 		ToolCalls:    calls,
 		FinishReason: choice.FinishReason,

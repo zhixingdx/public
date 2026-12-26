@@ -24,127 +24,152 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedContentManage_Health_FullMethodName                  = "/api.shared.content.SharedContentManage/Health"
-	SharedContentManage_RestoreArticle_FullMethodName          = "/api.shared.content.SharedContentManage/RestoreArticle"
-	SharedContentManage_EditArticle_FullMethodName             = "/api.shared.content.SharedContentManage/EditArticle"
-	SharedContentManage_DetailArticle_FullMethodName           = "/api.shared.content.SharedContentManage/DetailArticle"
-	SharedContentManage_MultiArticle_FullMethodName            = "/api.shared.content.SharedContentManage/MultiArticle"
-	SharedContentManage_DelArticle_FullMethodName              = "/api.shared.content.SharedContentManage/DelArticle"
-	SharedContentManage_QueryOneArticle_FullMethodName         = "/api.shared.content.SharedContentManage/QueryOneArticle"
-	SharedContentManage_QueryArticle_FullMethodName            = "/api.shared.content.SharedContentManage/QueryArticle"
-	SharedContentManage_CountArticle_FullMethodName            = "/api.shared.content.SharedContentManage/CountArticle"
-	SharedContentManage_ListArticle_FullMethodName             = "/api.shared.content.SharedContentManage/ListArticle"
-	SharedContentManage_EnableArticle_FullMethodName           = "/api.shared.content.SharedContentManage/EnableArticle"
-	SharedContentManage_DisableArticle_FullMethodName          = "/api.shared.content.SharedContentManage/DisableArticle"
-	SharedContentManage_AddArticle_FullMethodName              = "/api.shared.content.SharedContentManage/AddArticle"
-	SharedContentManage_AddArticleDraft_FullMethodName         = "/api.shared.content.SharedContentManage/AddArticleDraft"
-	SharedContentManage_EditArticleDraft_FullMethodName        = "/api.shared.content.SharedContentManage/EditArticleDraft"
-	SharedContentManage_PublishArticleDraft_FullMethodName     = "/api.shared.content.SharedContentManage/PublishArticleDraft"
-	SharedContentManage_DelArticleDraft_FullMethodName         = "/api.shared.content.SharedContentManage/DelArticleDraft"
-	SharedContentManage_DeprecateArticleVersion_FullMethodName = "/api.shared.content.SharedContentManage/DeprecateArticleVersion"
-	SharedContentManage_ActivateArticleVersion_FullMethodName  = "/api.shared.content.SharedContentManage/ActivateArticleVersion"
-	SharedContentManage_RestoreArticleCategory_FullMethodName  = "/api.shared.content.SharedContentManage/RestoreArticleCategory"
-	SharedContentManage_AddArticleCategory_FullMethodName      = "/api.shared.content.SharedContentManage/AddArticleCategory"
-	SharedContentManage_BatchAddArticleCategory_FullMethodName = "/api.shared.content.SharedContentManage/BatchAddArticleCategory"
-	SharedContentManage_EditArticleCategory_FullMethodName     = "/api.shared.content.SharedContentManage/EditArticleCategory"
-	SharedContentManage_DetailArticleCategory_FullMethodName   = "/api.shared.content.SharedContentManage/DetailArticleCategory"
-	SharedContentManage_MultiArticleCategory_FullMethodName    = "/api.shared.content.SharedContentManage/MultiArticleCategory"
-	SharedContentManage_DelArticleCategory_FullMethodName      = "/api.shared.content.SharedContentManage/DelArticleCategory"
-	SharedContentManage_QueryOneArticleCategory_FullMethodName = "/api.shared.content.SharedContentManage/QueryOneArticleCategory"
-	SharedContentManage_QueryArticleCategory_FullMethodName    = "/api.shared.content.SharedContentManage/QueryArticleCategory"
-	SharedContentManage_CountArticleCategory_FullMethodName    = "/api.shared.content.SharedContentManage/CountArticleCategory"
-	SharedContentManage_ListArticleCategory_FullMethodName     = "/api.shared.content.SharedContentManage/ListArticleCategory"
-	SharedContentManage_AllArticleCategory_FullMethodName      = "/api.shared.content.SharedContentManage/AllArticleCategory"
-	SharedContentManage_TreeArticleCategory_FullMethodName     = "/api.shared.content.SharedContentManage/TreeArticleCategory"
-	SharedContentManage_EnableArticleCategory_FullMethodName   = "/api.shared.content.SharedContentManage/EnableArticleCategory"
-	SharedContentManage_DisableArticleCategory_FullMethodName  = "/api.shared.content.SharedContentManage/DisableArticleCategory"
-	SharedContentManage_QueryOneArticleFavorite_FullMethodName = "/api.shared.content.SharedContentManage/QueryOneArticleFavorite"
-	SharedContentManage_QueryArticleFavorite_FullMethodName    = "/api.shared.content.SharedContentManage/QueryArticleFavorite"
-	SharedContentManage_CountArticleFavorite_FullMethodName    = "/api.shared.content.SharedContentManage/CountArticleFavorite"
-	SharedContentManage_ListArticleFavorite_FullMethodName     = "/api.shared.content.SharedContentManage/ListArticleFavorite"
-	SharedContentManage_QueryOneArticleLike_FullMethodName     = "/api.shared.content.SharedContentManage/QueryOneArticleLike"
-	SharedContentManage_QueryArticleLike_FullMethodName        = "/api.shared.content.SharedContentManage/QueryArticleLike"
-	SharedContentManage_CountArticleLike_FullMethodName        = "/api.shared.content.SharedContentManage/CountArticleLike"
-	SharedContentManage_ListArticleLike_FullMethodName         = "/api.shared.content.SharedContentManage/ListArticleLike"
-	SharedContentManage_DetailArticleVersion_FullMethodName    = "/api.shared.content.SharedContentManage/DetailArticleVersion"
-	SharedContentManage_MultiArticleVersion_FullMethodName     = "/api.shared.content.SharedContentManage/MultiArticleVersion"
-	SharedContentManage_QueryOneArticleVersion_FullMethodName  = "/api.shared.content.SharedContentManage/QueryOneArticleVersion"
-	SharedContentManage_QueryArticleVersion_FullMethodName     = "/api.shared.content.SharedContentManage/QueryArticleVersion"
-	SharedContentManage_CountArticleVersion_FullMethodName     = "/api.shared.content.SharedContentManage/CountArticleVersion"
-	SharedContentManage_ListArticleVersion_FullMethodName      = "/api.shared.content.SharedContentManage/ListArticleVersion"
-	SharedContentManage_RestoreAuthor_FullMethodName           = "/api.shared.content.SharedContentManage/RestoreAuthor"
-	SharedContentManage_AddAuthor_FullMethodName               = "/api.shared.content.SharedContentManage/AddAuthor"
-	SharedContentManage_BatchAddAuthor_FullMethodName          = "/api.shared.content.SharedContentManage/BatchAddAuthor"
-	SharedContentManage_EditAuthor_FullMethodName              = "/api.shared.content.SharedContentManage/EditAuthor"
-	SharedContentManage_DetailAuthor_FullMethodName            = "/api.shared.content.SharedContentManage/DetailAuthor"
-	SharedContentManage_MultiAuthor_FullMethodName             = "/api.shared.content.SharedContentManage/MultiAuthor"
-	SharedContentManage_DelAuthor_FullMethodName               = "/api.shared.content.SharedContentManage/DelAuthor"
-	SharedContentManage_QueryOneAuthor_FullMethodName          = "/api.shared.content.SharedContentManage/QueryOneAuthor"
-	SharedContentManage_QueryAuthor_FullMethodName             = "/api.shared.content.SharedContentManage/QueryAuthor"
-	SharedContentManage_CountAuthor_FullMethodName             = "/api.shared.content.SharedContentManage/CountAuthor"
-	SharedContentManage_ListAuthor_FullMethodName              = "/api.shared.content.SharedContentManage/ListAuthor"
-	SharedContentManage_EnableAuthor_FullMethodName            = "/api.shared.content.SharedContentManage/EnableAuthor"
-	SharedContentManage_DisableAuthor_FullMethodName           = "/api.shared.content.SharedContentManage/DisableAuthor"
-	SharedContentManage_RestorePage_FullMethodName             = "/api.shared.content.SharedContentManage/RestorePage"
-	SharedContentManage_EditPage_FullMethodName                = "/api.shared.content.SharedContentManage/EditPage"
-	SharedContentManage_DetailPage_FullMethodName              = "/api.shared.content.SharedContentManage/DetailPage"
-	SharedContentManage_MultiPage_FullMethodName               = "/api.shared.content.SharedContentManage/MultiPage"
-	SharedContentManage_DelPage_FullMethodName                 = "/api.shared.content.SharedContentManage/DelPage"
-	SharedContentManage_QueryOnePage_FullMethodName            = "/api.shared.content.SharedContentManage/QueryOnePage"
-	SharedContentManage_QueryPage_FullMethodName               = "/api.shared.content.SharedContentManage/QueryPage"
-	SharedContentManage_CountPage_FullMethodName               = "/api.shared.content.SharedContentManage/CountPage"
-	SharedContentManage_ListPage_FullMethodName                = "/api.shared.content.SharedContentManage/ListPage"
-	SharedContentManage_EnablePage_FullMethodName              = "/api.shared.content.SharedContentManage/EnablePage"
-	SharedContentManage_DisablePage_FullMethodName             = "/api.shared.content.SharedContentManage/DisablePage"
-	SharedContentManage_AddPage_FullMethodName                 = "/api.shared.content.SharedContentManage/AddPage"
-	SharedContentManage_AddPageDraft_FullMethodName            = "/api.shared.content.SharedContentManage/AddPageDraft"
-	SharedContentManage_EditPageDraft_FullMethodName           = "/api.shared.content.SharedContentManage/EditPageDraft"
-	SharedContentManage_PublishPageDraft_FullMethodName        = "/api.shared.content.SharedContentManage/PublishPageDraft"
-	SharedContentManage_DelPageDraft_FullMethodName            = "/api.shared.content.SharedContentManage/DelPageDraft"
-	SharedContentManage_DeprecatePageVersion_FullMethodName    = "/api.shared.content.SharedContentManage/DeprecatePageVersion"
-	SharedContentManage_ActivatePageVersion_FullMethodName     = "/api.shared.content.SharedContentManage/ActivatePageVersion"
-	SharedContentManage_RestorePageCategory_FullMethodName     = "/api.shared.content.SharedContentManage/RestorePageCategory"
-	SharedContentManage_AddPageCategory_FullMethodName         = "/api.shared.content.SharedContentManage/AddPageCategory"
-	SharedContentManage_BatchAddPageCategory_FullMethodName    = "/api.shared.content.SharedContentManage/BatchAddPageCategory"
-	SharedContentManage_EditPageCategory_FullMethodName        = "/api.shared.content.SharedContentManage/EditPageCategory"
-	SharedContentManage_DetailPageCategory_FullMethodName      = "/api.shared.content.SharedContentManage/DetailPageCategory"
-	SharedContentManage_MultiPageCategory_FullMethodName       = "/api.shared.content.SharedContentManage/MultiPageCategory"
-	SharedContentManage_DelPageCategory_FullMethodName         = "/api.shared.content.SharedContentManage/DelPageCategory"
-	SharedContentManage_QueryOnePageCategory_FullMethodName    = "/api.shared.content.SharedContentManage/QueryOnePageCategory"
-	SharedContentManage_QueryPageCategory_FullMethodName       = "/api.shared.content.SharedContentManage/QueryPageCategory"
-	SharedContentManage_CountPageCategory_FullMethodName       = "/api.shared.content.SharedContentManage/CountPageCategory"
-	SharedContentManage_ListPageCategory_FullMethodName        = "/api.shared.content.SharedContentManage/ListPageCategory"
-	SharedContentManage_AllPageCategory_FullMethodName         = "/api.shared.content.SharedContentManage/AllPageCategory"
-	SharedContentManage_TreePageCategory_FullMethodName        = "/api.shared.content.SharedContentManage/TreePageCategory"
-	SharedContentManage_EnablePageCategory_FullMethodName      = "/api.shared.content.SharedContentManage/EnablePageCategory"
-	SharedContentManage_DisablePageCategory_FullMethodName     = "/api.shared.content.SharedContentManage/DisablePageCategory"
-	SharedContentManage_DetailPageVersion_FullMethodName       = "/api.shared.content.SharedContentManage/DetailPageVersion"
-	SharedContentManage_MultiPageVersion_FullMethodName        = "/api.shared.content.SharedContentManage/MultiPageVersion"
-	SharedContentManage_QueryOnePageVersion_FullMethodName     = "/api.shared.content.SharedContentManage/QueryOnePageVersion"
-	SharedContentManage_QueryPageVersion_FullMethodName        = "/api.shared.content.SharedContentManage/QueryPageVersion"
-	SharedContentManage_CountPageVersion_FullMethodName        = "/api.shared.content.SharedContentManage/CountPageVersion"
-	SharedContentManage_ListPageVersion_FullMethodName         = "/api.shared.content.SharedContentManage/ListPageVersion"
-	SharedContentManage_RestoreTag_FullMethodName              = "/api.shared.content.SharedContentManage/RestoreTag"
-	SharedContentManage_AddTag_FullMethodName                  = "/api.shared.content.SharedContentManage/AddTag"
-	SharedContentManage_BatchAddTag_FullMethodName             = "/api.shared.content.SharedContentManage/BatchAddTag"
-	SharedContentManage_EditTag_FullMethodName                 = "/api.shared.content.SharedContentManage/EditTag"
-	SharedContentManage_DetailTag_FullMethodName               = "/api.shared.content.SharedContentManage/DetailTag"
-	SharedContentManage_MultiTag_FullMethodName                = "/api.shared.content.SharedContentManage/MultiTag"
-	SharedContentManage_DelTag_FullMethodName                  = "/api.shared.content.SharedContentManage/DelTag"
-	SharedContentManage_QueryOneTag_FullMethodName             = "/api.shared.content.SharedContentManage/QueryOneTag"
-	SharedContentManage_QueryTag_FullMethodName                = "/api.shared.content.SharedContentManage/QueryTag"
-	SharedContentManage_CountTag_FullMethodName                = "/api.shared.content.SharedContentManage/CountTag"
-	SharedContentManage_ListTag_FullMethodName                 = "/api.shared.content.SharedContentManage/ListTag"
-	SharedContentManage_EnableTag_FullMethodName               = "/api.shared.content.SharedContentManage/EnableTag"
-	SharedContentManage_DisableTag_FullMethodName              = "/api.shared.content.SharedContentManage/DisableTag"
+	SharedContentManage_Health_FullMethodName                            = "/api.shared.content.SharedContentManage/Health"
+	SharedContentManage_FavoriteArticle_FullMethodName                   = "/api.shared.content.SharedContentManage/FavoriteArticle"
+	SharedContentManage_UnfavoriteArticle_FullMethodName                 = "/api.shared.content.SharedContentManage/UnfavoriteArticle"
+	SharedContentManage_GetMyArticleFavoriteStatus_FullMethodName        = "/api.shared.content.SharedContentManage/GetMyArticleFavoriteStatus"
+	SharedContentManage_BatchGetMyArticleFavoriteStatuses_FullMethodName = "/api.shared.content.SharedContentManage/BatchGetMyArticleFavoriteStatuses"
+	SharedContentManage_ListMyFavoriteArticles_FullMethodName            = "/api.shared.content.SharedContentManage/ListMyFavoriteArticles"
+	SharedContentManage_LikeArticle_FullMethodName                       = "/api.shared.content.SharedContentManage/LikeArticle"
+	SharedContentManage_UnlikeArticle_FullMethodName                     = "/api.shared.content.SharedContentManage/UnlikeArticle"
+	SharedContentManage_GetMyArticleLikeStatus_FullMethodName            = "/api.shared.content.SharedContentManage/GetMyArticleLikeStatus"
+	SharedContentManage_BatchGetMyArticleLikeStatuses_FullMethodName     = "/api.shared.content.SharedContentManage/BatchGetMyArticleLikeStatuses"
+	SharedContentManage_ListMyLikedArticles_FullMethodName               = "/api.shared.content.SharedContentManage/ListMyLikedArticles"
+	SharedContentManage_BatchGetMyArticleInteractions_FullMethodName     = "/api.shared.content.SharedContentManage/BatchGetMyArticleInteractions"
+	SharedContentManage_RestoreArticle_FullMethodName                    = "/api.shared.content.SharedContentManage/RestoreArticle"
+	SharedContentManage_EditArticle_FullMethodName                       = "/api.shared.content.SharedContentManage/EditArticle"
+	SharedContentManage_DetailArticle_FullMethodName                     = "/api.shared.content.SharedContentManage/DetailArticle"
+	SharedContentManage_MultiArticle_FullMethodName                      = "/api.shared.content.SharedContentManage/MultiArticle"
+	SharedContentManage_DelArticle_FullMethodName                        = "/api.shared.content.SharedContentManage/DelArticle"
+	SharedContentManage_QueryOneArticle_FullMethodName                   = "/api.shared.content.SharedContentManage/QueryOneArticle"
+	SharedContentManage_QueryArticle_FullMethodName                      = "/api.shared.content.SharedContentManage/QueryArticle"
+	SharedContentManage_CountArticle_FullMethodName                      = "/api.shared.content.SharedContentManage/CountArticle"
+	SharedContentManage_ListArticle_FullMethodName                       = "/api.shared.content.SharedContentManage/ListArticle"
+	SharedContentManage_EnableArticle_FullMethodName                     = "/api.shared.content.SharedContentManage/EnableArticle"
+	SharedContentManage_DisableArticle_FullMethodName                    = "/api.shared.content.SharedContentManage/DisableArticle"
+	SharedContentManage_AddArticle_FullMethodName                        = "/api.shared.content.SharedContentManage/AddArticle"
+	SharedContentManage_AddArticleDraft_FullMethodName                   = "/api.shared.content.SharedContentManage/AddArticleDraft"
+	SharedContentManage_EditArticleDraft_FullMethodName                  = "/api.shared.content.SharedContentManage/EditArticleDraft"
+	SharedContentManage_PublishArticleDraft_FullMethodName               = "/api.shared.content.SharedContentManage/PublishArticleDraft"
+	SharedContentManage_DelArticleDraft_FullMethodName                   = "/api.shared.content.SharedContentManage/DelArticleDraft"
+	SharedContentManage_DeprecateArticleVersion_FullMethodName           = "/api.shared.content.SharedContentManage/DeprecateArticleVersion"
+	SharedContentManage_ActivateArticleVersion_FullMethodName            = "/api.shared.content.SharedContentManage/ActivateArticleVersion"
+	SharedContentManage_RestoreArticleCategory_FullMethodName            = "/api.shared.content.SharedContentManage/RestoreArticleCategory"
+	SharedContentManage_AddArticleCategory_FullMethodName                = "/api.shared.content.SharedContentManage/AddArticleCategory"
+	SharedContentManage_BatchAddArticleCategory_FullMethodName           = "/api.shared.content.SharedContentManage/BatchAddArticleCategory"
+	SharedContentManage_EditArticleCategory_FullMethodName               = "/api.shared.content.SharedContentManage/EditArticleCategory"
+	SharedContentManage_DetailArticleCategory_FullMethodName             = "/api.shared.content.SharedContentManage/DetailArticleCategory"
+	SharedContentManage_MultiArticleCategory_FullMethodName              = "/api.shared.content.SharedContentManage/MultiArticleCategory"
+	SharedContentManage_DelArticleCategory_FullMethodName                = "/api.shared.content.SharedContentManage/DelArticleCategory"
+	SharedContentManage_QueryOneArticleCategory_FullMethodName           = "/api.shared.content.SharedContentManage/QueryOneArticleCategory"
+	SharedContentManage_QueryArticleCategory_FullMethodName              = "/api.shared.content.SharedContentManage/QueryArticleCategory"
+	SharedContentManage_CountArticleCategory_FullMethodName              = "/api.shared.content.SharedContentManage/CountArticleCategory"
+	SharedContentManage_ListArticleCategory_FullMethodName               = "/api.shared.content.SharedContentManage/ListArticleCategory"
+	SharedContentManage_AllArticleCategory_FullMethodName                = "/api.shared.content.SharedContentManage/AllArticleCategory"
+	SharedContentManage_TreeArticleCategory_FullMethodName               = "/api.shared.content.SharedContentManage/TreeArticleCategory"
+	SharedContentManage_EnableArticleCategory_FullMethodName             = "/api.shared.content.SharedContentManage/EnableArticleCategory"
+	SharedContentManage_DisableArticleCategory_FullMethodName            = "/api.shared.content.SharedContentManage/DisableArticleCategory"
+	SharedContentManage_DetailArticleVersion_FullMethodName              = "/api.shared.content.SharedContentManage/DetailArticleVersion"
+	SharedContentManage_MultiArticleVersion_FullMethodName               = "/api.shared.content.SharedContentManage/MultiArticleVersion"
+	SharedContentManage_QueryOneArticleVersion_FullMethodName            = "/api.shared.content.SharedContentManage/QueryOneArticleVersion"
+	SharedContentManage_QueryArticleVersion_FullMethodName               = "/api.shared.content.SharedContentManage/QueryArticleVersion"
+	SharedContentManage_CountArticleVersion_FullMethodName               = "/api.shared.content.SharedContentManage/CountArticleVersion"
+	SharedContentManage_ListArticleVersion_FullMethodName                = "/api.shared.content.SharedContentManage/ListArticleVersion"
+	SharedContentManage_RestoreAuthor_FullMethodName                     = "/api.shared.content.SharedContentManage/RestoreAuthor"
+	SharedContentManage_AddAuthor_FullMethodName                         = "/api.shared.content.SharedContentManage/AddAuthor"
+	SharedContentManage_BatchAddAuthor_FullMethodName                    = "/api.shared.content.SharedContentManage/BatchAddAuthor"
+	SharedContentManage_EditAuthor_FullMethodName                        = "/api.shared.content.SharedContentManage/EditAuthor"
+	SharedContentManage_DetailAuthor_FullMethodName                      = "/api.shared.content.SharedContentManage/DetailAuthor"
+	SharedContentManage_MultiAuthor_FullMethodName                       = "/api.shared.content.SharedContentManage/MultiAuthor"
+	SharedContentManage_DelAuthor_FullMethodName                         = "/api.shared.content.SharedContentManage/DelAuthor"
+	SharedContentManage_QueryOneAuthor_FullMethodName                    = "/api.shared.content.SharedContentManage/QueryOneAuthor"
+	SharedContentManage_QueryAuthor_FullMethodName                       = "/api.shared.content.SharedContentManage/QueryAuthor"
+	SharedContentManage_CountAuthor_FullMethodName                       = "/api.shared.content.SharedContentManage/CountAuthor"
+	SharedContentManage_ListAuthor_FullMethodName                        = "/api.shared.content.SharedContentManage/ListAuthor"
+	SharedContentManage_EnableAuthor_FullMethodName                      = "/api.shared.content.SharedContentManage/EnableAuthor"
+	SharedContentManage_DisableAuthor_FullMethodName                     = "/api.shared.content.SharedContentManage/DisableAuthor"
+	SharedContentManage_RestorePage_FullMethodName                       = "/api.shared.content.SharedContentManage/RestorePage"
+	SharedContentManage_EditPage_FullMethodName                          = "/api.shared.content.SharedContentManage/EditPage"
+	SharedContentManage_DetailPage_FullMethodName                        = "/api.shared.content.SharedContentManage/DetailPage"
+	SharedContentManage_MultiPage_FullMethodName                         = "/api.shared.content.SharedContentManage/MultiPage"
+	SharedContentManage_DelPage_FullMethodName                           = "/api.shared.content.SharedContentManage/DelPage"
+	SharedContentManage_QueryOnePage_FullMethodName                      = "/api.shared.content.SharedContentManage/QueryOnePage"
+	SharedContentManage_QueryPage_FullMethodName                         = "/api.shared.content.SharedContentManage/QueryPage"
+	SharedContentManage_CountPage_FullMethodName                         = "/api.shared.content.SharedContentManage/CountPage"
+	SharedContentManage_ListPage_FullMethodName                          = "/api.shared.content.SharedContentManage/ListPage"
+	SharedContentManage_EnablePage_FullMethodName                        = "/api.shared.content.SharedContentManage/EnablePage"
+	SharedContentManage_DisablePage_FullMethodName                       = "/api.shared.content.SharedContentManage/DisablePage"
+	SharedContentManage_AddPage_FullMethodName                           = "/api.shared.content.SharedContentManage/AddPage"
+	SharedContentManage_AddPageDraft_FullMethodName                      = "/api.shared.content.SharedContentManage/AddPageDraft"
+	SharedContentManage_EditPageDraft_FullMethodName                     = "/api.shared.content.SharedContentManage/EditPageDraft"
+	SharedContentManage_PublishPageDraft_FullMethodName                  = "/api.shared.content.SharedContentManage/PublishPageDraft"
+	SharedContentManage_DelPageDraft_FullMethodName                      = "/api.shared.content.SharedContentManage/DelPageDraft"
+	SharedContentManage_DeprecatePageVersion_FullMethodName              = "/api.shared.content.SharedContentManage/DeprecatePageVersion"
+	SharedContentManage_ActivatePageVersion_FullMethodName               = "/api.shared.content.SharedContentManage/ActivatePageVersion"
+	SharedContentManage_RestorePageCategory_FullMethodName               = "/api.shared.content.SharedContentManage/RestorePageCategory"
+	SharedContentManage_AddPageCategory_FullMethodName                   = "/api.shared.content.SharedContentManage/AddPageCategory"
+	SharedContentManage_BatchAddPageCategory_FullMethodName              = "/api.shared.content.SharedContentManage/BatchAddPageCategory"
+	SharedContentManage_EditPageCategory_FullMethodName                  = "/api.shared.content.SharedContentManage/EditPageCategory"
+	SharedContentManage_DetailPageCategory_FullMethodName                = "/api.shared.content.SharedContentManage/DetailPageCategory"
+	SharedContentManage_MultiPageCategory_FullMethodName                 = "/api.shared.content.SharedContentManage/MultiPageCategory"
+	SharedContentManage_DelPageCategory_FullMethodName                   = "/api.shared.content.SharedContentManage/DelPageCategory"
+	SharedContentManage_QueryOnePageCategory_FullMethodName              = "/api.shared.content.SharedContentManage/QueryOnePageCategory"
+	SharedContentManage_QueryPageCategory_FullMethodName                 = "/api.shared.content.SharedContentManage/QueryPageCategory"
+	SharedContentManage_CountPageCategory_FullMethodName                 = "/api.shared.content.SharedContentManage/CountPageCategory"
+	SharedContentManage_ListPageCategory_FullMethodName                  = "/api.shared.content.SharedContentManage/ListPageCategory"
+	SharedContentManage_AllPageCategory_FullMethodName                   = "/api.shared.content.SharedContentManage/AllPageCategory"
+	SharedContentManage_TreePageCategory_FullMethodName                  = "/api.shared.content.SharedContentManage/TreePageCategory"
+	SharedContentManage_EnablePageCategory_FullMethodName                = "/api.shared.content.SharedContentManage/EnablePageCategory"
+	SharedContentManage_DisablePageCategory_FullMethodName               = "/api.shared.content.SharedContentManage/DisablePageCategory"
+	SharedContentManage_DetailPageVersion_FullMethodName                 = "/api.shared.content.SharedContentManage/DetailPageVersion"
+	SharedContentManage_MultiPageVersion_FullMethodName                  = "/api.shared.content.SharedContentManage/MultiPageVersion"
+	SharedContentManage_QueryOnePageVersion_FullMethodName               = "/api.shared.content.SharedContentManage/QueryOnePageVersion"
+	SharedContentManage_QueryPageVersion_FullMethodName                  = "/api.shared.content.SharedContentManage/QueryPageVersion"
+	SharedContentManage_CountPageVersion_FullMethodName                  = "/api.shared.content.SharedContentManage/CountPageVersion"
+	SharedContentManage_ListPageVersion_FullMethodName                   = "/api.shared.content.SharedContentManage/ListPageVersion"
+	SharedContentManage_RestoreTag_FullMethodName                        = "/api.shared.content.SharedContentManage/RestoreTag"
+	SharedContentManage_AddTag_FullMethodName                            = "/api.shared.content.SharedContentManage/AddTag"
+	SharedContentManage_BatchAddTag_FullMethodName                       = "/api.shared.content.SharedContentManage/BatchAddTag"
+	SharedContentManage_EditTag_FullMethodName                           = "/api.shared.content.SharedContentManage/EditTag"
+	SharedContentManage_DetailTag_FullMethodName                         = "/api.shared.content.SharedContentManage/DetailTag"
+	SharedContentManage_MultiTag_FullMethodName                          = "/api.shared.content.SharedContentManage/MultiTag"
+	SharedContentManage_DelTag_FullMethodName                            = "/api.shared.content.SharedContentManage/DelTag"
+	SharedContentManage_QueryOneTag_FullMethodName                       = "/api.shared.content.SharedContentManage/QueryOneTag"
+	SharedContentManage_QueryTag_FullMethodName                          = "/api.shared.content.SharedContentManage/QueryTag"
+	SharedContentManage_CountTag_FullMethodName                          = "/api.shared.content.SharedContentManage/CountTag"
+	SharedContentManage_ListTag_FullMethodName                           = "/api.shared.content.SharedContentManage/ListTag"
+	SharedContentManage_EnableTag_FullMethodName                         = "/api.shared.content.SharedContentManage/EnableTag"
+	SharedContentManage_DisableTag_FullMethodName                        = "/api.shared.content.SharedContentManage/DisableTag"
 )
 
 // SharedContentManageClient is the client API for SharedContentManage service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedContentManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// [免权限] 设置本人对文章的互动状态（favorite）
+	FavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（favorite）
+	UnfavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（favorite）
+	GetMyArticleFavoriteStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（favorite）
+	BatchGetMyArticleFavoriteStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（favorite）
+	ListMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
+	// [免权限] 设置本人对文章的互动状态（like）
+	LikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（like）
+	UnlikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（like）
+	GetMyArticleLikeStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（like）
+	BatchGetMyArticleLikeStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（like）
+	ListMyLikedArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
+	// [免权限] 批量查询本人对文章的互动状态
+	BatchGetMyArticleInteractions(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionSets, error)
 	// 恢复文章归档
 	RestoreArticle(ctx context.Context, in *RestoreArticleRequest, opts ...grpc.CallOption) (*ArticleDetailReply, error)
 	// 编辑文章
@@ -211,22 +236,6 @@ type SharedContentManageClient interface {
 	EnableArticleCategory(ctx context.Context, in *MultiArticleCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用文章分类
 	DisableArticleCategory(ctx context.Context, in *MultiArticleCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个文章收藏
-	QueryOneArticleFavorite(ctx context.Context, in *QueryArticleFavoriteRequest, opts ...grpc.CallOption) (*ArticleFavoriteDetailReply, error)
-	// 查询文章收藏
-	QueryArticleFavorite(ctx context.Context, in *QueryArticleFavoriteRequest, opts ...grpc.CallOption) (*ArticleFavoriteMultiReply, error)
-	// 查询文章收藏数量
-	CountArticleFavorite(ctx context.Context, in *QueryArticleFavoriteRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取文章收藏列表
-	ListArticleFavorite(ctx context.Context, in *ListArticleFavoriteRequest, opts ...grpc.CallOption) (*ArticleFavoriteListReply, error)
-	// 查询单个文章点赞
-	QueryOneArticleLike(ctx context.Context, in *QueryArticleLikeRequest, opts ...grpc.CallOption) (*ArticleLikeDetailReply, error)
-	// 查询文章点赞
-	QueryArticleLike(ctx context.Context, in *QueryArticleLikeRequest, opts ...grpc.CallOption) (*ArticleLikeMultiReply, error)
-	// 查询文章点赞数量
-	CountArticleLike(ctx context.Context, in *QueryArticleLikeRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取文章点赞列表
-	ListArticleLike(ctx context.Context, in *ListArticleLikeRequest, opts ...grpc.CallOption) (*ArticleLikeListReply, error)
 	// 获取文章版本详情
 	DetailArticleVersion(ctx context.Context, in *OneArticleVersionRequest, opts ...grpc.CallOption) (*ArticleVersionDetailReply, error)
 	// 获取多个文章版本详情
@@ -383,6 +392,116 @@ func (c *sharedContentManageClient) Health(ctx context.Context, in *emptypb.Empt
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedContentManage_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) FavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentManage_FavoriteArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) UnfavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentManage_UnfavoriteArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) GetMyArticleFavoriteStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentManage_GetMyArticleFavoriteStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) BatchGetMyArticleFavoriteStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatuses)
+	err := c.cc.Invoke(ctx, SharedContentManage_BatchGetMyArticleFavoriteStatuses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) ListMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_ListMyFavoriteArticles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) LikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentManage_LikeArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) UnlikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentManage_UnlikeArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) GetMyArticleLikeStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentManage_GetMyArticleLikeStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) BatchGetMyArticleLikeStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatuses)
+	err := c.cc.Invoke(ctx, SharedContentManage_BatchGetMyArticleLikeStatuses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) ListMyLikedArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_ListMyLikedArticles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) BatchGetMyArticleInteractions(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionSets, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionSets)
+	err := c.cc.Invoke(ctx, SharedContentManage_BatchGetMyArticleInteractions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -713,86 +832,6 @@ func (c *sharedContentManageClient) DisableArticleCategory(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
 	err := c.cc.Invoke(ctx, SharedContentManage_DisableArticleCategory_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) QueryOneArticleFavorite(ctx context.Context, in *QueryArticleFavoriteRequest, opts ...grpc.CallOption) (*ArticleFavoriteDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleFavoriteDetailReply)
-	err := c.cc.Invoke(ctx, SharedContentManage_QueryOneArticleFavorite_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) QueryArticleFavorite(ctx context.Context, in *QueryArticleFavoriteRequest, opts ...grpc.CallOption) (*ArticleFavoriteMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleFavoriteMultiReply)
-	err := c.cc.Invoke(ctx, SharedContentManage_QueryArticleFavorite_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) CountArticleFavorite(ctx context.Context, in *QueryArticleFavoriteRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedContentManage_CountArticleFavorite_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) ListArticleFavorite(ctx context.Context, in *ListArticleFavoriteRequest, opts ...grpc.CallOption) (*ArticleFavoriteListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleFavoriteListReply)
-	err := c.cc.Invoke(ctx, SharedContentManage_ListArticleFavorite_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) QueryOneArticleLike(ctx context.Context, in *QueryArticleLikeRequest, opts ...grpc.CallOption) (*ArticleLikeDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleLikeDetailReply)
-	err := c.cc.Invoke(ctx, SharedContentManage_QueryOneArticleLike_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) QueryArticleLike(ctx context.Context, in *QueryArticleLikeRequest, opts ...grpc.CallOption) (*ArticleLikeMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleLikeMultiReply)
-	err := c.cc.Invoke(ctx, SharedContentManage_QueryArticleLike_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) CountArticleLike(ctx context.Context, in *QueryArticleLikeRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedContentManage_CountArticleLike_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManageClient) ListArticleLike(ctx context.Context, in *ListArticleLikeRequest, opts ...grpc.CallOption) (*ArticleLikeListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleLikeListReply)
-	err := c.cc.Invoke(ctx, SharedContentManage_ListArticleLike_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1513,8 +1552,30 @@ func (c *sharedContentManageClient) DisableTag(ctx context.Context, in *MultiTag
 // All implementations must embed UnimplementedSharedContentManageServer
 // for forward compatibility.
 type SharedContentManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// [免权限] 设置本人对文章的互动状态（favorite）
+	FavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（favorite）
+	UnfavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（favorite）
+	GetMyArticleFavoriteStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（favorite）
+	BatchGetMyArticleFavoriteStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（favorite）
+	ListMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// [免权限] 设置本人对文章的互动状态（like）
+	LikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（like）
+	UnlikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（like）
+	GetMyArticleLikeStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（like）
+	BatchGetMyArticleLikeStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（like）
+	ListMyLikedArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// [免权限] 批量查询本人对文章的互动状态
+	BatchGetMyArticleInteractions(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionSets, error)
 	// 恢复文章归档
 	RestoreArticle(context.Context, *RestoreArticleRequest) (*ArticleDetailReply, error)
 	// 编辑文章
@@ -1581,22 +1642,6 @@ type SharedContentManageServer interface {
 	EnableArticleCategory(context.Context, *MultiArticleCategoryRequest) (*v1.BigNum, error)
 	// 批量禁用文章分类
 	DisableArticleCategory(context.Context, *MultiArticleCategoryRequest) (*v1.BigNum, error)
-	// 查询单个文章收藏
-	QueryOneArticleFavorite(context.Context, *QueryArticleFavoriteRequest) (*ArticleFavoriteDetailReply, error)
-	// 查询文章收藏
-	QueryArticleFavorite(context.Context, *QueryArticleFavoriteRequest) (*ArticleFavoriteMultiReply, error)
-	// 查询文章收藏数量
-	CountArticleFavorite(context.Context, *QueryArticleFavoriteRequest) (*v1.BigNum, error)
-	// 获取文章收藏列表
-	ListArticleFavorite(context.Context, *ListArticleFavoriteRequest) (*ArticleFavoriteListReply, error)
-	// 查询单个文章点赞
-	QueryOneArticleLike(context.Context, *QueryArticleLikeRequest) (*ArticleLikeDetailReply, error)
-	// 查询文章点赞
-	QueryArticleLike(context.Context, *QueryArticleLikeRequest) (*ArticleLikeMultiReply, error)
-	// 查询文章点赞数量
-	CountArticleLike(context.Context, *QueryArticleLikeRequest) (*v1.BigNum, error)
-	// 获取文章点赞列表
-	ListArticleLike(context.Context, *ListArticleLikeRequest) (*ArticleLikeListReply, error)
 	// 获取文章版本详情
 	DetailArticleVersion(context.Context, *OneArticleVersionRequest) (*ArticleVersionDetailReply, error)
 	// 获取多个文章版本详情
@@ -1752,6 +1797,39 @@ type UnimplementedSharedContentManageServer struct{}
 func (UnimplementedSharedContentManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
 }
+func (UnimplementedSharedContentManageServer) FavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method FavoriteArticle not implemented")
+}
+func (UnimplementedSharedContentManageServer) UnfavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnfavoriteArticle not implemented")
+}
+func (UnimplementedSharedContentManageServer) GetMyArticleFavoriteStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyArticleFavoriteStatus not implemented")
+}
+func (UnimplementedSharedContentManageServer) BatchGetMyArticleFavoriteStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyArticleFavoriteStatuses not implemented")
+}
+func (UnimplementedSharedContentManageServer) ListMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyFavoriteArticles not implemented")
+}
+func (UnimplementedSharedContentManageServer) LikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method LikeArticle not implemented")
+}
+func (UnimplementedSharedContentManageServer) UnlikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnlikeArticle not implemented")
+}
+func (UnimplementedSharedContentManageServer) GetMyArticleLikeStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyArticleLikeStatus not implemented")
+}
+func (UnimplementedSharedContentManageServer) BatchGetMyArticleLikeStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyArticleLikeStatuses not implemented")
+}
+func (UnimplementedSharedContentManageServer) ListMyLikedArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyLikedArticles not implemented")
+}
+func (UnimplementedSharedContentManageServer) BatchGetMyArticleInteractions(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionSets, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyArticleInteractions not implemented")
+}
 func (UnimplementedSharedContentManageServer) RestoreArticle(context.Context, *RestoreArticleRequest) (*ArticleDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreArticle not implemented")
 }
@@ -1850,30 +1928,6 @@ func (UnimplementedSharedContentManageServer) EnableArticleCategory(context.Cont
 }
 func (UnimplementedSharedContentManageServer) DisableArticleCategory(context.Context, *MultiArticleCategoryRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableArticleCategory not implemented")
-}
-func (UnimplementedSharedContentManageServer) QueryOneArticleFavorite(context.Context, *QueryArticleFavoriteRequest) (*ArticleFavoriteDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneArticleFavorite not implemented")
-}
-func (UnimplementedSharedContentManageServer) QueryArticleFavorite(context.Context, *QueryArticleFavoriteRequest) (*ArticleFavoriteMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryArticleFavorite not implemented")
-}
-func (UnimplementedSharedContentManageServer) CountArticleFavorite(context.Context, *QueryArticleFavoriteRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountArticleFavorite not implemented")
-}
-func (UnimplementedSharedContentManageServer) ListArticleFavorite(context.Context, *ListArticleFavoriteRequest) (*ArticleFavoriteListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListArticleFavorite not implemented")
-}
-func (UnimplementedSharedContentManageServer) QueryOneArticleLike(context.Context, *QueryArticleLikeRequest) (*ArticleLikeDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneArticleLike not implemented")
-}
-func (UnimplementedSharedContentManageServer) QueryArticleLike(context.Context, *QueryArticleLikeRequest) (*ArticleLikeMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryArticleLike not implemented")
-}
-func (UnimplementedSharedContentManageServer) CountArticleLike(context.Context, *QueryArticleLikeRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountArticleLike not implemented")
-}
-func (UnimplementedSharedContentManageServer) ListArticleLike(context.Context, *ListArticleLikeRequest) (*ArticleLikeListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListArticleLike not implemented")
 }
 func (UnimplementedSharedContentManageServer) DetailArticleVersion(context.Context, *OneArticleVersionRequest) (*ArticleVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailArticleVersion not implemented")
@@ -2123,6 +2177,204 @@ func _SharedContentManage_Health_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentManageServer).Health(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_FavoriteArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).FavoriteArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_FavoriteArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).FavoriteArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_UnfavoriteArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).UnfavoriteArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_UnfavoriteArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).UnfavoriteArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_GetMyArticleFavoriteStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).GetMyArticleFavoriteStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_GetMyArticleFavoriteStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).GetMyArticleFavoriteStatus(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_BatchGetMyArticleFavoriteStatuses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).BatchGetMyArticleFavoriteStatuses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_BatchGetMyArticleFavoriteStatuses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).BatchGetMyArticleFavoriteStatuses(ctx, req.(*ArticleInteractionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_ListMyFavoriteArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).ListMyFavoriteArticles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_ListMyFavoriteArticles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).ListMyFavoriteArticles(ctx, req.(*PublishedListArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_LikeArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).LikeArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_LikeArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).LikeArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_UnlikeArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).UnlikeArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_UnlikeArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).UnlikeArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_GetMyArticleLikeStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).GetMyArticleLikeStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_GetMyArticleLikeStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).GetMyArticleLikeStatus(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_BatchGetMyArticleLikeStatuses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).BatchGetMyArticleLikeStatuses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_BatchGetMyArticleLikeStatuses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).BatchGetMyArticleLikeStatuses(ctx, req.(*ArticleInteractionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_ListMyLikedArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).ListMyLikedArticles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_ListMyLikedArticles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).ListMyLikedArticles(ctx, req.(*PublishedListArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_BatchGetMyArticleInteractions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).BatchGetMyArticleInteractions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_BatchGetMyArticleInteractions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).BatchGetMyArticleInteractions(ctx, req.(*ArticleInteractionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2717,150 +2969,6 @@ func _SharedContentManage_DisableArticleCategory_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentManageServer).DisableArticleCategory(ctx, req.(*MultiArticleCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_QueryOneArticleFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryArticleFavoriteRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).QueryOneArticleFavorite(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_QueryOneArticleFavorite_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).QueryOneArticleFavorite(ctx, req.(*QueryArticleFavoriteRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_QueryArticleFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryArticleFavoriteRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).QueryArticleFavorite(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_QueryArticleFavorite_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).QueryArticleFavorite(ctx, req.(*QueryArticleFavoriteRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_CountArticleFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryArticleFavoriteRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).CountArticleFavorite(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_CountArticleFavorite_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).CountArticleFavorite(ctx, req.(*QueryArticleFavoriteRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_ListArticleFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListArticleFavoriteRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).ListArticleFavorite(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_ListArticleFavorite_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).ListArticleFavorite(ctx, req.(*ListArticleFavoriteRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_QueryOneArticleLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryArticleLikeRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).QueryOneArticleLike(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_QueryOneArticleLike_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).QueryOneArticleLike(ctx, req.(*QueryArticleLikeRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_QueryArticleLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryArticleLikeRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).QueryArticleLike(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_QueryArticleLike_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).QueryArticleLike(ctx, req.(*QueryArticleLikeRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_CountArticleLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryArticleLikeRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).CountArticleLike(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_CountArticleLike_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).CountArticleLike(ctx, req.(*QueryArticleLikeRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManage_ListArticleLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListArticleLikeRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManageServer).ListArticleLike(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManage_ListArticleLike_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManageServer).ListArticleLike(ctx, req.(*ListArticleLikeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4155,6 +4263,50 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedContentManage_Health_Handler,
 		},
 		{
+			MethodName: "FavoriteArticle",
+			Handler:    _SharedContentManage_FavoriteArticle_Handler,
+		},
+		{
+			MethodName: "UnfavoriteArticle",
+			Handler:    _SharedContentManage_UnfavoriteArticle_Handler,
+		},
+		{
+			MethodName: "GetMyArticleFavoriteStatus",
+			Handler:    _SharedContentManage_GetMyArticleFavoriteStatus_Handler,
+		},
+		{
+			MethodName: "BatchGetMyArticleFavoriteStatuses",
+			Handler:    _SharedContentManage_BatchGetMyArticleFavoriteStatuses_Handler,
+		},
+		{
+			MethodName: "ListMyFavoriteArticles",
+			Handler:    _SharedContentManage_ListMyFavoriteArticles_Handler,
+		},
+		{
+			MethodName: "LikeArticle",
+			Handler:    _SharedContentManage_LikeArticle_Handler,
+		},
+		{
+			MethodName: "UnlikeArticle",
+			Handler:    _SharedContentManage_UnlikeArticle_Handler,
+		},
+		{
+			MethodName: "GetMyArticleLikeStatus",
+			Handler:    _SharedContentManage_GetMyArticleLikeStatus_Handler,
+		},
+		{
+			MethodName: "BatchGetMyArticleLikeStatuses",
+			Handler:    _SharedContentManage_BatchGetMyArticleLikeStatuses_Handler,
+		},
+		{
+			MethodName: "ListMyLikedArticles",
+			Handler:    _SharedContentManage_ListMyLikedArticles_Handler,
+		},
+		{
+			MethodName: "BatchGetMyArticleInteractions",
+			Handler:    _SharedContentManage_BatchGetMyArticleInteractions_Handler,
+		},
+		{
 			MethodName: "RestoreArticle",
 			Handler:    _SharedContentManage_RestoreArticle_Handler,
 		},
@@ -4285,38 +4437,6 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableArticleCategory",
 			Handler:    _SharedContentManage_DisableArticleCategory_Handler,
-		},
-		{
-			MethodName: "QueryOneArticleFavorite",
-			Handler:    _SharedContentManage_QueryOneArticleFavorite_Handler,
-		},
-		{
-			MethodName: "QueryArticleFavorite",
-			Handler:    _SharedContentManage_QueryArticleFavorite_Handler,
-		},
-		{
-			MethodName: "CountArticleFavorite",
-			Handler:    _SharedContentManage_CountArticleFavorite_Handler,
-		},
-		{
-			MethodName: "ListArticleFavorite",
-			Handler:    _SharedContentManage_ListArticleFavorite_Handler,
-		},
-		{
-			MethodName: "QueryOneArticleLike",
-			Handler:    _SharedContentManage_QueryOneArticleLike_Handler,
-		},
-		{
-			MethodName: "QueryArticleLike",
-			Handler:    _SharedContentManage_QueryArticleLike_Handler,
-		},
-		{
-			MethodName: "CountArticleLike",
-			Handler:    _SharedContentManage_CountArticleLike_Handler,
-		},
-		{
-			MethodName: "ListArticleLike",
-			Handler:    _SharedContentManage_ListArticleLike_Handler,
 		},
 		{
 			MethodName: "DetailArticleVersion",

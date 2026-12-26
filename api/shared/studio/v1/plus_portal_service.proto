@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package api.shared.studio;
+
+option go_package = "github.com/zhixingdx/public/api/shared/studio/v1;studio";
+option java_multiple_files = true;
+option java_package = "api.shared.studio";
+
+import "google/api/annotations.proto";
+import "shared/studio/v1/plus_message.proto";
+
+service SharedStudioPortalPlus {
+  // [免权限] 申请本人可访问资料的短时链接
+  rpc AccessResource(FileAccess) returns (FileTicket) {
+    option (google.api.http) = {post: "/api/shared/studio/portal/resource/my/file" body: "*"};
+  }
+  // [免权限] 在本人订阅允许的范围内问答
+  rpc AskStudio(RunInput) returns (RunReply) {
+    option (google.api.http) = {post: "/api/shared/studio/portal/studio/my/ask" body: "*"};
+  }
+}

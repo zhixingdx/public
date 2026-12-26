@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseDeviceManageHealth = "/api.base.device.BaseDeviceManage/Health"
 
 type BaseDeviceManageHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _BaseDeviceManage_Health0_HTTP_Handler(srv BaseDeviceManageHTTPServer) func
 }
 
 type BaseDeviceManageHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewBaseDeviceManageHTTPClient(client *http.Client) BaseDeviceManageHTTPClie
 	return &BaseDeviceManageHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseDeviceManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/device/manage/health"

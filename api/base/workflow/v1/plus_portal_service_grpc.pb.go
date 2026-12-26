@@ -20,6 +20,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseWorkflowPortalPlus_BindDefinition_FullMethodName              = "/api.base.workflow.BaseWorkflowPortalPlus/BindDefinition"
+	BaseWorkflowPortalPlus_DeliverEvent_FullMethodName                = "/api.base.workflow.BaseWorkflowPortalPlus/DeliverEvent"
 	BaseWorkflowPortalPlus_StartInstance_FullMethodName               = "/api.base.workflow.BaseWorkflowPortalPlus/StartInstance"
 	BaseWorkflowPortalPlus_ResolveDefinition_FullMethodName           = "/api.base.workflow.BaseWorkflowPortalPlus/ResolveDefinition"
 	BaseWorkflowPortalPlus_DetailInstance_FullMethodName              = "/api.base.workflow.BaseWorkflowPortalPlus/DetailInstance"
@@ -33,6 +35,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseWorkflowPortalPlusClient interface {
+	// 仅 shared-approval 通过内网服务身份和租户上下文绑定受限工作流。
+	BindDefinition(ctx context.Context, in *BindDefinitionRequest, opts ...grpc.CallOption) (*BindDefinitionReply, error)
+	// 仅 shared-approval 通过内网服务身份和租户上下文投递已关闭步骤的最小事件。
+	DeliverEvent(ctx context.Context, in *DeliverEventRequest, opts ...grpc.CallOption) (*DeliverEventReply, error)
 	// 启动业务工作流实例。
 	StartInstance(ctx context.Context, in *StartInstanceRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
 	// 按编码解析当前生效的已发布工作流定义。
@@ -55,6 +61,26 @@ type baseWorkflowPortalPlusClient struct {
 
 func NewBaseWorkflowPortalPlusClient(cc grpc.ClientConnInterface) BaseWorkflowPortalPlusClient {
 	return &baseWorkflowPortalPlusClient{cc}
+}
+
+func (c *baseWorkflowPortalPlusClient) BindDefinition(ctx context.Context, in *BindDefinitionRequest, opts ...grpc.CallOption) (*BindDefinitionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindDefinitionReply)
+	err := c.cc.Invoke(ctx, BaseWorkflowPortalPlus_BindDefinition_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseWorkflowPortalPlusClient) DeliverEvent(ctx context.Context, in *DeliverEventRequest, opts ...grpc.CallOption) (*DeliverEventReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeliverEventReply)
+	err := c.cc.Invoke(ctx, BaseWorkflowPortalPlus_DeliverEvent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseWorkflowPortalPlusClient) StartInstance(ctx context.Context, in *StartInstanceRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error) {
@@ -131,6 +157,10 @@ func (c *baseWorkflowPortalPlusClient) CancelInstance(ctx context.Context, in *O
 // All implementations must embed UnimplementedBaseWorkflowPortalPlusServer
 // for forward compatibility.
 type BaseWorkflowPortalPlusServer interface {
+	// 仅 shared-approval 通过内网服务身份和租户上下文绑定受限工作流。
+	BindDefinition(context.Context, *BindDefinitionRequest) (*BindDefinitionReply, error)
+	// 仅 shared-approval 通过内网服务身份和租户上下文投递已关闭步骤的最小事件。
+	DeliverEvent(context.Context, *DeliverEventRequest) (*DeliverEventReply, error)
 	// 启动业务工作流实例。
 	StartInstance(context.Context, *StartInstanceRequest) (*InstanceDetailReply, error)
 	// 按编码解析当前生效的已发布工作流定义。
@@ -155,6 +185,12 @@ type BaseWorkflowPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseWorkflowPortalPlusServer struct{}
 
+func (UnimplementedBaseWorkflowPortalPlusServer) BindDefinition(context.Context, *BindDefinitionRequest) (*BindDefinitionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindDefinition not implemented")
+}
+func (UnimplementedBaseWorkflowPortalPlusServer) DeliverEvent(context.Context, *DeliverEventRequest) (*DeliverEventReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeliverEvent not implemented")
+}
 func (UnimplementedBaseWorkflowPortalPlusServer) StartInstance(context.Context, *StartInstanceRequest) (*InstanceDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method StartInstance not implemented")
 }
@@ -196,6 +232,42 @@ func RegisterBaseWorkflowPortalPlusServer(s grpc.ServiceRegistrar, srv BaseWorkf
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseWorkflowPortalPlus_ServiceDesc, srv)
+}
+
+func _BaseWorkflowPortalPlus_BindDefinition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindDefinitionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseWorkflowPortalPlusServer).BindDefinition(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseWorkflowPortalPlus_BindDefinition_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseWorkflowPortalPlusServer).BindDefinition(ctx, req.(*BindDefinitionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseWorkflowPortalPlus_DeliverEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeliverEventRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseWorkflowPortalPlusServer).DeliverEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseWorkflowPortalPlus_DeliverEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseWorkflowPortalPlusServer).DeliverEvent(ctx, req.(*DeliverEventRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseWorkflowPortalPlus_StartInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -331,6 +403,14 @@ var BaseWorkflowPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.workflow.BaseWorkflowPortalPlus",
 	HandlerType: (*BaseWorkflowPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "BindDefinition",
+			Handler:    _BaseWorkflowPortalPlus_BindDefinition_Handler,
+		},
+		{
+			MethodName: "DeliverEvent",
+			Handler:    _BaseWorkflowPortalPlus_DeliverEvent_Handler,
+		},
 		{
 			MethodName: "StartInstance",
 			Handler:    _BaseWorkflowPortalPlus_StartInstance_Handler,

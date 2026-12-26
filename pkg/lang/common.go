@@ -140,6 +140,26 @@ func (c *CommonLang) GetPayloadTooLargeMsg(ctx context.Context, langs ...string)
 	return c.getMsg(ctx, payloadTooLargeKey, nil, langs...)
 }
 
+// GetTenantValidityMsg 按准入原因选择公共提示，未知原因不透传到响应文案。
+func (c *CommonLang) GetTenantValidityMsg(ctx context.Context, reason string, langs ...string) string {
+	if len(langs) == 0 {
+		langs = GetAcceptArr(ctx)
+	}
+	// 仅在未指定语言时沿用简中。给 zh-HK 等偏好追加 zh 会干扰公共语言包的地区匹配。
+	if len(langs) == 0 {
+		langs = []string{"zh"}
+	}
+	key := MsgKey(strings.ToLower(reason))
+	switch key {
+	case tenantContextInvalidKey, tenantTokenInvalidKey, subscriptionDeniedKey,
+		subscriptionExpiredKey, subscriptionRequiredKey, subscriptionTerminatedKey,
+		subscriptionNotStartedKey, subscriptionUnavailableKey:
+		return c.getMsg(ctx, key, nil, langs...)
+	default:
+		return c.getMsg(ctx, subscriptionUnavailableKey, nil, langs...)
+	}
+}
+
 // GetPleaseLoginMsg 获取请登录消息
 func (c *CommonLang) GetPleaseLoginMsg(ctx context.Context, langs ...string) string {
 	return c.getMsg(ctx, pleaseLoginKey, nil, langs...)

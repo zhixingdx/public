@@ -13778,7 +13778,7 @@ func (x *StaffPortalPublicListReply) GetTotalPages() int32 {
 	return 0
 }
 
-type OneThirdOAuthStaffAccountPortalRequest struct {
+type OneThirdAccountPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -13786,20 +13786,20 @@ type OneThirdOAuthStaffAccountPortalRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OneThirdOAuthStaffAccountPortalRequest) Reset() {
-	*x = OneThirdOAuthStaffAccountPortalRequest{}
+func (x *OneThirdAccountPortalRequest) Reset() {
+	*x = OneThirdAccountPortalRequest{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OneThirdOAuthStaffAccountPortalRequest) String() string {
+func (x *OneThirdAccountPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OneThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
+func (*OneThirdAccountPortalRequest) ProtoMessage() {}
 
-func (x *OneThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *OneThirdAccountPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -13811,39 +13811,39 @@ func (x *OneThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Mes
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OneThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
-func (*OneThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use OneThirdAccountPortalRequest.ProtoReflect.Descriptor instead.
+func (*OneThirdAccountPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{106}
 }
 
-func (x *OneThirdOAuthStaffAccountPortalRequest) GetId() string {
+func (x *OneThirdAccountPortalRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type MultiThirdOAuthStaffAccountPortalRequest struct {
+type MultiThirdAccountPortalRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *MultiThirdOAuthStaffAccountPortalRequest) Reset() {
-	*x = MultiThirdOAuthStaffAccountPortalRequest{}
+func (x *MultiThirdAccountPortalRequest) Reset() {
+	*x = MultiThirdAccountPortalRequest{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *MultiThirdOAuthStaffAccountPortalRequest) String() string {
+func (x *MultiThirdAccountPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*MultiThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
+func (*MultiThirdAccountPortalRequest) ProtoMessage() {}
 
-func (x *MultiThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *MultiThirdAccountPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -13855,19 +13855,19 @@ func (x *MultiThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.M
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use MultiThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
-func (*MultiThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use MultiThirdAccountPortalRequest.ProtoReflect.Descriptor instead.
+func (*MultiThirdAccountPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{107}
 }
 
-func (x *MultiThirdOAuthStaffAccountPortalRequest) GetIds() []string {
+func (x *MultiThirdAccountPortalRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
 	return nil
 }
 
-type QueryThirdOAuthStaffAccountPortalRequest struct {
+type QueryThirdAccountPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -13895,6 +13895,10 @@ type QueryThirdOAuthStaffAccountPortalRequest struct {
 	OrganizationName *string `protobuf:"bytes,12,opt,name=organizationName,proto3,oneof" json:"organizationName,omitempty"`
 	// 最后登录时间
 	LastLoginTime *int64 `protobuf:"varint,13,opt,name=lastLoginTime,proto3,oneof" json:"lastLoginTime,omitempty"`
+	// 已验证的身份发行方
+	Issuer *string `protobuf:"bytes,18,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 外部稳定主体
+	Subject *string `protobuf:"bytes,19,opt,name=subject,proto3,oneof" json:"subject,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -13995,20 +13999,20 @@ type QueryThirdOAuthStaffAccountPortalRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) Reset() {
-	*x = QueryThirdOAuthStaffAccountPortalRequest{}
+func (x *QueryThirdAccountPortalRequest) Reset() {
+	*x = QueryThirdAccountPortalRequest{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) String() string {
+func (x *QueryThirdAccountPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QueryThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
+func (*QueryThirdAccountPortalRequest) ProtoMessage() {}
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *QueryThirdAccountPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -14020,439 +14024,453 @@ func (x *QueryThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.M
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QueryThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
-func (*QueryThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use QueryThirdAccountPortalRequest.ProtoReflect.Descriptor instead.
+func (*QueryThirdAccountPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{108}
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetId() string {
+func (x *QueryThirdAccountPortalRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProvider() string {
+func (x *QueryThirdAccountPortalRequest) GetProvider() string {
 	if x != nil && x.Provider != nil {
 		return *x.Provider
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetClientID() string {
+func (x *QueryThirdAccountPortalRequest) GetClientID() string {
 	if x != nil && x.ClientID != nil {
 		return *x.ClientID
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderUserID() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderUserID() string {
 	if x != nil && x.ProviderUserID != nil {
 		return *x.ProviderUserID
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderUserName() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderUserName() string {
 	if x != nil && x.ProviderUserName != nil {
 		return *x.ProviderUserName
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderUserAvatar() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderUserAvatar() string {
 	if x != nil && x.ProviderUserAvatar != nil {
 		return *x.ProviderUserAvatar
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUnionID() string {
+func (x *QueryThirdAccountPortalRequest) GetUnionID() string {
 	if x != nil && x.UnionID != nil {
 		return *x.UnionID
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderAccountID() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderAccountID() string {
 	if x != nil && x.ProviderAccountID != nil {
 		return *x.ProviderAccountID
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetScope() string {
+func (x *QueryThirdAccountPortalRequest) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetStaffID() string {
+func (x *QueryThirdAccountPortalRequest) GetStaffID() string {
 	if x != nil && x.StaffID != nil {
 		return *x.StaffID
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetOrganizationID() string {
+func (x *QueryThirdAccountPortalRequest) GetOrganizationID() string {
 	if x != nil && x.OrganizationID != nil {
 		return *x.OrganizationID
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetOrganizationName() string {
+func (x *QueryThirdAccountPortalRequest) GetOrganizationName() string {
 	if x != nil && x.OrganizationName != nil {
 		return *x.OrganizationName
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetLastLoginTime() int64 {
+func (x *QueryThirdAccountPortalRequest) GetLastLoginTime() int64 {
 	if x != nil && x.LastLoginTime != nil {
 		return *x.LastLoginTime
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetCreateTime() int64 {
+func (x *QueryThirdAccountPortalRequest) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *QueryThirdAccountPortalRequest) GetSubject() string {
+	if x != nil && x.Subject != nil {
+		return *x.Subject
+	}
+	return ""
+}
+
+func (x *QueryThirdAccountPortalRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUpdateTime() int64 {
+func (x *QueryThirdAccountPortalRequest) GetUpdateTime() int64 {
 	if x != nil && x.UpdateTime != nil {
 		return *x.UpdateTime
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhonePrefix() string {
+func (x *QueryThirdAccountPortalRequest) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhone() string {
+func (x *QueryThirdAccountPortalRequest) GetPhone() string {
 	if x != nil && x.Phone != nil {
 		return *x.Phone
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetMail() string {
+func (x *QueryThirdAccountPortalRequest) GetMail() string {
 	if x != nil && x.Mail != nil {
 		return *x.Mail
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdCard() string {
+func (x *QueryThirdAccountPortalRequest) GetIdCard() string {
 	if x != nil && x.IdCard != nil {
 		return *x.IdCard
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdNot() string {
+func (x *QueryThirdAccountPortalRequest) GetIdNot() string {
 	if x != nil && x.IdNot != nil {
 		return *x.IdNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetIdIn() []string {
 	if x != nil {
 		return x.IdIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdNotIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetIdNotIn() []string {
 	if x != nil {
 		return x.IdNotIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetProviderIn() []string {
 	if x != nil {
 		return x.ProviderIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderNotIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetProviderNotIn() []string {
 	if x != nil {
 		return x.ProviderNotIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderUserIDNot() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderUserIDNot() string {
 	if x != nil && x.ProviderUserIDNot != nil {
 		return *x.ProviderUserIDNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderUserIDIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetProviderUserIDIn() []string {
 	if x != nil {
 		return x.ProviderUserIDIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderUserIDLike() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderUserIDLike() string {
 	if x != nil && x.ProviderUserIDLike != nil {
 		return *x.ProviderUserIDLike
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUnionIDIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetUnionIDIn() []string {
 	if x != nil {
 		return x.UnionIDIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUnionIDLike() string {
+func (x *QueryThirdAccountPortalRequest) GetUnionIDLike() string {
 	if x != nil && x.UnionIDLike != nil {
 		return *x.UnionIDLike
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderAccountIDNot() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderAccountIDNot() string {
 	if x != nil && x.ProviderAccountIDNot != nil {
 		return *x.ProviderAccountIDNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderAccountIDIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetProviderAccountIDIn() []string {
 	if x != nil {
 		return x.ProviderAccountIDIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetProviderAccountIDLike() string {
+func (x *QueryThirdAccountPortalRequest) GetProviderAccountIDLike() string {
 	if x != nil && x.ProviderAccountIDLike != nil {
 		return *x.ProviderAccountIDLike
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetScopeLike() string {
+func (x *QueryThirdAccountPortalRequest) GetScopeLike() string {
 	if x != nil && x.ScopeLike != nil {
 		return *x.ScopeLike
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetStaffIDIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetStaffIDIn() []string {
 	if x != nil {
 		return x.StaffIDIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeGt() int64 {
+func (x *QueryThirdAccountPortalRequest) GetLastLoginTimeGt() int64 {
 	if x != nil && x.LastLoginTimeGt != nil {
 		return *x.LastLoginTimeGt
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeGte() int64 {
+func (x *QueryThirdAccountPortalRequest) GetLastLoginTimeGte() int64 {
 	if x != nil && x.LastLoginTimeGte != nil {
 		return *x.LastLoginTimeGte
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeLt() int64 {
+func (x *QueryThirdAccountPortalRequest) GetLastLoginTimeLt() int64 {
 	if x != nil && x.LastLoginTimeLt != nil {
 		return *x.LastLoginTimeLt
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeLte() int64 {
+func (x *QueryThirdAccountPortalRequest) GetLastLoginTimeLte() int64 {
 	if x != nil && x.LastLoginTimeLte != nil {
 		return *x.LastLoginTimeLte
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetCreateTimeGt() int64 {
+func (x *QueryThirdAccountPortalRequest) GetCreateTimeGt() int64 {
 	if x != nil && x.CreateTimeGt != nil {
 		return *x.CreateTimeGt
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetCreateTimeGte() int64 {
+func (x *QueryThirdAccountPortalRequest) GetCreateTimeGte() int64 {
 	if x != nil && x.CreateTimeGte != nil {
 		return *x.CreateTimeGte
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetCreateTimeLt() int64 {
+func (x *QueryThirdAccountPortalRequest) GetCreateTimeLt() int64 {
 	if x != nil && x.CreateTimeLt != nil {
 		return *x.CreateTimeLt
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetCreateTimeLte() int64 {
+func (x *QueryThirdAccountPortalRequest) GetCreateTimeLte() int64 {
 	if x != nil && x.CreateTimeLte != nil {
 		return *x.CreateTimeLte
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUpdateTimeGt() int64 {
+func (x *QueryThirdAccountPortalRequest) GetUpdateTimeGt() int64 {
 	if x != nil && x.UpdateTimeGt != nil {
 		return *x.UpdateTimeGt
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUpdateTimeGte() int64 {
+func (x *QueryThirdAccountPortalRequest) GetUpdateTimeGte() int64 {
 	if x != nil && x.UpdateTimeGte != nil {
 		return *x.UpdateTimeGte
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUpdateTimeLt() int64 {
+func (x *QueryThirdAccountPortalRequest) GetUpdateTimeLt() int64 {
 	if x != nil && x.UpdateTimeLt != nil {
 		return *x.UpdateTimeLt
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetUpdateTimeLte() int64 {
+func (x *QueryThirdAccountPortalRequest) GetUpdateTimeLte() int64 {
 	if x != nil && x.UpdateTimeLte != nil {
 		return *x.UpdateTimeLte
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhonePrefixNot() string {
+func (x *QueryThirdAccountPortalRequest) GetPhonePrefixNot() string {
 	if x != nil && x.PhonePrefixNot != nil {
 		return *x.PhonePrefixNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhonePrefixIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetPhonePrefixIn() []string {
 	if x != nil {
 		return x.PhonePrefixIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhonePrefixNotIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetPhonePrefixNotIn() []string {
 	if x != nil {
 		return x.PhonePrefixNotIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhoneNot() string {
+func (x *QueryThirdAccountPortalRequest) GetPhoneNot() string {
 	if x != nil && x.PhoneNot != nil {
 		return *x.PhoneNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhoneIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetPhoneIn() []string {
 	if x != nil {
 		return x.PhoneIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetPhoneNotIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetPhoneNotIn() []string {
 	if x != nil {
 		return x.PhoneNotIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetMailNot() string {
+func (x *QueryThirdAccountPortalRequest) GetMailNot() string {
 	if x != nil && x.MailNot != nil {
 		return *x.MailNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetMailIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetMailIn() []string {
 	if x != nil {
 		return x.MailIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetMailNotIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetMailNotIn() []string {
 	if x != nil {
 		return x.MailNotIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdCardNot() string {
+func (x *QueryThirdAccountPortalRequest) GetIdCardNot() string {
 	if x != nil && x.IdCardNot != nil {
 		return *x.IdCardNot
 	}
 	return ""
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdCardIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetIdCardIn() []string {
 	if x != nil {
 		return x.IdCardIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetIdCardNotIn() []string {
+func (x *QueryThirdAccountPortalRequest) GetIdCardNotIn() []string {
 	if x != nil {
 		return x.IdCardNotIn
 	}
 	return nil
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetLimit() int32 {
+func (x *QueryThirdAccountPortalRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetOffset() int64 {
+func (x *QueryThirdAccountPortalRequest) GetOffset() int64 {
 	if x != nil && x.Offset != nil {
 		return *x.Offset
 	}
 	return 0
 }
 
-func (x *QueryThirdOAuthStaffAccountPortalRequest) GetSortOrder() []*v1.SortOrder {
+func (x *QueryThirdAccountPortalRequest) GetSortOrder() []*v1.SortOrder {
 	if x != nil {
 		return x.SortOrder
 	}
 	return nil
 }
 
-type ListThirdOAuthStaffAccountPortalRequest struct {
+type ListThirdAccountPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -14480,6 +14498,10 @@ type ListThirdOAuthStaffAccountPortalRequest struct {
 	OrganizationName *string `protobuf:"bytes,12,opt,name=organizationName,proto3,oneof" json:"organizationName,omitempty"`
 	// 最后登录时间
 	LastLoginTime *int64 `protobuf:"varint,13,opt,name=lastLoginTime,proto3,oneof" json:"lastLoginTime,omitempty"`
+	// 已验证的身份发行方
+	Issuer *string `protobuf:"bytes,18,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 外部稳定主体
+	Subject *string `protobuf:"bytes,19,opt,name=subject,proto3,oneof" json:"subject,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -14580,20 +14602,20 @@ type ListThirdOAuthStaffAccountPortalRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) Reset() {
-	*x = ListThirdOAuthStaffAccountPortalRequest{}
+func (x *ListThirdAccountPortalRequest) Reset() {
+	*x = ListThirdAccountPortalRequest{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) String() string {
+func (x *ListThirdAccountPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
+func (*ListThirdAccountPortalRequest) ProtoMessage() {}
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *ListThirdAccountPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -14605,439 +14627,453 @@ func (x *ListThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Me
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
-func (*ListThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListThirdAccountPortalRequest.ProtoReflect.Descriptor instead.
+func (*ListThirdAccountPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{109}
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetId() string {
+func (x *ListThirdAccountPortalRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProvider() string {
+func (x *ListThirdAccountPortalRequest) GetProvider() string {
 	if x != nil && x.Provider != nil {
 		return *x.Provider
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetClientID() string {
+func (x *ListThirdAccountPortalRequest) GetClientID() string {
 	if x != nil && x.ClientID != nil {
 		return *x.ClientID
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderUserID() string {
+func (x *ListThirdAccountPortalRequest) GetProviderUserID() string {
 	if x != nil && x.ProviderUserID != nil {
 		return *x.ProviderUserID
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderUserName() string {
+func (x *ListThirdAccountPortalRequest) GetProviderUserName() string {
 	if x != nil && x.ProviderUserName != nil {
 		return *x.ProviderUserName
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderUserAvatar() string {
+func (x *ListThirdAccountPortalRequest) GetProviderUserAvatar() string {
 	if x != nil && x.ProviderUserAvatar != nil {
 		return *x.ProviderUserAvatar
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUnionID() string {
+func (x *ListThirdAccountPortalRequest) GetUnionID() string {
 	if x != nil && x.UnionID != nil {
 		return *x.UnionID
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderAccountID() string {
+func (x *ListThirdAccountPortalRequest) GetProviderAccountID() string {
 	if x != nil && x.ProviderAccountID != nil {
 		return *x.ProviderAccountID
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetScope() string {
+func (x *ListThirdAccountPortalRequest) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetStaffID() string {
+func (x *ListThirdAccountPortalRequest) GetStaffID() string {
 	if x != nil && x.StaffID != nil {
 		return *x.StaffID
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetOrganizationID() string {
+func (x *ListThirdAccountPortalRequest) GetOrganizationID() string {
 	if x != nil && x.OrganizationID != nil {
 		return *x.OrganizationID
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetOrganizationName() string {
+func (x *ListThirdAccountPortalRequest) GetOrganizationName() string {
 	if x != nil && x.OrganizationName != nil {
 		return *x.OrganizationName
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetLastLoginTime() int64 {
+func (x *ListThirdAccountPortalRequest) GetLastLoginTime() int64 {
 	if x != nil && x.LastLoginTime != nil {
 		return *x.LastLoginTime
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetCreateTime() int64 {
+func (x *ListThirdAccountPortalRequest) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *ListThirdAccountPortalRequest) GetSubject() string {
+	if x != nil && x.Subject != nil {
+		return *x.Subject
+	}
+	return ""
+}
+
+func (x *ListThirdAccountPortalRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUpdateTime() int64 {
+func (x *ListThirdAccountPortalRequest) GetUpdateTime() int64 {
 	if x != nil && x.UpdateTime != nil {
 		return *x.UpdateTime
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhonePrefix() string {
+func (x *ListThirdAccountPortalRequest) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhone() string {
+func (x *ListThirdAccountPortalRequest) GetPhone() string {
 	if x != nil && x.Phone != nil {
 		return *x.Phone
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetMail() string {
+func (x *ListThirdAccountPortalRequest) GetMail() string {
 	if x != nil && x.Mail != nil {
 		return *x.Mail
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdCard() string {
+func (x *ListThirdAccountPortalRequest) GetIdCard() string {
 	if x != nil && x.IdCard != nil {
 		return *x.IdCard
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdNot() string {
+func (x *ListThirdAccountPortalRequest) GetIdNot() string {
 	if x != nil && x.IdNot != nil {
 		return *x.IdNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdIn() []string {
+func (x *ListThirdAccountPortalRequest) GetIdIn() []string {
 	if x != nil {
 		return x.IdIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdNotIn() []string {
+func (x *ListThirdAccountPortalRequest) GetIdNotIn() []string {
 	if x != nil {
 		return x.IdNotIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderIn() []string {
+func (x *ListThirdAccountPortalRequest) GetProviderIn() []string {
 	if x != nil {
 		return x.ProviderIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderNotIn() []string {
+func (x *ListThirdAccountPortalRequest) GetProviderNotIn() []string {
 	if x != nil {
 		return x.ProviderNotIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderUserIDNot() string {
+func (x *ListThirdAccountPortalRequest) GetProviderUserIDNot() string {
 	if x != nil && x.ProviderUserIDNot != nil {
 		return *x.ProviderUserIDNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderUserIDIn() []string {
+func (x *ListThirdAccountPortalRequest) GetProviderUserIDIn() []string {
 	if x != nil {
 		return x.ProviderUserIDIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderUserIDLike() string {
+func (x *ListThirdAccountPortalRequest) GetProviderUserIDLike() string {
 	if x != nil && x.ProviderUserIDLike != nil {
 		return *x.ProviderUserIDLike
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUnionIDIn() []string {
+func (x *ListThirdAccountPortalRequest) GetUnionIDIn() []string {
 	if x != nil {
 		return x.UnionIDIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUnionIDLike() string {
+func (x *ListThirdAccountPortalRequest) GetUnionIDLike() string {
 	if x != nil && x.UnionIDLike != nil {
 		return *x.UnionIDLike
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderAccountIDNot() string {
+func (x *ListThirdAccountPortalRequest) GetProviderAccountIDNot() string {
 	if x != nil && x.ProviderAccountIDNot != nil {
 		return *x.ProviderAccountIDNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderAccountIDIn() []string {
+func (x *ListThirdAccountPortalRequest) GetProviderAccountIDIn() []string {
 	if x != nil {
 		return x.ProviderAccountIDIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetProviderAccountIDLike() string {
+func (x *ListThirdAccountPortalRequest) GetProviderAccountIDLike() string {
 	if x != nil && x.ProviderAccountIDLike != nil {
 		return *x.ProviderAccountIDLike
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetScopeLike() string {
+func (x *ListThirdAccountPortalRequest) GetScopeLike() string {
 	if x != nil && x.ScopeLike != nil {
 		return *x.ScopeLike
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetStaffIDIn() []string {
+func (x *ListThirdAccountPortalRequest) GetStaffIDIn() []string {
 	if x != nil {
 		return x.StaffIDIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeGt() int64 {
+func (x *ListThirdAccountPortalRequest) GetLastLoginTimeGt() int64 {
 	if x != nil && x.LastLoginTimeGt != nil {
 		return *x.LastLoginTimeGt
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeGte() int64 {
+func (x *ListThirdAccountPortalRequest) GetLastLoginTimeGte() int64 {
 	if x != nil && x.LastLoginTimeGte != nil {
 		return *x.LastLoginTimeGte
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeLt() int64 {
+func (x *ListThirdAccountPortalRequest) GetLastLoginTimeLt() int64 {
 	if x != nil && x.LastLoginTimeLt != nil {
 		return *x.LastLoginTimeLt
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetLastLoginTimeLte() int64 {
+func (x *ListThirdAccountPortalRequest) GetLastLoginTimeLte() int64 {
 	if x != nil && x.LastLoginTimeLte != nil {
 		return *x.LastLoginTimeLte
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetCreateTimeGt() int64 {
+func (x *ListThirdAccountPortalRequest) GetCreateTimeGt() int64 {
 	if x != nil && x.CreateTimeGt != nil {
 		return *x.CreateTimeGt
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetCreateTimeGte() int64 {
+func (x *ListThirdAccountPortalRequest) GetCreateTimeGte() int64 {
 	if x != nil && x.CreateTimeGte != nil {
 		return *x.CreateTimeGte
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetCreateTimeLt() int64 {
+func (x *ListThirdAccountPortalRequest) GetCreateTimeLt() int64 {
 	if x != nil && x.CreateTimeLt != nil {
 		return *x.CreateTimeLt
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetCreateTimeLte() int64 {
+func (x *ListThirdAccountPortalRequest) GetCreateTimeLte() int64 {
 	if x != nil && x.CreateTimeLte != nil {
 		return *x.CreateTimeLte
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUpdateTimeGt() int64 {
+func (x *ListThirdAccountPortalRequest) GetUpdateTimeGt() int64 {
 	if x != nil && x.UpdateTimeGt != nil {
 		return *x.UpdateTimeGt
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUpdateTimeGte() int64 {
+func (x *ListThirdAccountPortalRequest) GetUpdateTimeGte() int64 {
 	if x != nil && x.UpdateTimeGte != nil {
 		return *x.UpdateTimeGte
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUpdateTimeLt() int64 {
+func (x *ListThirdAccountPortalRequest) GetUpdateTimeLt() int64 {
 	if x != nil && x.UpdateTimeLt != nil {
 		return *x.UpdateTimeLt
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetUpdateTimeLte() int64 {
+func (x *ListThirdAccountPortalRequest) GetUpdateTimeLte() int64 {
 	if x != nil && x.UpdateTimeLte != nil {
 		return *x.UpdateTimeLte
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhonePrefixNot() string {
+func (x *ListThirdAccountPortalRequest) GetPhonePrefixNot() string {
 	if x != nil && x.PhonePrefixNot != nil {
 		return *x.PhonePrefixNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhonePrefixIn() []string {
+func (x *ListThirdAccountPortalRequest) GetPhonePrefixIn() []string {
 	if x != nil {
 		return x.PhonePrefixIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhonePrefixNotIn() []string {
+func (x *ListThirdAccountPortalRequest) GetPhonePrefixNotIn() []string {
 	if x != nil {
 		return x.PhonePrefixNotIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhoneNot() string {
+func (x *ListThirdAccountPortalRequest) GetPhoneNot() string {
 	if x != nil && x.PhoneNot != nil {
 		return *x.PhoneNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhoneIn() []string {
+func (x *ListThirdAccountPortalRequest) GetPhoneIn() []string {
 	if x != nil {
 		return x.PhoneIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPhoneNotIn() []string {
+func (x *ListThirdAccountPortalRequest) GetPhoneNotIn() []string {
 	if x != nil {
 		return x.PhoneNotIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetMailNot() string {
+func (x *ListThirdAccountPortalRequest) GetMailNot() string {
 	if x != nil && x.MailNot != nil {
 		return *x.MailNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetMailIn() []string {
+func (x *ListThirdAccountPortalRequest) GetMailIn() []string {
 	if x != nil {
 		return x.MailIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetMailNotIn() []string {
+func (x *ListThirdAccountPortalRequest) GetMailNotIn() []string {
 	if x != nil {
 		return x.MailNotIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdCardNot() string {
+func (x *ListThirdAccountPortalRequest) GetIdCardNot() string {
 	if x != nil && x.IdCardNot != nil {
 		return *x.IdCardNot
 	}
 	return ""
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdCardIn() []string {
+func (x *ListThirdAccountPortalRequest) GetIdCardIn() []string {
 	if x != nil {
 		return x.IdCardIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetIdCardNotIn() []string {
+func (x *ListThirdAccountPortalRequest) GetIdCardNotIn() []string {
 	if x != nil {
 		return x.IdCardNotIn
 	}
 	return nil
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPage() int32 {
+func (x *ListThirdAccountPortalRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetPageSize() int32 {
+func (x *ListThirdAccountPortalRequest) GetPageSize() int32 {
 	if x != nil && x.PageSize != nil {
 		return *x.PageSize
 	}
 	return 0
 }
 
-func (x *ListThirdOAuthStaffAccountPortalRequest) GetSortOrder() []*v1.SortOrder {
+func (x *ListThirdAccountPortalRequest) GetSortOrder() []*v1.SortOrder {
 	if x != nil {
 		return x.SortOrder
 	}
 	return nil
 }
 
-type ThirdOAuthStaffAccountPortalDetailReply struct {
+type ThirdAccountPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -15065,6 +15101,10 @@ type ThirdOAuthStaffAccountPortalDetailReply struct {
 	OrganizationName *string `protobuf:"bytes,12,opt,name=organizationName,proto3,oneof" json:"organizationName,omitempty"`
 	// 最后登录时间
 	LastLoginTime int64 `protobuf:"varint,13,opt,name=lastLoginTime,proto3" json:"lastLoginTime,omitempty"`
+	// 已验证的身份发行方
+	Issuer *string `protobuf:"bytes,18,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 外部稳定主体
+	Subject *string `protobuf:"bytes,19,opt,name=subject,proto3,oneof" json:"subject,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -15083,20 +15123,20 @@ type ThirdOAuthStaffAccountPortalDetailReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) Reset() {
-	*x = ThirdOAuthStaffAccountPortalDetailReply{}
+func (x *ThirdAccountPortalDetailReply) Reset() {
+	*x = ThirdAccountPortalDetailReply{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) String() string {
+func (x *ThirdAccountPortalDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ThirdOAuthStaffAccountPortalDetailReply) ProtoMessage() {}
+func (*ThirdAccountPortalDetailReply) ProtoMessage() {}
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAccountPortalDetailReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -15108,172 +15148,186 @@ func (x *ThirdOAuthStaffAccountPortalDetailReply) ProtoReflect() protoreflect.Me
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ThirdOAuthStaffAccountPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*ThirdOAuthStaffAccountPortalDetailReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAccountPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*ThirdAccountPortalDetailReply) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{110}
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetId() string {
+func (x *ThirdAccountPortalDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetProvider() string {
+func (x *ThirdAccountPortalDetailReply) GetProvider() string {
 	if x != nil {
 		return x.Provider
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetClientID() string {
+func (x *ThirdAccountPortalDetailReply) GetClientID() string {
 	if x != nil {
 		return x.ClientID
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetProviderUserID() string {
+func (x *ThirdAccountPortalDetailReply) GetProviderUserID() string {
 	if x != nil && x.ProviderUserID != nil {
 		return *x.ProviderUserID
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetProviderUserName() string {
+func (x *ThirdAccountPortalDetailReply) GetProviderUserName() string {
 	if x != nil && x.ProviderUserName != nil {
 		return *x.ProviderUserName
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetProviderUserAvatar() string {
+func (x *ThirdAccountPortalDetailReply) GetProviderUserAvatar() string {
 	if x != nil && x.ProviderUserAvatar != nil {
 		return *x.ProviderUserAvatar
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetUnionID() string {
+func (x *ThirdAccountPortalDetailReply) GetUnionID() string {
 	if x != nil && x.UnionID != nil {
 		return *x.UnionID
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetProviderAccountID() string {
+func (x *ThirdAccountPortalDetailReply) GetProviderAccountID() string {
 	if x != nil && x.ProviderAccountID != nil {
 		return *x.ProviderAccountID
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetScope() string {
+func (x *ThirdAccountPortalDetailReply) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetStaffID() string {
+func (x *ThirdAccountPortalDetailReply) GetStaffID() string {
 	if x != nil && x.StaffID != nil {
 		return *x.StaffID
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetOrganizationID() string {
+func (x *ThirdAccountPortalDetailReply) GetOrganizationID() string {
 	if x != nil && x.OrganizationID != nil {
 		return *x.OrganizationID
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetOrganizationName() string {
+func (x *ThirdAccountPortalDetailReply) GetOrganizationName() string {
 	if x != nil && x.OrganizationName != nil {
 		return *x.OrganizationName
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetLastLoginTime() int64 {
+func (x *ThirdAccountPortalDetailReply) GetLastLoginTime() int64 {
 	if x != nil {
 		return x.LastLoginTime
 	}
 	return 0
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetCreateTime() int64 {
+func (x *ThirdAccountPortalDetailReply) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *ThirdAccountPortalDetailReply) GetSubject() string {
+	if x != nil && x.Subject != nil {
+		return *x.Subject
+	}
+	return ""
+}
+
+func (x *ThirdAccountPortalDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
 	}
 	return 0
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetUpdateTime() int64 {
+func (x *ThirdAccountPortalDetailReply) GetUpdateTime() int64 {
 	if x != nil {
 		return x.UpdateTime
 	}
 	return 0
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetPhonePrefix() string {
+func (x *ThirdAccountPortalDetailReply) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetPhone() string {
+func (x *ThirdAccountPortalDetailReply) GetPhone() string {
 	if x != nil && x.Phone != nil {
 		return *x.Phone
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetMail() string {
+func (x *ThirdAccountPortalDetailReply) GetMail() string {
 	if x != nil && x.Mail != nil {
 		return *x.Mail
 	}
 	return ""
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetExtra() *structpb.Struct {
+func (x *ThirdAccountPortalDetailReply) GetExtra() *structpb.Struct {
 	if x != nil {
 		return x.Extra
 	}
 	return nil
 }
 
-func (x *ThirdOAuthStaffAccountPortalDetailReply) GetIdCard() string {
+func (x *ThirdAccountPortalDetailReply) GetIdCard() string {
 	if x != nil && x.IdCard != nil {
 		return *x.IdCard
 	}
 	return ""
 }
 
-type ThirdOAuthStaffAccountPortalMultiReply struct {
-	state         protoimpl.MessageState                     `protogen:"open.v1"`
-	Data          []*ThirdOAuthStaffAccountPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type ThirdAccountPortalMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*ThirdAccountPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ThirdOAuthStaffAccountPortalMultiReply) Reset() {
-	*x = ThirdOAuthStaffAccountPortalMultiReply{}
+func (x *ThirdAccountPortalMultiReply) Reset() {
+	*x = ThirdAccountPortalMultiReply{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ThirdOAuthStaffAccountPortalMultiReply) String() string {
+func (x *ThirdAccountPortalMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ThirdOAuthStaffAccountPortalMultiReply) ProtoMessage() {}
+func (*ThirdAccountPortalMultiReply) ProtoMessage() {}
 
-func (x *ThirdOAuthStaffAccountPortalMultiReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAccountPortalMultiReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -15285,43 +15339,43 @@ func (x *ThirdOAuthStaffAccountPortalMultiReply) ProtoReflect() protoreflect.Mes
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ThirdOAuthStaffAccountPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*ThirdOAuthStaffAccountPortalMultiReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAccountPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*ThirdAccountPortalMultiReply) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{111}
 }
 
-func (x *ThirdOAuthStaffAccountPortalMultiReply) GetData() []*ThirdOAuthStaffAccountPortalDetailReply {
+func (x *ThirdAccountPortalMultiReply) GetData() []*ThirdAccountPortalDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type ThirdOAuthStaffAccountPortalListReply struct {
-	state         protoimpl.MessageState                     `protogen:"open.v1"`
-	Data          []*ThirdOAuthStaffAccountPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                                      `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                                      `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	Count         int64                                      `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                                      `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+type ThirdAccountPortalListReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*ThirdAccountPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                            `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                            `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                            `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                            `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) Reset() {
-	*x = ThirdOAuthStaffAccountPortalListReply{}
+func (x *ThirdAccountPortalListReply) Reset() {
+	*x = ThirdAccountPortalListReply{}
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) String() string {
+func (x *ThirdAccountPortalListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ThirdOAuthStaffAccountPortalListReply) ProtoMessage() {}
+func (*ThirdAccountPortalListReply) ProtoMessage() {}
 
-func (x *ThirdOAuthStaffAccountPortalListReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAccountPortalListReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -15333,40 +15387,304 @@ func (x *ThirdOAuthStaffAccountPortalListReply) ProtoReflect() protoreflect.Mess
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ThirdOAuthStaffAccountPortalListReply.ProtoReflect.Descriptor instead.
-func (*ThirdOAuthStaffAccountPortalListReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAccountPortalListReply.ProtoReflect.Descriptor instead.
+func (*ThirdAccountPortalListReply) Descriptor() ([]byte, []int) {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{112}
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) GetData() []*ThirdOAuthStaffAccountPortalDetailReply {
+func (x *ThirdAccountPortalListReply) GetData() []*ThirdAccountPortalDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) GetPage() int32 {
+func (x *ThirdAccountPortalListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) GetPageSize() int32 {
+func (x *ThirdAccountPortalListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) GetCount() int64 {
+func (x *ThirdAccountPortalListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *ThirdOAuthStaffAccountPortalListReply) GetTotalPages() int32 {
+func (x *ThirdAccountPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ThirdAuthProviderPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 服务商
+	Provider string `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	// 服务商连接参数
+	Options *ThirdAuthProviderOptions `protobuf:"bytes,3,opt,name=options,proto3" json:"options,omitempty"`
+	// 应用标识
+	ClientID string `protobuf:"bytes,4,opt,name=clientID,proto3" json:"clientID,omitempty"`
+	// 启用登录
+	Switch bool `protobuf:"varint,6,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 登录按钮名称
+	Name string `protobuf:"bytes,7,opt,name=name,proto3" json:"name,omitempty"`
+	// 认证协议
+	Protocol string `protobuf:"bytes,15,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate bool `protobuf:"varint,17,opt,name=autoCreate,proto3" json:"autoCreate,omitempty"`
+	// 信任本单位专属连接
+	TenantExclusive bool `protobuf:"varint,18,opt,name=tenantExclusive,proto3" json:"tenantExclusive,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) Reset() {
+	*x = ThirdAuthProviderPortalDetailReply{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderPortalDetailReply) ProtoMessage() {}
+
+func (x *ThirdAuthProviderPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetOptions() *ThirdAuthProviderOptions {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetClientID() string {
+	if x != nil {
+		return x.ClientID
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetAutoCreate() bool {
+	if x != nil {
+		return x.AutoCreate
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetTenantExclusive() bool {
+	if x != nil {
+		return x.TenantExclusive
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type ThirdAuthProviderPortalMultiReply struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Data          []*ThirdAuthProviderPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderPortalMultiReply) Reset() {
+	*x = ThirdAuthProviderPortalMultiReply{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[114]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderPortalMultiReply) ProtoMessage() {}
+
+func (x *ThirdAuthProviderPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[114]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{114}
+}
+
+func (x *ThirdAuthProviderPortalMultiReply) GetData() []*ThirdAuthProviderPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ThirdAuthProviderPortalListReply struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Data          []*ThirdAuthProviderPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                                 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                                 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                                 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderPortalListReply) Reset() {
+	*x = ThirdAuthProviderPortalListReply{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[115]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderPortalListReply) ProtoMessage() {}
+
+func (x *ThirdAuthProviderPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[115]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderPortalListReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalListReply) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{115}
+}
+
+func (x *ThirdAuthProviderPortalListReply) GetData() []*ThirdAuthProviderPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ThirdAuthProviderPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ThirdAuthProviderPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ThirdAuthProviderPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ThirdAuthProviderPortalListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
@@ -15377,7 +15695,7 @@ var File_base_iam_v1_auto_portal_message_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
-	"%base/iam/v1/auto_portal_message.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a!base/tenant/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"n\n" +
+	"%base/iam/v1/auto_portal_message.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/iam/v1/plus_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"n\n" +
 	"\x1eRestoreDepartmentPortalRequest\x12&\n" +
 	"\brecordID\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
@@ -17612,12 +17930,12 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"A\n" +
-	"&OneThirdOAuthStaffAccountPortalRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"F\n" +
-	"(MultiThirdOAuthStaffAccountPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdf\x18\n" +
-	"(QueryThirdOAuthStaffAccountPortalRequest\x12\x13\n" +
+	"totalPages\"7\n" +
+	"\x1cOneThirdAccountPortalRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1eMultiThirdAccountPortalRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa8\x19\n" +
+	"\x1eQueryThirdAccountPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12+\n" +
@@ -17632,63 +17950,65 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x0eorganizationID\x18\v \x01(\tH\n" +
 	"R\x0eorganizationID\x88\x01\x01\x12/\n" +
 	"\x10organizationName\x18\f \x01(\tH\vR\x10organizationName\x88\x01\x01\x12)\n" +
-	"\rlastLoginTime\x18\r \x01(\x03H\fR\rlastLoginTime\x88\x01\x01\x12$\n" +
+	"\rlastLoginTime\x18\r \x01(\x03H\fR\rlastLoginTime\x88\x01\x01\x12\x1b\n" +
+	"\x06issuer\x18\x12 \x01(\tH\rR\x06issuer\x88\x01\x01\x12\x1d\n" +
+	"\asubject\x18\x13 \x01(\tH\x0eR\asubject\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\rR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x0fR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x0eR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x10R\n" +
 	"updateTime\x88\x01\x01\x12&\n" +
-	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x0fR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
-	"\x05phone\x18\xd0\x01 \x01(\tH\x10R\x05phone\x88\x01\x01\x12\x18\n" +
-	"\x04mail\x18\xd1\x01 \x01(\tH\x11R\x04mail\x88\x01\x01\x12\x1c\n" +
-	"\x06idCard\x18\xf9\x01 \x01(\tH\x12R\x06idCard\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x13R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x11R\vphonePrefix\x88\x01\x01\x12\x1a\n" +
+	"\x05phone\x18\xd0\x01 \x01(\tH\x12R\x05phone\x88\x01\x01\x12\x18\n" +
+	"\x04mail\x18\xd1\x01 \x01(\tH\x13R\x04mail\x88\x01\x01\x12\x1c\n" +
+	"\x06idCard\x18\xf9\x01 \x01(\tH\x14R\x06idCard\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x15R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\n" +
 	"providerIn\x18\x9d\x04 \x03(\tR\n" +
 	"providerIn\x12%\n" +
 	"\rproviderNotIn\x18\x9e\x04 \x03(\tR\rproviderNotIn\x122\n" +
-	"\x11providerUserIDNot\x18\xc4\x04 \x01(\tH\x14R\x11providerUserIDNot\x88\x01\x01\x12+\n" +
+	"\x11providerUserIDNot\x18\xc4\x04 \x01(\tH\x16R\x11providerUserIDNot\x88\x01\x01\x12+\n" +
 	"\x10providerUserIDIn\x18\xc5\x04 \x03(\tR\x10providerUserIDIn\x124\n" +
-	"\x12providerUserIDLike\x18\xcb\x04 \x01(\tH\x15R\x12providerUserIDLike\x88\x01\x01\x12\x1d\n" +
+	"\x12providerUserIDLike\x18\xcb\x04 \x01(\tH\x17R\x12providerUserIDLike\x88\x01\x01\x12\x1d\n" +
 	"\tunionIDIn\x18\x81\x05 \x03(\tR\tunionIDIn\x12&\n" +
-	"\vunionIDLike\x18\x87\x05 \x01(\tH\x16R\vunionIDLike\x88\x01\x01\x128\n" +
-	"\x14providerAccountIDNot\x18\x94\x05 \x01(\tH\x17R\x14providerAccountIDNot\x88\x01\x01\x121\n" +
+	"\vunionIDLike\x18\x87\x05 \x01(\tH\x18R\vunionIDLike\x88\x01\x01\x128\n" +
+	"\x14providerAccountIDNot\x18\x94\x05 \x01(\tH\x19R\x14providerAccountIDNot\x88\x01\x01\x121\n" +
 	"\x13providerAccountIDIn\x18\x95\x05 \x03(\tR\x13providerAccountIDIn\x12:\n" +
-	"\x15providerAccountIDLike\x18\x9b\x05 \x01(\tH\x18R\x15providerAccountIDLike\x88\x01\x01\x12\"\n" +
-	"\tscopeLike\x18\xaf\x05 \x01(\tH\x19R\tscopeLike\x88\x01\x01\x12\x1d\n" +
+	"\x15providerAccountIDLike\x18\x9b\x05 \x01(\tH\x1aR\x15providerAccountIDLike\x88\x01\x01\x12\"\n" +
+	"\tscopeLike\x18\xaf\x05 \x01(\tH\x1bR\tscopeLike\x88\x01\x01\x12\x1d\n" +
 	"\tstaffIDIn\x18\xbd\x05 \x03(\tR\tstaffIDIn\x12.\n" +
-	"\x0flastLoginTimeGt\x18\xfb\x05 \x01(\x03H\x1aR\x0flastLoginTimeGt\x88\x01\x01\x120\n" +
-	"\x10lastLoginTimeGte\x18\xfc\x05 \x01(\x03H\x1bR\x10lastLoginTimeGte\x88\x01\x01\x12.\n" +
-	"\x0flastLoginTimeLt\x18\xfd\x05 \x01(\x03H\x1cR\x0flastLoginTimeLt\x88\x01\x01\x120\n" +
-	"\x10lastLoginTimeLte\x18\xfe\x05 \x01(\x03H\x1dR\x10lastLoginTimeLte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H!R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H#R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H$R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H%R\rupdateTimeLte\x88\x01\x01\x12,\n" +
-	"\x0ephonePrefixNot\x18\xa0$ \x01(\tH&R\x0ephonePrefixNot\x88\x01\x01\x12%\n" +
+	"\x0flastLoginTimeGt\x18\xfb\x05 \x01(\x03H\x1cR\x0flastLoginTimeGt\x88\x01\x01\x120\n" +
+	"\x10lastLoginTimeGte\x18\xfc\x05 \x01(\x03H\x1dR\x10lastLoginTimeGte\x88\x01\x01\x12.\n" +
+	"\x0flastLoginTimeLt\x18\xfd\x05 \x01(\x03H\x1eR\x0flastLoginTimeLt\x88\x01\x01\x120\n" +
+	"\x10lastLoginTimeLte\x18\xfe\x05 \x01(\x03H\x1fR\x10lastLoginTimeLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H!R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H#R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H$R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H%R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H&R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H'R\rupdateTimeLte\x88\x01\x01\x12,\n" +
+	"\x0ephonePrefixNot\x18\xa0$ \x01(\tH(R\x0ephonePrefixNot\x88\x01\x01\x12%\n" +
 	"\rphonePrefixIn\x18\xa1$ \x03(\tR\rphonePrefixIn\x12+\n" +
 	"\x10phonePrefixNotIn\x18\xa2$ \x03(\tR\x10phonePrefixNotIn\x12 \n" +
-	"\bphoneNot\x18\xb4$ \x01(\tH'R\bphoneNot\x88\x01\x01\x12\x19\n" +
+	"\bphoneNot\x18\xb4$ \x01(\tH)R\bphoneNot\x88\x01\x01\x12\x19\n" +
 	"\aphoneIn\x18\xb5$ \x03(\tR\aphoneIn\x12\x1f\n" +
 	"\n" +
 	"phoneNotIn\x18\xb6$ \x03(\tR\n" +
 	"phoneNotIn\x12\x1e\n" +
-	"\amailNot\x18\xc8$ \x01(\tH(R\amailNot\x88\x01\x01\x12\x17\n" +
+	"\amailNot\x18\xc8$ \x01(\tH*R\amailNot\x88\x01\x01\x12\x17\n" +
 	"\x06mailIn\x18\xc9$ \x03(\tR\x06mailIn\x12\x1d\n" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
-	"\tidCardNot\x18\xe8* \x01(\tH)R\tidCardNot\x88\x01\x01\x12\x1b\n" +
+	"\tidCardNot\x18\xe8* \x01(\tH+R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
 	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H*R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H+R\x06offset\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H,R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H-R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
@@ -17704,7 +18024,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_staffIDB\x11\n" +
 	"\x0f_organizationIDB\x13\n" +
 	"\x11_organizationNameB\x10\n" +
-	"\x0e_lastLoginTimeB\r\n" +
+	"\x0e_lastLoginTimeB\t\n" +
+	"\a_issuerB\n" +
+	"\n" +
+	"\b_subjectB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\x0e\n" +
 	"\f_phonePrefixB\b\n" +
@@ -17738,8 +18061,8 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xe1\x18\n" +
-	"'ListThirdOAuthStaffAccountPortalRequest\x12\x13\n" +
+	"\a_offset\"\xaa\x19\n" +
+	"\x1dListThirdAccountPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12+\n" +
@@ -17754,63 +18077,65 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x0eorganizationID\x18\v \x01(\tH\n" +
 	"R\x0eorganizationID\x88\x01\x01\x12/\n" +
 	"\x10organizationName\x18\f \x01(\tH\vR\x10organizationName\x88\x01\x01\x12)\n" +
-	"\rlastLoginTime\x18\r \x01(\x03H\fR\rlastLoginTime\x88\x01\x01\x12$\n" +
+	"\rlastLoginTime\x18\r \x01(\x03H\fR\rlastLoginTime\x88\x01\x01\x12\x1b\n" +
+	"\x06issuer\x18\x12 \x01(\tH\rR\x06issuer\x88\x01\x01\x12\x1d\n" +
+	"\asubject\x18\x13 \x01(\tH\x0eR\asubject\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\rR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x0fR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x0eR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x10R\n" +
 	"updateTime\x88\x01\x01\x12&\n" +
-	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x0fR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
-	"\x05phone\x18\xd0\x01 \x01(\tH\x10R\x05phone\x88\x01\x01\x12\x18\n" +
-	"\x04mail\x18\xd1\x01 \x01(\tH\x11R\x04mail\x88\x01\x01\x12\x1c\n" +
-	"\x06idCard\x18\xf9\x01 \x01(\tH\x12R\x06idCard\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x13R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x11R\vphonePrefix\x88\x01\x01\x12\x1a\n" +
+	"\x05phone\x18\xd0\x01 \x01(\tH\x12R\x05phone\x88\x01\x01\x12\x18\n" +
+	"\x04mail\x18\xd1\x01 \x01(\tH\x13R\x04mail\x88\x01\x01\x12\x1c\n" +
+	"\x06idCard\x18\xf9\x01 \x01(\tH\x14R\x06idCard\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x15R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\n" +
 	"providerIn\x18\x9d\x04 \x03(\tR\n" +
 	"providerIn\x12%\n" +
 	"\rproviderNotIn\x18\x9e\x04 \x03(\tR\rproviderNotIn\x122\n" +
-	"\x11providerUserIDNot\x18\xc4\x04 \x01(\tH\x14R\x11providerUserIDNot\x88\x01\x01\x12+\n" +
+	"\x11providerUserIDNot\x18\xc4\x04 \x01(\tH\x16R\x11providerUserIDNot\x88\x01\x01\x12+\n" +
 	"\x10providerUserIDIn\x18\xc5\x04 \x03(\tR\x10providerUserIDIn\x124\n" +
-	"\x12providerUserIDLike\x18\xcb\x04 \x01(\tH\x15R\x12providerUserIDLike\x88\x01\x01\x12\x1d\n" +
+	"\x12providerUserIDLike\x18\xcb\x04 \x01(\tH\x17R\x12providerUserIDLike\x88\x01\x01\x12\x1d\n" +
 	"\tunionIDIn\x18\x81\x05 \x03(\tR\tunionIDIn\x12&\n" +
-	"\vunionIDLike\x18\x87\x05 \x01(\tH\x16R\vunionIDLike\x88\x01\x01\x128\n" +
-	"\x14providerAccountIDNot\x18\x94\x05 \x01(\tH\x17R\x14providerAccountIDNot\x88\x01\x01\x121\n" +
+	"\vunionIDLike\x18\x87\x05 \x01(\tH\x18R\vunionIDLike\x88\x01\x01\x128\n" +
+	"\x14providerAccountIDNot\x18\x94\x05 \x01(\tH\x19R\x14providerAccountIDNot\x88\x01\x01\x121\n" +
 	"\x13providerAccountIDIn\x18\x95\x05 \x03(\tR\x13providerAccountIDIn\x12:\n" +
-	"\x15providerAccountIDLike\x18\x9b\x05 \x01(\tH\x18R\x15providerAccountIDLike\x88\x01\x01\x12\"\n" +
-	"\tscopeLike\x18\xaf\x05 \x01(\tH\x19R\tscopeLike\x88\x01\x01\x12\x1d\n" +
+	"\x15providerAccountIDLike\x18\x9b\x05 \x01(\tH\x1aR\x15providerAccountIDLike\x88\x01\x01\x12\"\n" +
+	"\tscopeLike\x18\xaf\x05 \x01(\tH\x1bR\tscopeLike\x88\x01\x01\x12\x1d\n" +
 	"\tstaffIDIn\x18\xbd\x05 \x03(\tR\tstaffIDIn\x12.\n" +
-	"\x0flastLoginTimeGt\x18\xfb\x05 \x01(\x03H\x1aR\x0flastLoginTimeGt\x88\x01\x01\x120\n" +
-	"\x10lastLoginTimeGte\x18\xfc\x05 \x01(\x03H\x1bR\x10lastLoginTimeGte\x88\x01\x01\x12.\n" +
-	"\x0flastLoginTimeLt\x18\xfd\x05 \x01(\x03H\x1cR\x0flastLoginTimeLt\x88\x01\x01\x120\n" +
-	"\x10lastLoginTimeLte\x18\xfe\x05 \x01(\x03H\x1dR\x10lastLoginTimeLte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H!R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H#R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H$R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H%R\rupdateTimeLte\x88\x01\x01\x12,\n" +
-	"\x0ephonePrefixNot\x18\xa0$ \x01(\tH&R\x0ephonePrefixNot\x88\x01\x01\x12%\n" +
+	"\x0flastLoginTimeGt\x18\xfb\x05 \x01(\x03H\x1cR\x0flastLoginTimeGt\x88\x01\x01\x120\n" +
+	"\x10lastLoginTimeGte\x18\xfc\x05 \x01(\x03H\x1dR\x10lastLoginTimeGte\x88\x01\x01\x12.\n" +
+	"\x0flastLoginTimeLt\x18\xfd\x05 \x01(\x03H\x1eR\x0flastLoginTimeLt\x88\x01\x01\x120\n" +
+	"\x10lastLoginTimeLte\x18\xfe\x05 \x01(\x03H\x1fR\x10lastLoginTimeLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H!R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H#R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H$R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H%R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H&R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H'R\rupdateTimeLte\x88\x01\x01\x12,\n" +
+	"\x0ephonePrefixNot\x18\xa0$ \x01(\tH(R\x0ephonePrefixNot\x88\x01\x01\x12%\n" +
 	"\rphonePrefixIn\x18\xa1$ \x03(\tR\rphonePrefixIn\x12+\n" +
 	"\x10phonePrefixNotIn\x18\xa2$ \x03(\tR\x10phonePrefixNotIn\x12 \n" +
-	"\bphoneNot\x18\xb4$ \x01(\tH'R\bphoneNot\x88\x01\x01\x12\x19\n" +
+	"\bphoneNot\x18\xb4$ \x01(\tH)R\bphoneNot\x88\x01\x01\x12\x19\n" +
 	"\aphoneIn\x18\xb5$ \x03(\tR\aphoneIn\x12\x1f\n" +
 	"\n" +
 	"phoneNotIn\x18\xb6$ \x03(\tR\n" +
 	"phoneNotIn\x12\x1e\n" +
-	"\amailNot\x18\xc8$ \x01(\tH(R\amailNot\x88\x01\x01\x12\x17\n" +
+	"\amailNot\x18\xc8$ \x01(\tH*R\amailNot\x88\x01\x01\x12\x17\n" +
 	"\x06mailIn\x18\xc9$ \x03(\tR\x06mailIn\x12\x1d\n" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
-	"\tidCardNot\x18\xe8* \x01(\tH)R\tidCardNot\x88\x01\x01\x12\x1b\n" +
+	"\tidCardNot\x18\xe8* \x01(\tH+R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
 	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H*R\x04page\x88\x01\x01\x12+\n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H,R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H+R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H-R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
@@ -17826,7 +18151,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_staffIDB\x11\n" +
 	"\x0f_organizationIDB\x13\n" +
 	"\x11_organizationNameB\x10\n" +
-	"\x0e_lastLoginTimeB\r\n" +
+	"\x0e_lastLoginTimeB\t\n" +
+	"\a_issuerB\n" +
+	"\n" +
+	"\b_subjectB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\x0e\n" +
 	"\f_phonePrefixB\b\n" +
@@ -17860,8 +18188,8 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcf\a\n" +
-	"'ThirdOAuthStaffAccountPortalDetailReply\x12\x0e\n" +
+	"\t_pageSize\"\x98\b\n" +
+	"\x1dThirdAccountPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
 	"\bclientID\x18\x03 \x01(\tR\bclientID\x12+\n" +
@@ -17875,19 +18203,21 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	" \x01(\tH\x06R\astaffID\x88\x01\x01\x12+\n" +
 	"\x0eorganizationID\x18\v \x01(\tH\aR\x0eorganizationID\x88\x01\x01\x12/\n" +
 	"\x10organizationName\x18\f \x01(\tH\bR\x10organizationName\x88\x01\x01\x12$\n" +
-	"\rlastLoginTime\x18\r \x01(\x03R\rlastLoginTime\x12\x1f\n" +
+	"\rlastLoginTime\x18\r \x01(\x03R\rlastLoginTime\x12\x1b\n" +
+	"\x06issuer\x18\x12 \x01(\tH\tR\x06issuer\x88\x01\x01\x12\x1d\n" +
+	"\asubject\x18\x13 \x01(\tH\n" +
+	"R\asubject\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12&\n" +
-	"\vphonePrefix\x18\xcf\x01 \x01(\tH\tR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
-	"\x05phone\x18\xd0\x01 \x01(\tH\n" +
-	"R\x05phone\x88\x01\x01\x12\x18\n" +
-	"\x04mail\x18\xd1\x01 \x01(\tH\vR\x04mail\x88\x01\x01\x12.\n" +
+	"\vphonePrefix\x18\xcf\x01 \x01(\tH\vR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
+	"\x05phone\x18\xd0\x01 \x01(\tH\fR\x05phone\x88\x01\x01\x12\x18\n" +
+	"\x04mail\x18\xd1\x01 \x01(\tH\rR\x04mail\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1c\n" +
-	"\x06idCard\x18\xf9\x01 \x01(\tH\fR\x06idCard\x88\x01\x01B\x11\n" +
+	"\x06idCard\x18\xf9\x01 \x01(\tH\x0eR\x06idCard\x88\x01\x01B\x11\n" +
 	"\x0f_providerUserIDB\x13\n" +
 	"\x11_providerUserNameB\x15\n" +
 	"\x13_providerUserAvatarB\n" +
@@ -17898,15 +18228,48 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_staffIDB\x11\n" +
 	"\x0f_organizationIDB\x13\n" +
-	"\x11_organizationNameB\x0e\n" +
+	"\x11_organizationNameB\t\n" +
+	"\a_issuerB\n" +
+	"\n" +
+	"\b_subjectB\x0e\n" +
 	"\f_phonePrefixB\b\n" +
 	"\x06_phoneB\a\n" +
 	"\x05_mailB\t\n" +
-	"\a_idCard\"s\n" +
-	"&ThirdOAuthStaffAccountPortalMultiReply\x12I\n" +
-	"\x04data\x18\x01 \x03(\v25.api.base.iam.ThirdOAuthStaffAccountPortalDetailReplyR\x04data\"\xd8\x01\n" +
-	"%ThirdOAuthStaffAccountPortalListReply\x12I\n" +
-	"\x04data\x18\x01 \x03(\v25.api.base.iam.ThirdOAuthStaffAccountPortalDetailReplyR\x04data\x12\x12\n" +
+	"\a_idCard\"_\n" +
+	"\x1cThirdAccountPortalMultiReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.iam.ThirdAccountPortalDetailReplyR\x04data\"\xc4\x01\n" +
+	"\x1bThirdAccountPortalListReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.iam.ThirdAccountPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xaa\x03\n" +
+	"\"ThirdAuthProviderPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12@\n" +
+	"\aoptions\x18\x03 \x01(\v2&.api.base.iam.ThirdAuthProviderOptionsR\aoptions\x12\x1a\n" +
+	"\bclientID\x18\x04 \x01(\tR\bclientID\x12\x16\n" +
+	"\x06switch\x18\x06 \x01(\bR\x06switch\x12\x12\n" +
+	"\x04name\x18\a \x01(\tR\x04name\x12\x1a\n" +
+	"\bprotocol\x18\x0f \x01(\tR\bprotocol\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\x00R\x06issuer\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"autoCreate\x18\x11 \x01(\bR\n" +
+	"autoCreate\x12(\n" +
+	"\x0ftenantExclusive\x18\x12 \x01(\bR\x0ftenantExclusive\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTimeB\t\n" +
+	"\a_issuer\"i\n" +
+	"!ThirdAuthProviderPortalMultiReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.base.iam.ThirdAuthProviderPortalDetailReplyR\x04data\"\xce\x01\n" +
+	" ThirdAuthProviderPortalListReply\x12D\n" +
+	"\x04data\x18\x01 \x03(\v20.api.base.iam.ThirdAuthProviderPortalDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -17927,207 +18290,214 @@ func file_base_iam_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescData
 }
 
-var file_base_iam_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 113)
+var file_base_iam_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 116)
 var file_base_iam_v1_auto_portal_message_proto_goTypes = []any{
-	(*RestoreDepartmentPortalRequest)(nil),           // 0: api.base.iam.RestoreDepartmentPortalRequest
-	(*OneDepartmentPortalRequest)(nil),               // 1: api.base.iam.OneDepartmentPortalRequest
-	(*MultiDepartmentPortalRequest)(nil),             // 2: api.base.iam.MultiDepartmentPortalRequest
-	(*AddDepartmentPortalRequest)(nil),               // 3: api.base.iam.AddDepartmentPortalRequest
-	(*BatchAddDepartmentPortalRequest)(nil),          // 4: api.base.iam.BatchAddDepartmentPortalRequest
-	(*EditDepartmentPortalRequest)(nil),              // 5: api.base.iam.EditDepartmentPortalRequest
-	(*BatchEditDepartmentPortalRequest)(nil),         // 6: api.base.iam.BatchEditDepartmentPortalRequest
-	(*QueryDepartmentPortalRequest)(nil),             // 7: api.base.iam.QueryDepartmentPortalRequest
-	(*ListDepartmentPortalRequest)(nil),              // 8: api.base.iam.ListDepartmentPortalRequest
-	(*AllDepartmentPortalRequest)(nil),               // 9: api.base.iam.AllDepartmentPortalRequest
-	(*QueryDepartmentPortalCrossTenantRequest)(nil),  // 10: api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	(*ListDepartmentPortalCrossTenantRequest)(nil),   // 11: api.base.iam.ListDepartmentPortalCrossTenantRequest
-	(*DepartmentPortalDetailReply)(nil),              // 12: api.base.iam.DepartmentPortalDetailReply
-	(*DepartmentPortalMultiReply)(nil),               // 13: api.base.iam.DepartmentPortalMultiReply
-	(*DepartmentPortalListReply)(nil),                // 14: api.base.iam.DepartmentPortalListReply
-	(*DepartmentPortalPublicDetailReply)(nil),        // 15: api.base.iam.DepartmentPortalPublicDetailReply
-	(*DepartmentPortalPublicMultiReply)(nil),         // 16: api.base.iam.DepartmentPortalPublicMultiReply
-	(*DepartmentPortalPublicListReply)(nil),          // 17: api.base.iam.DepartmentPortalPublicListReply
-	(*RestoreGroupPortalRequest)(nil),                // 18: api.base.iam.RestoreGroupPortalRequest
-	(*OneGroupPortalRequest)(nil),                    // 19: api.base.iam.OneGroupPortalRequest
-	(*MultiGroupPortalRequest)(nil),                  // 20: api.base.iam.MultiGroupPortalRequest
-	(*AddGroupPortalRequest)(nil),                    // 21: api.base.iam.AddGroupPortalRequest
-	(*BatchAddGroupPortalRequest)(nil),               // 22: api.base.iam.BatchAddGroupPortalRequest
-	(*EditGroupPortalRequest)(nil),                   // 23: api.base.iam.EditGroupPortalRequest
-	(*BatchEditGroupPortalRequest)(nil),              // 24: api.base.iam.BatchEditGroupPortalRequest
-	(*QueryGroupPortalRequest)(nil),                  // 25: api.base.iam.QueryGroupPortalRequest
-	(*ListGroupPortalRequest)(nil),                   // 26: api.base.iam.ListGroupPortalRequest
-	(*AllGroupPortalRequest)(nil),                    // 27: api.base.iam.AllGroupPortalRequest
-	(*GroupPortalDetailReply)(nil),                   // 28: api.base.iam.GroupPortalDetailReply
-	(*GroupPortalMultiReply)(nil),                    // 29: api.base.iam.GroupPortalMultiReply
-	(*GroupPortalListReply)(nil),                     // 30: api.base.iam.GroupPortalListReply
-	(*OneGroupRelPortalRequest)(nil),                 // 31: api.base.iam.OneGroupRelPortalRequest
-	(*MultiGroupRelPortalRequest)(nil),               // 32: api.base.iam.MultiGroupRelPortalRequest
-	(*AddGroupRelPortalRequest)(nil),                 // 33: api.base.iam.AddGroupRelPortalRequest
-	(*BatchAddGroupRelPortalRequest)(nil),            // 34: api.base.iam.BatchAddGroupRelPortalRequest
-	(*EditGroupRelPortalRequest)(nil),                // 35: api.base.iam.EditGroupRelPortalRequest
-	(*BatchEditGroupRelPortalRequest)(nil),           // 36: api.base.iam.BatchEditGroupRelPortalRequest
-	(*QueryGroupRelPortalRequest)(nil),               // 37: api.base.iam.QueryGroupRelPortalRequest
-	(*ListGroupRelPortalRequest)(nil),                // 38: api.base.iam.ListGroupRelPortalRequest
-	(*AllGroupRelPortalRequest)(nil),                 // 39: api.base.iam.AllGroupRelPortalRequest
-	(*GroupRelPortalDetailReply)(nil),                // 40: api.base.iam.GroupRelPortalDetailReply
-	(*GroupRelPortalMultiReply)(nil),                 // 41: api.base.iam.GroupRelPortalMultiReply
-	(*GroupRelPortalListReply)(nil),                  // 42: api.base.iam.GroupRelPortalListReply
-	(*AddOperationPortalRequest)(nil),                // 43: api.base.iam.AddOperationPortalRequest
-	(*BatchAddOperationPortalRequest)(nil),           // 44: api.base.iam.BatchAddOperationPortalRequest
-	(*EditOperationPortalRequest)(nil),               // 45: api.base.iam.EditOperationPortalRequest
-	(*BatchEditOperationPortalRequest)(nil),          // 46: api.base.iam.BatchEditOperationPortalRequest
-	(*QueryOperationPortalRequest)(nil),              // 47: api.base.iam.QueryOperationPortalRequest
-	(*ListOperationPortalRequest)(nil),               // 48: api.base.iam.ListOperationPortalRequest
-	(*OperationPortalDetailReply)(nil),               // 49: api.base.iam.OperationPortalDetailReply
-	(*OperationPortalMultiReply)(nil),                // 50: api.base.iam.OperationPortalMultiReply
-	(*OperationPortalListReply)(nil),                 // 51: api.base.iam.OperationPortalListReply
-	(*AddPoliciesPortalRequest)(nil),                 // 52: api.base.iam.AddPoliciesPortalRequest
-	(*BatchAddPoliciesPortalRequest)(nil),            // 53: api.base.iam.BatchAddPoliciesPortalRequest
-	(*EditPoliciesPortalRequest)(nil),                // 54: api.base.iam.EditPoliciesPortalRequest
-	(*BatchEditPoliciesPortalRequest)(nil),           // 55: api.base.iam.BatchEditPoliciesPortalRequest
-	(*QueryPoliciesPortalRequest)(nil),               // 56: api.base.iam.QueryPoliciesPortalRequest
-	(*ListPoliciesPortalRequest)(nil),                // 57: api.base.iam.ListPoliciesPortalRequest
-	(*PoliciesPortalDetailReply)(nil),                // 58: api.base.iam.PoliciesPortalDetailReply
-	(*PoliciesPortalMultiReply)(nil),                 // 59: api.base.iam.PoliciesPortalMultiReply
-	(*PoliciesPortalListReply)(nil),                  // 60: api.base.iam.PoliciesPortalListReply
-	(*PoliciesPortalTreeItem)(nil),                   // 61: api.base.iam.PoliciesPortalTreeItem
-	(*PoliciesPortalTreeReply)(nil),                  // 62: api.base.iam.PoliciesPortalTreeReply
-	(*OnePrivateRolePortalRequest)(nil),              // 63: api.base.iam.OnePrivateRolePortalRequest
-	(*MultiPrivateRolePortalRequest)(nil),            // 64: api.base.iam.MultiPrivateRolePortalRequest
-	(*AddPrivateRolePortalRequest)(nil),              // 65: api.base.iam.AddPrivateRolePortalRequest
-	(*BatchAddPrivateRolePortalRequest)(nil),         // 66: api.base.iam.BatchAddPrivateRolePortalRequest
-	(*EditPrivateRolePortalRequest)(nil),             // 67: api.base.iam.EditPrivateRolePortalRequest
-	(*BatchEditPrivateRolePortalRequest)(nil),        // 68: api.base.iam.BatchEditPrivateRolePortalRequest
-	(*QueryPrivateRolePortalRequest)(nil),            // 69: api.base.iam.QueryPrivateRolePortalRequest
-	(*ListPrivateRolePortalRequest)(nil),             // 70: api.base.iam.ListPrivateRolePortalRequest
-	(*AllPrivateRolePortalRequest)(nil),              // 71: api.base.iam.AllPrivateRolePortalRequest
-	(*PrivateRolePortalDetailReply)(nil),             // 72: api.base.iam.PrivateRolePortalDetailReply
-	(*PrivateRolePortalMultiReply)(nil),              // 73: api.base.iam.PrivateRolePortalMultiReply
-	(*PrivateRolePortalListReply)(nil),               // 74: api.base.iam.PrivateRolePortalListReply
-	(*AddRolePortalRequest)(nil),                     // 75: api.base.iam.AddRolePortalRequest
-	(*BatchAddRolePortalRequest)(nil),                // 76: api.base.iam.BatchAddRolePortalRequest
-	(*EditRolePortalRequest)(nil),                    // 77: api.base.iam.EditRolePortalRequest
-	(*BatchEditRolePortalRequest)(nil),               // 78: api.base.iam.BatchEditRolePortalRequest
-	(*QueryRolePortalRequest)(nil),                   // 79: api.base.iam.QueryRolePortalRequest
-	(*ListRolePortalRequest)(nil),                    // 80: api.base.iam.ListRolePortalRequest
-	(*RolePortalDetailReply)(nil),                    // 81: api.base.iam.RolePortalDetailReply
-	(*RolePortalMultiReply)(nil),                     // 82: api.base.iam.RolePortalMultiReply
-	(*RolePortalListReply)(nil),                      // 83: api.base.iam.RolePortalListReply
-	(*RolePortalTreeItem)(nil),                       // 84: api.base.iam.RolePortalTreeItem
-	(*RolePortalTreeReply)(nil),                      // 85: api.base.iam.RolePortalTreeReply
-	(*RestoreStaffPortalRequest)(nil),                // 86: api.base.iam.RestoreStaffPortalRequest
-	(*OneStaffPortalRequest)(nil),                    // 87: api.base.iam.OneStaffPortalRequest
-	(*MultiStaffPortalRequest)(nil),                  // 88: api.base.iam.MultiStaffPortalRequest
-	(*AddStaffPortalRequest)(nil),                    // 89: api.base.iam.AddStaffPortalRequest
-	(*BatchAddStaffPortalRequest)(nil),               // 90: api.base.iam.BatchAddStaffPortalRequest
-	(*EditStaffPortalRequest)(nil),                   // 91: api.base.iam.EditStaffPortalRequest
-	(*BatchEditStaffPortalRequest)(nil),              // 92: api.base.iam.BatchEditStaffPortalRequest
-	(*QueryStaffPortalRequest)(nil),                  // 93: api.base.iam.QueryStaffPortalRequest
-	(*ListStaffPortalRequest)(nil),                   // 94: api.base.iam.ListStaffPortalRequest
-	(*AllStaffPortalRequest)(nil),                    // 95: api.base.iam.AllStaffPortalRequest
-	(*QueryStaffPortalCrossTenantRequest)(nil),       // 96: api.base.iam.QueryStaffPortalCrossTenantRequest
-	(*ListStaffPortalCrossTenantRequest)(nil),        // 97: api.base.iam.ListStaffPortalCrossTenantRequest
-	(*StaffPortalDetailReply)(nil),                   // 98: api.base.iam.StaffPortalDetailReply
-	(*StaffPortalMultiReply)(nil),                    // 99: api.base.iam.StaffPortalMultiReply
-	(*StaffPortalRowsItem)(nil),                      // 100: api.base.iam.StaffPortalRowsItem
-	(*StaffPortalRowsReply)(nil),                     // 101: api.base.iam.StaffPortalRowsReply
-	(*StaffPortalListReply)(nil),                     // 102: api.base.iam.StaffPortalListReply
-	(*StaffPortalPublicDetailReply)(nil),             // 103: api.base.iam.StaffPortalPublicDetailReply
-	(*StaffPortalPublicMultiReply)(nil),              // 104: api.base.iam.StaffPortalPublicMultiReply
-	(*StaffPortalPublicListReply)(nil),               // 105: api.base.iam.StaffPortalPublicListReply
-	(*OneThirdOAuthStaffAccountPortalRequest)(nil),   // 106: api.base.iam.OneThirdOAuthStaffAccountPortalRequest
-	(*MultiThirdOAuthStaffAccountPortalRequest)(nil), // 107: api.base.iam.MultiThirdOAuthStaffAccountPortalRequest
-	(*QueryThirdOAuthStaffAccountPortalRequest)(nil), // 108: api.base.iam.QueryThirdOAuthStaffAccountPortalRequest
-	(*ListThirdOAuthStaffAccountPortalRequest)(nil),  // 109: api.base.iam.ListThirdOAuthStaffAccountPortalRequest
-	(*ThirdOAuthStaffAccountPortalDetailReply)(nil),  // 110: api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
-	(*ThirdOAuthStaffAccountPortalMultiReply)(nil),   // 111: api.base.iam.ThirdOAuthStaffAccountPortalMultiReply
-	(*ThirdOAuthStaffAccountPortalListReply)(nil),    // 112: api.base.iam.ThirdOAuthStaffAccountPortalListReply
-	(*v1.SortOrder)(nil),                             // 113: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                          // 114: google.protobuf.Struct
-	(*v11.ActiveTenant)(nil),                         // 115: api.base.tenant.ActiveTenant
+	(*RestoreDepartmentPortalRequest)(nil),          // 0: api.base.iam.RestoreDepartmentPortalRequest
+	(*OneDepartmentPortalRequest)(nil),              // 1: api.base.iam.OneDepartmentPortalRequest
+	(*MultiDepartmentPortalRequest)(nil),            // 2: api.base.iam.MultiDepartmentPortalRequest
+	(*AddDepartmentPortalRequest)(nil),              // 3: api.base.iam.AddDepartmentPortalRequest
+	(*BatchAddDepartmentPortalRequest)(nil),         // 4: api.base.iam.BatchAddDepartmentPortalRequest
+	(*EditDepartmentPortalRequest)(nil),             // 5: api.base.iam.EditDepartmentPortalRequest
+	(*BatchEditDepartmentPortalRequest)(nil),        // 6: api.base.iam.BatchEditDepartmentPortalRequest
+	(*QueryDepartmentPortalRequest)(nil),            // 7: api.base.iam.QueryDepartmentPortalRequest
+	(*ListDepartmentPortalRequest)(nil),             // 8: api.base.iam.ListDepartmentPortalRequest
+	(*AllDepartmentPortalRequest)(nil),              // 9: api.base.iam.AllDepartmentPortalRequest
+	(*QueryDepartmentPortalCrossTenantRequest)(nil), // 10: api.base.iam.QueryDepartmentPortalCrossTenantRequest
+	(*ListDepartmentPortalCrossTenantRequest)(nil),  // 11: api.base.iam.ListDepartmentPortalCrossTenantRequest
+	(*DepartmentPortalDetailReply)(nil),             // 12: api.base.iam.DepartmentPortalDetailReply
+	(*DepartmentPortalMultiReply)(nil),              // 13: api.base.iam.DepartmentPortalMultiReply
+	(*DepartmentPortalListReply)(nil),               // 14: api.base.iam.DepartmentPortalListReply
+	(*DepartmentPortalPublicDetailReply)(nil),       // 15: api.base.iam.DepartmentPortalPublicDetailReply
+	(*DepartmentPortalPublicMultiReply)(nil),        // 16: api.base.iam.DepartmentPortalPublicMultiReply
+	(*DepartmentPortalPublicListReply)(nil),         // 17: api.base.iam.DepartmentPortalPublicListReply
+	(*RestoreGroupPortalRequest)(nil),               // 18: api.base.iam.RestoreGroupPortalRequest
+	(*OneGroupPortalRequest)(nil),                   // 19: api.base.iam.OneGroupPortalRequest
+	(*MultiGroupPortalRequest)(nil),                 // 20: api.base.iam.MultiGroupPortalRequest
+	(*AddGroupPortalRequest)(nil),                   // 21: api.base.iam.AddGroupPortalRequest
+	(*BatchAddGroupPortalRequest)(nil),              // 22: api.base.iam.BatchAddGroupPortalRequest
+	(*EditGroupPortalRequest)(nil),                  // 23: api.base.iam.EditGroupPortalRequest
+	(*BatchEditGroupPortalRequest)(nil),             // 24: api.base.iam.BatchEditGroupPortalRequest
+	(*QueryGroupPortalRequest)(nil),                 // 25: api.base.iam.QueryGroupPortalRequest
+	(*ListGroupPortalRequest)(nil),                  // 26: api.base.iam.ListGroupPortalRequest
+	(*AllGroupPortalRequest)(nil),                   // 27: api.base.iam.AllGroupPortalRequest
+	(*GroupPortalDetailReply)(nil),                  // 28: api.base.iam.GroupPortalDetailReply
+	(*GroupPortalMultiReply)(nil),                   // 29: api.base.iam.GroupPortalMultiReply
+	(*GroupPortalListReply)(nil),                    // 30: api.base.iam.GroupPortalListReply
+	(*OneGroupRelPortalRequest)(nil),                // 31: api.base.iam.OneGroupRelPortalRequest
+	(*MultiGroupRelPortalRequest)(nil),              // 32: api.base.iam.MultiGroupRelPortalRequest
+	(*AddGroupRelPortalRequest)(nil),                // 33: api.base.iam.AddGroupRelPortalRequest
+	(*BatchAddGroupRelPortalRequest)(nil),           // 34: api.base.iam.BatchAddGroupRelPortalRequest
+	(*EditGroupRelPortalRequest)(nil),               // 35: api.base.iam.EditGroupRelPortalRequest
+	(*BatchEditGroupRelPortalRequest)(nil),          // 36: api.base.iam.BatchEditGroupRelPortalRequest
+	(*QueryGroupRelPortalRequest)(nil),              // 37: api.base.iam.QueryGroupRelPortalRequest
+	(*ListGroupRelPortalRequest)(nil),               // 38: api.base.iam.ListGroupRelPortalRequest
+	(*AllGroupRelPortalRequest)(nil),                // 39: api.base.iam.AllGroupRelPortalRequest
+	(*GroupRelPortalDetailReply)(nil),               // 40: api.base.iam.GroupRelPortalDetailReply
+	(*GroupRelPortalMultiReply)(nil),                // 41: api.base.iam.GroupRelPortalMultiReply
+	(*GroupRelPortalListReply)(nil),                 // 42: api.base.iam.GroupRelPortalListReply
+	(*AddOperationPortalRequest)(nil),               // 43: api.base.iam.AddOperationPortalRequest
+	(*BatchAddOperationPortalRequest)(nil),          // 44: api.base.iam.BatchAddOperationPortalRequest
+	(*EditOperationPortalRequest)(nil),              // 45: api.base.iam.EditOperationPortalRequest
+	(*BatchEditOperationPortalRequest)(nil),         // 46: api.base.iam.BatchEditOperationPortalRequest
+	(*QueryOperationPortalRequest)(nil),             // 47: api.base.iam.QueryOperationPortalRequest
+	(*ListOperationPortalRequest)(nil),              // 48: api.base.iam.ListOperationPortalRequest
+	(*OperationPortalDetailReply)(nil),              // 49: api.base.iam.OperationPortalDetailReply
+	(*OperationPortalMultiReply)(nil),               // 50: api.base.iam.OperationPortalMultiReply
+	(*OperationPortalListReply)(nil),                // 51: api.base.iam.OperationPortalListReply
+	(*AddPoliciesPortalRequest)(nil),                // 52: api.base.iam.AddPoliciesPortalRequest
+	(*BatchAddPoliciesPortalRequest)(nil),           // 53: api.base.iam.BatchAddPoliciesPortalRequest
+	(*EditPoliciesPortalRequest)(nil),               // 54: api.base.iam.EditPoliciesPortalRequest
+	(*BatchEditPoliciesPortalRequest)(nil),          // 55: api.base.iam.BatchEditPoliciesPortalRequest
+	(*QueryPoliciesPortalRequest)(nil),              // 56: api.base.iam.QueryPoliciesPortalRequest
+	(*ListPoliciesPortalRequest)(nil),               // 57: api.base.iam.ListPoliciesPortalRequest
+	(*PoliciesPortalDetailReply)(nil),               // 58: api.base.iam.PoliciesPortalDetailReply
+	(*PoliciesPortalMultiReply)(nil),                // 59: api.base.iam.PoliciesPortalMultiReply
+	(*PoliciesPortalListReply)(nil),                 // 60: api.base.iam.PoliciesPortalListReply
+	(*PoliciesPortalTreeItem)(nil),                  // 61: api.base.iam.PoliciesPortalTreeItem
+	(*PoliciesPortalTreeReply)(nil),                 // 62: api.base.iam.PoliciesPortalTreeReply
+	(*OnePrivateRolePortalRequest)(nil),             // 63: api.base.iam.OnePrivateRolePortalRequest
+	(*MultiPrivateRolePortalRequest)(nil),           // 64: api.base.iam.MultiPrivateRolePortalRequest
+	(*AddPrivateRolePortalRequest)(nil),             // 65: api.base.iam.AddPrivateRolePortalRequest
+	(*BatchAddPrivateRolePortalRequest)(nil),        // 66: api.base.iam.BatchAddPrivateRolePortalRequest
+	(*EditPrivateRolePortalRequest)(nil),            // 67: api.base.iam.EditPrivateRolePortalRequest
+	(*BatchEditPrivateRolePortalRequest)(nil),       // 68: api.base.iam.BatchEditPrivateRolePortalRequest
+	(*QueryPrivateRolePortalRequest)(nil),           // 69: api.base.iam.QueryPrivateRolePortalRequest
+	(*ListPrivateRolePortalRequest)(nil),            // 70: api.base.iam.ListPrivateRolePortalRequest
+	(*AllPrivateRolePortalRequest)(nil),             // 71: api.base.iam.AllPrivateRolePortalRequest
+	(*PrivateRolePortalDetailReply)(nil),            // 72: api.base.iam.PrivateRolePortalDetailReply
+	(*PrivateRolePortalMultiReply)(nil),             // 73: api.base.iam.PrivateRolePortalMultiReply
+	(*PrivateRolePortalListReply)(nil),              // 74: api.base.iam.PrivateRolePortalListReply
+	(*AddRolePortalRequest)(nil),                    // 75: api.base.iam.AddRolePortalRequest
+	(*BatchAddRolePortalRequest)(nil),               // 76: api.base.iam.BatchAddRolePortalRequest
+	(*EditRolePortalRequest)(nil),                   // 77: api.base.iam.EditRolePortalRequest
+	(*BatchEditRolePortalRequest)(nil),              // 78: api.base.iam.BatchEditRolePortalRequest
+	(*QueryRolePortalRequest)(nil),                  // 79: api.base.iam.QueryRolePortalRequest
+	(*ListRolePortalRequest)(nil),                   // 80: api.base.iam.ListRolePortalRequest
+	(*RolePortalDetailReply)(nil),                   // 81: api.base.iam.RolePortalDetailReply
+	(*RolePortalMultiReply)(nil),                    // 82: api.base.iam.RolePortalMultiReply
+	(*RolePortalListReply)(nil),                     // 83: api.base.iam.RolePortalListReply
+	(*RolePortalTreeItem)(nil),                      // 84: api.base.iam.RolePortalTreeItem
+	(*RolePortalTreeReply)(nil),                     // 85: api.base.iam.RolePortalTreeReply
+	(*RestoreStaffPortalRequest)(nil),               // 86: api.base.iam.RestoreStaffPortalRequest
+	(*OneStaffPortalRequest)(nil),                   // 87: api.base.iam.OneStaffPortalRequest
+	(*MultiStaffPortalRequest)(nil),                 // 88: api.base.iam.MultiStaffPortalRequest
+	(*AddStaffPortalRequest)(nil),                   // 89: api.base.iam.AddStaffPortalRequest
+	(*BatchAddStaffPortalRequest)(nil),              // 90: api.base.iam.BatchAddStaffPortalRequest
+	(*EditStaffPortalRequest)(nil),                  // 91: api.base.iam.EditStaffPortalRequest
+	(*BatchEditStaffPortalRequest)(nil),             // 92: api.base.iam.BatchEditStaffPortalRequest
+	(*QueryStaffPortalRequest)(nil),                 // 93: api.base.iam.QueryStaffPortalRequest
+	(*ListStaffPortalRequest)(nil),                  // 94: api.base.iam.ListStaffPortalRequest
+	(*AllStaffPortalRequest)(nil),                   // 95: api.base.iam.AllStaffPortalRequest
+	(*QueryStaffPortalCrossTenantRequest)(nil),      // 96: api.base.iam.QueryStaffPortalCrossTenantRequest
+	(*ListStaffPortalCrossTenantRequest)(nil),       // 97: api.base.iam.ListStaffPortalCrossTenantRequest
+	(*StaffPortalDetailReply)(nil),                  // 98: api.base.iam.StaffPortalDetailReply
+	(*StaffPortalMultiReply)(nil),                   // 99: api.base.iam.StaffPortalMultiReply
+	(*StaffPortalRowsItem)(nil),                     // 100: api.base.iam.StaffPortalRowsItem
+	(*StaffPortalRowsReply)(nil),                    // 101: api.base.iam.StaffPortalRowsReply
+	(*StaffPortalListReply)(nil),                    // 102: api.base.iam.StaffPortalListReply
+	(*StaffPortalPublicDetailReply)(nil),            // 103: api.base.iam.StaffPortalPublicDetailReply
+	(*StaffPortalPublicMultiReply)(nil),             // 104: api.base.iam.StaffPortalPublicMultiReply
+	(*StaffPortalPublicListReply)(nil),              // 105: api.base.iam.StaffPortalPublicListReply
+	(*OneThirdAccountPortalRequest)(nil),            // 106: api.base.iam.OneThirdAccountPortalRequest
+	(*MultiThirdAccountPortalRequest)(nil),          // 107: api.base.iam.MultiThirdAccountPortalRequest
+	(*QueryThirdAccountPortalRequest)(nil),          // 108: api.base.iam.QueryThirdAccountPortalRequest
+	(*ListThirdAccountPortalRequest)(nil),           // 109: api.base.iam.ListThirdAccountPortalRequest
+	(*ThirdAccountPortalDetailReply)(nil),           // 110: api.base.iam.ThirdAccountPortalDetailReply
+	(*ThirdAccountPortalMultiReply)(nil),            // 111: api.base.iam.ThirdAccountPortalMultiReply
+	(*ThirdAccountPortalListReply)(nil),             // 112: api.base.iam.ThirdAccountPortalListReply
+	(*ThirdAuthProviderPortalDetailReply)(nil),      // 113: api.base.iam.ThirdAuthProviderPortalDetailReply
+	(*ThirdAuthProviderPortalMultiReply)(nil),       // 114: api.base.iam.ThirdAuthProviderPortalMultiReply
+	(*ThirdAuthProviderPortalListReply)(nil),        // 115: api.base.iam.ThirdAuthProviderPortalListReply
+	(*v1.SortOrder)(nil),                            // 116: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                         // 117: google.protobuf.Struct
+	(*v11.ActiveTenant)(nil),                        // 118: api.base.tenant.ActiveTenant
+	(*ThirdAuthProviderOptions)(nil),                // 119: api.base.iam.ThirdAuthProviderOptions
 }
 var file_base_iam_v1_auto_portal_message_proto_depIdxs = []int32{
 	3,   // 0: api.base.iam.BatchAddDepartmentPortalRequest.data:type_name -> api.base.iam.AddDepartmentPortalRequest
 	5,   // 1: api.base.iam.BatchEditDepartmentPortalRequest.data:type_name -> api.base.iam.EditDepartmentPortalRequest
-	113, // 2: api.base.iam.QueryDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 3: api.base.iam.ListDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 4: api.base.iam.AllDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 5: api.base.iam.QueryDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 6: api.base.iam.ListDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 2: api.base.iam.QueryDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 3: api.base.iam.ListDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 4: api.base.iam.AllDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 5: api.base.iam.QueryDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 6: api.base.iam.ListDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	12,  // 7: api.base.iam.DepartmentPortalMultiReply.data:type_name -> api.base.iam.DepartmentPortalDetailReply
 	12,  // 8: api.base.iam.DepartmentPortalListReply.data:type_name -> api.base.iam.DepartmentPortalDetailReply
 	15,  // 9: api.base.iam.DepartmentPortalPublicMultiReply.data:type_name -> api.base.iam.DepartmentPortalPublicDetailReply
 	15,  // 10: api.base.iam.DepartmentPortalPublicListReply.data:type_name -> api.base.iam.DepartmentPortalPublicDetailReply
 	21,  // 11: api.base.iam.BatchAddGroupPortalRequest.data:type_name -> api.base.iam.AddGroupPortalRequest
 	23,  // 12: api.base.iam.BatchEditGroupPortalRequest.data:type_name -> api.base.iam.EditGroupPortalRequest
-	113, // 13: api.base.iam.QueryGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 14: api.base.iam.ListGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 15: api.base.iam.AllGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 13: api.base.iam.QueryGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 14: api.base.iam.ListGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 15: api.base.iam.AllGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	28,  // 16: api.base.iam.GroupPortalMultiReply.data:type_name -> api.base.iam.GroupPortalDetailReply
 	28,  // 17: api.base.iam.GroupPortalListReply.data:type_name -> api.base.iam.GroupPortalDetailReply
 	33,  // 18: api.base.iam.BatchAddGroupRelPortalRequest.data:type_name -> api.base.iam.AddGroupRelPortalRequest
 	35,  // 19: api.base.iam.BatchEditGroupRelPortalRequest.data:type_name -> api.base.iam.EditGroupRelPortalRequest
-	113, // 20: api.base.iam.QueryGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 21: api.base.iam.ListGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 22: api.base.iam.AllGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 20: api.base.iam.QueryGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 21: api.base.iam.ListGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 22: api.base.iam.AllGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	40,  // 23: api.base.iam.GroupRelPortalMultiReply.data:type_name -> api.base.iam.GroupRelPortalDetailReply
 	40,  // 24: api.base.iam.GroupRelPortalListReply.data:type_name -> api.base.iam.GroupRelPortalDetailReply
 	43,  // 25: api.base.iam.BatchAddOperationPortalRequest.data:type_name -> api.base.iam.AddOperationPortalRequest
 	45,  // 26: api.base.iam.BatchEditOperationPortalRequest.data:type_name -> api.base.iam.EditOperationPortalRequest
-	113, // 27: api.base.iam.QueryOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 28: api.base.iam.ListOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 27: api.base.iam.QueryOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 28: api.base.iam.ListOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	49,  // 29: api.base.iam.OperationPortalMultiReply.data:type_name -> api.base.iam.OperationPortalDetailReply
 	49,  // 30: api.base.iam.OperationPortalListReply.data:type_name -> api.base.iam.OperationPortalDetailReply
-	114, // 31: api.base.iam.AddPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
+	117, // 31: api.base.iam.AddPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
 	52,  // 32: api.base.iam.BatchAddPoliciesPortalRequest.data:type_name -> api.base.iam.AddPoliciesPortalRequest
-	114, // 33: api.base.iam.EditPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
+	117, // 33: api.base.iam.EditPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
 	54,  // 34: api.base.iam.BatchEditPoliciesPortalRequest.data:type_name -> api.base.iam.EditPoliciesPortalRequest
-	113, // 35: api.base.iam.QueryPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 36: api.base.iam.ListPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	114, // 37: api.base.iam.PoliciesPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	116, // 35: api.base.iam.QueryPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 36: api.base.iam.ListPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	117, // 37: api.base.iam.PoliciesPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	58,  // 38: api.base.iam.PoliciesPortalMultiReply.data:type_name -> api.base.iam.PoliciesPortalDetailReply
 	58,  // 39: api.base.iam.PoliciesPortalListReply.data:type_name -> api.base.iam.PoliciesPortalDetailReply
-	114, // 40: api.base.iam.PoliciesPortalTreeItem.extra:type_name -> google.protobuf.Struct
+	117, // 40: api.base.iam.PoliciesPortalTreeItem.extra:type_name -> google.protobuf.Struct
 	61,  // 41: api.base.iam.PoliciesPortalTreeItem.children:type_name -> api.base.iam.PoliciesPortalTreeItem
 	61,  // 42: api.base.iam.PoliciesPortalTreeReply.data:type_name -> api.base.iam.PoliciesPortalTreeItem
 	65,  // 43: api.base.iam.BatchAddPrivateRolePortalRequest.data:type_name -> api.base.iam.AddPrivateRolePortalRequest
 	67,  // 44: api.base.iam.BatchEditPrivateRolePortalRequest.data:type_name -> api.base.iam.EditPrivateRolePortalRequest
-	113, // 45: api.base.iam.QueryPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 46: api.base.iam.ListPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 47: api.base.iam.AllPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 45: api.base.iam.QueryPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 46: api.base.iam.ListPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 47: api.base.iam.AllPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	72,  // 48: api.base.iam.PrivateRolePortalMultiReply.data:type_name -> api.base.iam.PrivateRolePortalDetailReply
 	72,  // 49: api.base.iam.PrivateRolePortalListReply.data:type_name -> api.base.iam.PrivateRolePortalDetailReply
 	75,  // 50: api.base.iam.BatchAddRolePortalRequest.data:type_name -> api.base.iam.AddRolePortalRequest
 	77,  // 51: api.base.iam.BatchEditRolePortalRequest.data:type_name -> api.base.iam.EditRolePortalRequest
-	113, // 52: api.base.iam.QueryRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 53: api.base.iam.ListRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 52: api.base.iam.QueryRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 53: api.base.iam.ListRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	81,  // 54: api.base.iam.RolePortalMultiReply.data:type_name -> api.base.iam.RolePortalDetailReply
 	81,  // 55: api.base.iam.RolePortalListReply.data:type_name -> api.base.iam.RolePortalDetailReply
 	84,  // 56: api.base.iam.RolePortalTreeItem.children:type_name -> api.base.iam.RolePortalTreeItem
 	84,  // 57: api.base.iam.RolePortalTreeReply.data:type_name -> api.base.iam.RolePortalTreeItem
 	89,  // 58: api.base.iam.BatchAddStaffPortalRequest.data:type_name -> api.base.iam.AddStaffPortalRequest
 	91,  // 59: api.base.iam.BatchEditStaffPortalRequest.data:type_name -> api.base.iam.EditStaffPortalRequest
-	113, // 60: api.base.iam.QueryStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 61: api.base.iam.ListStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 62: api.base.iam.AllStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 63: api.base.iam.QueryStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 64: api.base.iam.ListStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 60: api.base.iam.QueryStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 61: api.base.iam.ListStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 62: api.base.iam.AllStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 63: api.base.iam.QueryStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 64: api.base.iam.ListStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	98,  // 65: api.base.iam.StaffPortalMultiReply.data:type_name -> api.base.iam.StaffPortalDetailReply
-	115, // 66: api.base.iam.StaffPortalRowsItem.tenant:type_name -> api.base.tenant.ActiveTenant
+	118, // 66: api.base.iam.StaffPortalRowsItem.tenant:type_name -> api.base.tenant.ActiveTenant
 	100, // 67: api.base.iam.StaffPortalRowsReply.data:type_name -> api.base.iam.StaffPortalRowsItem
 	100, // 68: api.base.iam.StaffPortalListReply.data:type_name -> api.base.iam.StaffPortalRowsItem
 	103, // 69: api.base.iam.StaffPortalPublicMultiReply.data:type_name -> api.base.iam.StaffPortalPublicDetailReply
 	103, // 70: api.base.iam.StaffPortalPublicListReply.data:type_name -> api.base.iam.StaffPortalPublicDetailReply
-	113, // 71: api.base.iam.QueryThirdOAuthStaffAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	113, // 72: api.base.iam.ListThirdOAuthStaffAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	114, // 73: api.base.iam.ThirdOAuthStaffAccountPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	110, // 74: api.base.iam.ThirdOAuthStaffAccountPortalMultiReply.data:type_name -> api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
-	110, // 75: api.base.iam.ThirdOAuthStaffAccountPortalListReply.data:type_name -> api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
-	76,  // [76:76] is the sub-list for method output_type
-	76,  // [76:76] is the sub-list for method input_type
-	76,  // [76:76] is the sub-list for extension type_name
-	76,  // [76:76] is the sub-list for extension extendee
-	0,   // [0:76] is the sub-list for field type_name
+	116, // 71: api.base.iam.QueryThirdAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	116, // 72: api.base.iam.ListThirdAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	117, // 73: api.base.iam.ThirdAccountPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	110, // 74: api.base.iam.ThirdAccountPortalMultiReply.data:type_name -> api.base.iam.ThirdAccountPortalDetailReply
+	110, // 75: api.base.iam.ThirdAccountPortalListReply.data:type_name -> api.base.iam.ThirdAccountPortalDetailReply
+	119, // 76: api.base.iam.ThirdAuthProviderPortalDetailReply.options:type_name -> api.base.iam.ThirdAuthProviderOptions
+	113, // 77: api.base.iam.ThirdAuthProviderPortalMultiReply.data:type_name -> api.base.iam.ThirdAuthProviderPortalDetailReply
+	113, // 78: api.base.iam.ThirdAuthProviderPortalListReply.data:type_name -> api.base.iam.ThirdAuthProviderPortalDetailReply
+	79,  // [79:79] is the sub-list for method output_type
+	79,  // [79:79] is the sub-list for method input_type
+	79,  // [79:79] is the sub-list for extension type_name
+	79,  // [79:79] is the sub-list for extension extendee
+	0,   // [0:79] is the sub-list for field type_name
 }
 
 func init() { file_base_iam_v1_auto_portal_message_proto_init() }
@@ -18135,6 +18505,7 @@ func file_base_iam_v1_auto_portal_message_proto_init() {
 	if File_base_iam_v1_auto_portal_message_proto != nil {
 		return
 	}
+	file_base_iam_v1_plus_message_proto_init()
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[2].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[3].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[4].OneofWrappers = []any{}
@@ -18189,13 +18560,14 @@ func file_base_iam_v1_auto_portal_message_proto_init() {
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[108].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[109].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[110].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[113].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_iam_v1_auto_portal_message_proto_rawDesc), len(file_base_iam_v1_auto_portal_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   113,
+			NumMessages:   116,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -1,0 +1,98 @@
+syntax = "proto3";
+package api.base.static;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/static/v1;static";
+option java_multiple_files = true;
+option java_package = "api.base.static";
+
+// 可用 scope 为 TENANT、STAFF_POOL、MEMBER_POOL、STAFF、MEMBER、MODULE。
+// STAFF/MEMBER 的空主体为每人默认规则，指定主体优先于默认规则。
+// 所有字节数均为非负数。时间采用 Unix 秒，0 表示尚未核对。
+message StorageQuotaRuleItem {
+  string scope = 1;
+  string subject = 2;
+  // 0 表示禁止新增，删除规则解除本项限制。
+  int64 limitBytes = 3;
+  // 保存及删除时原样提交，防止覆盖他人的调整。
+  int64 revision = 4;
+}
+
+// 除规则范围外，支持 DISABLED 只读项。subject 为已停用目标标识，用量已计入租户总量。
+message StorageUsageItem {
+  string scope = 1;
+  string subject = 2;
+  int64 usedBytes = 3;
+  int64 objectCount = 4;
+  bool dirty = 5;
+  int64 lastCheckedAt = 6;
+}
+
+// 当前租户按逻辑归属分页。subject 仅可搭配 scope 精确过滤。
+message GetTenantStorageUsageRequest {
+  reserved 1, 2;
+  reserved "bucket", "service";
+  string scope = 3 [(buf.validate.field).string.max_bytes = 20];
+  string subject = 4 [(buf.validate.field).string.max_bytes = 128];
+  string cursor = 5 [(buf.validate.field).string.max_bytes = 32];
+  // 0 按 20 条返回。
+  int32 pageSize = 6 [(buf.validate.field).int32 = {gte:0, lte:100}];
+}
+
+message GetTenantStorageUsageReply {
+  reserved 1, 2, 3;
+  reserved "total", "firstLevelDirs", "quotaTotal";
+  int64 totalBytes = 4;
+  int64 platformBytes = 5;
+  int64 customBytes = 6;
+  // FINITE 有限，UNLIMITED 明确不限，MISSING 未授予，UNAVAILABLE 核实失败。
+  string platformMode = 7;
+  int64 platformLimitBytes = 8;
+  int64 dirtyCount = 9;
+  int64 lastCheckedAt = 10;
+  // 所有受管目标中最早的最近一次完整校准时间。
+  int64 lastForcedAt = 11;
+  string nextCursor = 12;
+  repeated StorageUsageItem items = 13;
+  // 全局规则及本页主体对应规则。
+  repeated StorageQuotaRuleItem rules = 14;
+  // 任一启用目标尚未建账、成员基线待核或目标失联时为 false。
+  bool ready = 15;
+  // 最近一次任务失败的受管范围数量，不暴露存储错误详情。
+  int64 failedCount = 16;
+}
+
+message ListStorageQuotaRulesReply {
+  repeated StorageQuotaRuleItem items = 1;
+  string nextCursor = 2;
+}
+
+message SaveStorageQuotaRuleRequest {
+  string scope = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:20}];
+  string subject = 2 [(buf.validate.field).string.max_bytes = 128];
+  optional int64 limitBytes = 3 [(buf.validate.field).int64.gte = 0];
+  // 新建传 0。
+  int64 revision = 4 [(buf.validate.field).int64.gte = 0];
+}
+
+message DeleteStorageQuotaRuleRequest {
+  string scope = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:20}];
+  string subject = 2 [(buf.validate.field).string.max_bytes = 128];
+  int64 revision = 3 [(buf.validate.field).int64.gt = 0];
+}
+
+message CalibrateStorageUsageRequest {
+  // CHANGED 只检查有变更的物理分段；FORCE 包含未登记和已清空的分段。
+  string mode = 1 [(buf.validate.field).string = {in:["CHANGED", "FORCE"]}];
+  // 留空表示整个租户，按逻辑归属选取范围。
+  string scope = 2 [(buf.validate.field).string.max_bytes = 20];
+  string subject = 3 [(buf.validate.field).string.max_bytes = 128];
+  // 可选，受管目标唯一标识，无权跨租户指定目标。
+  string targetID = 4 [(buf.validate.field).string.max_bytes = 128];
+}
+
+message CalibrateStorageUsageReply {
+  // 进入计划的候选数，不代表已完成扫描。
+  int64 scheduledCount = 1;
+}

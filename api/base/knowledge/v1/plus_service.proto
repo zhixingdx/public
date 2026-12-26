@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package api.base.knowledge;
+
+option go_package = "github.com/zhixingdx/public/api/base/knowledge/v1;knowledge";
+option java_multiple_files = true;
+option java_package = "api.base.knowledge";
+
+import "base/knowledge/v1/plus_message.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+// 平台策略、模型及受限运维使用独立平台身份。
+service BaseKnowledgeManagePlus {
+  // 分类型列出平台策略。
+  rpc ListStrategies(CatalogPage) returns (StrategyRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/strategy/list" body: "*" };
+  }
+  // 校验处理或检索策略并保存草稿。
+  rpc SaveStrategyDraft(StrategyDraft) returns (StrategyView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/strategy/saveDraft" body: "*" };
+  }
+  // 按策略类型独立发布。
+  rpc PublishStrategy(ConfigCommand) returns (StrategyView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/strategy/publish" body: "*" };
+  }
+  // 选用同类型的已发布版本。
+  rpc ActivateStrategyVersion(ConfigCommand) returns (StrategyView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/strategy/activate" body: "*" };
+  }
+  // 设置指定类型的默认策略。
+  rpc SetStrategyDefault(SetDefaultRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/strategy/default" body: "*" };
+  }
+  // 切换策略可用状态。
+  rpc SwitchStrategy(ConfigSwitchRequest) returns (StrategyView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/strategy/switch" body: "*" };
+  }
+  // 查询脱敏的知识处理模型配置。
+  rpc ListModels(CatalogPage) returns (ModelRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/model/list" body: "*" };
+  }
+  // 登记固定端点与模型身份。
+  rpc RegisterModel(RegisterModelRequest) returns (ModelView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/model/register" body: "*" };
+  }
+  // 切换同类别默认配置。
+  rpc SetModelDefault(SetDefaultRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/model/default" body: "*" };
+  }
+  // 禁用或恢复平台模型。
+  rpc SwitchModel(ConfigSwitchRequest) returns (ModelView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/model/switch" body: "*" };
+  }
+  // 查看指定租户的脱敏任务诊断。
+  rpc InspectJobs(JobRequest) returns (JobRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/job/inspect" body: "*" };
+  }
+  // 核验专门授权后重试指定租户任务。
+  rpc RetryTenantJob(JobRequest) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/job/retry" body: "*" };
+  }
+  // 核验专门授权后取消指定租户任务。
+  rpc CancelTenantJob(JobRequest) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/manage/job/cancel" body: "*" };
+  }
+}

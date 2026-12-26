@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseRtcPortalHealth = "/api.base.rtc.BaseRtcPortal/Health"
 
 type BaseRtcPortalHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _BaseRtcPortal_Health0_HTTP_Handler(srv BaseRtcPortalHTTPServer) func(ctx h
 }
 
 type BaseRtcPortalHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewBaseRtcPortalHTTPClient(client *http.Client) BaseRtcPortalHTTPClient {
 	return &BaseRtcPortalHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseRtcPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/rtc/portal/health"

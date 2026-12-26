@@ -25,7 +25,7 @@ const OperationBaseUserPortalHealth = "/api.base.user.BaseUserPortal/Health"
 type BaseUserPortalHTTPServer interface {
 	// GetAppCacheByDomain [免权限] 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -76,7 +76,7 @@ func _BaseUserPortal_GetAppCacheByDomain0_HTTP_Handler(srv BaseUserPortalHTTPSer
 type BaseUserPortalHTTPClient interface {
 	// GetAppCacheByDomain [免权限] 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(ctx context.Context, req *OneAppByDomainRequest, opts ...http.CallOption) (rsp *AppPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -105,7 +105,7 @@ func (c *BaseUserPortalHTTPClientImpl) GetAppCacheByDomain(ctx context.Context, 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseUserPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/user/portal/health"

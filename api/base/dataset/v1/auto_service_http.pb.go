@@ -192,7 +192,7 @@ type BaseDatasetManageHTTPServer interface {
 	EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
 	// EnableRegion 批量启用地区
 	EnableRegion(context.Context, *MultiRegionRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListDataObject 获取数据对象列表
 	ListDataObject(context.Context, *ListDataObjectRequest) (*DataObjectListReply, error)
@@ -1937,7 +1937,7 @@ type BaseDatasetManageHTTPClient interface {
 	EnableDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableRegion 批量启用地区
 	EnableRegion(ctx context.Context, req *MultiRegionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListDataObject 获取数据对象列表
 	ListDataObject(ctx context.Context, req *ListDataObjectRequest, opts ...http.CallOption) (rsp *DataObjectListReply, err error)
@@ -2834,7 +2834,7 @@ func (c *BaseDatasetManageHTTPClientImpl) EnableRegion(ctx context.Context, in *
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseDatasetManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/dataset/manage/health"

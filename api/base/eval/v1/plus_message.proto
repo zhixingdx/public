@@ -1,0 +1,516 @@
+syntax = "proto3";
+
+package api.base.eval;
+
+option go_package = "github.com/zhixingdx/public/api/base/eval/v1;eval";
+option java_multiple_files = true;
+option java_package = "api.base.eval";
+
+import "buf/validate/validate.proto";
+
+// 受保护标注只存于制题域，执行侧不使用此消息。
+message GoldSpan {
+  string node = 1 [(buf.validate.field).string.max_bytes = 96];
+  int32 start = 2;
+  int32 end = 3;
+}
+message GoldFact {
+  string key = 1 [(buf.validate.field).string.max_bytes = 63];
+  string intent = 2 [(buf.validate.field).string.max_bytes = 63];
+  repeated GoldSpan alternatives = 3 [(buf.validate.field).repeated.max_items = 16];
+}
+message GoldSpec {
+  repeated GoldFact facts = 1 [(buf.validate.field).repeated.max_items = 32];
+  bool absent = 2;
+  bool exhaustive = 3;
+  AgentGold agent = 4;
+}
+// 仅制题与判分使用。不得将处置或检索预期作为执行环境的输入。
+message AgentGold {
+  repeated string dispositions = 1 [(buf.validate.field).repeated.max_items = 4];
+  string knowledge = 2;
+  // 仅用于合成项目的题内编号。必引与禁引互斥，领取题面时不返回。
+  repeated string requiredSources = 3 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
+  repeated string forbiddenSources = 4 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
+  // 仅进展题判分端使用。评阅人不接触必述项和期望状态。
+  repeated ReviewClaim claims = 5 [(buf.validate.field).repeated.max_items = 32];
+  // 问答独立标注，不复用检索缺证、进展必引或通用处置。
+  QAGold qa = 6;
+  ScoreGold score = 7;
+}
+// 只记录本题关键维度，不得随题面下发，参考分由独立盲评给出。
+message ScoreGold {
+  string contract = 1 [(buf.validate.field).string = {in:["assessment-grading-v1","operations-evaluation-v1"]}];
+  repeated string critical = 2 [(buf.validate.field).repeated = {min_items:1,max_items:256,unique:true,items:{string:{pattern:"^[a-zA-Z_][a-zA-Z_0-9.-]{0,62}$"}}}];
+}
+// 按公开量规的键升序完整列出。测评为题设单位，运营为百分之一分。零分须显式提交。
+message ScoreValue {
+  string key = 1 [(buf.validate.field).string = {pattern:"^[a-zA-Z_][a-zA-Z_0-9.-]{0,62}$"}];
+  optional int64 units = 2 [(buf.validate.field).required = true, (buf.validate.field).int64 = {gte:0,lte:1000000000}];
+}
+// 可答程度与可接受的答复方式由制题人分别指定。全文只由题库和判分侧读取。
+message QAGold {
+  string answerability = 1 [(buf.validate.field).string = {in:["full","partial","insufficient","ambiguous"]}];
+  repeated string allowed = 2 [(buf.validate.field).repeated = {min_items:1,max_items:4,unique:true}];
+  repeated QAClaim claims = 3 [(buf.validate.field).repeated.max_items = 32];
+  repeated QAGap gaps = 4 [(buf.validate.field).repeated.max_items = 32];
+  // 纯缺证、澄清时也要指明至少一组应核查的依据。组内同时满足，组间任一满足。
+  repeated QAEvidence alternatives = 5 [(buf.validate.field).repeated.max_items = 16];
+}
+message QAClaim {
+  int32 part = 1 [(buf.validate.field).int32 = {gte:1,lte:16}];
+  string field = 2 [(buf.validate.field).string.max_bytes = 32];
+  repeated string values = 3 [(buf.validate.field).repeated = {min_items:1,max_items:16,unique:true}];
+  repeated QAEvidence alternatives = 4 [(buf.validate.field).repeated.max_items = 16];
+  bool critical = 5;
+  // 禁止结论按子问题、字段与值匹配，不能因变更引用或省略引用绕过。
+  bool prohibited = 6;
+}
+message QAEvidence {
+  repeated string sources = 1 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
+}
+message QAGap {
+  int32 part = 1 [(buf.validate.field).int32 = {gte:1,lte:16}];
+  string kind = 2 [(buf.validate.field).string = {in:["scope_incomplete","evidence_missing","time_unknown","ambiguous","conflict"]}];
+}
+message ReviewClaim {
+  string field = 1 [(buf.validate.field).string.max_bytes = 32];
+  // 一组共同支撑该事实的题内资料编号。
+  repeated string sources = 2 [(buf.validate.field).repeated = {min_items:1,max_items:20,unique:true}];
+  repeated string values = 3 [(buf.validate.field).repeated = {min_items:1,max_items:16,unique:true}];
+  bool required = 4;
+  // 对严重事实，错误表述或遗漏必述项阻断候选。
+  bool critical = 5;
+}
+message WriteSampleRequest {
+  string suiteID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string key = 2 [(buf.validate.field).string.max_bytes = 63];
+  int64 previousRevision = 3;
+  string groupKey = 4 [(buf.validate.field).string.max_bytes = 63];
+  string slice = 5 [(buf.validate.field).string.max_bytes = 32];
+  string input = 6 [(buf.validate.field).string.max_bytes = 65536];
+  string corpus = 7 [(buf.validate.field).string.max_bytes = 96];
+  GoldSpec expected = 8 [(buf.validate.field).required = true];
+}
+message SampleKey {
+  string suiteID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string sampleID = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message SampleView {
+  string sampleID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string key = 2 [(buf.validate.field).string.max_bytes = 63];
+  int64 revision = 3;
+  string groupKey = 4 [(buf.validate.field).string.max_bytes = 63];
+  string slice = 5 [(buf.validate.field).string.max_bytes = 32];
+  string input = 6 [(buf.validate.field).string.max_bytes = 65536];
+  string corpus = 7 [(buf.validate.field).string.max_bytes = 96];
+}
+message SamplePage {
+  repeated SampleView data = 1;
+  string cursor = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message SuiteSpec {
+  string split = 1;
+  string corpus = 2 [(buf.validate.field).string.max_bytes = 96];
+  repeated string sampleIDs = 3 [(buf.validate.field).repeated.max_items = 200];
+  AgentScenario agent = 4;
+}
+// 员工单轮合成场景。结果契约取自正式入口，禁止为判分向指令追加约束。
+message AgentScenario {
+  bool knowledge = 1;
+  string contract = 2;
+  string audience = 3 [(buf.validate.field).string.max_bytes = 16];
+}
+message EvaluatorSpec {
+  string engine = 1 [(buf.validate.field).string.max_bytes = 32];
+  int32 k = 2;
+  ReviewRubric review = 3;
+}
+// 全部评阅人使用同一份公开量表，字段和状态均为固定词表。
+message ReviewRubric {
+  string instructions = 1 [(buf.validate.field).string.max_bytes = 2048];
+  repeated ReviewField fields = 2 [(buf.validate.field).repeated.max_items = 32];
+  // 独立评分从公开题面读取分项与合法档位，不可同时配置项目词表。
+  string scoreContract = 3 [(buf.validate.field).string.max_bytes = 32];
+}
+message ReviewField {
+  string key = 1 [(buf.validate.field).string.max_bytes = 32];
+  string label = 2 [(buf.validate.field).string.max_bytes = 128];
+  repeated string values = 3 [(buf.validate.field).repeated = {min_items:1,max_items:16,unique:true}];
+}
+// 一次独立答卷，不包含候选信息、自由文本或预期。
+message ReviewMarks {
+  repeated ReviewAssertion assertions = 1 [(buf.validate.field).repeated.max_items = 64];
+  repeated string checkedSources = 2 [(buf.validate.field).repeated = {max_items:20,unique:true}];
+  // direct、minor、rewrite、unusable。
+  string usability = 3;
+  // 问答独立观察。纯澄清与缺证可以没有事实断言。
+  QAReview qa = 4;
+  repeated ScoreValue scores = 5 [(buf.validate.field).repeated.max_items = 256];
+}
+message QAReview {
+  string observed = 1 [(buf.validate.field).string = {in:["answer","partial","insufficient","clarify"]}];
+  string scope = 2 [(buf.validate.field).string = {in:["bounded","missing","exceeded"]}];
+  repeated QAGap gaps = 3 [(buf.validate.field).repeated.max_items = 32];
+}
+message ReviewAssertion {
+  // 正文 Unicode 码点左闭右开区间。
+  int32 start = 1;
+  int32 end = 2;
+  string field = 3 [(buf.validate.field).string.max_bytes = 32];
+  string value = 4 [(buf.validate.field).string.max_bytes = 32];
+  repeated string sources = 5 [(buf.validate.field).repeated = {max_items:20,unique:true}];
+  // supported、contradicted、unsupported、conflict、uncertain。
+  string verdict = 6;
+  bool critical = 7;
+  // 问答按可见的子问题顺序从 1 编号，进展留空。
+  int32 part = 8 [(buf.validate.field).int32 = {gte:0,lte:16}];
+}
+// 仅评测服务封存后判分使用。执行端不能提交裁决。
+message ReviewDecision {
+  ReviewMarks marks = 1;
+  bool arbitrated = 2;
+  string basis = 3 [(buf.validate.field).string.max_bytes = 64];
+  // 两份初评在仲裁前是否存在分歧。两人一致认定严重错误也需要仲裁。
+  bool disagreed = 4;
+}
+message MetricDefinition {
+  string metric = 1 [(buf.validate.field).string.max_bytes = 48];
+  string unit = 2;
+  string direction = 3;
+  string requires = 4;
+}
+message Rule {
+  string evaluatorVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string metric = 2 [(buf.validate.field).string.max_bytes = 48];
+  string slice = 3 [(buf.validate.field).string.max_bytes = 32];
+  string aggregate = 4;
+  bool required = 5;
+  int32 minGroups = 6;
+  string operator = 7;
+  int64 num = 8;
+  int64 den = 9;
+}
+message ProfileSpec {
+  string mode = 1 [(buf.validate.field).string.max_bytes = 16];
+  repeated Rule rules = 2 [(buf.validate.field).repeated.max_items = 24];
+  // 服务端给定 general、floor、release 及来源，普通编辑不得指定正式角色。
+  string role = 3 [(buf.validate.field).string.max_bytes = 16];
+  string contract = 4 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 5 [(buf.validate.field).string.max_bytes = 16];
+  string baseVersionID = 6 [(buf.validate.field).string.max_bytes = 15];
+  string baseHash = 7 [(buf.validate.field).string.max_bytes = 64];
+  int64 baseRev = 8;
+}
+message AssetKey {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string scope = 4 [(buf.validate.field).string.max_bytes = 16];
+}
+message AssetFilter {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string scope = 2 [(buf.validate.field).string.max_bytes = 16];
+  string id = 3 [(buf.validate.field).string.max_bytes = 15];
+  string cursor = 4 [(buf.validate.field).string.max_bytes = 15];
+  bool publishedOnly = 5;
+  // 仅员工的已发布目录支持按受管用途查询，返回至多一个当前正式版本。
+  string contract = 6 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 7 [(buf.validate.field).string.max_bytes = 16];
+}
+message AssetCommand {
+  AssetKey key = 1;
+  string expectedHash = 2 [(buf.validate.field).string.max_bytes = 64];
+  string publishedVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssetSpec {
+  string code = 1 [(buf.validate.field).string.max_bytes = 63];
+  string title = 2;
+  SuiteSpec suite = 3;
+  EvaluatorSpec evaluator = 4;
+  ProfileSpec profile = 5;
+}
+message SaveDraftRequest {
+  AssetCommand guard = 1 [(buf.validate.field).required = true];
+  AssetSpec spec = 2 [(buf.validate.field).required = true];
+}
+message AssetView {
+  AssetKey key = 1;
+  AssetSpec spec = 2 [(buf.validate.field).required = true];
+  int64 revision = 3;
+  string contentHash = 4;
+  string publishedVersionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  string draftVersionID = 6;
+  bool enabled = 7;
+  bool published = 8;
+  repeated MetricDefinition outputs = 9;
+  int32 sampleCount = 10;
+  int64 releaseRev = 11;
+}
+message PolicyKey {
+  string contract = 1 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 2 [(buf.validate.field).string.max_bytes = 16];
+}
+// 保存草稿时可按底版补齐规则。其余动作仅指定既存版本，确认时原样提交预览摘要。
+message PolicyCommand {
+  string contract = 1 [(buf.validate.field).string.max_bytes = 32];
+  string audience = 2 [(buf.validate.field).string.max_bytes = 16];
+  string action = 3 [(buf.validate.field).string.max_bytes = 16];
+  string versionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string title = 5 [(buf.validate.field).string.max_bytes = 120];
+  repeated Rule rules = 6 [(buf.validate.field).repeated.max_items = 24];
+  string reason = 7 [(buf.validate.field).string.max_bytes = 240];
+  string digest = 8 [(buf.validate.field).string.max_bytes = 64];
+  string expectedHash = 9 [(buf.validate.field).string.max_bytes = 64];
+  int64 expectedRev = 10;
+}
+message PolicyView {
+  AssetView floor = 1;
+  AssetView current = 2;
+  AssetView draft = 3;
+  AssetView proposal = 4;
+  bool eligible = 5;
+  string reason = 6;
+  string policyRev = 7;
+  string digest = 8;
+  int32 affected = 9;
+}
+message AssetPage {
+  repeated AssetView data = 1;
+  string cursor = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+
+// 下列消息的受托归属由双向认证调用方提供。域和租户必须与元数据一致。
+message Principal {
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string realm = 2 [(buf.validate.field).string.max_bytes = 32];
+  string staffID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message Blueprint {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  string suiteVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string mode = 3;
+  string profileVersionID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message Requirements {
+  string corpus = 1 [(buf.validate.field).string.max_bytes = 96];
+  int32 sampleCount = 2;
+  int32 minK = 3;
+  string digest = 4;
+  int32 maxInputBytes = 5;
+  string sampleDigest = 6;
+  AgentScenario agent = 7;
+  // 受托预检只返回用途，不下发评阅员工或判断规则。
+  bool review = 8;
+  bool holdout = 9;
+  // 只有当前已核准的正式方案返回策略修订。业务受众始终与题集头一致。
+  string policyRev = 10;
+  string audience = 11;
+}
+message TargetSpec {
+  string key = 1 [(buf.validate.field).string.max_bytes = 63];
+  string digest = 2;
+  bool baseline = 3;
+  int32 k = 4;
+  int64 maxMicroPoints = 5;
+  AgentTarget agent = 6;
+}
+// TargetSpec.digest 是稳定行为摘要。场景决定可比范围，临时许可仅约束本次派发。
+message AgentTarget {
+  string scenarioDigest = 1;
+  string permitDigest = 2;
+  bool knowledge = 3;
+  string contract = 4;
+  string level = 5;
+  repeated int64 callCaps = 6 [(buf.validate.field).repeated.max_items = 2];
+  // 与正式业务目标清单绑定。个人试跑的行为摘要不可替代本字段。
+  string businessDigest = 7 [(buf.validate.field).string.max_bytes = 64];
+  bool review = 8;
+  bool holdout = 9;
+  string audience = 10 [(buf.validate.field).string.max_bytes = 16];
+}
+message ExperimentPlan {
+  Blueprint blueprint = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 96];
+  repeated TargetSpec targets = 3 [(buf.validate.field).repeated.max_items = 4];
+  int32 repetitions = 4;
+  int64 deadline = 5;
+  int64 maxMicroPoints = 6;
+  string expectedDigest = 7;
+}
+message ExperimentKey {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  string experimentID = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message ExperimentState {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2;
+  int32 total = 3;
+  int32 received = 4;
+}
+// 一次至多领取一个条目。没有标注、判据、题名或切片。
+message ItemInput {
+  string itemID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string targetKey = 2 [(buf.validate.field).string.max_bytes = 32];
+  string input = 3 [(buf.validate.field).string.max_bytes = 65536];
+  int64 leaseRev = 4;
+  int64 leaseUntil = 5;
+  string targetDigest = 6 [(buf.validate.field).string.max_bytes = 64];
+}
+message ObservedHit {
+  string node = 1 [(buf.validate.field).string.max_bytes = 96];
+  int32 excerptStart = 2;
+  int32 excerptEnd = 3;
+  int32 packedStart = 4;
+  int32 packedEnd = 5;
+  string alias = 6;
+}
+message RunEvidence {
+  string targetDigest = 1 [(buf.validate.field).string.max_bytes = 64];
+  string runKey = 2 [(buf.validate.field).string.max_bytes = 96];
+  string state = 3;
+  bool retrieved = 4;
+  repeated ObservedHit hits = 5 [(buf.validate.field).repeated.max_items = 20];
+  bool packed = 6;
+  bool responded = 7;
+  bool validProtocol = 8;
+  repeated string citations = 9 [(buf.validate.field).repeated.max_items = 64];
+  bool refused = 10;
+  int64 elapsedMS = 11;
+  int32 attempts = 12;
+  string costState = 13;
+  int64 microPoints = 14;
+  string callID = 15 [(buf.validate.field).string.max_bytes = 15];
+  AgentObservation agent = 16;
+}
+// 仅提交有界的动作与来源回执事实。工具名、参数、提示、查询、回答及工具结果原文均不得提交。
+message AgentObservation {
+  string scenarioDigest = 1;
+  string permitDigest = 2;
+  string disposition = 3;
+  string tool = 4;
+  bool toolExecuted = 5;
+  int32 queries = 6;
+  int64 readBytes = 7;
+  bool forwarded = 8;
+  repeated CallObservation calls = 9 [(buf.validate.field).repeated.max_items = 2];
+  bool unconfirmed = 10;
+  int64 firstMS = 11;
+  // 仅收合成题面已有的实际引用。无效输出不回传原始引用或正文。
+  repeated string sources = 12 [(buf.validate.field).repeated = {max_items:20,unique:true,items:{string:{pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
+  bool validProposal = 13;
+  bool unexpectedAction = 14;
+  // 仅事先授权的人工评阅接收首答承诺和正文码点长度，不含明文。
+  string materialDigest = 15 [(buf.validate.field).string.max_bytes = 64];
+  int64 materialUntil = 16;
+  int32 answerRunes = 17;
+  // 仅提交通过量规与正式结构校验的完整分项。评阅人不接触此字段。
+  repeated ScoreValue scores = 18 [(buf.validate.field).repeated.max_items = 256];
+}
+// 已取得原单号的模型受理。pending 时 used 必须为零，持久化为空。
+message CallObservation {
+  string stepKey = 1;
+  string callID = 2;
+  string costState = 3;
+  int64 cap = 4;
+  int64 used = 5;
+  int64 rev = 6;
+  string digest = 7;
+  bool dispatched = 8;
+}
+message LeaseCheck {
+  ExperimentKey experiment = 1 [(buf.validate.field).required = true];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 leaseRev = 3;
+}
+message Submission {
+  ExperimentKey experiment = 1 [(buf.validate.field).required = true];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 leaseRev = 3;
+  RunEvidence evidence = 4 [(buf.validate.field).required = true];
+}
+message Receipt {
+  bool received = 1;
+}
+message Settlement {
+  ExperimentKey experiment = 1 [(buf.validate.field).required = true];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string callID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 microPoints = 4;
+  string costState = 5;
+  string stepKey = 6;
+  int64 rev = 7;
+  string digest = 8;
+}
+message Indicator {
+  string targetKey = 1 [(buf.validate.field).string.max_bytes = 32];
+  Rule rule = 2;
+  string status = 3;
+  string value = 4;
+  int32 observed = 5;
+  int32 missing = 6;
+  int32 excluded = 7;
+  int32 groups = 8;
+  string unit = 9;
+}
+message ReportKey {
+  string experimentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+}
+message EvaluationReport {
+  ExperimentState experiment = 1 [(buf.validate.field).required = true];
+  string suiteVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  string verdict = 4;
+  repeated Indicator indicators = 5;
+  string digest = 6;
+  int64 validUntil = 7;
+  string mode = 8;
+  bool withheld = 9;
+  int32 failed = 10;
+  int32 pendingCharges = 11;
+  int64 microPoints = 12;
+  int32 attempts = 13;
+  string profileVersionID = 14 [(buf.validate.field).string.max_bytes = 15];
+  string definitionDigest = 15;
+  repeated CandidateResult candidates = 16;
+  repeated PairResult pairs = 17;
+  int64 pendingCap = 18;
+  string reviewState = 19;
+  // 正式实验冻结的策略修订，仅供追溯。当下资格在提名和核验时重新判断。
+  string policyRev = 20 [(buf.validate.field).string.max_bytes = 64];
+  string contract = 21;
+  string audience = 22;
+}
+// 独立判定本候选。阻断事实不随缺证或超期消失。
+message CandidateResult {
+  string targetKey = 1;
+  bool baseline = 2;
+  string targetDigest = 3;
+  string scenarioDigest = 4;
+  string level = 5;
+  string verdict = 6;
+  bool blocked = 7;
+  int32 received = 8;
+  int32 total = 9;
+  int32 failed = 10;
+  int32 pendingCharges = 11;
+  int64 microPoints = 12;
+  int32 attempts = 13;
+  int64 pendingCap = 14;
+  string businessDigest = 15;
+  int32 reviewed = 16;
+  int32 disputes = 17;
+  int32 invalidated = 18;
+}
+// 同题、同次重复、同条件配对。点差为已配对项合计的候选减基线，单位微点。
+message PairResult {
+  string targetKey = 1;
+  string baselineKey = 2;
+  Rule rule = 3;
+  int32 better = 4;
+  int32 worse = 5;
+  int32 equal = 6;
+  int32 unpaired = 7;
+  int64 pointsDelta = 8;
+}

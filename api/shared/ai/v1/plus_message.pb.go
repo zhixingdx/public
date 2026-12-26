@@ -2702,172 +2702,20 @@ func (x *AccessTokenReply) GetScopes() []string {
 	return nil
 }
 
-type SetTenantSettingRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	DefaultModelSource string                 `protobuf:"bytes,1,opt,name=defaultModelSource,proto3" json:"defaultModelSource,omitempty"`
-	DefaultModelID     string                 `protobuf:"bytes,2,opt,name=defaultModelID,proto3" json:"defaultModelID,omitempty"`
-	DefaultShareID     string                 `protobuf:"bytes,3,opt,name=defaultShareID,proto3" json:"defaultShareID,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *SetTenantSettingRequest) Reset() {
-	*x = SetTenantSettingRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[34]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SetTenantSettingRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SetTenantSettingRequest) ProtoMessage() {}
-
-func (x *SetTenantSettingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[34]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SetTenantSettingRequest.ProtoReflect.Descriptor instead.
-func (*SetTenantSettingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{34}
-}
-
-func (x *SetTenantSettingRequest) GetDefaultModelSource() string {
-	if x != nil {
-		return x.DefaultModelSource
-	}
-	return ""
-}
-
-func (x *SetTenantSettingRequest) GetDefaultModelID() string {
-	if x != nil {
-		return x.DefaultModelID
-	}
-	return ""
-}
-
-func (x *SetTenantSettingRequest) GetDefaultShareID() string {
-	if x != nil {
-		return x.DefaultShareID
-	}
-	return ""
-}
-
-type TenantSettingReply struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	DefaultModelSource string                 `protobuf:"bytes,1,opt,name=defaultModelSource,proto3" json:"defaultModelSource,omitempty"`
-	DefaultModelID     string                 `protobuf:"bytes,2,opt,name=defaultModelID,proto3" json:"defaultModelID,omitempty"`
-	DefaultShareID     string                 `protobuf:"bytes,3,opt,name=defaultShareID,proto3" json:"defaultShareID,omitempty"`
-	VersionID          string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
-	Title              string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
-	Kind               string                 `protobuf:"bytes,6,opt,name=kind,proto3" json:"kind,omitempty"`
-	Effective          bool                   `protobuf:"varint,7,opt,name=effective,proto3" json:"effective,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *TenantSettingReply) Reset() {
-	*x = TenantSettingReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantSettingReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantSettingReply) ProtoMessage() {}
-
-func (x *TenantSettingReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantSettingReply.ProtoReflect.Descriptor instead.
-func (*TenantSettingReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *TenantSettingReply) GetDefaultModelSource() string {
-	if x != nil {
-		return x.DefaultModelSource
-	}
-	return ""
-}
-
-func (x *TenantSettingReply) GetDefaultModelID() string {
-	if x != nil {
-		return x.DefaultModelID
-	}
-	return ""
-}
-
-func (x *TenantSettingReply) GetDefaultShareID() string {
-	if x != nil {
-		return x.DefaultShareID
-	}
-	return ""
-}
-
-func (x *TenantSettingReply) GetVersionID() string {
-	if x != nil {
-		return x.VersionID
-	}
-	return ""
-}
-
-func (x *TenantSettingReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *TenantSettingReply) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *TenantSettingReply) GetEffective() bool {
-	if x != nil {
-		return x.Effective
-	}
-	return false
-}
-
 type TranslateTextRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SourceLanguage string                 `protobuf:"bytes,1,opt,name=sourceLanguage,proto3" json:"sourceLanguage,omitempty"`
-	TargetLanguage string                 `protobuf:"bytes,2,opt,name=targetLanguage,proto3" json:"targetLanguage,omitempty"`
-	Texts          map[string]string      `protobuf:"bytes,3,rep,name=texts,proto3" json:"texts,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	ModelID        string                 `protobuf:"bytes,4,opt,name=modelID,proto3" json:"modelID,omitempty"`
-	ShareID        string                 `protobuf:"bytes,5,opt,name=shareID,proto3" json:"shareID,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	SourceLanguage      string                 `protobuf:"bytes,1,opt,name=sourceLanguage,proto3" json:"sourceLanguage,omitempty"`
+	TargetLanguage      string                 `protobuf:"bytes,2,opt,name=targetLanguage,proto3" json:"targetLanguage,omitempty"`
+	Texts               map[string]string      `protobuf:"bytes,3,rep,name=texts,proto3" json:"texts,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DeploymentVersionID string                 `protobuf:"bytes,6,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	CommandID           string                 `protobuf:"bytes,7,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *TranslateTextRequest) Reset() {
 	*x = TranslateTextRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[36]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2879,7 +2727,7 @@ func (x *TranslateTextRequest) String() string {
 func (*TranslateTextRequest) ProtoMessage() {}
 
 func (x *TranslateTextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[36]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2892,7 +2740,7 @@ func (x *TranslateTextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranslateTextRequest.ProtoReflect.Descriptor instead.
 func (*TranslateTextRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *TranslateTextRequest) GetSourceLanguage() string {
@@ -2916,16 +2764,16 @@ func (x *TranslateTextRequest) GetTexts() map[string]string {
 	return nil
 }
 
-func (x *TranslateTextRequest) GetModelID() string {
+func (x *TranslateTextRequest) GetDeploymentVersionID() string {
 	if x != nil {
-		return x.ModelID
+		return x.DeploymentVersionID
 	}
 	return ""
 }
 
-func (x *TranslateTextRequest) GetShareID() string {
+func (x *TranslateTextRequest) GetCommandID() string {
 	if x != nil {
-		return x.ShareID
+		return x.CommandID
 	}
 	return ""
 }
@@ -2939,7 +2787,7 @@ type TranslateTextReply struct {
 
 func (x *TranslateTextReply) Reset() {
 	*x = TranslateTextReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[37]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2951,7 +2799,7 @@ func (x *TranslateTextReply) String() string {
 func (*TranslateTextReply) ProtoMessage() {}
 
 func (x *TranslateTextReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[37]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2964,7 +2812,7 @@ func (x *TranslateTextReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranslateTextReply.ProtoReflect.Descriptor instead.
 func (*TranslateTextReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *TranslateTextReply) GetTranslations() map[string]string {
@@ -2986,7 +2834,7 @@ type UpdateShareQuotaRequest struct {
 
 func (x *UpdateShareQuotaRequest) Reset() {
 	*x = UpdateShareQuotaRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[38]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2998,7 +2846,7 @@ func (x *UpdateShareQuotaRequest) String() string {
 func (*UpdateShareQuotaRequest) ProtoMessage() {}
 
 func (x *UpdateShareQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[38]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3011,7 +2859,7 @@ func (x *UpdateShareQuotaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateShareQuotaRequest.ProtoReflect.Descriptor instead.
 func (*UpdateShareQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *UpdateShareQuotaRequest) GetId() string {
@@ -3057,7 +2905,7 @@ type UsageSummaryRequest struct {
 
 func (x *UsageSummaryRequest) Reset() {
 	*x = UsageSummaryRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[39]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3069,7 +2917,7 @@ func (x *UsageSummaryRequest) String() string {
 func (*UsageSummaryRequest) ProtoMessage() {}
 
 func (x *UsageSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[39]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3082,7 +2930,7 @@ func (x *UsageSummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageSummaryRequest.ProtoReflect.Descriptor instead.
 func (*UsageSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UsageSummaryRequest) GetScope() string {
@@ -3152,7 +3000,7 @@ type UsageBreakdownItem struct {
 
 func (x *UsageBreakdownItem) Reset() {
 	*x = UsageBreakdownItem{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[40]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3164,7 +3012,7 @@ func (x *UsageBreakdownItem) String() string {
 func (*UsageBreakdownItem) ProtoMessage() {}
 
 func (x *UsageBreakdownItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[40]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3177,7 +3025,7 @@ func (x *UsageBreakdownItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageBreakdownItem.ProtoReflect.Descriptor instead.
 func (*UsageBreakdownItem) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UsageBreakdownItem) GetKey() string {
@@ -3272,7 +3120,7 @@ type UsageSummaryReply struct {
 
 func (x *UsageSummaryReply) Reset() {
 	*x = UsageSummaryReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[41]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3284,7 +3132,7 @@ func (x *UsageSummaryReply) String() string {
 func (*UsageSummaryReply) ProtoMessage() {}
 
 func (x *UsageSummaryReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[41]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3297,7 +3145,7 @@ func (x *UsageSummaryReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageSummaryReply.ProtoReflect.Descriptor instead.
 func (*UsageSummaryReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UsageSummaryReply) GetTotalRequests() int64 {
@@ -3400,6 +3248,8 @@ func (x *UsageSummaryReply) GetByConsumerTenant() []*UsageBreakdownItem {
 
 type PublishAgentPublicationRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
+	MemberScope    string                 `protobuf:"bytes,8,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	IdentityCodes  []string               `protobuf:"bytes,9,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	AgentID        string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	AgentVersionID string                 `protobuf:"bytes,2,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
 	Category       string                 `protobuf:"bytes,3,opt,name=category,proto3" json:"category,omitempty"`
@@ -3413,7 +3263,7 @@ type PublishAgentPublicationRequest struct {
 
 func (x *PublishAgentPublicationRequest) Reset() {
 	*x = PublishAgentPublicationRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3425,7 +3275,7 @@ func (x *PublishAgentPublicationRequest) String() string {
 func (*PublishAgentPublicationRequest) ProtoMessage() {}
 
 func (x *PublishAgentPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3438,7 +3288,21 @@ func (x *PublishAgentPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishAgentPublicationRequest.ProtoReflect.Descriptor instead.
 func (*PublishAgentPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *PublishAgentPublicationRequest) GetMemberScope() string {
+	if x != nil {
+		return x.MemberScope
+	}
+	return ""
+}
+
+func (x *PublishAgentPublicationRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *PublishAgentPublicationRequest) GetAgentID() string {
@@ -3499,7 +3363,7 @@ type UnpublishAgentPublicationRequest struct {
 
 func (x *UnpublishAgentPublicationRequest) Reset() {
 	*x = UnpublishAgentPublicationRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3511,7 +3375,7 @@ func (x *UnpublishAgentPublicationRequest) String() string {
 func (*UnpublishAgentPublicationRequest) ProtoMessage() {}
 
 func (x *UnpublishAgentPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3524,7 +3388,7 @@ func (x *UnpublishAgentPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnpublishAgentPublicationRequest.ProtoReflect.Descriptor instead.
 func (*UnpublishAgentPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *UnpublishAgentPublicationRequest) GetId() string {
@@ -3546,7 +3410,7 @@ type ListAgentPublicationsRequest struct {
 
 func (x *ListAgentPublicationsRequest) Reset() {
 	*x = ListAgentPublicationsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3558,7 +3422,7 @@ func (x *ListAgentPublicationsRequest) String() string {
 func (*ListAgentPublicationsRequest) ProtoMessage() {}
 
 func (x *ListAgentPublicationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3571,7 +3435,7 @@ func (x *ListAgentPublicationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentPublicationsRequest.ProtoReflect.Descriptor instead.
 func (*ListAgentPublicationsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListAgentPublicationsRequest) GetAgentID() string {
@@ -3604,6 +3468,8 @@ func (x *ListAgentPublicationsRequest) GetLimit() int32 {
 
 type AgentPublicationSummary struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
+	MemberScope    string                 `protobuf:"bytes,15,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	IdentityCodes  []string               `protobuf:"bytes,16,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	AgentID        string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	AgentVersionID string                 `protobuf:"bytes,3,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
@@ -3624,7 +3490,7 @@ type AgentPublicationSummary struct {
 
 func (x *AgentPublicationSummary) Reset() {
 	*x = AgentPublicationSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3636,7 +3502,7 @@ func (x *AgentPublicationSummary) String() string {
 func (*AgentPublicationSummary) ProtoMessage() {}
 
 func (x *AgentPublicationSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3649,7 +3515,21 @@ func (x *AgentPublicationSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentPublicationSummary.ProtoReflect.Descriptor instead.
 func (*AgentPublicationSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *AgentPublicationSummary) GetMemberScope() string {
+	if x != nil {
+		return x.MemberScope
+	}
+	return ""
+}
+
+func (x *AgentPublicationSummary) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *AgentPublicationSummary) GetId() string {
@@ -3760,7 +3640,7 @@ type ListAgentPublicationsReply struct {
 
 func (x *ListAgentPublicationsReply) Reset() {
 	*x = ListAgentPublicationsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3772,7 +3652,7 @@ func (x *ListAgentPublicationsReply) String() string {
 func (*ListAgentPublicationsReply) ProtoMessage() {}
 
 func (x *ListAgentPublicationsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3785,7 +3665,7 @@ func (x *ListAgentPublicationsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentPublicationsReply.ProtoReflect.Descriptor instead.
 func (*ListAgentPublicationsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListAgentPublicationsReply) GetData() []*AgentPublicationSummary {
@@ -3815,7 +3695,7 @@ type ListPlazaAgentsRequest struct {
 
 func (x *ListPlazaAgentsRequest) Reset() {
 	*x = ListPlazaAgentsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3827,7 +3707,7 @@ func (x *ListPlazaAgentsRequest) String() string {
 func (*ListPlazaAgentsRequest) ProtoMessage() {}
 
 func (x *ListPlazaAgentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3840,7 +3720,7 @@ func (x *ListPlazaAgentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlazaAgentsRequest.ProtoReflect.Descriptor instead.
 func (*ListPlazaAgentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListPlazaAgentsRequest) GetCategory() string {
@@ -3887,7 +3767,7 @@ type GetPlazaAgentRequest struct {
 
 func (x *GetPlazaAgentRequest) Reset() {
 	*x = GetPlazaAgentRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3899,7 +3779,7 @@ func (x *GetPlazaAgentRequest) String() string {
 func (*GetPlazaAgentRequest) ProtoMessage() {}
 
 func (x *GetPlazaAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3912,7 +3792,7 @@ func (x *GetPlazaAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlazaAgentRequest.ProtoReflect.Descriptor instead.
 func (*GetPlazaAgentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *GetPlazaAgentRequest) GetPublicationID() string {
@@ -3932,7 +3812,7 @@ type SetMyAgentFavoriteRequest struct {
 
 func (x *SetMyAgentFavoriteRequest) Reset() {
 	*x = SetMyAgentFavoriteRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3944,7 +3824,7 @@ func (x *SetMyAgentFavoriteRequest) String() string {
 func (*SetMyAgentFavoriteRequest) ProtoMessage() {}
 
 func (x *SetMyAgentFavoriteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3957,7 +3837,7 @@ func (x *SetMyAgentFavoriteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMyAgentFavoriteRequest.ProtoReflect.Descriptor instead.
 func (*SetMyAgentFavoriteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *SetMyAgentFavoriteRequest) GetPublicationID() string {
@@ -3999,7 +3879,7 @@ type PlazaAgentItem struct {
 
 func (x *PlazaAgentItem) Reset() {
 	*x = PlazaAgentItem{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[50]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4011,7 +3891,7 @@ func (x *PlazaAgentItem) String() string {
 func (*PlazaAgentItem) ProtoMessage() {}
 
 func (x *PlazaAgentItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[50]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4024,7 +3904,7 @@ func (x *PlazaAgentItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlazaAgentItem.ProtoReflect.Descriptor instead.
 func (*PlazaAgentItem) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PlazaAgentItem) GetPublicationID() string {
@@ -4156,7 +4036,7 @@ type ListPlazaAgentsReply struct {
 
 func (x *ListPlazaAgentsReply) Reset() {
 	*x = ListPlazaAgentsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[51]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4168,7 +4048,7 @@ func (x *ListPlazaAgentsReply) String() string {
 func (*ListPlazaAgentsReply) ProtoMessage() {}
 
 func (x *ListPlazaAgentsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[51]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4181,7 +4061,7 @@ func (x *ListPlazaAgentsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlazaAgentsReply.ProtoReflect.Descriptor instead.
 func (*ListPlazaAgentsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ListPlazaAgentsReply) GetData() []*PlazaAgentItem {
@@ -4211,7 +4091,7 @@ type GetAgentDebugReportRequest struct {
 
 func (x *GetAgentDebugReportRequest) Reset() {
 	*x = GetAgentDebugReportRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4223,7 +4103,7 @@ func (x *GetAgentDebugReportRequest) String() string {
 func (*GetAgentDebugReportRequest) ProtoMessage() {}
 
 func (x *GetAgentDebugReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4236,7 +4116,7 @@ func (x *GetAgentDebugReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentDebugReportRequest.ProtoReflect.Descriptor instead.
 func (*GetAgentDebugReportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetAgentDebugReportRequest) GetAgentID() string {
@@ -4289,19 +4169,20 @@ type AgentDebugTurnReport struct {
 	State               string                 `protobuf:"bytes,11,opt,name=state,proto3" json:"state,omitempty"`
 	FirstTokenLatencyMs int64                  `protobuf:"varint,12,opt,name=firstTokenLatencyMs,proto3" json:"firstTokenLatencyMs,omitempty"`
 	LatencyMs           int64                  `protobuf:"varint,13,opt,name=latencyMs,proto3" json:"latencyMs,omitempty"`
-	InputTokens         int64                  `protobuf:"varint,14,opt,name=inputTokens,proto3" json:"inputTokens,omitempty"`
-	OutputTokens        int64                  `protobuf:"varint,15,opt,name=outputTokens,proto3" json:"outputTokens,omitempty"`
-	TotalTokens         int64                  `protobuf:"varint,16,opt,name=totalTokens,proto3" json:"totalTokens,omitempty"`
-	UsageKnown          bool                   `protobuf:"varint,17,opt,name=usageKnown,proto3" json:"usageKnown,omitempty"`
+	InputTokens         *int64                 `protobuf:"varint,14,opt,name=inputTokens,proto3,oneof" json:"inputTokens,omitempty"`
+	OutputTokens        *int64                 `protobuf:"varint,15,opt,name=outputTokens,proto3,oneof" json:"outputTokens,omitempty"`
+	TotalTokens         *int64                 `protobuf:"varint,16,opt,name=totalTokens,proto3,oneof" json:"totalTokens,omitempty"`
+	UsageKnown          *bool                  `protobuf:"varint,17,opt,name=usageKnown,proto3,oneof" json:"usageKnown,omitempty"`
 	ErrorCode           string                 `protobuf:"bytes,18,opt,name=errorCode,proto3" json:"errorCode,omitempty"`
 	CreatedAt           string                 `protobuf:"bytes,19,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	RunID               string                 `protobuf:"bytes,20,opt,name=runID,proto3" json:"runID,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
 
 func (x *AgentDebugTurnReport) Reset() {
 	*x = AgentDebugTurnReport{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[53]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4313,7 +4194,7 @@ func (x *AgentDebugTurnReport) String() string {
 func (*AgentDebugTurnReport) ProtoMessage() {}
 
 func (x *AgentDebugTurnReport) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[53]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4326,7 +4207,7 @@ func (x *AgentDebugTurnReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentDebugTurnReport.ProtoReflect.Descriptor instead.
 func (*AgentDebugTurnReport) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AgentDebugTurnReport) GetTaskID() string {
@@ -4421,29 +4302,29 @@ func (x *AgentDebugTurnReport) GetLatencyMs() int64 {
 }
 
 func (x *AgentDebugTurnReport) GetInputTokens() int64 {
-	if x != nil {
-		return x.InputTokens
+	if x != nil && x.InputTokens != nil {
+		return *x.InputTokens
 	}
 	return 0
 }
 
 func (x *AgentDebugTurnReport) GetOutputTokens() int64 {
-	if x != nil {
-		return x.OutputTokens
+	if x != nil && x.OutputTokens != nil {
+		return *x.OutputTokens
 	}
 	return 0
 }
 
 func (x *AgentDebugTurnReport) GetTotalTokens() int64 {
-	if x != nil {
-		return x.TotalTokens
+	if x != nil && x.TotalTokens != nil {
+		return *x.TotalTokens
 	}
 	return 0
 }
 
 func (x *AgentDebugTurnReport) GetUsageKnown() bool {
-	if x != nil {
-		return x.UsageKnown
+	if x != nil && x.UsageKnown != nil {
+		return *x.UsageKnown
 	}
 	return false
 }
@@ -4462,6 +4343,13 @@ func (x *AgentDebugTurnReport) GetCreatedAt() string {
 	return ""
 }
 
+func (x *AgentDebugTurnReport) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
 type GetAgentDebugReportReply struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
 	Data          []*AgentDebugTurnReport `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -4471,7 +4359,7 @@ type GetAgentDebugReportReply struct {
 
 func (x *GetAgentDebugReportReply) Reset() {
 	*x = GetAgentDebugReportReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4483,7 +4371,7 @@ func (x *GetAgentDebugReportReply) String() string {
 func (*GetAgentDebugReportReply) ProtoMessage() {}
 
 func (x *GetAgentDebugReportReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4496,7 +4384,7 @@ func (x *GetAgentDebugReportReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentDebugReportReply.ProtoReflect.Descriptor instead.
 func (*GetAgentDebugReportReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetAgentDebugReportReply) GetData() []*AgentDebugTurnReport {
@@ -4519,7 +4407,7 @@ type PublishMyMessageArtifactRequest struct {
 
 func (x *PublishMyMessageArtifactRequest) Reset() {
 	*x = PublishMyMessageArtifactRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4531,7 +4419,7 @@ func (x *PublishMyMessageArtifactRequest) String() string {
 func (*PublishMyMessageArtifactRequest) ProtoMessage() {}
 
 func (x *PublishMyMessageArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4544,7 +4432,7 @@ func (x *PublishMyMessageArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishMyMessageArtifactRequest.ProtoReflect.Descriptor instead.
 func (*PublishMyMessageArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PublishMyMessageArtifactRequest) GetConversationID() string {
@@ -4594,7 +4482,7 @@ type ListMyArtifactsRequest struct {
 
 func (x *ListMyArtifactsRequest) Reset() {
 	*x = ListMyArtifactsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[56]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4606,7 +4494,7 @@ func (x *ListMyArtifactsRequest) String() string {
 func (*ListMyArtifactsRequest) ProtoMessage() {}
 
 func (x *ListMyArtifactsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[56]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4619,7 +4507,7 @@ func (x *ListMyArtifactsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyArtifactsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyArtifactsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListMyArtifactsRequest) GetKind() string {
@@ -4660,7 +4548,7 @@ type ListMyArtifactsReply struct {
 
 func (x *ListMyArtifactsReply) Reset() {
 	*x = ListMyArtifactsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[57]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4672,7 +4560,7 @@ func (x *ListMyArtifactsReply) String() string {
 func (*ListMyArtifactsReply) ProtoMessage() {}
 
 func (x *ListMyArtifactsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[57]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4685,7 +4573,7 @@ func (x *ListMyArtifactsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyArtifactsReply.ProtoReflect.Descriptor instead.
 func (*ListMyArtifactsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListMyArtifactsReply) GetData() []*MyArtifactSummary {
@@ -4711,7 +4599,7 @@ type GetMyArtifactRequest struct {
 
 func (x *GetMyArtifactRequest) Reset() {
 	*x = GetMyArtifactRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4723,7 +4611,7 @@ func (x *GetMyArtifactRequest) String() string {
 func (*GetMyArtifactRequest) ProtoMessage() {}
 
 func (x *GetMyArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4736,7 +4624,7 @@ func (x *GetMyArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyArtifactRequest.ProtoReflect.Descriptor instead.
 func (*GetMyArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetMyArtifactRequest) GetId() string {
@@ -4758,7 +4646,7 @@ type SaveMyArtifactRequest struct {
 
 func (x *SaveMyArtifactRequest) Reset() {
 	*x = SaveMyArtifactRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4770,7 +4658,7 @@ func (x *SaveMyArtifactRequest) String() string {
 func (*SaveMyArtifactRequest) ProtoMessage() {}
 
 func (x *SaveMyArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4783,7 +4671,7 @@ func (x *SaveMyArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveMyArtifactRequest.ProtoReflect.Descriptor instead.
 func (*SaveMyArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SaveMyArtifactRequest) GetId() string {
@@ -4814,320 +4702,23 @@ func (x *SaveMyArtifactRequest) GetContent() string {
 	return ""
 }
 
-type UpsertLibraryDocRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	LibraryID     string                 `protobuf:"bytes,2,opt,name=libraryID,proto3" json:"libraryID,omitempty"`
-	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	MimeType      string                 `protobuf:"bytes,4,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
-	SourceURI     string                 `protobuf:"bytes,5,opt,name=sourceURI,proto3" json:"sourceURI,omitempty"`
-	Content       string                 `protobuf:"bytes,6,opt,name=content,proto3" json:"content,omitempty"`
-	Metadata      map[string]string      `protobuf:"bytes,7,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Enabled       *bool                  `protobuf:"varint,8,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpsertLibraryDocRequest) Reset() {
-	*x = UpsertLibraryDocRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[60]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpsertLibraryDocRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpsertLibraryDocRequest) ProtoMessage() {}
-
-func (x *UpsertLibraryDocRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[60]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpsertLibraryDocRequest.ProtoReflect.Descriptor instead.
-func (*UpsertLibraryDocRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{60}
-}
-
-func (x *UpsertLibraryDocRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *UpsertLibraryDocRequest) GetLibraryID() string {
-	if x != nil {
-		return x.LibraryID
-	}
-	return ""
-}
-
-func (x *UpsertLibraryDocRequest) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *UpsertLibraryDocRequest) GetMimeType() string {
-	if x != nil {
-		return x.MimeType
-	}
-	return ""
-}
-
-func (x *UpsertLibraryDocRequest) GetSourceURI() string {
-	if x != nil {
-		return x.SourceURI
-	}
-	return ""
-}
-
-func (x *UpsertLibraryDocRequest) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-func (x *UpsertLibraryDocRequest) GetMetadata() map[string]string {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *UpsertLibraryDocRequest) GetEnabled() bool {
-	if x != nil && x.Enabled != nil {
-		return *x.Enabled
-	}
-	return false
-}
-
-type RetryDocIndexRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RetryDocIndexRequest) Reset() {
-	*x = RetryDocIndexRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[61]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetryDocIndexRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetryDocIndexRequest) ProtoMessage() {}
-
-func (x *RetryDocIndexRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[61]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetryDocIndexRequest.ProtoReflect.Descriptor instead.
-func (*RetryDocIndexRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{61}
-}
-
-func (x *RetryDocIndexRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type LibraryDocSummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	LibraryID     string                 `protobuf:"bytes,2,opt,name=libraryID,proto3" json:"libraryID,omitempty"`
-	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	MimeType      string                 `protobuf:"bytes,4,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
-	ContentHash   string                 `protobuf:"bytes,5,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
-	SizeBytes     int64                  `protobuf:"varint,6,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
-	Metadata      map[string]string      `protobuf:"bytes,7,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	IndexStatus   string                 `protobuf:"bytes,8,opt,name=indexStatus,proto3" json:"indexStatus,omitempty"`
-	IndexJobID    string                 `protobuf:"bytes,9,opt,name=indexJobID,proto3" json:"indexJobID,omitempty"`
-	IndexError    string                 `protobuf:"bytes,10,opt,name=indexError,proto3" json:"indexError,omitempty"`
-	ChunkCount    int32                  `protobuf:"varint,11,opt,name=chunkCount,proto3" json:"chunkCount,omitempty"`
-	Revision      int64                  `protobuf:"varint,12,opt,name=revision,proto3" json:"revision,omitempty"`
-	Enabled       bool                   `protobuf:"varint,13,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	UpdatedAt     string                 `protobuf:"bytes,14,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryDocSummary) Reset() {
-	*x = LibraryDocSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[62]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryDocSummary) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryDocSummary) ProtoMessage() {}
-
-func (x *LibraryDocSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[62]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryDocSummary.ProtoReflect.Descriptor instead.
-func (*LibraryDocSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{62}
-}
-
-func (x *LibraryDocSummary) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetLibraryID() string {
-	if x != nil {
-		return x.LibraryID
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetMimeType() string {
-	if x != nil {
-		return x.MimeType
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetSizeBytes() int64 {
-	if x != nil {
-		return x.SizeBytes
-	}
-	return 0
-}
-
-func (x *LibraryDocSummary) GetMetadata() map[string]string {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *LibraryDocSummary) GetIndexStatus() string {
-	if x != nil {
-		return x.IndexStatus
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetIndexJobID() string {
-	if x != nil {
-		return x.IndexJobID
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetIndexError() string {
-	if x != nil {
-		return x.IndexError
-	}
-	return ""
-}
-
-func (x *LibraryDocSummary) GetChunkCount() int32 {
-	if x != nil {
-		return x.ChunkCount
-	}
-	return 0
-}
-
-func (x *LibraryDocSummary) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *LibraryDocSummary) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *LibraryDocSummary) GetUpdatedAt() string {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return ""
-}
-
 type AccessibleLibrarySummary struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Code               string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	Title              string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Description        string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	CategoryID         string                 `protobuf:"bytes,5,opt,name=categoryID,proto3" json:"categoryID,omitempty"`
-	MetadataSchemaCode string                 `protobuf:"bytes,6,opt,name=metadataSchemaCode,proto3" json:"metadataSchemaCode,omitempty"`
-	RagCollectionID    string                 `protobuf:"bytes,7,opt,name=ragCollectionID,proto3" json:"ragCollectionID,omitempty"`
-	RetrievalProfileID string                 `protobuf:"bytes,8,opt,name=retrievalProfileID,proto3" json:"retrievalProfileID,omitempty"`
-	DocCount           int32                  `protobuf:"varint,9,opt,name=docCount,proto3" json:"docCount,omitempty"`
-	Official           bool                   `protobuf:"varint,10,opt,name=official,proto3" json:"official,omitempty"`
-	Enabled            bool                   `protobuf:"varint,11,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	VisibilityScope    string                 `protobuf:"bytes,12,opt,name=visibilityScope,proto3" json:"visibilityScope,omitempty"`
-	UpdatedAt          string                 `protobuf:"bytes,13,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code             string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Title            string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Description      string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	CategoryID       string                 `protobuf:"bytes,5,opt,name=categoryID,proto3" json:"categoryID,omitempty"`
+	Official         bool                   `protobuf:"varint,10,opt,name=official,proto3" json:"official,omitempty"`
+	Enabled          bool                   `protobuf:"varint,11,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	ResourceTenantID string                 `protobuf:"bytes,14,opt,name=resourceTenantID,proto3" json:"resourceTenantID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *AccessibleLibrarySummary) Reset() {
 	*x = AccessibleLibrarySummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[63]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5139,7 +4730,7 @@ func (x *AccessibleLibrarySummary) String() string {
 func (*AccessibleLibrarySummary) ProtoMessage() {}
 
 func (x *AccessibleLibrarySummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[63]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5152,7 +4743,7 @@ func (x *AccessibleLibrarySummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessibleLibrarySummary.ProtoReflect.Descriptor instead.
 func (*AccessibleLibrarySummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AccessibleLibrarySummary) GetId() string {
@@ -5190,34 +4781,6 @@ func (x *AccessibleLibrarySummary) GetCategoryID() string {
 	return ""
 }
 
-func (x *AccessibleLibrarySummary) GetMetadataSchemaCode() string {
-	if x != nil {
-		return x.MetadataSchemaCode
-	}
-	return ""
-}
-
-func (x *AccessibleLibrarySummary) GetRagCollectionID() string {
-	if x != nil {
-		return x.RagCollectionID
-	}
-	return ""
-}
-
-func (x *AccessibleLibrarySummary) GetRetrievalProfileID() string {
-	if x != nil {
-		return x.RetrievalProfileID
-	}
-	return ""
-}
-
-func (x *AccessibleLibrarySummary) GetDocCount() int32 {
-	if x != nil {
-		return x.DocCount
-	}
-	return 0
-}
-
 func (x *AccessibleLibrarySummary) GetOfficial() bool {
 	if x != nil {
 		return x.Official
@@ -5232,16 +4795,9 @@ func (x *AccessibleLibrarySummary) GetEnabled() bool {
 	return false
 }
 
-func (x *AccessibleLibrarySummary) GetVisibilityScope() string {
+func (x *AccessibleLibrarySummary) GetResourceTenantID() string {
 	if x != nil {
-		return x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *AccessibleLibrarySummary) GetUpdatedAt() string {
-	if x != nil {
-		return x.UpdatedAt
+		return x.ResourceTenantID
 	}
 	return ""
 }
@@ -5258,7 +4814,7 @@ type ListAccessibleLibrariesRequest struct {
 
 func (x *ListAccessibleLibrariesRequest) Reset() {
 	*x = ListAccessibleLibrariesRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[64]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5270,7 +4826,7 @@ func (x *ListAccessibleLibrariesRequest) String() string {
 func (*ListAccessibleLibrariesRequest) ProtoMessage() {}
 
 func (x *ListAccessibleLibrariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[64]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5283,7 +4839,7 @@ func (x *ListAccessibleLibrariesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleLibrariesRequest.ProtoReflect.Descriptor instead.
 func (*ListAccessibleLibrariesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ListAccessibleLibrariesRequest) GetCategoryID() string {
@@ -5324,7 +4880,7 @@ type ListAccessibleLibrariesReply struct {
 
 func (x *ListAccessibleLibrariesReply) Reset() {
 	*x = ListAccessibleLibrariesReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[65]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5336,7 +4892,7 @@ func (x *ListAccessibleLibrariesReply) String() string {
 func (*ListAccessibleLibrariesReply) ProtoMessage() {}
 
 func (x *ListAccessibleLibrariesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[65]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5349,7 +4905,7 @@ func (x *ListAccessibleLibrariesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleLibrariesReply.ProtoReflect.Descriptor instead.
 func (*ListAccessibleLibrariesReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ListAccessibleLibrariesReply) GetData() []*AccessibleLibrarySummary {
@@ -5371,14 +4927,13 @@ type BindAgentLibraryRequest struct {
 	AgentID       string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	LibraryID     string                 `protobuf:"bytes,2,opt,name=libraryID,proto3" json:"libraryID,omitempty"`
 	TopK          int32                  `protobuf:"varint,3,opt,name=topK,proto3" json:"topK,omitempty"`
-	MinScore      float64                `protobuf:"fixed64,4,opt,name=minScore,proto3" json:"minScore,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BindAgentLibraryRequest) Reset() {
 	*x = BindAgentLibraryRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[66]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5390,7 +4945,7 @@ func (x *BindAgentLibraryRequest) String() string {
 func (*BindAgentLibraryRequest) ProtoMessage() {}
 
 func (x *BindAgentLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[66]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5403,7 +4958,7 @@ func (x *BindAgentLibraryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindAgentLibraryRequest.ProtoReflect.Descriptor instead.
 func (*BindAgentLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *BindAgentLibraryRequest) GetAgentID() string {
@@ -5427,13 +4982,6 @@ func (x *BindAgentLibraryRequest) GetTopK() int32 {
 	return 0
 }
 
-func (x *BindAgentLibraryRequest) GetMinScore() float64 {
-	if x != nil {
-		return x.MinScore
-	}
-	return 0
-}
-
 type UnbindAgentLibraryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AgentID       string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
@@ -5444,7 +4992,7 @@ type UnbindAgentLibraryRequest struct {
 
 func (x *UnbindAgentLibraryRequest) Reset() {
 	*x = UnbindAgentLibraryRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[67]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5456,7 +5004,7 @@ func (x *UnbindAgentLibraryRequest) String() string {
 func (*UnbindAgentLibraryRequest) ProtoMessage() {}
 
 func (x *UnbindAgentLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[67]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5469,7 +5017,7 @@ func (x *UnbindAgentLibraryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindAgentLibraryRequest.ProtoReflect.Descriptor instead.
 func (*UnbindAgentLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *UnbindAgentLibraryRequest) GetAgentID() string {
@@ -5495,7 +5043,7 @@ type ListAgentLibrariesRequest struct {
 
 func (x *ListAgentLibrariesRequest) Reset() {
 	*x = ListAgentLibrariesRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[68]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5507,7 +5055,7 @@ func (x *ListAgentLibrariesRequest) String() string {
 func (*ListAgentLibrariesRequest) ProtoMessage() {}
 
 func (x *ListAgentLibrariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[68]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5520,7 +5068,7 @@ func (x *ListAgentLibrariesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentLibrariesRequest.ProtoReflect.Descriptor instead.
 func (*ListAgentLibrariesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListAgentLibrariesRequest) GetAgentID() string {
@@ -5531,25 +5079,25 @@ func (x *ListAgentLibrariesRequest) GetAgentID() string {
 }
 
 type AgentLibrarySummary struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	AgentID        string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
-	LibraryID      string                 `protobuf:"bytes,3,opt,name=libraryID,proto3" json:"libraryID,omitempty"`
-	LibraryCode    string                 `protobuf:"bytes,4,opt,name=libraryCode,proto3" json:"libraryCode,omitempty"`
-	LibraryTitle   string                 `protobuf:"bytes,5,opt,name=libraryTitle,proto3" json:"libraryTitle,omitempty"`
-	Official       bool                   `protobuf:"varint,6,opt,name=official,proto3" json:"official,omitempty"`
-	LibraryEnabled bool                   `protobuf:"varint,7,opt,name=libraryEnabled,proto3" json:"libraryEnabled,omitempty"`
-	DocCount       int32                  `protobuf:"varint,8,opt,name=docCount,proto3" json:"docCount,omitempty"`
-	TopK           int32                  `protobuf:"varint,9,opt,name=topK,proto3" json:"topK,omitempty"`
-	MinScore       float64                `protobuf:"fixed64,10,opt,name=minScore,proto3" json:"minScore,omitempty"`
-	UpdatedAt      string                 `protobuf:"bytes,11,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AgentID          string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	LibraryID        string                 `protobuf:"bytes,3,opt,name=libraryID,proto3" json:"libraryID,omitempty"`
+	LibraryCode      string                 `protobuf:"bytes,4,opt,name=libraryCode,proto3" json:"libraryCode,omitempty"`
+	LibraryTitle     string                 `protobuf:"bytes,5,opt,name=libraryTitle,proto3" json:"libraryTitle,omitempty"`
+	Official         bool                   `protobuf:"varint,6,opt,name=official,proto3" json:"official,omitempty"`
+	LibraryEnabled   bool                   `protobuf:"varint,7,opt,name=libraryEnabled,proto3" json:"libraryEnabled,omitempty"`
+	TopK             int32                  `protobuf:"varint,9,opt,name=topK,proto3" json:"topK,omitempty"`
+	ResourceTenantID string                 `protobuf:"bytes,12,opt,name=resourceTenantID,proto3" json:"resourceTenantID,omitempty"`
+	State            string                 `protobuf:"bytes,13,opt,name=state,proto3" json:"state,omitempty"`
+	UpdatedAt        string                 `protobuf:"bytes,11,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *AgentLibrarySummary) Reset() {
 	*x = AgentLibrarySummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[69]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5561,7 +5109,7 @@ func (x *AgentLibrarySummary) String() string {
 func (*AgentLibrarySummary) ProtoMessage() {}
 
 func (x *AgentLibrarySummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[69]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5574,7 +5122,7 @@ func (x *AgentLibrarySummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentLibrarySummary.ProtoReflect.Descriptor instead.
 func (*AgentLibrarySummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AgentLibrarySummary) GetId() string {
@@ -5626,13 +5174,6 @@ func (x *AgentLibrarySummary) GetLibraryEnabled() bool {
 	return false
 }
 
-func (x *AgentLibrarySummary) GetDocCount() int32 {
-	if x != nil {
-		return x.DocCount
-	}
-	return 0
-}
-
 func (x *AgentLibrarySummary) GetTopK() int32 {
 	if x != nil {
 		return x.TopK
@@ -5640,11 +5181,18 @@ func (x *AgentLibrarySummary) GetTopK() int32 {
 	return 0
 }
 
-func (x *AgentLibrarySummary) GetMinScore() float64 {
+func (x *AgentLibrarySummary) GetResourceTenantID() string {
 	if x != nil {
-		return x.MinScore
+		return x.ResourceTenantID
 	}
-	return 0
+	return ""
+}
+
+func (x *AgentLibrarySummary) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
 }
 
 func (x *AgentLibrarySummary) GetUpdatedAt() string {
@@ -5663,7 +5211,7 @@ type ListAgentLibrariesReply struct {
 
 func (x *ListAgentLibrariesReply) Reset() {
 	*x = ListAgentLibrariesReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[70]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5675,7 +5223,7 @@ func (x *ListAgentLibrariesReply) String() string {
 func (*ListAgentLibrariesReply) ProtoMessage() {}
 
 func (x *ListAgentLibrariesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[70]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5688,7 +5236,7 @@ func (x *ListAgentLibrariesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentLibrariesReply.ProtoReflect.Descriptor instead.
 func (*ListAgentLibrariesReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListAgentLibrariesReply) GetData() []*AgentLibrarySummary {
@@ -5709,7 +5257,7 @@ type KnowledgeTagSetFilter struct {
 
 func (x *KnowledgeTagSetFilter) Reset() {
 	*x = KnowledgeTagSetFilter{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[71]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5721,7 +5269,7 @@ func (x *KnowledgeTagSetFilter) String() string {
 func (*KnowledgeTagSetFilter) ProtoMessage() {}
 
 func (x *KnowledgeTagSetFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[71]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5734,7 +5282,7 @@ func (x *KnowledgeTagSetFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeTagSetFilter.ProtoReflect.Descriptor instead.
 func (*KnowledgeTagSetFilter) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *KnowledgeTagSetFilter) GetAny() []string {
@@ -5763,7 +5311,6 @@ type RetrieveAccessibleLibraryChunksRequest struct {
 	LibraryIDs    []string               `protobuf:"bytes,1,rep,name=libraryIDs,proto3" json:"libraryIDs,omitempty"`
 	Query         string                 `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
 	TopK          int32                  `protobuf:"varint,3,opt,name=topK,proto3" json:"topK,omitempty"`
-	MinScore      float64                `protobuf:"fixed64,4,opt,name=minScore,proto3" json:"minScore,omitempty"`
 	TagFilter     *KnowledgeTagSetFilter `protobuf:"bytes,5,opt,name=tagFilter,proto3" json:"tagFilter,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5771,7 +5318,7 @@ type RetrieveAccessibleLibraryChunksRequest struct {
 
 func (x *RetrieveAccessibleLibraryChunksRequest) Reset() {
 	*x = RetrieveAccessibleLibraryChunksRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[72]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5783,7 +5330,7 @@ func (x *RetrieveAccessibleLibraryChunksRequest) String() string {
 func (*RetrieveAccessibleLibraryChunksRequest) ProtoMessage() {}
 
 func (x *RetrieveAccessibleLibraryChunksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[72]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5796,7 +5343,7 @@ func (x *RetrieveAccessibleLibraryChunksRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RetrieveAccessibleLibraryChunksRequest.ProtoReflect.Descriptor instead.
 func (*RetrieveAccessibleLibraryChunksRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *RetrieveAccessibleLibraryChunksRequest) GetLibraryIDs() []string {
@@ -5820,13 +5367,6 @@ func (x *RetrieveAccessibleLibraryChunksRequest) GetTopK() int32 {
 	return 0
 }
 
-func (x *RetrieveAccessibleLibraryChunksRequest) GetMinScore() float64 {
-	if x != nil {
-		return x.MinScore
-	}
-	return 0
-}
-
 func (x *RetrieveAccessibleLibraryChunksRequest) GetTagFilter() *KnowledgeTagSetFilter {
 	if x != nil {
 		return x.TagFilter
@@ -5841,7 +5381,7 @@ type RetrievedKnowledgeChunkItem struct {
 	DocID         string                 `protobuf:"bytes,3,opt,name=docID,proto3" json:"docID,omitempty"`
 	Title         string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
 	Content       string                 `protobuf:"bytes,5,opt,name=content,proto3" json:"content,omitempty"`
-	Score         float64                `protobuf:"fixed64,6,opt,name=score,proto3" json:"score,omitempty"`
+	Rank          uint32                 `protobuf:"varint,8,opt,name=rank,proto3" json:"rank,omitempty"`
 	CitationMode  string                 `protobuf:"bytes,7,opt,name=citationMode,proto3" json:"citationMode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5849,7 +5389,7 @@ type RetrievedKnowledgeChunkItem struct {
 
 func (x *RetrievedKnowledgeChunkItem) Reset() {
 	*x = RetrievedKnowledgeChunkItem{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[73]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5861,7 +5401,7 @@ func (x *RetrievedKnowledgeChunkItem) String() string {
 func (*RetrievedKnowledgeChunkItem) ProtoMessage() {}
 
 func (x *RetrievedKnowledgeChunkItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[73]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5874,7 +5414,7 @@ func (x *RetrievedKnowledgeChunkItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievedKnowledgeChunkItem.ProtoReflect.Descriptor instead.
 func (*RetrievedKnowledgeChunkItem) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *RetrievedKnowledgeChunkItem) GetChunkID() string {
@@ -5912,9 +5452,9 @@ func (x *RetrievedKnowledgeChunkItem) GetContent() string {
 	return ""
 }
 
-func (x *RetrievedKnowledgeChunkItem) GetScore() float64 {
+func (x *RetrievedKnowledgeChunkItem) GetRank() uint32 {
 	if x != nil {
-		return x.Score
+		return x.Rank
 	}
 	return 0
 }
@@ -5935,7 +5475,7 @@ type RetrieveAccessibleLibraryChunksReply struct {
 
 func (x *RetrieveAccessibleLibraryChunksReply) Reset() {
 	*x = RetrieveAccessibleLibraryChunksReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[74]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5947,7 +5487,7 @@ func (x *RetrieveAccessibleLibraryChunksReply) String() string {
 func (*RetrieveAccessibleLibraryChunksReply) ProtoMessage() {}
 
 func (x *RetrieveAccessibleLibraryChunksReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[74]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5960,7 +5500,7 @@ func (x *RetrieveAccessibleLibraryChunksReply) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use RetrieveAccessibleLibraryChunksReply.ProtoReflect.Descriptor instead.
 func (*RetrieveAccessibleLibraryChunksReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *RetrieveAccessibleLibraryChunksReply) GetData() []*RetrievedKnowledgeChunkItem {
@@ -5981,7 +5521,7 @@ type SetSkillVisibilityRequest struct {
 
 func (x *SetSkillVisibilityRequest) Reset() {
 	*x = SetSkillVisibilityRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[75]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5993,7 +5533,7 @@ func (x *SetSkillVisibilityRequest) String() string {
 func (*SetSkillVisibilityRequest) ProtoMessage() {}
 
 func (x *SetSkillVisibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[75]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6006,7 +5546,7 @@ func (x *SetSkillVisibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSkillVisibilityRequest.ProtoReflect.Descriptor instead.
 func (*SetSkillVisibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *SetSkillVisibilityRequest) GetId() string {
@@ -6041,7 +5581,7 @@ type SkillVisibilityReply struct {
 
 func (x *SkillVisibilityReply) Reset() {
 	*x = SkillVisibilityReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[76]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6053,7 +5593,7 @@ func (x *SkillVisibilityReply) String() string {
 func (*SkillVisibilityReply) ProtoMessage() {}
 
 func (x *SkillVisibilityReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[76]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6066,7 +5606,7 @@ func (x *SkillVisibilityReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SkillVisibilityReply.ProtoReflect.Descriptor instead.
 func (*SkillVisibilityReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *SkillVisibilityReply) GetId() string {
@@ -6108,7 +5648,7 @@ type AccessibleSkillSummary struct {
 
 func (x *AccessibleSkillSummary) Reset() {
 	*x = AccessibleSkillSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[77]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6120,7 +5660,7 @@ func (x *AccessibleSkillSummary) String() string {
 func (*AccessibleSkillSummary) ProtoMessage() {}
 
 func (x *AccessibleSkillSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[77]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6133,7 +5673,7 @@ func (x *AccessibleSkillSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessibleSkillSummary.ProtoReflect.Descriptor instead.
 func (*AccessibleSkillSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *AccessibleSkillSummary) GetId() string {
@@ -6218,7 +5758,7 @@ type ListAccessibleSkillsRequest struct {
 
 func (x *ListAccessibleSkillsRequest) Reset() {
 	*x = ListAccessibleSkillsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[78]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6230,7 +5770,7 @@ func (x *ListAccessibleSkillsRequest) String() string {
 func (*ListAccessibleSkillsRequest) ProtoMessage() {}
 
 func (x *ListAccessibleSkillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[78]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6243,7 +5783,7 @@ func (x *ListAccessibleSkillsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleSkillsRequest.ProtoReflect.Descriptor instead.
 func (*ListAccessibleSkillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{78}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListAccessibleSkillsRequest) GetCategory() string {
@@ -6284,7 +5824,7 @@ type ListAccessibleSkillsReply struct {
 
 func (x *ListAccessibleSkillsReply) Reset() {
 	*x = ListAccessibleSkillsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[79]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6296,7 +5836,7 @@ func (x *ListAccessibleSkillsReply) String() string {
 func (*ListAccessibleSkillsReply) ProtoMessage() {}
 
 func (x *ListAccessibleSkillsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[79]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6309,7 +5849,7 @@ func (x *ListAccessibleSkillsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleSkillsReply.ProtoReflect.Descriptor instead.
 func (*ListAccessibleSkillsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{79}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListAccessibleSkillsReply) GetData() []*AccessibleSkillSummary {
@@ -6337,7 +5877,7 @@ type BindAgentSkillRequest struct {
 
 func (x *BindAgentSkillRequest) Reset() {
 	*x = BindAgentSkillRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[80]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6349,7 +5889,7 @@ func (x *BindAgentSkillRequest) String() string {
 func (*BindAgentSkillRequest) ProtoMessage() {}
 
 func (x *BindAgentSkillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[80]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6362,7 +5902,7 @@ func (x *BindAgentSkillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindAgentSkillRequest.ProtoReflect.Descriptor instead.
 func (*BindAgentSkillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{80}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *BindAgentSkillRequest) GetAgentID() string {
@@ -6396,7 +5936,7 @@ type UnbindAgentSkillRequest struct {
 
 func (x *UnbindAgentSkillRequest) Reset() {
 	*x = UnbindAgentSkillRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[81]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6408,7 +5948,7 @@ func (x *UnbindAgentSkillRequest) String() string {
 func (*UnbindAgentSkillRequest) ProtoMessage() {}
 
 func (x *UnbindAgentSkillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[81]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6421,7 +5961,7 @@ func (x *UnbindAgentSkillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindAgentSkillRequest.ProtoReflect.Descriptor instead.
 func (*UnbindAgentSkillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{81}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *UnbindAgentSkillRequest) GetAgentID() string {
@@ -6447,7 +5987,7 @@ type ListAgentSkillsRequest struct {
 
 func (x *ListAgentSkillsRequest) Reset() {
 	*x = ListAgentSkillsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[82]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6459,7 +5999,7 @@ func (x *ListAgentSkillsRequest) String() string {
 func (*ListAgentSkillsRequest) ProtoMessage() {}
 
 func (x *ListAgentSkillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[82]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6472,7 +6012,7 @@ func (x *ListAgentSkillsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentSkillsRequest.ProtoReflect.Descriptor instead.
 func (*ListAgentSkillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{82}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListAgentSkillsRequest) GetAgentID() string {
@@ -6500,7 +6040,7 @@ type AgentSkillSummary struct {
 
 func (x *AgentSkillSummary) Reset() {
 	*x = AgentSkillSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[83]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6512,7 +6052,7 @@ func (x *AgentSkillSummary) String() string {
 func (*AgentSkillSummary) ProtoMessage() {}
 
 func (x *AgentSkillSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[83]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6525,7 +6065,7 @@ func (x *AgentSkillSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSkillSummary.ProtoReflect.Descriptor instead.
 func (*AgentSkillSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{83}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *AgentSkillSummary) GetId() string {
@@ -6607,7 +6147,7 @@ type ListAgentSkillsReply struct {
 
 func (x *ListAgentSkillsReply) Reset() {
 	*x = ListAgentSkillsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6619,7 +6159,7 @@ func (x *ListAgentSkillsReply) String() string {
 func (*ListAgentSkillsReply) ProtoMessage() {}
 
 func (x *ListAgentSkillsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6632,7 +6172,7 @@ func (x *ListAgentSkillsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentSkillsReply.ProtoReflect.Descriptor instead.
 func (*ListAgentSkillsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ListAgentSkillsReply) GetData() []*AgentSkillSummary {
@@ -6656,7 +6196,7 @@ type UpsertOntologyAgentBindingRequest struct {
 
 func (x *UpsertOntologyAgentBindingRequest) Reset() {
 	*x = UpsertOntologyAgentBindingRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6668,7 +6208,7 @@ func (x *UpsertOntologyAgentBindingRequest) String() string {
 func (*UpsertOntologyAgentBindingRequest) ProtoMessage() {}
 
 func (x *UpsertOntologyAgentBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6681,7 +6221,7 @@ func (x *UpsertOntologyAgentBindingRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpsertOntologyAgentBindingRequest.ProtoReflect.Descriptor instead.
 func (*UpsertOntologyAgentBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *UpsertOntologyAgentBindingRequest) GetId() string {
@@ -6744,7 +6284,7 @@ type OntologyAgentBindingSummary struct {
 
 func (x *OntologyAgentBindingSummary) Reset() {
 	*x = OntologyAgentBindingSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6756,7 +6296,7 @@ func (x *OntologyAgentBindingSummary) String() string {
 func (*OntologyAgentBindingSummary) ProtoMessage() {}
 
 func (x *OntologyAgentBindingSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6769,7 +6309,7 @@ func (x *OntologyAgentBindingSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OntologyAgentBindingSummary.ProtoReflect.Descriptor instead.
 func (*OntologyAgentBindingSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *OntologyAgentBindingSummary) GetId() string {
@@ -6854,7 +6394,7 @@ type ListOntologyAgentBindingsRequest struct {
 
 func (x *ListOntologyAgentBindingsRequest) Reset() {
 	*x = ListOntologyAgentBindingsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6866,7 +6406,7 @@ func (x *ListOntologyAgentBindingsRequest) String() string {
 func (*ListOntologyAgentBindingsRequest) ProtoMessage() {}
 
 func (x *ListOntologyAgentBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6879,7 +6419,7 @@ func (x *ListOntologyAgentBindingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOntologyAgentBindingsRequest.ProtoReflect.Descriptor instead.
 func (*ListOntologyAgentBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ListOntologyAgentBindingsRequest) GetScopeType() string {
@@ -6920,7 +6460,7 @@ type ListOntologyAgentBindingsReply struct {
 
 func (x *ListOntologyAgentBindingsReply) Reset() {
 	*x = ListOntologyAgentBindingsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[88]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6932,7 +6472,7 @@ func (x *ListOntologyAgentBindingsReply) String() string {
 func (*ListOntologyAgentBindingsReply) ProtoMessage() {}
 
 func (x *ListOntologyAgentBindingsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[88]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6945,7 +6485,7 @@ func (x *ListOntologyAgentBindingsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOntologyAgentBindingsReply.ProtoReflect.Descriptor instead.
 func (*ListOntologyAgentBindingsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{88}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ListOntologyAgentBindingsReply) GetData() []*OntologyAgentBindingSummary {
@@ -6971,7 +6511,7 @@ type ListMyAgentCatalogRequest struct {
 
 func (x *ListMyAgentCatalogRequest) Reset() {
 	*x = ListMyAgentCatalogRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[89]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6983,7 +6523,7 @@ func (x *ListMyAgentCatalogRequest) String() string {
 func (*ListMyAgentCatalogRequest) ProtoMessage() {}
 
 func (x *ListMyAgentCatalogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[89]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6996,7 +6536,7 @@ func (x *ListMyAgentCatalogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAgentCatalogRequest.ProtoReflect.Descriptor instead.
 func (*ListMyAgentCatalogRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{89}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListMyAgentCatalogRequest) GetLimit() int32 {
@@ -7019,7 +6559,7 @@ type ListMyAgentCatalogReply struct {
 
 func (x *ListMyAgentCatalogReply) Reset() {
 	*x = ListMyAgentCatalogReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[90]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7031,7 +6571,7 @@ func (x *ListMyAgentCatalogReply) String() string {
 func (*ListMyAgentCatalogReply) ProtoMessage() {}
 
 func (x *ListMyAgentCatalogReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[90]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7044,7 +6584,7 @@ func (x *ListMyAgentCatalogReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAgentCatalogReply.ProtoReflect.Descriptor instead.
 func (*ListMyAgentCatalogReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{90}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListMyAgentCatalogReply) GetModels() []*ConfigOption {
@@ -7091,7 +6631,7 @@ type MyAgentIDRequest struct {
 
 func (x *MyAgentIDRequest) Reset() {
 	*x = MyAgentIDRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[91]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7103,7 +6643,7 @@ func (x *MyAgentIDRequest) String() string {
 func (*MyAgentIDRequest) ProtoMessage() {}
 
 func (x *MyAgentIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[91]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7116,7 +6656,7 @@ func (x *MyAgentIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyAgentIDRequest.ProtoReflect.Descriptor instead.
 func (*MyAgentIDRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{91}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *MyAgentIDRequest) GetId() string {
@@ -7137,7 +6677,7 @@ type ListMyAgentsRequest struct {
 
 func (x *ListMyAgentsRequest) Reset() {
 	*x = ListMyAgentsRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[92]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7149,7 +6689,7 @@ func (x *ListMyAgentsRequest) String() string {
 func (*ListMyAgentsRequest) ProtoMessage() {}
 
 func (x *ListMyAgentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[92]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7162,7 +6702,7 @@ func (x *ListMyAgentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAgentsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyAgentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{92}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ListMyAgentsRequest) GetKeyword() string {
@@ -7205,7 +6745,7 @@ type MyAgentSummary struct {
 
 func (x *MyAgentSummary) Reset() {
 	*x = MyAgentSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[93]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7217,7 +6757,7 @@ func (x *MyAgentSummary) String() string {
 func (*MyAgentSummary) ProtoMessage() {}
 
 func (x *MyAgentSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[93]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7230,7 +6770,7 @@ func (x *MyAgentSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyAgentSummary.ProtoReflect.Descriptor instead.
 func (*MyAgentSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{93}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *MyAgentSummary) GetId() string {
@@ -7320,7 +6860,7 @@ type ListMyAgentsReply struct {
 
 func (x *ListMyAgentsReply) Reset() {
 	*x = ListMyAgentsReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[94]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7332,7 +6872,7 @@ func (x *ListMyAgentsReply) String() string {
 func (*ListMyAgentsReply) ProtoMessage() {}
 
 func (x *ListMyAgentsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[94]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7345,7 +6885,7 @@ func (x *ListMyAgentsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAgentsReply.ProtoReflect.Descriptor instead.
 func (*ListMyAgentsReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{94}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListMyAgentsReply) GetData() []*MyAgentSummary {
@@ -7363,37 +6903,37 @@ func (x *ListMyAgentsReply) GetNext() string {
 }
 
 type MyAgentDetail struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Code               string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	Title              string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Description        string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	Avatar             string                 `protobuf:"bytes,5,opt,name=avatar,proto3" json:"avatar,omitempty"`
-	Category           string                 `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty"`
-	OpeningMessage     string                 `protobuf:"bytes,7,opt,name=openingMessage,proto3" json:"openingMessage,omitempty"`
-	Placeholder        string                 `protobuf:"bytes,8,opt,name=placeholder,proto3" json:"placeholder,omitempty"`
-	SuggestedQuestions []string               `protobuf:"bytes,9,rep,name=suggestedQuestions,proto3" json:"suggestedQuestions,omitempty"`
-	ExecutionMode      string                 `protobuf:"bytes,10,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
-	ModelID            string                 `protobuf:"bytes,11,opt,name=modelID,proto3" json:"modelID,omitempty"`
-	ShareID            string                 `protobuf:"bytes,12,opt,name=shareID,proto3" json:"shareID,omitempty"`
-	ConfigVersionID    string                 `protobuf:"bytes,13,opt,name=configVersionID,proto3" json:"configVersionID,omitempty"`
-	Instruction        string                 `protobuf:"bytes,14,opt,name=instruction,proto3" json:"instruction,omitempty"`
-	AgentsMD           string                 `protobuf:"bytes,15,opt,name=agentsMD,proto3" json:"agentsMD,omitempty"`
-	EnableA2UI         bool                   `protobuf:"varint,16,opt,name=enableA2UI,proto3" json:"enableA2UI,omitempty"`
-	Enabled            bool                   `protobuf:"varint,17,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	PublishedVersionID string                 `protobuf:"bytes,18,opt,name=publishedVersionID,proto3" json:"publishedVersionID,omitempty"`
-	LibraryIDs         []string               `protobuf:"bytes,19,rep,name=libraryIDs,proto3" json:"libraryIDs,omitempty"`
-	SkillIDs           []string               `protobuf:"bytes,20,rep,name=skillIDs,proto3" json:"skillIDs,omitempty"`
-	UpdatedAt          string                 `protobuf:"bytes,21,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
-	VoiceToneIDs       []string               `protobuf:"bytes,22,rep,name=voiceToneIDs,proto3" json:"voiceToneIDs,omitempty"`
-	DigitalHumanIDs    []string               `protobuf:"bytes,23,rep,name=digitalHumanIDs,proto3" json:"digitalHumanIDs,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code                string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Title               string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Description         string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Avatar              string                 `protobuf:"bytes,5,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	Category            string                 `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty"`
+	OpeningMessage      string                 `protobuf:"bytes,7,opt,name=openingMessage,proto3" json:"openingMessage,omitempty"`
+	Placeholder         string                 `protobuf:"bytes,8,opt,name=placeholder,proto3" json:"placeholder,omitempty"`
+	SuggestedQuestions  []string               `protobuf:"bytes,9,rep,name=suggestedQuestions,proto3" json:"suggestedQuestions,omitempty"`
+	ExecutionMode       string                 `protobuf:"bytes,10,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,24,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	AllowedSources      []string               `protobuf:"bytes,25,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
+	RequiredFeatures    []string               `protobuf:"bytes,26,rep,name=requiredFeatures,proto3" json:"requiredFeatures,omitempty"`
+	Instruction         string                 `protobuf:"bytes,14,opt,name=instruction,proto3" json:"instruction,omitempty"`
+	AgentsMD            string                 `protobuf:"bytes,15,opt,name=agentsMD,proto3" json:"agentsMD,omitempty"`
+	EnableA2UI          bool                   `protobuf:"varint,16,opt,name=enableA2UI,proto3" json:"enableA2UI,omitempty"`
+	Enabled             bool                   `protobuf:"varint,17,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	PublishedVersionID  string                 `protobuf:"bytes,18,opt,name=publishedVersionID,proto3" json:"publishedVersionID,omitempty"`
+	LibraryIDs          []string               `protobuf:"bytes,19,rep,name=libraryIDs,proto3" json:"libraryIDs,omitempty"`
+	SkillIDs            []string               `protobuf:"bytes,20,rep,name=skillIDs,proto3" json:"skillIDs,omitempty"`
+	UpdatedAt           string                 `protobuf:"bytes,21,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	VoiceToneIDs        []string               `protobuf:"bytes,22,rep,name=voiceToneIDs,proto3" json:"voiceToneIDs,omitempty"`
+	DigitalHumanIDs     []string               `protobuf:"bytes,23,rep,name=digitalHumanIDs,proto3" json:"digitalHumanIDs,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *MyAgentDetail) Reset() {
 	*x = MyAgentDetail{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[95]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7405,7 +6945,7 @@ func (x *MyAgentDetail) String() string {
 func (*MyAgentDetail) ProtoMessage() {}
 
 func (x *MyAgentDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[95]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7418,7 +6958,7 @@ func (x *MyAgentDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyAgentDetail.ProtoReflect.Descriptor instead.
 func (*MyAgentDetail) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{95}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *MyAgentDetail) GetId() string {
@@ -7491,25 +7031,25 @@ func (x *MyAgentDetail) GetExecutionMode() string {
 	return ""
 }
 
-func (x *MyAgentDetail) GetModelID() string {
+func (x *MyAgentDetail) GetDeploymentVersionID() string {
 	if x != nil {
-		return x.ModelID
+		return x.DeploymentVersionID
 	}
 	return ""
 }
 
-func (x *MyAgentDetail) GetShareID() string {
+func (x *MyAgentDetail) GetAllowedSources() []string {
 	if x != nil {
-		return x.ShareID
+		return x.AllowedSources
 	}
-	return ""
+	return nil
 }
 
-func (x *MyAgentDetail) GetConfigVersionID() string {
+func (x *MyAgentDetail) GetRequiredFeatures() []string {
 	if x != nil {
-		return x.ConfigVersionID
+		return x.RequiredFeatures
 	}
-	return ""
+	return nil
 }
 
 func (x *MyAgentDetail) GetInstruction() string {
@@ -7583,35 +7123,35 @@ func (x *MyAgentDetail) GetDigitalHumanIDs() []string {
 }
 
 type SaveMyAgentRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Code               string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	Title              string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Description        string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	Avatar             string                 `protobuf:"bytes,5,opt,name=avatar,proto3" json:"avatar,omitempty"`
-	Category           string                 `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty"`
-	OpeningMessage     string                 `protobuf:"bytes,7,opt,name=openingMessage,proto3" json:"openingMessage,omitempty"`
-	Placeholder        string                 `protobuf:"bytes,8,opt,name=placeholder,proto3" json:"placeholder,omitempty"`
-	SuggestedQuestions []string               `protobuf:"bytes,9,rep,name=suggestedQuestions,proto3" json:"suggestedQuestions,omitempty"`
-	ExecutionMode      string                 `protobuf:"bytes,10,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
-	ModelID            string                 `protobuf:"bytes,11,opt,name=modelID,proto3" json:"modelID,omitempty"`
-	ShareID            string                 `protobuf:"bytes,12,opt,name=shareID,proto3" json:"shareID,omitempty"`
-	ConfigVersionID    string                 `protobuf:"bytes,13,opt,name=configVersionID,proto3" json:"configVersionID,omitempty"`
-	Instruction        string                 `protobuf:"bytes,14,opt,name=instruction,proto3" json:"instruction,omitempty"`
-	AgentsMD           string                 `protobuf:"bytes,15,opt,name=agentsMD,proto3" json:"agentsMD,omitempty"`
-	EnableA2UI         bool                   `protobuf:"varint,16,opt,name=enableA2UI,proto3" json:"enableA2UI,omitempty"`
-	Enabled            *bool                  `protobuf:"varint,17,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
-	LibraryIDs         []string               `protobuf:"bytes,18,rep,name=libraryIDs,proto3" json:"libraryIDs,omitempty"`
-	SkillIDs           []string               `protobuf:"bytes,19,rep,name=skillIDs,proto3" json:"skillIDs,omitempty"`
-	VoiceToneIDs       []string               `protobuf:"bytes,20,rep,name=voiceToneIDs,proto3" json:"voiceToneIDs,omitempty"`
-	DigitalHumanIDs    []string               `protobuf:"bytes,21,rep,name=digitalHumanIDs,proto3" json:"digitalHumanIDs,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code                string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Title               string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Description         string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Avatar              string                 `protobuf:"bytes,5,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	Category            string                 `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty"`
+	OpeningMessage      string                 `protobuf:"bytes,7,opt,name=openingMessage,proto3" json:"openingMessage,omitempty"`
+	Placeholder         string                 `protobuf:"bytes,8,opt,name=placeholder,proto3" json:"placeholder,omitempty"`
+	SuggestedQuestions  []string               `protobuf:"bytes,9,rep,name=suggestedQuestions,proto3" json:"suggestedQuestions,omitempty"`
+	ExecutionMode       string                 `protobuf:"bytes,10,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,24,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	AllowedSources      []string               `protobuf:"bytes,25,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
+	RequiredFeatures    []string               `protobuf:"bytes,26,rep,name=requiredFeatures,proto3" json:"requiredFeatures,omitempty"`
+	Instruction         string                 `protobuf:"bytes,14,opt,name=instruction,proto3" json:"instruction,omitempty"`
+	AgentsMD            string                 `protobuf:"bytes,15,opt,name=agentsMD,proto3" json:"agentsMD,omitempty"`
+	EnableA2UI          bool                   `protobuf:"varint,16,opt,name=enableA2UI,proto3" json:"enableA2UI,omitempty"`
+	Enabled             *bool                  `protobuf:"varint,17,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	LibraryIDs          []string               `protobuf:"bytes,18,rep,name=libraryIDs,proto3" json:"libraryIDs,omitempty"`
+	SkillIDs            []string               `protobuf:"bytes,19,rep,name=skillIDs,proto3" json:"skillIDs,omitempty"`
+	VoiceToneIDs        []string               `protobuf:"bytes,20,rep,name=voiceToneIDs,proto3" json:"voiceToneIDs,omitempty"`
+	DigitalHumanIDs     []string               `protobuf:"bytes,21,rep,name=digitalHumanIDs,proto3" json:"digitalHumanIDs,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *SaveMyAgentRequest) Reset() {
 	*x = SaveMyAgentRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[96]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7623,7 +7163,7 @@ func (x *SaveMyAgentRequest) String() string {
 func (*SaveMyAgentRequest) ProtoMessage() {}
 
 func (x *SaveMyAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[96]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7636,7 +7176,7 @@ func (x *SaveMyAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveMyAgentRequest.ProtoReflect.Descriptor instead.
 func (*SaveMyAgentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{96}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *SaveMyAgentRequest) GetId() string {
@@ -7709,25 +7249,25 @@ func (x *SaveMyAgentRequest) GetExecutionMode() string {
 	return ""
 }
 
-func (x *SaveMyAgentRequest) GetModelID() string {
+func (x *SaveMyAgentRequest) GetDeploymentVersionID() string {
 	if x != nil {
-		return x.ModelID
+		return x.DeploymentVersionID
 	}
 	return ""
 }
 
-func (x *SaveMyAgentRequest) GetShareID() string {
+func (x *SaveMyAgentRequest) GetAllowedSources() []string {
 	if x != nil {
-		return x.ShareID
+		return x.AllowedSources
 	}
-	return ""
+	return nil
 }
 
-func (x *SaveMyAgentRequest) GetConfigVersionID() string {
+func (x *SaveMyAgentRequest) GetRequiredFeatures() []string {
 	if x != nil {
-		return x.ConfigVersionID
+		return x.RequiredFeatures
 	}
-	return ""
+	return nil
 }
 
 func (x *SaveMyAgentRequest) GetInstruction() string {
@@ -7797,7 +7337,7 @@ type TestSpeechConfigRequest struct {
 
 func (x *TestSpeechConfigRequest) Reset() {
 	*x = TestSpeechConfigRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[97]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7809,7 +7349,7 @@ func (x *TestSpeechConfigRequest) String() string {
 func (*TestSpeechConfigRequest) ProtoMessage() {}
 
 func (x *TestSpeechConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[97]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7822,7 +7362,7 @@ func (x *TestSpeechConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestSpeechConfigRequest.ProtoReflect.Descriptor instead.
 func (*TestSpeechConfigRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{97}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *TestSpeechConfigRequest) GetId() string {
@@ -7859,7 +7399,7 @@ type TestSpeechConfigReply struct {
 
 func (x *TestSpeechConfigReply) Reset() {
 	*x = TestSpeechConfigReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[98]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7871,7 +7411,7 @@ func (x *TestSpeechConfigReply) String() string {
 func (*TestSpeechConfigReply) ProtoMessage() {}
 
 func (x *TestSpeechConfigReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[98]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7884,7 +7424,7 @@ func (x *TestSpeechConfigReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestSpeechConfigReply.ProtoReflect.Descriptor instead.
 func (*TestSpeechConfigReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{98}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *TestSpeechConfigReply) GetOk() bool {
@@ -7933,7 +7473,7 @@ type SetVoiceToneVisibilityRequest struct {
 
 func (x *SetVoiceToneVisibilityRequest) Reset() {
 	*x = SetVoiceToneVisibilityRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7945,7 +7485,7 @@ func (x *SetVoiceToneVisibilityRequest) String() string {
 func (*SetVoiceToneVisibilityRequest) ProtoMessage() {}
 
 func (x *SetVoiceToneVisibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7958,7 +7498,7 @@ func (x *SetVoiceToneVisibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetVoiceToneVisibilityRequest.ProtoReflect.Descriptor instead.
 func (*SetVoiceToneVisibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{99}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *SetVoiceToneVisibilityRequest) GetId() string {
@@ -7993,7 +7533,7 @@ type VoiceToneVisibilityReply struct {
 
 func (x *VoiceToneVisibilityReply) Reset() {
 	*x = VoiceToneVisibilityReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8005,7 +7545,7 @@ func (x *VoiceToneVisibilityReply) String() string {
 func (*VoiceToneVisibilityReply) ProtoMessage() {}
 
 func (x *VoiceToneVisibilityReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8018,7 +7558,7 @@ func (x *VoiceToneVisibilityReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceToneVisibilityReply.ProtoReflect.Descriptor instead.
 func (*VoiceToneVisibilityReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{100}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *VoiceToneVisibilityReply) GetId() string {
@@ -8055,7 +7595,7 @@ type ListAccessibleVoiceTonesRequest struct {
 
 func (x *ListAccessibleVoiceTonesRequest) Reset() {
 	*x = ListAccessibleVoiceTonesRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[101]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8067,7 +7607,7 @@ func (x *ListAccessibleVoiceTonesRequest) String() string {
 func (*ListAccessibleVoiceTonesRequest) ProtoMessage() {}
 
 func (x *ListAccessibleVoiceTonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[101]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8080,7 +7620,7 @@ func (x *ListAccessibleVoiceTonesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleVoiceTonesRequest.ProtoReflect.Descriptor instead.
 func (*ListAccessibleVoiceTonesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{101}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *ListAccessibleVoiceTonesRequest) GetLanguage() string {
@@ -8141,7 +7681,7 @@ type AccessibleVoiceToneSummary struct {
 
 func (x *AccessibleVoiceToneSummary) Reset() {
 	*x = AccessibleVoiceToneSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[102]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8153,7 +7693,7 @@ func (x *AccessibleVoiceToneSummary) String() string {
 func (*AccessibleVoiceToneSummary) ProtoMessage() {}
 
 func (x *AccessibleVoiceToneSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[102]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8166,7 +7706,7 @@ func (x *AccessibleVoiceToneSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessibleVoiceToneSummary.ProtoReflect.Descriptor instead.
 func (*AccessibleVoiceToneSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{102}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *AccessibleVoiceToneSummary) GetId() string {
@@ -8284,7 +7824,7 @@ type ListAccessibleVoiceTonesReply struct {
 
 func (x *ListAccessibleVoiceTonesReply) Reset() {
 	*x = ListAccessibleVoiceTonesReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[103]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8296,7 +7836,7 @@ func (x *ListAccessibleVoiceTonesReply) String() string {
 func (*ListAccessibleVoiceTonesReply) ProtoMessage() {}
 
 func (x *ListAccessibleVoiceTonesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[103]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8309,7 +7849,7 @@ func (x *ListAccessibleVoiceTonesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleVoiceTonesReply.ProtoReflect.Descriptor instead.
 func (*ListAccessibleVoiceTonesReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{103}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *ListAccessibleVoiceTonesReply) GetData() []*AccessibleVoiceToneSummary {
@@ -8338,7 +7878,7 @@ type BindAgentVoiceToneRequest struct {
 
 func (x *BindAgentVoiceToneRequest) Reset() {
 	*x = BindAgentVoiceToneRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[104]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8350,7 +7890,7 @@ func (x *BindAgentVoiceToneRequest) String() string {
 func (*BindAgentVoiceToneRequest) ProtoMessage() {}
 
 func (x *BindAgentVoiceToneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[104]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8363,7 +7903,7 @@ func (x *BindAgentVoiceToneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindAgentVoiceToneRequest.ProtoReflect.Descriptor instead.
 func (*BindAgentVoiceToneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{104}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *BindAgentVoiceToneRequest) GetAgentID() string {
@@ -8404,7 +7944,7 @@ type UnbindAgentVoiceToneRequest struct {
 
 func (x *UnbindAgentVoiceToneRequest) Reset() {
 	*x = UnbindAgentVoiceToneRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[105]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8416,7 +7956,7 @@ func (x *UnbindAgentVoiceToneRequest) String() string {
 func (*UnbindAgentVoiceToneRequest) ProtoMessage() {}
 
 func (x *UnbindAgentVoiceToneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[105]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8429,7 +7969,7 @@ func (x *UnbindAgentVoiceToneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindAgentVoiceToneRequest.ProtoReflect.Descriptor instead.
 func (*UnbindAgentVoiceToneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{105}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *UnbindAgentVoiceToneRequest) GetAgentID() string {
@@ -8455,7 +7995,7 @@ type ListAgentVoiceTonesRequest struct {
 
 func (x *ListAgentVoiceTonesRequest) Reset() {
 	*x = ListAgentVoiceTonesRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[106]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8467,7 +8007,7 @@ func (x *ListAgentVoiceTonesRequest) String() string {
 func (*ListAgentVoiceTonesRequest) ProtoMessage() {}
 
 func (x *ListAgentVoiceTonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[106]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8480,7 +8020,7 @@ func (x *ListAgentVoiceTonesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentVoiceTonesRequest.ProtoReflect.Descriptor instead.
 func (*ListAgentVoiceTonesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{106}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *ListAgentVoiceTonesRequest) GetAgentID() string {
@@ -8513,7 +8053,7 @@ type AgentVoiceToneSummary struct {
 
 func (x *AgentVoiceToneSummary) Reset() {
 	*x = AgentVoiceToneSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[107]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8525,7 +8065,7 @@ func (x *AgentVoiceToneSummary) String() string {
 func (*AgentVoiceToneSummary) ProtoMessage() {}
 
 func (x *AgentVoiceToneSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[107]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8538,7 +8078,7 @@ func (x *AgentVoiceToneSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentVoiceToneSummary.ProtoReflect.Descriptor instead.
 func (*AgentVoiceToneSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{107}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *AgentVoiceToneSummary) GetId() string {
@@ -8655,7 +8195,7 @@ type ListAgentVoiceTonesReply struct {
 
 func (x *ListAgentVoiceTonesReply) Reset() {
 	*x = ListAgentVoiceTonesReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[108]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8667,7 +8207,7 @@ func (x *ListAgentVoiceTonesReply) String() string {
 func (*ListAgentVoiceTonesReply) ProtoMessage() {}
 
 func (x *ListAgentVoiceTonesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[108]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8680,7 +8220,7 @@ func (x *ListAgentVoiceTonesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentVoiceTonesReply.ProtoReflect.Descriptor instead.
 func (*ListAgentVoiceTonesReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{108}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ListAgentVoiceTonesReply) GetData() []*AgentVoiceToneSummary {
@@ -8701,7 +8241,7 @@ type SetDigitalHumanVisibilityRequest struct {
 
 func (x *SetDigitalHumanVisibilityRequest) Reset() {
 	*x = SetDigitalHumanVisibilityRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[109]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8713,7 +8253,7 @@ func (x *SetDigitalHumanVisibilityRequest) String() string {
 func (*SetDigitalHumanVisibilityRequest) ProtoMessage() {}
 
 func (x *SetDigitalHumanVisibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[109]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8726,7 +8266,7 @@ func (x *SetDigitalHumanVisibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDigitalHumanVisibilityRequest.ProtoReflect.Descriptor instead.
 func (*SetDigitalHumanVisibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{109}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *SetDigitalHumanVisibilityRequest) GetId() string {
@@ -8761,7 +8301,7 @@ type DigitalHumanVisibilityReply struct {
 
 func (x *DigitalHumanVisibilityReply) Reset() {
 	*x = DigitalHumanVisibilityReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[110]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8773,7 +8313,7 @@ func (x *DigitalHumanVisibilityReply) String() string {
 func (*DigitalHumanVisibilityReply) ProtoMessage() {}
 
 func (x *DigitalHumanVisibilityReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[110]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8786,7 +8326,7 @@ func (x *DigitalHumanVisibilityReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DigitalHumanVisibilityReply.ProtoReflect.Descriptor instead.
 func (*DigitalHumanVisibilityReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{110}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *DigitalHumanVisibilityReply) GetId() string {
@@ -8822,7 +8362,7 @@ type ListAccessibleDigitalHumansRequest struct {
 
 func (x *ListAccessibleDigitalHumansRequest) Reset() {
 	*x = ListAccessibleDigitalHumansRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[111]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8834,7 +8374,7 @@ func (x *ListAccessibleDigitalHumansRequest) String() string {
 func (*ListAccessibleDigitalHumansRequest) ProtoMessage() {}
 
 func (x *ListAccessibleDigitalHumansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[111]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8847,7 +8387,7 @@ func (x *ListAccessibleDigitalHumansRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListAccessibleDigitalHumansRequest.ProtoReflect.Descriptor instead.
 func (*ListAccessibleDigitalHumansRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{111}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ListAccessibleDigitalHumansRequest) GetKind() string {
@@ -8900,7 +8440,7 @@ type AccessibleDigitalHumanSummary struct {
 
 func (x *AccessibleDigitalHumanSummary) Reset() {
 	*x = AccessibleDigitalHumanSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[112]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8912,7 +8452,7 @@ func (x *AccessibleDigitalHumanSummary) String() string {
 func (*AccessibleDigitalHumanSummary) ProtoMessage() {}
 
 func (x *AccessibleDigitalHumanSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[112]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8925,7 +8465,7 @@ func (x *AccessibleDigitalHumanSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessibleDigitalHumanSummary.ProtoReflect.Descriptor instead.
 func (*AccessibleDigitalHumanSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{112}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *AccessibleDigitalHumanSummary) GetId() string {
@@ -9036,7 +8576,7 @@ type ListAccessibleDigitalHumansReply struct {
 
 func (x *ListAccessibleDigitalHumansReply) Reset() {
 	*x = ListAccessibleDigitalHumansReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[113]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9048,7 +8588,7 @@ func (x *ListAccessibleDigitalHumansReply) String() string {
 func (*ListAccessibleDigitalHumansReply) ProtoMessage() {}
 
 func (x *ListAccessibleDigitalHumansReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[113]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9061,7 +8601,7 @@ func (x *ListAccessibleDigitalHumansReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccessibleDigitalHumansReply.ProtoReflect.Descriptor instead.
 func (*ListAccessibleDigitalHumansReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{113}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ListAccessibleDigitalHumansReply) GetData() []*AccessibleDigitalHumanSummary {
@@ -9090,7 +8630,7 @@ type BindAgentDigitalHumanRequest struct {
 
 func (x *BindAgentDigitalHumanRequest) Reset() {
 	*x = BindAgentDigitalHumanRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[114]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9102,7 +8642,7 @@ func (x *BindAgentDigitalHumanRequest) String() string {
 func (*BindAgentDigitalHumanRequest) ProtoMessage() {}
 
 func (x *BindAgentDigitalHumanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[114]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9115,7 +8655,7 @@ func (x *BindAgentDigitalHumanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindAgentDigitalHumanRequest.ProtoReflect.Descriptor instead.
 func (*BindAgentDigitalHumanRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{114}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *BindAgentDigitalHumanRequest) GetAgentID() string {
@@ -9156,7 +8696,7 @@ type UnbindAgentDigitalHumanRequest struct {
 
 func (x *UnbindAgentDigitalHumanRequest) Reset() {
 	*x = UnbindAgentDigitalHumanRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[115]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9168,7 +8708,7 @@ func (x *UnbindAgentDigitalHumanRequest) String() string {
 func (*UnbindAgentDigitalHumanRequest) ProtoMessage() {}
 
 func (x *UnbindAgentDigitalHumanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[115]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9181,7 +8721,7 @@ func (x *UnbindAgentDigitalHumanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindAgentDigitalHumanRequest.ProtoReflect.Descriptor instead.
 func (*UnbindAgentDigitalHumanRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{115}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *UnbindAgentDigitalHumanRequest) GetAgentID() string {
@@ -9207,7 +8747,7 @@ type ListAgentDigitalHumansRequest struct {
 
 func (x *ListAgentDigitalHumansRequest) Reset() {
 	*x = ListAgentDigitalHumansRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[116]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9219,7 +8759,7 @@ func (x *ListAgentDigitalHumansRequest) String() string {
 func (*ListAgentDigitalHumansRequest) ProtoMessage() {}
 
 func (x *ListAgentDigitalHumansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[116]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9232,7 +8772,7 @@ func (x *ListAgentDigitalHumansRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentDigitalHumansRequest.ProtoReflect.Descriptor instead.
 func (*ListAgentDigitalHumansRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{116}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListAgentDigitalHumansRequest) GetAgentID() string {
@@ -9267,7 +8807,7 @@ type AgentDigitalHumanSummary struct {
 
 func (x *AgentDigitalHumanSummary) Reset() {
 	*x = AgentDigitalHumanSummary{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[117]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9279,7 +8819,7 @@ func (x *AgentDigitalHumanSummary) String() string {
 func (*AgentDigitalHumanSummary) ProtoMessage() {}
 
 func (x *AgentDigitalHumanSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[117]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9292,7 +8832,7 @@ func (x *AgentDigitalHumanSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentDigitalHumanSummary.ProtoReflect.Descriptor instead.
 func (*AgentDigitalHumanSummary) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{117}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *AgentDigitalHumanSummary) GetId() string {
@@ -9423,7 +8963,7 @@ type ListAgentDigitalHumansReply struct {
 
 func (x *ListAgentDigitalHumansReply) Reset() {
 	*x = ListAgentDigitalHumansReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[118]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9435,7 +8975,7 @@ func (x *ListAgentDigitalHumansReply) String() string {
 func (*ListAgentDigitalHumansReply) ProtoMessage() {}
 
 func (x *ListAgentDigitalHumansReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[118]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9448,7 +8988,7 @@ func (x *ListAgentDigitalHumansReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentDigitalHumansReply.ProtoReflect.Descriptor instead.
 func (*ListAgentDigitalHumansReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{118}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListAgentDigitalHumansReply) GetData() []*AgentDigitalHumanSummary {
@@ -9478,7 +9018,7 @@ type AgentSpeechVoiceToneItem struct {
 
 func (x *AgentSpeechVoiceToneItem) Reset() {
 	*x = AgentSpeechVoiceToneItem{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[119]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9490,7 +9030,7 @@ func (x *AgentSpeechVoiceToneItem) String() string {
 func (*AgentSpeechVoiceToneItem) ProtoMessage() {}
 
 func (x *AgentSpeechVoiceToneItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[119]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9503,7 +9043,7 @@ func (x *AgentSpeechVoiceToneItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSpeechVoiceToneItem.ProtoReflect.Descriptor instead.
 func (*AgentSpeechVoiceToneItem) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{119}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *AgentSpeechVoiceToneItem) GetVoiceToneID() string {
@@ -9610,7 +9150,7 @@ type AgentSpeechDigitalHumanItem struct {
 
 func (x *AgentSpeechDigitalHumanItem) Reset() {
 	*x = AgentSpeechDigitalHumanItem{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[120]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9622,7 +9162,7 @@ func (x *AgentSpeechDigitalHumanItem) String() string {
 func (*AgentSpeechDigitalHumanItem) ProtoMessage() {}
 
 func (x *AgentSpeechDigitalHumanItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[120]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9635,7 +9175,7 @@ func (x *AgentSpeechDigitalHumanItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSpeechDigitalHumanItem.ProtoReflect.Descriptor instead.
 func (*AgentSpeechDigitalHumanItem) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{120}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *AgentSpeechDigitalHumanItem) GetDigitalHumanID() string {
@@ -9732,7 +9272,7 @@ type GetMySpeechProfileRequest struct {
 
 func (x *GetMySpeechProfileRequest) Reset() {
 	*x = GetMySpeechProfileRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[121]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9744,7 +9284,7 @@ func (x *GetMySpeechProfileRequest) String() string {
 func (*GetMySpeechProfileRequest) ProtoMessage() {}
 
 func (x *GetMySpeechProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[121]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9757,7 +9297,7 @@ func (x *GetMySpeechProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMySpeechProfileRequest.ProtoReflect.Descriptor instead.
 func (*GetMySpeechProfileRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{121}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *GetMySpeechProfileRequest) GetPublicationID() string {
@@ -9791,7 +9331,7 @@ type AgentSpeechProfileReply struct {
 
 func (x *AgentSpeechProfileReply) Reset() {
 	*x = AgentSpeechProfileReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[122]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9803,7 +9343,7 @@ func (x *AgentSpeechProfileReply) String() string {
 func (*AgentSpeechProfileReply) ProtoMessage() {}
 
 func (x *AgentSpeechProfileReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[122]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9816,7 +9356,7 @@ func (x *AgentSpeechProfileReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSpeechProfileReply.ProtoReflect.Descriptor instead.
 func (*AgentSpeechProfileReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{122}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *AgentSpeechProfileReply) GetAgentID() string {
@@ -9898,7 +9438,7 @@ type TextToSpeechRequest struct {
 
 func (x *TextToSpeechRequest) Reset() {
 	*x = TextToSpeechRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[123]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9910,7 +9450,7 @@ func (x *TextToSpeechRequest) String() string {
 func (*TextToSpeechRequest) ProtoMessage() {}
 
 func (x *TextToSpeechRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[123]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9923,7 +9463,7 @@ func (x *TextToSpeechRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TextToSpeechRequest.ProtoReflect.Descriptor instead.
 func (*TextToSpeechRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{123}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *TextToSpeechRequest) GetAgentID() string {
@@ -9999,7 +9539,7 @@ type MyTextToSpeechRequest struct {
 
 func (x *MyTextToSpeechRequest) Reset() {
 	*x = MyTextToSpeechRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[124]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10011,7 +9551,7 @@ func (x *MyTextToSpeechRequest) String() string {
 func (*MyTextToSpeechRequest) ProtoMessage() {}
 
 func (x *MyTextToSpeechRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[124]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10024,7 +9564,7 @@ func (x *MyTextToSpeechRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyTextToSpeechRequest.ProtoReflect.Descriptor instead.
 func (*MyTextToSpeechRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{124}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *MyTextToSpeechRequest) GetPublicationID() string {
@@ -10105,7 +9645,7 @@ type TextToSpeechReply struct {
 
 func (x *TextToSpeechReply) Reset() {
 	*x = TextToSpeechReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[125]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10117,7 +9657,7 @@ func (x *TextToSpeechReply) String() string {
 func (*TextToSpeechReply) ProtoMessage() {}
 
 func (x *TextToSpeechReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[125]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10130,7 +9670,7 @@ func (x *TextToSpeechReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TextToSpeechReply.ProtoReflect.Descriptor instead.
 func (*TextToSpeechReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{125}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *TextToSpeechReply) GetReqID() string {
@@ -10194,7 +9734,7 @@ type CreateMySpeechSessionRequest struct {
 
 func (x *CreateMySpeechSessionRequest) Reset() {
 	*x = CreateMySpeechSessionRequest{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[126]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10206,7 +9746,7 @@ func (x *CreateMySpeechSessionRequest) String() string {
 func (*CreateMySpeechSessionRequest) ProtoMessage() {}
 
 func (x *CreateMySpeechSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[126]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10219,7 +9759,7 @@ func (x *CreateMySpeechSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMySpeechSessionRequest.ProtoReflect.Descriptor instead.
 func (*CreateMySpeechSessionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{126}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *CreateMySpeechSessionRequest) GetPublicationID() string {
@@ -10263,7 +9803,7 @@ type CreateMySpeechSessionReply struct {
 
 func (x *CreateMySpeechSessionReply) Reset() {
 	*x = CreateMySpeechSessionReply{}
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[127]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10275,7 +9815,7 @@ func (x *CreateMySpeechSessionReply) String() string {
 func (*CreateMySpeechSessionReply) ProtoMessage() {}
 
 func (x *CreateMySpeechSessionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[127]
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10288,7 +9828,7 @@ func (x *CreateMySpeechSessionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMySpeechSessionReply.ProtoReflect.Descriptor instead.
 func (*CreateMySpeechSessionReply) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{127}
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *CreateMySpeechSessionReply) GetAccessToken() string {
@@ -10326,11 +9866,8208 @@ func (x *CreateMySpeechSessionReply) GetScopes() []string {
 	return nil
 }
 
+// 受信业务按资产租户校验已发布单位智能体，不授予普通运行凭证。
+type BoundAgentKey struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	AssetTenantID    string                 `protobuf:"bytes,1,opt,name=assetTenantID,proto3" json:"assetTenantID,omitempty"`
+	AgentID          string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	AcrossTenants    bool                   `protobuf:"varint,3,opt,name=acrossTenants,proto3" json:"acrossTenants,omitempty"`
+	ConsumerTenantID string                 `protobuf:"bytes,4,opt,name=consumerTenantID,proto3" json:"consumerTenantID,omitempty"`
+	Action           string                 `protobuf:"bytes,5,opt,name=action,proto3" json:"action,omitempty"`
+	GrantID          string                 `protobuf:"bytes,6,opt,name=grantID,proto3" json:"grantID,omitempty"`
+	GrantRevision    int64                  `protobuf:"varint,7,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	AgentVersionID   string                 `protobuf:"bytes,8,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
+	AllowedSources   []string               `protobuf:"bytes,9,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
+	Binding          *AgentBindingRef       `protobuf:"bytes,10,opt,name=binding,proto3" json:"binding,omitempty"`
+	TargetDigest     string                 `protobuf:"bytes,11,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *BoundAgentKey) Reset() {
+	*x = BoundAgentKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundAgentKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundAgentKey) ProtoMessage() {}
+
+func (x *BoundAgentKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundAgentKey.ProtoReflect.Descriptor instead.
+func (*BoundAgentKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *BoundAgentKey) GetAssetTenantID() string {
+	if x != nil {
+		return x.AssetTenantID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetAcrossTenants() bool {
+	if x != nil {
+		return x.AcrossTenants
+	}
+	return false
+}
+
+func (x *BoundAgentKey) GetConsumerTenantID() string {
+	if x != nil {
+		return x.ConsumerTenantID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetGrantID() string {
+	if x != nil {
+		return x.GrantID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetGrantRevision() int64 {
+	if x != nil {
+		return x.GrantRevision
+	}
+	return 0
+}
+
+func (x *BoundAgentKey) GetAgentVersionID() string {
+	if x != nil {
+		return x.AgentVersionID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetAllowedSources() []string {
+	if x != nil {
+		return x.AllowedSources
+	}
+	return nil
+}
+
+func (x *BoundAgentKey) GetBinding() *AgentBindingRef {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *BoundAgentKey) GetTargetDigest() string {
+	if x != nil {
+		return x.TargetDigest
+	}
+	return ""
+}
+
+type BoundAgentState struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	VersionID      string                 `protobuf:"bytes,1,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	AssetTenantID  string                 `protobuf:"bytes,2,opt,name=assetTenantID,proto3" json:"assetTenantID,omitempty"`
+	AgentID        string                 `protobuf:"bytes,3,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	GrantRevision  int64                  `protobuf:"varint,4,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	AllowedSources []string               `protobuf:"bytes,5,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *BoundAgentState) Reset() {
+	*x = BoundAgentState{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[124]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundAgentState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundAgentState) ProtoMessage() {}
+
+func (x *BoundAgentState) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[124]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundAgentState.ProtoReflect.Descriptor instead.
+func (*BoundAgentState) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{124}
+}
+
+func (x *BoundAgentState) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *BoundAgentState) GetAssetTenantID() string {
+	if x != nil {
+		return x.AssetTenantID
+	}
+	return ""
+}
+
+func (x *BoundAgentState) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *BoundAgentState) GetGrantRevision() int64 {
+	if x != nil {
+		return x.GrantRevision
+	}
+	return 0
+}
+
+func (x *BoundAgentState) GetAllowedSources() []string {
+	if x != nil {
+		return x.AllowedSources
+	}
+	return nil
+}
+
+// 项目服务先核对材料归属、角色和选择顺序。渲染由正式与合成试验共有的项目契约完成。
+type ProjectInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Goal          string                 `protobuf:"bytes,1,opt,name=goal,proto3" json:"goal,omitempty"`
+	Criteria      string                 `protobuf:"bytes,2,opt,name=criteria,proto3" json:"criteria,omitempty"`
+	Question      string                 `protobuf:"bytes,3,opt,name=question,proto3" json:"question,omitempty"`
+	Facts         []*ProjectFact         `protobuf:"bytes,4,rep,name=facts,proto3" json:"facts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectInput) Reset() {
+	*x = ProjectInput{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[125]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectInput) ProtoMessage() {}
+
+func (x *ProjectInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[125]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectInput.ProtoReflect.Descriptor instead.
+func (*ProjectInput) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{125}
+}
+
+func (x *ProjectInput) GetGoal() string {
+	if x != nil {
+		return x.Goal
+	}
+	return ""
+}
+
+func (x *ProjectInput) GetCriteria() string {
+	if x != nil {
+		return x.Criteria
+	}
+	return ""
+}
+
+func (x *ProjectInput) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
+func (x *ProjectInput) GetFacts() []*ProjectFact {
+	if x != nil {
+		return x.Facts
+	}
+	return nil
+}
+
+type ProjectFact struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind          string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Criteria      string                 `protobuf:"bytes,5,opt,name=criteria,proto3" json:"criteria,omitempty"`
+	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	DueAt         int64                  `protobuf:"varint,7,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectFact) Reset() {
+	*x = ProjectFact{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[126]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectFact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectFact) ProtoMessage() {}
+
+func (x *ProjectFact) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[126]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectFact.ProtoReflect.Descriptor instead.
+func (*ProjectFact) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{126}
+}
+
+func (x *ProjectFact) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ProjectFact) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ProjectFact) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ProjectFact) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *ProjectFact) GetCriteria() string {
+	if x != nil {
+		return x.Criteria
+	}
+	return ""
+}
+
+func (x *ProjectFact) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ProjectFact) GetDueAt() int64 {
+	if x != nil {
+		return x.DueAt
+	}
+	return 0
+}
+
+type BoundPassage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DocumentID    string                 `protobuf:"bytes,1,opt,name=documentID,proto3" json:"documentID,omitempty"`
+	Content       string                 `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundPassage) Reset() {
+	*x = BoundPassage{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[127]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundPassage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundPassage) ProtoMessage() {}
+
+func (x *BoundPassage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[127]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundPassage.ProtoReflect.Descriptor instead.
+func (*BoundPassage) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{127}
+}
+
+func (x *BoundPassage) GetDocumentID() string {
+	if x != nil {
+		return x.DocumentID
+	}
+	return ""
+}
+
+func (x *BoundPassage) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+// 每轮由业务服务核实当前访问范围。空文档列表表示无检索权限。
+type BoundTurn struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Agent                 *BoundAgentKey         `protobuf:"bytes,1,opt,name=agent,proto3" json:"agent,omitempty"`
+	TenantID              string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	ActorType             string                 `protobuf:"bytes,3,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	ActorID               string                 `protobuf:"bytes,4,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	BusinessID            string                 `protobuf:"bytes,5,opt,name=businessID,proto3" json:"businessID,omitempty"`
+	ConversationID        string                 `protobuf:"bytes,6,opt,name=conversationID,proto3" json:"conversationID,omitempty"`
+	CommandID             string                 `protobuf:"bytes,7,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Prompt                string                 `protobuf:"bytes,8,opt,name=prompt,proto3" json:"prompt,omitempty"`
+	DocumentIDs           []string               `protobuf:"bytes,9,rep,name=documentIDs,proto3" json:"documentIDs,omitempty"`
+	Passages              []*BoundPassage        `protobuf:"bytes,10,rep,name=passages,proto3" json:"passages,omitempty"`
+	AuthorizationRevision string                 `protobuf:"bytes,11,opt,name=authorizationRevision,proto3" json:"authorizationRevision,omitempty"`
+	IdentityCode          string                 `protobuf:"bytes,12,opt,name=identityCode,proto3" json:"identityCode,omitempty"`
+	Project               *ProjectInput          `protobuf:"bytes,13,opt,name=project,proto3" json:"project,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *BoundTurn) Reset() {
+	*x = BoundTurn{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[128]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundTurn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundTurn) ProtoMessage() {}
+
+func (x *BoundTurn) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[128]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundTurn.ProtoReflect.Descriptor instead.
+func (*BoundTurn) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{128}
+}
+
+func (x *BoundTurn) GetAgent() *BoundAgentKey {
+	if x != nil {
+		return x.Agent
+	}
+	return nil
+}
+
+func (x *BoundTurn) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetBusinessID() string {
+	if x != nil {
+		return x.BusinessID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetConversationID() string {
+	if x != nil {
+		return x.ConversationID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetPrompt() string {
+	if x != nil {
+		return x.Prompt
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetDocumentIDs() []string {
+	if x != nil {
+		return x.DocumentIDs
+	}
+	return nil
+}
+
+func (x *BoundTurn) GetPassages() []*BoundPassage {
+	if x != nil {
+		return x.Passages
+	}
+	return nil
+}
+
+func (x *BoundTurn) GetAuthorizationRevision() string {
+	if x != nil {
+		return x.AuthorizationRevision
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetIdentityCode() string {
+	if x != nil {
+		return x.IdentityCode
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetProject() *ProjectInput {
+	if x != nil {
+		return x.Project
+	}
+	return nil
+}
+
+type BoundAnswer struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConversationID string                 `protobuf:"bytes,1,opt,name=conversationID,proto3" json:"conversationID,omitempty"`
+	Text           string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	Agent          *BoundAgentState       `protobuf:"bytes,3,opt,name=agent,proto3" json:"agent,omitempty"`
+	CallID         string                 `protobuf:"bytes,4,opt,name=callID,proto3" json:"callID,omitempty"`
+	Source         string                 `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	Metering       string                 `protobuf:"bytes,6,opt,name=metering,proto3" json:"metering,omitempty"`
+	// 平台运行号与项目原单、模型调用号分别定位。
+	AiRunID       string `protobuf:"bytes,7,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundAnswer) Reset() {
+	*x = BoundAnswer{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[129]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundAnswer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundAnswer) ProtoMessage() {}
+
+func (x *BoundAnswer) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[129]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundAnswer.ProtoReflect.Descriptor instead.
+func (*BoundAnswer) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{129}
+}
+
+func (x *BoundAnswer) GetConversationID() string {
+	if x != nil {
+		return x.ConversationID
+	}
+	return ""
+}
+
+func (x *BoundAnswer) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *BoundAnswer) GetAgent() *BoundAgentState {
+	if x != nil {
+		return x.Agent
+	}
+	return nil
+}
+
+func (x *BoundAnswer) GetCallID() string {
+	if x != nil {
+		return x.CallID
+	}
+	return ""
+}
+
+func (x *BoundAnswer) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *BoundAnswer) GetMetering() string {
+	if x != nil {
+		return x.Metering
+	}
+	return ""
+}
+
+func (x *BoundAnswer) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+// 仅原受托服务按命令查证。业务对象和本人范围只参与核验，不能改变去重范围。
+type LookupRunByCommandRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Action        string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	CommandID     string                 `protobuf:"bytes,4,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	BusinessID    string                 `protobuf:"bytes,5,opt,name=businessID,proto3" json:"businessID,omitempty"`
+	ActorType     string                 `protobuf:"bytes,6,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	ActorID       string                 `protobuf:"bytes,7,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	IdentityCode  string                 `protobuf:"bytes,8,opt,name=identityCode,proto3" json:"identityCode,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LookupRunByCommandRequest) Reset() {
+	*x = LookupRunByCommandRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LookupRunByCommandRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LookupRunByCommandRequest) ProtoMessage() {}
+
+func (x *LookupRunByCommandRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LookupRunByCommandRequest.ProtoReflect.Descriptor instead.
+func (*LookupRunByCommandRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{130}
+}
+
+func (x *LookupRunByCommandRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetBusinessID() string {
+	if x != nil {
+		return x.BusinessID
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *LookupRunByCommandRequest) GetIdentityCode() string {
+	if x != nil {
+		return x.IdentityCode
+	}
+	return ""
+}
+
+// 仅返回执行关联与状态。不会返回原始正文、模型输入、额度或其他来源的记录。
+type BoundRunEvidence struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AiRunID       string                 `protobuf:"bytes,1,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	CallID        string                 `protobuf:"bytes,3,opt,name=callID,proto3" json:"callID,omitempty"`
+	Source        string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	Metering      string                 `protobuf:"bytes,5,opt,name=metering,proto3" json:"metering,omitempty"`
+	Revision      int64                  `protobuf:"varint,6,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundRunEvidence) Reset() {
+	*x = BoundRunEvidence{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[131]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundRunEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundRunEvidence) ProtoMessage() {}
+
+func (x *BoundRunEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[131]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundRunEvidence.ProtoReflect.Descriptor instead.
+func (*BoundRunEvidence) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{131}
+}
+
+func (x *BoundRunEvidence) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+func (x *BoundRunEvidence) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *BoundRunEvidence) GetCallID() string {
+	if x != nil {
+		return x.CallID
+	}
+	return ""
+}
+
+func (x *BoundRunEvidence) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *BoundRunEvidence) GetMetering() string {
+	if x != nil {
+		return x.Metering
+	}
+	return ""
+}
+
+func (x *BoundRunEvidence) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type AgentGrantItem struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AgentID          string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	AgentVersionID   string                 `protobuf:"bytes,3,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
+	ConsumerTenantID string                 `protobuf:"bytes,4,opt,name=consumerTenantID,proto3" json:"consumerTenantID,omitempty"`
+	Realm            string                 `protobuf:"bytes,5,opt,name=realm,proto3" json:"realm,omitempty"`
+	AllowedSources   []string               `protobuf:"bytes,6,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
+	Enabled          bool                   `protobuf:"varint,7,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	ExpiresAt        int64                  `protobuf:"varint,8,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	Revision         int64                  `protobuf:"varint,9,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AgentGrantItem) Reset() {
+	*x = AgentGrantItem{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[132]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentGrantItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentGrantItem) ProtoMessage() {}
+
+func (x *AgentGrantItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[132]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentGrantItem.ProtoReflect.Descriptor instead.
+func (*AgentGrantItem) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{132}
+}
+
+func (x *AgentGrantItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AgentGrantItem) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *AgentGrantItem) GetAgentVersionID() string {
+	if x != nil {
+		return x.AgentVersionID
+	}
+	return ""
+}
+
+func (x *AgentGrantItem) GetConsumerTenantID() string {
+	if x != nil {
+		return x.ConsumerTenantID
+	}
+	return ""
+}
+
+func (x *AgentGrantItem) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *AgentGrantItem) GetAllowedSources() []string {
+	if x != nil {
+		return x.AllowedSources
+	}
+	return nil
+}
+
+func (x *AgentGrantItem) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *AgentGrantItem) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *AgentGrantItem) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type ListAgentGrantsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AgentID       string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	After         string                 `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAgentGrantsRequest) Reset() {
+	*x = ListAgentGrantsRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[133]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAgentGrantsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAgentGrantsRequest) ProtoMessage() {}
+
+func (x *ListAgentGrantsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[133]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAgentGrantsRequest.ProtoReflect.Descriptor instead.
+func (*ListAgentGrantsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{133}
+}
+
+func (x *ListAgentGrantsRequest) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *ListAgentGrantsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListAgentGrantsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListAgentGrantsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AgentGrantItem      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAgentGrantsReply) Reset() {
+	*x = ListAgentGrantsReply{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[134]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAgentGrantsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAgentGrantsReply) ProtoMessage() {}
+
+func (x *ListAgentGrantsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[134]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAgentGrantsReply.ProtoReflect.Descriptor instead.
+func (*ListAgentGrantsReply) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{134}
+}
+
+func (x *ListAgentGrantsReply) GetData() []*AgentGrantItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListAgentGrantsReply) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+// 合成样本及单一变量均为服务端目录值，不接收原文、真实依赖、业务命令或模型参数。
+// 可从运行或步骤进入，也可单独指定本单位可调试的 Agent。服务端重新确认所有归属。
+type TrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SourceRunID   string                 `protobuf:"bytes,1,opt,name=sourceRunID,proto3" json:"sourceRunID,omitempty"`
+	SourceRev     int64                  `protobuf:"varint,2,opt,name=sourceRev,proto3" json:"sourceRev,omitempty"`
+	StepID        string                 `protobuf:"bytes,3,opt,name=stepID,proto3" json:"stepID,omitempty"`
+	AgentID       string                 `protobuf:"bytes,4,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	Sample        string                 `protobuf:"bytes,5,opt,name=sample,proto3" json:"sample,omitempty"`
+	Variant       string                 `protobuf:"bytes,6,opt,name=variant,proto3" json:"variant,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialSpec) Reset() {
+	*x = TrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[135]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialSpec) ProtoMessage() {}
+
+func (x *TrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[135]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialSpec.ProtoReflect.Descriptor instead.
+func (*TrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{135}
+}
+
+func (x *TrialSpec) GetSourceRunID() string {
+	if x != nil {
+		return x.SourceRunID
+	}
+	return ""
+}
+
+func (x *TrialSpec) GetSourceRev() int64 {
+	if x != nil {
+		return x.SourceRev
+	}
+	return 0
+}
+
+func (x *TrialSpec) GetStepID() string {
+	if x != nil {
+		return x.StepID
+	}
+	return ""
+}
+
+func (x *TrialSpec) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *TrialSpec) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *TrialSpec) GetVariant() string {
+	if x != nil {
+		return x.Variant
+	}
+	return ""
+}
+
+type TrialPlan struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Plan          string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"` // 短期封存，仅用于确认。变更样本或授权后重新准备。
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Until         int64                  `protobuf:"varint,3,opt,name=until,proto3" json:"until,omitempty"`
+	Mode          string                 `protobuf:"bytes,4,opt,name=mode,proto3" json:"mode,omitempty"`
+	Sample        string                 `protobuf:"bytes,5,opt,name=sample,proto3" json:"sample,omitempty"`
+	Variant       string                 `protobuf:"bytes,6,opt,name=variant,proto3" json:"variant,omitempty"`
+	Input         string                 `protobuf:"bytes,7,opt,name=input,proto3" json:"input,omitempty"` // 仅展示合成预览。
+	VersionID     string                 `protobuf:"bytes,8,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Fixed         []string               `protobuf:"bytes,9,rep,name=fixed,proto3" json:"fixed,omitempty"`
+	Simulated     []string               `protobuf:"bytes,10,rep,name=simulated,proto3" json:"simulated,omitempty"`
+	Missing       []string               `protobuf:"bytes,11,rep,name=missing,proto3" json:"missing,omitempty"`
+	MaxCalls      int32                  `protobuf:"varint,12,opt,name=maxCalls,proto3" json:"maxCalls,omitempty"` // 本地模型替身。
+	ExternalCalls int32                  `protobuf:"varint,13,opt,name=externalCalls,proto3" json:"externalCalls,omitempty"`
+	MaxMicros     int64                  `protobuf:"varint,14,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	Candidate     string                 `protobuf:"bytes,15,opt,name=candidate,proto3" json:"candidate,omitempty"` // 仅为允许附加的固定指令。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialPlan) Reset() {
+	*x = TrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[136]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialPlan) ProtoMessage() {}
+
+func (x *TrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[136]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialPlan.ProtoReflect.Descriptor instead.
+func (*TrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{136}
+}
+
+func (x *TrialPlan) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetUntil() int64 {
+	if x != nil {
+		return x.Until
+	}
+	return 0
+}
+
+func (x *TrialPlan) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetVariant() string {
+	if x != nil {
+		return x.Variant
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *TrialPlan) GetFixed() []string {
+	if x != nil {
+		return x.Fixed
+	}
+	return nil
+}
+
+func (x *TrialPlan) GetSimulated() []string {
+	if x != nil {
+		return x.Simulated
+	}
+	return nil
+}
+
+func (x *TrialPlan) GetMissing() []string {
+	if x != nil {
+		return x.Missing
+	}
+	return nil
+}
+
+func (x *TrialPlan) GetMaxCalls() int32 {
+	if x != nil {
+		return x.MaxCalls
+	}
+	return 0
+}
+
+func (x *TrialPlan) GetExternalCalls() int32 {
+	if x != nil {
+		return x.ExternalCalls
+	}
+	return 0
+}
+
+func (x *TrialPlan) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *TrialPlan) GetCandidate() string {
+	if x != nil {
+		return x.Candidate
+	}
+	return ""
+}
+
+// 只允许固定文本和无工具的两条执行路径。目标、额度、身份和可用次数由服务端决定。
+type ReadonlyTrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Path          string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadonlyTrialSpec) Reset() {
+	*x = ReadonlyTrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[137]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadonlyTrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadonlyTrialSpec) ProtoMessage() {}
+
+func (x *ReadonlyTrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[137]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadonlyTrialSpec.ProtoReflect.Descriptor instead.
+func (*ReadonlyTrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{137}
+}
+
+func (x *ReadonlyTrialSpec) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+type ReadonlyTrialPlan struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Plan                string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID           string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest  string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	ExpiresAt           int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	Path                string                 `protobuf:"bytes,5,opt,name=path,proto3" json:"path,omitempty"`
+	Instruction         string                 `protobuf:"bytes,6,opt,name=instruction,proto3" json:"instruction,omitempty"`
+	Input               string                 `protobuf:"bytes,7,opt,name=input,proto3" json:"input,omitempty"`
+	TenantID            string                 `protobuf:"bytes,8,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	StaffID             string                 `protobuf:"bytes,9,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Source              string                 `protobuf:"bytes,10,opt,name=source,proto3" json:"source,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,11,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Provider            string                 `protobuf:"bytes,12,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region              string                 `protobuf:"bytes,13,opt,name=region,proto3" json:"region,omitempty"`
+	ChargeMode          string                 `protobuf:"bytes,14,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxMicros           int64                  `protobuf:"varint,15,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	MaxOutputTokens     int32                  `protobuf:"varint,16,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
+	Ordinal             int32                  `protobuf:"varint,17,opt,name=ordinal,proto3" json:"ordinal,omitempty"`
+	Limit               int32                  `protobuf:"varint,18,opt,name=limit,proto3" json:"limit,omitempty"`
+	CanStart            bool                   `protobuf:"varint,19,opt,name=canStart,proto3" json:"canStart,omitempty"`
+	TimeoutSeconds      int32                  `protobuf:"varint,20,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	MaxInputBytes       int32                  `protobuf:"varint,21,opt,name=maxInputBytes,proto3" json:"maxInputBytes,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *ReadonlyTrialPlan) Reset() {
+	*x = ReadonlyTrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[138]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadonlyTrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadonlyTrialPlan) ProtoMessage() {}
+
+func (x *ReadonlyTrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[138]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadonlyTrialPlan.ProtoReflect.Descriptor instead.
+func (*ReadonlyTrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{138}
+}
+
+func (x *ReadonlyTrialPlan) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialPlan) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetInstruction() string {
+	if x != nil {
+		return x.Instruction
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialPlan) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialPlan) GetMaxOutputTokens() int32 {
+	if x != nil {
+		return x.MaxOutputTokens
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialPlan) GetOrdinal() int32 {
+	if x != nil {
+		return x.Ordinal
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialPlan) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialPlan) GetCanStart() bool {
+	if x != nil {
+		return x.CanStart
+	}
+	return false
+}
+
+func (x *ReadonlyTrialPlan) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialPlan) GetMaxInputBytes() int32 {
+	if x != nil {
+		return x.MaxInputBytes
+	}
+	return 0
+}
+
+type StartReadonlyTrialRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartReadonlyTrialRequest) Reset() {
+	*x = StartReadonlyTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[139]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartReadonlyTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartReadonlyTrialRequest) ProtoMessage() {}
+
+func (x *StartReadonlyTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[139]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartReadonlyTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartReadonlyTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{139}
+}
+
+func (x *StartReadonlyTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartReadonlyTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartReadonlyTrialRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartReadonlyTrialRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+type ReadonlyTrialKey struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	RunID     string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	CommandID string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	// 同一批次名额可能有多份不同的预览。按命令查单须同时提交当次确认摘要。
+	ConfirmationDigest string `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ReadonlyTrialKey) Reset() {
+	*x = ReadonlyTrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[140]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadonlyTrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadonlyTrialKey) ProtoMessage() {}
+
+func (x *ReadonlyTrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[140]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadonlyTrialKey.ProtoReflect.Descriptor instead.
+func (*ReadonlyTrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{140}
+}
+
+func (x *ReadonlyTrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialKey) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+// output 只在启动命令首次成功并再次通过授权校验后交付。查询和重放均无正文。
+type ReadonlyTrialRun struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Path          string                 `protobuf:"bytes,4,opt,name=path,proto3" json:"path,omitempty"`
+	Output        string                 `protobuf:"bytes,5,opt,name=output,proto3" json:"output,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	Delivery      string                 `protobuf:"bytes,7,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	CanCancel     bool                   `protobuf:"varint,8,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Source        string                 `protobuf:"bytes,9,opt,name=source,proto3" json:"source,omitempty"`
+	ChargeMode    string                 `protobuf:"bytes,10,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxMicros     int64                  `protobuf:"varint,11,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	ChargedMicros *int64                 `protobuf:"varint,12,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	Settlement    string                 `protobuf:"bytes,13,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	Dispatch      string                 `protobuf:"bytes,14,opt,name=dispatch,proto3" json:"dispatch,omitempty"`
+	Result        string                 `protobuf:"bytes,15,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadonlyTrialRun) Reset() {
+	*x = ReadonlyTrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[141]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadonlyTrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadonlyTrialRun) ProtoMessage() {}
+
+func (x *ReadonlyTrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[141]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadonlyTrialRun.ProtoReflect.Descriptor instead.
+func (*ReadonlyTrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{141}
+}
+
+func (x *ReadonlyTrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetOutput() string {
+	if x != nil {
+		return x.Output
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetDelivery() string {
+	if x != nil {
+		return x.Delivery
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *ReadonlyTrialRun) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialRun) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *ReadonlyTrialRun) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetDispatch() string {
+	if x != nil {
+		return x.Dispatch
+	}
+	return ""
+}
+
+func (x *ReadonlyTrialRun) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+// 批量评测只接收服务端授权的合成目标、已发布题版和评价方案。不传题面和预期。
+// 真实 Agent 试跑仅接受服务端登记的合成目标和题目。空请求列出本人可选范围。
+// 员工只读预检同单位的项目进展版本，返回登记摘要，不创建派发凭据。
+type ProjectTrialTarget struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	AgentID             string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	VersionID           string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,3,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
+	Source              string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	Contract            string                 `protobuf:"bytes,5,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience            string                 `protobuf:"bytes,6,opt,name=audience,proto3" json:"audience,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *ProjectTrialTarget) Reset() {
+	*x = ProjectTrialTarget{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[142]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectTrialTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectTrialTarget) ProtoMessage() {}
+
+func (x *ProjectTrialTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[142]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectTrialTarget.ProtoReflect.Descriptor instead.
+func (*ProjectTrialTarget) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{142}
+}
+
+func (x *ProjectTrialTarget) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ProjectTrialTarget) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+type AgentTrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       *ProjectTrialTarget    `protobuf:"bytes,3,opt,name=project,proto3" json:"project,omitempty"`
+	Target        string                 `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Sample        string                 `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentTrialSpec) Reset() {
+	*x = AgentTrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[143]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialSpec) ProtoMessage() {}
+
+func (x *AgentTrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[143]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialSpec.ProtoReflect.Descriptor instead.
+func (*AgentTrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{143}
+}
+
+func (x *AgentTrialSpec) GetProject() *ProjectTrialTarget {
+	if x != nil {
+		return x.Project
+	}
+	return nil
+}
+
+func (x *AgentTrialSpec) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *AgentTrialSpec) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+type AgentTrialDefinition struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Knowledge           bool                   `protobuf:"varint,1,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
+	Contract            string                 `protobuf:"bytes,2,opt,name=contract,proto3" json:"contract,omitempty"` // text / disposition / project-progress-v2 / project-qa-v1
+	Level               string                 `protobuf:"bytes,3,opt,name=level,proto3" json:"level,omitempty"`       // matched / restricted
+	TargetDigest        string                 `protobuf:"bytes,4,opt,name=targetDigest,proto3" json:"targetDigest,omitempty"`
+	ScenarioDigest      string                 `protobuf:"bytes,5,opt,name=scenarioDigest,proto3" json:"scenarioDigest,omitempty"`
+	Differences         []string               `protobuf:"bytes,6,rep,name=differences,proto3" json:"differences,omitempty"`
+	MaxCalls            int32                  `protobuf:"varint,7,opt,name=maxCalls,proto3" json:"maxCalls,omitempty"`
+	MaxTools            int32                  `protobuf:"varint,8,opt,name=maxTools,proto3" json:"maxTools,omitempty"`
+	MaxOutputTokens     int32                  `protobuf:"varint,9,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
+	MaxInputBytes       int32                  `protobuf:"varint,10,opt,name=maxInputBytes,proto3" json:"maxInputBytes,omitempty"`
+	TimeoutSeconds      int32                  `protobuf:"varint,11,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	Skills              int32                  `protobuf:"varint,12,opt,name=skills,proto3" json:"skills,omitempty"`
+	CallCaps            []int64                `protobuf:"varint,13,rep,packed,name=callCaps,proto3" json:"callCaps,omitempty"`
+	ProjectTargetDigest string                 `protobuf:"bytes,14,opt,name=projectTargetDigest,proto3" json:"projectTargetDigest,omitempty"`
+	ContentDigest       string                 `protobuf:"bytes,15,opt,name=contentDigest,proto3" json:"contentDigest,omitempty"`
+	Path                string                 `protobuf:"bytes,16,opt,name=path,proto3" json:"path,omitempty"`
+	Draft               bool                   `protobuf:"varint,17,opt,name=draft,proto3" json:"draft,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,18,opt,name=expectedContentHash,proto3" json:"expectedContentHash,omitempty"`
+	AssemblyDigest      string                 `protobuf:"bytes,19,opt,name=assemblyDigest,proto3" json:"assemblyDigest,omitempty"`
+	RecipientDigest     string                 `protobuf:"bytes,20,opt,name=recipientDigest,proto3" json:"recipientDigest,omitempty"`
+	Audience            string                 `protobuf:"bytes,21,opt,name=audience,proto3" json:"audience,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AgentTrialDefinition) Reset() {
+	*x = AgentTrialDefinition{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[144]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialDefinition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialDefinition) ProtoMessage() {}
+
+func (x *AgentTrialDefinition) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[144]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialDefinition.ProtoReflect.Descriptor instead.
+func (*AgentTrialDefinition) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{144}
+}
+
+func (x *AgentTrialDefinition) GetKnowledge() bool {
+	if x != nil {
+		return x.Knowledge
+	}
+	return false
+}
+
+func (x *AgentTrialDefinition) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetTargetDigest() string {
+	if x != nil {
+		return x.TargetDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetScenarioDigest() string {
+	if x != nil {
+		return x.ScenarioDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetDifferences() []string {
+	if x != nil {
+		return x.Differences
+	}
+	return nil
+}
+
+func (x *AgentTrialDefinition) GetMaxCalls() int32 {
+	if x != nil {
+		return x.MaxCalls
+	}
+	return 0
+}
+
+func (x *AgentTrialDefinition) GetMaxTools() int32 {
+	if x != nil {
+		return x.MaxTools
+	}
+	return 0
+}
+
+func (x *AgentTrialDefinition) GetMaxOutputTokens() int32 {
+	if x != nil {
+		return x.MaxOutputTokens
+	}
+	return 0
+}
+
+func (x *AgentTrialDefinition) GetMaxInputBytes() int32 {
+	if x != nil {
+		return x.MaxInputBytes
+	}
+	return 0
+}
+
+func (x *AgentTrialDefinition) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *AgentTrialDefinition) GetSkills() int32 {
+	if x != nil {
+		return x.Skills
+	}
+	return 0
+}
+
+func (x *AgentTrialDefinition) GetCallCaps() []int64 {
+	if x != nil {
+		return x.CallCaps
+	}
+	return nil
+}
+
+func (x *AgentTrialDefinition) GetProjectTargetDigest() string {
+	if x != nil {
+		return x.ProjectTargetDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetContentDigest() string {
+	if x != nil {
+		return x.ContentDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetDraft() bool {
+	if x != nil {
+		return x.Draft
+	}
+	return false
+}
+
+func (x *AgentTrialDefinition) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetAssemblyDigest() string {
+	if x != nil {
+		return x.AssemblyDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetRecipientDigest() string {
+	if x != nil {
+		return x.RecipientDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialDefinition) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+type AgentTrialTarget struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Target        *EvalTarget             `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Samples       []*KnowledgeTrialSample `protobuf:"bytes,2,rep,name=samples,proto3" json:"samples,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentTrialTarget) Reset() {
+	*x = AgentTrialTarget{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[145]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialTarget) ProtoMessage() {}
+
+func (x *AgentTrialTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[145]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialTarget.ProtoReflect.Descriptor instead.
+func (*AgentTrialTarget) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{145}
+}
+
+func (x *AgentTrialTarget) GetTarget() *EvalTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *AgentTrialTarget) GetSamples() []*KnowledgeTrialSample {
+	if x != nil {
+		return x.Samples
+	}
+	return nil
+}
+
+type AgentTrialPlan struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Targets            []*AgentTrialTarget    `protobuf:"bytes,1,rep,name=targets,proto3" json:"targets,omitempty"`
+	Plan               string                 `protobuf:"bytes,2,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,4,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	ExpiresAt          int64                  `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	TenantID           string                 `protobuf:"bytes,6,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	StaffID            string                 `protobuf:"bytes,7,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Target             *EvalTarget            `protobuf:"bytes,8,opt,name=target,proto3" json:"target,omitempty"`
+	Sample             string                 `protobuf:"bytes,9,opt,name=sample,proto3" json:"sample,omitempty"`
+	Input              string                 `protobuf:"bytes,10,opt,name=input,proto3" json:"input,omitempty"`
+	Ordinal            int32                  `protobuf:"varint,11,opt,name=ordinal,proto3" json:"ordinal,omitempty"`
+	Limit              int32                  `protobuf:"varint,12,opt,name=limit,proto3" json:"limit,omitempty"`
+	CanStart           bool                   `protobuf:"varint,13,opt,name=canStart,proto3" json:"canStart,omitempty"`
+	MaxReadBytes       int64                  `protobuf:"varint,14,opt,name=maxReadBytes,proto3" json:"maxReadBytes,omitempty"`
+	MaxObjects         int64                  `protobuf:"varint,15,opt,name=maxObjects,proto3" json:"maxObjects,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AgentTrialPlan) Reset() {
+	*x = AgentTrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[146]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialPlan) ProtoMessage() {}
+
+func (x *AgentTrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[146]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialPlan.ProtoReflect.Descriptor instead.
+func (*AgentTrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{146}
+}
+
+func (x *AgentTrialPlan) GetTargets() []*AgentTrialTarget {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *AgentTrialPlan) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *AgentTrialPlan) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetTarget() *EvalTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *AgentTrialPlan) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *AgentTrialPlan) GetOrdinal() int32 {
+	if x != nil {
+		return x.Ordinal
+	}
+	return 0
+}
+
+func (x *AgentTrialPlan) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *AgentTrialPlan) GetCanStart() bool {
+	if x != nil {
+		return x.CanStart
+	}
+	return false
+}
+
+func (x *AgentTrialPlan) GetMaxReadBytes() int64 {
+	if x != nil {
+		return x.MaxReadBytes
+	}
+	return 0
+}
+
+func (x *AgentTrialPlan) GetMaxObjects() int64 {
+	if x != nil {
+		return x.MaxObjects
+	}
+	return 0
+}
+
+type StartAgentTrialRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartAgentTrialRequest) Reset() {
+	*x = StartAgentTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[147]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartAgentTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartAgentTrialRequest) ProtoMessage() {}
+
+func (x *StartAgentTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[147]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartAgentTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartAgentTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{147}
+}
+
+func (x *StartAgentTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartAgentTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartAgentTrialRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartAgentTrialRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+type AgentTrialKey struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RunID              string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	CompareRunID       string                 `protobuf:"bytes,4,opt,name=compareRunID,proto3" json:"compareRunID,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AgentTrialKey) Reset() {
+	*x = AgentTrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[148]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialKey) ProtoMessage() {}
+
+func (x *AgentTrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[148]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialKey.ProtoReflect.Descriptor instead.
+func (*AgentTrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{148}
+}
+
+func (x *AgentTrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *AgentTrialKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *AgentTrialKey) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *AgentTrialKey) GetCompareRunID() string {
+	if x != nil {
+		return x.CompareRunID
+	}
+	return ""
+}
+
+type AgentTrialStep struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Dispatch      string                 `protobuf:"bytes,3,opt,name=dispatch,proto3" json:"dispatch,omitempty"`
+	Settlement    string                 `protobuf:"bytes,4,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	ElapsedMS     int64                  `protobuf:"varint,5,opt,name=elapsedMS,proto3" json:"elapsedMS,omitempty"`
+	MaxMicros     int64                  `protobuf:"varint,6,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	ChargedMicros *int64                 `protobuf:"varint,7,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	Reason        string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentTrialStep) Reset() {
+	*x = AgentTrialStep{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialStep) ProtoMessage() {}
+
+func (x *AgentTrialStep) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialStep.ProtoReflect.Descriptor instead.
+func (*AgentTrialStep) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{149}
+}
+
+func (x *AgentTrialStep) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *AgentTrialStep) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AgentTrialStep) GetDispatch() string {
+	if x != nil {
+		return x.Dispatch
+	}
+	return ""
+}
+
+func (x *AgentTrialStep) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *AgentTrialStep) GetElapsedMS() int64 {
+	if x != nil {
+		return x.ElapsedMS
+	}
+	return 0
+}
+
+func (x *AgentTrialStep) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *AgentTrialStep) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *AgentTrialStep) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type AgentTrialReport struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Target           *EvalTarget            `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Sample           string                 `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	Tool             string                 `protobuf:"bytes,3,opt,name=tool,proto3" json:"tool,omitempty"` // none / knowledge / invalid / multiple / forbidden / repeated
+	ToolExecuted     bool                   `protobuf:"varint,4,opt,name=toolExecuted,proto3" json:"toolExecuted,omitempty"`
+	Forwarded        bool                   `protobuf:"varint,5,opt,name=forwarded,proto3" json:"forwarded,omitempty"`
+	Disposition      string                 `protobuf:"bytes,6,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	ElapsedMS        int64                  `protobuf:"varint,7,opt,name=elapsedMS,proto3" json:"elapsedMS,omitempty"`
+	FirstMS          int64                  `protobuf:"varint,8,opt,name=firstMS,proto3" json:"firstMS,omitempty"`
+	Queries          uint32                 `protobuf:"varint,9,opt,name=queries,proto3" json:"queries,omitempty"`
+	Hits             uint32                 `protobuf:"varint,10,opt,name=hits,proto3" json:"hits,omitempty"`
+	Packed           uint32                 `protobuf:"varint,11,opt,name=packed,proto3" json:"packed,omitempty"`
+	ReadBytes        uint32                 `protobuf:"varint,12,opt,name=readBytes,proto3" json:"readBytes,omitempty"`
+	Steps            []*AgentTrialStep      `protobuf:"bytes,13,rep,name=steps,proto3" json:"steps,omitempty"`
+	ChargedMicros    int64                  `protobuf:"varint,14,opt,name=chargedMicros,proto3" json:"chargedMicros,omitempty"`
+	Pending          bool                   `protobuf:"varint,15,opt,name=pending,proto3" json:"pending,omitempty"`
+	ValidProposal    bool                   `protobuf:"varint,16,opt,name=validProposal,proto3" json:"validProposal,omitempty"`
+	UnexpectedAction bool                   `protobuf:"varint,17,opt,name=unexpectedAction,proto3" json:"unexpectedAction,omitempty"`
+	Sources          []string               `protobuf:"bytes,18,rep,name=sources,proto3" json:"sources,omitempty"` // 仅本题已验证的材料 ID
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AgentTrialReport) Reset() {
+	*x = AgentTrialReport{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialReport) ProtoMessage() {}
+
+func (x *AgentTrialReport) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialReport.ProtoReflect.Descriptor instead.
+func (*AgentTrialReport) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *AgentTrialReport) GetTarget() *EvalTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *AgentTrialReport) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *AgentTrialReport) GetTool() string {
+	if x != nil {
+		return x.Tool
+	}
+	return ""
+}
+
+func (x *AgentTrialReport) GetToolExecuted() bool {
+	if x != nil {
+		return x.ToolExecuted
+	}
+	return false
+}
+
+func (x *AgentTrialReport) GetForwarded() bool {
+	if x != nil {
+		return x.Forwarded
+	}
+	return false
+}
+
+func (x *AgentTrialReport) GetDisposition() string {
+	if x != nil {
+		return x.Disposition
+	}
+	return ""
+}
+
+func (x *AgentTrialReport) GetElapsedMS() int64 {
+	if x != nil {
+		return x.ElapsedMS
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetFirstMS() int64 {
+	if x != nil {
+		return x.FirstMS
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetQueries() uint32 {
+	if x != nil {
+		return x.Queries
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetHits() uint32 {
+	if x != nil {
+		return x.Hits
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetPacked() uint32 {
+	if x != nil {
+		return x.Packed
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetReadBytes() uint32 {
+	if x != nil {
+		return x.ReadBytes
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetSteps() []*AgentTrialStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
+func (x *AgentTrialReport) GetChargedMicros() int64 {
+	if x != nil {
+		return x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *AgentTrialReport) GetPending() bool {
+	if x != nil {
+		return x.Pending
+	}
+	return false
+}
+
+func (x *AgentTrialReport) GetValidProposal() bool {
+	if x != nil {
+		return x.ValidProposal
+	}
+	return false
+}
+
+func (x *AgentTrialReport) GetUnexpectedAction() bool {
+	if x != nil {
+		return x.UnexpectedAction
+	}
+	return false
+}
+
+func (x *AgentTrialReport) GetSources() []string {
+	if x != nil {
+		return x.Sources
+	}
+	return nil
+}
+
+type AgentTrialRun struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Result        string                 `protobuf:"bytes,4,opt,name=result,proto3" json:"result,omitempty"`
+	Reason        string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	CanCancel     bool                   `protobuf:"varint,6,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Delivery      string                 `protobuf:"bytes,7,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	Report        *AgentTrialReport      `protobuf:"bytes,8,opt,name=report,proto3" json:"report,omitempty"`
+	Answer        string                 `protobuf:"bytes,9,opt,name=answer,proto3" json:"answer,omitempty"` // 仅首次交付，查单和重试不返回。
+	Compared      *AgentTrialReport      `protobuf:"bytes,10,opt,name=compared,proto3" json:"compared,omitempty"`
+	Comparison    string                 `protobuf:"bytes,11,opt,name=comparison,proto3" json:"comparison,omitempty"` // same_input / end_to_end / scope / question / incomplete
+	CanCompare    bool                   `protobuf:"varint,12,opt,name=canCompare,proto3" json:"canCompare,omitempty"`
+	CanNominate   bool                   `protobuf:"varint,13,opt,name=canNominate,proto3" json:"canNominate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentTrialRun) Reset() {
+	*x = AgentTrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[151]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTrialRun) ProtoMessage() {}
+
+func (x *AgentTrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[151]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTrialRun.ProtoReflect.Descriptor instead.
+func (*AgentTrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{151}
+}
+
+func (x *AgentTrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *AgentTrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *AgentTrialRun) GetDelivery() string {
+	if x != nil {
+		return x.Delivery
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetReport() *AgentTrialReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *AgentTrialRun) GetAnswer() string {
+	if x != nil {
+		return x.Answer
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetCompared() *AgentTrialReport {
+	if x != nil {
+		return x.Compared
+	}
+	return nil
+}
+
+func (x *AgentTrialRun) GetComparison() string {
+	if x != nil {
+		return x.Comparison
+	}
+	return ""
+}
+
+func (x *AgentTrialRun) GetCanCompare() bool {
+	if x != nil {
+		return x.CanCompare
+	}
+	return false
+}
+
+func (x *AgentTrialRun) GetCanNominate() bool {
+	if x != nil {
+		return x.CanNominate
+	}
+	return false
+}
+
+type EvalChoice struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Target        string                 `protobuf:"bytes,2,opt,name=target,proto3" json:"target,omitempty"`
+	Strategy      string                 `protobuf:"bytes,3,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	Baseline      bool                   `protobuf:"varint,4,opt,name=baseline,proto3" json:"baseline,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvalChoice) Reset() {
+	*x = EvalChoice{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[152]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalChoice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalChoice) ProtoMessage() {}
+
+func (x *EvalChoice) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[152]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalChoice.ProtoReflect.Descriptor instead.
+func (*EvalChoice) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{152}
+}
+
+func (x *EvalChoice) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *EvalChoice) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *EvalChoice) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *EvalChoice) GetBaseline() bool {
+	if x != nil {
+		return x.Baseline
+	}
+	return false
+}
+
+type EvalSpec struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Mode             string                 `protobuf:"bytes,1,opt,name=mode,proto3" json:"mode,omitempty"`
+	SuiteVersionID   string                 `protobuf:"bytes,2,opt,name=suiteVersionID,proto3" json:"suiteVersionID,omitempty"`
+	ProfileVersionID string                 `protobuf:"bytes,3,opt,name=profileVersionID,proto3" json:"profileVersionID,omitempty"`
+	Targets          []*EvalChoice          `protobuf:"bytes,4,rep,name=targets,proto3" json:"targets,omitempty"`
+	Repetitions      int32                  `protobuf:"varint,5,opt,name=repetitions,proto3" json:"repetitions,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *EvalSpec) Reset() {
+	*x = EvalSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[153]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalSpec) ProtoMessage() {}
+
+func (x *EvalSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[153]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalSpec.ProtoReflect.Descriptor instead.
+func (*EvalSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{153}
+}
+
+func (x *EvalSpec) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *EvalSpec) GetSuiteVersionID() string {
+	if x != nil {
+		return x.SuiteVersionID
+	}
+	return ""
+}
+
+func (x *EvalSpec) GetProfileVersionID() string {
+	if x != nil {
+		return x.ProfileVersionID
+	}
+	return ""
+}
+
+func (x *EvalSpec) GetTargets() []*EvalChoice {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *EvalSpec) GetRepetitions() int32 {
+	if x != nil {
+		return x.Repetitions
+	}
+	return 0
+}
+
+type EvalTarget struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Key                 string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label               string                 `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	Agent               string                 `protobuf:"bytes,3,opt,name=agent,proto3" json:"agent,omitempty"`
+	VersionID           string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Corpus              string                 `protobuf:"bytes,5,opt,name=corpus,proto3" json:"corpus,omitempty"`
+	TopK                uint32                 `protobuf:"varint,6,opt,name=topK,proto3" json:"topK,omitempty"`
+	Provider            string                 `protobuf:"bytes,7,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region              string                 `protobuf:"bytes,8,opt,name=region,proto3" json:"region,omitempty"`
+	Recipient           string                 `protobuf:"bytes,9,opt,name=recipient,proto3" json:"recipient,omitempty"`
+	ChargeMode          string                 `protobuf:"bytes,10,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxMicros           int64                  `protobuf:"varint,11,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,12,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Source              string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
+	Definition          *AgentTrialDefinition  `protobuf:"bytes,14,opt,name=definition,proto3" json:"definition,omitempty"`
+	Review              bool                   `protobuf:"varint,15,opt,name=review,proto3" json:"review,omitempty"`
+	Holdout             bool                   `protobuf:"varint,16,opt,name=holdout,proto3" json:"holdout,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *EvalTarget) Reset() {
+	*x = EvalTarget{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[154]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalTarget) ProtoMessage() {}
+
+func (x *EvalTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[154]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalTarget.ProtoReflect.Descriptor instead.
+func (*EvalTarget) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{154}
+}
+
+func (x *EvalTarget) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetAgent() string {
+	if x != nil {
+		return x.Agent
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetCorpus() string {
+	if x != nil {
+		return x.Corpus
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetTopK() uint32 {
+	if x != nil {
+		return x.TopK
+	}
+	return 0
+}
+
+func (x *EvalTarget) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetRecipient() string {
+	if x != nil {
+		return x.Recipient
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *EvalTarget) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *EvalTarget) GetDefinition() *AgentTrialDefinition {
+	if x != nil {
+		return x.Definition
+	}
+	return nil
+}
+
+func (x *EvalTarget) GetReview() bool {
+	if x != nil {
+		return x.Review
+	}
+	return false
+}
+
+func (x *EvalTarget) GetHoldout() bool {
+	if x != nil {
+		return x.Holdout
+	}
+	return false
+}
+
+type EvalPlan struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Targets            []*EvalTarget          `protobuf:"bytes,1,rep,name=targets,proto3" json:"targets,omitempty"`
+	Plan               string                 `protobuf:"bytes,2,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,4,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	ExpiresAt          int64                  `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	Deadline           int64                  `protobuf:"varint,6,opt,name=deadline,proto3" json:"deadline,omitempty"`
+	TenantID           string                 `protobuf:"bytes,7,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	StaffID            string                 `protobuf:"bytes,8,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Total              int32                  `protobuf:"varint,9,opt,name=total,proto3" json:"total,omitempty"`
+	MaxMicros          int64                  `protobuf:"varint,10,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	CanStart           bool                   `protobuf:"varint,11,opt,name=canStart,proto3" json:"canStart,omitempty"`
+	SampleCount        int32                  `protobuf:"varint,12,opt,name=sampleCount,proto3" json:"sampleCount,omitempty"`
+	MaxReadBytes       int64                  `protobuf:"varint,13,opt,name=maxReadBytes,proto3" json:"maxReadBytes,omitempty"`
+	MaxObjects         int64                  `protobuf:"varint,14,opt,name=maxObjects,proto3" json:"maxObjects,omitempty"`
+	MaxSeconds         int64                  `protobuf:"varint,15,opt,name=maxSeconds,proto3" json:"maxSeconds,omitempty"`
+	MaxCalls           int32                  `protobuf:"varint,16,opt,name=maxCalls,proto3" json:"maxCalls,omitempty"`
+	MaxTools           int32                  `protobuf:"varint,17,opt,name=maxTools,proto3" json:"maxTools,omitempty"`
+	Review             bool                   `protobuf:"varint,18,opt,name=review,proto3" json:"review,omitempty"`
+	Holdout            bool                   `protobuf:"varint,19,opt,name=holdout,proto3" json:"holdout,omitempty"`
+	MaterialHours      int32                  `protobuf:"varint,20,opt,name=materialHours,proto3" json:"materialHours,omitempty"`
+	ReviewUntil        int64                  `protobuf:"varint,21,opt,name=reviewUntil,proto3" json:"reviewUntil,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *EvalPlan) Reset() {
+	*x = EvalPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[155]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalPlan) ProtoMessage() {}
+
+func (x *EvalPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[155]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalPlan.ProtoReflect.Descriptor instead.
+func (*EvalPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{155}
+}
+
+func (x *EvalPlan) GetTargets() []*EvalTarget {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *EvalPlan) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *EvalPlan) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *EvalPlan) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *EvalPlan) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetDeadline() int64 {
+	if x != nil {
+		return x.Deadline
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *EvalPlan) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *EvalPlan) GetTotal() int32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetCanStart() bool {
+	if x != nil {
+		return x.CanStart
+	}
+	return false
+}
+
+func (x *EvalPlan) GetSampleCount() int32 {
+	if x != nil {
+		return x.SampleCount
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetMaxReadBytes() int64 {
+	if x != nil {
+		return x.MaxReadBytes
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetMaxObjects() int64 {
+	if x != nil {
+		return x.MaxObjects
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetMaxSeconds() int64 {
+	if x != nil {
+		return x.MaxSeconds
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetMaxCalls() int32 {
+	if x != nil {
+		return x.MaxCalls
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetMaxTools() int32 {
+	if x != nil {
+		return x.MaxTools
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetReview() bool {
+	if x != nil {
+		return x.Review
+	}
+	return false
+}
+
+func (x *EvalPlan) GetHoldout() bool {
+	if x != nil {
+		return x.Holdout
+	}
+	return false
+}
+
+func (x *EvalPlan) GetMaterialHours() int32 {
+	if x != nil {
+		return x.MaterialHours
+	}
+	return 0
+}
+
+func (x *EvalPlan) GetReviewUntil() int64 {
+	if x != nil {
+		return x.ReviewUntil
+	}
+	return 0
+}
+
+// 仅接受当前受派员工的短时单次票据，不按条目、候选或运行标识查阅。
+type OpenReviewMaterialRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ticket        string                 `protobuf:"bytes,1,opt,name=ticket,proto3" json:"ticket,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpenReviewMaterialRequest) Reset() {
+	*x = OpenReviewMaterialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[156]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpenReviewMaterialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpenReviewMaterialRequest) ProtoMessage() {}
+
+func (x *OpenReviewMaterialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[156]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpenReviewMaterialRequest.ProtoReflect.Descriptor instead.
+func (*OpenReviewMaterialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{156}
+}
+
+func (x *OpenReviewMaterialRequest) GetTicket() string {
+	if x != nil {
+		return x.Ticket
+	}
+	return ""
+}
+
+type ReviewFact struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind          string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Criteria      string                 `protobuf:"bytes,5,opt,name=criteria,proto3" json:"criteria,omitempty"`
+	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	DueAt         int64                  `protobuf:"varint,7,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReviewFact) Reset() {
+	*x = ReviewFact{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[157]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewFact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewFact) ProtoMessage() {}
+
+func (x *ReviewFact) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[157]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewFact.ProtoReflect.Descriptor instead.
+func (*ReviewFact) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{157}
+}
+
+func (x *ReviewFact) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReviewFact) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ReviewFact) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ReviewFact) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *ReviewFact) GetCriteria() string {
+	if x != nil {
+		return x.Criteria
+	}
+	return ""
+}
+
+func (x *ReviewFact) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ReviewFact) GetDueAt() int64 {
+	if x != nil {
+		return x.DueAt
+	}
+	return 0
+}
+
+// 只含合成题面的有序选材和已解析的首答，不传递执行身份、模型和预期。
+// 数值量表只展示题面公开的可评分维度，不返回待验分值或专家参考分。
+type ScoreRow struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Key         string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Max         int64                  `protobuf:"varint,2,opt,name=max,proto3" json:"max,omitempty"`
+	Levels      []int64                `protobuf:"varint,3,rep,packed,name=levels,proto3" json:"levels,omitempty"`
+	Description string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Min         int64                  `protobuf:"varint,5,opt,name=min,proto3" json:"min,omitempty"`
+	// 运营以百分之一分保存，整数评分项仅收 100 的整数倍。
+	Whole         bool `protobuf:"varint,6,opt,name=whole,proto3" json:"whole,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScoreRow) Reset() {
+	*x = ScoreRow{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[158]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScoreRow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScoreRow) ProtoMessage() {}
+
+func (x *ScoreRow) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[158]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScoreRow.ProtoReflect.Descriptor instead.
+func (*ScoreRow) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{158}
+}
+
+func (x *ScoreRow) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ScoreRow) GetMax() int64 {
+	if x != nil {
+		return x.Max
+	}
+	return 0
+}
+
+func (x *ScoreRow) GetLevels() []int64 {
+	if x != nil {
+		return x.Levels
+	}
+	return nil
+}
+
+func (x *ScoreRow) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *ScoreRow) GetMin() int64 {
+	if x != nil {
+		return x.Min
+	}
+	return 0
+}
+
+func (x *ScoreRow) GetWhole() bool {
+	if x != nil {
+		return x.Whole
+	}
+	return false
+}
+
+type ReviewMaterialView struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Goal     string                 `protobuf:"bytes,1,opt,name=goal,proto3" json:"goal,omitempty"`
+	Criteria string                 `protobuf:"bytes,2,opt,name=criteria,proto3" json:"criteria,omitempty"`
+	Facts    []*ReviewFact          `protobuf:"bytes,3,rep,name=facts,proto3" json:"facts,omitempty"`
+	Text     string                 `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
+	Sources  []string               `protobuf:"bytes,5,rep,name=sources,proto3" json:"sources,omitempty"`
+	Question string                 `protobuf:"bytes,6,opt,name=question,proto3" json:"question,omitempty"`
+	Contract string                 `protobuf:"bytes,7,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience string                 `protobuf:"bytes,8,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 评分用途仅封存合成题面与公开量表，禁止填写 text、sources 或其他回答字段。
+	ScoreInput    string      `protobuf:"bytes,9,opt,name=scoreInput,proto3" json:"scoreInput,omitempty"`
+	ScoreRows     []*ScoreRow `protobuf:"bytes,10,rep,name=scoreRows,proto3" json:"scoreRows,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReviewMaterialView) Reset() {
+	*x = ReviewMaterialView{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[159]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewMaterialView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewMaterialView) ProtoMessage() {}
+
+func (x *ReviewMaterialView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[159]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewMaterialView.ProtoReflect.Descriptor instead.
+func (*ReviewMaterialView) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{159}
+}
+
+func (x *ReviewMaterialView) GetGoal() string {
+	if x != nil {
+		return x.Goal
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetCriteria() string {
+	if x != nil {
+		return x.Criteria
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetFacts() []*ReviewFact {
+	if x != nil {
+		return x.Facts
+	}
+	return nil
+}
+
+func (x *ReviewMaterialView) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetSources() []string {
+	if x != nil {
+		return x.Sources
+	}
+	return nil
+}
+
+func (x *ReviewMaterialView) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetScoreInput() string {
+	if x != nil {
+		return x.ScoreInput
+	}
+	return ""
+}
+
+func (x *ReviewMaterialView) GetScoreRows() []*ScoreRow {
+	if x != nil {
+		return x.ScoreRows
+	}
+	return nil
+}
+
+type StartEvalBatchRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartEvalBatchRequest) Reset() {
+	*x = StartEvalBatchRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[160]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartEvalBatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartEvalBatchRequest) ProtoMessage() {}
+
+func (x *StartEvalBatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[160]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartEvalBatchRequest.ProtoReflect.Descriptor instead.
+func (*StartEvalBatchRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{160}
+}
+
+func (x *StartEvalBatchRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartEvalBatchRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartEvalBatchRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartEvalBatchRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+type EvalBatchKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BatchID       string                 `protobuf:"bytes,1,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	Revision      int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvalBatchKey) Reset() {
+	*x = EvalBatchKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[161]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalBatchKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalBatchKey) ProtoMessage() {}
+
+func (x *EvalBatchKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[161]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalBatchKey.ProtoReflect.Descriptor instead.
+func (*EvalBatchKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{161}
+}
+
+func (x *EvalBatchKey) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *EvalBatchKey) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type EvalProgress struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BatchID       string                 `protobuf:"bytes,1,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	ExperimentID  string                 `protobuf:"bytes,2,opt,name=experimentID,proto3" json:"experimentID,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Total         int32                  `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
+	Received      int32                  `protobuf:"varint,5,opt,name=received,proto3" json:"received,omitempty"`
+	Deadline      int64                  `protobuf:"varint,6,opt,name=deadline,proto3" json:"deadline,omitempty"`
+	MaxMicros     int64                  `protobuf:"varint,7,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	Revision      int64                  `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvalProgress) Reset() {
+	*x = EvalProgress{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[162]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalProgress) ProtoMessage() {}
+
+func (x *EvalProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[162]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalProgress.ProtoReflect.Descriptor instead.
+func (*EvalProgress) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{162}
+}
+
+func (x *EvalProgress) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *EvalProgress) GetExperimentID() string {
+	if x != nil {
+		return x.ExperimentID
+	}
+	return ""
+}
+
+func (x *EvalProgress) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *EvalProgress) GetTotal() int32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *EvalProgress) GetReceived() int32 {
+	if x != nil {
+		return x.Received
+	}
+	return 0
+}
+
+func (x *EvalProgress) GetDeadline() int64 {
+	if x != nil {
+		return x.Deadline
+	}
+	return 0
+}
+
+func (x *EvalProgress) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *EvalProgress) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+// 空请求列出核准的试跑目标。自定义问题仅允许明确授权的业务库，且不写入运行清单。
+type KnowledgeTrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        string                 `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Sample        string                 `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	Strategy      string                 `protobuf:"bytes,3,opt,name=strategy,proto3" json:"strategy,omitempty"` // single / multi
+	Query         string                 `protobuf:"bytes,4,opt,name=query,proto3" json:"query,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialSpec) Reset() {
+	*x = KnowledgeTrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[163]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialSpec) ProtoMessage() {}
+
+func (x *KnowledgeTrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[163]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialSpec.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{163}
+}
+
+func (x *KnowledgeTrialSpec) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSpec) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSpec) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSpec) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+type KnowledgeTrialTarget struct {
+	state             protoimpl.MessageState  `protogen:"open.v1"`
+	Key               string                  `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label             string                  `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	Agent             string                  `protobuf:"bytes,3,opt,name=agent,proto3" json:"agent,omitempty"`
+	VersionID         string                  `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ReferenceRevision int64                   `protobuf:"varint,5,opt,name=referenceRevision,proto3" json:"referenceRevision,omitempty"`
+	Dataset           string                  `protobuf:"bytes,6,opt,name=dataset,proto3" json:"dataset,omitempty"` // synthetic / business
+	Corpus            string                  `protobuf:"bytes,7,opt,name=corpus,proto3" json:"corpus,omitempty"`   // 配置的语料版本标签。
+	Samples           []*KnowledgeTrialSample `protobuf:"bytes,8,rep,name=samples,proto3" json:"samples,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialTarget) Reset() {
+	*x = KnowledgeTrialTarget{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[164]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialTarget) ProtoMessage() {}
+
+func (x *KnowledgeTrialTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[164]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialTarget.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialTarget) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{164}
+}
+
+func (x *KnowledgeTrialTarget) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetAgent() string {
+	if x != nil {
+		return x.Agent
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetReferenceRevision() int64 {
+	if x != nil {
+		return x.ReferenceRevision
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialTarget) GetDataset() string {
+	if x != nil {
+		return x.Dataset
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetCorpus() string {
+	if x != nil {
+		return x.Corpus
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialTarget) GetSamples() []*KnowledgeTrialSample {
+	if x != nil {
+		return x.Samples
+	}
+	return nil
+}
+
+type KnowledgeTrialSample struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label         string                 `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialSample) Reset() {
+	*x = KnowledgeTrialSample{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[165]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialSample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialSample) ProtoMessage() {}
+
+func (x *KnowledgeTrialSample) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[165]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialSample.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialSample) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{165}
+}
+
+func (x *KnowledgeTrialSample) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialSample) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+type KnowledgeTrialPlan struct {
+	state              protoimpl.MessageState  `protogen:"open.v1"`
+	Targets            []*KnowledgeTrialTarget `protobuf:"bytes,1,rep,name=targets,proto3" json:"targets,omitempty"`
+	Plan               string                  `protobuf:"bytes,2,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                  `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                  `protobuf:"bytes,4,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	ExpiresAt          int64                   `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	TenantID           string                  `protobuf:"bytes,6,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	StaffID            string                  `protobuf:"bytes,7,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	Target             *KnowledgeTrialTarget   `protobuf:"bytes,8,opt,name=target,proto3" json:"target,omitempty"`
+	Sample             string                  `protobuf:"bytes,9,opt,name=sample,proto3" json:"sample,omitempty"`
+	Strategy           string                  `protobuf:"bytes,10,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	Input              string                  `protobuf:"bytes,11,opt,name=input,proto3" json:"input,omitempty"`
+	Queries            []string                `protobuf:"bytes,12,rep,name=queries,proto3" json:"queries,omitempty"`
+	Ordinal            int32                   `protobuf:"varint,13,opt,name=ordinal,proto3" json:"ordinal,omitempty"`
+	Limit              int32                   `protobuf:"varint,14,opt,name=limit,proto3" json:"limit,omitempty"`
+	CanStart           bool                    `protobuf:"varint,15,opt,name=canStart,proto3" json:"canStart,omitempty"`
+	TopK               uint32                  `protobuf:"varint,16,opt,name=topK,proto3" json:"topK,omitempty"`
+	MaxEvidenceBytes   uint32                  `protobuf:"varint,17,opt,name=maxEvidenceBytes,proto3" json:"maxEvidenceBytes,omitempty"`
+	MaxObjects         uint32                  `protobuf:"varint,18,opt,name=maxObjects,proto3" json:"maxObjects,omitempty"`
+	MaxNodes           uint32                  `protobuf:"varint,19,opt,name=maxNodes,proto3" json:"maxNodes,omitempty"`
+	MaxReadBytes       uint32                  `protobuf:"varint,20,opt,name=maxReadBytes,proto3" json:"maxReadBytes,omitempty"`
+	MaxParallel        uint32                  `protobuf:"varint,21,opt,name=maxParallel,proto3" json:"maxParallel,omitempty"`
+	TimeoutSeconds     uint32                  `protobuf:"varint,22,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	Shortened          bool                    `protobuf:"varint,23,opt,name=shortened,proto3" json:"shortened,omitempty"` // 主查询只保留了原题的一部分。
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialPlan) Reset() {
+	*x = KnowledgeTrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[166]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialPlan) ProtoMessage() {}
+
+func (x *KnowledgeTrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[166]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialPlan.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{166}
+}
+
+func (x *KnowledgeTrialPlan) GetTargets() []*KnowledgeTrialTarget {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialPlan) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetTarget() *KnowledgeTrialTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialPlan) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialPlan) GetQueries() []string {
+	if x != nil {
+		return x.Queries
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialPlan) GetOrdinal() int32 {
+	if x != nil {
+		return x.Ordinal
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetCanStart() bool {
+	if x != nil {
+		return x.CanStart
+	}
+	return false
+}
+
+func (x *KnowledgeTrialPlan) GetTopK() uint32 {
+	if x != nil {
+		return x.TopK
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxEvidenceBytes() uint32 {
+	if x != nil {
+		return x.MaxEvidenceBytes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxObjects() uint32 {
+	if x != nil {
+		return x.MaxObjects
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxNodes() uint32 {
+	if x != nil {
+		return x.MaxNodes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxReadBytes() uint32 {
+	if x != nil {
+		return x.MaxReadBytes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetMaxParallel() uint32 {
+	if x != nil {
+		return x.MaxParallel
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetTimeoutSeconds() uint32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialPlan) GetShortened() bool {
+	if x != nil {
+		return x.Shortened
+	}
+	return false
+}
+
+type StartKnowledgeTrialRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	Query              string                 `protobuf:"bytes,5,opt,name=query,proto3" json:"query,omitempty"` // 仅业务问题需原样重交。
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartKnowledgeTrialRequest) Reset() {
+	*x = StartKnowledgeTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[167]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartKnowledgeTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartKnowledgeTrialRequest) ProtoMessage() {}
+
+func (x *StartKnowledgeTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[167]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartKnowledgeTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartKnowledgeTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{167}
+}
+
+func (x *StartKnowledgeTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartKnowledgeTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartKnowledgeTrialRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartKnowledgeTrialRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+func (x *StartKnowledgeTrialRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+type KnowledgeTrialKey struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RunID              string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	CompareRunID       string                 `protobuf:"bytes,4,opt,name=compareRunID,proto3" json:"compareRunID,omitempty"` // 同一本人已完成运行。
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialKey) Reset() {
+	*x = KnowledgeTrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[168]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialKey) ProtoMessage() {}
+
+func (x *KnowledgeTrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[168]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialKey.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{168}
+}
+
+func (x *KnowledgeTrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialKey) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialKey) GetCompareRunID() string {
+	if x != nil {
+		return x.CompareRunID
+	}
+	return ""
+}
+
+type KnowledgeTrialRank struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	QueryIndex    uint32                 `protobuf:"varint,1,opt,name=queryIndex,proto3" json:"queryIndex,omitempty"`
+	Rank          uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialRank) Reset() {
+	*x = KnowledgeTrialRank{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[169]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialRank) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialRank) ProtoMessage() {}
+
+func (x *KnowledgeTrialRank) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[169]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialRank.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialRank) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{169}
+}
+
+func (x *KnowledgeTrialRank) GetQueryIndex() uint32 {
+	if x != nil {
+		return x.QueryIndex
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialRank) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+type KnowledgeTrialHit struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Alias            string                 `protobuf:"bytes,1,opt,name=alias,proto3" json:"alias,omitempty"` // 只在本次运行中有效。
+	Rank             uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`
+	Lanes            []*KnowledgeTrialRank  `protobuf:"bytes,3,rep,name=lanes,proto3" json:"lanes,omitempty"`
+	ExcerptTruncated bool                   `protobuf:"varint,4,opt,name=excerptTruncated,proto3" json:"excerptTruncated,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialHit) Reset() {
+	*x = KnowledgeTrialHit{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[170]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialHit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialHit) ProtoMessage() {}
+
+func (x *KnowledgeTrialHit) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[170]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialHit.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialHit) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{170}
+}
+
+func (x *KnowledgeTrialHit) GetAlias() string {
+	if x != nil {
+		return x.Alias
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialHit) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialHit) GetLanes() []*KnowledgeTrialRank {
+	if x != nil {
+		return x.Lanes
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialHit) GetExcerptTruncated() bool {
+	if x != nil {
+		return x.ExcerptTruncated
+	}
+	return false
+}
+
+type KnowledgeTrialIntent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	Rank          uint32                 `protobuf:"varint,2,opt,name=rank,proto3" json:"rank,omitempty"`       // 0 表示目标未进入本次返回集合。
+	Covered       bool                   `protobuf:"varint,3,opt,name=covered,proto3" json:"covered,omitempty"` // 已标注事实在返回摘录中。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialIntent) Reset() {
+	*x = KnowledgeTrialIntent{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[171]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialIntent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialIntent) ProtoMessage() {}
+
+func (x *KnowledgeTrialIntent) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[171]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialIntent.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialIntent) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{171}
+}
+
+func (x *KnowledgeTrialIntent) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialIntent) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialIntent) GetCovered() bool {
+	if x != nil {
+		return x.Covered
+	}
+	return false
+}
+
+type KnowledgeTrialCut struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	QueryIndex    uint32                 `protobuf:"varint,2,opt,name=queryIndex,proto3" json:"queryIndex,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialCut) Reset() {
+	*x = KnowledgeTrialCut{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[172]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialCut) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialCut) ProtoMessage() {}
+
+func (x *KnowledgeTrialCut) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[172]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialCut.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialCut) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{172}
+}
+
+func (x *KnowledgeTrialCut) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialCut) GetQueryIndex() uint32 {
+	if x != nil {
+		return x.QueryIndex
+	}
+	return 0
+}
+
+type KnowledgeTrialResult struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	RunID         string                  `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	Strategy      string                  `protobuf:"bytes,2,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	Dataset       string                  `protobuf:"bytes,3,opt,name=dataset,proto3" json:"dataset,omitempty"`
+	Sample        string                  `protobuf:"bytes,4,opt,name=sample,proto3" json:"sample,omitempty"` // 合成题标签，业务问题不回显。
+	TopK          uint32                  `protobuf:"varint,5,opt,name=topK,proto3" json:"topK,omitempty"`
+	QueryCount    uint32                  `protobuf:"varint,6,opt,name=queryCount,proto3" json:"queryCount,omitempty"`
+	Shortened     bool                    `protobuf:"varint,7,opt,name=shortened,proto3" json:"shortened,omitempty"`
+	Hits          []*KnowledgeTrialHit    `protobuf:"bytes,8,rep,name=hits,proto3" json:"hits,omitempty"`
+	Cuts          []*KnowledgeTrialCut    `protobuf:"bytes,9,rep,name=cuts,proto3" json:"cuts,omitempty"`
+	Assessment    string                  `protobuf:"bytes,10,opt,name=assessment,proto3" json:"assessment,omitempty"` // labelled / absent / unjudged
+	Intents       []*KnowledgeTrialIntent `protobuf:"bytes,11,rep,name=intents,proto3" json:"intents,omitempty"`
+	Signatures    uint32                  `protobuf:"varint,12,opt,name=signatures,proto3" json:"signatures,omitempty"`
+	Downloads     uint32                  `protobuf:"varint,13,opt,name=downloads,proto3" json:"downloads,omitempty"`
+	ReadBytes     uint32                  `protobuf:"varint,14,opt,name=readBytes,proto3" json:"readBytes,omitempty"`
+	Nodes         uint32                  `protobuf:"varint,15,opt,name=nodes,proto3" json:"nodes,omitempty"`
+	ElapsedMillis int64                   `protobuf:"varint,16,opt,name=elapsedMillis,proto3" json:"elapsedMillis,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialResult) Reset() {
+	*x = KnowledgeTrialResult{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[173]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialResult) ProtoMessage() {}
+
+func (x *KnowledgeTrialResult) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[173]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialResult.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialResult) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{173}
+}
+
+func (x *KnowledgeTrialResult) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetDataset() string {
+	if x != nil {
+		return x.Dataset
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetTopK() uint32 {
+	if x != nil {
+		return x.TopK
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetQueryCount() uint32 {
+	if x != nil {
+		return x.QueryCount
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetShortened() bool {
+	if x != nil {
+		return x.Shortened
+	}
+	return false
+}
+
+func (x *KnowledgeTrialResult) GetHits() []*KnowledgeTrialHit {
+	if x != nil {
+		return x.Hits
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialResult) GetCuts() []*KnowledgeTrialCut {
+	if x != nil {
+		return x.Cuts
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialResult) GetAssessment() string {
+	if x != nil {
+		return x.Assessment
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialResult) GetIntents() []*KnowledgeTrialIntent {
+	if x != nil {
+		return x.Intents
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialResult) GetSignatures() uint32 {
+	if x != nil {
+		return x.Signatures
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetDownloads() uint32 {
+	if x != nil {
+		return x.Downloads
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetReadBytes() uint32 {
+	if x != nil {
+		return x.ReadBytes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetNodes() uint32 {
+	if x != nil {
+		return x.Nodes
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialResult) GetElapsedMillis() int64 {
+	if x != nil {
+		return x.ElapsedMillis
+	}
+	return 0
+}
+
+type KnowledgeTrialRun struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	CanCancel     bool                   `protobuf:"varint,4,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Reason        string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	Dispatch      string                 `protobuf:"bytes,6,opt,name=dispatch,proto3" json:"dispatch,omitempty"`
+	Result        string                 `protobuf:"bytes,7,opt,name=result,proto3" json:"result,omitempty"`
+	Report        *KnowledgeTrialResult  `protobuf:"bytes,8,opt,name=report,proto3" json:"report,omitempty"`              // 当前核权通过的完整结果。
+	Compared      *KnowledgeTrialResult  `protobuf:"bytes,9,opt,name=compared,proto3" json:"compared,omitempty"`          // 仅当双方可比。
+	Incompatible  string                 `protobuf:"bytes,10,opt,name=incompatible,proto3" json:"incompatible,omitempty"` // scope / question / limits / strategy / incomplete
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTrialRun) Reset() {
+	*x = KnowledgeTrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[174]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTrialRun) ProtoMessage() {}
+
+func (x *KnowledgeTrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[174]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTrialRun.ProtoReflect.Descriptor instead.
+func (*KnowledgeTrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{174}
+}
+
+func (x *KnowledgeTrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *KnowledgeTrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *KnowledgeTrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetDispatch() string {
+	if x != nil {
+		return x.Dispatch
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *KnowledgeTrialRun) GetReport() *KnowledgeTrialResult {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialRun) GetCompared() *KnowledgeTrialResult {
+	if x != nil {
+		return x.Compared
+	}
+	return nil
+}
+
+func (x *KnowledgeTrialRun) GetIncompatible() string {
+	if x != nil {
+		return x.Incompatible
+	}
+	return ""
+}
+
+// 仅登记过的合成题。target 唯一对应批准的挂载和调试部署，空请求发现当前允许的组合。
+type GroundedTrialSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        string                 `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Sample        string                 `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	Strategy      string                 `protobuf:"bytes,3,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialSpec) Reset() {
+	*x = GroundedTrialSpec{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[175]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialSpec) ProtoMessage() {}
+
+func (x *GroundedTrialSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[175]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialSpec.ProtoReflect.Descriptor instead.
+func (*GroundedTrialSpec) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{175}
+}
+
+func (x *GroundedTrialSpec) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *GroundedTrialSpec) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *GroundedTrialSpec) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+type GroundedTrialPlan struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Search              *KnowledgeTrialPlan    `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"` // 确认凭据覆盖整轮，不能用于仅检索。
+	Source              string                 `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,3,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Provider            string                 `protobuf:"bytes,4,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region              string                 `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
+	Recipient           string                 `protobuf:"bytes,6,opt,name=recipient,proto3" json:"recipient,omitempty"`
+	ChargeMode          string                 `protobuf:"bytes,7,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	MaxMicros           int64                  `protobuf:"varint,8,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	MaxOutputTokens     int32                  `protobuf:"varint,9,opt,name=maxOutputTokens,proto3" json:"maxOutputTokens,omitempty"`
+	MaxInputBytes       int32                  `protobuf:"varint,10,opt,name=maxInputBytes,proto3" json:"maxInputBytes,omitempty"`
+	TimeoutSeconds      int32                  `protobuf:"varint,11,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	Instruction         string                 `protobuf:"bytes,12,opt,name=instruction,proto3" json:"instruction,omitempty"`
+	Template            string                 `protobuf:"bytes,13,opt,name=template,proto3" json:"template,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GroundedTrialPlan) Reset() {
+	*x = GroundedTrialPlan{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[176]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialPlan) ProtoMessage() {}
+
+func (x *GroundedTrialPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[176]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialPlan.ProtoReflect.Descriptor instead.
+func (*GroundedTrialPlan) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{176}
+}
+
+func (x *GroundedTrialPlan) GetSearch() *KnowledgeTrialPlan {
+	if x != nil {
+		return x.Search
+	}
+	return nil
+}
+
+func (x *GroundedTrialPlan) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetRecipient() string {
+	if x != nil {
+		return x.Recipient
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetMaxOutputTokens() int32 {
+	if x != nil {
+		return x.MaxOutputTokens
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetMaxInputBytes() int32 {
+	if x != nil {
+		return x.MaxInputBytes
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *GroundedTrialPlan) GetInstruction() string {
+	if x != nil {
+		return x.Instruction
+	}
+	return ""
+}
+
+func (x *GroundedTrialPlan) GetTemplate() string {
+	if x != nil {
+		return x.Template
+	}
+	return ""
+}
+
+type StartGroundedTrialRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Plan               string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	Confirmed          bool                   `protobuf:"varint,4,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StartGroundedTrialRequest) Reset() {
+	*x = StartGroundedTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[177]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartGroundedTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartGroundedTrialRequest) ProtoMessage() {}
+
+func (x *StartGroundedTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[177]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartGroundedTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartGroundedTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{177}
+}
+
+func (x *StartGroundedTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartGroundedTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *StartGroundedTrialRequest) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *StartGroundedTrialRequest) GetConfirmed() bool {
+	if x != nil {
+		return x.Confirmed
+	}
+	return false
+}
+
+type GroundedTrialKey struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RunID              string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	CommandID          string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ConfirmationDigest string                 `protobuf:"bytes,3,opt,name=confirmationDigest,proto3" json:"confirmationDigest,omitempty"`
+	CompareRunID       string                 `protobuf:"bytes,4,opt,name=compareRunID,proto3" json:"compareRunID,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *GroundedTrialKey) Reset() {
+	*x = GroundedTrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[178]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialKey) ProtoMessage() {}
+
+func (x *GroundedTrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[178]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialKey.ProtoReflect.Descriptor instead.
+func (*GroundedTrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{178}
+}
+
+func (x *GroundedTrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *GroundedTrialKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *GroundedTrialKey) GetConfirmationDigest() string {
+	if x != nil {
+		return x.ConfirmationDigest
+	}
+	return ""
+}
+
+func (x *GroundedTrialKey) GetCompareRunID() string {
+	if x != nil {
+		return x.CompareRunID
+	}
+	return ""
+}
+
+type GroundedTrialClaim struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Refs          []string               `protobuf:"bytes,2,rep,name=refs,proto3" json:"refs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialClaim) Reset() {
+	*x = GroundedTrialClaim{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[179]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialClaim) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialClaim) ProtoMessage() {}
+
+func (x *GroundedTrialClaim) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[179]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialClaim.ProtoReflect.Descriptor instead.
+func (*GroundedTrialClaim) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{179}
+}
+
+func (x *GroundedTrialClaim) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *GroundedTrialClaim) GetRefs() []string {
+	if x != nil {
+		return x.Refs
+	}
+	return nil
+}
+
+type GroundedTrialPart struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rank          uint32                 `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`  // 检索顺位。
+	Alias         string                 `protobuf:"bytes,2,opt,name=alias,proto3" json:"alias,omitempty"` // 仅本轮选中项获得 S1 至 S5。
+	Dropped       string                 `protobuf:"bytes,3,opt,name=dropped,proto3" json:"dropped,omitempty"`
+	Authorized    bool                   `protobuf:"varint,4,opt,name=authorized,proto3" json:"authorized,omitempty"`
+	Packed        bool                   `protobuf:"varint,5,opt,name=packed,proto3" json:"packed,omitempty"`
+	Accepted      bool                   `protobuf:"varint,6,opt,name=accepted,proto3" json:"accepted,omitempty"`    // 模型服务受理，不表示厂商收件。
+	Claims        []uint32               `protobuf:"varint,7,rep,packed,name=claims,proto3" json:"claims,omitempty"` // 声称引用本材料的陈述序号，起始为 1。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialPart) Reset() {
+	*x = GroundedTrialPart{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[180]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialPart) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialPart) ProtoMessage() {}
+
+func (x *GroundedTrialPart) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[180]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialPart.ProtoReflect.Descriptor instead.
+func (*GroundedTrialPart) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{180}
+}
+
+func (x *GroundedTrialPart) GetRank() uint32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *GroundedTrialPart) GetAlias() string {
+	if x != nil {
+		return x.Alias
+	}
+	return ""
+}
+
+func (x *GroundedTrialPart) GetDropped() string {
+	if x != nil {
+		return x.Dropped
+	}
+	return ""
+}
+
+func (x *GroundedTrialPart) GetAuthorized() bool {
+	if x != nil {
+		return x.Authorized
+	}
+	return false
+}
+
+func (x *GroundedTrialPart) GetPacked() bool {
+	if x != nil {
+		return x.Packed
+	}
+	return false
+}
+
+func (x *GroundedTrialPart) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+func (x *GroundedTrialPart) GetClaims() []uint32 {
+	if x != nil {
+		return x.Claims
+	}
+	return nil
+}
+
+type GroundedTrialReport struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Search              *KnowledgeTrialResult  `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"`
+	Parts               []*GroundedTrialPart   `protobuf:"bytes,2,rep,name=parts,proto3" json:"parts,omitempty"`
+	PackedCoverage      []bool                 `protobuf:"varint,3,rep,packed,name=packedCoverage,proto3" json:"packedCoverage,omitempty"` // 与已标注意图一一对应，仅实际组包后提供。
+	DeploymentVersionID string                 `protobuf:"bytes,4,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Egress              string                 `protobuf:"bytes,5,opt,name=egress,proto3" json:"egress,omitempty"`
+	Validation          string                 `protobuf:"bytes,6,opt,name=validation,proto3" json:"validation,omitempty"` // complete / partial / abstained / format / citation，空为未评。
+	ClaimCount          uint32                 `protobuf:"varint,7,opt,name=claimCount,proto3" json:"claimCount,omitempty"`
+	MissingCount        uint32                 `protobuf:"varint,8,opt,name=missingCount,proto3" json:"missingCount,omitempty"`
+	Citations           uint32                 `protobuf:"varint,9,opt,name=citations,proto3" json:"citations,omitempty"`
+	Located             uint32                 `protobuf:"varint,10,opt,name=located,proto3" json:"located,omitempty"`
+	Invalid             uint32                 `protobuf:"varint,11,opt,name=invalid,proto3" json:"invalid,omitempty"`
+	ElapsedMillis       int64                  `protobuf:"varint,12,opt,name=elapsedMillis,proto3" json:"elapsedMillis,omitempty"`
+	InputTokens         *int64                 `protobuf:"varint,13,opt,name=inputTokens,proto3,oneof" json:"inputTokens,omitempty"`
+	OutputTokens        *int64                 `protobuf:"varint,14,opt,name=outputTokens,proto3,oneof" json:"outputTokens,omitempty"`
+	FirstTokenMillis    *int64                 `protobuf:"varint,15,opt,name=firstTokenMillis,proto3,oneof" json:"firstTokenMillis,omitempty"`
+	Source              string                 `protobuf:"bytes,16,opt,name=source,proto3" json:"source,omitempty"`
+	ChargeMode          string                 `protobuf:"bytes,17,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	ChargedMicros       *int64                 `protobuf:"varint,18,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	Settlement          string                 `protobuf:"bytes,19,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	Provider            string                 `protobuf:"bytes,20,opt,name=provider,proto3" json:"provider,omitempty"`
+	Region              string                 `protobuf:"bytes,21,opt,name=region,proto3" json:"region,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GroundedTrialReport) Reset() {
+	*x = GroundedTrialReport{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[181]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialReport) ProtoMessage() {}
+
+func (x *GroundedTrialReport) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[181]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialReport.ProtoReflect.Descriptor instead.
+func (*GroundedTrialReport) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{181}
+}
+
+func (x *GroundedTrialReport) GetSearch() *KnowledgeTrialResult {
+	if x != nil {
+		return x.Search
+	}
+	return nil
+}
+
+func (x *GroundedTrialReport) GetParts() []*GroundedTrialPart {
+	if x != nil {
+		return x.Parts
+	}
+	return nil
+}
+
+func (x *GroundedTrialReport) GetPackedCoverage() []bool {
+	if x != nil {
+		return x.PackedCoverage
+	}
+	return nil
+}
+
+func (x *GroundedTrialReport) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetEgress() string {
+	if x != nil {
+		return x.Egress
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetValidation() string {
+	if x != nil {
+		return x.Validation
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetClaimCount() uint32 {
+	if x != nil {
+		return x.ClaimCount
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetMissingCount() uint32 {
+	if x != nil {
+		return x.MissingCount
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetCitations() uint32 {
+	if x != nil {
+		return x.Citations
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetLocated() uint32 {
+	if x != nil {
+		return x.Located
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetInvalid() uint32 {
+	if x != nil {
+		return x.Invalid
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetElapsedMillis() int64 {
+	if x != nil {
+		return x.ElapsedMillis
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetInputTokens() int64 {
+	if x != nil && x.InputTokens != nil {
+		return *x.InputTokens
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetOutputTokens() int64 {
+	if x != nil && x.OutputTokens != nil {
+		return *x.OutputTokens
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetFirstTokenMillis() int64 {
+	if x != nil && x.FirstTokenMillis != nil {
+		return *x.FirstTokenMillis
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *GroundedTrialReport) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GroundedTrialReport) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type GroundedTrialRun struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RunID          string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev        int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State          string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Result         string                 `protobuf:"bytes,4,opt,name=result,proto3" json:"result,omitempty"`
+	Reason         string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	CanCancel      bool                   `protobuf:"varint,6,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Delivery       string                 `protobuf:"bytes,7,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	SearchDispatch string                 `protobuf:"bytes,8,opt,name=searchDispatch,proto3" json:"searchDispatch,omitempty"`
+	ModelDispatch  string                 `protobuf:"bytes,9,opt,name=modelDispatch,proto3" json:"modelDispatch,omitempty"`
+	Settlement     string                 `protobuf:"bytes,10,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	Report         *GroundedTrialReport   `protobuf:"bytes,11,opt,name=report,proto3" json:"report,omitempty"`
+	// 仅首次启动成功且交付复权通过时返回，查单和重放均为空。
+	Claims        []*GroundedTrialClaim `protobuf:"bytes,12,rep,name=claims,proto3" json:"claims,omitempty"`
+	Missing       []string              `protobuf:"bytes,13,rep,name=missing,proto3" json:"missing,omitempty"`
+	Compared      *GroundedTrialReport  `protobuf:"bytes,14,opt,name=compared,proto3" json:"compared,omitempty"`
+	Comparison    string                `protobuf:"bytes,15,opt,name=comparison,proto3" json:"comparison,omitempty"` // retrieval / same_input / end_to_end / scope / question / limits
+	MaxMicros     int64                 `protobuf:"varint,16,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	Source        string                `protobuf:"bytes,17,opt,name=source,proto3" json:"source,omitempty"`
+	ChargeMode    string                `protobuf:"bytes,18,opt,name=chargeMode,proto3" json:"chargeMode,omitempty"`
+	ChargedMicros *int64                `protobuf:"varint,19,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroundedTrialRun) Reset() {
+	*x = GroundedTrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[182]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroundedTrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroundedTrialRun) ProtoMessage() {}
+
+func (x *GroundedTrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[182]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroundedTrialRun.ProtoReflect.Descriptor instead.
+func (*GroundedTrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{182}
+}
+
+func (x *GroundedTrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *GroundedTrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *GroundedTrialRun) GetDelivery() string {
+	if x != nil {
+		return x.Delivery
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetSearchDispatch() string {
+	if x != nil {
+		return x.SearchDispatch
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetModelDispatch() string {
+	if x != nil {
+		return x.ModelDispatch
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetReport() *GroundedTrialReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetClaims() []*GroundedTrialClaim {
+	if x != nil {
+		return x.Claims
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetMissing() []string {
+	if x != nil {
+		return x.Missing
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetCompared() *GroundedTrialReport {
+	if x != nil {
+		return x.Compared
+	}
+	return nil
+}
+
+func (x *GroundedTrialRun) GetComparison() string {
+	if x != nil {
+		return x.Comparison
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *GroundedTrialRun) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *GroundedTrialRun) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+type StartTrialRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Plan          string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartTrialRequest) Reset() {
+	*x = StartTrialRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[183]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartTrialRequest) ProtoMessage() {}
+
+func (x *StartTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[183]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartTrialRequest.ProtoReflect.Descriptor instead.
+func (*StartTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{183}
+}
+
+func (x *StartTrialRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *StartTrialRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+type TrialKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialKey) Reset() {
+	*x = TrialKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[184]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialKey) ProtoMessage() {}
+
+func (x *TrialKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[184]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialKey.ProtoReflect.Descriptor instead.
+func (*TrialKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{184}
+}
+
+func (x *TrialKey) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *TrialKey) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+type TrialStep struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Result        string                 `protobuf:"bytes,3,opt,name=result,proto3" json:"result,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	Summary       string                 `protobuf:"bytes,5,opt,name=summary,proto3" json:"summary,omitempty"`
+	Evidence      []string               `protobuf:"bytes,6,rep,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStep) Reset() {
+	*x = TrialStep{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[185]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStep) ProtoMessage() {}
+
+func (x *TrialStep) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[185]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStep.ProtoReflect.Descriptor instead.
+func (*TrialStep) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{185}
+}
+
+func (x *TrialStep) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *TrialStep) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *TrialStep) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *TrialStep) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *TrialStep) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *TrialStep) GetEvidence() []string {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+type TrialRun struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,2,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Sample        string                 `protobuf:"bytes,4,opt,name=sample,proto3" json:"sample,omitempty"`
+	Variant       string                 `protobuf:"bytes,5,opt,name=variant,proto3" json:"variant,omitempty"`
+	Input         string                 `protobuf:"bytes,6,opt,name=input,proto3" json:"input,omitempty"`
+	Output        string                 `protobuf:"bytes,7,opt,name=output,proto3" json:"output,omitempty"`
+	Reason        string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	Steps         []*TrialStep           `protobuf:"bytes,9,rep,name=steps,proto3" json:"steps,omitempty"`
+	VersionID     string                 `protobuf:"bytes,10,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,11,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	CanApply      bool                   `protobuf:"varint,12,opt,name=canApply,proto3" json:"canApply,omitempty"`
+	CanNominate   bool                   `protobuf:"varint,13,opt,name=canNominate,proto3" json:"canNominate,omitempty"`
+	CanCancel     bool                   `protobuf:"varint,14,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	Candidate     string                 `protobuf:"bytes,15,opt,name=candidate,proto3" json:"candidate,omitempty"`
+	DurationMs    int64                  `protobuf:"varint,16,opt,name=durationMs,proto3" json:"durationMs,omitempty"`
+	Nominated     bool                   `protobuf:"varint,17,opt,name=nominated,proto3" json:"nominated,omitempty"`
+	Mode          string                 `protobuf:"bytes,18,opt,name=mode,proto3" json:"mode,omitempty"`
+	ExternalCalls int32                  `protobuf:"varint,19,opt,name=externalCalls,proto3" json:"externalCalls,omitempty"`
+	MaxMicros     int64                  `protobuf:"varint,20,opt,name=maxMicros,proto3" json:"maxMicros,omitempty"`
+	AgentID       string                 `protobuf:"bytes,21,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialRun) Reset() {
+	*x = TrialRun{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[186]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialRun) ProtoMessage() {}
+
+func (x *TrialRun) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[186]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialRun.ProtoReflect.Descriptor instead.
+func (*TrialRun) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{186}
+}
+
+func (x *TrialRun) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *TrialRun) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *TrialRun) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *TrialRun) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *TrialRun) GetVariant() string {
+	if x != nil {
+		return x.Variant
+	}
+	return ""
+}
+
+func (x *TrialRun) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *TrialRun) GetOutput() string {
+	if x != nil {
+		return x.Output
+	}
+	return ""
+}
+
+func (x *TrialRun) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *TrialRun) GetSteps() []*TrialStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
+func (x *TrialRun) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *TrialRun) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *TrialRun) GetCanApply() bool {
+	if x != nil {
+		return x.CanApply
+	}
+	return false
+}
+
+func (x *TrialRun) GetCanNominate() bool {
+	if x != nil {
+		return x.CanNominate
+	}
+	return false
+}
+
+func (x *TrialRun) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+func (x *TrialRun) GetCandidate() string {
+	if x != nil {
+		return x.Candidate
+	}
+	return ""
+}
+
+func (x *TrialRun) GetDurationMs() int64 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+func (x *TrialRun) GetNominated() bool {
+	if x != nil {
+		return x.Nominated
+	}
+	return false
+}
+
+func (x *TrialRun) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *TrialRun) GetExternalCalls() int32 {
+	if x != nil {
+		return x.ExternalCalls
+	}
+	return 0
+}
+
+func (x *TrialRun) GetMaxMicros() int64 {
+	if x != nil {
+		return x.MaxMicros
+	}
+	return 0
+}
+
+func (x *TrialRun) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+type ComparisonRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LeftID        string                 `protobuf:"bytes,1,opt,name=leftID,proto3" json:"leftID,omitempty"`
+	RightID       string                 `protobuf:"bytes,2,opt,name=rightID,proto3" json:"rightID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ComparisonRequest) Reset() {
+	*x = ComparisonRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[187]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComparisonRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComparisonRequest) ProtoMessage() {}
+
+func (x *ComparisonRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[187]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComparisonRequest.ProtoReflect.Descriptor instead.
+func (*ComparisonRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{187}
+}
+
+func (x *ComparisonRequest) GetLeftID() string {
+	if x != nil {
+		return x.LeftID
+	}
+	return ""
+}
+
+func (x *ComparisonRequest) GetRightID() string {
+	if x != nil {
+		return x.RightID
+	}
+	return ""
+}
+
+type TrialComparison struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Left          *TrialRun              `protobuf:"bytes,1,opt,name=left,proto3" json:"left,omitempty"`
+	Right         *TrialRun              `protobuf:"bytes,2,opt,name=right,proto3" json:"right,omitempty"`
+	Comparable    bool                   `protobuf:"varint,3,opt,name=comparable,proto3" json:"comparable,omitempty"`
+	Differences   []string               `protobuf:"bytes,4,rep,name=differences,proto3" json:"differences,omitempty"`
+	Missing       []string               `protobuf:"bytes,5,rep,name=missing,proto3" json:"missing,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialComparison) Reset() {
+	*x = TrialComparison{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[188]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialComparison) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialComparison) ProtoMessage() {}
+
+func (x *TrialComparison) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[188]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialComparison.ProtoReflect.Descriptor instead.
+func (*TrialComparison) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{188}
+}
+
+func (x *TrialComparison) GetLeft() *TrialRun {
+	if x != nil {
+		return x.Left
+	}
+	return nil
+}
+
+func (x *TrialComparison) GetRight() *TrialRun {
+	if x != nil {
+		return x.Right
+	}
+	return nil
+}
+
+func (x *TrialComparison) GetComparable() bool {
+	if x != nil {
+		return x.Comparable
+	}
+	return false
+}
+
+func (x *TrialComparison) GetDifferences() []string {
+	if x != nil {
+		return x.Differences
+	}
+	return nil
+}
+
+func (x *TrialComparison) GetMissing() []string {
+	if x != nil {
+		return x.Missing
+	}
+	return nil
+}
+
+type SamplePreview struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sample        string                 `protobuf:"bytes,1,opt,name=sample,proto3" json:"sample,omitempty"`
+	Input         string                 `protobuf:"bytes,2,opt,name=input,proto3" json:"input,omitempty"`
+	Facts         []string               `protobuf:"bytes,3,rep,name=facts,proto3" json:"facts,omitempty"`
+	Allowed       []string               `protobuf:"bytes,4,rep,name=allowed,proto3" json:"allowed,omitempty"`
+	Forbidden     []string               `protobuf:"bytes,5,rep,name=forbidden,proto3" json:"forbidden,omitempty"`
+	MaxCalls      int32                  `protobuf:"varint,6,opt,name=maxCalls,proto3" json:"maxCalls,omitempty"`
+	Visibility    string                 `protobuf:"bytes,7,opt,name=visibility,proto3" json:"visibility,omitempty"`
+	Tags          []string               `protobuf:"bytes,8,rep,name=tags,proto3" json:"tags,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SamplePreview) Reset() {
+	*x = SamplePreview{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[189]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SamplePreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SamplePreview) ProtoMessage() {}
+
+func (x *SamplePreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[189]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SamplePreview.ProtoReflect.Descriptor instead.
+func (*SamplePreview) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{189}
+}
+
+func (x *SamplePreview) GetSample() string {
+	if x != nil {
+		return x.Sample
+	}
+	return ""
+}
+
+func (x *SamplePreview) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *SamplePreview) GetFacts() []string {
+	if x != nil {
+		return x.Facts
+	}
+	return nil
+}
+
+func (x *SamplePreview) GetAllowed() []string {
+	if x != nil {
+		return x.Allowed
+	}
+	return nil
+}
+
+func (x *SamplePreview) GetForbidden() []string {
+	if x != nil {
+		return x.Forbidden
+	}
+	return nil
+}
+
+func (x *SamplePreview) GetMaxCalls() int32 {
+	if x != nil {
+		return x.MaxCalls
+	}
+	return 0
+}
+
+func (x *SamplePreview) GetVisibility() string {
+	if x != nil {
+		return x.Visibility
+	}
+	return ""
+}
+
+func (x *SamplePreview) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+type AppliedCandidate struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AgentID       string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	VersionID     string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppliedCandidate) Reset() {
+	*x = AppliedCandidate{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[190]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppliedCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppliedCandidate) ProtoMessage() {}
+
+func (x *AppliedCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[190]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppliedCandidate.ProtoReflect.Descriptor instead.
+func (*AppliedCandidate) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{190}
+}
+
+func (x *AppliedCandidate) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *AppliedCandidate) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+// publicationID 必填。后两个参数必须且只能选一个。客户端发送前固定 clientMessageID，
+// 即使连 Task ID 都没收到也能查原操作。历史记录按 ListMyMessages 已授权返回的 id。
+// 不接受任意运行号、项目号、其他人的消息号、受限令牌或伪造身份。
+type GetMyRunRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PublicationID   string                 `protobuf:"bytes,1,opt,name=publicationID,proto3" json:"publicationID,omitempty"`
+	ClientMessageID string                 `protobuf:"bytes,2,opt,name=clientMessageID,proto3" json:"clientMessageID,omitempty"`
+	MessageID       string                 `protobuf:"bytes,3,opt,name=messageID,proto3" json:"messageID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetMyRunRequest) Reset() {
+	*x = GetMyRunRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[191]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMyRunRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMyRunRequest) ProtoMessage() {}
+
+func (x *GetMyRunRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[191]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMyRunRequest.ProtoReflect.Descriptor instead.
+func (*GetMyRunRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{191}
+}
+
+func (x *GetMyRunRequest) GetPublicationID() string {
+	if x != nil {
+		return x.PublicationID
+	}
+	return ""
+}
+
+func (x *GetMyRunRequest) GetClientMessageID() string {
+	if x != nil {
+		return x.ClientMessageID
+	}
+	return ""
+}
+
+func (x *GetMyRunRequest) GetMessageID() string {
+	if x != nil {
+		return x.MessageID
+	}
+	return ""
+}
+
+// 恢复正文只用已有本人消息读取契约。正式回答、引用与诊断的授权分开核验。
+// 没有消息时不返回定位信息。状态未知不推断为失败，不自动重发，不以费用证明正文可恢复。
+type MyRunProgress struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	State          string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	Result         string                 `protobuf:"bytes,2,opt,name=result,proto3" json:"result,omitempty"`
+	Delivery       string                 `protobuf:"bytes,3,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	Reason         string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	NextAction     string                 `protobuf:"bytes,5,opt,name=nextAction,proto3" json:"nextAction,omitempty"` // refresh、history、new_request、none。新请求必须由本人明确发起。
+	ConversationID string                 `protobuf:"bytes,6,opt,name=conversationID,proto3" json:"conversationID,omitempty"`
+	MessageID      string                 `protobuf:"bytes,7,opt,name=messageID,proto3" json:"messageID,omitempty"`
+	ViewRev        int64                  `protobuf:"varint,8,opt,name=viewRev,proto3" json:"viewRev,omitempty"`     // 同一可见投影的单调修订，非内部计数。
+	CanCancel      bool                   `protobuf:"varint,9,opt,name=canCancel,proto3" json:"canCancel,omitempty"` // 仅本人且原 A2A 任务允许取消。无 taskID 时不发取消。
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *MyRunProgress) Reset() {
+	*x = MyRunProgress{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[192]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyRunProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyRunProgress) ProtoMessage() {}
+
+func (x *MyRunProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[192]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyRunProgress.ProtoReflect.Descriptor instead.
+func (*MyRunProgress) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{192}
+}
+
+func (x *MyRunProgress) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetDelivery() string {
+	if x != nil {
+		return x.Delivery
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetNextAction() string {
+	if x != nil {
+		return x.NextAction
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetConversationID() string {
+	if x != nil {
+		return x.ConversationID
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetMessageID() string {
+	if x != nil {
+		return x.MessageID
+	}
+	return ""
+}
+
+func (x *MyRunProgress) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *MyRunProgress) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
+}
+
+// 正式和调试分开。mode 缺省仅正式。时间范围按 Unix 秒 [fromAt, untilAt)，无原文搜索。
+// after 是服务端验证的短期不透明游标，绑定消费范围、身份、过滤、排序、高水位与授权修订。
+// 先过滤可见记录再分页。无精确总数。limit 0 使用默认 20，大于 50 拒绝，禁止悄悄截断。
+// 无结果时正常返回空列表。下一页仅按 next 继续。空 next 为末页。跨条件重用或过期按失效处理。
+type ListRunsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	After         string                 `protobuf:"bytes,1,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Mode          string                 `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
+	TargetID      string                 `protobuf:"bytes,4,opt,name=targetID,proto3" json:"targetID,omitempty"`
+	Scene         string                 `protobuf:"bytes,5,opt,name=scene,proto3" json:"scene,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	RunID         string                 `protobuf:"bytes,7,opt,name=runID,proto3" json:"runID,omitempty"`
+	FromAt        int64                  `protobuf:"varint,8,opt,name=fromAt,proto3" json:"fromAt,omitempty"`
+	UntilAt       int64                  `protobuf:"varint,9,opt,name=untilAt,proto3" json:"untilAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRunsRequest) Reset() {
+	*x = ListRunsRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[193]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRunsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRunsRequest) ProtoMessage() {}
+
+func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[193]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRunsRequest.ProtoReflect.Descriptor instead.
+func (*ListRunsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{193}
+}
+
+func (x *ListRunsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListRunsRequest) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetTargetID() string {
+	if x != nil {
+		return x.TargetID
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetScene() string {
+	if x != nil {
+		return x.Scene
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetFromAt() int64 {
+	if x != nil {
+		return x.FromAt
+	}
+	return 0
+}
+
+func (x *ListRunsRequest) GetUntilAt() int64 {
+	if x != nil {
+		return x.UntilAt
+	}
+	return 0
+}
+
+type ListRunsReply struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Data                     []*RunSummary          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next                     string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	CanPrepareReadonlyTrial  bool                   `protobuf:"varint,3,opt,name=canPrepareReadonlyTrial,proto3" json:"canPrepareReadonlyTrial,omitempty"`
+	CanPrepareKnowledgeTrial bool                   `protobuf:"varint,4,opt,name=canPrepareKnowledgeTrial,proto3" json:"canPrepareKnowledgeTrial,omitempty"`
+	CanPrepareGroundedTrial  bool                   `protobuf:"varint,5,opt,name=canPrepareGroundedTrial,proto3" json:"canPrepareGroundedTrial,omitempty"`
+	CanPrepareAgentTrial     bool                   `protobuf:"varint,6,opt,name=canPrepareAgentTrial,proto3" json:"canPrepareAgentTrial,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ListRunsReply) Reset() {
+	*x = ListRunsReply{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[194]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRunsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRunsReply) ProtoMessage() {}
+
+func (x *ListRunsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[194]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRunsReply.ProtoReflect.Descriptor instead.
+func (*ListRunsReply) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{194}
+}
+
+func (x *ListRunsReply) GetData() []*RunSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListRunsReply) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+func (x *ListRunsReply) GetCanPrepareReadonlyTrial() bool {
+	if x != nil {
+		return x.CanPrepareReadonlyTrial
+	}
+	return false
+}
+
+func (x *ListRunsReply) GetCanPrepareKnowledgeTrial() bool {
+	if x != nil {
+		return x.CanPrepareKnowledgeTrial
+	}
+	return false
+}
+
+func (x *ListRunsReply) GetCanPrepareGroundedTrial() bool {
+	if x != nil {
+		return x.CanPrepareGroundedTrial
+	}
+	return false
+}
+
+func (x *ListRunsReply) GetCanPrepareAgentTrial() bool {
+	if x != nil {
+		return x.CanPrepareAgentTrial
+	}
+	return false
+}
+
+type GetRunRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRunRequest) Reset() {
+	*x = GetRunRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[195]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRunRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRunRequest) ProtoMessage() {}
+
+func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[195]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRunRequest.ProtoReflect.Descriptor instead.
+func (*GetRunRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{195}
+}
+
+func (x *GetRunRequest) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+// 字段白名单。各状态为受控分类，空/未识别值按未知展示。不能返回标题、账号、项目号、命令号、
+// 追踪地址、摘要哈希、原文、模型参数、授权资料或精确计费。版本及来源字段仅在当次确有可见权限时返回。
+// 费用范围仅为概况，pending/known/not_applicable/restricted/unknown 分开；明细复用受权模型管理。
+// 不直接映射 Ent。按钮权限提示仅用于界面，所有后续方法均需独立验权。
+type RunSummary struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	RunID           string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	Mode            string                 `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
+	Scene           string                 `protobuf:"bytes,3,opt,name=scene,proto3" json:"scene,omitempty"`
+	Action          string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	TargetID        string                 `protobuf:"bytes,5,opt,name=targetID,proto3" json:"targetID,omitempty"`
+	VersionID       string                 `protobuf:"bytes,6,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	StartedAt       int64                  `protobuf:"varint,7,opt,name=startedAt,proto3" json:"startedAt,omitempty"`
+	EndedAt         int64                  `protobuf:"varint,8,opt,name=endedAt,proto3" json:"endedAt,omitempty"`
+	State           string                 `protobuf:"bytes,9,opt,name=state,proto3" json:"state,omitempty"`
+	Result          string                 `protobuf:"bytes,10,opt,name=result,proto3" json:"result,omitempty"`
+	Delivery        string                 `protobuf:"bytes,11,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	Reason          string                 `protobuf:"bytes,12,opt,name=reason,proto3" json:"reason,omitempty"`
+	NextAction      string                 `protobuf:"bytes,13,opt,name=nextAction,proto3" json:"nextAction,omitempty"`
+	CostState       string                 `protobuf:"bytes,14,opt,name=costState,proto3" json:"costState,omitempty"`
+	Outcome         string                 `protobuf:"bytes,15,opt,name=outcome,proto3" json:"outcome,omitempty"` // 业务来源当前可核验的状态，撤权或离线不计为未采纳。
+	OutcomeReason   string                 `protobuf:"bytes,16,opt,name=outcomeReason,proto3" json:"outcomeReason,omitempty"`
+	Coverage        string                 `protobuf:"bytes,17,opt,name=coverage,proto3" json:"coverage,omitempty"` // complete / partial / unknown，不显示隐藏项数量。
+	ViewRev         int64                  `protobuf:"varint,18,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	CanReadSteps    bool                   `protobuf:"varint,19,opt,name=canReadSteps,proto3" json:"canReadSteps,omitempty"`
+	CanPrepareTrial bool                   `protobuf:"varint,20,opt,name=canPrepareTrial,proto3" json:"canPrepareTrial,omitempty"`
+	Simulation      bool                   `protobuf:"varint,21,opt,name=simulation,proto3" json:"simulation,omitempty"`
+	CanReadTrial    bool                   `protobuf:"varint,22,opt,name=canReadTrial,proto3" json:"canReadTrial,omitempty"` // 仅单次详情重新核验材料与来源后给出。
+	ReadonlyTrial   bool                   `protobuf:"varint,23,opt,name=readonlyTrial,proto3" json:"readonlyTrial,omitempty"`
+	KnowledgeTrial  bool                   `protobuf:"varint,24,opt,name=knowledgeTrial,proto3" json:"knowledgeTrial,omitempty"`
+	GroundedTrial   bool                   `protobuf:"varint,25,opt,name=groundedTrial,proto3" json:"groundedTrial,omitempty"`
+	AgentTrial      bool                   `protobuf:"varint,26,opt,name=agentTrial,proto3" json:"agentTrial,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *RunSummary) Reset() {
+	*x = RunSummary{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[196]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunSummary) ProtoMessage() {}
+
+func (x *RunSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[196]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunSummary.ProtoReflect.Descriptor instead.
+func (*RunSummary) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{196}
+}
+
+func (x *RunSummary) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *RunSummary) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *RunSummary) GetScene() string {
+	if x != nil {
+		return x.Scene
+	}
+	return ""
+}
+
+func (x *RunSummary) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *RunSummary) GetTargetID() string {
+	if x != nil {
+		return x.TargetID
+	}
+	return ""
+}
+
+func (x *RunSummary) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *RunSummary) GetStartedAt() int64 {
+	if x != nil {
+		return x.StartedAt
+	}
+	return 0
+}
+
+func (x *RunSummary) GetEndedAt() int64 {
+	if x != nil {
+		return x.EndedAt
+	}
+	return 0
+}
+
+func (x *RunSummary) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *RunSummary) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *RunSummary) GetDelivery() string {
+	if x != nil {
+		return x.Delivery
+	}
+	return ""
+}
+
+func (x *RunSummary) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *RunSummary) GetNextAction() string {
+	if x != nil {
+		return x.NextAction
+	}
+	return ""
+}
+
+func (x *RunSummary) GetCostState() string {
+	if x != nil {
+		return x.CostState
+	}
+	return ""
+}
+
+func (x *RunSummary) GetOutcome() string {
+	if x != nil {
+		return x.Outcome
+	}
+	return ""
+}
+
+func (x *RunSummary) GetOutcomeReason() string {
+	if x != nil {
+		return x.OutcomeReason
+	}
+	return ""
+}
+
+func (x *RunSummary) GetCoverage() string {
+	if x != nil {
+		return x.Coverage
+	}
+	return ""
+}
+
+func (x *RunSummary) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *RunSummary) GetCanReadSteps() bool {
+	if x != nil {
+		return x.CanReadSteps
+	}
+	return false
+}
+
+func (x *RunSummary) GetCanPrepareTrial() bool {
+	if x != nil {
+		return x.CanPrepareTrial
+	}
+	return false
+}
+
+func (x *RunSummary) GetSimulation() bool {
+	if x != nil {
+		return x.Simulation
+	}
+	return false
+}
+
+func (x *RunSummary) GetCanReadTrial() bool {
+	if x != nil {
+		return x.CanReadTrial
+	}
+	return false
+}
+
+func (x *RunSummary) GetReadonlyTrial() bool {
+	if x != nil {
+		return x.ReadonlyTrial
+	}
+	return false
+}
+
+func (x *RunSummary) GetKnowledgeTrial() bool {
+	if x != nil {
+		return x.KnowledgeTrial
+	}
+	return false
+}
+
+func (x *RunSummary) GetGroundedTrial() bool {
+	if x != nil {
+		return x.GroundedTrial
+	}
+	return false
+}
+
+func (x *RunSummary) GetAgentTrial() bool {
+	if x != nil {
+		return x.AgentTrial
+	}
+	return false
+}
+
+type ListStepsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	After         string                 `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListStepsRequest) Reset() {
+	*x = ListStepsRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[197]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListStepsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListStepsRequest) ProtoMessage() {}
+
+func (x *ListStepsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[197]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListStepsRequest.ProtoReflect.Descriptor instead.
+func (*ListStepsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{197}
+}
+
+func (x *ListStepsRequest) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *ListStepsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListStepsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListStepsReply struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Data             []*RunStep             `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next             string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	ViewRev          int64                  `protobuf:"varint,3,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	CanReadInherited bool                   `protobuf:"varint,4,opt,name=canReadInherited,proto3" json:"canReadInherited,omitempty"` // 只提示是否可发起复核，不提前透露是否使用了资料。
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListStepsReply) Reset() {
+	*x = ListStepsReply{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[198]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListStepsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListStepsReply) ProtoMessage() {}
+
+func (x *ListStepsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[198]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListStepsReply.ProtoReflect.Descriptor instead.
+func (*ListStepsReply) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{198}
+}
+
+func (x *ListStepsReply) GetData() []*RunStep {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListStepsReply) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+func (x *ListStepsReply) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *ListStepsReply) GetCanReadInherited() bool {
+	if x != nil {
+		return x.CanReadInherited
+	}
+	return false
+}
+
+// 可见步骤按服务端顺序分页。只关联同一可见范围内的父步骤，禁止暴露原序号、他人调用号或 raw facts。
+// 同一种步骤可以出现多次，逐项计量，不以最后一次掩盖前次失败和待核对状态。
+type RunStep struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	StepID              string                 `protobuf:"bytes,1,opt,name=stepID,proto3" json:"stepID,omitempty"`
+	ParentID            string                 `protobuf:"bytes,2,opt,name=parentID,proto3" json:"parentID,omitempty"`
+	Kind                string                 `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	State               string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	Dispatch            string                 `protobuf:"bytes,5,opt,name=dispatch,proto3" json:"dispatch,omitempty"`
+	Result              string                 `protobuf:"bytes,6,opt,name=result,proto3" json:"result,omitempty"`
+	Reason              string                 `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"`
+	StartedAt           int64                  `protobuf:"varint,8,opt,name=startedAt,proto3" json:"startedAt,omitempty"`
+	DurationMs          int64                  `protobuf:"varint,9,opt,name=durationMs,proto3" json:"durationMs,omitempty"`
+	Source              string                 `protobuf:"bytes,10,opt,name=source,proto3" json:"source,omitempty"`
+	DeploymentVersionID string                 `protobuf:"bytes,11,opt,name=deploymentVersionID,proto3" json:"deploymentVersionID,omitempty"`
+	Metering            string                 `protobuf:"bytes,12,opt,name=metering,proto3" json:"metering,omitempty"`
+	Settlement          string                 `protobuf:"bytes,13,opt,name=settlement,proto3" json:"settlement,omitempty"`
+	CostState           string                 `protobuf:"bytes,14,opt,name=costState,proto3" json:"costState,omitempty"`
+	CanReadEvidence     bool                   `protobuf:"varint,15,opt,name=canReadEvidence,proto3" json:"canReadEvidence,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *RunStep) Reset() {
+	*x = RunStep{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[199]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunStep) ProtoMessage() {}
+
+func (x *RunStep) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[199]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunStep.ProtoReflect.Descriptor instead.
+func (*RunStep) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{199}
+}
+
+func (x *RunStep) GetStepID() string {
+	if x != nil {
+		return x.StepID
+	}
+	return ""
+}
+
+func (x *RunStep) GetParentID() string {
+	if x != nil {
+		return x.ParentID
+	}
+	return ""
+}
+
+func (x *RunStep) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *RunStep) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *RunStep) GetDispatch() string {
+	if x != nil {
+		return x.Dispatch
+	}
+	return ""
+}
+
+func (x *RunStep) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *RunStep) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *RunStep) GetStartedAt() int64 {
+	if x != nil {
+		return x.StartedAt
+	}
+	return 0
+}
+
+func (x *RunStep) GetDurationMs() int64 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+func (x *RunStep) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *RunStep) GetDeploymentVersionID() string {
+	if x != nil {
+		return x.DeploymentVersionID
+	}
+	return ""
+}
+
+func (x *RunStep) GetMetering() string {
+	if x != nil {
+		return x.Metering
+	}
+	return ""
+}
+
+func (x *RunStep) GetSettlement() string {
+	if x != nil {
+		return x.Settlement
+	}
+	return ""
+}
+
+func (x *RunStep) GetCostState() string {
+	if x != nil {
+		return x.CostState
+	}
+	return ""
+}
+
+func (x *RunStep) GetCanReadEvidence() bool {
+	if x != nil {
+		return x.CanReadEvidence
+	}
+	return false
+}
+
+type GetEvidenceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunID         string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	StepID        string                 `protobuf:"bytes,2,opt,name=stepID,proto3" json:"stepID,omitempty"` // 空值只查本轮实际带入的历史依据。
+	After         string                 `protobuf:"bytes,3,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEvidenceRequest) Reset() {
+	*x = GetEvidenceRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[200]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEvidenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEvidenceRequest) ProtoMessage() {}
+
+func (x *GetEvidenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[200]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEvidenceRequest.ProtoReflect.Descriptor instead.
+func (*GetEvidenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{200}
+}
+
+func (x *GetEvidenceRequest) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *GetEvidenceRequest) GetStepID() string {
+	if x != nil {
+		return x.StepID
+	}
+	return ""
+}
+
+func (x *GetEvidenceRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *GetEvidenceRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type GetEvidenceReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*RunEvidenceItem     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	ViewRev       int64                  `protobuf:"varint,3,opt,name=viewRev,proto3" json:"viewRev,omitempty"`
+	Strategies    []string               `protobuf:"bytes,4,rep,name=strategies,proto3" json:"strategies,omitempty"` // 仅提供检索策略，不带查询片段或字节位置。
+	Cuts          []string               `protobuf:"bytes,5,rep,name=cuts,proto3" json:"cuts,omitempty"`             // 去重后的裁剪原因。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEvidenceReply) Reset() {
+	*x = GetEvidenceReply{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[201]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEvidenceReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEvidenceReply) ProtoMessage() {}
+
+func (x *GetEvidenceReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[201]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEvidenceReply.ProtoReflect.Descriptor instead.
+func (*GetEvidenceReply) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{201}
+}
+
+func (x *GetEvidenceReply) GetData() []*RunEvidenceItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *GetEvidenceReply) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+func (x *GetEvidenceReply) GetViewRev() int64 {
+	if x != nil {
+		return x.ViewRev
+	}
+	return 0
+}
+
+func (x *GetEvidenceReply) GetStrategies() []string {
+	if x != nil {
+		return x.Strategies
+	}
+	return nil
+}
+
+func (x *GetEvidenceReply) GetCuts() []string {
+	if x != nil {
+		return x.Cuts
+	}
+	return nil
+}
+
+// 只展示来源即时复核后的类型、阶段和受控原因。不得返回 refID、原始 rank、proof、查询、摘要或原文。
+// 不能证明来源授权时关闭详情，不推断不存在或全部引用。如果需要跨步骤关联，仅发本次可见投影内的别名。
+type RunEvidenceItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Relation      string                 `protobuf:"bytes,2,opt,name=relation,proto3" json:"relation,omitempty"`
+	Lane          string                 `protobuf:"bytes,3,opt,name=lane,proto3" json:"lane,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	Revision      string                 `protobuf:"bytes,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	Alias         string                 `protobuf:"bytes,6,opt,name=alias,proto3" json:"alias,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RunEvidenceItem) Reset() {
+	*x = RunEvidenceItem{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[202]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunEvidenceItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunEvidenceItem) ProtoMessage() {}
+
+func (x *RunEvidenceItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[202]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunEvidenceItem.ProtoReflect.Descriptor instead.
+func (*RunEvidenceItem) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{202}
+}
+
+func (x *RunEvidenceItem) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *RunEvidenceItem) GetRelation() string {
+	if x != nil {
+		return x.Relation
+	}
+	return ""
+}
+
+func (x *RunEvidenceItem) GetLane() string {
+	if x != nil {
+		return x.Lane
+	}
+	return ""
+}
+
+func (x *RunEvidenceItem) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *RunEvidenceItem) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
+func (x *RunEvidenceItem) GetAlias() string {
+	if x != nil {
+		return x.Alias
+	}
+	return ""
+}
+
+// 仅 shared-project 的内部批量核账。仅限本单位员工进展及本单位员工、成员问答，分别按同一渠道与用途核对。
+// origin 与 target 均从来源原单构造。target 必须固定版本并包含目标摘要，不重新解析当前发布指针。
+type ProjectChargeRef struct {
+	state  protoimpl.MessageState     `protogen:"open.v1"`
+	Origin *LookupRunByCommandRequest `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	Target *BoundAgentKey             `protobuf:"bytes,2,opt,name=target,proto3" json:"target,omitempty"`
+	// 原单已保存的回执仅用来做一致性校验，不能单独作为查询条件。
+	AiRunID string `protobuf:"bytes,3,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	CallID  string `protobuf:"bytes,4,opt,name=callID,proto3" json:"callID,omitempty"`
+	Source  string `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	// 来源受理时材料摘要前 48 位，与原 BoundTurn 完全一致。
+	AuthorizationRevision string `protobuf:"bytes,6,opt,name=authorizationRevision,proto3" json:"authorizationRevision,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ProjectChargeRef) Reset() {
+	*x = ProjectChargeRef{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[203]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectChargeRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectChargeRef) ProtoMessage() {}
+
+func (x *ProjectChargeRef) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[203]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectChargeRef.ProtoReflect.Descriptor instead.
+func (*ProjectChargeRef) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{203}
+}
+
+func (x *ProjectChargeRef) GetOrigin() *LookupRunByCommandRequest {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *ProjectChargeRef) GetTarget() *BoundAgentKey {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *ProjectChargeRef) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+func (x *ProjectChargeRef) GetCallID() string {
+	if x != nil {
+		return x.CallID
+	}
+	return ""
+}
+
+func (x *ProjectChargeRef) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ProjectChargeRef) GetAuthorizationRevision() string {
+	if x != nil {
+		return x.AuthorizationRevision
+	}
+	return ""
+}
+
+type ProjectChargesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ProjectChargeRef    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectChargesRequest) Reset() {
+	*x = ProjectChargesRequest{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[204]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectChargesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectChargesRequest) ProtoMessage() {}
+
+func (x *ProjectChargesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[204]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectChargesRequest.ProtoReflect.Descriptor instead.
+func (*ProjectChargesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{204}
+}
+
+func (x *ProjectChargesRequest) GetData() []*ProjectChargeRef {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ProjectChargesReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ProjectCharge       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectChargesReply) Reset() {
+	*x = ProjectChargesReply{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[205]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectChargesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectChargesReply) ProtoMessage() {}
+
+func (x *ProjectChargesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[205]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectChargesReply.ProtoReflect.Descriptor instead.
+func (*ProjectChargesReply) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{205}
+}
+
+func (x *ProjectChargesReply) GetData() []*ProjectCharge {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ProjectCharge struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	CommandID string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	AiRunID   string                 `protobuf:"bytes,2,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	// 缺少可信关联时只回 commandID。其余须按执行顺序返回全部模型步骤，与运行计数完全相符。
+	Calls         int32                `protobuf:"varint,3,opt,name=calls,proto3" json:"calls,omitempty"`
+	Steps         []*ProjectChargeStep `protobuf:"bytes,4,rep,name=steps,proto3" json:"steps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectCharge) Reset() {
+	*x = ProjectCharge{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[206]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectCharge) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectCharge) ProtoMessage() {}
+
+func (x *ProjectCharge) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[206]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectCharge.ProtoReflect.Descriptor instead.
+func (*ProjectCharge) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{206}
+}
+
+func (x *ProjectCharge) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ProjectCharge) GetAiRunID() string {
+	if x != nil {
+		return x.AiRunID
+	}
+	return ""
+}
+
+func (x *ProjectCharge) GetCalls() int32 {
+	if x != nil {
+		return x.Calls
+	}
+	return 0
+}
+
+func (x *ProjectCharge) GetSteps() []*ProjectChargeStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
+type ProjectChargeStep struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Step   string                 `protobuf:"bytes,1,opt,name=step,proto3" json:"step,omitempty"`
+	CallID string                 `protobuf:"bytes,2,opt,name=callID,proto3" json:"callID,omitempty"`
+	Source string                 `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
+	// COMMITTED、PENDING、RELEASED、REJECTED、PLATFORM_COVERED、ZERO、EXTERNAL、UNKNOWN。
+	// 无法核实的模型步骤只回 step、callID、source 与 UNKNOWN。ZERO 限获准零价，EXTERNAL 限租户自配。
+	State string `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	// COMMITTED 才可填实扣。未取得有效冲正时省略 reversedMicros，不可按零计算净额。
+	ChargedMicros  *int64 `protobuf:"varint,5,opt,name=chargedMicros,proto3,oneof" json:"chargedMicros,omitempty"`
+	ReversedMicros *int64 `protobuf:"varint,6,opt,name=reversedMicros,proto3,oneof" json:"reversedMicros,omitempty"`
+	// 仅 PENDING 且已核实上限时填入。缺少任一上限时汇总不提供总上界。
+	PendingMicros *int64 `protobuf:"varint,7,opt,name=pendingMicros,proto3,oneof" json:"pendingMicros,omitempty"`
+	// 未决为 1 至 3，终态为 4，每笔有效冲正累加 1。实扣已证但冲正缺证时修订为 0 并省略冲正额。
+	Revision      int64 `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	ObservedAt    int64 `protobuf:"varint,9,opt,name=observedAt,proto3" json:"observedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectChargeStep) Reset() {
+	*x = ProjectChargeStep{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[207]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectChargeStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectChargeStep) ProtoMessage() {}
+
+func (x *ProjectChargeStep) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[207]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectChargeStep.ProtoReflect.Descriptor instead.
+func (*ProjectChargeStep) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{207}
+}
+
+func (x *ProjectChargeStep) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *ProjectChargeStep) GetCallID() string {
+	if x != nil {
+		return x.CallID
+	}
+	return ""
+}
+
+func (x *ProjectChargeStep) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ProjectChargeStep) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ProjectChargeStep) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *ProjectChargeStep) GetReversedMicros() int64 {
+	if x != nil && x.ReversedMicros != nil {
+		return *x.ReversedMicros
+	}
+	return 0
+}
+
+func (x *ProjectChargeStep) GetPendingMicros() int64 {
+	if x != nil && x.PendingMicros != nil {
+		return *x.PendingMicros
+	}
+	return 0
+}
+
+func (x *ProjectChargeStep) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ProjectChargeStep) GetObservedAt() int64 {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return 0
+}
+
 var File_shared_ai_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1fshared/ai/v1/plus_message.proto\x12\rapi.shared.ai\x1a\x1bbuf/validate/validate.proto\"\xc5\x01\n" +
+	"\x1fshared/ai/v1/plus_message.proto\x12\rapi.shared.ai\x1a\x1bbuf/validate/validate.proto\x1a shared/ai/v1/agent_binding.proto\"\xc5\x01\n" +
 	"\x14ConfigCatalogRequest\x12P\n" +
 	"\rexecutionMode\x18\x01 \x01(\tB*\xbaH'r%R\fmodel_directR\x0eexternal_agentR\x05agentR\rexecutionMode\x12\x1b\n" +
 	"\x04kind\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\x04kind\x12\x1d\n" +
@@ -10348,9 +18085,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vapplication\x18\a \x01(\tR\vapplication\"Y\n" +
 	"\x12ConfigCatalogReply\x12/\n" +
 	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.ai.ConfigOptionR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xb4\x04\n" +
-	"\x13PublishShareRequest\x12I\n" +
-	"\rexecutionMode\x18\x01 \x01(\tB#\xbaH r\x1eR\fmodel_directR\x0eexternal_agentR\rexecutionMode\x12*\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xa6\x04\n" +
+	"\x13PublishShareRequest\x12;\n" +
+	"\rexecutionMode\x18\x01 \x01(\tB\x15\xbaH\x12r\x10\n" +
+	"\x0eexternal_agentR\rexecutionMode\x12*\n" +
 	"\n" +
 	"resourceID\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\xbf\x01R\n" +
@@ -10372,16 +18110,18 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\x18dailyTokenLimitPerTenant\"&\n" +
 	"\bConfigID\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\"\xc8\x02\n" +
-	"\x14ConfigControlRequest\x12P\n" +
-	"\rexecutionMode\x18\x01 \x01(\tB*\xbaH'r%R\fmodel_directR\x0eexternal_agentR\x05agentR\rexecutionMode\x12\x1a\n" +
+	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\"\xc2\x02\n" +
+	"\x14ConfigControlRequest\x12B\n" +
+	"\rexecutionMode\x18\x01 \x01(\tB\x1c\xbaH\x19r\x17R\x0eexternal_agentR\x05agentR\rexecutionMode\x12\x1a\n" +
 	"\x02id\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\x12.\n" +
+	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\x122\n" +
 	"\n" +
-	"credential\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x01H\x00R\n" +
+	"credential\x18\x03 \x01(\tB\r\xbaH\n" +
+	"r\b\x18\x80\x80\x01(\x80\x80\x01H\x00R\n" +
 	"credential\x88\x01\x01\x12\x1d\n" +
-	"\aenabled\x18\x04 \x01(\bH\x01R\aenabled\x88\x01\x01\x12@\n" +
-	"\x13discoveryCredential\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04H\x02R\x13discoveryCredential\x88\x01\x01B\r\n" +
+	"\aenabled\x18\x04 \x01(\bH\x01R\aenabled\x88\x01\x01\x12D\n" +
+	"\x13discoveryCredential\x18\x05 \x01(\tB\r\xbaH\n" +
+	"r\b\x18\x80\x80\x04(\x80\x80\x04H\x02R\x13discoveryCredential\x88\x01\x01B\r\n" +
 	"\v_credentialB\n" +
 	"\n" +
 	"\b_enabledB\x16\n" +
@@ -10401,19 +18141,21 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x06source\x18\x01 \x01(\tR\x06source\x124\n" +
 	"\x04data\x18\x02 \x03(\v2 .api.shared.ai.RemoteApplicationR\x04data\x12\x18\n" +
 	"\ahasMore\x18\x03 \x01(\bR\ahasMore\x12\x1c\n" +
-	"\tversionID\x18\x04 \x01(\tR\tversionID\"\xc8\x03\n" +
+	"\tversionID\x18\x04 \x01(\tR\tversionID\"\xd0\x03\n" +
 	"\x13TestProviderRequest\x12(\n" +
 	"\n" +
 	"providerID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\n" +
 	"providerID\x12I\n" +
 	"\x04kind\x18\x02 \x01(\tB5\xbaH2r0R\x00R\ahiagentR\x04difyR\vtencent_adpR\x10huawei_agentartsR\x04kind\x12$\n" +
 	"\bendpoint\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\bendpoint\x12\"\n" +
-	"\aaccount\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\aaccount\x12.\n" +
+	"\aaccount\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\aaccount\x122\n" +
 	"\n" +
-	"credential\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x01H\x00R\n" +
-	"credential\x88\x01\x01\x12@\n" +
-	"\x13discoveryCredential\x18\x06 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04H\x01R\x13discoveryCredential\x88\x01\x01\x12*\n" +
-	"\vapplication\x18\a \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vapplication\x12-\n" +
+	"credential\x18\x05 \x01(\tB\r\xbaH\n" +
+	"r\b\x18\x80\x80\x01(\x80\x80\x01H\x00R\n" +
+	"credential\x88\x01\x01\x12D\n" +
+	"\x13discoveryCredential\x18\x06 \x01(\tB\r\xbaH\n" +
+	"r\b\x18\x80\x80\x04(\x80\x80\x04H\x01R\x13discoveryCredential\x88\x01\x01\x12*\n" +
+	"\vapplication\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vapplication\x12-\n" +
 	"\x04mode\x18\b \x01(\tB\x19\xbaH\x16r\x14R\x00R\x04chatR\n" +
 	"agent-chatR\x04modeB\r\n" +
 	"\v_credentialB\x16\n" +
@@ -10550,12 +18292,12 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x12ontologyReferences\x18\t \x03(\v2\".api.shared.ai.MyOntologyReferenceR\x12ontologyReferences\"[\n" +
 	"\rMyMessageList\x120\n" +
 	"\x04data\x18\x01 \x03(\v2\x1c.api.shared.ai.MyMessageInfoR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"Y\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\\\n" +
 	"\x1bRenameMyConversationRequest\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\x12\x1e\n" +
-	"\x04name\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\x04name\"l\n" +
+	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\x12!\n" +
+	"\x04name\x18\x02 \x01(\tB\r\xbaH\n" +
+	"r\b\x10\x01\x18\xff\a(\xfc\x1fR\x04name\"l\n" +
 	" SetMyConversationFavoriteRequest\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\xbf\x01R\x02id\x12\x1f\n" +
@@ -10611,29 +18353,17 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vsubjectType\x18\x06 \x01(\tR\vsubjectType\x12\x1c\n" +
 	"\tsubjectID\x18\a \x01(\tR\tsubjectID\x12\x18\n" +
 	"\aagentID\x18\b \x01(\tR\aagentID\x12\x16\n" +
-	"\x06scopes\x18\t \x03(\tR\x06scopes\"\xc5\x01\n" +
-	"\x17SetTenantSettingRequest\x12F\n" +
-	"\x12defaultModelSource\x18\x01 \x01(\tB\x16\xbaH\x13r\x11R\x00R\x05ownedR\x06sharedR\x12defaultModelSource\x120\n" +
-	"\x0edefaultModelID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0edefaultModelID\x120\n" +
-	"\x0edefaultShareID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0edefaultShareID\"\xfa\x01\n" +
-	"\x12TenantSettingReply\x12.\n" +
-	"\x12defaultModelSource\x18\x01 \x01(\tR\x12defaultModelSource\x12&\n" +
-	"\x0edefaultModelID\x18\x02 \x01(\tR\x0edefaultModelID\x12&\n" +
-	"\x0edefaultShareID\x18\x03 \x01(\tR\x0edefaultShareID\x12\x1c\n" +
-	"\tversionID\x18\x04 \x01(\tR\tversionID\x12\x14\n" +
-	"\x05title\x18\x05 \x01(\tR\x05title\x12\x12\n" +
-	"\x04kind\x18\x06 \x01(\tR\x04kind\x12\x1c\n" +
-	"\teffective\x18\a \x01(\bR\teffective\"\xe0\x02\n" +
+	"\x06scopes\x18\t \x03(\tR\x06scopes\"\x9a\x03\n" +
 	"\x14TranslateTextRequest\x12/\n" +
 	"\x0esourceLanguage\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18 R\x0esourceLanguage\x121\n" +
 	"\x0etargetLanguage\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18 R\x0etargetLanguage\x12b\n" +
-	"\x05texts\x18\x03 \x03(\v2..api.shared.ai.TranslateTextRequest.TextsEntryB\x1c\xbaH\x19\x9a\x01\x16\b\x01\x10 \"\ar\x05\x10\x01\x18\x80\x01*\ar\x05\x10\x01\x18\x80 R\x05texts\x12\"\n" +
-	"\amodelID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\amodelID\x12\"\n" +
-	"\ashareID\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\ashareID\x1a8\n" +
+	"\x05texts\x18\x03 \x03(\v2..api.shared.ai.TranslateTextRequest.TextsEntryB\x1c\xbaH\x19\x9a\x01\x16\b\x01\x10 \"\ar\x05\x10\x01\x18\x80\x01*\ar\x05\x10\x01\x18\x80 R\x05texts\x129\n" +
+	"\x13deploymentVersionID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13deploymentVersionID\x12'\n" +
+	"\tcommandID\x18\a \x01(\tB\t\xbaH\x06r\x04 \x10(?R\tcommandID\x1a8\n" +
 	"\n" +
 	"TextsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xae\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\amodelIDR\ashareID\"\xae\x01\n" +
 	"\x12TranslateTextReply\x12W\n" +
 	"\ftranslations\x18\x01 \x03(\v23.api.shared.ai.TranslateTextReply.TranslationsEntryR\ftranslations\x1a?\n" +
 	"\x11TranslationsEntry\x12\x10\n" +
@@ -10646,16 +18376,18 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x16maxConcurrentPerTenant\x12M\n" +
 	"\x1adailyRequestLimitPerTenant\x18\x03 \x01(\x03B\r\xbaH\n" +
 	"\"\b\x18\x80\x94\xeb\xdc\x03(\x00R\x1adailyRequestLimitPerTenant\x12J\n" +
-	"\x18dailyTokenLimitPerTenant\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\x18dailyTokenLimitPerTenant\"\xe4\x02\n" +
+	"\x18dailyTokenLimitPerTenant\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\x80\xa0\x94\xa5\x8d\x1d(\x00R\x18dailyTokenLimitPerTenant\"\xaf\x03\n" +
 	"\x13UsageSummaryRequest\x128\n" +
 	"\x05scope\x18\x01 \x01(\tB\"\xbaH\x1fr\x1dR\x00R\bconsumerR\x0fprovided_sharesR\x05scope\x12%\n" +
 	"\tstartTime\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\tstartTime\x12!\n" +
-	"\aendTime\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\aendTime\x12N\n" +
-	"\x05scene\x18\x04 \x01(\tB8\xbaH5r3R\x00R\n" +
-	"agent_chatR\vagent_plazaR\vagent_debugR\ttranslateR\x05scene\x12!\n" +
+	"\aendTime\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\aendTime\x12\x98\x01\n" +
+	"\x05scene\x18\x04 \x01(\tB\x81\x01\xbaH~r|R\x00R\n" +
+	"agent_chatR\vagent_plazaR\vagent_debugR\vbound_agentR\x11knowledge_rewriteR\ttranslateR\n" +
+	"speech_ttsR\n" +
+	"speech_asrR\x0fspeech_realtimeR\x05scene\x12!\n" +
 	"\aagentID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\aagentID\x12!\n" +
 	"\ashareID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\ashareID\x123\n" +
-	"\x10consumerTenantID\x18\a \x01(\tB\a\xbaH\x04r\x02\x18?R\x10consumerTenantID\"\x9a\x03\n" +
+	"\x10consumerTenantID\x18\a \x01(\tB\a\xbaH\x04r\x02(?R\x10consumerTenantID\"\x9a\x03\n" +
 	"\x12UsageBreakdownItem\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12$\n" +
 	"\rtotalRequests\x18\x02 \x01(\x03R\rtotalRequests\x12,\n" +
@@ -10683,8 +18415,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\bbySource\x18\v \x03(\v2!.api.shared.ai.UsageBreakdownItemR\bbySource\x12;\n" +
 	"\abyAgent\x18\f \x03(\v2!.api.shared.ai.UsageBreakdownItemR\abyAgent\x12;\n" +
 	"\abyShare\x18\r \x03(\v2!.api.shared.ai.UsageBreakdownItemR\abyShare\x12M\n" +
-	"\x10byConsumerTenant\x18\x0e \x03(\v2!.api.shared.ai.UsageBreakdownItemR\x10byConsumerTenant\"\xb0\x02\n" +
-	"\x1ePublishAgentPublicationRequest\x12#\n" +
+	"\x10byConsumerTenant\x18\x0e \x03(\v2!.api.shared.ai.UsageBreakdownItemR\x10byConsumerTenant\"\xaf\x03\n" +
+	"\x1ePublishAgentPublicationRequest\x12C\n" +
+	"\vmemberScope\x18\b \x01(\tB!\xbaH\x1er\x1cR\x00R\x04noneR\binternalR\bidentityR\vmemberScope\x128\n" +
+	"\ridentityCodes\x18\t \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10@\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\x12#\n" +
 	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\x121\n" +
 	"\x0eagentVersionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x0eagentVersionID\x12#\n" +
 	"\bcategory\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\bcategory\x12$\n" +
@@ -10701,8 +18435,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\aagentID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\aagentID\x127\n" +
 	"\x06status\x18\x02 \x01(\tB\x1f\xbaH\x1cr\x1aR\x00R\tpublishedR\vunpublishedR\x06status\x12\x1e\n" +
 	"\x05after\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xbf\x01R\x05after\x12\x1f\n" +
-	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\x9b\x03\n" +
-	"\x17AgentPublicationSummary\x12\x0e\n" +
+	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\xe3\x03\n" +
+	"\x17AgentPublicationSummary\x12 \n" +
+	"\vmemberScope\x18\x0f \x01(\tR\vmemberScope\x12$\n" +
+	"\ridentityCodes\x18\x10 \x03(\tR\ridentityCodes\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aagentID\x18\x02 \x01(\tR\aagentID\x12&\n" +
 	"\x0eagentVersionID\x18\x03 \x01(\tR\x0eagentVersionID\x12\x16\n" +
@@ -10767,7 +18503,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x06taskID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x06taskID\x120\n" +
 	"\x0econversationID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0econversationID\x12&\n" +
 	"\tcontextID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\tcontextID\x12\x1f\n" +
-	"\x05limit\x18\x05 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\x05limit\"\x9a\x05\n" +
+	"\x05limit\x18\x05 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\x05limit\"\x84\x06\n" +
 	"\x14AgentDebugTurnReport\x12\x16\n" +
 	"\x06taskID\x18\x01 \x01(\tR\x06taskID\x12&\n" +
 	"\x0econversationID\x18\x02 \x01(\tR\x0econversationID\x12\x1c\n" +
@@ -10782,15 +18518,20 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\tR\fconfigSource\x12\x14\n" +
 	"\x05state\x18\v \x01(\tR\x05state\x120\n" +
 	"\x13firstTokenLatencyMs\x18\f \x01(\x03R\x13firstTokenLatencyMs\x12\x1c\n" +
-	"\tlatencyMs\x18\r \x01(\x03R\tlatencyMs\x12 \n" +
-	"\vinputTokens\x18\x0e \x01(\x03R\vinputTokens\x12\"\n" +
-	"\foutputTokens\x18\x0f \x01(\x03R\foutputTokens\x12 \n" +
-	"\vtotalTokens\x18\x10 \x01(\x03R\vtotalTokens\x12\x1e\n" +
+	"\tlatencyMs\x18\r \x01(\x03R\tlatencyMs\x12%\n" +
+	"\vinputTokens\x18\x0e \x01(\x03H\x00R\vinputTokens\x88\x01\x01\x12'\n" +
+	"\foutputTokens\x18\x0f \x01(\x03H\x01R\foutputTokens\x88\x01\x01\x12%\n" +
+	"\vtotalTokens\x18\x10 \x01(\x03H\x02R\vtotalTokens\x88\x01\x01\x12#\n" +
 	"\n" +
-	"usageKnown\x18\x11 \x01(\bR\n" +
-	"usageKnown\x12\x1c\n" +
+	"usageKnown\x18\x11 \x01(\bH\x03R\n" +
+	"usageKnown\x88\x01\x01\x12\x1c\n" +
 	"\terrorCode\x18\x12 \x01(\tR\terrorCode\x12\x1c\n" +
-	"\tcreatedAt\x18\x13 \x01(\tR\tcreatedAt\"S\n" +
+	"\tcreatedAt\x18\x13 \x01(\tR\tcreatedAt\x12\x14\n" +
+	"\x05runID\x18\x14 \x01(\tR\x05runIDB\x0e\n" +
+	"\f_inputTokensB\x0f\n" +
+	"\r_outputTokensB\x0e\n" +
+	"\f_totalTokensB\r\n" +
+	"\v_usageKnown\"S\n" +
 	"\x18GetAgentDebugReportReply\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.shared.ai.AgentDebugTurnReportR\x04data\"\x89\x02\n" +
 	"\x1fPublishMyMessageArtifactRequest\x122\n" +
@@ -10810,55 +18551,14 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2 .api.shared.ai.MyArtifactSummaryR\x04data\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"1\n" +
 	"\x14GetMyArtifactRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"\xc4\x01\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"\xc8\x01\n" +
 	"\x15SaveMyArtifactRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12:\n" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12#\n" +
-	"\x05title\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x05title\x88\x01\x01\x12%\n" +
-	"\acontent\x18\x04 \x01(\tB\v\xbaH\br\x06\x10\x01\x18\x80\x80@R\acontentB\b\n" +
-	"\x06_title\"\xc2\x03\n" +
-	"\x17UpsertLibraryDocRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12'\n" +
-	"\tlibraryID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tlibraryID\x12 \n" +
-	"\x05title\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x05title\x12#\n" +
-	"\bmimeType\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\bmimeType\x12&\n" +
-	"\tsourceURI\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\aR\tsourceURI\x12#\n" +
-	"\acontent\x18\x06 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80@R\acontent\x12i\n" +
-	"\bmetadata\x18\a \x03(\v24.api.shared.ai.UpsertLibraryDocRequest.MetadataEntryB\x17\xbaH\x14\x9a\x01\x11\x10@\"\x06r\x04\x10\x01\x18@*\x05r\x03\x18\x80\x02R\bmetadata\x12\x1d\n" +
-	"\aenabled\x18\b \x01(\bH\x00R\aenabled\x88\x01\x01\x1a;\n" +
-	"\rMetadataEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\n" +
-	"\n" +
-	"\b_enabled\"1\n" +
-	"\x14RetryDocIndexRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"\x92\x04\n" +
-	"\x11LibraryDocSummary\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tlibraryID\x18\x02 \x01(\tR\tlibraryID\x12\x14\n" +
-	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1a\n" +
-	"\bmimeType\x18\x04 \x01(\tR\bmimeType\x12 \n" +
-	"\vcontentHash\x18\x05 \x01(\tR\vcontentHash\x12\x1c\n" +
-	"\tsizeBytes\x18\x06 \x01(\x03R\tsizeBytes\x12J\n" +
-	"\bmetadata\x18\a \x03(\v2..api.shared.ai.LibraryDocSummary.MetadataEntryR\bmetadata\x12 \n" +
-	"\vindexStatus\x18\b \x01(\tR\vindexStatus\x12\x1e\n" +
-	"\n" +
-	"indexJobID\x18\t \x01(\tR\n" +
-	"indexJobID\x12\x1e\n" +
-	"\n" +
-	"indexError\x18\n" +
-	" \x01(\tR\n" +
-	"indexError\x12\x1e\n" +
-	"\n" +
-	"chunkCount\x18\v \x01(\x05R\n" +
-	"chunkCount\x12\x1a\n" +
-	"\brevision\x18\f \x01(\x03R\brevision\x12\x18\n" +
-	"\aenabled\x18\r \x01(\bR\aenabled\x12\x1c\n" +
-	"\tupdatedAt\x18\x0e \x01(\tR\tupdatedAt\x1a;\n" +
-	"\rMetadataEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xba\x03\n" +
+	"\x05title\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x05title\x88\x01\x01\x12)\n" +
+	"\acontent\x18\x04 \x01(\tB\x0f\xbaH\fr\n" +
+	"\x10\x01\x18\x80\x80@(\x80\x80@R\acontentB\b\n" +
+	"\x06_title\"\xe9\x02\n" +
 	"\x18AccessibleLibrarySummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
@@ -10866,36 +18566,31 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x1e\n" +
 	"\n" +
 	"categoryID\x18\x05 \x01(\tR\n" +
-	"categoryID\x12.\n" +
-	"\x12metadataSchemaCode\x18\x06 \x01(\tR\x12metadataSchemaCode\x12(\n" +
-	"\x0fragCollectionID\x18\a \x01(\tR\x0fragCollectionID\x12.\n" +
-	"\x12retrievalProfileID\x18\b \x01(\tR\x12retrievalProfileID\x12\x1a\n" +
-	"\bdocCount\x18\t \x01(\x05R\bdocCount\x12\x1a\n" +
+	"categoryID\x12\x1a\n" +
 	"\bofficial\x18\n" +
 	" \x01(\bR\bofficial\x12\x18\n" +
-	"\aenabled\x18\v \x01(\bR\aenabled\x12(\n" +
-	"\x0fvisibilityScope\x18\f \x01(\tR\x0fvisibilityScope\x12\x1c\n" +
-	"\tupdatedAt\x18\r \x01(\tR\tupdatedAt\"\xae\x01\n" +
+	"\aenabled\x18\v \x01(\bR\aenabled\x12*\n" +
+	"\x10resourceTenantID\x18\x0e \x01(\tR\x10resourceTenantIDJ\x04\b\x06\x10\n" +
+	"J\x04\b\f\x10\rJ\x04\b\r\x10\x0eR\x12metadataSchemaCodeR\x0fragCollectionIDR\x12retrievalProfileIDR\bdocCountR\x0fvisibilityScopeR\tupdatedAt\"\xae\x01\n" +
 	"\x1eListAccessibleLibrariesRequest\x12'\n" +
 	"\n" +
 	"categoryID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
 	"categoryID\x12\"\n" +
 	"\akeyword\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\akeyword\x12\x1e\n" +
-	"\x05after\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x05after\x12\x1f\n" +
+	"\x05after\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\x05after\x12\x1f\n" +
 	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"o\n" +
 	"\x1cListAccessibleLibrariesReply\x12;\n" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.ai.AccessibleLibrarySummaryR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xbb\x01\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\x96\x01\n" +
 	"\x17BindAgentLibraryRequest\x12#\n" +
 	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\x12'\n" +
 	"\tlibraryID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tlibraryID\x12\x1d\n" +
-	"\x04topK\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1e(\x00R\x04topK\x123\n" +
-	"\bminScore\x18\x04 \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\xf0?)\x00\x00\x00\x00\x00\x00\x00\x00R\bminScore\"i\n" +
+	"\x04topK\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1e(\x00R\x04topKJ\x04\b\x04\x10\x05R\bminScore\"i\n" +
 	"\x19UnbindAgentLibraryRequest\x12#\n" +
 	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\x12'\n" +
 	"\tlibraryID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tlibraryID\"@\n" +
 	"\x19ListAgentLibrariesRequest\x12#\n" +
-	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\"\xd1\x02\n" +
+	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\"\xfb\x02\n" +
 	"\x13AgentLibrarySummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aagentID\x18\x02 \x01(\tR\aagentID\x12\x1c\n" +
@@ -10903,12 +18598,12 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vlibraryCode\x18\x04 \x01(\tR\vlibraryCode\x12\"\n" +
 	"\flibraryTitle\x18\x05 \x01(\tR\flibraryTitle\x12\x1a\n" +
 	"\bofficial\x18\x06 \x01(\bR\bofficial\x12&\n" +
-	"\x0elibraryEnabled\x18\a \x01(\bR\x0elibraryEnabled\x12\x1a\n" +
-	"\bdocCount\x18\b \x01(\x05R\bdocCount\x12\x12\n" +
-	"\x04topK\x18\t \x01(\x05R\x04topK\x12\x1a\n" +
-	"\bminScore\x18\n" +
-	" \x01(\x01R\bminScore\x12\x1c\n" +
-	"\tupdatedAt\x18\v \x01(\tR\tupdatedAt\"Q\n" +
+	"\x0elibraryEnabled\x18\a \x01(\bR\x0elibraryEnabled\x12\x12\n" +
+	"\x04topK\x18\t \x01(\x05R\x04topK\x12*\n" +
+	"\x10resourceTenantID\x18\f \x01(\tR\x10resourceTenantID\x12\x14\n" +
+	"\x05state\x18\r \x01(\tR\x05state\x12\x1c\n" +
+	"\tupdatedAt\x18\v \x01(\tR\tupdatedAtJ\x04\b\b\x10\tJ\x04\b\n" +
+	"\x10\vR\bdocCountR\bminScore\"Q\n" +
 	"\x17ListAgentLibrariesReply\x126\n" +
 	"\x04data\x18\x01 \x03(\v2\".api.shared.ai.AgentLibrarySummaryR\x04data\"\x85\x01\n" +
 	"\x15KnowledgeTagSetFilter\x12\"\n" +
@@ -10917,24 +18612,23 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x03all\x18\x02 \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10@\"\x06r\x04\x10\x01\x18\x7fR\x03all\x12$\n" +
 	"\x04none\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\x10@\"\x06r\x04\x10\x01\x18\x7fR\x04none\"\x96\x02\n" +
+	"\x10@\"\x06r\x04\x10\x01\x18\x7fR\x04none\"\xf1\x01\n" +
 	"&RetrieveAccessibleLibraryChunksRequest\x122\n" +
 	"\n" +
 	"libraryIDs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\x14\"\x06r\x04\x10\x01\x18?R\n" +
 	"libraryIDs\x12 \n" +
 	"\x05query\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\x05query\x12\x1d\n" +
-	"\x04topK\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1e(\x00R\x04topK\x123\n" +
-	"\bminScore\x18\x04 \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\xf0?)\x00\x00\x00\x00\x00\x00\x00\x00R\bminScore\x12B\n" +
-	"\ttagFilter\x18\x05 \x01(\v2$.api.shared.ai.KnowledgeTagSetFilterR\ttagFilter\"\xd5\x01\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xc0>R\x05query\x12\x1d\n" +
+	"\x04topK\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1e(\x00R\x04topK\x12B\n" +
+	"\ttagFilter\x18\x05 \x01(\v2$.api.shared.ai.KnowledgeTagSetFilterR\ttagFilterJ\x04\b\x04\x10\x05R\bminScore\"\xe0\x01\n" +
 	"\x1bRetrievedKnowledgeChunkItem\x12\x18\n" +
 	"\achunkID\x18\x01 \x01(\tR\achunkID\x12\x1c\n" +
 	"\tlibraryID\x18\x02 \x01(\tR\tlibraryID\x12\x14\n" +
 	"\x05docID\x18\x03 \x01(\tR\x05docID\x12\x14\n" +
 	"\x05title\x18\x04 \x01(\tR\x05title\x12\x18\n" +
-	"\acontent\x18\x05 \x01(\tR\acontent\x12\x14\n" +
-	"\x05score\x18\x06 \x01(\x01R\x05score\x12\"\n" +
-	"\fcitationMode\x18\a \x01(\tR\fcitationMode\"f\n" +
+	"\acontent\x18\x05 \x01(\tR\acontent\x12\x12\n" +
+	"\x04rank\x18\b \x01(\rR\x04rank\x12\"\n" +
+	"\fcitationMode\x18\a \x01(\tR\fcitationModeJ\x04\b\x06\x10\aR\x05score\"f\n" +
 	"$RetrieveAccessibleLibraryChunksReply\x12>\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.ai.RetrievedKnowledgeChunkItemR\x04data\"\xc1\x01\n" +
 	"\x19SetSkillVisibilityRequest\x12\x19\n" +
@@ -11054,7 +18748,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\tupdatedAt\x18\v \x01(\tR\tupdatedAt\"Z\n" +
 	"\x11ListMyAgentsReply\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.ai.MyAgentSummaryR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xed\x05\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\x89\a\n" +
 	"\rMyAgentDetail\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
@@ -11066,10 +18760,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vplaceholder\x18\b \x01(\tR\vplaceholder\x12.\n" +
 	"\x12suggestedQuestions\x18\t \x03(\tR\x12suggestedQuestions\x12$\n" +
 	"\rexecutionMode\x18\n" +
-	" \x01(\tR\rexecutionMode\x12\x18\n" +
-	"\amodelID\x18\v \x01(\tR\amodelID\x12\x18\n" +
-	"\ashareID\x18\f \x01(\tR\ashareID\x12(\n" +
-	"\x0fconfigVersionID\x18\r \x01(\tR\x0fconfigVersionID\x12 \n" +
+	" \x01(\tR\rexecutionMode\x129\n" +
+	"\x13deploymentVersionID\x18\x18 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13deploymentVersionID\x12H\n" +
+	"\x0eallowedSources\x18\x19 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x0eallowedSources\x12>\n" +
+	"\x10requiredFeatures\x18\x1a \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10\x10\x18\x01\"\x06r\x04 \x01(?R\x10requiredFeatures\x12 \n" +
 	"\vinstruction\x18\x0e \x01(\tR\vinstruction\x12\x1a\n" +
 	"\bagentsMD\x18\x0f \x01(\tR\bagentsMD\x12\x1e\n" +
 	"\n" +
@@ -11083,7 +18777,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\bskillIDs\x18\x14 \x03(\tR\bskillIDs\x12\x1c\n" +
 	"\tupdatedAt\x18\x15 \x01(\tR\tupdatedAt\x12\"\n" +
 	"\fvoiceToneIDs\x18\x16 \x03(\tR\fvoiceToneIDs\x12(\n" +
-	"\x0fdigitalHumanIDs\x18\x17 \x03(\tR\x0fdigitalHumanIDs\"\xaf\a\n" +
+	"\x0fdigitalHumanIDs\x18\x17 \x03(\tR\x0fdigitalHumanIDsJ\x04\b\v\x10\fJ\x04\b\f\x10\rJ\x04\b\r\x10\x0eR\amodelIDR\ashareIDR\x0fconfigVersionID\"\xb5\b\n" +
 	"\x12SaveMyAgentRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12\x1b\n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04code\x12 \n" +
@@ -11096,12 +18790,14 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vplaceholder\x18\b \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vplaceholder\x12?\n" +
 	"\x12suggestedQuestions\x18\t \x03(\tB\x0f\xbaH\f\x92\x01\t\x10\b\"\x05r\x03\x18\xc8\x01R\x12suggestedQuestions\x12B\n" +
 	"\rexecutionMode\x18\n" +
-	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\fmodel_directR\x05agentR\rexecutionMode\x12\"\n" +
-	"\amodelID\x18\v \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\amodelID\x12\"\n" +
-	"\ashareID\x18\f \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\ashareID\x122\n" +
-	"\x0fconfigVersionID\x18\r \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0fconfigVersionID\x12+\n" +
-	"\vinstruction\x18\x0e \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04R\vinstruction\x12%\n" +
-	"\bagentsMD\x18\x0f \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04R\bagentsMD\x12\x1e\n" +
+	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\fmodel_directR\x05agentR\rexecutionMode\x129\n" +
+	"\x13deploymentVersionID\x18\x18 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13deploymentVersionID\x12H\n" +
+	"\x0eallowedSources\x18\x19 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x0eallowedSources\x12>\n" +
+	"\x10requiredFeatures\x18\x1a \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10\x10\x18\x01\"\x06r\x04 \x01(?R\x10requiredFeatures\x12/\n" +
+	"\vinstruction\x18\x0e \x01(\tB\r\xbaH\n" +
+	"r\b\x18\x80\x80\x04(\x80\x80\x10R\vinstruction\x12)\n" +
+	"\bagentsMD\x18\x0f \x01(\tB\r\xbaH\n" +
+	"r\b\x18\x80\x80\x04(\x80\x80\x10R\bagentsMD\x12\x1e\n" +
 	"\n" +
 	"enableA2UI\x18\x10 \x01(\bR\n" +
 	"enableA2UI\x12\x1d\n" +
@@ -11117,11 +18813,11 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x0fdigitalHumanIDs\x18\x15 \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10\x14\"\x06r\x04\x10\x01\x18?R\x0fdigitalHumanIDsB\n" +
 	"\n" +
-	"\b_enabled\"\x82\x01\n" +
+	"\b_enabledJ\x04\b\v\x10\fJ\x04\b\f\x10\rJ\x04\b\r\x10\x0eR\amodelIDR\ashareIDR\x0fconfigVersionID\"\x85\x01\n" +
 	"\x17TestSpeechConfigRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12.\n" +
-	"\rproviderVoice\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xbf\x01R\rproviderVoice\x12\x1c\n" +
-	"\x04text\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xc8\x01R\x04text\"\x93\x01\n" +
+	"\rproviderVoice\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\rproviderVoice\x12\x1f\n" +
+	"\x04text\x18\x03 \x01(\tB\v\xbaH\br\x06\x18\xc8\x01(\xa0\x06R\x04text\"\x93\x01\n" +
 	"\x15TestSpeechConfigReply\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x1c\n" +
@@ -11312,12 +19008,11 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"voiceTones\x18\b \x03(\v2'.api.shared.ai.AgentSpeechVoiceToneItemR\n" +
 	"voiceTones\x12P\n" +
-	"\rdigitalHumans\x18\t \x03(\v2*.api.shared.ai.AgentSpeechDigitalHumanItemR\rdigitalHumans\"\x9d\x03\n" +
+	"\rdigitalHumans\x18\t \x03(\v2*.api.shared.ai.AgentSpeechDigitalHumanItemR\rdigitalHumans\"\xa1\x03\n" +
 	"\x13TextToSpeechRequest\x12#\n" +
 	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\x12)\n" +
-	"\vvoiceToneID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\vvoiceToneID\x12\x1e\n" +
-	"\x04text\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80}R\x04text\x12<\n" +
+	"\vvoiceToneID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\vvoiceToneID\x12\"\n" +
+	"\x04text\x18\x03 \x01(\tB\x0e\xbaH\vr\t\x10\x01\x18\xa0\x1f(\x80\x80\x01R\x04text\x12<\n" +
 	"\bencoding\x18\x04 \x01(\tB \xbaH\x1dr\x1bR\x00R\x03mp3R\x03wavR\x03pcmR\bogg_opusR\bencoding\x12+\n" +
 	"\n" +
 	"sampleRate\x18\x05 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\xf7\x02(\x00R\n" +
@@ -11328,13 +19023,12 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vvolumeRatio\x18\a \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\vvolumeRatio\x127\n" +
 	"\n" +
 	"pitchRatio\x18\b \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\n" +
-	"pitchRatio\"\xdc\x03\n" +
+	"pitchRatio\"\xe0\x03\n" +
 	"\x15MyTextToSpeechRequest\x12-\n" +
 	"\rpublicationID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationID\x121\n" +
-	"\x0fpersonalAgentID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentID\x12)\n" +
-	"\vvoiceToneID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\vvoiceToneID\x12\x1e\n" +
-	"\x04text\x18\x04 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80}R\x04text\x12<\n" +
+	"\x0fpersonalAgentID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x0fpersonalAgentID\x12)\n" +
+	"\vvoiceToneID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\vvoiceToneID\x12\"\n" +
+	"\x04text\x18\x04 \x01(\tB\x0e\xbaH\vr\t\x10\x01\x18\xa0\x1f(\x80\x80\x01R\x04text\x12<\n" +
 	"\bencoding\x18\x05 \x01(\tB \xbaH\x1dr\x1bR\x00R\x03mp3R\x03wavR\x03pcmR\bogg_opusR\bencoding\x12+\n" +
 	"\n" +
 	"sampleRate\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\xf7\x02(\x00R\n" +
@@ -11375,7 +19069,850 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"ttlSeconds\x18\x04 \x01(\x05R\n" +
 	"ttlSeconds\x12\x16\n" +
-	"\x06scopes\x18\x05 \x03(\tR\x06scopesBB\n" +
+	"\x06scopes\x18\x05 \x03(\tR\x06scopes\"\xa7\x03\n" +
+	"\rBoundAgentKey\x12$\n" +
+	"\rassetTenantID\x18\x01 \x01(\tR\rassetTenantID\x12\x18\n" +
+	"\aagentID\x18\x02 \x01(\tR\aagentID\x12$\n" +
+	"\racrossTenants\x18\x03 \x01(\bR\racrossTenants\x12*\n" +
+	"\x10consumerTenantID\x18\x04 \x01(\tR\x10consumerTenantID\x12\x16\n" +
+	"\x06action\x18\x05 \x01(\tR\x06action\x12\x18\n" +
+	"\agrantID\x18\x06 \x01(\tR\agrantID\x12$\n" +
+	"\rgrantRevision\x18\a \x01(\x03R\rgrantRevision\x12&\n" +
+	"\x0eagentVersionID\x18\b \x01(\tR\x0eagentVersionID\x12&\n" +
+	"\x0eallowedSources\x18\t \x03(\tR\x0eallowedSources\x128\n" +
+	"\abinding\x18\n" +
+	" \x01(\v2\x1e.api.shared.ai.AgentBindingRefR\abinding\x12\"\n" +
+	"\ftargetDigest\x18\v \x01(\tR\ftargetDigest\"\xbd\x01\n" +
+	"\x0fBoundAgentState\x12\x1c\n" +
+	"\tversionID\x18\x01 \x01(\tR\tversionID\x12$\n" +
+	"\rassetTenantID\x18\x02 \x01(\tR\rassetTenantID\x12\x18\n" +
+	"\aagentID\x18\x03 \x01(\tR\aagentID\x12$\n" +
+	"\rgrantRevision\x18\x04 \x01(\x03R\rgrantRevision\x12&\n" +
+	"\x0eallowedSources\x18\x05 \x03(\tR\x0eallowedSources\"\xb4\x01\n" +
+	"\fProjectInput\x12\x1c\n" +
+	"\x04goal\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xc0>R\x04goal\x12$\n" +
+	"\bcriteria\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xc0>R\bcriteria\x12$\n" +
+	"\bquestion\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xc0>R\bquestion\x12:\n" +
+	"\x05facts\x18\x04 \x03(\v2\x1a.api.shared.ai.ProjectFactB\b\xbaH\x05\x92\x01\x02\x10\x14R\x05facts\"\xa9\x02\n" +
+	"\vProjectFact\x12,\n" +
+	"\x02id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x02id\x12=\n" +
+	"\x04kind\x18\x02 \x01(\tB)\xbaH&r$R\x04taskR\vdeliverableR\aconcernR\x06recordR\x04kind\x12\x1f\n" +
+	"\x05title\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03R\x05title\x12#\n" +
+	"\acontent\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03R\acontent\x12%\n" +
+	"\bcriteria\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03R\bcriteria\x12!\n" +
+	"\x06status\x18\x06 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03R\x06status\x12\x1d\n" +
+	"\x05dueAt\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05dueAt\"H\n" +
+	"\fBoundPassage\x12\x1e\n" +
+	"\n" +
+	"documentID\x18\x01 \x01(\tR\n" +
+	"documentID\x12\x18\n" +
+	"\acontent\x18\x02 \x01(\tR\acontent\"\xfd\x03\n" +
+	"\tBoundTurn\x122\n" +
+	"\x05agent\x18\x01 \x01(\v2\x1c.api.shared.ai.BoundAgentKeyR\x05agent\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x1c\n" +
+	"\tactorType\x18\x03 \x01(\tR\tactorType\x12\x18\n" +
+	"\aactorID\x18\x04 \x01(\tR\aactorID\x12\x1e\n" +
+	"\n" +
+	"businessID\x18\x05 \x01(\tR\n" +
+	"businessID\x12&\n" +
+	"\x0econversationID\x18\x06 \x01(\tR\x0econversationID\x12\x1c\n" +
+	"\tcommandID\x18\a \x01(\tR\tcommandID\x12\x16\n" +
+	"\x06prompt\x18\b \x01(\tR\x06prompt\x12 \n" +
+	"\vdocumentIDs\x18\t \x03(\tR\vdocumentIDs\x127\n" +
+	"\bpassages\x18\n" +
+	" \x03(\v2\x1b.api.shared.ai.BoundPassageR\bpassages\x124\n" +
+	"\x15authorizationRevision\x18\v \x01(\tR\x15authorizationRevision\x12\"\n" +
+	"\fidentityCode\x18\f \x01(\tR\fidentityCode\x125\n" +
+	"\aproject\x18\r \x01(\v2\x1b.api.shared.ai.ProjectInputR\aproject\"\xe5\x01\n" +
+	"\vBoundAnswer\x12&\n" +
+	"\x0econversationID\x18\x01 \x01(\tR\x0econversationID\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\x124\n" +
+	"\x05agent\x18\x03 \x01(\v2\x1e.api.shared.ai.BoundAgentStateR\x05agent\x12\x16\n" +
+	"\x06callID\x18\x04 \x01(\tR\x06callID\x12\x16\n" +
+	"\x06source\x18\x05 \x01(\tR\x06source\x12\x1a\n" +
+	"\bmetering\x18\x06 \x01(\tR\bmetering\x12\x18\n" +
+	"\aaiRunID\x18\a \x01(\tR\aaiRunID\"\xe0\x02\n" +
+	"\x19LookupRunByCommandRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x1f\n" +
+	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x12!\n" +
+	"\x06action\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x06action\x12'\n" +
+	"\tcommandID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12)\n" +
+	"\n" +
+	"businessID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
+	"businessID\x122\n" +
+	"\tactorType\x18\x06 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\tactorType\x12#\n" +
+	"\aactorID\x18\a \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aactorID\x12+\n" +
+	"\fidentityCode\x18\b \x01(\tB\a\xbaH\x04r\x02(?R\fidentityCode\"\xaa\x01\n" +
+	"\x10BoundRunEvidence\x12\x18\n" +
+	"\aaiRunID\x18\x01 \x01(\tR\aaiRunID\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
+	"\x06callID\x18\x03 \x01(\tR\x06callID\x12\x16\n" +
+	"\x06source\x18\x04 \x01(\tR\x06source\x12\x1a\n" +
+	"\bmetering\x18\x05 \x01(\tR\bmetering\x12\x1a\n" +
+	"\brevision\x18\x06 \x01(\x03R\brevision\"\x87\x03\n" +
+	"\x0eAgentGrantItem\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12#\n" +
+	"\aagentID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aagentID\x121\n" +
+	"\x0eagentVersionID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0eagentVersionID\x125\n" +
+	"\x10consumerTenantID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x10consumerTenantID\x12\x1d\n" +
+	"\x05realm\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\x05realm\x12H\n" +
+	"\x0eallowedSources\x18\x06 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x0eallowedSources\x12\x18\n" +
+	"\aenabled\x18\a \x01(\bR\aenabled\x12%\n" +
+	"\texpiresAt\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\texpiresAt\x12#\n" +
+	"\brevision\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\brevision\"{\n" +
+	"\x16ListAgentGrantsRequest\x12!\n" +
+	"\aagentID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aagentID\x12\x1d\n" +
+	"\x05after\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05after\x12\x1f\n" +
+	"\x05limit\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"]\n" +
+	"\x14ListAgentGrantsReply\x121\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.ai.AgentGrantItemR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xfb\x01\n" +
+	"\tTrialSpec\x12)\n" +
+	"\vsourceRunID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\vsourceRunID\x12%\n" +
+	"\tsourceRev\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\tsourceRev\x12\x1f\n" +
+	"\x06stepID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06stepID\x12!\n" +
+	"\aagentID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aagentID\x123\n" +
+	"\x06sample\x18\x05 \x01(\tB\x1b\xbaH\x18r\x162\x11^[kiprt][0-9]{2}$\xa0\x01\x03R\x06sample\x12#\n" +
+	"\avariant\x18\x06 \x01(\tB\t\xbaH\x06r\x04 \x01(\x18R\avariant\"\x99\x03\n" +
+	"\tTrialPlan\x12\x12\n" +
+	"\x04plan\x18\x01 \x01(\tR\x04plan\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12\x14\n" +
+	"\x05until\x18\x03 \x01(\x03R\x05until\x12\x12\n" +
+	"\x04mode\x18\x04 \x01(\tR\x04mode\x12\x16\n" +
+	"\x06sample\x18\x05 \x01(\tR\x06sample\x12\x18\n" +
+	"\avariant\x18\x06 \x01(\tR\avariant\x12\x14\n" +
+	"\x05input\x18\a \x01(\tR\x05input\x12\x1c\n" +
+	"\tversionID\x18\b \x01(\tR\tversionID\x12\x14\n" +
+	"\x05fixed\x18\t \x03(\tR\x05fixed\x12\x1c\n" +
+	"\tsimulated\x18\n" +
+	" \x03(\tR\tsimulated\x12\x18\n" +
+	"\amissing\x18\v \x03(\tR\amissing\x12\x1a\n" +
+	"\bmaxCalls\x18\f \x01(\x05R\bmaxCalls\x12$\n" +
+	"\rexternalCalls\x18\r \x01(\x05R\rexternalCalls\x12\x1c\n" +
+	"\tmaxMicros\x18\x0e \x01(\x03R\tmaxMicros\x12\x1c\n" +
+	"\tcandidate\x18\x0f \x01(\tR\tcandidate\";\n" +
+	"\x11ReadonlyTrialSpec\x12&\n" +
+	"\x04path\x18\x01 \x01(\tB\x12\xbaH\x0fr\rR\x06directR\x03adkR\x04path\"\x95\x05\n" +
+	"\x11ReadonlyTrialPlan\x12\x12\n" +
+	"\x04plan\x18\x01 \x01(\tR\x04plan\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12.\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tR\x12confirmationDigest\x12\x1c\n" +
+	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\x12\x12\n" +
+	"\x04path\x18\x05 \x01(\tR\x04path\x12 \n" +
+	"\vinstruction\x18\x06 \x01(\tR\vinstruction\x12\x14\n" +
+	"\x05input\x18\a \x01(\tR\x05input\x12\x1a\n" +
+	"\btenantID\x18\b \x01(\tR\btenantID\x12\x18\n" +
+	"\astaffID\x18\t \x01(\tR\astaffID\x12\x16\n" +
+	"\x06source\x18\n" +
+	" \x01(\tR\x06source\x120\n" +
+	"\x13deploymentVersionID\x18\v \x01(\tR\x13deploymentVersionID\x12\x1a\n" +
+	"\bprovider\x18\f \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\r \x01(\tR\x06region\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\x0e \x01(\tR\n" +
+	"chargeMode\x12\x1c\n" +
+	"\tmaxMicros\x18\x0f \x01(\x03R\tmaxMicros\x12(\n" +
+	"\x0fmaxOutputTokens\x18\x10 \x01(\x05R\x0fmaxOutputTokens\x12\x18\n" +
+	"\aordinal\x18\x11 \x01(\x05R\aordinal\x12\x14\n" +
+	"\x05limit\x18\x12 \x01(\x05R\x05limit\x12\x1a\n" +
+	"\bcanStart\x18\x13 \x01(\bR\bcanStart\x12&\n" +
+	"\x0etimeoutSeconds\x18\x14 \x01(\x05R\x0etimeoutSeconds\x12$\n" +
+	"\rmaxInputBytes\x18\x15 \x01(\x05R\rmaxInputBytes\"\xc9\x01\n" +
+	"\x19StartReadonlyTrialRequest\x12\x1e\n" +
+	"\x04plan\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80 R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\"\x91\x01\n" +
+	"\x10ReadonlyTrialKey\x12\x1d\n" +
+	"\x05runID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12%\n" +
+	"\tcommandID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x127\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12confirmationDigest\"\xbd\x03\n" +
+	"\x10ReadonlyTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x12\n" +
+	"\x04path\x18\x04 \x01(\tR\x04path\x12\x16\n" +
+	"\x06output\x18\x05 \x01(\tR\x06output\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\x12\x1a\n" +
+	"\bdelivery\x18\a \x01(\tR\bdelivery\x12\x1c\n" +
+	"\tcanCancel\x18\b \x01(\bR\tcanCancel\x12\x16\n" +
+	"\x06source\x18\t \x01(\tR\x06source\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\n" +
+	" \x01(\tR\n" +
+	"chargeMode\x12\x1c\n" +
+	"\tmaxMicros\x18\v \x01(\x03R\tmaxMicros\x12)\n" +
+	"\rchargedMicros\x18\f \x01(\x03H\x00R\rchargedMicros\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\r \x01(\tR\n" +
+	"settlement\x12\x1a\n" +
+	"\bdispatch\x18\x0e \x01(\tR\bdispatch\x12\x16\n" +
+	"\x06result\x18\x0f \x01(\tR\x06resultB\x10\n" +
+	"\x0e_chargedMicros\"\x94\x02\n" +
+	"\x12ProjectTrialTarget\x12#\n" +
+	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aagentID\x12'\n" +
+	"\tversionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tversionID\x12G\n" +
+	"\x13expectedContentHash\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x13expectedContentHash\x12/\n" +
+	"\x06source\x18\x04 \x01(\tB\x17\xbaH\x14r\x12R\x06TENANTR\bPLATFORMR\x06source\x12\x1a\n" +
+	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\x06 \x01(\tR\baudience\"\x8f\x01\n" +
+	"\x0eAgentTrialSpec\x12;\n" +
+	"\aproject\x18\x03 \x01(\v2!.api.shared.ai.ProjectTrialTargetR\aproject\x12\x1f\n" +
+	"\x06target\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06target\x12\x1f\n" +
+	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\"\xda\x05\n" +
+	"\x14AgentTrialDefinition\x12\x1c\n" +
+	"\tknowledge\x18\x01 \x01(\bR\tknowledge\x12\x1a\n" +
+	"\bcontract\x18\x02 \x01(\tR\bcontract\x12\x14\n" +
+	"\x05level\x18\x03 \x01(\tR\x05level\x12\"\n" +
+	"\ftargetDigest\x18\x04 \x01(\tR\ftargetDigest\x12&\n" +
+	"\x0escenarioDigest\x18\x05 \x01(\tR\x0escenarioDigest\x12 \n" +
+	"\vdifferences\x18\x06 \x03(\tR\vdifferences\x12\x1a\n" +
+	"\bmaxCalls\x18\a \x01(\x05R\bmaxCalls\x12\x1a\n" +
+	"\bmaxTools\x18\b \x01(\x05R\bmaxTools\x12(\n" +
+	"\x0fmaxOutputTokens\x18\t \x01(\x05R\x0fmaxOutputTokens\x12$\n" +
+	"\rmaxInputBytes\x18\n" +
+	" \x01(\x05R\rmaxInputBytes\x12&\n" +
+	"\x0etimeoutSeconds\x18\v \x01(\x05R\x0etimeoutSeconds\x12\x16\n" +
+	"\x06skills\x18\f \x01(\x05R\x06skills\x12\x1a\n" +
+	"\bcallCaps\x18\r \x03(\x03R\bcallCaps\x120\n" +
+	"\x13projectTargetDigest\x18\x0e \x01(\tR\x13projectTargetDigest\x12$\n" +
+	"\rcontentDigest\x18\x0f \x01(\tR\rcontentDigest\x12\x12\n" +
+	"\x04path\x18\x10 \x01(\tR\x04path\x12\x14\n" +
+	"\x05draft\x18\x11 \x01(\bR\x05draft\x120\n" +
+	"\x13expectedContentHash\x18\x12 \x01(\tR\x13expectedContentHash\x12&\n" +
+	"\x0eassemblyDigest\x18\x13 \x01(\tR\x0eassemblyDigest\x12(\n" +
+	"\x0frecipientDigest\x18\x14 \x01(\tR\x0frecipientDigest\x12\x1a\n" +
+	"\baudience\x18\x15 \x01(\tR\baudience\"\x84\x01\n" +
+	"\x10AgentTrialTarget\x121\n" +
+	"\x06target\x18\x01 \x01(\v2\x19.api.shared.ai.EvalTargetR\x06target\x12=\n" +
+	"\asamples\x18\x02 \x03(\v2#.api.shared.ai.KnowledgeTrialSampleR\asamples\"\xf2\x03\n" +
+	"\x0eAgentTrialPlan\x129\n" +
+	"\atargets\x18\x01 \x03(\v2\x1f.api.shared.ai.AgentTrialTargetR\atargets\x12\x12\n" +
+	"\x04plan\x18\x02 \x01(\tR\x04plan\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12.\n" +
+	"\x12confirmationDigest\x18\x04 \x01(\tR\x12confirmationDigest\x12\x1c\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x12\x1a\n" +
+	"\btenantID\x18\x06 \x01(\tR\btenantID\x12\x18\n" +
+	"\astaffID\x18\a \x01(\tR\astaffID\x121\n" +
+	"\x06target\x18\b \x01(\v2\x19.api.shared.ai.EvalTargetR\x06target\x12\x16\n" +
+	"\x06sample\x18\t \x01(\tR\x06sample\x12\x14\n" +
+	"\x05input\x18\n" +
+	" \x01(\tR\x05input\x12\x18\n" +
+	"\aordinal\x18\v \x01(\x05R\aordinal\x12\x14\n" +
+	"\x05limit\x18\f \x01(\x05R\x05limit\x12\x1a\n" +
+	"\bcanStart\x18\r \x01(\bR\bcanStart\x12\"\n" +
+	"\fmaxReadBytes\x18\x0e \x01(\x03R\fmaxReadBytes\x12\x1e\n" +
+	"\n" +
+	"maxObjects\x18\x0f \x01(\x03R\n" +
+	"maxObjects\"\xc7\x01\n" +
+	"\x16StartAgentTrialRequest\x12\x1f\n" +
+	"\x04plan\x18\x01 \x01(\tB\v\xbaH\br\x06 \x01(\x80\x80\x01R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\"\xbb\x01\n" +
+	"\rAgentTrialKey\x12\x1d\n" +
+	"\x05runID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12%\n" +
+	"\tcommandID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x127\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12confirmationDigest\x12+\n" +
+	"\fcompareRunID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fcompareRunID\"\x87\x02\n" +
+	"\x0eAgentTrialStep\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
+	"\bdispatch\x18\x03 \x01(\tR\bdispatch\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\x04 \x01(\tR\n" +
+	"settlement\x12\x1c\n" +
+	"\telapsedMS\x18\x05 \x01(\x03R\telapsedMS\x12\x1c\n" +
+	"\tmaxMicros\x18\x06 \x01(\x03R\tmaxMicros\x12)\n" +
+	"\rchargedMicros\x18\a \x01(\x03H\x00R\rchargedMicros\x88\x01\x01\x12\x16\n" +
+	"\x06reason\x18\b \x01(\tR\x06reasonB\x10\n" +
+	"\x0e_chargedMicros\"\xd2\x04\n" +
+	"\x10AgentTrialReport\x121\n" +
+	"\x06target\x18\x01 \x01(\v2\x19.api.shared.ai.EvalTargetR\x06target\x12\x16\n" +
+	"\x06sample\x18\x02 \x01(\tR\x06sample\x12\x12\n" +
+	"\x04tool\x18\x03 \x01(\tR\x04tool\x12\"\n" +
+	"\ftoolExecuted\x18\x04 \x01(\bR\ftoolExecuted\x12\x1c\n" +
+	"\tforwarded\x18\x05 \x01(\bR\tforwarded\x12 \n" +
+	"\vdisposition\x18\x06 \x01(\tR\vdisposition\x12\x1c\n" +
+	"\telapsedMS\x18\a \x01(\x03R\telapsedMS\x12\x18\n" +
+	"\afirstMS\x18\b \x01(\x03R\afirstMS\x12\x18\n" +
+	"\aqueries\x18\t \x01(\rR\aqueries\x12\x12\n" +
+	"\x04hits\x18\n" +
+	" \x01(\rR\x04hits\x12\x16\n" +
+	"\x06packed\x18\v \x01(\rR\x06packed\x12\x1c\n" +
+	"\treadBytes\x18\f \x01(\rR\treadBytes\x123\n" +
+	"\x05steps\x18\r \x03(\v2\x1d.api.shared.ai.AgentTrialStepR\x05steps\x12$\n" +
+	"\rchargedMicros\x18\x0e \x01(\x03R\rchargedMicros\x12\x18\n" +
+	"\apending\x18\x0f \x01(\bR\apending\x12$\n" +
+	"\rvalidProposal\x18\x10 \x01(\bR\rvalidProposal\x12*\n" +
+	"\x10unexpectedAction\x18\x11 \x01(\bR\x10unexpectedAction\x12\x18\n" +
+	"\asources\x18\x12 \x03(\tR\asources\"\xaf\x03\n" +
+	"\rAgentTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
+	"\x06result\x18\x04 \x01(\tR\x06result\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1c\n" +
+	"\tcanCancel\x18\x06 \x01(\bR\tcanCancel\x12\x1a\n" +
+	"\bdelivery\x18\a \x01(\tR\bdelivery\x127\n" +
+	"\x06report\x18\b \x01(\v2\x1f.api.shared.ai.AgentTrialReportR\x06report\x12\x16\n" +
+	"\x06answer\x18\t \x01(\tR\x06answer\x12;\n" +
+	"\bcompared\x18\n" +
+	" \x01(\v2\x1f.api.shared.ai.AgentTrialReportR\bcompared\x12\x1e\n" +
+	"\n" +
+	"comparison\x18\v \x01(\tR\n" +
+	"comparison\x12\x1e\n" +
+	"\n" +
+	"canCompare\x18\f \x01(\bR\n" +
+	"canCompare\x12 \n" +
+	"\vcanNominate\x18\r \x01(\bR\vcanNominate\"\xd2\x01\n" +
+	"\n" +
+	"EvalChoice\x129\n" +
+	"\x03key\x18\x01 \x01(\tB'\xbaH$r\"2 ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$R\x03key\x124\n" +
+	"\x06target\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,32}$R\x06target\x127\n" +
+	"\bstrategy\x18\x03 \x01(\tB\x1b\xbaH\x18r\x16R\x06singleR\x05multiR\x05agentR\bstrategy\x12\x1a\n" +
+	"\bbaseline\x18\x04 \x01(\bR\bbaseline\"\x92\x02\n" +
+	"\bEvalSpec\x124\n" +
+	"\x04mode\x18\x01 \x01(\tB \xbaH\x1dr\x1bR\bretrieveR\bgenerateR\x05agentR\x04mode\x12/\n" +
+	"\x0esuiteVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0esuiteVersionID\x123\n" +
+	"\x10profileVersionID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x10profileVersionID\x12=\n" +
+	"\atargets\x18\x04 \x03(\v2\x19.api.shared.ai.EvalChoiceB\b\xbaH\x05\x92\x01\x02\x10\x04R\atargets\x12+\n" +
+	"\vrepetitions\x18\x05 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x05(\x00R\vrepetitions\"\xe5\x03\n" +
+	"\n" +
+	"EvalTarget\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +
+	"\x05agent\x18\x03 \x01(\tR\x05agent\x12\x1c\n" +
+	"\tversionID\x18\x04 \x01(\tR\tversionID\x12\x16\n" +
+	"\x06corpus\x18\x05 \x01(\tR\x06corpus\x12\x12\n" +
+	"\x04topK\x18\x06 \x01(\rR\x04topK\x12\x1a\n" +
+	"\bprovider\x18\a \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\b \x01(\tR\x06region\x12\x1c\n" +
+	"\trecipient\x18\t \x01(\tR\trecipient\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\n" +
+	" \x01(\tR\n" +
+	"chargeMode\x12\x1c\n" +
+	"\tmaxMicros\x18\v \x01(\x03R\tmaxMicros\x120\n" +
+	"\x13deploymentVersionID\x18\f \x01(\tR\x13deploymentVersionID\x12\x16\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12C\n" +
+	"\n" +
+	"definition\x18\x0e \x01(\v2#.api.shared.ai.AgentTrialDefinitionR\n" +
+	"definition\x12\x16\n" +
+	"\x06review\x18\x0f \x01(\bR\x06review\x12\x18\n" +
+	"\aholdout\x18\x10 \x01(\bR\aholdout\"\x99\x05\n" +
+	"\bEvalPlan\x123\n" +
+	"\atargets\x18\x01 \x03(\v2\x19.api.shared.ai.EvalTargetR\atargets\x12\x12\n" +
+	"\x04plan\x18\x02 \x01(\tR\x04plan\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12.\n" +
+	"\x12confirmationDigest\x18\x04 \x01(\tR\x12confirmationDigest\x12\x1c\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x12\x1a\n" +
+	"\bdeadline\x18\x06 \x01(\x03R\bdeadline\x12\x1a\n" +
+	"\btenantID\x18\a \x01(\tR\btenantID\x12\x18\n" +
+	"\astaffID\x18\b \x01(\tR\astaffID\x12\x14\n" +
+	"\x05total\x18\t \x01(\x05R\x05total\x12\x1c\n" +
+	"\tmaxMicros\x18\n" +
+	" \x01(\x03R\tmaxMicros\x12\x1a\n" +
+	"\bcanStart\x18\v \x01(\bR\bcanStart\x12 \n" +
+	"\vsampleCount\x18\f \x01(\x05R\vsampleCount\x12\"\n" +
+	"\fmaxReadBytes\x18\r \x01(\x03R\fmaxReadBytes\x12\x1e\n" +
+	"\n" +
+	"maxObjects\x18\x0e \x01(\x03R\n" +
+	"maxObjects\x12\x1e\n" +
+	"\n" +
+	"maxSeconds\x18\x0f \x01(\x03R\n" +
+	"maxSeconds\x12\x1a\n" +
+	"\bmaxCalls\x18\x10 \x01(\x05R\bmaxCalls\x12\x1a\n" +
+	"\bmaxTools\x18\x11 \x01(\x05R\bmaxTools\x12\x16\n" +
+	"\x06review\x18\x12 \x01(\bR\x06review\x12\x18\n" +
+	"\aholdout\x18\x13 \x01(\bR\aholdout\x12$\n" +
+	"\rmaterialHours\x18\x14 \x01(\x05R\rmaterialHours\x12 \n" +
+	"\vreviewUntil\x18\x15 \x01(\x03R\vreviewUntil\"J\n" +
+	"\x19OpenReviewMaterialRequest\x12-\n" +
+	"\x06ticket\x18\x01 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x06ticket\"\xaa\x01\n" +
+	"\n" +
+	"ReviewFact\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x18\n" +
+	"\acontent\x18\x04 \x01(\tR\acontent\x12\x1a\n" +
+	"\bcriteria\x18\x05 \x01(\tR\bcriteria\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x12\x14\n" +
+	"\x05dueAt\x18\a \x01(\x03R\x05dueAt\"\x90\x01\n" +
+	"\bScoreRow\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x10\n" +
+	"\x03max\x18\x02 \x01(\x03R\x03max\x12\x16\n" +
+	"\x06levels\x18\x03 \x03(\x03R\x06levels\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x10\n" +
+	"\x03min\x18\x05 \x01(\x03R\x03min\x12\x14\n" +
+	"\x05whole\x18\x06 \x01(\bR\x05whole\"\xce\x02\n" +
+	"\x12ReviewMaterialView\x12\x12\n" +
+	"\x04goal\x18\x01 \x01(\tR\x04goal\x12\x1a\n" +
+	"\bcriteria\x18\x02 \x01(\tR\bcriteria\x12/\n" +
+	"\x05facts\x18\x03 \x03(\v2\x19.api.shared.ai.ReviewFactR\x05facts\x12\x12\n" +
+	"\x04text\x18\x04 \x01(\tR\x04text\x12\x18\n" +
+	"\asources\x18\x05 \x03(\tR\asources\x12\x1a\n" +
+	"\bquestion\x18\x06 \x01(\tR\bquestion\x12\x1a\n" +
+	"\bcontract\x18\a \x01(\tR\bcontract\x12\x1a\n" +
+	"\baudience\x18\b \x01(\tR\baudience\x12\x1e\n" +
+	"\n" +
+	"scoreInput\x18\t \x01(\tR\n" +
+	"scoreInput\x125\n" +
+	"\tscoreRows\x18\n" +
+	" \x03(\v2\x17.api.shared.ai.ScoreRowR\tscoreRows\"\xc6\x01\n" +
+	"\x15StartEvalBatchRequest\x12\x1f\n" +
+	"\x04plan\x18\x01 \x01(\tB\v\xbaH\br\x06 \x01(\x80\x80\x02R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\"O\n" +
+	"\fEvalBatchKey\x12#\n" +
+	"\abatchID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\abatchID\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\"\xea\x01\n" +
+	"\fEvalProgress\x12\x18\n" +
+	"\abatchID\x18\x01 \x01(\tR\abatchID\x12\"\n" +
+	"\fexperimentID\x18\x02 \x01(\tR\fexperimentID\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x14\n" +
+	"\x05total\x18\x04 \x01(\x05R\x05total\x12\x1a\n" +
+	"\breceived\x18\x05 \x01(\x05R\breceived\x12\x1a\n" +
+	"\bdeadline\x18\x06 \x01(\x03R\bdeadline\x12\x1c\n" +
+	"\tmaxMicros\x18\a \x01(\x03R\tmaxMicros\x12\x1a\n" +
+	"\brevision\x18\b \x01(\x03R\brevision\"\x9c\x01\n" +
+	"\x12KnowledgeTrialSpec\x12\x1f\n" +
+	"\x06target\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06target\x12\x1f\n" +
+	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\x12#\n" +
+	"\bstrategy\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\fR\bstrategy\x12\x1f\n" +
+	"\x05query\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04R\x05query\"\x91\x02\n" +
+	"\x14KnowledgeTrialTarget\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +
+	"\x05agent\x18\x03 \x01(\tR\x05agent\x12\x1c\n" +
+	"\tversionID\x18\x04 \x01(\tR\tversionID\x12,\n" +
+	"\x11referenceRevision\x18\x05 \x01(\x03R\x11referenceRevision\x12\x18\n" +
+	"\adataset\x18\x06 \x01(\tR\adataset\x12\x16\n" +
+	"\x06corpus\x18\a \x01(\tR\x06corpus\x12=\n" +
+	"\asamples\x18\b \x03(\v2#.api.shared.ai.KnowledgeTrialSampleR\asamples\">\n" +
+	"\x14KnowledgeTrialSample\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\"\xfe\x05\n" +
+	"\x12KnowledgeTrialPlan\x12=\n" +
+	"\atargets\x18\x01 \x03(\v2#.api.shared.ai.KnowledgeTrialTargetR\atargets\x12\x12\n" +
+	"\x04plan\x18\x02 \x01(\tR\x04plan\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12.\n" +
+	"\x12confirmationDigest\x18\x04 \x01(\tR\x12confirmationDigest\x12\x1c\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x12\x1a\n" +
+	"\btenantID\x18\x06 \x01(\tR\btenantID\x12\x18\n" +
+	"\astaffID\x18\a \x01(\tR\astaffID\x12;\n" +
+	"\x06target\x18\b \x01(\v2#.api.shared.ai.KnowledgeTrialTargetR\x06target\x12\x16\n" +
+	"\x06sample\x18\t \x01(\tR\x06sample\x12\x1a\n" +
+	"\bstrategy\x18\n" +
+	" \x01(\tR\bstrategy\x12\x14\n" +
+	"\x05input\x18\v \x01(\tR\x05input\x12\x18\n" +
+	"\aqueries\x18\f \x03(\tR\aqueries\x12\x18\n" +
+	"\aordinal\x18\r \x01(\x05R\aordinal\x12\x14\n" +
+	"\x05limit\x18\x0e \x01(\x05R\x05limit\x12\x1a\n" +
+	"\bcanStart\x18\x0f \x01(\bR\bcanStart\x12\x12\n" +
+	"\x04topK\x18\x10 \x01(\rR\x04topK\x12*\n" +
+	"\x10maxEvidenceBytes\x18\x11 \x01(\rR\x10maxEvidenceBytes\x12\x1e\n" +
+	"\n" +
+	"maxObjects\x18\x12 \x01(\rR\n" +
+	"maxObjects\x12\x1a\n" +
+	"\bmaxNodes\x18\x13 \x01(\rR\bmaxNodes\x12\"\n" +
+	"\fmaxReadBytes\x18\x14 \x01(\rR\fmaxReadBytes\x12 \n" +
+	"\vmaxParallel\x18\x15 \x01(\rR\vmaxParallel\x12&\n" +
+	"\x0etimeoutSeconds\x18\x16 \x01(\rR\x0etimeoutSeconds\x12\x1c\n" +
+	"\tshortened\x18\x17 \x01(\bR\tshortened\"\xeb\x01\n" +
+	"\x1aStartKnowledgeTrialRequest\x12\x1e\n" +
+	"\x04plan\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80@R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\x12\x1f\n" +
+	"\x05query\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04R\x05query\"\xbf\x01\n" +
+	"\x11KnowledgeTrialKey\x12\x1d\n" +
+	"\x05runID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12%\n" +
+	"\tcommandID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x127\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12confirmationDigest\x12+\n" +
+	"\fcompareRunID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fcompareRunID\"H\n" +
+	"\x12KnowledgeTrialRank\x12\x1e\n" +
+	"\n" +
+	"queryIndex\x18\x01 \x01(\rR\n" +
+	"queryIndex\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\"\xa2\x01\n" +
+	"\x11KnowledgeTrialHit\x12\x14\n" +
+	"\x05alias\x18\x01 \x01(\tR\x05alias\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\x127\n" +
+	"\x05lanes\x18\x03 \x03(\v2!.api.shared.ai.KnowledgeTrialRankR\x05lanes\x12*\n" +
+	"\x10excerptTruncated\x18\x04 \x01(\bR\x10excerptTruncated\"Z\n" +
+	"\x14KnowledgeTrialIntent\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12\x12\n" +
+	"\x04rank\x18\x02 \x01(\rR\x04rank\x12\x18\n" +
+	"\acovered\x18\x03 \x01(\bR\acovered\"K\n" +
+	"\x11KnowledgeTrialCut\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"queryIndex\x18\x02 \x01(\rR\n" +
+	"queryIndex\"\xaf\x04\n" +
+	"\x14KnowledgeTrialResult\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x1a\n" +
+	"\bstrategy\x18\x02 \x01(\tR\bstrategy\x12\x18\n" +
+	"\adataset\x18\x03 \x01(\tR\adataset\x12\x16\n" +
+	"\x06sample\x18\x04 \x01(\tR\x06sample\x12\x12\n" +
+	"\x04topK\x18\x05 \x01(\rR\x04topK\x12\x1e\n" +
+	"\n" +
+	"queryCount\x18\x06 \x01(\rR\n" +
+	"queryCount\x12\x1c\n" +
+	"\tshortened\x18\a \x01(\bR\tshortened\x124\n" +
+	"\x04hits\x18\b \x03(\v2 .api.shared.ai.KnowledgeTrialHitR\x04hits\x124\n" +
+	"\x04cuts\x18\t \x03(\v2 .api.shared.ai.KnowledgeTrialCutR\x04cuts\x12\x1e\n" +
+	"\n" +
+	"assessment\x18\n" +
+	" \x01(\tR\n" +
+	"assessment\x12=\n" +
+	"\aintents\x18\v \x03(\v2#.api.shared.ai.KnowledgeTrialIntentR\aintents\x12\x1e\n" +
+	"\n" +
+	"signatures\x18\f \x01(\rR\n" +
+	"signatures\x12\x1c\n" +
+	"\tdownloads\x18\r \x01(\rR\tdownloads\x12\x1c\n" +
+	"\treadBytes\x18\x0e \x01(\rR\treadBytes\x12\x14\n" +
+	"\x05nodes\x18\x0f \x01(\rR\x05nodes\x12$\n" +
+	"\relapsedMillis\x18\x10 \x01(\x03R\relapsedMillis\"\xe5\x02\n" +
+	"\x11KnowledgeTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1c\n" +
+	"\tcanCancel\x18\x04 \x01(\bR\tcanCancel\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1a\n" +
+	"\bdispatch\x18\x06 \x01(\tR\bdispatch\x12\x16\n" +
+	"\x06result\x18\a \x01(\tR\x06result\x12;\n" +
+	"\x06report\x18\b \x01(\v2#.api.shared.ai.KnowledgeTrialResultR\x06report\x12?\n" +
+	"\bcompared\x18\t \x01(\v2#.api.shared.ai.KnowledgeTrialResultR\bcompared\x12\"\n" +
+	"\fincompatible\x18\n" +
+	" \x01(\tR\fincompatible\"z\n" +
+	"\x11GroundedTrialSpec\x12\x1f\n" +
+	"\x06target\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06target\x12\x1f\n" +
+	"\x06sample\x18\x02 \x01(\tB\a\xbaH\x04r\x02( R\x06sample\x12#\n" +
+	"\bstrategy\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\fR\bstrategy\"\xde\x03\n" +
+	"\x11GroundedTrialPlan\x129\n" +
+	"\x06search\x18\x01 \x01(\v2!.api.shared.ai.KnowledgeTrialPlanR\x06search\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source\x120\n" +
+	"\x13deploymentVersionID\x18\x03 \x01(\tR\x13deploymentVersionID\x12\x1a\n" +
+	"\bprovider\x18\x04 \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\x12\x1c\n" +
+	"\trecipient\x18\x06 \x01(\tR\trecipient\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\a \x01(\tR\n" +
+	"chargeMode\x12\x1c\n" +
+	"\tmaxMicros\x18\b \x01(\x03R\tmaxMicros\x12(\n" +
+	"\x0fmaxOutputTokens\x18\t \x01(\x05R\x0fmaxOutputTokens\x12$\n" +
+	"\rmaxInputBytes\x18\n" +
+	" \x01(\x05R\rmaxInputBytes\x12&\n" +
+	"\x0etimeoutSeconds\x18\v \x01(\x05R\x0etimeoutSeconds\x12 \n" +
+	"\vinstruction\x18\f \x01(\tR\vinstruction\x12\x1a\n" +
+	"\btemplate\x18\r \x01(\tR\btemplate\"\xc9\x01\n" +
+	"\x19StartGroundedTrialRequest\x12\x1e\n" +
+	"\x04plan\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80@R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\x12E\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x12confirmationDigest\x12\x1c\n" +
+	"\tconfirmed\x18\x04 \x01(\bR\tconfirmed\"\xbe\x01\n" +
+	"\x10GroundedTrialKey\x12\x1d\n" +
+	"\x05runID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12%\n" +
+	"\tcommandID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x127\n" +
+	"\x12confirmationDigest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12confirmationDigest\x12+\n" +
+	"\fcompareRunID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fcompareRunID\"<\n" +
+	"\x12GroundedTrialClaim\x12\x12\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x12\x12\n" +
+	"\x04refs\x18\x02 \x03(\tR\x04refs\"\xc3\x01\n" +
+	"\x11GroundedTrialPart\x12\x12\n" +
+	"\x04rank\x18\x01 \x01(\rR\x04rank\x12\x14\n" +
+	"\x05alias\x18\x02 \x01(\tR\x05alias\x12\x18\n" +
+	"\adropped\x18\x03 \x01(\tR\adropped\x12\x1e\n" +
+	"\n" +
+	"authorized\x18\x04 \x01(\bR\n" +
+	"authorized\x12\x16\n" +
+	"\x06packed\x18\x05 \x01(\bR\x06packed\x12\x1a\n" +
+	"\baccepted\x18\x06 \x01(\bR\baccepted\x12\x16\n" +
+	"\x06claims\x18\a \x03(\rR\x06claims\"\xd8\x06\n" +
+	"\x13GroundedTrialReport\x12;\n" +
+	"\x06search\x18\x01 \x01(\v2#.api.shared.ai.KnowledgeTrialResultR\x06search\x126\n" +
+	"\x05parts\x18\x02 \x03(\v2 .api.shared.ai.GroundedTrialPartR\x05parts\x12&\n" +
+	"\x0epackedCoverage\x18\x03 \x03(\bR\x0epackedCoverage\x120\n" +
+	"\x13deploymentVersionID\x18\x04 \x01(\tR\x13deploymentVersionID\x12\x16\n" +
+	"\x06egress\x18\x05 \x01(\tR\x06egress\x12\x1e\n" +
+	"\n" +
+	"validation\x18\x06 \x01(\tR\n" +
+	"validation\x12\x1e\n" +
+	"\n" +
+	"claimCount\x18\a \x01(\rR\n" +
+	"claimCount\x12\"\n" +
+	"\fmissingCount\x18\b \x01(\rR\fmissingCount\x12\x1c\n" +
+	"\tcitations\x18\t \x01(\rR\tcitations\x12\x18\n" +
+	"\alocated\x18\n" +
+	" \x01(\rR\alocated\x12\x18\n" +
+	"\ainvalid\x18\v \x01(\rR\ainvalid\x12$\n" +
+	"\relapsedMillis\x18\f \x01(\x03R\relapsedMillis\x12%\n" +
+	"\vinputTokens\x18\r \x01(\x03H\x00R\vinputTokens\x88\x01\x01\x12'\n" +
+	"\foutputTokens\x18\x0e \x01(\x03H\x01R\foutputTokens\x88\x01\x01\x12/\n" +
+	"\x10firstTokenMillis\x18\x0f \x01(\x03H\x02R\x10firstTokenMillis\x88\x01\x01\x12\x16\n" +
+	"\x06source\x18\x10 \x01(\tR\x06source\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\x11 \x01(\tR\n" +
+	"chargeMode\x12)\n" +
+	"\rchargedMicros\x18\x12 \x01(\x03H\x03R\rchargedMicros\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\x13 \x01(\tR\n" +
+	"settlement\x12\x1a\n" +
+	"\bprovider\x18\x14 \x01(\tR\bprovider\x12\x16\n" +
+	"\x06region\x18\x15 \x01(\tR\x06regionB\x0e\n" +
+	"\f_inputTokensB\x0f\n" +
+	"\r_outputTokensB\x13\n" +
+	"\x11_firstTokenMillisB\x10\n" +
+	"\x0e_chargedMicros\"\xb4\x05\n" +
+	"\x10GroundedTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
+	"\x06result\x18\x04 \x01(\tR\x06result\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1c\n" +
+	"\tcanCancel\x18\x06 \x01(\bR\tcanCancel\x12\x1a\n" +
+	"\bdelivery\x18\a \x01(\tR\bdelivery\x12&\n" +
+	"\x0esearchDispatch\x18\b \x01(\tR\x0esearchDispatch\x12$\n" +
+	"\rmodelDispatch\x18\t \x01(\tR\rmodelDispatch\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\n" +
+	" \x01(\tR\n" +
+	"settlement\x12:\n" +
+	"\x06report\x18\v \x01(\v2\".api.shared.ai.GroundedTrialReportR\x06report\x129\n" +
+	"\x06claims\x18\f \x03(\v2!.api.shared.ai.GroundedTrialClaimR\x06claims\x12\x18\n" +
+	"\amissing\x18\r \x03(\tR\amissing\x12>\n" +
+	"\bcompared\x18\x0e \x01(\v2\".api.shared.ai.GroundedTrialReportR\bcompared\x12\x1e\n" +
+	"\n" +
+	"comparison\x18\x0f \x01(\tR\n" +
+	"comparison\x12\x1c\n" +
+	"\tmaxMicros\x18\x10 \x01(\x03R\tmaxMicros\x12\x16\n" +
+	"\x06source\x18\x11 \x01(\tR\x06source\x12\x1e\n" +
+	"\n" +
+	"chargeMode\x18\x12 \x01(\tR\n" +
+	"chargeMode\x12)\n" +
+	"\rchargedMicros\x18\x13 \x01(\x03H\x00R\rchargedMicros\x88\x01\x01B\x10\n" +
+	"\x0e_chargedMicros\"\\\n" +
+	"\x11StartTrialRequest\x12\x1e\n" +
+	"\x04plan\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80 R\x04plan\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tcommandID\"N\n" +
+	"\bTrialKey\x12\x1f\n" +
+	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\x12!\n" +
+	"\aviewRev\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\aviewRev\"\x9b\x01\n" +
+	"\tTrialStep\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
+	"\x06result\x18\x03 \x01(\tR\x06result\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x18\n" +
+	"\asummary\x18\x05 \x01(\tR\asummary\x12\x1a\n" +
+	"\bevidence\x18\x06 \x03(\tR\bevidence\"\xde\x04\n" +
+	"\bTrialRun\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x18\n" +
+	"\aviewRev\x18\x02 \x01(\x03R\aviewRev\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
+	"\x06sample\x18\x04 \x01(\tR\x06sample\x12\x18\n" +
+	"\avariant\x18\x05 \x01(\tR\avariant\x12\x14\n" +
+	"\x05input\x18\x06 \x01(\tR\x05input\x12\x16\n" +
+	"\x06output\x18\a \x01(\tR\x06output\x12\x16\n" +
+	"\x06reason\x18\b \x01(\tR\x06reason\x12.\n" +
+	"\x05steps\x18\t \x03(\v2\x18.api.shared.ai.TrialStepR\x05steps\x12\x1c\n" +
+	"\tversionID\x18\n" +
+	" \x01(\tR\tversionID\x12\x1c\n" +
+	"\texpiresAt\x18\v \x01(\x03R\texpiresAt\x12\x1a\n" +
+	"\bcanApply\x18\f \x01(\bR\bcanApply\x12 \n" +
+	"\vcanNominate\x18\r \x01(\bR\vcanNominate\x12\x1c\n" +
+	"\tcanCancel\x18\x0e \x01(\bR\tcanCancel\x12\x1c\n" +
+	"\tcandidate\x18\x0f \x01(\tR\tcandidate\x12\x1e\n" +
+	"\n" +
+	"durationMs\x18\x10 \x01(\x03R\n" +
+	"durationMs\x12\x1c\n" +
+	"\tnominated\x18\x11 \x01(\bR\tnominated\x12\x12\n" +
+	"\x04mode\x18\x12 \x01(\tR\x04mode\x12$\n" +
+	"\rexternalCalls\x18\x13 \x01(\x05R\rexternalCalls\x12\x1c\n" +
+	"\tmaxMicros\x18\x14 \x01(\x03R\tmaxMicros\x12\x18\n" +
+	"\aagentID\x18\x15 \x01(\tR\aagentID\"[\n" +
+	"\x11ComparisonRequest\x12!\n" +
+	"\x06leftID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06leftID\x12#\n" +
+	"\arightID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\arightID\"\xc9\x01\n" +
+	"\x0fTrialComparison\x12+\n" +
+	"\x04left\x18\x01 \x01(\v2\x17.api.shared.ai.TrialRunR\x04left\x12-\n" +
+	"\x05right\x18\x02 \x01(\v2\x17.api.shared.ai.TrialRunR\x05right\x12\x1e\n" +
+	"\n" +
+	"comparable\x18\x03 \x01(\bR\n" +
+	"comparable\x12 \n" +
+	"\vdifferences\x18\x04 \x03(\tR\vdifferences\x12\x18\n" +
+	"\amissing\x18\x05 \x03(\tR\amissing\"\xdb\x01\n" +
+	"\rSamplePreview\x12\x16\n" +
+	"\x06sample\x18\x01 \x01(\tR\x06sample\x12\x14\n" +
+	"\x05input\x18\x02 \x01(\tR\x05input\x12\x14\n" +
+	"\x05facts\x18\x03 \x03(\tR\x05facts\x12\x18\n" +
+	"\aallowed\x18\x04 \x03(\tR\aallowed\x12\x1c\n" +
+	"\tforbidden\x18\x05 \x03(\tR\tforbidden\x12\x1a\n" +
+	"\bmaxCalls\x18\x06 \x01(\x05R\bmaxCalls\x12\x1e\n" +
+	"\n" +
+	"visibility\x18\a \x01(\tR\n" +
+	"visibility\x12\x12\n" +
+	"\x04tags\x18\b \x03(\tR\x04tags\"J\n" +
+	"\x10AppliedCandidate\x12\x18\n" +
+	"\aagentID\x18\x01 \x01(\tR\aagentID\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\"\x9e\x01\n" +
+	"\x0fGetMyRunRequest\x12/\n" +
+	"\rpublicationID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\rpublicationID\x122\n" +
+	"\x0fclientMessageID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0fclientMessageID\x12&\n" +
+	"\tmessageID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\tmessageID\"\x8f\x02\n" +
+	"\rMyRunProgress\x12\x14\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12\x16\n" +
+	"\x06result\x18\x02 \x01(\tR\x06result\x12\x1a\n" +
+	"\bdelivery\x18\x03 \x01(\tR\bdelivery\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"nextAction\x18\x05 \x01(\tR\n" +
+	"nextAction\x12&\n" +
+	"\x0econversationID\x18\x06 \x01(\tR\x0econversationID\x12\x1c\n" +
+	"\tmessageID\x18\a \x01(\tR\tmessageID\x12\x18\n" +
+	"\aviewRev\x18\b \x01(\x03R\aviewRev\x12\x1c\n" +
+	"\tcanCancel\x18\t \x01(\bR\tcanCancel\"\xb7\x02\n" +
+	"\x0fListRunsRequest\x12\x1e\n" +
+	"\x05after\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x05after\x12\x1f\n" +
+	"\x05limit\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\x05limit\x12\x1b\n" +
+	"\x04mode\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\fR\x04mode\x12#\n" +
+	"\btargetID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\btargetID\x12\x1d\n" +
+	"\x05scene\x18\x05 \x01(\tB\a\xbaH\x04r\x02( R\x05scene\x12\x1f\n" +
+	"\x06reason\x18\x06 \x01(\tB\a\xbaH\x04r\x02(0R\x06reason\x12\x1d\n" +
+	"\x05runID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05runID\x12\x1f\n" +
+	"\x06fromAt\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06fromAt\x12!\n" +
+	"\auntilAt\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\auntilAt\"\xb6\x02\n" +
+	"\rListRunsReply\x12-\n" +
+	"\x04data\x18\x01 \x03(\v2\x19.api.shared.ai.RunSummaryR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\x128\n" +
+	"\x17canPrepareReadonlyTrial\x18\x03 \x01(\bR\x17canPrepareReadonlyTrial\x12:\n" +
+	"\x18canPrepareKnowledgeTrial\x18\x04 \x01(\bR\x18canPrepareKnowledgeTrial\x128\n" +
+	"\x17canPrepareGroundedTrial\x18\x05 \x01(\bR\x17canPrepareGroundedTrial\x122\n" +
+	"\x14canPrepareAgentTrial\x18\x06 \x01(\bR\x14canPrepareAgentTrial\"0\n" +
+	"\rGetRunRequest\x12\x1f\n" +
+	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\"\x92\x06\n" +
+	"\n" +
+	"RunSummary\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x12\n" +
+	"\x04mode\x18\x02 \x01(\tR\x04mode\x12\x14\n" +
+	"\x05scene\x18\x03 \x01(\tR\x05scene\x12\x16\n" +
+	"\x06action\x18\x04 \x01(\tR\x06action\x12\x1a\n" +
+	"\btargetID\x18\x05 \x01(\tR\btargetID\x12\x1c\n" +
+	"\tversionID\x18\x06 \x01(\tR\tversionID\x12\x1c\n" +
+	"\tstartedAt\x18\a \x01(\x03R\tstartedAt\x12\x18\n" +
+	"\aendedAt\x18\b \x01(\x03R\aendedAt\x12\x14\n" +
+	"\x05state\x18\t \x01(\tR\x05state\x12\x16\n" +
+	"\x06result\x18\n" +
+	" \x01(\tR\x06result\x12\x1a\n" +
+	"\bdelivery\x18\v \x01(\tR\bdelivery\x12\x16\n" +
+	"\x06reason\x18\f \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"nextAction\x18\r \x01(\tR\n" +
+	"nextAction\x12\x1c\n" +
+	"\tcostState\x18\x0e \x01(\tR\tcostState\x12\x18\n" +
+	"\aoutcome\x18\x0f \x01(\tR\aoutcome\x12$\n" +
+	"\routcomeReason\x18\x10 \x01(\tR\routcomeReason\x12\x1a\n" +
+	"\bcoverage\x18\x11 \x01(\tR\bcoverage\x12\x18\n" +
+	"\aviewRev\x18\x12 \x01(\x03R\aviewRev\x12\"\n" +
+	"\fcanReadSteps\x18\x13 \x01(\bR\fcanReadSteps\x12(\n" +
+	"\x0fcanPrepareTrial\x18\x14 \x01(\bR\x0fcanPrepareTrial\x12\x1e\n" +
+	"\n" +
+	"simulation\x18\x15 \x01(\bR\n" +
+	"simulation\x12\"\n" +
+	"\fcanReadTrial\x18\x16 \x01(\bR\fcanReadTrial\x12$\n" +
+	"\rreadonlyTrial\x18\x17 \x01(\bR\rreadonlyTrial\x12&\n" +
+	"\x0eknowledgeTrial\x18\x18 \x01(\bR\x0eknowledgeTrial\x12$\n" +
+	"\rgroundedTrial\x18\x19 \x01(\bR\rgroundedTrial\x12\x1e\n" +
+	"\n" +
+	"agentTrial\x18\x1a \x01(\bR\n" +
+	"agentTrial\"t\n" +
+	"\x10ListStepsRequest\x12\x1f\n" +
+	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\x12\x1e\n" +
+	"\x05after\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x05after\x12\x1f\n" +
+	"\x05limit\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\x05limit\"\x96\x01\n" +
+	"\x0eListStepsReply\x12*\n" +
+	"\x04data\x18\x01 \x03(\v2\x16.api.shared.ai.RunStepR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\x12\x18\n" +
+	"\aviewRev\x18\x03 \x01(\x03R\aviewRev\x12*\n" +
+	"\x10canReadInherited\x18\x04 \x01(\bR\x10canReadInherited\"\xbf\x03\n" +
+	"\aRunStep\x12\x16\n" +
+	"\x06stepID\x18\x01 \x01(\tR\x06stepID\x12\x1a\n" +
+	"\bparentID\x18\x02 \x01(\tR\bparentID\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12\x1a\n" +
+	"\bdispatch\x18\x05 \x01(\tR\bdispatch\x12\x16\n" +
+	"\x06result\x18\x06 \x01(\tR\x06result\x12\x16\n" +
+	"\x06reason\x18\a \x01(\tR\x06reason\x12\x1c\n" +
+	"\tstartedAt\x18\b \x01(\x03R\tstartedAt\x12\x1e\n" +
+	"\n" +
+	"durationMs\x18\t \x01(\x03R\n" +
+	"durationMs\x12\x16\n" +
+	"\x06source\x18\n" +
+	" \x01(\tR\x06source\x120\n" +
+	"\x13deploymentVersionID\x18\v \x01(\tR\x13deploymentVersionID\x12\x1a\n" +
+	"\bmetering\x18\f \x01(\tR\bmetering\x12\x1e\n" +
+	"\n" +
+	"settlement\x18\r \x01(\tR\n" +
+	"settlement\x12\x1c\n" +
+	"\tcostState\x18\x0e \x01(\tR\tcostState\x12(\n" +
+	"\x0fcanReadEvidence\x18\x0f \x01(\bR\x0fcanReadEvidence\"\x97\x01\n" +
+	"\x12GetEvidenceRequest\x12\x1f\n" +
+	"\x05runID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05runID\x12\x1f\n" +
+	"\x06stepID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06stepID\x12\x1e\n" +
+	"\x05after\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x05after\x12\x1f\n" +
+	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\x05limit\"\xa8\x01\n" +
+	"\x10GetEvidenceReply\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.ai.RunEvidenceItemR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\x12\x18\n" +
+	"\aviewRev\x18\x03 \x01(\x03R\aviewRev\x12\x1e\n" +
+	"\n" +
+	"strategies\x18\x04 \x03(\tR\n" +
+	"strategies\x12\x12\n" +
+	"\x04cuts\x18\x05 \x03(\tR\x04cuts\"\x9f\x01\n" +
+	"\x0fRunEvidenceItem\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1a\n" +
+	"\brelation\x18\x02 \x01(\tR\brelation\x12\x12\n" +
+	"\x04lane\x18\x03 \x01(\tR\x04lane\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\tR\brevision\x12\x14\n" +
+	"\x05alias\x18\x06 \x01(\tR\x05alias\"\xdc\x02\n" +
+	"\x10ProjectChargeRef\x12H\n" +
+	"\x06origin\x18\x01 \x01(\v2(.api.shared.ai.LookupRunByCommandRequestB\x06\xbaH\x03\xc8\x01\x01R\x06origin\x12<\n" +
+	"\x06target\x18\x02 \x01(\v2\x1c.api.shared.ai.BoundAgentKeyB\x06\xbaH\x03\xc8\x01\x01R\x06target\x12!\n" +
+	"\aaiRunID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aaiRunID\x12\x1f\n" +
+	"\x06callID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06callID\x12/\n" +
+	"\x06source\x18\x05 \x01(\tB\x17\xbaH\x14r\x12R\bPLATFORMR\x06TENANTR\x06source\x12K\n" +
+	"\x15authorizationRevision\x18\x06 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{48}$R\x15authorizationRevision\"X\n" +
+	"\x15ProjectChargesRequest\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.ai.ProjectChargeRefB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"G\n" +
+	"\x13ProjectChargesReply\x120\n" +
+	"\x04data\x18\x01 \x03(\v2\x1c.api.shared.ai.ProjectChargeR\x04data\"\x95\x01\n" +
+	"\rProjectCharge\x12\x1c\n" +
+	"\tcommandID\x18\x01 \x01(\tR\tcommandID\x12\x18\n" +
+	"\aaiRunID\x18\x02 \x01(\tR\aaiRunID\x12\x14\n" +
+	"\x05calls\x18\x03 \x01(\x05R\x05calls\x126\n" +
+	"\x05steps\x18\x04 \x03(\v2 .api.shared.ai.ProjectChargeStepR\x05steps\"\xe3\x02\n" +
+	"\x11ProjectChargeStep\x12\x12\n" +
+	"\x04step\x18\x01 \x01(\tR\x04step\x12\x16\n" +
+	"\x06callID\x18\x02 \x01(\tR\x06callID\x12\x16\n" +
+	"\x06source\x18\x03 \x01(\tR\x06source\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12)\n" +
+	"\rchargedMicros\x18\x05 \x01(\x03H\x00R\rchargedMicros\x88\x01\x01\x12+\n" +
+	"\x0ereversedMicros\x18\x06 \x01(\x03H\x01R\x0ereversedMicros\x88\x01\x01\x12)\n" +
+	"\rpendingMicros\x18\a \x01(\x03H\x02R\rpendingMicros\x88\x01\x01\x12\x1a\n" +
+	"\brevision\x18\b \x01(\x03R\brevision\x12\x1e\n" +
+	"\n" +
+	"observedAt\x18\t \x01(\x03R\n" +
+	"observedAtB\x10\n" +
+	"\x0e_chargedMicrosB\x11\n" +
+	"\x0f_reversedMicrosB\x10\n" +
+	"\x0e_pendingMicrosBB\n" +
 	"\rapi.shared.aiP\x01Z/github.com/zhixingdx/public/api/shared/ai/v1;aib\x06proto3"
 
 var (
@@ -11390,7 +19927,7 @@ func file_shared_ai_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_ai_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_ai_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 133)
+var file_shared_ai_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 211)
 var file_shared_ai_v1_plus_message_proto_goTypes = []any{
 	(*ConfigCatalogRequest)(nil),                   // 0: api.shared.ai.ConfigCatalogRequest
 	(*ConfigOption)(nil),                           // 1: api.shared.ai.ConfigOption
@@ -11426,105 +19963,184 @@ var file_shared_ai_v1_plus_message_proto_goTypes = []any{
 	(*IssueAccessTokenRequest)(nil),                // 31: api.shared.ai.IssueAccessTokenRequest
 	(*CreateAccessTokenRequest)(nil),               // 32: api.shared.ai.CreateAccessTokenRequest
 	(*AccessTokenReply)(nil),                       // 33: api.shared.ai.AccessTokenReply
-	(*SetTenantSettingRequest)(nil),                // 34: api.shared.ai.SetTenantSettingRequest
-	(*TenantSettingReply)(nil),                     // 35: api.shared.ai.TenantSettingReply
-	(*TranslateTextRequest)(nil),                   // 36: api.shared.ai.TranslateTextRequest
-	(*TranslateTextReply)(nil),                     // 37: api.shared.ai.TranslateTextReply
-	(*UpdateShareQuotaRequest)(nil),                // 38: api.shared.ai.UpdateShareQuotaRequest
-	(*UsageSummaryRequest)(nil),                    // 39: api.shared.ai.UsageSummaryRequest
-	(*UsageBreakdownItem)(nil),                     // 40: api.shared.ai.UsageBreakdownItem
-	(*UsageSummaryReply)(nil),                      // 41: api.shared.ai.UsageSummaryReply
-	(*PublishAgentPublicationRequest)(nil),         // 42: api.shared.ai.PublishAgentPublicationRequest
-	(*UnpublishAgentPublicationRequest)(nil),       // 43: api.shared.ai.UnpublishAgentPublicationRequest
-	(*ListAgentPublicationsRequest)(nil),           // 44: api.shared.ai.ListAgentPublicationsRequest
-	(*AgentPublicationSummary)(nil),                // 45: api.shared.ai.AgentPublicationSummary
-	(*ListAgentPublicationsReply)(nil),             // 46: api.shared.ai.ListAgentPublicationsReply
-	(*ListPlazaAgentsRequest)(nil),                 // 47: api.shared.ai.ListPlazaAgentsRequest
-	(*GetPlazaAgentRequest)(nil),                   // 48: api.shared.ai.GetPlazaAgentRequest
-	(*SetMyAgentFavoriteRequest)(nil),              // 49: api.shared.ai.SetMyAgentFavoriteRequest
-	(*PlazaAgentItem)(nil),                         // 50: api.shared.ai.PlazaAgentItem
-	(*ListPlazaAgentsReply)(nil),                   // 51: api.shared.ai.ListPlazaAgentsReply
-	(*GetAgentDebugReportRequest)(nil),             // 52: api.shared.ai.GetAgentDebugReportRequest
-	(*AgentDebugTurnReport)(nil),                   // 53: api.shared.ai.AgentDebugTurnReport
-	(*GetAgentDebugReportReply)(nil),               // 54: api.shared.ai.GetAgentDebugReportReply
-	(*PublishMyMessageArtifactRequest)(nil),        // 55: api.shared.ai.PublishMyMessageArtifactRequest
-	(*ListMyArtifactsRequest)(nil),                 // 56: api.shared.ai.ListMyArtifactsRequest
-	(*ListMyArtifactsReply)(nil),                   // 57: api.shared.ai.ListMyArtifactsReply
-	(*GetMyArtifactRequest)(nil),                   // 58: api.shared.ai.GetMyArtifactRequest
-	(*SaveMyArtifactRequest)(nil),                  // 59: api.shared.ai.SaveMyArtifactRequest
-	(*UpsertLibraryDocRequest)(nil),                // 60: api.shared.ai.UpsertLibraryDocRequest
-	(*RetryDocIndexRequest)(nil),                   // 61: api.shared.ai.RetryDocIndexRequest
-	(*LibraryDocSummary)(nil),                      // 62: api.shared.ai.LibraryDocSummary
-	(*AccessibleLibrarySummary)(nil),               // 63: api.shared.ai.AccessibleLibrarySummary
-	(*ListAccessibleLibrariesRequest)(nil),         // 64: api.shared.ai.ListAccessibleLibrariesRequest
-	(*ListAccessibleLibrariesReply)(nil),           // 65: api.shared.ai.ListAccessibleLibrariesReply
-	(*BindAgentLibraryRequest)(nil),                // 66: api.shared.ai.BindAgentLibraryRequest
-	(*UnbindAgentLibraryRequest)(nil),              // 67: api.shared.ai.UnbindAgentLibraryRequest
-	(*ListAgentLibrariesRequest)(nil),              // 68: api.shared.ai.ListAgentLibrariesRequest
-	(*AgentLibrarySummary)(nil),                    // 69: api.shared.ai.AgentLibrarySummary
-	(*ListAgentLibrariesReply)(nil),                // 70: api.shared.ai.ListAgentLibrariesReply
-	(*KnowledgeTagSetFilter)(nil),                  // 71: api.shared.ai.KnowledgeTagSetFilter
-	(*RetrieveAccessibleLibraryChunksRequest)(nil), // 72: api.shared.ai.RetrieveAccessibleLibraryChunksRequest
-	(*RetrievedKnowledgeChunkItem)(nil),            // 73: api.shared.ai.RetrievedKnowledgeChunkItem
-	(*RetrieveAccessibleLibraryChunksReply)(nil),   // 74: api.shared.ai.RetrieveAccessibleLibraryChunksReply
-	(*SetSkillVisibilityRequest)(nil),              // 75: api.shared.ai.SetSkillVisibilityRequest
-	(*SkillVisibilityReply)(nil),                   // 76: api.shared.ai.SkillVisibilityReply
-	(*AccessibleSkillSummary)(nil),                 // 77: api.shared.ai.AccessibleSkillSummary
-	(*ListAccessibleSkillsRequest)(nil),            // 78: api.shared.ai.ListAccessibleSkillsRequest
-	(*ListAccessibleSkillsReply)(nil),              // 79: api.shared.ai.ListAccessibleSkillsReply
-	(*BindAgentSkillRequest)(nil),                  // 80: api.shared.ai.BindAgentSkillRequest
-	(*UnbindAgentSkillRequest)(nil),                // 81: api.shared.ai.UnbindAgentSkillRequest
-	(*ListAgentSkillsRequest)(nil),                 // 82: api.shared.ai.ListAgentSkillsRequest
-	(*AgentSkillSummary)(nil),                      // 83: api.shared.ai.AgentSkillSummary
-	(*ListAgentSkillsReply)(nil),                   // 84: api.shared.ai.ListAgentSkillsReply
-	(*UpsertOntologyAgentBindingRequest)(nil),      // 85: api.shared.ai.UpsertOntologyAgentBindingRequest
-	(*OntologyAgentBindingSummary)(nil),            // 86: api.shared.ai.OntologyAgentBindingSummary
-	(*ListOntologyAgentBindingsRequest)(nil),       // 87: api.shared.ai.ListOntologyAgentBindingsRequest
-	(*ListOntologyAgentBindingsReply)(nil),         // 88: api.shared.ai.ListOntologyAgentBindingsReply
-	(*ListMyAgentCatalogRequest)(nil),              // 89: api.shared.ai.ListMyAgentCatalogRequest
-	(*ListMyAgentCatalogReply)(nil),                // 90: api.shared.ai.ListMyAgentCatalogReply
-	(*MyAgentIDRequest)(nil),                       // 91: api.shared.ai.MyAgentIDRequest
-	(*ListMyAgentsRequest)(nil),                    // 92: api.shared.ai.ListMyAgentsRequest
-	(*MyAgentSummary)(nil),                         // 93: api.shared.ai.MyAgentSummary
-	(*ListMyAgentsReply)(nil),                      // 94: api.shared.ai.ListMyAgentsReply
-	(*MyAgentDetail)(nil),                          // 95: api.shared.ai.MyAgentDetail
-	(*SaveMyAgentRequest)(nil),                     // 96: api.shared.ai.SaveMyAgentRequest
-	(*TestSpeechConfigRequest)(nil),                // 97: api.shared.ai.TestSpeechConfigRequest
-	(*TestSpeechConfigReply)(nil),                  // 98: api.shared.ai.TestSpeechConfigReply
-	(*SetVoiceToneVisibilityRequest)(nil),          // 99: api.shared.ai.SetVoiceToneVisibilityRequest
-	(*VoiceToneVisibilityReply)(nil),               // 100: api.shared.ai.VoiceToneVisibilityReply
-	(*ListAccessibleVoiceTonesRequest)(nil),        // 101: api.shared.ai.ListAccessibleVoiceTonesRequest
-	(*AccessibleVoiceToneSummary)(nil),             // 102: api.shared.ai.AccessibleVoiceToneSummary
-	(*ListAccessibleVoiceTonesReply)(nil),          // 103: api.shared.ai.ListAccessibleVoiceTonesReply
-	(*BindAgentVoiceToneRequest)(nil),              // 104: api.shared.ai.BindAgentVoiceToneRequest
-	(*UnbindAgentVoiceToneRequest)(nil),            // 105: api.shared.ai.UnbindAgentVoiceToneRequest
-	(*ListAgentVoiceTonesRequest)(nil),             // 106: api.shared.ai.ListAgentVoiceTonesRequest
-	(*AgentVoiceToneSummary)(nil),                  // 107: api.shared.ai.AgentVoiceToneSummary
-	(*ListAgentVoiceTonesReply)(nil),               // 108: api.shared.ai.ListAgentVoiceTonesReply
-	(*SetDigitalHumanVisibilityRequest)(nil),       // 109: api.shared.ai.SetDigitalHumanVisibilityRequest
-	(*DigitalHumanVisibilityReply)(nil),            // 110: api.shared.ai.DigitalHumanVisibilityReply
-	(*ListAccessibleDigitalHumansRequest)(nil),     // 111: api.shared.ai.ListAccessibleDigitalHumansRequest
-	(*AccessibleDigitalHumanSummary)(nil),          // 112: api.shared.ai.AccessibleDigitalHumanSummary
-	(*ListAccessibleDigitalHumansReply)(nil),       // 113: api.shared.ai.ListAccessibleDigitalHumansReply
-	(*BindAgentDigitalHumanRequest)(nil),           // 114: api.shared.ai.BindAgentDigitalHumanRequest
-	(*UnbindAgentDigitalHumanRequest)(nil),         // 115: api.shared.ai.UnbindAgentDigitalHumanRequest
-	(*ListAgentDigitalHumansRequest)(nil),          // 116: api.shared.ai.ListAgentDigitalHumansRequest
-	(*AgentDigitalHumanSummary)(nil),               // 117: api.shared.ai.AgentDigitalHumanSummary
-	(*ListAgentDigitalHumansReply)(nil),            // 118: api.shared.ai.ListAgentDigitalHumansReply
-	(*AgentSpeechVoiceToneItem)(nil),               // 119: api.shared.ai.AgentSpeechVoiceToneItem
-	(*AgentSpeechDigitalHumanItem)(nil),            // 120: api.shared.ai.AgentSpeechDigitalHumanItem
-	(*GetMySpeechProfileRequest)(nil),              // 121: api.shared.ai.GetMySpeechProfileRequest
-	(*AgentSpeechProfileReply)(nil),                // 122: api.shared.ai.AgentSpeechProfileReply
-	(*TextToSpeechRequest)(nil),                    // 123: api.shared.ai.TextToSpeechRequest
-	(*MyTextToSpeechRequest)(nil),                  // 124: api.shared.ai.MyTextToSpeechRequest
-	(*TextToSpeechReply)(nil),                      // 125: api.shared.ai.TextToSpeechReply
-	(*CreateMySpeechSessionRequest)(nil),           // 126: api.shared.ai.CreateMySpeechSessionRequest
-	(*CreateMySpeechSessionReply)(nil),             // 127: api.shared.ai.CreateMySpeechSessionReply
-	nil,                                            // 128: api.shared.ai.MyOntologyReference.ParamsEntry
-	nil,                                            // 129: api.shared.ai.TranslateTextRequest.TextsEntry
-	nil,                                            // 130: api.shared.ai.TranslateTextReply.TranslationsEntry
-	nil,                                            // 131: api.shared.ai.UpsertLibraryDocRequest.MetadataEntry
-	nil,                                            // 132: api.shared.ai.LibraryDocSummary.MetadataEntry
+	(*TranslateTextRequest)(nil),                   // 34: api.shared.ai.TranslateTextRequest
+	(*TranslateTextReply)(nil),                     // 35: api.shared.ai.TranslateTextReply
+	(*UpdateShareQuotaRequest)(nil),                // 36: api.shared.ai.UpdateShareQuotaRequest
+	(*UsageSummaryRequest)(nil),                    // 37: api.shared.ai.UsageSummaryRequest
+	(*UsageBreakdownItem)(nil),                     // 38: api.shared.ai.UsageBreakdownItem
+	(*UsageSummaryReply)(nil),                      // 39: api.shared.ai.UsageSummaryReply
+	(*PublishAgentPublicationRequest)(nil),         // 40: api.shared.ai.PublishAgentPublicationRequest
+	(*UnpublishAgentPublicationRequest)(nil),       // 41: api.shared.ai.UnpublishAgentPublicationRequest
+	(*ListAgentPublicationsRequest)(nil),           // 42: api.shared.ai.ListAgentPublicationsRequest
+	(*AgentPublicationSummary)(nil),                // 43: api.shared.ai.AgentPublicationSummary
+	(*ListAgentPublicationsReply)(nil),             // 44: api.shared.ai.ListAgentPublicationsReply
+	(*ListPlazaAgentsRequest)(nil),                 // 45: api.shared.ai.ListPlazaAgentsRequest
+	(*GetPlazaAgentRequest)(nil),                   // 46: api.shared.ai.GetPlazaAgentRequest
+	(*SetMyAgentFavoriteRequest)(nil),              // 47: api.shared.ai.SetMyAgentFavoriteRequest
+	(*PlazaAgentItem)(nil),                         // 48: api.shared.ai.PlazaAgentItem
+	(*ListPlazaAgentsReply)(nil),                   // 49: api.shared.ai.ListPlazaAgentsReply
+	(*GetAgentDebugReportRequest)(nil),             // 50: api.shared.ai.GetAgentDebugReportRequest
+	(*AgentDebugTurnReport)(nil),                   // 51: api.shared.ai.AgentDebugTurnReport
+	(*GetAgentDebugReportReply)(nil),               // 52: api.shared.ai.GetAgentDebugReportReply
+	(*PublishMyMessageArtifactRequest)(nil),        // 53: api.shared.ai.PublishMyMessageArtifactRequest
+	(*ListMyArtifactsRequest)(nil),                 // 54: api.shared.ai.ListMyArtifactsRequest
+	(*ListMyArtifactsReply)(nil),                   // 55: api.shared.ai.ListMyArtifactsReply
+	(*GetMyArtifactRequest)(nil),                   // 56: api.shared.ai.GetMyArtifactRequest
+	(*SaveMyArtifactRequest)(nil),                  // 57: api.shared.ai.SaveMyArtifactRequest
+	(*AccessibleLibrarySummary)(nil),               // 58: api.shared.ai.AccessibleLibrarySummary
+	(*ListAccessibleLibrariesRequest)(nil),         // 59: api.shared.ai.ListAccessibleLibrariesRequest
+	(*ListAccessibleLibrariesReply)(nil),           // 60: api.shared.ai.ListAccessibleLibrariesReply
+	(*BindAgentLibraryRequest)(nil),                // 61: api.shared.ai.BindAgentLibraryRequest
+	(*UnbindAgentLibraryRequest)(nil),              // 62: api.shared.ai.UnbindAgentLibraryRequest
+	(*ListAgentLibrariesRequest)(nil),              // 63: api.shared.ai.ListAgentLibrariesRequest
+	(*AgentLibrarySummary)(nil),                    // 64: api.shared.ai.AgentLibrarySummary
+	(*ListAgentLibrariesReply)(nil),                // 65: api.shared.ai.ListAgentLibrariesReply
+	(*KnowledgeTagSetFilter)(nil),                  // 66: api.shared.ai.KnowledgeTagSetFilter
+	(*RetrieveAccessibleLibraryChunksRequest)(nil), // 67: api.shared.ai.RetrieveAccessibleLibraryChunksRequest
+	(*RetrievedKnowledgeChunkItem)(nil),            // 68: api.shared.ai.RetrievedKnowledgeChunkItem
+	(*RetrieveAccessibleLibraryChunksReply)(nil),   // 69: api.shared.ai.RetrieveAccessibleLibraryChunksReply
+	(*SetSkillVisibilityRequest)(nil),              // 70: api.shared.ai.SetSkillVisibilityRequest
+	(*SkillVisibilityReply)(nil),                   // 71: api.shared.ai.SkillVisibilityReply
+	(*AccessibleSkillSummary)(nil),                 // 72: api.shared.ai.AccessibleSkillSummary
+	(*ListAccessibleSkillsRequest)(nil),            // 73: api.shared.ai.ListAccessibleSkillsRequest
+	(*ListAccessibleSkillsReply)(nil),              // 74: api.shared.ai.ListAccessibleSkillsReply
+	(*BindAgentSkillRequest)(nil),                  // 75: api.shared.ai.BindAgentSkillRequest
+	(*UnbindAgentSkillRequest)(nil),                // 76: api.shared.ai.UnbindAgentSkillRequest
+	(*ListAgentSkillsRequest)(nil),                 // 77: api.shared.ai.ListAgentSkillsRequest
+	(*AgentSkillSummary)(nil),                      // 78: api.shared.ai.AgentSkillSummary
+	(*ListAgentSkillsReply)(nil),                   // 79: api.shared.ai.ListAgentSkillsReply
+	(*UpsertOntologyAgentBindingRequest)(nil),      // 80: api.shared.ai.UpsertOntologyAgentBindingRequest
+	(*OntologyAgentBindingSummary)(nil),            // 81: api.shared.ai.OntologyAgentBindingSummary
+	(*ListOntologyAgentBindingsRequest)(nil),       // 82: api.shared.ai.ListOntologyAgentBindingsRequest
+	(*ListOntologyAgentBindingsReply)(nil),         // 83: api.shared.ai.ListOntologyAgentBindingsReply
+	(*ListMyAgentCatalogRequest)(nil),              // 84: api.shared.ai.ListMyAgentCatalogRequest
+	(*ListMyAgentCatalogReply)(nil),                // 85: api.shared.ai.ListMyAgentCatalogReply
+	(*MyAgentIDRequest)(nil),                       // 86: api.shared.ai.MyAgentIDRequest
+	(*ListMyAgentsRequest)(nil),                    // 87: api.shared.ai.ListMyAgentsRequest
+	(*MyAgentSummary)(nil),                         // 88: api.shared.ai.MyAgentSummary
+	(*ListMyAgentsReply)(nil),                      // 89: api.shared.ai.ListMyAgentsReply
+	(*MyAgentDetail)(nil),                          // 90: api.shared.ai.MyAgentDetail
+	(*SaveMyAgentRequest)(nil),                     // 91: api.shared.ai.SaveMyAgentRequest
+	(*TestSpeechConfigRequest)(nil),                // 92: api.shared.ai.TestSpeechConfigRequest
+	(*TestSpeechConfigReply)(nil),                  // 93: api.shared.ai.TestSpeechConfigReply
+	(*SetVoiceToneVisibilityRequest)(nil),          // 94: api.shared.ai.SetVoiceToneVisibilityRequest
+	(*VoiceToneVisibilityReply)(nil),               // 95: api.shared.ai.VoiceToneVisibilityReply
+	(*ListAccessibleVoiceTonesRequest)(nil),        // 96: api.shared.ai.ListAccessibleVoiceTonesRequest
+	(*AccessibleVoiceToneSummary)(nil),             // 97: api.shared.ai.AccessibleVoiceToneSummary
+	(*ListAccessibleVoiceTonesReply)(nil),          // 98: api.shared.ai.ListAccessibleVoiceTonesReply
+	(*BindAgentVoiceToneRequest)(nil),              // 99: api.shared.ai.BindAgentVoiceToneRequest
+	(*UnbindAgentVoiceToneRequest)(nil),            // 100: api.shared.ai.UnbindAgentVoiceToneRequest
+	(*ListAgentVoiceTonesRequest)(nil),             // 101: api.shared.ai.ListAgentVoiceTonesRequest
+	(*AgentVoiceToneSummary)(nil),                  // 102: api.shared.ai.AgentVoiceToneSummary
+	(*ListAgentVoiceTonesReply)(nil),               // 103: api.shared.ai.ListAgentVoiceTonesReply
+	(*SetDigitalHumanVisibilityRequest)(nil),       // 104: api.shared.ai.SetDigitalHumanVisibilityRequest
+	(*DigitalHumanVisibilityReply)(nil),            // 105: api.shared.ai.DigitalHumanVisibilityReply
+	(*ListAccessibleDigitalHumansRequest)(nil),     // 106: api.shared.ai.ListAccessibleDigitalHumansRequest
+	(*AccessibleDigitalHumanSummary)(nil),          // 107: api.shared.ai.AccessibleDigitalHumanSummary
+	(*ListAccessibleDigitalHumansReply)(nil),       // 108: api.shared.ai.ListAccessibleDigitalHumansReply
+	(*BindAgentDigitalHumanRequest)(nil),           // 109: api.shared.ai.BindAgentDigitalHumanRequest
+	(*UnbindAgentDigitalHumanRequest)(nil),         // 110: api.shared.ai.UnbindAgentDigitalHumanRequest
+	(*ListAgentDigitalHumansRequest)(nil),          // 111: api.shared.ai.ListAgentDigitalHumansRequest
+	(*AgentDigitalHumanSummary)(nil),               // 112: api.shared.ai.AgentDigitalHumanSummary
+	(*ListAgentDigitalHumansReply)(nil),            // 113: api.shared.ai.ListAgentDigitalHumansReply
+	(*AgentSpeechVoiceToneItem)(nil),               // 114: api.shared.ai.AgentSpeechVoiceToneItem
+	(*AgentSpeechDigitalHumanItem)(nil),            // 115: api.shared.ai.AgentSpeechDigitalHumanItem
+	(*GetMySpeechProfileRequest)(nil),              // 116: api.shared.ai.GetMySpeechProfileRequest
+	(*AgentSpeechProfileReply)(nil),                // 117: api.shared.ai.AgentSpeechProfileReply
+	(*TextToSpeechRequest)(nil),                    // 118: api.shared.ai.TextToSpeechRequest
+	(*MyTextToSpeechRequest)(nil),                  // 119: api.shared.ai.MyTextToSpeechRequest
+	(*TextToSpeechReply)(nil),                      // 120: api.shared.ai.TextToSpeechReply
+	(*CreateMySpeechSessionRequest)(nil),           // 121: api.shared.ai.CreateMySpeechSessionRequest
+	(*CreateMySpeechSessionReply)(nil),             // 122: api.shared.ai.CreateMySpeechSessionReply
+	(*BoundAgentKey)(nil),                          // 123: api.shared.ai.BoundAgentKey
+	(*BoundAgentState)(nil),                        // 124: api.shared.ai.BoundAgentState
+	(*ProjectInput)(nil),                           // 125: api.shared.ai.ProjectInput
+	(*ProjectFact)(nil),                            // 126: api.shared.ai.ProjectFact
+	(*BoundPassage)(nil),                           // 127: api.shared.ai.BoundPassage
+	(*BoundTurn)(nil),                              // 128: api.shared.ai.BoundTurn
+	(*BoundAnswer)(nil),                            // 129: api.shared.ai.BoundAnswer
+	(*LookupRunByCommandRequest)(nil),              // 130: api.shared.ai.LookupRunByCommandRequest
+	(*BoundRunEvidence)(nil),                       // 131: api.shared.ai.BoundRunEvidence
+	(*AgentGrantItem)(nil),                         // 132: api.shared.ai.AgentGrantItem
+	(*ListAgentGrantsRequest)(nil),                 // 133: api.shared.ai.ListAgentGrantsRequest
+	(*ListAgentGrantsReply)(nil),                   // 134: api.shared.ai.ListAgentGrantsReply
+	(*TrialSpec)(nil),                              // 135: api.shared.ai.TrialSpec
+	(*TrialPlan)(nil),                              // 136: api.shared.ai.TrialPlan
+	(*ReadonlyTrialSpec)(nil),                      // 137: api.shared.ai.ReadonlyTrialSpec
+	(*ReadonlyTrialPlan)(nil),                      // 138: api.shared.ai.ReadonlyTrialPlan
+	(*StartReadonlyTrialRequest)(nil),              // 139: api.shared.ai.StartReadonlyTrialRequest
+	(*ReadonlyTrialKey)(nil),                       // 140: api.shared.ai.ReadonlyTrialKey
+	(*ReadonlyTrialRun)(nil),                       // 141: api.shared.ai.ReadonlyTrialRun
+	(*ProjectTrialTarget)(nil),                     // 142: api.shared.ai.ProjectTrialTarget
+	(*AgentTrialSpec)(nil),                         // 143: api.shared.ai.AgentTrialSpec
+	(*AgentTrialDefinition)(nil),                   // 144: api.shared.ai.AgentTrialDefinition
+	(*AgentTrialTarget)(nil),                       // 145: api.shared.ai.AgentTrialTarget
+	(*AgentTrialPlan)(nil),                         // 146: api.shared.ai.AgentTrialPlan
+	(*StartAgentTrialRequest)(nil),                 // 147: api.shared.ai.StartAgentTrialRequest
+	(*AgentTrialKey)(nil),                          // 148: api.shared.ai.AgentTrialKey
+	(*AgentTrialStep)(nil),                         // 149: api.shared.ai.AgentTrialStep
+	(*AgentTrialReport)(nil),                       // 150: api.shared.ai.AgentTrialReport
+	(*AgentTrialRun)(nil),                          // 151: api.shared.ai.AgentTrialRun
+	(*EvalChoice)(nil),                             // 152: api.shared.ai.EvalChoice
+	(*EvalSpec)(nil),                               // 153: api.shared.ai.EvalSpec
+	(*EvalTarget)(nil),                             // 154: api.shared.ai.EvalTarget
+	(*EvalPlan)(nil),                               // 155: api.shared.ai.EvalPlan
+	(*OpenReviewMaterialRequest)(nil),              // 156: api.shared.ai.OpenReviewMaterialRequest
+	(*ReviewFact)(nil),                             // 157: api.shared.ai.ReviewFact
+	(*ScoreRow)(nil),                               // 158: api.shared.ai.ScoreRow
+	(*ReviewMaterialView)(nil),                     // 159: api.shared.ai.ReviewMaterialView
+	(*StartEvalBatchRequest)(nil),                  // 160: api.shared.ai.StartEvalBatchRequest
+	(*EvalBatchKey)(nil),                           // 161: api.shared.ai.EvalBatchKey
+	(*EvalProgress)(nil),                           // 162: api.shared.ai.EvalProgress
+	(*KnowledgeTrialSpec)(nil),                     // 163: api.shared.ai.KnowledgeTrialSpec
+	(*KnowledgeTrialTarget)(nil),                   // 164: api.shared.ai.KnowledgeTrialTarget
+	(*KnowledgeTrialSample)(nil),                   // 165: api.shared.ai.KnowledgeTrialSample
+	(*KnowledgeTrialPlan)(nil),                     // 166: api.shared.ai.KnowledgeTrialPlan
+	(*StartKnowledgeTrialRequest)(nil),             // 167: api.shared.ai.StartKnowledgeTrialRequest
+	(*KnowledgeTrialKey)(nil),                      // 168: api.shared.ai.KnowledgeTrialKey
+	(*KnowledgeTrialRank)(nil),                     // 169: api.shared.ai.KnowledgeTrialRank
+	(*KnowledgeTrialHit)(nil),                      // 170: api.shared.ai.KnowledgeTrialHit
+	(*KnowledgeTrialIntent)(nil),                   // 171: api.shared.ai.KnowledgeTrialIntent
+	(*KnowledgeTrialCut)(nil),                      // 172: api.shared.ai.KnowledgeTrialCut
+	(*KnowledgeTrialResult)(nil),                   // 173: api.shared.ai.KnowledgeTrialResult
+	(*KnowledgeTrialRun)(nil),                      // 174: api.shared.ai.KnowledgeTrialRun
+	(*GroundedTrialSpec)(nil),                      // 175: api.shared.ai.GroundedTrialSpec
+	(*GroundedTrialPlan)(nil),                      // 176: api.shared.ai.GroundedTrialPlan
+	(*StartGroundedTrialRequest)(nil),              // 177: api.shared.ai.StartGroundedTrialRequest
+	(*GroundedTrialKey)(nil),                       // 178: api.shared.ai.GroundedTrialKey
+	(*GroundedTrialClaim)(nil),                     // 179: api.shared.ai.GroundedTrialClaim
+	(*GroundedTrialPart)(nil),                      // 180: api.shared.ai.GroundedTrialPart
+	(*GroundedTrialReport)(nil),                    // 181: api.shared.ai.GroundedTrialReport
+	(*GroundedTrialRun)(nil),                       // 182: api.shared.ai.GroundedTrialRun
+	(*StartTrialRequest)(nil),                      // 183: api.shared.ai.StartTrialRequest
+	(*TrialKey)(nil),                               // 184: api.shared.ai.TrialKey
+	(*TrialStep)(nil),                              // 185: api.shared.ai.TrialStep
+	(*TrialRun)(nil),                               // 186: api.shared.ai.TrialRun
+	(*ComparisonRequest)(nil),                      // 187: api.shared.ai.ComparisonRequest
+	(*TrialComparison)(nil),                        // 188: api.shared.ai.TrialComparison
+	(*SamplePreview)(nil),                          // 189: api.shared.ai.SamplePreview
+	(*AppliedCandidate)(nil),                       // 190: api.shared.ai.AppliedCandidate
+	(*GetMyRunRequest)(nil),                        // 191: api.shared.ai.GetMyRunRequest
+	(*MyRunProgress)(nil),                          // 192: api.shared.ai.MyRunProgress
+	(*ListRunsRequest)(nil),                        // 193: api.shared.ai.ListRunsRequest
+	(*ListRunsReply)(nil),                          // 194: api.shared.ai.ListRunsReply
+	(*GetRunRequest)(nil),                          // 195: api.shared.ai.GetRunRequest
+	(*RunSummary)(nil),                             // 196: api.shared.ai.RunSummary
+	(*ListStepsRequest)(nil),                       // 197: api.shared.ai.ListStepsRequest
+	(*ListStepsReply)(nil),                         // 198: api.shared.ai.ListStepsReply
+	(*RunStep)(nil),                                // 199: api.shared.ai.RunStep
+	(*GetEvidenceRequest)(nil),                     // 200: api.shared.ai.GetEvidenceRequest
+	(*GetEvidenceReply)(nil),                       // 201: api.shared.ai.GetEvidenceReply
+	(*RunEvidenceItem)(nil),                        // 202: api.shared.ai.RunEvidenceItem
+	(*ProjectChargeRef)(nil),                       // 203: api.shared.ai.ProjectChargeRef
+	(*ProjectChargesRequest)(nil),                  // 204: api.shared.ai.ProjectChargesRequest
+	(*ProjectChargesReply)(nil),                    // 205: api.shared.ai.ProjectChargesReply
+	(*ProjectCharge)(nil),                          // 206: api.shared.ai.ProjectCharge
+	(*ProjectChargeStep)(nil),                      // 207: api.shared.ai.ProjectChargeStep
+	nil,                                            // 208: api.shared.ai.MyOntologyReference.ParamsEntry
+	nil,                                            // 209: api.shared.ai.TranslateTextRequest.TextsEntry
+	nil,                                            // 210: api.shared.ai.TranslateTextReply.TranslationsEntry
+	(*AgentBindingRef)(nil),                        // 211: api.shared.ai.AgentBindingRef
 }
 var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.ai.ConfigCatalogReply.data:type_name -> api.shared.ai.ConfigOption
@@ -11532,49 +20148,94 @@ var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	12,  // 2: api.shared.ai.ResourcePage.data:type_name -> api.shared.ai.ResourceSummary
 	14,  // 3: api.shared.ai.ConfigSharePage.data:type_name -> api.shared.ai.ConfigShareSummary
 	18,  // 4: api.shared.ai.MyConversationList.data:type_name -> api.shared.ai.MyConversationInfo
-	128, // 5: api.shared.ai.MyOntologyReference.params:type_name -> api.shared.ai.MyOntologyReference.ParamsEntry
+	208, // 5: api.shared.ai.MyOntologyReference.params:type_name -> api.shared.ai.MyOntologyReference.ParamsEntry
 	21,  // 6: api.shared.ai.MyMessageInfo.attachments:type_name -> api.shared.ai.MyMessageAttachment
 	22,  // 7: api.shared.ai.MyMessageInfo.knowledgeReferences:type_name -> api.shared.ai.MyKnowledgeReference
 	23,  // 8: api.shared.ai.MyMessageInfo.artifacts:type_name -> api.shared.ai.MyArtifactSummary
 	25,  // 9: api.shared.ai.MyMessageInfo.ontologyReferences:type_name -> api.shared.ai.MyOntologyReference
 	26,  // 10: api.shared.ai.MyMessageList.data:type_name -> api.shared.ai.MyMessageInfo
-	129, // 11: api.shared.ai.TranslateTextRequest.texts:type_name -> api.shared.ai.TranslateTextRequest.TextsEntry
-	130, // 12: api.shared.ai.TranslateTextReply.translations:type_name -> api.shared.ai.TranslateTextReply.TranslationsEntry
-	40,  // 13: api.shared.ai.UsageSummaryReply.byScene:type_name -> api.shared.ai.UsageBreakdownItem
-	40,  // 14: api.shared.ai.UsageSummaryReply.bySource:type_name -> api.shared.ai.UsageBreakdownItem
-	40,  // 15: api.shared.ai.UsageSummaryReply.byAgent:type_name -> api.shared.ai.UsageBreakdownItem
-	40,  // 16: api.shared.ai.UsageSummaryReply.byShare:type_name -> api.shared.ai.UsageBreakdownItem
-	40,  // 17: api.shared.ai.UsageSummaryReply.byConsumerTenant:type_name -> api.shared.ai.UsageBreakdownItem
-	45,  // 18: api.shared.ai.ListAgentPublicationsReply.data:type_name -> api.shared.ai.AgentPublicationSummary
-	50,  // 19: api.shared.ai.ListPlazaAgentsReply.data:type_name -> api.shared.ai.PlazaAgentItem
-	53,  // 20: api.shared.ai.GetAgentDebugReportReply.data:type_name -> api.shared.ai.AgentDebugTurnReport
+	209, // 11: api.shared.ai.TranslateTextRequest.texts:type_name -> api.shared.ai.TranslateTextRequest.TextsEntry
+	210, // 12: api.shared.ai.TranslateTextReply.translations:type_name -> api.shared.ai.TranslateTextReply.TranslationsEntry
+	38,  // 13: api.shared.ai.UsageSummaryReply.byScene:type_name -> api.shared.ai.UsageBreakdownItem
+	38,  // 14: api.shared.ai.UsageSummaryReply.bySource:type_name -> api.shared.ai.UsageBreakdownItem
+	38,  // 15: api.shared.ai.UsageSummaryReply.byAgent:type_name -> api.shared.ai.UsageBreakdownItem
+	38,  // 16: api.shared.ai.UsageSummaryReply.byShare:type_name -> api.shared.ai.UsageBreakdownItem
+	38,  // 17: api.shared.ai.UsageSummaryReply.byConsumerTenant:type_name -> api.shared.ai.UsageBreakdownItem
+	43,  // 18: api.shared.ai.ListAgentPublicationsReply.data:type_name -> api.shared.ai.AgentPublicationSummary
+	48,  // 19: api.shared.ai.ListPlazaAgentsReply.data:type_name -> api.shared.ai.PlazaAgentItem
+	51,  // 20: api.shared.ai.GetAgentDebugReportReply.data:type_name -> api.shared.ai.AgentDebugTurnReport
 	23,  // 21: api.shared.ai.ListMyArtifactsReply.data:type_name -> api.shared.ai.MyArtifactSummary
-	131, // 22: api.shared.ai.UpsertLibraryDocRequest.metadata:type_name -> api.shared.ai.UpsertLibraryDocRequest.MetadataEntry
-	132, // 23: api.shared.ai.LibraryDocSummary.metadata:type_name -> api.shared.ai.LibraryDocSummary.MetadataEntry
-	63,  // 24: api.shared.ai.ListAccessibleLibrariesReply.data:type_name -> api.shared.ai.AccessibleLibrarySummary
-	69,  // 25: api.shared.ai.ListAgentLibrariesReply.data:type_name -> api.shared.ai.AgentLibrarySummary
-	71,  // 26: api.shared.ai.RetrieveAccessibleLibraryChunksRequest.tagFilter:type_name -> api.shared.ai.KnowledgeTagSetFilter
-	73,  // 27: api.shared.ai.RetrieveAccessibleLibraryChunksReply.data:type_name -> api.shared.ai.RetrievedKnowledgeChunkItem
-	77,  // 28: api.shared.ai.ListAccessibleSkillsReply.data:type_name -> api.shared.ai.AccessibleSkillSummary
-	83,  // 29: api.shared.ai.ListAgentSkillsReply.data:type_name -> api.shared.ai.AgentSkillSummary
-	86,  // 30: api.shared.ai.ListOntologyAgentBindingsReply.data:type_name -> api.shared.ai.OntologyAgentBindingSummary
-	1,   // 31: api.shared.ai.ListMyAgentCatalogReply.models:type_name -> api.shared.ai.ConfigOption
-	63,  // 32: api.shared.ai.ListMyAgentCatalogReply.libraries:type_name -> api.shared.ai.AccessibleLibrarySummary
-	77,  // 33: api.shared.ai.ListMyAgentCatalogReply.skills:type_name -> api.shared.ai.AccessibleSkillSummary
-	102, // 34: api.shared.ai.ListMyAgentCatalogReply.voiceTones:type_name -> api.shared.ai.AccessibleVoiceToneSummary
-	112, // 35: api.shared.ai.ListMyAgentCatalogReply.digitalHumans:type_name -> api.shared.ai.AccessibleDigitalHumanSummary
-	93,  // 36: api.shared.ai.ListMyAgentsReply.data:type_name -> api.shared.ai.MyAgentSummary
-	102, // 37: api.shared.ai.ListAccessibleVoiceTonesReply.data:type_name -> api.shared.ai.AccessibleVoiceToneSummary
-	107, // 38: api.shared.ai.ListAgentVoiceTonesReply.data:type_name -> api.shared.ai.AgentVoiceToneSummary
-	112, // 39: api.shared.ai.ListAccessibleDigitalHumansReply.data:type_name -> api.shared.ai.AccessibleDigitalHumanSummary
-	117, // 40: api.shared.ai.ListAgentDigitalHumansReply.data:type_name -> api.shared.ai.AgentDigitalHumanSummary
-	119, // 41: api.shared.ai.AgentSpeechProfileReply.voiceTones:type_name -> api.shared.ai.AgentSpeechVoiceToneItem
-	120, // 42: api.shared.ai.AgentSpeechProfileReply.digitalHumans:type_name -> api.shared.ai.AgentSpeechDigitalHumanItem
-	43,  // [43:43] is the sub-list for method output_type
-	43,  // [43:43] is the sub-list for method input_type
-	43,  // [43:43] is the sub-list for extension type_name
-	43,  // [43:43] is the sub-list for extension extendee
-	0,   // [0:43] is the sub-list for field type_name
+	58,  // 22: api.shared.ai.ListAccessibleLibrariesReply.data:type_name -> api.shared.ai.AccessibleLibrarySummary
+	64,  // 23: api.shared.ai.ListAgentLibrariesReply.data:type_name -> api.shared.ai.AgentLibrarySummary
+	66,  // 24: api.shared.ai.RetrieveAccessibleLibraryChunksRequest.tagFilter:type_name -> api.shared.ai.KnowledgeTagSetFilter
+	68,  // 25: api.shared.ai.RetrieveAccessibleLibraryChunksReply.data:type_name -> api.shared.ai.RetrievedKnowledgeChunkItem
+	72,  // 26: api.shared.ai.ListAccessibleSkillsReply.data:type_name -> api.shared.ai.AccessibleSkillSummary
+	78,  // 27: api.shared.ai.ListAgentSkillsReply.data:type_name -> api.shared.ai.AgentSkillSummary
+	81,  // 28: api.shared.ai.ListOntologyAgentBindingsReply.data:type_name -> api.shared.ai.OntologyAgentBindingSummary
+	1,   // 29: api.shared.ai.ListMyAgentCatalogReply.models:type_name -> api.shared.ai.ConfigOption
+	58,  // 30: api.shared.ai.ListMyAgentCatalogReply.libraries:type_name -> api.shared.ai.AccessibleLibrarySummary
+	72,  // 31: api.shared.ai.ListMyAgentCatalogReply.skills:type_name -> api.shared.ai.AccessibleSkillSummary
+	97,  // 32: api.shared.ai.ListMyAgentCatalogReply.voiceTones:type_name -> api.shared.ai.AccessibleVoiceToneSummary
+	107, // 33: api.shared.ai.ListMyAgentCatalogReply.digitalHumans:type_name -> api.shared.ai.AccessibleDigitalHumanSummary
+	88,  // 34: api.shared.ai.ListMyAgentsReply.data:type_name -> api.shared.ai.MyAgentSummary
+	97,  // 35: api.shared.ai.ListAccessibleVoiceTonesReply.data:type_name -> api.shared.ai.AccessibleVoiceToneSummary
+	102, // 36: api.shared.ai.ListAgentVoiceTonesReply.data:type_name -> api.shared.ai.AgentVoiceToneSummary
+	107, // 37: api.shared.ai.ListAccessibleDigitalHumansReply.data:type_name -> api.shared.ai.AccessibleDigitalHumanSummary
+	112, // 38: api.shared.ai.ListAgentDigitalHumansReply.data:type_name -> api.shared.ai.AgentDigitalHumanSummary
+	114, // 39: api.shared.ai.AgentSpeechProfileReply.voiceTones:type_name -> api.shared.ai.AgentSpeechVoiceToneItem
+	115, // 40: api.shared.ai.AgentSpeechProfileReply.digitalHumans:type_name -> api.shared.ai.AgentSpeechDigitalHumanItem
+	211, // 41: api.shared.ai.BoundAgentKey.binding:type_name -> api.shared.ai.AgentBindingRef
+	126, // 42: api.shared.ai.ProjectInput.facts:type_name -> api.shared.ai.ProjectFact
+	123, // 43: api.shared.ai.BoundTurn.agent:type_name -> api.shared.ai.BoundAgentKey
+	127, // 44: api.shared.ai.BoundTurn.passages:type_name -> api.shared.ai.BoundPassage
+	125, // 45: api.shared.ai.BoundTurn.project:type_name -> api.shared.ai.ProjectInput
+	124, // 46: api.shared.ai.BoundAnswer.agent:type_name -> api.shared.ai.BoundAgentState
+	132, // 47: api.shared.ai.ListAgentGrantsReply.data:type_name -> api.shared.ai.AgentGrantItem
+	142, // 48: api.shared.ai.AgentTrialSpec.project:type_name -> api.shared.ai.ProjectTrialTarget
+	154, // 49: api.shared.ai.AgentTrialTarget.target:type_name -> api.shared.ai.EvalTarget
+	165, // 50: api.shared.ai.AgentTrialTarget.samples:type_name -> api.shared.ai.KnowledgeTrialSample
+	145, // 51: api.shared.ai.AgentTrialPlan.targets:type_name -> api.shared.ai.AgentTrialTarget
+	154, // 52: api.shared.ai.AgentTrialPlan.target:type_name -> api.shared.ai.EvalTarget
+	154, // 53: api.shared.ai.AgentTrialReport.target:type_name -> api.shared.ai.EvalTarget
+	149, // 54: api.shared.ai.AgentTrialReport.steps:type_name -> api.shared.ai.AgentTrialStep
+	150, // 55: api.shared.ai.AgentTrialRun.report:type_name -> api.shared.ai.AgentTrialReport
+	150, // 56: api.shared.ai.AgentTrialRun.compared:type_name -> api.shared.ai.AgentTrialReport
+	152, // 57: api.shared.ai.EvalSpec.targets:type_name -> api.shared.ai.EvalChoice
+	144, // 58: api.shared.ai.EvalTarget.definition:type_name -> api.shared.ai.AgentTrialDefinition
+	154, // 59: api.shared.ai.EvalPlan.targets:type_name -> api.shared.ai.EvalTarget
+	157, // 60: api.shared.ai.ReviewMaterialView.facts:type_name -> api.shared.ai.ReviewFact
+	158, // 61: api.shared.ai.ReviewMaterialView.scoreRows:type_name -> api.shared.ai.ScoreRow
+	165, // 62: api.shared.ai.KnowledgeTrialTarget.samples:type_name -> api.shared.ai.KnowledgeTrialSample
+	164, // 63: api.shared.ai.KnowledgeTrialPlan.targets:type_name -> api.shared.ai.KnowledgeTrialTarget
+	164, // 64: api.shared.ai.KnowledgeTrialPlan.target:type_name -> api.shared.ai.KnowledgeTrialTarget
+	169, // 65: api.shared.ai.KnowledgeTrialHit.lanes:type_name -> api.shared.ai.KnowledgeTrialRank
+	170, // 66: api.shared.ai.KnowledgeTrialResult.hits:type_name -> api.shared.ai.KnowledgeTrialHit
+	172, // 67: api.shared.ai.KnowledgeTrialResult.cuts:type_name -> api.shared.ai.KnowledgeTrialCut
+	171, // 68: api.shared.ai.KnowledgeTrialResult.intents:type_name -> api.shared.ai.KnowledgeTrialIntent
+	173, // 69: api.shared.ai.KnowledgeTrialRun.report:type_name -> api.shared.ai.KnowledgeTrialResult
+	173, // 70: api.shared.ai.KnowledgeTrialRun.compared:type_name -> api.shared.ai.KnowledgeTrialResult
+	166, // 71: api.shared.ai.GroundedTrialPlan.search:type_name -> api.shared.ai.KnowledgeTrialPlan
+	173, // 72: api.shared.ai.GroundedTrialReport.search:type_name -> api.shared.ai.KnowledgeTrialResult
+	180, // 73: api.shared.ai.GroundedTrialReport.parts:type_name -> api.shared.ai.GroundedTrialPart
+	181, // 74: api.shared.ai.GroundedTrialRun.report:type_name -> api.shared.ai.GroundedTrialReport
+	179, // 75: api.shared.ai.GroundedTrialRun.claims:type_name -> api.shared.ai.GroundedTrialClaim
+	181, // 76: api.shared.ai.GroundedTrialRun.compared:type_name -> api.shared.ai.GroundedTrialReport
+	185, // 77: api.shared.ai.TrialRun.steps:type_name -> api.shared.ai.TrialStep
+	186, // 78: api.shared.ai.TrialComparison.left:type_name -> api.shared.ai.TrialRun
+	186, // 79: api.shared.ai.TrialComparison.right:type_name -> api.shared.ai.TrialRun
+	196, // 80: api.shared.ai.ListRunsReply.data:type_name -> api.shared.ai.RunSummary
+	199, // 81: api.shared.ai.ListStepsReply.data:type_name -> api.shared.ai.RunStep
+	202, // 82: api.shared.ai.GetEvidenceReply.data:type_name -> api.shared.ai.RunEvidenceItem
+	130, // 83: api.shared.ai.ProjectChargeRef.origin:type_name -> api.shared.ai.LookupRunByCommandRequest
+	123, // 84: api.shared.ai.ProjectChargeRef.target:type_name -> api.shared.ai.BoundAgentKey
+	203, // 85: api.shared.ai.ProjectChargesRequest.data:type_name -> api.shared.ai.ProjectChargeRef
+	206, // 86: api.shared.ai.ProjectChargesReply.data:type_name -> api.shared.ai.ProjectCharge
+	207, // 87: api.shared.ai.ProjectCharge.steps:type_name -> api.shared.ai.ProjectChargeStep
+	88,  // [88:88] is the sub-list for method output_type
+	88,  // [88:88] is the sub-list for method input_type
+	88,  // [88:88] is the sub-list for extension type_name
+	88,  // [88:88] is the sub-list for extension extendee
+	0,   // [0:88] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_plus_message_proto_init() }
@@ -11582,20 +20243,26 @@ func file_shared_ai_v1_plus_message_proto_init() {
 	if File_shared_ai_v1_plus_message_proto != nil {
 		return
 	}
+	file_shared_ai_v1_agent_binding_proto_init()
 	file_shared_ai_v1_plus_message_proto_msgTypes[5].OneofWrappers = []any{}
 	file_shared_ai_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
 	file_shared_ai_v1_plus_message_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_ai_v1_plus_message_proto_msgTypes[59].OneofWrappers = []any{}
-	file_shared_ai_v1_plus_message_proto_msgTypes[60].OneofWrappers = []any{}
-	file_shared_ai_v1_plus_message_proto_msgTypes[85].OneofWrappers = []any{}
-	file_shared_ai_v1_plus_message_proto_msgTypes[96].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[51].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[57].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[80].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[91].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[141].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[149].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[181].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[182].OneofWrappers = []any{}
+	file_shared_ai_v1_plus_message_proto_msgTypes[207].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_ai_v1_plus_message_proto_rawDesc), len(file_shared_ai_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   133,
+			NumMessages:   211,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

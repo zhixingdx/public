@@ -8,7 +8,8 @@ package dataset
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,15 +21,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseDatasetManagePlus_SetVisibility_FullMethodName = "/api.base.dataset.BaseDatasetManagePlus/SetVisibility"
+	BaseDatasetManagePlus_UploadCredential_FullMethodName = "/api.base.dataset.BaseDatasetManagePlus/UploadCredential"
+	BaseDatasetManagePlus_SetVisibility_FullMethodName    = "/api.base.dataset.BaseDatasetManagePlus/SetVisibility"
 )
 
 // BaseDatasetManagePlusClient is the client API for BaseDatasetManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseDatasetManagePlusClient interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 设置当前 Realm 的公共数据开放范围
-	SetVisibility(ctx context.Context, in *SetVisibilityRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	SetVisibility(ctx context.Context, in *SetVisibilityRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 }
 
 type baseDatasetManagePlusClient struct {
@@ -39,9 +43,19 @@ func NewBaseDatasetManagePlusClient(cc grpc.ClientConnInterface) BaseDatasetMana
 	return &baseDatasetManagePlusClient{cc}
 }
 
-func (c *baseDatasetManagePlusClient) SetVisibility(ctx context.Context, in *SetVisibilityRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseDatasetManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, BaseDatasetManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseDatasetManagePlusClient) SetVisibility(ctx context.Context, in *SetVisibilityRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseDatasetManagePlus_SetVisibility_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -53,8 +67,10 @@ func (c *baseDatasetManagePlusClient) SetVisibility(ctx context.Context, in *Set
 // All implementations must embed UnimplementedBaseDatasetManagePlusServer
 // for forward compatibility.
 type BaseDatasetManagePlusServer interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// 设置当前 Realm 的公共数据开放范围
-	SetVisibility(context.Context, *SetVisibilityRequest) (*v1.Bool, error)
+	SetVisibility(context.Context, *SetVisibilityRequest) (*v11.Bool, error)
 	mustEmbedUnimplementedBaseDatasetManagePlusServer()
 }
 
@@ -65,7 +81,10 @@ type BaseDatasetManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseDatasetManagePlusServer struct{}
 
-func (UnimplementedBaseDatasetManagePlusServer) SetVisibility(context.Context, *SetVisibilityRequest) (*v1.Bool, error) {
+func (UnimplementedBaseDatasetManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
+func (UnimplementedBaseDatasetManagePlusServer) SetVisibility(context.Context, *SetVisibilityRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetVisibility not implemented")
 }
 func (UnimplementedBaseDatasetManagePlusServer) mustEmbedUnimplementedBaseDatasetManagePlusServer() {}
@@ -87,6 +106,24 @@ func RegisterBaseDatasetManagePlusServer(s grpc.ServiceRegistrar, srv BaseDatase
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseDatasetManagePlus_ServiceDesc, srv)
+}
+
+func _BaseDatasetManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseDatasetManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseDatasetManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseDatasetManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseDatasetManagePlus_SetVisibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -114,6 +151,10 @@ var BaseDatasetManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.dataset.BaseDatasetManagePlus",
 	HandlerType: (*BaseDatasetManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "UploadCredential",
+			Handler:    _BaseDatasetManagePlus_UploadCredential_Handler,
+		},
 		{
 			MethodName: "SetVisibility",
 			Handler:    _BaseDatasetManagePlus_SetVisibility_Handler,

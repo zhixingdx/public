@@ -32,7 +32,7 @@ type BaseNotifyPortalHTTPServer interface {
 	DetailMailRecord(context.Context, *OneMailRecordPortalRequest) (*MailRecordPortalDetailReply, error)
 	// DetailSmsRecord 获取短信发送记录详情
 	DetailSmsRecord(context.Context, *OneSmsRecordPortalRequest) (*SmsRecordPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListMailRecord 获取邮件发送记录列表
 	ListMailRecord(context.Context, *ListMailRecordPortalRequest) (*MailRecordPortalListReply, error)
@@ -193,7 +193,7 @@ type BaseNotifyPortalHTTPClient interface {
 	DetailMailRecord(ctx context.Context, req *OneMailRecordPortalRequest, opts ...http.CallOption) (rsp *MailRecordPortalDetailReply, err error)
 	// DetailSmsRecord 获取短信发送记录详情
 	DetailSmsRecord(ctx context.Context, req *OneSmsRecordPortalRequest, opts ...http.CallOption) (rsp *SmsRecordPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListMailRecord 获取邮件发送记录列表
 	ListMailRecord(ctx context.Context, req *ListMailRecordPortalRequest, opts ...http.CallOption) (rsp *MailRecordPortalListReply, err error)
@@ -247,7 +247,7 @@ func (c *BaseNotifyPortalHTTPClientImpl) DetailSmsRecord(ctx context.Context, in
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseNotifyPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/notify/portal/health"

@@ -8,6 +8,7 @@ package operations
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -19,8 +20,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivitySignups"
-	SharedOperationsPortalPlus_GuestAddFormData_FullMethodName        = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddFormData"
+	SharedOperationsPortalPlus_FormUploadCredential_FullMethodName         = "/api.shared.operations.SharedOperationsPortalPlus/FormUploadCredential"
+	SharedOperationsPortalPlus_DetailMyAnnouncement_FullMethodName         = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyAnnouncement"
+	SharedOperationsPortalPlus_GuestAddActivityRegistration_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivityRegistration"
+	SharedOperationsPortalPlus_GuestAddCollectionSubmission_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddCollectionSubmission"
+	SharedOperationsPortalPlus_WithdrawMyWork_FullMethodName               = "/api.shared.operations.SharedOperationsPortalPlus/WithdrawMyWork"
+	SharedOperationsPortalPlus_ListMyWorks_FullMethodName                  = "/api.shared.operations.SharedOperationsPortalPlus/ListMyWorks"
+	SharedOperationsPortalPlus_DetailMyWork_FullMethodName                 = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyWork"
 )
 
 // SharedOperationsPortalPlusClient is the client API for SharedOperationsPortalPlus service.
@@ -29,10 +35,20 @@ const (
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusClient interface {
+	// [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(ctx context.Context, in *FormUploadRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
+	// [免权限] 通过本站成员待办打开本人应收的指定版本公告
+	DetailMyAnnouncement(ctx context.Context, in *VersionKey, opts ...grpc.CallOption) (*AnnouncementView, error)
 	// [免鉴权] 游客活动报名
-	GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
+	GuestAddActivityRegistration(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
 	// [免鉴权] 游客填写表单
-	GuestAddFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
+	GuestAddCollectionSubmission(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
+	// [免权限] 撤回本人未评审作品
+	WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// [免权限] 查询本人作品修订和已发布结果
+	ListMyWorks(ctx context.Context, in *ParticipationPage, opts ...grpc.CallOption) (*WorkPage, error)
+	// [免权限] 读取本人作品与已发布结果
+	DetailMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*WorkView, error)
 }
 
 type sharedOperationsPortalPlusClient struct {
@@ -43,20 +59,70 @@ func NewSharedOperationsPortalPlusClient(cc grpc.ClientConnInterface) SharedOper
 	return &sharedOperationsPortalPlusClient{cc}
 }
 
-func (c *sharedOperationsPortalPlusClient) GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
+func (c *sharedOperationsPortalPlusClient) FormUploadCredential(ctx context.Context, in *FormUploadRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GuestReceipt)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName, in, out, cOpts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_FormUploadCredential_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedOperationsPortalPlusClient) GuestAddFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
+func (c *sharedOperationsPortalPlusClient) DetailMyAnnouncement(ctx context.Context, in *VersionKey, opts ...grpc.CallOption) (*AnnouncementView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_DetailMyAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalPlusClient) GuestAddActivityRegistration(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GuestReceipt)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_GuestAddFormData_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_GuestAddActivityRegistration_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalPlusClient) GuestAddCollectionSubmission(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GuestReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_GuestAddCollectionSubmission_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalPlusClient) WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_WithdrawMyWork_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalPlusClient) ListMyWorks(ctx context.Context, in *ParticipationPage, opts ...grpc.CallOption) (*WorkPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkPage)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_ListMyWorks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalPlusClient) DetailMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*WorkView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_DetailMyWork_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -69,10 +135,20 @@ func (c *sharedOperationsPortalPlusClient) GuestAddFormData(ctx context.Context,
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusServer interface {
+	// [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error)
+	// [免权限] 通过本站成员待办打开本人应收的指定版本公告
+	DetailMyAnnouncement(context.Context, *VersionKey) (*AnnouncementView, error)
 	// [免鉴权] 游客活动报名
-	GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error)
+	GuestAddActivityRegistration(context.Context, *AnswerInput) (*GuestReceipt, error)
 	// [免鉴权] 游客填写表单
-	GuestAddFormData(context.Context, *AnswerInput) (*GuestReceipt, error)
+	GuestAddCollectionSubmission(context.Context, *AnswerInput) (*GuestReceipt, error)
+	// [免权限] 撤回本人未评审作品
+	WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error)
+	// [免权限] 查询本人作品修订和已发布结果
+	ListMyWorks(context.Context, *ParticipationPage) (*WorkPage, error)
+	// [免权限] 读取本人作品与已发布结果
+	DetailMyWork(context.Context, *ResourceKey) (*WorkView, error)
 	mustEmbedUnimplementedSharedOperationsPortalPlusServer()
 }
 
@@ -83,11 +159,26 @@ type SharedOperationsPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsPortalPlusServer struct{}
 
-func (UnimplementedSharedOperationsPortalPlusServer) GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error) {
-	return nil, status.Error(codes.Unimplemented, "method GuestAddActivitySignups not implemented")
+func (UnimplementedSharedOperationsPortalPlusServer) FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method FormUploadCredential not implemented")
 }
-func (UnimplementedSharedOperationsPortalPlusServer) GuestAddFormData(context.Context, *AnswerInput) (*GuestReceipt, error) {
-	return nil, status.Error(codes.Unimplemented, "method GuestAddFormData not implemented")
+func (UnimplementedSharedOperationsPortalPlusServer) DetailMyAnnouncement(context.Context, *VersionKey) (*AnnouncementView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailMyAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsPortalPlusServer) GuestAddActivityRegistration(context.Context, *AnswerInput) (*GuestReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GuestAddActivityRegistration not implemented")
+}
+func (UnimplementedSharedOperationsPortalPlusServer) GuestAddCollectionSubmission(context.Context, *AnswerInput) (*GuestReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GuestAddCollectionSubmission not implemented")
+}
+func (UnimplementedSharedOperationsPortalPlusServer) WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawMyWork not implemented")
+}
+func (UnimplementedSharedOperationsPortalPlusServer) ListMyWorks(context.Context, *ParticipationPage) (*WorkPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyWorks not implemented")
+}
+func (UnimplementedSharedOperationsPortalPlusServer) DetailMyWork(context.Context, *ResourceKey) (*WorkView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailMyWork not implemented")
 }
 func (UnimplementedSharedOperationsPortalPlusServer) mustEmbedUnimplementedSharedOperationsPortalPlusServer() {
 }
@@ -111,38 +202,128 @@ func RegisterSharedOperationsPortalPlusServer(s grpc.ServiceRegistrar, srv Share
 	s.RegisterService(&SharedOperationsPortalPlus_ServiceDesc, srv)
 }
 
-func _SharedOperationsPortalPlus_GuestAddActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AnswerInput)
+func _SharedOperationsPortalPlus_FormUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FormUploadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).GuestAddActivitySignups(ctx, in)
+		return srv.(SharedOperationsPortalPlusServer).FormUploadCredential(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName,
+		FullMethod: SharedOperationsPortalPlus_FormUploadCredential_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).GuestAddActivitySignups(ctx, req.(*AnswerInput))
+		return srv.(SharedOperationsPortalPlusServer).FormUploadCredential(ctx, req.(*FormUploadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedOperationsPortalPlus_GuestAddFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SharedOperationsPortalPlus_DetailMyAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VersionKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).DetailMyAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_DetailMyAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).DetailMyAnnouncement(ctx, req.(*VersionKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortalPlus_GuestAddActivityRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AnswerInput)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).GuestAddFormData(ctx, in)
+		return srv.(SharedOperationsPortalPlusServer).GuestAddActivityRegistration(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_GuestAddFormData_FullMethodName,
+		FullMethod: SharedOperationsPortalPlus_GuestAddActivityRegistration_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).GuestAddFormData(ctx, req.(*AnswerInput))
+		return srv.(SharedOperationsPortalPlusServer).GuestAddActivityRegistration(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortalPlus_GuestAddCollectionSubmission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).GuestAddCollectionSubmission(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_GuestAddCollectionSubmission_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).GuestAddCollectionSubmission(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortalPlus_WithdrawMyWork_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).WithdrawMyWork(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_WithdrawMyWork_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).WithdrawMyWork(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortalPlus_ListMyWorks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ParticipationPage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).ListMyWorks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_ListMyWorks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).ListMyWorks(ctx, req.(*ParticipationPage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortalPlus_DetailMyWork_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).DetailMyWork(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_DetailMyWork_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).DetailMyWork(ctx, req.(*ResourceKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -155,12 +336,32 @@ var SharedOperationsPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedOperationsPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GuestAddActivitySignups",
-			Handler:    _SharedOperationsPortalPlus_GuestAddActivitySignups_Handler,
+			MethodName: "FormUploadCredential",
+			Handler:    _SharedOperationsPortalPlus_FormUploadCredential_Handler,
 		},
 		{
-			MethodName: "GuestAddFormData",
-			Handler:    _SharedOperationsPortalPlus_GuestAddFormData_Handler,
+			MethodName: "DetailMyAnnouncement",
+			Handler:    _SharedOperationsPortalPlus_DetailMyAnnouncement_Handler,
+		},
+		{
+			MethodName: "GuestAddActivityRegistration",
+			Handler:    _SharedOperationsPortalPlus_GuestAddActivityRegistration_Handler,
+		},
+		{
+			MethodName: "GuestAddCollectionSubmission",
+			Handler:    _SharedOperationsPortalPlus_GuestAddCollectionSubmission_Handler,
+		},
+		{
+			MethodName: "WithdrawMyWork",
+			Handler:    _SharedOperationsPortalPlus_WithdrawMyWork_Handler,
+		},
+		{
+			MethodName: "ListMyWorks",
+			Handler:    _SharedOperationsPortalPlus_ListMyWorks_Handler,
+		},
+		{
+			MethodName: "DetailMyWork",
+			Handler:    _SharedOperationsPortalPlus_DetailMyWork_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

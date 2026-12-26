@@ -98,7 +98,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseOntologyManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取动作定义详情
 	DetailAction(ctx context.Context, in *OneActionRequest, opts ...grpc.CallOption) (*ActionDetailReply, error)
@@ -928,7 +928,7 @@ func (c *baseOntologyManageClient) ListSource(ctx context.Context, in *ListSourc
 // All implementations must embed UnimplementedBaseOntologyManageServer
 // for forward compatibility.
 type BaseOntologyManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取动作定义详情
 	DetailAction(context.Context, *OneActionRequest) (*ActionDetailReply, error)

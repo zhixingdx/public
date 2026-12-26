@@ -2294,6 +2294,196 @@ message ListObjectRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message PrivateCatalogDetailReply {
+  // ID
+  string id = 1;
+  // 目录命名空间
+  string namespace = 2;
+  // 名称
+  string title = 3;
+  // 说明
+  optional string description = 4;
+  // 受校验的语义配置；空对象继承
+  google.protobuf.Struct semanticConfig = 5;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message PrivateCatalogMultiReply {
+  repeated PrivateCatalogDetailReply data = 1;
+}
+
+message PrivateCatalogListReply {
+  // 数据
+  repeated PrivateCatalogDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePrivateCatalogRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPrivateCatalogRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AddPrivateCatalogRequest {
+  // [必填] 目录命名空间
+  string namespace = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 2
+      max_bytes: 63
+      pattern: "^[a-z][a-z0-9._-]{1,62}$"
+    }
+  ];
+  // [必填] 名称
+  string title = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 127
+    }
+  ];
+  // 说明
+  optional string description = 4 [(buf.validate.field).string = {max_len: 4095}];
+  // 受校验的语义配置；空对象继承
+  google.protobuf.Struct semanticConfig = 5;
+}
+
+message EditPrivateCatalogRequest {
+  // ID
+  string id = 1;
+  // 名称
+  optional string title = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  // 说明
+  optional string description = 4 [(buf.validate.field).string = {max_len: 4095}];
+  // 受校验的语义配置；空对象继承
+  google.protobuf.Struct semanticConfig = 5;
+}
+
+message PrivateDomainDetailReply {
+  // ID
+  string id = 1;
+  // 关联 catalogID
+  string catalogID = 2;
+  // 稳定业务标识
+  string code = 3;
+  // 名称
+  string title = 4;
+  // 说明
+  optional string description = 5;
+  // 受校验的语义配置；空对象继承
+  google.protobuf.Struct semanticConfig = 6;
+  // 领域内的对象、属性和关系
+  google.protobuf.Struct definition = 7;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message PrivateDomainMultiReply {
+  repeated PrivateDomainDetailReply data = 1;
+}
+
+message PrivateDomainListReply {
+  // 数据
+  repeated PrivateDomainDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePrivateDomainRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPrivateDomainRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AddPrivateDomainRequest {
+  // [必填] 关联 catalogID
+  string catalogID = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 15
+    }
+  ];
+  // [必填] 稳定业务标识
+  string code = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 2
+      max_bytes: 63
+      pattern: "^[a-z][a-z0-9._-]{1,62}$"
+    }
+  ];
+  // [必填] 名称
+  string title = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 127
+    }
+  ];
+  // 说明
+  optional string description = 5 [(buf.validate.field).string = {max_len: 4095}];
+  // 受校验的语义配置；空对象继承
+  google.protobuf.Struct semanticConfig = 6;
+  // 领域内的对象、属性和关系
+  google.protobuf.Struct definition = 7;
+}
+
+message EditPrivateDomainRequest {
+  // ID
+  string id = 1;
+  // 名称
+  optional string title = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  // 说明
+  optional string description = 5 [(buf.validate.field).string = {max_len: 4095}];
+  // 受校验的语义配置；空对象继承
+  google.protobuf.Struct semanticConfig = 6;
+  // 领域内的对象、属性和关系
+  google.protobuf.Struct definition = 7;
+}
+
 message PropertyDetailReply {
   // ID
   string id = 1;

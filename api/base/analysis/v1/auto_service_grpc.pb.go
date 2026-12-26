@@ -94,7 +94,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseAnalysisManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取分析任务详情
 	DetailAnalysisJob(ctx context.Context, in *OneAnalysisJobRequest, opts ...grpc.CallOption) (*AnalysisJobDetailReply, error)
@@ -876,7 +876,7 @@ func (c *baseAnalysisManageClient) ListAnalysisSchemaVersion(ctx context.Context
 // All implementations must embed UnimplementedBaseAnalysisManageServer
 // for forward compatibility.
 type BaseAnalysisManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取分析任务详情
 	DetailAnalysisJob(context.Context, *OneAnalysisJobRequest) (*AnalysisJobDetailReply, error)

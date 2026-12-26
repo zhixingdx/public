@@ -11,6 +11,7 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,18 +20,87 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseSubscriptionPortalPlus_CheckQuota_FullMethodName   = "/api.base.subscription.BaseSubscriptionPortalPlus/CheckQuota"
-	BaseSubscriptionPortalPlus_ConsumeQuota_FullMethodName = "/api.base.subscription.BaseSubscriptionPortalPlus/ConsumeQuota"
+	BaseSubscriptionPortalPlus_StorageCapacity_FullMethodName            = "/api.base.subscription.BaseSubscriptionPortalPlus/StorageCapacity"
+	BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortalPlus/ListResourcePacks"
+	BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName                = "/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm"
+	BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName        = "/api.base.subscription.BaseSubscriptionPortalPlus/IssueTenantValidity"
+	BaseSubscriptionPortalPlus_ListSellablePlans_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortalPlus/ListSellablePlans"
+	BaseSubscriptionPortalPlus_ResolveSellablePlans_FullMethodName       = "/api.base.subscription.BaseSubscriptionPortalPlus/ResolveSellablePlans"
+	BaseSubscriptionPortalPlus_PreviewFulfillment_FullMethodName         = "/api.base.subscription.BaseSubscriptionPortalPlus/PreviewFulfillment"
+	BaseSubscriptionPortalPlus_ReserveFulfillment_FullMethodName         = "/api.base.subscription.BaseSubscriptionPortalPlus/ReserveFulfillment"
+	BaseSubscriptionPortalPlus_CheckReservationForPayment_FullMethodName = "/api.base.subscription.BaseSubscriptionPortalPlus/CheckReservationForPayment"
+	BaseSubscriptionPortalPlus_GetReservation_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/GetReservation"
+	BaseSubscriptionPortalPlus_ReleaseReservation_FullMethodName         = "/api.base.subscription.BaseSubscriptionPortalPlus/ReleaseReservation"
+	BaseSubscriptionPortalPlus_Fulfill_FullMethodName                    = "/api.base.subscription.BaseSubscriptionPortalPlus/Fulfill"
+	BaseSubscriptionPortalPlus_GetFulfillment_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/GetFulfillment"
+	BaseSubscriptionPortalPlus_PrepareRevocation_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortalPlus/PrepareRevocation"
+	BaseSubscriptionPortalPlus_CommitRevocation_FullMethodName           = "/api.base.subscription.BaseSubscriptionPortalPlus/CommitRevocation"
+	BaseSubscriptionPortalPlus_ReleaseRevocation_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortalPlus/ReleaseRevocation"
+	BaseSubscriptionPortalPlus_GetRevocation_FullMethodName              = "/api.base.subscription.BaseSubscriptionPortalPlus/GetRevocation"
+	BaseSubscriptionPortalPlus_MyCreditBalance_FullMethodName            = "/api.base.subscription.BaseSubscriptionPortalPlus/MyCreditBalance"
+	BaseSubscriptionPortalPlus_ListBudgets_FullMethodName                = "/api.base.subscription.BaseSubscriptionPortalPlus/ListBudgets"
+	BaseSubscriptionPortalPlus_SetBudget_FullMethodName                  = "/api.base.subscription.BaseSubscriptionPortalPlus/SetBudget"
+	BaseSubscriptionPortalPlus_ReserveCredits_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/ReserveCredits"
+	BaseSubscriptionPortalPlus_GetCreditReservation_FullMethodName       = "/api.base.subscription.BaseSubscriptionPortalPlus/GetCreditReservation"
+	BaseSubscriptionPortalPlus_CheckCreditCharges_FullMethodName         = "/api.base.subscription.BaseSubscriptionPortalPlus/CheckCreditCharges"
+	BaseSubscriptionPortalPlus_CommitCredits_FullMethodName              = "/api.base.subscription.BaseSubscriptionPortalPlus/CommitCredits"
+	BaseSubscriptionPortalPlus_ReleaseCredits_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortalPlus/ReleaseCredits"
 )
 
 // BaseSubscriptionPortalPlusClient is the client API for BaseSubscriptionPortalPlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSubscriptionPortalPlusClient interface {
-	// 校验租户当前有效订阅与配额余量。
-	CheckQuota(ctx context.Context, in *CheckQuotaRequest, opts ...grpc.CallOption) (*CheckQuotaReply, error)
-	// 按幂等业务键扣减或回滚租户配额用量。
-	ConsumeQuota(ctx context.Context, in *ConsumeQuotaRequest, opts ...grpc.CallOption) (*ConsumeQuotaReply, error)
+	// 仅限静态存储服务读取单项平台额度，禁止对外注册。
+	StorageCapacity(ctx context.Context, in *StorageCapacityRequest, opts ...grpc.CallOption) (*StorageCapacityReply, error)
+	// 员工只查本单位的资源包，不接受客户端指定的单位编号。
+	ListResourcePacks(ctx context.Context, in *ListMyResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePacksReply, error)
+	// 员工查询本单位服务状态，套餐到期后仍可访问。
+	CurrentTerm(ctx context.Context, in *CurrentTermRequest, opts ...grpc.CallOption) (*TermStatus, error)
+	// 仅内网供已核验资源单位的服务调用。
+	IssueTenantValidity(ctx context.Context, in *IssueTenantValidityRequest, opts ...grpc.CallOption) (*IssueTenantValidityReply, error)
+	// 仅限目录工作负载列出本店可售套餐。
+	ListSellablePlans(ctx context.Context, in *ListSellablePlansRequest, opts ...grpc.CallOption) (*SellablePlansReply, error)
+	// 仅限目录工作负载复核本店指定的一批修订。
+	ResolveSellablePlans(ctx context.Context, in *ResolveSellablePlansRequest, opts ...grpc.CallOption) (*SellablePlansReply, error)
+	// 仅限交易工作负载预览受益单位时段。
+	PreviewFulfillment(ctx context.Context, in *PreviewFulfillmentRequest, opts ...grpc.CallOption) (*FulfillmentPreview, error)
+	// 仅限交易工作负载按原订单行预留，不开通。
+	ReserveFulfillment(ctx context.Context, in *ReserveFulfillmentRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限交易工作负载在出码前重新核准原预留。
+	CheckReservationForPayment(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限交易工作负载按原范围查预留，不能代替支付准入。
+	GetReservation(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限交易工作负载释放已确认无实收的原单。
+	ReleaseReservation(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限履约工作负载兑现原预留。
+	Fulfill(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限履约工作负载查询交付及当前权益处置。
+	GetFulfillment(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限履约工作负载按原售后号冻结。
+	PrepareRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限履约工作负载核对冻结回执后撤销。
+	CommitRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限履约工作负载取消退订或核对冻结回执后解冻。
+	ReleaseRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 仅限履约工作负载查询指定售后号的处置。
+	GetRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error)
+	// 员工按受信会话查询本单位当前有效的模型点数。
+	MyCreditBalance(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*CreditBalance, error)
+	// 查询本单位的点数预算和当前窗口。
+	ListBudgets(ctx context.Context, in *ListBudgetsRequest, opts ...grpc.CallOption) (*ListBudgetsReply, error)
+	// 按修订设置本单位的点数预算。
+	SetBudget(ctx context.Context, in *SetBudgetRequest, opts ...grpc.CallOption) (*BudgetRule, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
+	ReserveCredits(ctx context.Context, in *ReserveCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
+	GetCreditReservation(ctx context.Context, in *GetCreditReservationRequest, opts ...grpc.CallOption) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
+	CheckCreditCharges(ctx context.Context, in *CreditChargesRequest, opts ...grpc.CallOption) (*CreditChargesReply, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
+	CommitCredits(ctx context.Context, in *CommitCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。
+	ReleaseCredits(ctx context.Context, in *ReleaseCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error)
 }
 
 type baseSubscriptionPortalPlusClient struct {
@@ -41,20 +111,250 @@ func NewBaseSubscriptionPortalPlusClient(cc grpc.ClientConnInterface) BaseSubscr
 	return &baseSubscriptionPortalPlusClient{cc}
 }
 
-func (c *baseSubscriptionPortalPlusClient) CheckQuota(ctx context.Context, in *CheckQuotaRequest, opts ...grpc.CallOption) (*CheckQuotaReply, error) {
+func (c *baseSubscriptionPortalPlusClient) StorageCapacity(ctx context.Context, in *StorageCapacityRequest, opts ...grpc.CallOption) (*StorageCapacityReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CheckQuotaReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CheckQuota_FullMethodName, in, out, cOpts...)
+	out := new(StorageCapacityReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_StorageCapacity_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseSubscriptionPortalPlusClient) ConsumeQuota(ctx context.Context, in *ConsumeQuotaRequest, opts ...grpc.CallOption) (*ConsumeQuotaReply, error) {
+func (c *baseSubscriptionPortalPlusClient) ListResourcePacks(ctx context.Context, in *ListMyResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePacksReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConsumeQuotaReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ConsumeQuota_FullMethodName, in, out, cOpts...)
+	out := new(ResourcePacksReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) CurrentTerm(ctx context.Context, in *CurrentTermRequest, opts ...grpc.CallOption) (*TermStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TermStatus)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) IssueTenantValidity(ctx context.Context, in *IssueTenantValidityRequest, opts ...grpc.CallOption) (*IssueTenantValidityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueTenantValidityReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ListSellablePlans(ctx context.Context, in *ListSellablePlansRequest, opts ...grpc.CallOption) (*SellablePlansReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SellablePlansReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ListSellablePlans_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ResolveSellablePlans(ctx context.Context, in *ResolveSellablePlansRequest, opts ...grpc.CallOption) (*SellablePlansReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SellablePlansReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ResolveSellablePlans_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) PreviewFulfillment(ctx context.Context, in *PreviewFulfillmentRequest, opts ...grpc.CallOption) (*FulfillmentPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FulfillmentPreview)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_PreviewFulfillment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ReserveFulfillment(ctx context.Context, in *ReserveFulfillmentRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ReserveFulfillment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) CheckReservationForPayment(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CheckReservationForPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) GetReservation(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_GetReservation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ReleaseReservation(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ReleaseReservation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) Fulfill(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_Fulfill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) GetFulfillment(ctx context.Context, in *ReservationRef, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_GetFulfillment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) PrepareRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_PrepareRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) CommitRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CommitRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ReleaseRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ReleaseRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) GetRevocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*PurchaseReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PurchaseReceipt)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_GetRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) MyCreditBalance(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*CreditBalance, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditBalance)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_MyCreditBalance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ListBudgets(ctx context.Context, in *ListBudgetsRequest, opts ...grpc.CallOption) (*ListBudgetsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBudgetsReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ListBudgets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) SetBudget(ctx context.Context, in *SetBudgetRequest, opts ...grpc.CallOption) (*BudgetRule, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BudgetRule)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_SetBudget_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ReserveCredits(ctx context.Context, in *ReserveCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditReservation)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ReserveCredits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) GetCreditReservation(ctx context.Context, in *GetCreditReservationRequest, opts ...grpc.CallOption) (*CreditReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditReservation)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_GetCreditReservation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) CheckCreditCharges(ctx context.Context, in *CreditChargesRequest, opts ...grpc.CallOption) (*CreditChargesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditChargesReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CheckCreditCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) CommitCredits(ctx context.Context, in *CommitCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditReservation)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CommitCredits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) ReleaseCredits(ctx context.Context, in *ReleaseCreditsRequest, opts ...grpc.CallOption) (*CreditReservation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditReservation)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ReleaseCredits_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -65,10 +365,56 @@ func (c *baseSubscriptionPortalPlusClient) ConsumeQuota(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseSubscriptionPortalPlusServer
 // for forward compatibility.
 type BaseSubscriptionPortalPlusServer interface {
-	// 校验租户当前有效订阅与配额余量。
-	CheckQuota(context.Context, *CheckQuotaRequest) (*CheckQuotaReply, error)
-	// 按幂等业务键扣减或回滚租户配额用量。
-	ConsumeQuota(context.Context, *ConsumeQuotaRequest) (*ConsumeQuotaReply, error)
+	// 仅限静态存储服务读取单项平台额度，禁止对外注册。
+	StorageCapacity(context.Context, *StorageCapacityRequest) (*StorageCapacityReply, error)
+	// 员工只查本单位的资源包，不接受客户端指定的单位编号。
+	ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error)
+	// 员工查询本单位服务状态，套餐到期后仍可访问。
+	CurrentTerm(context.Context, *CurrentTermRequest) (*TermStatus, error)
+	// 仅内网供已核验资源单位的服务调用。
+	IssueTenantValidity(context.Context, *IssueTenantValidityRequest) (*IssueTenantValidityReply, error)
+	// 仅限目录工作负载列出本店可售套餐。
+	ListSellablePlans(context.Context, *ListSellablePlansRequest) (*SellablePlansReply, error)
+	// 仅限目录工作负载复核本店指定的一批修订。
+	ResolveSellablePlans(context.Context, *ResolveSellablePlansRequest) (*SellablePlansReply, error)
+	// 仅限交易工作负载预览受益单位时段。
+	PreviewFulfillment(context.Context, *PreviewFulfillmentRequest) (*FulfillmentPreview, error)
+	// 仅限交易工作负载按原订单行预留，不开通。
+	ReserveFulfillment(context.Context, *ReserveFulfillmentRequest) (*PurchaseReceipt, error)
+	// 仅限交易工作负载在出码前重新核准原预留。
+	CheckReservationForPayment(context.Context, *ReservationRef) (*PurchaseReceipt, error)
+	// 仅限交易工作负载按原范围查预留，不能代替支付准入。
+	GetReservation(context.Context, *ReservationRef) (*PurchaseReceipt, error)
+	// 仅限交易工作负载释放已确认无实收的原单。
+	ReleaseReservation(context.Context, *ReservationRef) (*PurchaseReceipt, error)
+	// 仅限履约工作负载兑现原预留。
+	Fulfill(context.Context, *ReservationRef) (*PurchaseReceipt, error)
+	// 仅限履约工作负载查询交付及当前权益处置。
+	GetFulfillment(context.Context, *ReservationRef) (*PurchaseReceipt, error)
+	// 仅限履约工作负载按原售后号冻结。
+	PrepareRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error)
+	// 仅限履约工作负载核对冻结回执后撤销。
+	CommitRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error)
+	// 仅限履约工作负载取消退订或核对冻结回执后解冻。
+	ReleaseRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error)
+	// 仅限履约工作负载查询指定售后号的处置。
+	GetRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error)
+	// 员工按受信会话查询本单位当前有效的模型点数。
+	MyCreditBalance(context.Context, *emptypb.Empty) (*CreditBalance, error)
+	// 查询本单位的点数预算和当前窗口。
+	ListBudgets(context.Context, *ListBudgetsRequest) (*ListBudgetsReply, error)
+	// 按修订设置本单位的点数预算。
+	SetBudget(context.Context, *SetBudgetRequest) (*BudgetRule, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
+	ReserveCredits(context.Context, *ReserveCreditsRequest) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
+	GetCreditReservation(context.Context, *GetCreditReservationRequest) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
+	CheckCreditCharges(context.Context, *CreditChargesRequest) (*CreditChargesReply, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
+	CommitCredits(context.Context, *CommitCreditsRequest) (*CreditReservation, error)
+	// 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。
+	ReleaseCredits(context.Context, *ReleaseCreditsRequest) (*CreditReservation, error)
 	mustEmbedUnimplementedBaseSubscriptionPortalPlusServer()
 }
 
@@ -79,11 +425,80 @@ type BaseSubscriptionPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseSubscriptionPortalPlusServer struct{}
 
-func (UnimplementedBaseSubscriptionPortalPlusServer) CheckQuota(context.Context, *CheckQuotaRequest) (*CheckQuotaReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckQuota not implemented")
+func (UnimplementedBaseSubscriptionPortalPlusServer) StorageCapacity(context.Context, *StorageCapacityRequest) (*StorageCapacityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method StorageCapacity not implemented")
 }
-func (UnimplementedBaseSubscriptionPortalPlusServer) ConsumeQuota(context.Context, *ConsumeQuotaRequest) (*ConsumeQuotaReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ConsumeQuota not implemented")
+func (UnimplementedBaseSubscriptionPortalPlusServer) ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListResourcePacks not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) CurrentTerm(context.Context, *CurrentTermRequest) (*TermStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method CurrentTerm not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) IssueTenantValidity(context.Context, *IssueTenantValidityRequest) (*IssueTenantValidityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueTenantValidity not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ListSellablePlans(context.Context, *ListSellablePlansRequest) (*SellablePlansReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSellablePlans not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ResolveSellablePlans(context.Context, *ResolveSellablePlansRequest) (*SellablePlansReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveSellablePlans not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) PreviewFulfillment(context.Context, *PreviewFulfillmentRequest) (*FulfillmentPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewFulfillment not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ReserveFulfillment(context.Context, *ReserveFulfillmentRequest) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReserveFulfillment not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) CheckReservationForPayment(context.Context, *ReservationRef) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckReservationForPayment not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) GetReservation(context.Context, *ReservationRef) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReservation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ReleaseReservation(context.Context, *ReservationRef) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseReservation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) Fulfill(context.Context, *ReservationRef) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method Fulfill not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) GetFulfillment(context.Context, *ReservationRef) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetFulfillment not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) PrepareRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareRevocation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) CommitRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CommitRevocation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ReleaseRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseRevocation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) GetRevocation(context.Context, *RevocationRequest) (*PurchaseReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRevocation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) MyCreditBalance(context.Context, *emptypb.Empty) (*CreditBalance, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyCreditBalance not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ListBudgets(context.Context, *ListBudgetsRequest) (*ListBudgetsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBudgets not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) SetBudget(context.Context, *SetBudgetRequest) (*BudgetRule, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetBudget not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ReserveCredits(context.Context, *ReserveCreditsRequest) (*CreditReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReserveCredits not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) GetCreditReservation(context.Context, *GetCreditReservationRequest) (*CreditReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCreditReservation not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) CheckCreditCharges(context.Context, *CreditChargesRequest) (*CreditChargesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckCreditCharges not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) CommitCredits(context.Context, *CommitCreditsRequest) (*CreditReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method CommitCredits not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) ReleaseCredits(context.Context, *ReleaseCreditsRequest) (*CreditReservation, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseCredits not implemented")
 }
 func (UnimplementedBaseSubscriptionPortalPlusServer) mustEmbedUnimplementedBaseSubscriptionPortalPlusServer() {
 }
@@ -107,38 +522,452 @@ func RegisterBaseSubscriptionPortalPlusServer(s grpc.ServiceRegistrar, srv BaseS
 	s.RegisterService(&BaseSubscriptionPortalPlus_ServiceDesc, srv)
 }
 
-func _BaseSubscriptionPortalPlus_CheckQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CheckQuotaRequest)
+func _BaseSubscriptionPortalPlus_StorageCapacity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StorageCapacityRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionPortalPlusServer).CheckQuota(ctx, in)
+		return srv.(BaseSubscriptionPortalPlusServer).StorageCapacity(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionPortalPlus_CheckQuota_FullMethodName,
+		FullMethod: BaseSubscriptionPortalPlus_StorageCapacity_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionPortalPlusServer).CheckQuota(ctx, req.(*CheckQuotaRequest))
+		return srv.(BaseSubscriptionPortalPlusServer).StorageCapacity(ctx, req.(*StorageCapacityRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSubscriptionPortalPlus_ConsumeQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ConsumeQuotaRequest)
+func _BaseSubscriptionPortalPlus_ListResourcePacks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyResourcePacksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionPortalPlusServer).ConsumeQuota(ctx, in)
+		return srv.(BaseSubscriptionPortalPlusServer).ListResourcePacks(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionPortalPlus_ConsumeQuota_FullMethodName,
+		FullMethod: BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionPortalPlusServer).ConsumeQuota(ctx, req.(*ConsumeQuotaRequest))
+		return srv.(BaseSubscriptionPortalPlusServer).ListResourcePacks(ctx, req.(*ListMyResourcePacksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_CurrentTerm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CurrentTermRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).CurrentTerm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).CurrentTerm(ctx, req.(*CurrentTermRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_IssueTenantValidity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueTenantValidityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).IssueTenantValidity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).IssueTenantValidity(ctx, req.(*IssueTenantValidityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ListSellablePlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSellablePlansRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ListSellablePlans(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ListSellablePlans_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ListSellablePlans(ctx, req.(*ListSellablePlansRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ResolveSellablePlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveSellablePlansRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ResolveSellablePlans(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ResolveSellablePlans_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ResolveSellablePlans(ctx, req.(*ResolveSellablePlansRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_PreviewFulfillment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewFulfillmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).PreviewFulfillment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_PreviewFulfillment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).PreviewFulfillment(ctx, req.(*PreviewFulfillmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ReserveFulfillment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveFulfillmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ReserveFulfillment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ReserveFulfillment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ReserveFulfillment(ctx, req.(*ReserveFulfillmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_CheckReservationForPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).CheckReservationForPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_CheckReservationForPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).CheckReservationForPayment(ctx, req.(*ReservationRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_GetReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).GetReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_GetReservation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).GetReservation(ctx, req.(*ReservationRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ReleaseReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ReleaseReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ReleaseReservation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ReleaseReservation(ctx, req.(*ReservationRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_Fulfill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).Fulfill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_Fulfill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).Fulfill(ctx, req.(*ReservationRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_GetFulfillment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).GetFulfillment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_GetFulfillment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).GetFulfillment(ctx, req.(*ReservationRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_PrepareRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).PrepareRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_PrepareRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).PrepareRevocation(ctx, req.(*RevocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_CommitRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).CommitRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_CommitRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).CommitRevocation(ctx, req.(*RevocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ReleaseRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ReleaseRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ReleaseRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ReleaseRevocation(ctx, req.(*RevocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_GetRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).GetRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_GetRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).GetRevocation(ctx, req.(*RevocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_MyCreditBalance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).MyCreditBalance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_MyCreditBalance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).MyCreditBalance(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ListBudgets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBudgetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ListBudgets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ListBudgets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ListBudgets(ctx, req.(*ListBudgetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_SetBudget_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetBudgetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).SetBudget(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_SetBudget_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).SetBudget(ctx, req.(*SetBudgetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ReserveCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveCreditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ReserveCredits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ReserveCredits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ReserveCredits(ctx, req.(*ReserveCreditsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_GetCreditReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCreditReservationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).GetCreditReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_GetCreditReservation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).GetCreditReservation(ctx, req.(*GetCreditReservationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_CheckCreditCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreditChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).CheckCreditCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_CheckCreditCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).CheckCreditCharges(ctx, req.(*CreditChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_CommitCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommitCreditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).CommitCredits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_CommitCredits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).CommitCredits(ctx, req.(*CommitCreditsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_ReleaseCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReleaseCreditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).ReleaseCredits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_ReleaseCredits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).ReleaseCredits(ctx, req.(*ReleaseCreditsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -151,12 +980,104 @@ var BaseSubscriptionPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*BaseSubscriptionPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "CheckQuota",
-			Handler:    _BaseSubscriptionPortalPlus_CheckQuota_Handler,
+			MethodName: "StorageCapacity",
+			Handler:    _BaseSubscriptionPortalPlus_StorageCapacity_Handler,
 		},
 		{
-			MethodName: "ConsumeQuota",
-			Handler:    _BaseSubscriptionPortalPlus_ConsumeQuota_Handler,
+			MethodName: "ListResourcePacks",
+			Handler:    _BaseSubscriptionPortalPlus_ListResourcePacks_Handler,
+		},
+		{
+			MethodName: "CurrentTerm",
+			Handler:    _BaseSubscriptionPortalPlus_CurrentTerm_Handler,
+		},
+		{
+			MethodName: "IssueTenantValidity",
+			Handler:    _BaseSubscriptionPortalPlus_IssueTenantValidity_Handler,
+		},
+		{
+			MethodName: "ListSellablePlans",
+			Handler:    _BaseSubscriptionPortalPlus_ListSellablePlans_Handler,
+		},
+		{
+			MethodName: "ResolveSellablePlans",
+			Handler:    _BaseSubscriptionPortalPlus_ResolveSellablePlans_Handler,
+		},
+		{
+			MethodName: "PreviewFulfillment",
+			Handler:    _BaseSubscriptionPortalPlus_PreviewFulfillment_Handler,
+		},
+		{
+			MethodName: "ReserveFulfillment",
+			Handler:    _BaseSubscriptionPortalPlus_ReserveFulfillment_Handler,
+		},
+		{
+			MethodName: "CheckReservationForPayment",
+			Handler:    _BaseSubscriptionPortalPlus_CheckReservationForPayment_Handler,
+		},
+		{
+			MethodName: "GetReservation",
+			Handler:    _BaseSubscriptionPortalPlus_GetReservation_Handler,
+		},
+		{
+			MethodName: "ReleaseReservation",
+			Handler:    _BaseSubscriptionPortalPlus_ReleaseReservation_Handler,
+		},
+		{
+			MethodName: "Fulfill",
+			Handler:    _BaseSubscriptionPortalPlus_Fulfill_Handler,
+		},
+		{
+			MethodName: "GetFulfillment",
+			Handler:    _BaseSubscriptionPortalPlus_GetFulfillment_Handler,
+		},
+		{
+			MethodName: "PrepareRevocation",
+			Handler:    _BaseSubscriptionPortalPlus_PrepareRevocation_Handler,
+		},
+		{
+			MethodName: "CommitRevocation",
+			Handler:    _BaseSubscriptionPortalPlus_CommitRevocation_Handler,
+		},
+		{
+			MethodName: "ReleaseRevocation",
+			Handler:    _BaseSubscriptionPortalPlus_ReleaseRevocation_Handler,
+		},
+		{
+			MethodName: "GetRevocation",
+			Handler:    _BaseSubscriptionPortalPlus_GetRevocation_Handler,
+		},
+		{
+			MethodName: "MyCreditBalance",
+			Handler:    _BaseSubscriptionPortalPlus_MyCreditBalance_Handler,
+		},
+		{
+			MethodName: "ListBudgets",
+			Handler:    _BaseSubscriptionPortalPlus_ListBudgets_Handler,
+		},
+		{
+			MethodName: "SetBudget",
+			Handler:    _BaseSubscriptionPortalPlus_SetBudget_Handler,
+		},
+		{
+			MethodName: "ReserveCredits",
+			Handler:    _BaseSubscriptionPortalPlus_ReserveCredits_Handler,
+		},
+		{
+			MethodName: "GetCreditReservation",
+			Handler:    _BaseSubscriptionPortalPlus_GetCreditReservation_Handler,
+		},
+		{
+			MethodName: "CheckCreditCharges",
+			Handler:    _BaseSubscriptionPortalPlus_CheckCreditCharges_Handler,
+		},
+		{
+			MethodName: "CommitCredits",
+			Handler:    _BaseSubscriptionPortalPlus_CommitCredits_Handler,
+		},
+		{
+			MethodName: "ReleaseCredits",
+			Handler:    _BaseSubscriptionPortalPlus_ReleaseCredits_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

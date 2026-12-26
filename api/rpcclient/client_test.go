@@ -4,6 +4,7 @@ import (
 	"context"
 	"net"
 	"testing"
+	"time"
 
 	kratosmetadata "github.com/go-kratos/kratos/v3/metadata"
 	"github.com/zhixingdx/public/api/config"
@@ -13,6 +14,58 @@ import (
 	"google.golang.org/grpc/health/grpc_health_v1"
 	grpcmd "google.golang.org/grpc/metadata"
 )
+
+func TestServiceTimeouts(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	budgets := make(chan time.Duration, 1)
+	srv := grpc.NewServer(grpc.UnaryInterceptor(func(ctx context.Context, req any, _ *grpc.UnaryServerInfo, next grpc.UnaryHandler) (any, error) {
+		deadline, ok := ctx.Deadline()
+		var budget time.Duration
+		if ok {
+			budget = time.Until(deadline)
+		}
+		budgets <- budget
+		return next(ctx, req)
+	}))
+	grpc_health_v1.RegisterHealthServer(srv, health.NewServer())
+	go func() { _ = srv.Serve(ln) }()
+	t.Cleanup(srv.Stop)
+
+	for _, tc := range []struct {
+		name, target string
+		options      []Option
+		parent, want time.Duration
+	}{
+		{"ai", "shared-ai", nil, 0, 10 * time.Minute},
+		{"ordinary", "shared-member", nil, 0, 6 * time.Second},
+		{"explicit", "shared-ai", []Option{WithTimeout(42 * time.Second)}, 0, 42 * time.Second},
+		{"no limit", "shared-ai", []Option{WithTimeout(0)}, 0, 0},
+		{"short parent", "shared-ai", nil, 30 * time.Second, 30 * time.Second},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			conn, err := ConnectWithConfig(ln.Addr().String(), nil, tc.target, tc.options...)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer conn.Close()
+			ctx := t.Context()
+			if tc.parent > 0 {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithTimeout(ctx, tc.parent)
+				defer cancel()
+			}
+			if _, err := grpc_health_v1.NewHealthClient(conn).Check(ctx, &grpc_health_v1.HealthCheckRequest{}); err != nil {
+				t.Fatal(err)
+			}
+			if got := <-budgets; got < tc.want-time.Second || got > tc.want+time.Second || tc.want == 0 && got != 0 {
+				t.Fatalf("got %s, want %s", got, tc.want)
+			}
+		})
+	}
+}
 
 func TestDialStaysIdleUntilFirstRPCAndPropagatesMetadata(t *testing.T) {
 	// 先创建指向尚未启动监听端点的连接，确保初始化期保持 IDLE 而不触发抢跑建连与负缓存。

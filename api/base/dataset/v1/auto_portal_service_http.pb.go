@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseDatasetPortalHealth = "/api.base.dataset.BaseDatasetPortal/Health"
 
 type BaseDatasetPortalHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _BaseDatasetPortal_Health0_HTTP_Handler(srv BaseDatasetPortalHTTPServer) fu
 }
 
 type BaseDatasetPortalHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewBaseDatasetPortalHTTPClient(client *http.Client) BaseDatasetPortalHTTPCl
 	return &BaseDatasetPortalHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseDatasetPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/dataset/portal/health"

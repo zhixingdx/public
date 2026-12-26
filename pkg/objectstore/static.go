@@ -150,7 +150,7 @@ func NewStaticStoreWithConn(cfg *StaticConfig, conn *grpc.ClientConn) (*StaticSt
 		ownsConn:     false,
 		manageClient: static.NewBaseStaticManagePlusClient(conn),
 		plusClient:   static.NewBaseStaticPortalPlusClient(conn),
-		httpClient:   &http.Client{Timeout: 5 * time.Minute},
+		httpClient:   &http.Client{Timeout: 5 * time.Minute, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }},
 		host:         host,
 		service:      cfg.Service,
 		bucket:       cfg.Bucket,
@@ -176,7 +176,7 @@ func (s *StaticStore) ConfirmTemporaryUploads(ctx context.Context, urls []string
 	useManage, tenantID, callCtx := staticCallScope(ctx, true)
 	for batch := range slices.Chunk(urls, 64) {
 		inner := &static.ConfirmTemporaryUploadsRequest{
-			Service: s.service, Bucket: s.bucket, Urls: batch,
+			Service: s.service, Bucket: s.bucket, Urls: batch, Scope: UploadScopeFromContext(ctx),
 		}
 		var (
 			reply *static.ConfirmTemporaryUploadsReply
@@ -191,7 +191,7 @@ func (s *StaticStore) ConfirmTemporaryUploads(ctx context.Context, urls []string
 			reply, err = s.plusClient.ConfirmTemporaryUploads(callCtx, inner)
 		}
 		if err != nil {
-			return nil, err
+			return nil, NormalizeUploadError(err)
 		}
 		for source, destination := range reply.GetUrls() {
 			confirmed[source] = destination
@@ -203,34 +203,14 @@ func (s *StaticStore) ConfirmTemporaryUploads(ctx context.Context, urls []string
 // UploadReader 使用 base-static 签发的私有 URL 直接流式上传已知长度内容。
 func (s *StaticStore) UploadReader(ctx context.Context, key string, reader io.Reader, size int64, contentType string) (string, error) {
 	dir, filename := splitKeyToDirAndFilename(key)
-	// 数据库仅保存私有文件引用，这里显式声明为私有上传，禁止落到公开目录策略。
-	privateUpload := true
-
-	useManage, tenantID, callCtx := staticCallScope(ctx, true)
-	inner := &static.GetUploadCredentialRequest{
-		Bucket:   s.bucket,
-		Service:  s.service,
-		Dir:      dir,
-		Type:     contentType,
-		Filename: filename,
-		Private:  lo.ToPtr(privateUpload),
-	}
-	var (
-		reply *static.GetUploadCredentialReply
-		err   error
-	)
-	if useManage {
-		reply, err = s.manageClient.GetUploadCredential(callCtx, &static.ManageGetUploadCredentialRequest{
-			TenantID: tenantID,
-			Request:  inner,
-		})
-	} else {
-		reply, err = s.plusClient.GetUploadCredential(callCtx, inner)
-	}
+	scope := &static.UploadScope{ActorType: "service", ActorID: s.service, Purpose: "SERVICE_FILE"}
+	reply, err := s.IssueTemporaryUpload(ctx, &static.GetUploadCredentialRequest{Dir: dir, Type: contentType, Filename: filename, Private: lo.ToPtr(true), SizeBytes: size, Scope: scope})
 	if err != nil {
 		return "", fmt.Errorf("获取上传凭证失败: %w", err)
 	}
-
+	if reply.GetUploadURL() == "" || reply.GetAccessURL() == "" {
+		return "", fmt.Errorf("未收到完整的临时上传凭证")
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPut, reply.UploadURL, reader)
 	if err != nil {
 		return "", fmt.Errorf("创建上传请求失败: %w", err)
@@ -243,21 +223,21 @@ func (s *StaticStore) UploadReader(ctx context.Context, key string, reader io.Re
 
 	resp, err := s.httpClient.Do(req)
 	if err != nil {
-		return "", fmt.Errorf("上传到 S3 失败: %w", err)
+		return "", fmt.Errorf("上传到 S3 失败")
 	}
 	defer resp.Body.Close()
-
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		body, _ := io.ReadAll(resp.Body)
-		return "", fmt.Errorf("上传到 S3 返回 %d: %s", resp.StatusCode, string(body))
+		return "", fmt.Errorf("上传到 S3 返回 %d", resp.StatusCode)
 	}
-
-	if reply.AccessURL != "" {
-		// base-static 可能为了调用方立即预览而返回带 auth_key 的临时地址；对象存储契约要求只持久化稳定 URL。
-		return buildAccessURL(reply.AccessURL, ""), nil
+	confirmed, err := s.ConfirmTemporaryUploads(WithUploadScope(ctx, scope), []string{reply.AccessURL})
+	if err != nil {
+		return "", fmt.Errorf("确认上传失败: %w", err)
 	}
-	// 兼容旧 base-static：无 accessURL 时按预签名路径 + 可选 StaticConfig.Host 拼浏览地址
-	return buildAccessURL(reply.UploadURL, s.host), nil
+	dst := confirmed[reply.AccessURL]
+	if dst == "" || IsTemporaryUploadURL(dst) {
+		return "", fmt.Errorf("未收到正式文件地址")
+	}
+	return buildAccessURL(dst, ""), nil
 }
 
 // applySignedHeadersFromPresignedURL 根据预签名 URL 要求补齐必须请求头。
@@ -285,7 +265,7 @@ func applySignedHeadersFromPresignedURL(req *http.Request) {
 
 func (s *StaticStore) Download(ctx context.Context, rawURL string) ([]byte, error) {
 	reply, err := s.privateFileAccess(ctx, &static.GetPrivateFileAccessRequest{
-		Bucket:     s.bucket,
+		Bucket: s.bucket, InternalDownload: true,
 		Service:    s.service,
 		KeysOrURLs: []string{rawURL},
 	})

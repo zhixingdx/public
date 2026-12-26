@@ -25,7 +25,7 @@ service BaseAuditManagePlus {
       body : "*"
     };
   }
-  // [免权限] 只允许平台HTTP经授权与访问留痕后读取。
+  // 校验平台员工操作权限并记录访问结果后回读审计正文。
   rpc ReadPayload(ManageReadPayloadRequest) returns (PayloadReply) {
     option (google.api.http) = {
       post : "/api/base/audit/manage/plus/record/readPayload"

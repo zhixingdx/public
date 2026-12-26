@@ -280,7 +280,7 @@ type BaseStaticPortalHTTPServer interface {
 	DetailSecret(context.Context, *OneSecretPortalRequest) (*SecretPortalDetailReply, error)
 	// DetailTag 获取标签详情
 	DetailTag(context.Context, *OneTagPortalRequest) (*TagPortalDetailReply, error)
-	// DetailUploadTask 获取上传任务详情
+	// DetailUploadTask [免权限] 获取上传任务详情
 	DetailUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// DetailVideo 获取视频详情
 	DetailVideo(context.Context, *OneVideoPortalRequest) (*VideoPortalDetailReply, error)
@@ -310,7 +310,7 @@ type BaseStaticPortalHTTPServer interface {
 	EditVideoCategory(context.Context, *EditVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error)
 	// EnableSecret 批量启用存储配置
 	EnableSecret(context.Context, *MultiSecretPortalRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListAudio 获取音频列表
 	ListAudio(context.Context, *ListAudioPortalRequest) (*AudioPortalListReply, error)
@@ -3213,7 +3213,7 @@ type BaseStaticPortalHTTPClient interface {
 	DetailSecret(ctx context.Context, req *OneSecretPortalRequest, opts ...http.CallOption) (rsp *SecretPortalDetailReply, err error)
 	// DetailTag 获取标签详情
 	DetailTag(ctx context.Context, req *OneTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalDetailReply, err error)
-	// DetailUploadTask 获取上传任务详情
+	// DetailUploadTask [免权限] 获取上传任务详情
 	DetailUploadTask(ctx context.Context, req *OneUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
 	// DetailVideo 获取视频详情
 	DetailVideo(ctx context.Context, req *OneVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalDetailReply, err error)
@@ -3243,7 +3243,7 @@ type BaseStaticPortalHTTPClient interface {
 	EditVideoCategory(ctx context.Context, req *EditVideoCategoryPortalRequest, opts ...http.CallOption) (rsp *VideoCategoryPortalDetailReply, err error)
 	// EnableSecret 批量启用存储配置
 	EnableSecret(ctx context.Context, req *MultiSecretPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListAudio 获取音频列表
 	ListAudio(ctx context.Context, req *ListAudioPortalRequest, opts ...http.CallOption) (rsp *AudioPortalListReply, err error)
@@ -4489,7 +4489,7 @@ func (c *BaseStaticPortalHTTPClientImpl) DetailTag(ctx context.Context, in *OneT
 	return &out, nil
 }
 
-// DetailUploadTask 获取上传任务详情
+// DetailUploadTask [免权限] 获取上传任务详情
 func (c *BaseStaticPortalHTTPClientImpl) DetailUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
 	var out UploadTaskPortalDetailReply
 	pattern := "/api/base/static/portal/uploadTask/detail"
@@ -4756,7 +4756,7 @@ func (c *BaseStaticPortalHTTPClientImpl) EnableSecret(ctx context.Context, in *M
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseStaticPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/static/portal/health"

@@ -412,11 +412,12 @@ message TerminalAiTokenReply {
 
 message TerminalUploadCredentialRequest {
   HeartbeatRequest session = 1;
-  // 设备隔离根目录下的可选相对子目录；禁止绝对路径、.. 与反斜杠。
-  string dir = 2 [(buf.validate.field).string = {max_len: 127}];
-  string type = 3 [(buf.validate.field).string = {max_len: 127}];
-  string filename = 4 [(buf.validate.field).string = {max_len: 255}];
-  bool temporary = 5;
+  reserved 2, 5;
+  reserved "dir", "temporary";
+  string type = 3 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  string filename = 4 [(buf.validate.field).string = {min_len: 1 max_len: 255}];
+  // 本次直传的精确字节数，服务端签发时固定。
+  int64 sizeBytes = 6 [(buf.validate.field).int64.gt = 0];
 }
 
 message TerminalUploadCredentialReply {

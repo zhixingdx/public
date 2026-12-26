@@ -12,6 +12,8 @@ import "base/artifact/v1/plus_message_dag.proto";
 service BaseArtifactPortalPlus {
   // 创建租户业务产物处理任务。
   rpc CreateTask(CreateArtifactTaskRequest) returns (ArtifactTaskDetailReply);
+  // 仅供获准的内网服务按可信租户和服务身份提交多片段视频合成任务。
+  rpc CreateVideoComposition(CreateVideoCompositionRequest) returns (ArtifactTaskDetailReply);
   // 查询单个产物处理任务详情与运行状态。
   rpc GetTask(ArtifactTaskIDRequest) returns (ArtifactTaskRuntimeReply);
   // 批量查询产物处理任务状态。

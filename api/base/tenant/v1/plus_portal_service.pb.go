@@ -7,7 +7,8 @@
 package tenant
 
 import (
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -27,8 +28,12 @@ var File_base_tenant_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"(base/tenant/v1/plus_portal_service.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a(base/tenant/v1/auto_portal_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a%base/tenant/v1/plus_message_dag.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto2\x96%\n" +
-	"\x14BaseTenantPortalPlus\x12`\n" +
+	"(base/tenant/v1/plus_portal_service.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a(base/tenant/v1/auto_portal_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a%base/tenant/v1/plus_message_dag.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto\x1a\x19apicommon/v1/common.proto2\xb9)\n" +
+	"\x14BaseTenantPortalPlus\x12\xa6\x01\n" +
+	"\x10UploadCredential\x122.api.base.static.GetUploadCredentialByMicroRequest\x1a).api.base.static.GetUploadCredentialReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/tenant/portal/uploadCredential\x12u\n" +
+	"\vCurrentSite\x12\x16.google.protobuf.Empty\x1a .api.base.tenant.SitePublicReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/tenant/portal/site/current\x12|\n" +
+	"\x0fGetSiteSettings\x12\x16.google.protobuf.Empty\x1a\".api.base.tenant.SiteSettingsReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/base/tenant/portal/site/settings\x12\x82\x01\n" +
+	"\x10EditSiteSettings\x12(.api.base.tenant.EditSiteSettingsRequest\x1a\x16.google.protobuf.Empty\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/tenant/portal/site/edit\x12`\n" +
 	"\x11CheckTenantAccess\x12$.api.base.tenant.TenantAccessRequest\x1a%.api.base.tenant.TenantAccessDecision\x12l\n" +
 	"\x16BatchCheckTenantAccess\x12).api.base.tenant.BatchTenantAccessRequest\x1a'.api.base.tenant.BatchTenantAccessReply\x12\x95\x01\n" +
 	"\x0fListMyHierarchy\x12'.api.base.tenant.ListMyHierarchyRequest\x1a\x1f.api.base.tenant.HierarchyReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/tenant/portal/tenant/hierarchy/list\x12c\n" +
@@ -68,126 +73,139 @@ const file_base_tenant_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x0fapi.base.tenantP\x01Z5github.com/zhixingdx/public/api/base/tenant/v1;tenantb\x06proto3"
 
 var file_base_tenant_v1_plus_portal_service_proto_goTypes = []any{
-	(*TenantAccessRequest)(nil),                // 0: api.base.tenant.TenantAccessRequest
-	(*BatchTenantAccessRequest)(nil),           // 1: api.base.tenant.BatchTenantAccessRequest
-	(*ListMyHierarchyRequest)(nil),             // 2: api.base.tenant.ListMyHierarchyRequest
-	(*emptypb.Empty)(nil),                      // 3: google.protobuf.Empty
-	(*OneTenantRequest)(nil),                   // 4: api.base.tenant.OneTenantRequest
-	(*SearchTenantsRequest)(nil),               // 5: api.base.tenant.SearchTenantsRequest
-	(*AddTenantPortalRequest)(nil),             // 6: api.base.tenant.AddTenantPortalRequest
-	(*EditJoinPortalRequest)(nil),              // 7: api.base.tenant.EditJoinPortalRequest
-	(*OneJoinRequest)(nil),                     // 8: api.base.tenant.OneJoinRequest
-	(*ListJoinRequest)(nil),                    // 9: api.base.tenant.ListJoinRequest
-	(*MultiJoinRequest)(nil),                   // 10: api.base.tenant.MultiJoinRequest
-	(*EditTenantPortalRequest)(nil),            // 11: api.base.tenant.EditTenantPortalRequest
-	(*QueryTenantRangeRequest)(nil),            // 12: api.base.tenant.QueryTenantRangeRequest
-	(*QueryCrossTenantPortalRequest)(nil),      // 13: api.base.tenant.QueryCrossTenantPortalRequest
-	(*ListCrossTenantPortalRequest)(nil),       // 14: api.base.tenant.ListCrossTenantPortalRequest
-	(*InitiateCoopRelationRequest)(nil),        // 15: api.base.tenant.InitiateCoopRelationRequest
-	(*ApproveCoopRelationRequest)(nil),         // 16: api.base.tenant.ApproveCoopRelationRequest
-	(*WithdrawCoopRelationRequest)(nil),        // 17: api.base.tenant.WithdrawCoopRelationRequest
-	(*OneCoopRelationRequestRequest)(nil),      // 18: api.base.tenant.OneCoopRelationRequestRequest
-	(*OneCoopRelationApprovalRequest)(nil),     // 19: api.base.tenant.OneCoopRelationApprovalRequest
-	(*ActiveTenantPageRequest)(nil),            // 20: api.base.tenant.ActiveTenantPageRequest
-	(*v1.StrArray)(nil),                        // 21: api.apicommon.StrArray
-	(*LookupSupplierBindingsRequest)(nil),      // 22: api.base.tenant.LookupSupplierBindingsRequest
-	(*TenantAccessDecision)(nil),               // 23: api.base.tenant.TenantAccessDecision
-	(*BatchTenantAccessReply)(nil),             // 24: api.base.tenant.BatchTenantAccessReply
-	(*HierarchyReply)(nil),                     // 25: api.base.tenant.HierarchyReply
-	(*v1.StrMap)(nil),                          // 26: api.apicommon.StrMap
-	(*TenantProfileDetailReply)(nil),           // 27: api.base.tenant.TenantProfileDetailReply
-	(*SearchTenantsReply)(nil),                 // 28: api.base.tenant.SearchTenantsReply
-	(*JoinPortalDetailReply)(nil),              // 29: api.base.tenant.JoinPortalDetailReply
-	(*JoinPortalListReply)(nil),                // 30: api.base.tenant.JoinPortalListReply
-	(*v1.BigNum)(nil),                          // 31: api.apicommon.BigNum
-	(*TenantContactReply)(nil),                 // 32: api.base.tenant.TenantContactReply
-	(*TenantPortalDetailReply)(nil),            // 33: api.base.tenant.TenantPortalDetailReply
-	(*RelationPortalMultiReply)(nil),           // 34: api.base.tenant.RelationPortalMultiReply
-	(*QueryTenantRangeResponse)(nil),           // 35: api.base.tenant.QueryTenantRangeResponse
-	(*AccessibleTenantsReply)(nil),             // 36: api.base.tenant.AccessibleTenantsReply
-	(*TenantCrossListReply)(nil),               // 37: api.base.tenant.TenantCrossListReply
-	(*TenantRelationBriefMultiReply)(nil),      // 38: api.base.tenant.TenantRelationBriefMultiReply
-	(*SelectableCoopTenantMultiReply)(nil),     // 39: api.base.tenant.SelectableCoopTenantMultiReply
-	(*v1.Str)(nil),                             // 40: api.apicommon.Str
-	(*v1.Bool)(nil),                            // 41: api.apicommon.Bool
-	(*MyInitiatedCoopRelationDetailReply)(nil), // 42: api.base.tenant.MyInitiatedCoopRelationDetailReply
-	(*MyCoopRelationApprovalDetailReply)(nil),  // 43: api.base.tenant.MyCoopRelationApprovalDetailReply
-	(*ActiveTenantPage)(nil),                   // 44: api.base.tenant.ActiveTenantPage
-	(*SupplierMultiReply)(nil),                 // 45: api.base.tenant.SupplierMultiReply
+	(*v1.GetUploadCredentialByMicroRequest)(nil), // 0: api.base.static.GetUploadCredentialByMicroRequest
+	(*emptypb.Empty)(nil),                        // 1: google.protobuf.Empty
+	(*EditSiteSettingsRequest)(nil),              // 2: api.base.tenant.EditSiteSettingsRequest
+	(*TenantAccessRequest)(nil),                  // 3: api.base.tenant.TenantAccessRequest
+	(*BatchTenantAccessRequest)(nil),             // 4: api.base.tenant.BatchTenantAccessRequest
+	(*ListMyHierarchyRequest)(nil),               // 5: api.base.tenant.ListMyHierarchyRequest
+	(*OneTenantRequest)(nil),                     // 6: api.base.tenant.OneTenantRequest
+	(*SearchTenantsRequest)(nil),                 // 7: api.base.tenant.SearchTenantsRequest
+	(*AddTenantPortalRequest)(nil),               // 8: api.base.tenant.AddTenantPortalRequest
+	(*EditJoinPortalRequest)(nil),                // 9: api.base.tenant.EditJoinPortalRequest
+	(*OneJoinRequest)(nil),                       // 10: api.base.tenant.OneJoinRequest
+	(*ListJoinRequest)(nil),                      // 11: api.base.tenant.ListJoinRequest
+	(*MultiJoinRequest)(nil),                     // 12: api.base.tenant.MultiJoinRequest
+	(*EditTenantPortalRequest)(nil),              // 13: api.base.tenant.EditTenantPortalRequest
+	(*QueryTenantRangeRequest)(nil),              // 14: api.base.tenant.QueryTenantRangeRequest
+	(*QueryCrossTenantPortalRequest)(nil),        // 15: api.base.tenant.QueryCrossTenantPortalRequest
+	(*ListCrossTenantPortalRequest)(nil),         // 16: api.base.tenant.ListCrossTenantPortalRequest
+	(*InitiateCoopRelationRequest)(nil),          // 17: api.base.tenant.InitiateCoopRelationRequest
+	(*ApproveCoopRelationRequest)(nil),           // 18: api.base.tenant.ApproveCoopRelationRequest
+	(*WithdrawCoopRelationRequest)(nil),          // 19: api.base.tenant.WithdrawCoopRelationRequest
+	(*OneCoopRelationRequestRequest)(nil),        // 20: api.base.tenant.OneCoopRelationRequestRequest
+	(*OneCoopRelationApprovalRequest)(nil),       // 21: api.base.tenant.OneCoopRelationApprovalRequest
+	(*ActiveTenantPageRequest)(nil),              // 22: api.base.tenant.ActiveTenantPageRequest
+	(*v11.StrArray)(nil),                         // 23: api.apicommon.StrArray
+	(*LookupSupplierBindingsRequest)(nil),        // 24: api.base.tenant.LookupSupplierBindingsRequest
+	(*v1.GetUploadCredentialReply)(nil),          // 25: api.base.static.GetUploadCredentialReply
+	(*SitePublicReply)(nil),                      // 26: api.base.tenant.SitePublicReply
+	(*SiteSettingsReply)(nil),                    // 27: api.base.tenant.SiteSettingsReply
+	(*TenantAccessDecision)(nil),                 // 28: api.base.tenant.TenantAccessDecision
+	(*BatchTenantAccessReply)(nil),               // 29: api.base.tenant.BatchTenantAccessReply
+	(*HierarchyReply)(nil),                       // 30: api.base.tenant.HierarchyReply
+	(*v11.StrMap)(nil),                           // 31: api.apicommon.StrMap
+	(*TenantProfileDetailReply)(nil),             // 32: api.base.tenant.TenantProfileDetailReply
+	(*SearchTenantsReply)(nil),                   // 33: api.base.tenant.SearchTenantsReply
+	(*JoinPortalDetailReply)(nil),                // 34: api.base.tenant.JoinPortalDetailReply
+	(*JoinPortalListReply)(nil),                  // 35: api.base.tenant.JoinPortalListReply
+	(*v11.BigNum)(nil),                           // 36: api.apicommon.BigNum
+	(*TenantContactReply)(nil),                   // 37: api.base.tenant.TenantContactReply
+	(*TenantPortalDetailReply)(nil),              // 38: api.base.tenant.TenantPortalDetailReply
+	(*RelationPortalMultiReply)(nil),             // 39: api.base.tenant.RelationPortalMultiReply
+	(*QueryTenantRangeResponse)(nil),             // 40: api.base.tenant.QueryTenantRangeResponse
+	(*AccessibleTenantsReply)(nil),               // 41: api.base.tenant.AccessibleTenantsReply
+	(*TenantCrossListReply)(nil),                 // 42: api.base.tenant.TenantCrossListReply
+	(*TenantRelationBriefMultiReply)(nil),        // 43: api.base.tenant.TenantRelationBriefMultiReply
+	(*SelectableCoopTenantMultiReply)(nil),       // 44: api.base.tenant.SelectableCoopTenantMultiReply
+	(*v11.Str)(nil),                              // 45: api.apicommon.Str
+	(*v11.Bool)(nil),                             // 46: api.apicommon.Bool
+	(*MyInitiatedCoopRelationDetailReply)(nil),   // 47: api.base.tenant.MyInitiatedCoopRelationDetailReply
+	(*MyCoopRelationApprovalDetailReply)(nil),    // 48: api.base.tenant.MyCoopRelationApprovalDetailReply
+	(*ActiveTenantPage)(nil),                     // 49: api.base.tenant.ActiveTenantPage
+	(*SupplierMultiReply)(nil),                   // 50: api.base.tenant.SupplierMultiReply
 }
 var file_base_tenant_v1_plus_portal_service_proto_depIdxs = []int32{
-	0,  // 0: api.base.tenant.BaseTenantPortalPlus.CheckTenantAccess:input_type -> api.base.tenant.TenantAccessRequest
-	1,  // 1: api.base.tenant.BaseTenantPortalPlus.BatchCheckTenantAccess:input_type -> api.base.tenant.BatchTenantAccessRequest
-	2,  // 2: api.base.tenant.BaseTenantPortalPlus.ListMyHierarchy:input_type -> api.base.tenant.ListMyHierarchyRequest
-	3,  // 3: api.base.tenant.BaseTenantPortalPlus.GetKindsMap:input_type -> google.protobuf.Empty
-	4,  // 4: api.base.tenant.BaseTenantPortalPlus.DetailTenantProfile:input_type -> api.base.tenant.OneTenantRequest
-	5,  // 5: api.base.tenant.BaseTenantPortalPlus.SearchTenants:input_type -> api.base.tenant.SearchTenantsRequest
-	6,  // 6: api.base.tenant.BaseTenantPortalPlus.AddJoin:input_type -> api.base.tenant.AddTenantPortalRequest
-	7,  // 7: api.base.tenant.BaseTenantPortalPlus.EditJoin:input_type -> api.base.tenant.EditJoinPortalRequest
-	8,  // 8: api.base.tenant.BaseTenantPortalPlus.DetailJoin:input_type -> api.base.tenant.OneJoinRequest
-	9,  // 9: api.base.tenant.BaseTenantPortalPlus.ListJoin:input_type -> api.base.tenant.ListJoinRequest
-	10, // 10: api.base.tenant.BaseTenantPortalPlus.DelJoin:input_type -> api.base.tenant.MultiJoinRequest
-	3,  // 11: api.base.tenant.BaseTenantPortalPlus.ReadTenantContact:input_type -> google.protobuf.Empty
-	3,  // 12: api.base.tenant.BaseTenantPortalPlus.GetTenantInfo:input_type -> google.protobuf.Empty
-	11, // 13: api.base.tenant.BaseTenantPortalPlus.EditTenantInfo:input_type -> api.base.tenant.EditTenantPortalRequest
-	3,  // 14: api.base.tenant.BaseTenantPortalPlus.QueryCoopRelationAndParent:input_type -> google.protobuf.Empty
-	3,  // 15: api.base.tenant.BaseTenantPortalPlus.GetChildrenTenants:input_type -> google.protobuf.Empty
-	12, // 16: api.base.tenant.BaseTenantPortalPlus.GetPartnerTenants:input_type -> api.base.tenant.QueryTenantRangeRequest
-	12, // 17: api.base.tenant.BaseTenantPortalPlus.GetAllowTenants:input_type -> api.base.tenant.QueryTenantRangeRequest
-	3,  // 18: api.base.tenant.BaseTenantPortalPlus.GetAccessibleTenants:input_type -> google.protobuf.Empty
-	13, // 19: api.base.tenant.BaseTenantPortalPlus.QueryCrossTenant:input_type -> api.base.tenant.QueryCrossTenantPortalRequest
-	14, // 20: api.base.tenant.BaseTenantPortalPlus.ListCrossTenant:input_type -> api.base.tenant.ListCrossTenantPortalRequest
-	3,  // 21: api.base.tenant.BaseTenantPortalPlus.GetParentTenants:input_type -> google.protobuf.Empty
-	3,  // 22: api.base.tenant.BaseTenantPortalPlus.GetMyDirectParentTenants:input_type -> google.protobuf.Empty
-	3,  // 23: api.base.tenant.BaseTenantPortalPlus.GetSelectableCoopTenants:input_type -> google.protobuf.Empty
-	15, // 24: api.base.tenant.BaseTenantPortalPlus.InitiateCoopRelation:input_type -> api.base.tenant.InitiateCoopRelationRequest
-	16, // 25: api.base.tenant.BaseTenantPortalPlus.ApproveCoopRelation:input_type -> api.base.tenant.ApproveCoopRelationRequest
-	17, // 26: api.base.tenant.BaseTenantPortalPlus.WithdrawCoopRelation:input_type -> api.base.tenant.WithdrawCoopRelationRequest
-	18, // 27: api.base.tenant.BaseTenantPortalPlus.DetailMyInitiatedCoopRelation:input_type -> api.base.tenant.OneCoopRelationRequestRequest
-	19, // 28: api.base.tenant.BaseTenantPortalPlus.DetailMyCoopRelationApproval:input_type -> api.base.tenant.OneCoopRelationApprovalRequest
-	3,  // 29: api.base.tenant.BaseTenantPortalPlus.ResolveMyTenantRealm:input_type -> google.protobuf.Empty
-	3,  // 30: api.base.tenant.BaseTenantPortalPlus.AssertCurrentRealmEnabled:input_type -> google.protobuf.Empty
-	3,  // 31: api.base.tenant.BaseTenantPortalPlus.GetCurrentPersonalTenant:input_type -> google.protobuf.Empty
-	20, // 32: api.base.tenant.BaseTenantPortalPlus.ListActiveTenants:input_type -> api.base.tenant.ActiveTenantPageRequest
-	21, // 33: api.base.tenant.BaseTenantPortalPlus.ResolveProtectedTenantIDs:input_type -> api.apicommon.StrArray
-	22, // 34: api.base.tenant.BaseTenantPortalPlus.LookupSupplierBindings:input_type -> api.base.tenant.LookupSupplierBindingsRequest
-	23, // 35: api.base.tenant.BaseTenantPortalPlus.CheckTenantAccess:output_type -> api.base.tenant.TenantAccessDecision
-	24, // 36: api.base.tenant.BaseTenantPortalPlus.BatchCheckTenantAccess:output_type -> api.base.tenant.BatchTenantAccessReply
-	25, // 37: api.base.tenant.BaseTenantPortalPlus.ListMyHierarchy:output_type -> api.base.tenant.HierarchyReply
-	26, // 38: api.base.tenant.BaseTenantPortalPlus.GetKindsMap:output_type -> api.apicommon.StrMap
-	27, // 39: api.base.tenant.BaseTenantPortalPlus.DetailTenantProfile:output_type -> api.base.tenant.TenantProfileDetailReply
-	28, // 40: api.base.tenant.BaseTenantPortalPlus.SearchTenants:output_type -> api.base.tenant.SearchTenantsReply
-	29, // 41: api.base.tenant.BaseTenantPortalPlus.AddJoin:output_type -> api.base.tenant.JoinPortalDetailReply
-	29, // 42: api.base.tenant.BaseTenantPortalPlus.EditJoin:output_type -> api.base.tenant.JoinPortalDetailReply
-	29, // 43: api.base.tenant.BaseTenantPortalPlus.DetailJoin:output_type -> api.base.tenant.JoinPortalDetailReply
-	30, // 44: api.base.tenant.BaseTenantPortalPlus.ListJoin:output_type -> api.base.tenant.JoinPortalListReply
-	31, // 45: api.base.tenant.BaseTenantPortalPlus.DelJoin:output_type -> api.apicommon.BigNum
-	32, // 46: api.base.tenant.BaseTenantPortalPlus.ReadTenantContact:output_type -> api.base.tenant.TenantContactReply
-	33, // 47: api.base.tenant.BaseTenantPortalPlus.GetTenantInfo:output_type -> api.base.tenant.TenantPortalDetailReply
-	33, // 48: api.base.tenant.BaseTenantPortalPlus.EditTenantInfo:output_type -> api.base.tenant.TenantPortalDetailReply
-	34, // 49: api.base.tenant.BaseTenantPortalPlus.QueryCoopRelationAndParent:output_type -> api.base.tenant.RelationPortalMultiReply
-	35, // 50: api.base.tenant.BaseTenantPortalPlus.GetChildrenTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
-	35, // 51: api.base.tenant.BaseTenantPortalPlus.GetPartnerTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
-	35, // 52: api.base.tenant.BaseTenantPortalPlus.GetAllowTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
-	36, // 53: api.base.tenant.BaseTenantPortalPlus.GetAccessibleTenants:output_type -> api.base.tenant.AccessibleTenantsReply
-	35, // 54: api.base.tenant.BaseTenantPortalPlus.QueryCrossTenant:output_type -> api.base.tenant.QueryTenantRangeResponse
-	37, // 55: api.base.tenant.BaseTenantPortalPlus.ListCrossTenant:output_type -> api.base.tenant.TenantCrossListReply
-	35, // 56: api.base.tenant.BaseTenantPortalPlus.GetParentTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
-	38, // 57: api.base.tenant.BaseTenantPortalPlus.GetMyDirectParentTenants:output_type -> api.base.tenant.TenantRelationBriefMultiReply
-	39, // 58: api.base.tenant.BaseTenantPortalPlus.GetSelectableCoopTenants:output_type -> api.base.tenant.SelectableCoopTenantMultiReply
-	40, // 59: api.base.tenant.BaseTenantPortalPlus.InitiateCoopRelation:output_type -> api.apicommon.Str
-	41, // 60: api.base.tenant.BaseTenantPortalPlus.ApproveCoopRelation:output_type -> api.apicommon.Bool
-	41, // 61: api.base.tenant.BaseTenantPortalPlus.WithdrawCoopRelation:output_type -> api.apicommon.Bool
-	42, // 62: api.base.tenant.BaseTenantPortalPlus.DetailMyInitiatedCoopRelation:output_type -> api.base.tenant.MyInitiatedCoopRelationDetailReply
-	43, // 63: api.base.tenant.BaseTenantPortalPlus.DetailMyCoopRelationApproval:output_type -> api.base.tenant.MyCoopRelationApprovalDetailReply
-	40, // 64: api.base.tenant.BaseTenantPortalPlus.ResolveMyTenantRealm:output_type -> api.apicommon.Str
-	41, // 65: api.base.tenant.BaseTenantPortalPlus.AssertCurrentRealmEnabled:output_type -> api.apicommon.Bool
-	33, // 66: api.base.tenant.BaseTenantPortalPlus.GetCurrentPersonalTenant:output_type -> api.base.tenant.TenantPortalDetailReply
-	44, // 67: api.base.tenant.BaseTenantPortalPlus.ListActiveTenants:output_type -> api.base.tenant.ActiveTenantPage
-	21, // 68: api.base.tenant.BaseTenantPortalPlus.ResolveProtectedTenantIDs:output_type -> api.apicommon.StrArray
-	45, // 69: api.base.tenant.BaseTenantPortalPlus.LookupSupplierBindings:output_type -> api.base.tenant.SupplierMultiReply
-	35, // [35:70] is the sub-list for method output_type
-	0,  // [0:35] is the sub-list for method input_type
+	0,  // 0: api.base.tenant.BaseTenantPortalPlus.UploadCredential:input_type -> api.base.static.GetUploadCredentialByMicroRequest
+	1,  // 1: api.base.tenant.BaseTenantPortalPlus.CurrentSite:input_type -> google.protobuf.Empty
+	1,  // 2: api.base.tenant.BaseTenantPortalPlus.GetSiteSettings:input_type -> google.protobuf.Empty
+	2,  // 3: api.base.tenant.BaseTenantPortalPlus.EditSiteSettings:input_type -> api.base.tenant.EditSiteSettingsRequest
+	3,  // 4: api.base.tenant.BaseTenantPortalPlus.CheckTenantAccess:input_type -> api.base.tenant.TenantAccessRequest
+	4,  // 5: api.base.tenant.BaseTenantPortalPlus.BatchCheckTenantAccess:input_type -> api.base.tenant.BatchTenantAccessRequest
+	5,  // 6: api.base.tenant.BaseTenantPortalPlus.ListMyHierarchy:input_type -> api.base.tenant.ListMyHierarchyRequest
+	1,  // 7: api.base.tenant.BaseTenantPortalPlus.GetKindsMap:input_type -> google.protobuf.Empty
+	6,  // 8: api.base.tenant.BaseTenantPortalPlus.DetailTenantProfile:input_type -> api.base.tenant.OneTenantRequest
+	7,  // 9: api.base.tenant.BaseTenantPortalPlus.SearchTenants:input_type -> api.base.tenant.SearchTenantsRequest
+	8,  // 10: api.base.tenant.BaseTenantPortalPlus.AddJoin:input_type -> api.base.tenant.AddTenantPortalRequest
+	9,  // 11: api.base.tenant.BaseTenantPortalPlus.EditJoin:input_type -> api.base.tenant.EditJoinPortalRequest
+	10, // 12: api.base.tenant.BaseTenantPortalPlus.DetailJoin:input_type -> api.base.tenant.OneJoinRequest
+	11, // 13: api.base.tenant.BaseTenantPortalPlus.ListJoin:input_type -> api.base.tenant.ListJoinRequest
+	12, // 14: api.base.tenant.BaseTenantPortalPlus.DelJoin:input_type -> api.base.tenant.MultiJoinRequest
+	1,  // 15: api.base.tenant.BaseTenantPortalPlus.ReadTenantContact:input_type -> google.protobuf.Empty
+	1,  // 16: api.base.tenant.BaseTenantPortalPlus.GetTenantInfo:input_type -> google.protobuf.Empty
+	13, // 17: api.base.tenant.BaseTenantPortalPlus.EditTenantInfo:input_type -> api.base.tenant.EditTenantPortalRequest
+	1,  // 18: api.base.tenant.BaseTenantPortalPlus.QueryCoopRelationAndParent:input_type -> google.protobuf.Empty
+	1,  // 19: api.base.tenant.BaseTenantPortalPlus.GetChildrenTenants:input_type -> google.protobuf.Empty
+	14, // 20: api.base.tenant.BaseTenantPortalPlus.GetPartnerTenants:input_type -> api.base.tenant.QueryTenantRangeRequest
+	14, // 21: api.base.tenant.BaseTenantPortalPlus.GetAllowTenants:input_type -> api.base.tenant.QueryTenantRangeRequest
+	1,  // 22: api.base.tenant.BaseTenantPortalPlus.GetAccessibleTenants:input_type -> google.protobuf.Empty
+	15, // 23: api.base.tenant.BaseTenantPortalPlus.QueryCrossTenant:input_type -> api.base.tenant.QueryCrossTenantPortalRequest
+	16, // 24: api.base.tenant.BaseTenantPortalPlus.ListCrossTenant:input_type -> api.base.tenant.ListCrossTenantPortalRequest
+	1,  // 25: api.base.tenant.BaseTenantPortalPlus.GetParentTenants:input_type -> google.protobuf.Empty
+	1,  // 26: api.base.tenant.BaseTenantPortalPlus.GetMyDirectParentTenants:input_type -> google.protobuf.Empty
+	1,  // 27: api.base.tenant.BaseTenantPortalPlus.GetSelectableCoopTenants:input_type -> google.protobuf.Empty
+	17, // 28: api.base.tenant.BaseTenantPortalPlus.InitiateCoopRelation:input_type -> api.base.tenant.InitiateCoopRelationRequest
+	18, // 29: api.base.tenant.BaseTenantPortalPlus.ApproveCoopRelation:input_type -> api.base.tenant.ApproveCoopRelationRequest
+	19, // 30: api.base.tenant.BaseTenantPortalPlus.WithdrawCoopRelation:input_type -> api.base.tenant.WithdrawCoopRelationRequest
+	20, // 31: api.base.tenant.BaseTenantPortalPlus.DetailMyInitiatedCoopRelation:input_type -> api.base.tenant.OneCoopRelationRequestRequest
+	21, // 32: api.base.tenant.BaseTenantPortalPlus.DetailMyCoopRelationApproval:input_type -> api.base.tenant.OneCoopRelationApprovalRequest
+	1,  // 33: api.base.tenant.BaseTenantPortalPlus.ResolveMyTenantRealm:input_type -> google.protobuf.Empty
+	1,  // 34: api.base.tenant.BaseTenantPortalPlus.AssertCurrentRealmEnabled:input_type -> google.protobuf.Empty
+	1,  // 35: api.base.tenant.BaseTenantPortalPlus.GetCurrentPersonalTenant:input_type -> google.protobuf.Empty
+	22, // 36: api.base.tenant.BaseTenantPortalPlus.ListActiveTenants:input_type -> api.base.tenant.ActiveTenantPageRequest
+	23, // 37: api.base.tenant.BaseTenantPortalPlus.ResolveProtectedTenantIDs:input_type -> api.apicommon.StrArray
+	24, // 38: api.base.tenant.BaseTenantPortalPlus.LookupSupplierBindings:input_type -> api.base.tenant.LookupSupplierBindingsRequest
+	25, // 39: api.base.tenant.BaseTenantPortalPlus.UploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	26, // 40: api.base.tenant.BaseTenantPortalPlus.CurrentSite:output_type -> api.base.tenant.SitePublicReply
+	27, // 41: api.base.tenant.BaseTenantPortalPlus.GetSiteSettings:output_type -> api.base.tenant.SiteSettingsReply
+	1,  // 42: api.base.tenant.BaseTenantPortalPlus.EditSiteSettings:output_type -> google.protobuf.Empty
+	28, // 43: api.base.tenant.BaseTenantPortalPlus.CheckTenantAccess:output_type -> api.base.tenant.TenantAccessDecision
+	29, // 44: api.base.tenant.BaseTenantPortalPlus.BatchCheckTenantAccess:output_type -> api.base.tenant.BatchTenantAccessReply
+	30, // 45: api.base.tenant.BaseTenantPortalPlus.ListMyHierarchy:output_type -> api.base.tenant.HierarchyReply
+	31, // 46: api.base.tenant.BaseTenantPortalPlus.GetKindsMap:output_type -> api.apicommon.StrMap
+	32, // 47: api.base.tenant.BaseTenantPortalPlus.DetailTenantProfile:output_type -> api.base.tenant.TenantProfileDetailReply
+	33, // 48: api.base.tenant.BaseTenantPortalPlus.SearchTenants:output_type -> api.base.tenant.SearchTenantsReply
+	34, // 49: api.base.tenant.BaseTenantPortalPlus.AddJoin:output_type -> api.base.tenant.JoinPortalDetailReply
+	34, // 50: api.base.tenant.BaseTenantPortalPlus.EditJoin:output_type -> api.base.tenant.JoinPortalDetailReply
+	34, // 51: api.base.tenant.BaseTenantPortalPlus.DetailJoin:output_type -> api.base.tenant.JoinPortalDetailReply
+	35, // 52: api.base.tenant.BaseTenantPortalPlus.ListJoin:output_type -> api.base.tenant.JoinPortalListReply
+	36, // 53: api.base.tenant.BaseTenantPortalPlus.DelJoin:output_type -> api.apicommon.BigNum
+	37, // 54: api.base.tenant.BaseTenantPortalPlus.ReadTenantContact:output_type -> api.base.tenant.TenantContactReply
+	38, // 55: api.base.tenant.BaseTenantPortalPlus.GetTenantInfo:output_type -> api.base.tenant.TenantPortalDetailReply
+	38, // 56: api.base.tenant.BaseTenantPortalPlus.EditTenantInfo:output_type -> api.base.tenant.TenantPortalDetailReply
+	39, // 57: api.base.tenant.BaseTenantPortalPlus.QueryCoopRelationAndParent:output_type -> api.base.tenant.RelationPortalMultiReply
+	40, // 58: api.base.tenant.BaseTenantPortalPlus.GetChildrenTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
+	40, // 59: api.base.tenant.BaseTenantPortalPlus.GetPartnerTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
+	40, // 60: api.base.tenant.BaseTenantPortalPlus.GetAllowTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
+	41, // 61: api.base.tenant.BaseTenantPortalPlus.GetAccessibleTenants:output_type -> api.base.tenant.AccessibleTenantsReply
+	40, // 62: api.base.tenant.BaseTenantPortalPlus.QueryCrossTenant:output_type -> api.base.tenant.QueryTenantRangeResponse
+	42, // 63: api.base.tenant.BaseTenantPortalPlus.ListCrossTenant:output_type -> api.base.tenant.TenantCrossListReply
+	40, // 64: api.base.tenant.BaseTenantPortalPlus.GetParentTenants:output_type -> api.base.tenant.QueryTenantRangeResponse
+	43, // 65: api.base.tenant.BaseTenantPortalPlus.GetMyDirectParentTenants:output_type -> api.base.tenant.TenantRelationBriefMultiReply
+	44, // 66: api.base.tenant.BaseTenantPortalPlus.GetSelectableCoopTenants:output_type -> api.base.tenant.SelectableCoopTenantMultiReply
+	45, // 67: api.base.tenant.BaseTenantPortalPlus.InitiateCoopRelation:output_type -> api.apicommon.Str
+	46, // 68: api.base.tenant.BaseTenantPortalPlus.ApproveCoopRelation:output_type -> api.apicommon.Bool
+	46, // 69: api.base.tenant.BaseTenantPortalPlus.WithdrawCoopRelation:output_type -> api.apicommon.Bool
+	47, // 70: api.base.tenant.BaseTenantPortalPlus.DetailMyInitiatedCoopRelation:output_type -> api.base.tenant.MyInitiatedCoopRelationDetailReply
+	48, // 71: api.base.tenant.BaseTenantPortalPlus.DetailMyCoopRelationApproval:output_type -> api.base.tenant.MyCoopRelationApprovalDetailReply
+	45, // 72: api.base.tenant.BaseTenantPortalPlus.ResolveMyTenantRealm:output_type -> api.apicommon.Str
+	46, // 73: api.base.tenant.BaseTenantPortalPlus.AssertCurrentRealmEnabled:output_type -> api.apicommon.Bool
+	38, // 74: api.base.tenant.BaseTenantPortalPlus.GetCurrentPersonalTenant:output_type -> api.base.tenant.TenantPortalDetailReply
+	49, // 75: api.base.tenant.BaseTenantPortalPlus.ListActiveTenants:output_type -> api.base.tenant.ActiveTenantPage
+	23, // 76: api.base.tenant.BaseTenantPortalPlus.ResolveProtectedTenantIDs:output_type -> api.apicommon.StrArray
+	50, // 77: api.base.tenant.BaseTenantPortalPlus.LookupSupplierBindings:output_type -> api.base.tenant.SupplierMultiReply
+	39, // [39:78] is the sub-list for method output_type
+	0,  // [0:39] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

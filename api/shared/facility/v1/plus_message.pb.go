@@ -2764,13 +2764,12 @@ func (x *TerminalAiTokenReply) GetScopes() []string {
 }
 
 type TerminalUploadCredentialRequest struct {
-	state   protoimpl.MessageState `protogen:"open.v1"`
-	Session *HeartbeatRequest      `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
-	// 设备隔离根目录下的可选相对子目录；禁止绝对路径、.. 与反斜杠。
-	Dir           string `protobuf:"bytes,2,opt,name=dir,proto3" json:"dir,omitempty"`
-	Type          string `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
-	Filename      string `protobuf:"bytes,4,opt,name=filename,proto3" json:"filename,omitempty"`
-	Temporary     bool   `protobuf:"varint,5,opt,name=temporary,proto3" json:"temporary,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Session  *HeartbeatRequest      `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	Type     string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	Filename string                 `protobuf:"bytes,4,opt,name=filename,proto3" json:"filename,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,6,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2812,13 +2811,6 @@ func (x *TerminalUploadCredentialRequest) GetSession() *HeartbeatRequest {
 	return nil
 }
 
-func (x *TerminalUploadCredentialRequest) GetDir() string {
-	if x != nil {
-		return x.Dir
-	}
-	return ""
-}
-
 func (x *TerminalUploadCredentialRequest) GetType() string {
 	if x != nil {
 		return x.Type
@@ -2833,11 +2825,11 @@ func (x *TerminalUploadCredentialRequest) GetFilename() string {
 	return ""
 }
 
-func (x *TerminalUploadCredentialRequest) GetTemporary() bool {
+func (x *TerminalUploadCredentialRequest) GetSizeBytes() int64 {
 	if x != nil {
-		return x.Temporary
+		return x.SizeBytes
 	}
-	return false
+	return 0
 }
 
 type TerminalUploadCredentialReply struct {
@@ -3540,13 +3532,13 @@ const file_shared_facility_v1_plus_message_proto_rawDesc = "" +
 	"\bdeviceID\x18\x05 \x01(\tR\bdeviceID\x12\x1c\n" +
 	"\tsubjectID\x18\x06 \x01(\tR\tsubjectID\x12\x18\n" +
 	"\aagentID\x18\a \x01(\tR\aagentID\x12\x16\n" +
-	"\x06scopes\x18\b \x03(\tR\x06scopes\"\xde\x01\n" +
+	"\x06scopes\x18\b \x03(\tR\x06scopes\"\xec\x01\n" +
 	"\x1fTerminalUploadCredentialRequest\x12?\n" +
-	"\asession\x18\x01 \x01(\v2%.api.shared.facility.HeartbeatRequestR\asession\x12\x19\n" +
-	"\x03dir\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x03dir\x12\x1b\n" +
-	"\x04type\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04type\x12$\n" +
-	"\bfilename\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\bfilename\x12\x1c\n" +
-	"\ttemporary\x18\x05 \x01(\bR\ttemporary\"\xd1\x01\n" +
+	"\asession\x18\x01 \x01(\v2%.api.shared.facility.HeartbeatRequestR\asession\x12\x1d\n" +
+	"\x04type\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12&\n" +
+	"\bfilename\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bfilename\x12%\n" +
+	"\tsizeBytes\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytesJ\x04\b\x02\x10\x03J\x04\b\x05\x10\x06R\x03dirR\ttemporary\"\xd1\x01\n" +
 	"\x1dTerminalUploadCredentialReply\x12\x1c\n" +
 	"\tuploadURL\x18\x01 \x01(\tR\tuploadURL\x12\x1c\n" +
 	"\taccessURL\x18\x02 \x01(\tR\taccessURL\x12\x1e\n" +

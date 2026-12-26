@@ -7,6 +7,7 @@ option java_multiple_files = true;
 option java_package = "api.base.iam";
 
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "google/protobuf/empty.proto";
 import "base/iam/v1/plus_message.proto";
 import "base/iam/v1/auto_message.proto";
@@ -15,6 +16,11 @@ import "base/iam/v1/auto_portal_message.proto";
 import "apicommon/v1/common.proto";
 
 service BaseIamManagePlus {
+  // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+  rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {post: "/api/base/iam/manage/uploadCredential" body: "*"};
+  }
+
   // [仅内部 gRPC] 任务服务核验同渠道内已明确指定的有效员工。
   rpc ValidateTaskRecipients(TaskRecipientsRequest) returns (api.apicommon.Bool);
   // 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。

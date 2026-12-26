@@ -68,7 +68,7 @@ func WithTLSConfig(tlsConf *tls.Config) Option {
 	}
 }
 
-// WithTimeout 覆盖默认 6 秒客户端单次调用超时（传 0 表示完全交由调用方 context 控制）。
+// WithTimeout 覆盖单次调用超时。shared-ai 默认 10 分钟，其他服务默认 6 秒。传 0 时只使用调用方的截止时间。
 func WithTimeout(timeout time.Duration) Option {
 	return func(o *connectOptions) {
 		o.timeout = timeout
@@ -108,6 +108,9 @@ func Dial(endpoint string, opts ...Option) (*grpc.ClientConn, error) {
 		if opt != nil {
 			opt(cfg)
 		}
+	}
+	if !cfg.hasTimeout && cfg.targetService == "shared-ai" {
+		cfg.timeout = config.DefaultAITimeout
 	}
 	middlewares := []middleware.Middleware{
 		recovery.Recovery(),

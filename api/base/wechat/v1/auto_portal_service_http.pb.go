@@ -41,7 +41,7 @@ type BaseWechatPortalHTTPServer interface {
 	DetailMiniprogram(context.Context, *OneMiniprogramPortalRequest) (*MiniprogramPortalDetailReply, error)
 	// EditMiniprogram 编辑小程序配置
 	EditMiniprogram(context.Context, *EditMiniprogramPortalRequest) (*MiniprogramPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListMiniprogram 获取小程序配置列表
 	ListMiniprogram(context.Context, *ListMiniprogramPortalRequest) (*MiniprogramPortalListReply, error)
@@ -268,7 +268,7 @@ type BaseWechatPortalHTTPClient interface {
 	DetailMiniprogram(ctx context.Context, req *OneMiniprogramPortalRequest, opts ...http.CallOption) (rsp *MiniprogramPortalDetailReply, err error)
 	// EditMiniprogram 编辑小程序配置
 	EditMiniprogram(ctx context.Context, req *EditMiniprogramPortalRequest, opts ...http.CallOption) (rsp *MiniprogramPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListMiniprogram 获取小程序配置列表
 	ListMiniprogram(ctx context.Context, req *ListMiniprogramPortalRequest, opts ...http.CallOption) (rsp *MiniprogramPortalListReply, err error)
@@ -377,7 +377,7 @@ func (c *BaseWechatPortalHTTPClientImpl) EditMiniprogram(ctx context.Context, in
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseWechatPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/wechat/portal/health"

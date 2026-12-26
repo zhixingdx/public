@@ -31,6 +31,11 @@ func GetAuthorization(ctx context.Context) string {
 	return GetRequestHeaderVal(ctx, "Authorization")
 }
 
+// HasAccessTokenHeader 判断请求是否显式携带了 Authorization 或 accessToken 认证头（即使令牌格式为空白或畸形）。
+func HasAccessTokenHeader(ctx context.Context) bool {
+	return GetAuthorization(ctx) != "" || GetRequestHeaderVal(ctx, "accessToken") != ""
+}
+
 // OAuthAccessToken 取调用方提交的用户令牌。IAM 转交给 base-user 时使用同一提取规则。
 func OAuthAccessToken(ctx context.Context, token string) string {
 	if token != "" {

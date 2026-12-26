@@ -64,7 +64,7 @@ type SharedMemberPortalPlusClient interface {
 	GetPasswordKey(ctx context.Context, in *PasswordKeyRequest, opts ...grpc.CallOption) (*PasswordKeyReply, error)
 	// [免鉴权] 获取图形验证码
 	GetImageCaptcha(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ImageCaptchaReply, error)
-	// 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+	// [免鉴权] 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 	SendVerifyCode(ctx context.Context, in *SendVerifyCodeRequest, opts ...grpc.CallOption) (*SendVerifyCodeReply, error)
 	// [免鉴权] 注册本租户成员账号并自动创建默认身份
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*MemberAuthReply, error)
@@ -404,7 +404,7 @@ type SharedMemberPortalPlusServer interface {
 	GetPasswordKey(context.Context, *PasswordKeyRequest) (*PasswordKeyReply, error)
 	// [免鉴权] 获取图形验证码
 	GetImageCaptcha(context.Context, *emptypb.Empty) (*ImageCaptchaReply, error)
-	// 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+	// [免鉴权] 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 	SendVerifyCode(context.Context, *SendVerifyCodeRequest) (*SendVerifyCodeReply, error)
 	// [免鉴权] 注册本租户成员账号并自动创建默认身份
 	Register(context.Context, *RegisterRequest) (*MemberAuthReply, error)

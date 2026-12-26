@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package api.shared.task;
+
+import "google/api/annotations.proto";
+import "shared/task/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/task/v1;task";
+option java_multiple_files = true;
+option java_package = "api.shared.task";
+
+// 成员端仅开放本人指派。
+service SharedTaskPortalPlus {
+  // [免权限] 查询本人任务
+  rpc ListMyTasks(PageFilter) returns (WorkList) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 统计本人任务
+  rpc CountMyTasks(PageFilter) returns (WorkCount) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/count"
+      body: "*"
+    };
+  }
+  // [免权限] 读取本人指派详情并标记已读
+  rpc ReadMyTask(Identify) returns (WorkItem) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 开始办理本人任务
+  rpc StartMyTask(WorkCommand) returns (WorkItem) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/start"
+      body: "*"
+    };
+  }
+  // [免权限] 保存本人表单草稿
+  rpc SaveMyDraft(WorkCommand) returns (WorkItem) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/draft"
+      body: "*"
+    };
+  }
+  // [免权限] 正式提交本人表单
+  rpc SubmitMyTask(WorkCommand) returns (WorkItem) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/submit"
+      body: "*"
+    };
+  }
+  // [免权限] 确认本人简单任务
+  rpc CompleteMyTask(WorkCommand) returns (WorkItem) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/complete"
+      body: "*"
+    };
+  }
+  // [免权限] 收纳本人已结束任务
+  rpc HideMyTask(WorkCommand) returns (WorkItem) {
+    option (google.api.http) = {
+      post: "/api/shared/task/portal/my/hide"
+      body: "*"
+    };
+  }
+}

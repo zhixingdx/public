@@ -41,7 +41,7 @@ type BaseAuditManagePlusClient interface {
 	GetPayload(ctx context.Context, in *ManageGetPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
 	// 只允许平台HTTP索引查询。
 	QueryRecords(ctx context.Context, in *ManageQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error)
-	// [免权限] 只允许平台HTTP经授权与访问留痕后读取。
+	// 校验平台员工操作权限并记录访问结果后回读审计正文。
 	ReadPayload(ctx context.Context, in *ManageReadPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
 }
 
@@ -127,7 +127,7 @@ type BaseAuditManagePlusServer interface {
 	GetPayload(context.Context, *ManageGetPayloadRequest) (*PayloadReply, error)
 	// 只允许平台HTTP索引查询。
 	QueryRecords(context.Context, *ManageQueryRecordsRequest) (*QueryRecordsReply, error)
-	// [免权限] 只允许平台HTTP经授权与访问留痕后读取。
+	// 校验平台员工操作权限并记录访问结果后回读审计正文。
 	ReadPayload(context.Context, *ManageReadPayloadRequest) (*PayloadReply, error)
 	mustEmbedUnimplementedBaseAuditManagePlusServer()
 }

@@ -7,7 +7,8 @@
 package user
 
 import (
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -27,8 +28,9 @@ var File_base_user_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/user/v1/plus_service.proto\x12\rapi.base.user\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a\x1fbase/user/v1/plus_message.proto2\xfc\v\n" +
-	"\x12BaseUserManagePlus\x12o\n" +
+	"\x1fbase/user/v1/plus_service.proto\x12\rapi.base.user\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a\x1fbase/user/v1/plus_message.proto2\x9f\r\n" +
+	"\x12BaseUserManagePlus\x12\xa0\x01\n" +
+	"\x10UploadCredential\x12..api.base.static.ScopedUploadCredentialRequest\x1a).api.base.static.GetUploadCredentialReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/user/manage/uploadCredential\x12o\n" +
 	"\n" +
 	"DetailAuth\x12\x16.google.protobuf.Empty\x1a\x1e.api.base.user.AuthDetailReply\")\x82\xd3\xe4\x93\x02#\x12!/api/base/user/manage/auth/detail\x12v\n" +
 	"\bEditAuth\x12\x1e.api.base.user.EditAuthRequest\x1a\x1e.api.base.user.AuthDetailReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/user/manage/auth/edit\x12s\n" +
@@ -46,47 +48,51 @@ const file_base_user_v1_plus_service_proto_rawDesc = "" +
 	"\rapi.base.userP\x01Z1github.com/zhixingdx/public/api/base/user/v1;userb\x06proto3"
 
 var file_base_user_v1_plus_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),               // 0: google.protobuf.Empty
-	(*EditAuthRequest)(nil),             // 1: api.base.user.EditAuthRequest
-	(*RestoreUserRequest)(nil),          // 2: api.base.user.RestoreUserRequest
-	(*RestoreAppRequest)(nil),           // 3: api.base.user.RestoreAppRequest
-	(*ThirdAccountSyncRequest)(nil),     // 4: api.base.user.ThirdAccountSyncRequest
-	(*StartProfileBackfillRequest)(nil), // 5: api.base.user.StartProfileBackfillRequest
-	(*UserLookupRequest)(nil),           // 6: api.base.user.UserLookupRequest
-	(*AuthDetailReply)(nil),             // 7: api.base.user.AuthDetailReply
-	(*v1.Bool)(nil),                     // 8: api.apicommon.Bool
-	(*v1.Str)(nil),                      // 9: api.apicommon.Str
-	(*ThirdAccountSyncReply)(nil),       // 10: api.base.user.ThirdAccountSyncReply
-	(*ProfileBackfillReply)(nil),        // 11: api.base.user.ProfileBackfillReply
-	(*UserDetailReply)(nil),             // 12: api.base.user.UserDetailReply
+	(*v1.ScopedUploadCredentialRequest)(nil), // 0: api.base.static.ScopedUploadCredentialRequest
+	(*emptypb.Empty)(nil),                    // 1: google.protobuf.Empty
+	(*EditAuthRequest)(nil),                  // 2: api.base.user.EditAuthRequest
+	(*RestoreUserRequest)(nil),               // 3: api.base.user.RestoreUserRequest
+	(*RestoreAppRequest)(nil),                // 4: api.base.user.RestoreAppRequest
+	(*ThirdAccountSyncRequest)(nil),          // 5: api.base.user.ThirdAccountSyncRequest
+	(*StartProfileBackfillRequest)(nil),      // 6: api.base.user.StartProfileBackfillRequest
+	(*UserLookupRequest)(nil),                // 7: api.base.user.UserLookupRequest
+	(*v1.GetUploadCredentialReply)(nil),      // 8: api.base.static.GetUploadCredentialReply
+	(*AuthDetailReply)(nil),                  // 9: api.base.user.AuthDetailReply
+	(*v11.Bool)(nil),                         // 10: api.apicommon.Bool
+	(*v11.Str)(nil),                          // 11: api.apicommon.Str
+	(*ThirdAccountSyncReply)(nil),            // 12: api.base.user.ThirdAccountSyncReply
+	(*ProfileBackfillReply)(nil),             // 13: api.base.user.ProfileBackfillReply
+	(*UserDetailReply)(nil),                  // 14: api.base.user.UserDetailReply
 }
 var file_base_user_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.base.user.BaseUserManagePlus.DetailAuth:input_type -> google.protobuf.Empty
-	1,  // 1: api.base.user.BaseUserManagePlus.EditAuth:input_type -> api.base.user.EditAuthRequest
-	0,  // 2: api.base.user.BaseUserManagePlus.GetAuthCache:input_type -> google.protobuf.Empty
-	0,  // 3: api.base.user.BaseUserManagePlus.SetAuthCache:input_type -> google.protobuf.Empty
-	0,  // 4: api.base.user.BaseUserManagePlus.DelAuthCache:input_type -> google.protobuf.Empty
-	2,  // 5: api.base.user.BaseUserManagePlus.RestoreUser:input_type -> api.base.user.RestoreUserRequest
-	3,  // 6: api.base.user.BaseUserManagePlus.RestoreApp:input_type -> api.base.user.RestoreAppRequest
-	4,  // 7: api.base.user.BaseUserManagePlus.DeleteThirdAccountSync:input_type -> api.base.user.ThirdAccountSyncRequest
-	4,  // 8: api.base.user.BaseUserManagePlus.ProcessThirdAccountSync:input_type -> api.base.user.ThirdAccountSyncRequest
-	5,  // 9: api.base.user.BaseUserManagePlus.StartProfileBackfill:input_type -> api.base.user.StartProfileBackfillRequest
-	0,  // 10: api.base.user.BaseUserManagePlus.GetProfileBackfill:input_type -> google.protobuf.Empty
-	6,  // 11: api.base.user.BaseUserManagePlus.QueryOneUser:input_type -> api.base.user.UserLookupRequest
-	7,  // 12: api.base.user.BaseUserManagePlus.DetailAuth:output_type -> api.base.user.AuthDetailReply
-	7,  // 13: api.base.user.BaseUserManagePlus.EditAuth:output_type -> api.base.user.AuthDetailReply
-	7,  // 14: api.base.user.BaseUserManagePlus.GetAuthCache:output_type -> api.base.user.AuthDetailReply
-	8,  // 15: api.base.user.BaseUserManagePlus.SetAuthCache:output_type -> api.apicommon.Bool
-	8,  // 16: api.base.user.BaseUserManagePlus.DelAuthCache:output_type -> api.apicommon.Bool
-	9,  // 17: api.base.user.BaseUserManagePlus.RestoreUser:output_type -> api.apicommon.Str
-	9,  // 18: api.base.user.BaseUserManagePlus.RestoreApp:output_type -> api.apicommon.Str
-	10, // 19: api.base.user.BaseUserManagePlus.DeleteThirdAccountSync:output_type -> api.base.user.ThirdAccountSyncReply
-	10, // 20: api.base.user.BaseUserManagePlus.ProcessThirdAccountSync:output_type -> api.base.user.ThirdAccountSyncReply
-	11, // 21: api.base.user.BaseUserManagePlus.StartProfileBackfill:output_type -> api.base.user.ProfileBackfillReply
-	11, // 22: api.base.user.BaseUserManagePlus.GetProfileBackfill:output_type -> api.base.user.ProfileBackfillReply
-	12, // 23: api.base.user.BaseUserManagePlus.QueryOneUser:output_type -> api.base.user.UserDetailReply
-	12, // [12:24] is the sub-list for method output_type
-	0,  // [0:12] is the sub-list for method input_type
+	0,  // 0: api.base.user.BaseUserManagePlus.UploadCredential:input_type -> api.base.static.ScopedUploadCredentialRequest
+	1,  // 1: api.base.user.BaseUserManagePlus.DetailAuth:input_type -> google.protobuf.Empty
+	2,  // 2: api.base.user.BaseUserManagePlus.EditAuth:input_type -> api.base.user.EditAuthRequest
+	1,  // 3: api.base.user.BaseUserManagePlus.GetAuthCache:input_type -> google.protobuf.Empty
+	1,  // 4: api.base.user.BaseUserManagePlus.SetAuthCache:input_type -> google.protobuf.Empty
+	1,  // 5: api.base.user.BaseUserManagePlus.DelAuthCache:input_type -> google.protobuf.Empty
+	3,  // 6: api.base.user.BaseUserManagePlus.RestoreUser:input_type -> api.base.user.RestoreUserRequest
+	4,  // 7: api.base.user.BaseUserManagePlus.RestoreApp:input_type -> api.base.user.RestoreAppRequest
+	5,  // 8: api.base.user.BaseUserManagePlus.DeleteThirdAccountSync:input_type -> api.base.user.ThirdAccountSyncRequest
+	5,  // 9: api.base.user.BaseUserManagePlus.ProcessThirdAccountSync:input_type -> api.base.user.ThirdAccountSyncRequest
+	6,  // 10: api.base.user.BaseUserManagePlus.StartProfileBackfill:input_type -> api.base.user.StartProfileBackfillRequest
+	1,  // 11: api.base.user.BaseUserManagePlus.GetProfileBackfill:input_type -> google.protobuf.Empty
+	7,  // 12: api.base.user.BaseUserManagePlus.QueryOneUser:input_type -> api.base.user.UserLookupRequest
+	8,  // 13: api.base.user.BaseUserManagePlus.UploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	9,  // 14: api.base.user.BaseUserManagePlus.DetailAuth:output_type -> api.base.user.AuthDetailReply
+	9,  // 15: api.base.user.BaseUserManagePlus.EditAuth:output_type -> api.base.user.AuthDetailReply
+	9,  // 16: api.base.user.BaseUserManagePlus.GetAuthCache:output_type -> api.base.user.AuthDetailReply
+	10, // 17: api.base.user.BaseUserManagePlus.SetAuthCache:output_type -> api.apicommon.Bool
+	10, // 18: api.base.user.BaseUserManagePlus.DelAuthCache:output_type -> api.apicommon.Bool
+	11, // 19: api.base.user.BaseUserManagePlus.RestoreUser:output_type -> api.apicommon.Str
+	11, // 20: api.base.user.BaseUserManagePlus.RestoreApp:output_type -> api.apicommon.Str
+	12, // 21: api.base.user.BaseUserManagePlus.DeleteThirdAccountSync:output_type -> api.base.user.ThirdAccountSyncReply
+	12, // 22: api.base.user.BaseUserManagePlus.ProcessThirdAccountSync:output_type -> api.base.user.ThirdAccountSyncReply
+	13, // 23: api.base.user.BaseUserManagePlus.StartProfileBackfill:output_type -> api.base.user.ProfileBackfillReply
+	13, // 24: api.base.user.BaseUserManagePlus.GetProfileBackfill:output_type -> api.base.user.ProfileBackfillReply
+	14, // 25: api.base.user.BaseUserManagePlus.QueryOneUser:output_type -> api.base.user.UserDetailReply
+	13, // [13:26] is the sub-list for method output_type
+	0,  // [0:13] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

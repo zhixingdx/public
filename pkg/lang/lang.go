@@ -65,11 +65,29 @@ func GetAcceptArr(ctx context.Context) []string {
 		}
 		return iQ > jQ
 	})
-	// 去掉权重
-	for i, l := range lang {
-		lang[i] = strings.Split(l, ";")[0]
+	// 去掉权重与首尾空白，丢弃空项
+	out := lang[:0]
+	for _, l := range lang {
+		if tag := strings.TrimSpace(strings.Split(l, ";")[0]); tag != "" {
+			out = append(out, tag)
+		}
 	}
-	return lang
+	return out
+}
+
+// ValidLanguageTag 校验语言标签是否符合安全的多语言字典键格式（1..35 位 ASCII 字母、数字、连字符或下划线，排除通配符 *）。
+func ValidLanguageTag(tag string) bool {
+	if len(tag) == 0 || len(tag) > 35 || tag == "*" {
+		return false
+	}
+	for i := 0; i < len(tag); i++ {
+		c := tag[i]
+		if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 // GetAcceptCandidates 获取用于资源级语言可见性判断的语言候选。
@@ -165,21 +183,20 @@ func MatchContent[T any](langMap map[string]T, lang []string) (T, bool) {
 	return spareValue, spare
 }
 
-// CreateLocalContentMap
-// 它首先从 ctx 中获取可接受的语言列表，然后为每种语言创建一个本地化内容。
-// 如果语言代码包含 "-"，则会创建两个条目：一个使用完整的语言代码，一个使用 "-" 之前的部分。
-// 最后，函数返回包含所有本地化内容的 map。
+// CreateLocalContentMap 从上下文读取可接受语言列表，仅保留合法语言标签，并为带子标签的语言同步补充主语言前缀。
 func CreateLocalContentMap[T any](ctx context.Context, localContent T) map[string]T {
 	arr := GetAcceptArr(ctx)
-	m := make(map[string]T)
+	m := make(map[string]T, len(arr)*2)
 	// 反向遍历 优先级高的在前
 	for i := len(arr) - 1; i >= 0; i-- {
-		lang := arr[i]
-		lArr := strings.Split(lang, "-")
-		if len(lArr) == 2 {
-			m[arr[0]] = localContent
+		tag := strings.TrimSpace(arr[i])
+		if !ValidLanguageTag(tag) {
+			continue
 		}
-		m[lang] = localContent
+		if idx := strings.IndexAny(tag, "-_"); idx > 0 {
+			m[tag[:idx]] = localContent
+		}
+		m[tag] = localContent
 	}
 	return m
 }

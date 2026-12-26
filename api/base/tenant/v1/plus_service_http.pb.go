@@ -9,7 +9,8 @@ package tenant
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
@@ -21,34 +22,103 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseTenantManagePlusApproveJoin = "/api.base.tenant.BaseTenantManagePlus/ApproveJoin"
 const OperationBaseTenantManagePlusCancelJoinOpening = "/api.base.tenant.BaseTenantManagePlus/CancelJoinOpening"
+const OperationBaseTenantManagePlusEditManagedSite = "/api.base.tenant.BaseTenantManagePlus/EditManagedSite"
 const OperationBaseTenantManagePlusGetKindsMap = "/api.base.tenant.BaseTenantManagePlus/GetKindsMap"
+const OperationBaseTenantManagePlusGetManagedSite = "/api.base.tenant.BaseTenantManagePlus/GetManagedSite"
 const OperationBaseTenantManagePlusGetSelectableParentTenants = "/api.base.tenant.BaseTenantManagePlus/GetSelectableParentTenants"
 const OperationBaseTenantManagePlusGetSupplierOptions = "/api.base.tenant.BaseTenantManagePlus/GetSupplierOptions"
 const OperationBaseTenantManagePlusRetryJoinOpening = "/api.base.tenant.BaseTenantManagePlus/RetryJoinOpening"
+const OperationBaseTenantManagePlusUploadCredential = "/api.base.tenant.BaseTenantManagePlus/UploadCredential"
 
 type BaseTenantManagePlusHTTPServer interface {
 	// ApproveJoin 审批租户注册
-	ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error)
+	ApproveJoin(context.Context, *ApproveJoinRequest) (*v11.Bool, error)
 	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
-	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
+	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v11.Bool, error)
+	// EditManagedSite 编辑单位站点品牌
+	EditManagedSite(context.Context, *EditManagedSiteRequest) (*emptypb.Empty, error)
 	// GetKindsMap [免权限] 获取租户类型
-	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
+	GetKindsMap(context.Context, *emptypb.Empty) (*v11.StrMap, error)
+	// GetManagedSite 获取单位站点品牌
+	GetManagedSite(context.Context, *ManageSiteRequest) (*SiteSettingsReply, error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(context.Context, *SelectableParentTenantsRequest) (*TenantRelationBriefMultiReply, error)
 	// GetSupplierOptions 获取供应商绑定的值选项
-	GetSupplierOptions(context.Context, *v1.Str) (*OptionsReply, error)
+	GetSupplierOptions(context.Context, *v11.Str) (*OptionsReply, error)
 	// RetryJoinOpening 重试已暂停的租户开通，继续核验原申请人。
-	RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
+	RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v11.Bool, error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 }
 
 func RegisterBaseTenantManagePlusHTTPServer(s *http.Server, srv BaseTenantManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/tenant/manage/uploadCredential", _BaseTenantManagePlus_UploadCredential1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/tenant/manage/site/settings", _BaseTenantManagePlus_GetManagedSite0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/site/edit", _BaseTenantManagePlus_EditManagedSite0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/kinds", _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/approve", _BaseTenantManagePlus_ApproveJoin0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/retryOpening", _BaseTenantManagePlus_RetryJoinOpening0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/cancelOpening", _BaseTenantManagePlus_CancelJoinOpening0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/tenant/selectableParents", _BaseTenantManagePlus_GetSelectableParentTenants0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/supplier/options", _BaseTenantManagePlus_GetSupplierOptions0_HTTP_Handler(srv))
+}
+
+func _BaseTenantManagePlus_UploadCredential1_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ScopedUploadCredentialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManagePlus_GetManagedSite0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ManageSiteRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusGetManagedSite)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManagedSite(ctx, req.(*ManageSiteRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SiteSettingsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManagePlus_EditManagedSite0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditManagedSiteRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusEditManagedSite)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditManagedSite(ctx, req.(*EditManagedSiteRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
@@ -65,7 +135,7 @@ func _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv BaseTenantManagePlusHTT
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.StrMap)
+		reply := out.(*v11.StrMap)
 		return ctx.Result(200, reply)
 	}
 }
@@ -84,7 +154,7 @@ func _BaseTenantManagePlus_ApproveJoin0_HTTP_Handler(srv BaseTenantManagePlusHTT
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -103,7 +173,7 @@ func _BaseTenantManagePlus_RetryJoinOpening0_HTTP_Handler(srv BaseTenantManagePl
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -122,7 +192,7 @@ func _BaseTenantManagePlus_CancelJoinOpening0_HTTP_Handler(srv BaseTenantManageP
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -148,13 +218,13 @@ func _BaseTenantManagePlus_GetSelectableParentTenants0_HTTP_Handler(srv BaseTena
 
 func _BaseTenantManagePlus_GetSupplierOptions0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.Str
+		var in v11.Str
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseTenantManagePlusGetSupplierOptions)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetSupplierOptions(ctx, req.(*v1.Str))
+			return srv.GetSupplierOptions(ctx, req.(*v11.Str))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -167,17 +237,23 @@ func _BaseTenantManagePlus_GetSupplierOptions0_HTTP_Handler(srv BaseTenantManage
 
 type BaseTenantManagePlusHTTPClient interface {
 	// ApproveJoin 审批租户注册
-	ApproveJoin(ctx context.Context, req *ApproveJoinRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	ApproveJoin(ctx context.Context, req *ApproveJoinRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
-	CancelJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	CancelJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
+	// EditManagedSite 编辑单位站点品牌
+	EditManagedSite(ctx context.Context, req *EditManagedSiteRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// GetKindsMap [免权限] 获取租户类型
-	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
+	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v11.StrMap, err error)
+	// GetManagedSite 获取单位站点品牌
+	GetManagedSite(ctx context.Context, req *ManageSiteRequest, opts ...http.CallOption) (rsp *SiteSettingsReply, err error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(ctx context.Context, req *SelectableParentTenantsRequest, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
 	// GetSupplierOptions 获取供应商绑定的值选项
-	GetSupplierOptions(ctx context.Context, req *v1.Str, opts ...http.CallOption) (rsp *OptionsReply, err error)
+	GetSupplierOptions(ctx context.Context, req *v11.Str, opts ...http.CallOption) (rsp *OptionsReply, err error)
 	// RetryJoinOpening 重试已暂停的租户开通，继续核验原申请人。
-	RetryJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	RetryJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, req *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 }
 
 type BaseTenantManagePlusHTTPClientImpl struct {
@@ -189,8 +265,8 @@ func NewBaseTenantManagePlusHTTPClient(client *http.Client) BaseTenantManagePlus
 }
 
 // ApproveJoin 审批租户注册
-func (c *BaseTenantManagePlusHTTPClientImpl) ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseTenantManagePlusHTTPClientImpl) ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/tenant/manage/tenant/join/approve"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -207,8 +283,8 @@ func (c *BaseTenantManagePlusHTTPClientImpl) ApproveJoin(ctx context.Context, in
 }
 
 // CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
-func (c *BaseTenantManagePlusHTTPClientImpl) CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseTenantManagePlusHTTPClientImpl) CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/tenant/manage/tenant/join/cancelOpening"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -224,14 +300,49 @@ func (c *BaseTenantManagePlusHTTPClientImpl) CancelJoinOpening(ctx context.Conte
 	return &out, nil
 }
 
+// EditManagedSite 编辑单位站点品牌
+func (c *BaseTenantManagePlusHTTPClientImpl) EditManagedSite(ctx context.Context, in *EditManagedSiteRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/api/base/tenant/manage/site/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManagePlusEditManagedSite),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetKindsMap [免权限] 获取租户类型
-func (c *BaseTenantManagePlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
-	var out v1.StrMap
+func (c *BaseTenantManagePlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v11.StrMap, error) {
+	var out v11.StrMap
 	pattern := "/api/base/tenant/manage/kinds"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseTenantManagePlusGetKindsMap),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetManagedSite 获取单位站点品牌
+func (c *BaseTenantManagePlusHTTPClientImpl) GetManagedSite(ctx context.Context, in *ManageSiteRequest, opts ...http.CallOption) (*SiteSettingsReply, error) {
+	var out SiteSettingsReply
+	pattern := "/api/base/tenant/manage/site/settings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantManagePlusGetManagedSite),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -259,7 +370,7 @@ func (c *BaseTenantManagePlusHTTPClientImpl) GetSelectableParentTenants(ctx cont
 }
 
 // GetSupplierOptions 获取供应商绑定的值选项
-func (c *BaseTenantManagePlusHTTPClientImpl) GetSupplierOptions(ctx context.Context, in *v1.Str, opts ...http.CallOption) (*OptionsReply, error) {
+func (c *BaseTenantManagePlusHTTPClientImpl) GetSupplierOptions(ctx context.Context, in *v11.Str, opts ...http.CallOption) (*OptionsReply, error) {
 	var out OptionsReply
 	pattern := "/api/base/tenant/manage/supplier/options"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
@@ -276,14 +387,32 @@ func (c *BaseTenantManagePlusHTTPClientImpl) GetSupplierOptions(ctx context.Cont
 }
 
 // RetryJoinOpening 重试已暂停的租户开通，继续核验原申请人。
-func (c *BaseTenantManagePlusHTTPClientImpl) RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseTenantManagePlusHTTPClientImpl) RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/tenant/manage/tenant/join/retryOpening"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantManagePlusRetryJoinOpening),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+func (c *BaseTenantManagePlusHTTPClientImpl) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/base/tenant/manage/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManagePlusUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1,0 +1,171 @@
+syntax = "proto3";
+
+package api.shared.inventory;
+
+option go_package = "github.com/zhixingdx/public/api/shared/inventory/v1;inventory";
+option java_multiple_files = true;
+option java_package = "api.shared.inventory";
+
+import "google/api/annotations.proto";
+import "shared/inventory/v1/plus_message.proto";
+
+service SharedInventoryManagePlus {
+  // 按租户查询库存品，无仓库数量
+  rpc ListStockItems(ListStockItemsRequest) returns (StockItemPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/item/list" body: "*"};
+  }
+  // 登记库存品、修改名称或启停
+  rpc SaveStockItem(SaveStockItemRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/item/save" body: "*"};
+  }
+  // 查找本人可配置供货的店铺网点与销方
+  rpc ListSupplyOptions(ListSupplyOptionsRequest) returns (SupplyOptionPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/supply/options" body: "*"};
+  }
+  // 为已核准销方开立空库点
+  rpc CreateStockLocation(CreateStockLocationRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/location/create" body: "*"};
+  }
+  // 为授权选择本租户库点
+  rpc ListGrantLocations(ListGrantLocationsRequest) returns (StockLocationPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/grant/locations" body: "*"};
+  }
+  // 查看本人获权库点
+  rpc ListStockLocations(ListStockLocationsRequest) returns (StockLocationPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/location/list" body: "*"};
+  }
+  // 维护获权库点
+  rpc SaveStockLocation(SaveStockLocationRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/location/save" body: "*"};
+  }
+  // 查询库点员工授权
+  rpc ListStockGrants(ListStockGrantsRequest) returns (StockGrantPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/grant/list" body: "*"};
+  }
+  // 设置或撤销本租户员工的库点权限
+  rpc SaveStockGrant(SaveStockGrantRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/grant/save" body: "*"};
+  }
+  // 列出本库点的供货关系
+  rpc ListSupplyBindings(ListSupplyBindingsRequest) returns (SupplyBindingPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/supply/list" body: "*"};
+  }
+  // 核实店、网点与货主后设置或停用供货
+  rpc SaveSupplyBinding(SaveSupplyBindingRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/supply/save" body: "*"};
+  }
+  // 为到货、质检、退回和调整签发员工私有上传凭据
+  rpc PrepareStockEvidence(PrepareStockEvidenceRequest) returns (StockEvidenceUpload) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/evidence/prepare" body: "*"};
+  }
+  // 按原库点授权查看单据原件
+  rpc PreviewStockEvidence(PreviewStockEvidenceRequest) returns (StockEvidencePreview) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/evidence/preview" body: "*"};
+  }
+  // 登记期初或实际到货
+  rpc ReceiveStock(ReceiveStockRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/receive" body: "*"};
+  }
+  // 分次检验待检到货或登记退供
+  rpc InspectReceipt(InspectReceiptRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/inspect" body: "*"};
+  }
+  // 查看本库到货记录及待检量
+  rpc ListReceipts(ListReceiptsRequest) returns (StockReceiptPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/list" body: "*"};
+  }
+  // 查看一笔到货的历次质检和退供
+  rpc ListReceiptInspections(ListReceiptInspectionsRequest) returns (ReceiptInspectionPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/receipt/inspections" body: "*"};
+  }
+  // 查看库点库存及销售限制
+  rpc ListBalances(ListBalancesRequest) returns (StockBalancePage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/list" body: "*"};
+  }
+  // 核对安全库存变更影响
+  rpc PreviewSafetyStock(PreviewSafetyStockRequest) returns (SafetyPreview) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/previewSafety" body: "*"};
+  }
+  // 确认调整本库安全库存
+  rpc SetSafetyStock(SetSafetyStockRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/setSafety" body: "*"};
+  }
+  // 查看数量变动与来源
+  rpc ListMovements(ListMovementsRequest) returns (StockMovementPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/movement/list" body: "*"};
+  }
+  // 按北京时间核对一个库存品的单日流水和账面数量
+  rpc CheckStockDay(CheckStockDayRequest) returns (StockDayCheck) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/balance/checkDay" body: "*"};
+  }
+  // 查询本店当前自提规格的可售摘要
+  rpc GetShopAvailability(GetShopAvailabilityRequest) returns (ShopAvailabilityPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/shop/availability" body: "*"};
+  }
+  // 仅限内网交易服务。按供货网点合计同品需求，不占库存。
+  rpc GetAvailability(GetAvailabilityRequest) returns (GetAvailabilityReply);
+  // 仅限内网交易服务。整单占用，明确拒绝保留原轮次。
+  rpc Reserve(ReserveRequest) returns (ReserveReply);
+  // 仅限内网交易服务。按交易已知的原业务号查询。
+  rpc GetReservation(GetReservationRequest) returns (GetReservationReply);
+  // 仅限内网交易服务。以原结清依据转待出库。
+  rpc Commit(CommitRequest) returns (CommitReply);
+  // 仅限内网交易服务。凭取消及未出库证明释放。
+  rpc Release(ReleaseRequest) returns (ReleaseReply);
+  // 仅限内网履约服务。按整批原件序发运。
+  rpc Ship(ShipRequest) returns (ShipReply);
+  // 仅限内网履约服务。封闭整个原发运，保留具体取消件序。
+  rpc CloseShipment(CloseShipmentRequest) returns (CloseShipmentReply);
+  // 仅限内网履约服务。按原发运依据批量核实出库裁决。
+  rpc GetMovement(GetMovementRequest) returns (GetMovementReply);
+  // 按原库点列出退回及未交收回。
+  rpc ListReturns(ListReturnsRequest) returns (ReturnPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/return/list" body: "*"};
+  }
+  // 查看本次退回的历次实收与质检。
+  rpc GetReturn(GetReturnRequest) returns (ReturnDetail) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/return/detail" body: "*"};
+  }
+  // 登记退回检验、确认归属或实际退还。
+  rpc InspectReturn(InspectReturnRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/return/inspect" body: "*"};
+  }
+  // 仅限内网履约服务。按出库件序和实收分次登记隔离入库。
+  rpc ReceiveReturn(ReceiveReturnRequest) returns (ReceiveReturnReply);
+  // 查看本库库存品的单人调整资格和额度。
+  rpc GetAdjustmentPolicy(GetAdjustmentPolicyRequest) returns (AdjustmentPolicyView) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/getPolicy" body: "*"};
+  }
+  // 核实并指定店主或调低单人处理额度。
+  rpc SetAdjustmentPolicy(SetAdjustmentPolicyRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/setPolicy" body: "*"};
+  }
+  // 按实物分桶和账面修订登记盘点。
+  rpc SubmitCount(SubmitCountRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/count" body: "*"};
+  }
+  // 登记良品受损或不良实物报废。
+  rpc ReportDamage(ReportDamageRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/damage" body: "*"};
+  }
+  // 由另一名获权员工复核处理或要求重盘。
+  rpc ReviewAdjustment(ReviewAdjustmentRequest) returns (StockResult) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/review" body: "*"};
+  }
+  // 按库点查询盘点与报损。
+  rpc ListAdjustments(ListAdjustmentsRequest) returns (StockAdjustmentPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/list" body: "*"};
+  }
+  // 核对调整依据、处理结果和限制量。
+  rpc GetAdjustment(GetAdjustmentRequest) returns (StockAdjustmentView) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/detail" body: "*"};
+  }
+  // 导出获权范围内的库存调整明细。
+  rpc ExportAdjustments(ExportAdjustmentsRequest) returns (AdjustmentExport) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/adjustment/export" body: "*"};
+  }
+  // 核实本库库存品的占用和待出分配。
+  rpc ListReservations(ListReservationsRequest) returns (OutstandingPage) {
+    option (google.api.http) = {post: "/api/shared/inventory/manage/reservation/list" body: "*"};
+  }
+}

@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package api.base.model;
+
+option go_package = "github.com/zhixingdx/public/api/base/model/v1;model";
+option java_multiple_files = true;
+option java_package = "api.base.model";
+
+import "base/model/v1/plus_message.proto";
+import "google/api/annotations.proto";
+
+service BaseModelManagePlus {
+  // 归档停用且无引用的连接。
+  rpc RemoveConnection(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/connection/remove" body: "*" };
+  }
+  // 按审计记录恢复停用连接。
+  rpc RestoreConnection(RestoreConnectionRequest) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/connection/restore" body: "*" };
+  }
+  // 查询资源与历史版本。
+  rpc ListResources(ListResourcesRequest) returns (ResourcePage) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/list" body: "*" };
+  }
+  // 读取受控配置详情。
+  rpc GetResource(ResourceKey) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/get" body: "*" };
+  }
+  // 新建或保存配置草稿。
+  rpc SaveDraft(SaveDraftRequest) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/saveDraft" body: "*" };
+  }
+  // 发布连接、模型或部署。
+  rpc PublishResource(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/publish" body: "*" };
+  }
+  // 激活已发布的连接、模型或部署版本。
+  rpc ActivateVersion(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/activate" body: "*" };
+  }
+  // 启用配置。
+  rpc EnableResource(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/enable" body: "*" };
+  }
+  // 停用配置。
+  rpc DisableResource(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/resource/disable" body: "*" };
+  }
+  // 轮换连接认证材料。
+  rpc RotateCredential(RotateCredentialRequest) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/connection/rotateCredential" body: "*" };
+  }
+  // 核验连接边界。
+  rpc CheckConnection(ResourceKey) returns (ProbeReply) {
+    option (google.api.http) = { post: "/api/base/model/manage/connection/check" body: "*" };
+  }
+  // 查询可用目标和部署选项。
+  rpc ListOptions(OptionRequest) returns (OptionReply) {
+    option (google.api.http) = { post: "/api/base/model/manage/options/list" body: "*" };
+  }
+  // 预览路由及费用变化。
+  rpc PreviewRoute(ResourceCommand) returns (RoutePreview) {
+    option (google.api.http) = { post: "/api/base/model/manage/route/preview" body: "*" };
+  }
+  // 发布路由。
+  rpc PublishRoute(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/route/publish" body: "*" };
+  }
+  // 恢复已发布路由。
+  rpc ActivateRouteVersion(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/route/activate" body: "*" };
+  }
+  // 使用合成内容试用推理。
+  rpc TestDeployment(TestRequest) returns (ProbeReply) {
+    option (google.api.http) = { post: "/api/base/model/manage/deployment/test" body: "*" };
+  }
+  // 查询平台资源消费。
+  rpc ListUsage(UsageRequest) returns (UsagePage) {
+    option (google.api.http) = { post: "/api/base/model/manage/usage/list" body: "*" };
+  }
+  // 核对单次平台消费。
+  rpc GetCallDetail(UsageRequest) returns (CallDetail) {
+    option (google.api.http) = { post: "/api/base/model/manage/usage/detail" body: "*" };
+  }
+  // 保存费率草稿。
+  rpc SaveRateDraft(SaveDraftRequest) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/rate/saveDraft" body: "*" };
+  }
+  // 发布平台费率。
+  rpc PublishRate(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/rate/publish" body: "*" };
+  }
+  // 激活已发布费率。
+  rpc ActivateRateVersion(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/rate/activate" body: "*" };
+  }
+  // 启用平台费率。
+  rpc EnableRate(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/rate/enable" body: "*" };
+  }
+  // 停用平台费率。
+  rpc DisableRate(ResourceCommand) returns (ResourceView) {
+    option (google.api.http) = { post: "/api/base/model/manage/rate/disable" body: "*" };
+  }
+}

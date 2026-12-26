@@ -109,6 +109,13 @@ const (
 	SharedCalendarManagePlus_ListAccessibleOccurrenceAttachments_FullMethodName = "/api.shared.calendar.SharedCalendarManagePlus/ListAccessibleOccurrenceAttachments"
 	SharedCalendarManagePlus_CreateMyEvent_FullMethodName                       = "/api.shared.calendar.SharedCalendarManagePlus/CreateMyEvent"
 	SharedCalendarManagePlus_RescheduleMyOccurrence_FullMethodName              = "/api.shared.calendar.SharedCalendarManagePlus/RescheduleMyOccurrence"
+	SharedCalendarManagePlus_UpdateMyEventContent_FullMethodName                = "/api.shared.calendar.SharedCalendarManagePlus/UpdateMyEventContent"
+	SharedCalendarManagePlus_UpdateMyEventSchedule_FullMethodName               = "/api.shared.calendar.SharedCalendarManagePlus/UpdateMyEventSchedule"
+	SharedCalendarManagePlus_CancelMyEvent_FullMethodName                       = "/api.shared.calendar.SharedCalendarManagePlus/CancelMyEvent"
+	SharedCalendarManagePlus_RestoreMyEvent_FullMethodName                      = "/api.shared.calendar.SharedCalendarManagePlus/RestoreMyEvent"
+	SharedCalendarManagePlus_UpdateMyOccurrenceContent_FullMethodName           = "/api.shared.calendar.SharedCalendarManagePlus/UpdateMyOccurrenceContent"
+	SharedCalendarManagePlus_CancelMyOccurrence_FullMethodName                  = "/api.shared.calendar.SharedCalendarManagePlus/CancelMyOccurrence"
+	SharedCalendarManagePlus_RestoreMyOccurrence_FullMethodName                 = "/api.shared.calendar.SharedCalendarManagePlus/RestoreMyOccurrence"
 )
 
 // SharedCalendarManagePlusClient is the client API for SharedCalendarManagePlus service.
@@ -298,6 +305,20 @@ type SharedCalendarManagePlusClient interface {
 	CreateMyEvent(ctx context.Context, in *CreateEventRequest, opts ...grpc.CallOption) (*WriteReply, error)
 	// 仅调整指定日程实例的时间并保留系列其他实例。
 	RescheduleMyOccurrence(ctx context.Context, in *RescheduleOccurrenceRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 在本人原生日历中更新整组日程的标题、内容、地点及可见性。
+	UpdateMyEventContent(ctx context.Context, in *UpdateEventContentRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 在本人原生日历中调整未拆分日程的时间，保留循环锚点和规则。
+	UpdateMyEventSchedule(ctx context.Context, in *UpdateEventScheduleRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 取消本人原生日历中的整组日程。
+	CancelMyEvent(ctx context.Context, in *EventIDRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 恢复本人原生日历中已整组取消的日程。
+	RestoreMyEvent(ctx context.Context, in *EventIDRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 更新本人原生日历中某一次日程的内容。
+	UpdateMyOccurrenceContent(ctx context.Context, in *UpdateOccurrenceContentRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 取消本人原生日历中的单次日程。
+	CancelMyOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 恢复本人原生日历中已显式取消的单次日程。
+	RestoreMyOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...grpc.CallOption) (*WriteReply, error)
 }
 
 type sharedCalendarManagePlusClient struct {
@@ -1208,6 +1229,76 @@ func (c *sharedCalendarManagePlusClient) RescheduleMyOccurrence(ctx context.Cont
 	return out, nil
 }
 
+func (c *sharedCalendarManagePlusClient) UpdateMyEventContent(ctx context.Context, in *UpdateEventContentRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_UpdateMyEventContent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) UpdateMyEventSchedule(ctx context.Context, in *UpdateEventScheduleRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_UpdateMyEventSchedule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) CancelMyEvent(ctx context.Context, in *EventIDRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_CancelMyEvent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) RestoreMyEvent(ctx context.Context, in *EventIDRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_RestoreMyEvent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) UpdateMyOccurrenceContent(ctx context.Context, in *UpdateOccurrenceContentRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_UpdateMyOccurrenceContent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) CancelMyOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_CancelMyOccurrence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) RestoreMyOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_RestoreMyOccurrence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedCalendarManagePlusServer is the server API for SharedCalendarManagePlus service.
 // All implementations must embed UnimplementedSharedCalendarManagePlusServer
 // for forward compatibility.
@@ -1395,6 +1486,20 @@ type SharedCalendarManagePlusServer interface {
 	CreateMyEvent(context.Context, *CreateEventRequest) (*WriteReply, error)
 	// 仅调整指定日程实例的时间并保留系列其他实例。
 	RescheduleMyOccurrence(context.Context, *RescheduleOccurrenceRequest) (*WriteReply, error)
+	// 在本人原生日历中更新整组日程的标题、内容、地点及可见性。
+	UpdateMyEventContent(context.Context, *UpdateEventContentRequest) (*WriteReply, error)
+	// 在本人原生日历中调整未拆分日程的时间，保留循环锚点和规则。
+	UpdateMyEventSchedule(context.Context, *UpdateEventScheduleRequest) (*WriteReply, error)
+	// 取消本人原生日历中的整组日程。
+	CancelMyEvent(context.Context, *EventIDRequest) (*WriteReply, error)
+	// 恢复本人原生日历中已整组取消的日程。
+	RestoreMyEvent(context.Context, *EventIDRequest) (*WriteReply, error)
+	// 更新本人原生日历中某一次日程的内容。
+	UpdateMyOccurrenceContent(context.Context, *UpdateOccurrenceContentRequest) (*WriteReply, error)
+	// 取消本人原生日历中的单次日程。
+	CancelMyOccurrence(context.Context, *OccurrenceIDRequest) (*WriteReply, error)
+	// 恢复本人原生日历中已显式取消的单次日程。
+	RestoreMyOccurrence(context.Context, *OccurrenceIDRequest) (*WriteReply, error)
 	mustEmbedUnimplementedSharedCalendarManagePlusServer()
 }
 
@@ -1674,6 +1779,27 @@ func (UnimplementedSharedCalendarManagePlusServer) CreateMyEvent(context.Context
 }
 func (UnimplementedSharedCalendarManagePlusServer) RescheduleMyOccurrence(context.Context, *RescheduleOccurrenceRequest) (*WriteReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RescheduleMyOccurrence not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) UpdateMyEventContent(context.Context, *UpdateEventContentRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMyEventContent not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) UpdateMyEventSchedule(context.Context, *UpdateEventScheduleRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMyEventSchedule not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) CancelMyEvent(context.Context, *EventIDRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelMyEvent not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) RestoreMyEvent(context.Context, *EventIDRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreMyEvent not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) UpdateMyOccurrenceContent(context.Context, *UpdateOccurrenceContentRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMyOccurrenceContent not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) CancelMyOccurrence(context.Context, *OccurrenceIDRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelMyOccurrence not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) RestoreMyOccurrence(context.Context, *OccurrenceIDRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreMyOccurrence not implemented")
 }
 func (UnimplementedSharedCalendarManagePlusServer) mustEmbedUnimplementedSharedCalendarManagePlusServer() {
 }
@@ -3317,6 +3443,132 @@ func _SharedCalendarManagePlus_RescheduleMyOccurrence_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCalendarManagePlus_UpdateMyEventContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateEventContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).UpdateMyEventContent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_UpdateMyEventContent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).UpdateMyEventContent(ctx, req.(*UpdateEventContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_UpdateMyEventSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateEventScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).UpdateMyEventSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_UpdateMyEventSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).UpdateMyEventSchedule(ctx, req.(*UpdateEventScheduleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_CancelMyEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EventIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).CancelMyEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_CancelMyEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).CancelMyEvent(ctx, req.(*EventIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_RestoreMyEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EventIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).RestoreMyEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_RestoreMyEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).RestoreMyEvent(ctx, req.(*EventIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_UpdateMyOccurrenceContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateOccurrenceContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).UpdateMyOccurrenceContent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_UpdateMyOccurrenceContent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).UpdateMyOccurrenceContent(ctx, req.(*UpdateOccurrenceContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_CancelMyOccurrence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OccurrenceIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).CancelMyOccurrence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_CancelMyOccurrence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).CancelMyOccurrence(ctx, req.(*OccurrenceIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_RestoreMyOccurrence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OccurrenceIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).RestoreMyOccurrence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_RestoreMyOccurrence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).RestoreMyOccurrence(ctx, req.(*OccurrenceIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedCalendarManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedCalendarManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3683,6 +3935,34 @@ var SharedCalendarManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RescheduleMyOccurrence",
 			Handler:    _SharedCalendarManagePlus_RescheduleMyOccurrence_Handler,
+		},
+		{
+			MethodName: "UpdateMyEventContent",
+			Handler:    _SharedCalendarManagePlus_UpdateMyEventContent_Handler,
+		},
+		{
+			MethodName: "UpdateMyEventSchedule",
+			Handler:    _SharedCalendarManagePlus_UpdateMyEventSchedule_Handler,
+		},
+		{
+			MethodName: "CancelMyEvent",
+			Handler:    _SharedCalendarManagePlus_CancelMyEvent_Handler,
+		},
+		{
+			MethodName: "RestoreMyEvent",
+			Handler:    _SharedCalendarManagePlus_RestoreMyEvent_Handler,
+		},
+		{
+			MethodName: "UpdateMyOccurrenceContent",
+			Handler:    _SharedCalendarManagePlus_UpdateMyOccurrenceContent_Handler,
+		},
+		{
+			MethodName: "CancelMyOccurrence",
+			Handler:    _SharedCalendarManagePlus_CancelMyOccurrence_Handler,
+		},
+		{
+			MethodName: "RestoreMyOccurrence",
+			Handler:    _SharedCalendarManagePlus_RestoreMyOccurrence_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

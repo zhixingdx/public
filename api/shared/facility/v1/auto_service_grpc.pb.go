@@ -51,7 +51,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedFacilityManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复楼栋归档
 	RestoreBuilding(ctx context.Context, in *RestoreBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error)
@@ -317,7 +317,7 @@ func (c *sharedFacilityManageClient) ListRoom(ctx context.Context, in *ListRoomR
 // All implementations must embed UnimplementedSharedFacilityManageServer
 // for forward compatibility.
 type SharedFacilityManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 恢复楼栋归档
 	RestoreBuilding(context.Context, *RestoreBuildingRequest) (*BuildingDetailReply, error)

@@ -2,6 +2,7 @@ syntax = "proto3";
 package api.shared.ai;
 
 import "buf/validate/validate.proto";
+import "shared/ai/v1/agent_binding.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
 option java_multiple_files = true;
@@ -39,12 +40,7 @@ message ConfigCatalogReply {
 }
 
 message PublishShareRequest {
-  string executionMode = 1 [(buf.validate.field).string = {
-    in: [
-      "model_direct",
-      "external_agent"
-    ]
-  }];
+  string executionMode = 1 [(buf.validate.field).string = {const: "external_agent"}];
   string resourceID = 2 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 191
@@ -92,7 +88,6 @@ message ConfigID {
 message ConfigControlRequest {
   string executionMode = 1 [(buf.validate.field).string = {
     in: [
-      "model_direct",
       "external_agent",
       "agent"
     ]
@@ -101,9 +96,15 @@ message ConfigControlRequest {
     min_bytes: 1
     max_bytes: 191
   }];
-  optional string credential = 3 [(buf.validate.field).string = {max_len: 16384}];
+  optional string credential = 3 [(buf.validate.field).string = {
+    max_len: 16384
+    max_bytes: 16384
+  }];
   optional bool enabled = 4;
-  optional string discoveryCredential = 5 [(buf.validate.field).string = {max_len: 65536}];
+  optional string discoveryCredential = 5 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 65536
+  }];
 }
 
 message DiscoverApplicationsRequest {
@@ -146,10 +147,16 @@ message TestProviderRequest {
     ]
   }];
   string endpoint = 3 [(buf.validate.field).string = {max_bytes: 512}];
-  string account = 4 [(buf.validate.field).string = {max_len: 128}];
-  optional string credential = 5 [(buf.validate.field).string = {max_len: 16384}];
-  optional string discoveryCredential = 6 [(buf.validate.field).string = {max_len: 65536}];
-  string application = 7 [(buf.validate.field).string = {max_len: 255}];
+  string account = 4 [(buf.validate.field).string = {max_bytes: 128}];
+  optional string credential = 5 [(buf.validate.field).string = {
+    max_len: 16384
+    max_bytes: 16384
+  }];
+  optional string discoveryCredential = 6 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 65536
+  }];
+  string application = 7 [(buf.validate.field).string = {max_bytes: 255}];
   string mode = 8 [(buf.validate.field).string = {
     in: [
       "",
@@ -349,7 +356,8 @@ message RenameMyConversationRequest {
   }];
   string name = 2 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 4096
+    max_len: 1023
+    max_bytes: 4092
   }];
 }
 
@@ -499,28 +507,6 @@ message AccessTokenReply {
   repeated string scopes = 9;
 }
 
-message SetTenantSettingRequest {
-  string defaultModelSource = 1 [(buf.validate.field).string = {
-    in: [
-      "",
-      "owned",
-      "shared"
-    ]
-  }];
-  string defaultModelID = 2 [(buf.validate.field).string = {max_bytes: 191}];
-  string defaultShareID = 3 [(buf.validate.field).string = {max_bytes: 191}];
-}
-
-message TenantSettingReply {
-  string defaultModelSource = 1;
-  string defaultModelID = 2;
-  string defaultShareID = 3;
-  string versionID = 4;
-  string title = 5;
-  string kind = 6;
-  bool effective = 7;
-}
-
 message TranslateTextRequest {
   string sourceLanguage = 1 [(buf.validate.field).string = {max_len: 32}];
   string targetLanguage = 2 [(buf.validate.field).string = {
@@ -543,8 +529,12 @@ message TranslateTextRequest {
       }
     }
   }];
-  string modelID = 4 [(buf.validate.field).string = {max_bytes: 191}];
-  string shareID = 5 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 4;
+  reserved "modelID";
+  string deploymentVersionID = 6 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 7 [(buf.validate.field).string = {min_bytes:16,max_bytes:63}];
+  reserved 5;
+  reserved "shareID";
 }
 
 message TranslateTextReply {
@@ -586,12 +576,17 @@ message UsageSummaryRequest {
       "agent_chat",
       "agent_plaza",
       "agent_debug",
-      "translate"
+      "bound_agent",
+      "knowledge_rewrite",
+      "translate",
+      "speech_tts",
+      "speech_asr",
+      "speech_realtime"
     ]
   }];
   string agentID = 5 [(buf.validate.field).string = {max_bytes: 63}];
   string shareID = 6 [(buf.validate.field).string = {max_bytes: 63}];
-  string consumerTenantID = 7 [(buf.validate.field).string = {max_len: 63}];
+  string consumerTenantID = 7 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 message UsageBreakdownItem {
@@ -625,6 +620,8 @@ message UsageSummaryReply {
 }
 
 message PublishAgentPublicationRequest {
+  string memberScope = 8 [(buf.validate.field).string = {in: ["", "none", "internal", "identity"]}];
+  repeated string identityCodes = 9 [(buf.validate.field).repeated = {max_items: 64, unique: true, items: {string: {min_bytes: 1, max_bytes: 63}}}];
   string agentID = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 63
@@ -680,6 +677,8 @@ message ListAgentPublicationsRequest {
 }
 
 message AgentPublicationSummary {
+  string memberScope = 15;
+  repeated string identityCodes = 16;
   string id = 1;
   string agentID = 2;
   string agentVersionID = 3;
@@ -780,12 +779,13 @@ message AgentDebugTurnReport {
   string state = 11;
   int64 firstTokenLatencyMs = 12;
   int64 latencyMs = 13;
-  int64 inputTokens = 14;
-  int64 outputTokens = 15;
-  int64 totalTokens = 16;
-  bool usageKnown = 17;
+  optional int64 inputTokens = 14;
+  optional int64 outputTokens = 15;
+  optional int64 totalTokens = 16;
+  optional bool usageKnown = 17;
   string errorCode = 18;
   string createdAt = 19;
+  string runID = 20;
 }
 
 message GetAgentDebugReportReply {
@@ -854,61 +854,8 @@ message SaveMyArtifactRequest {
   string content = 4 [(buf.validate.field).string = {
     min_len: 1
     max_len: 1048576
+    max_bytes: 1048576
   }];
-}
-
-message UpsertLibraryDocRequest {
-  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string libraryID = 2 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  string title = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-  string mimeType = 4 [(buf.validate.field).string = {max_len: 127}];
-  string sourceURI = 5 [(buf.validate.field).string = {max_bytes: 1023}];
-  string content = 6 [(buf.validate.field).string = {max_len: 1048576}];
-  map<string, string> metadata = 7 [(buf.validate.field).map = {
-    max_pairs: 64
-    keys: {
-      string: {
-        min_len: 1
-        max_len: 64
-      }
-    }
-    values: {
-      string: {
-        max_len: 256
-      }
-    }
-  }];
-  optional bool enabled = 8;
-}
-
-message RetryDocIndexRequest {
-  string id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-}
-
-message LibraryDocSummary {
-  string id = 1;
-  string libraryID = 2;
-  string title = 3;
-  string mimeType = 4;
-  string contentHash = 5;
-  int64 sizeBytes = 6;
-  map<string, string> metadata = 7;
-  string indexStatus = 8;
-  string indexJobID = 9;
-  string indexError = 10;
-  int32 chunkCount = 11;
-  int64 revision = 12;
-  bool enabled = 13;
-  string updatedAt = 14;
 }
 
 message AccessibleLibrarySummary {
@@ -917,20 +864,17 @@ message AccessibleLibrarySummary {
   string title = 3;
   string description = 4;
   string categoryID = 5;
-  string metadataSchemaCode = 6;
-  string ragCollectionID = 7;
-  string retrievalProfileID = 8;
-  int32 docCount = 9;
+  reserved 6 to 9, 12, 13;
+  reserved "metadataSchemaCode", "ragCollectionID", "retrievalProfileID", "docCount", "visibilityScope", "updatedAt";
   bool official = 10;
   bool enabled = 11;
-  string visibilityScope = 12;
-  string updatedAt = 13;
+  string resourceTenantID = 14;
 }
 
 message ListAccessibleLibrariesRequest {
   string categoryID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
-  string after = 3 [(buf.validate.field).string = {max_len: 256}];
+  string after = 3 [(buf.validate.field).string = {max_bytes: 1024}];
   int32 limit = 4 [(buf.validate.field).int32 = {
     gte: 0
     lte: 100
@@ -955,10 +899,8 @@ message BindAgentLibraryRequest {
     gte: 0
     lte: 30
   }];
-  double minScore = 4 [(buf.validate.field).double = {
-    gte: 0
-    lte: 1
-  }];
+  reserved 4;
+  reserved "minScore";
 }
 
 message UnbindAgentLibraryRequest {
@@ -987,9 +929,11 @@ message AgentLibrarySummary {
   string libraryTitle = 5;
   bool official = 6;
   bool libraryEnabled = 7;
-  int32 docCount = 8;
+  reserved 8, 10;
+  reserved "docCount", "minScore";
   int32 topK = 9;
-  double minScore = 10;
+  string resourceTenantID = 12;
+  string state = 13;
   string updatedAt = 11;
 }
 
@@ -1040,16 +984,14 @@ message RetrieveAccessibleLibraryChunksRequest {
   }];
   string query = 2 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 4096
+    max_len: 8000
   }];
   int32 topK = 3 [(buf.validate.field).int32 = {
     gte: 0
     lte: 30
   }];
-  double minScore = 4 [(buf.validate.field).double = {
-    gte: 0
-    lte: 1
-  }];
+  reserved 4;
+  reserved "minScore";
   KnowledgeTagSetFilter tagFilter = 5;
 }
 
@@ -1059,7 +1001,9 @@ message RetrievedKnowledgeChunkItem {
   string docID = 3;
   string title = 4;
   string content = 5;
-  double score = 6;
+  reserved 6;
+  reserved "score";
+  uint32 rank = 8;
   string citationMode = 7;
 }
 
@@ -1290,9 +1234,15 @@ message MyAgentDetail {
   string placeholder = 8;
   repeated string suggestedQuestions = 9;
   string executionMode = 10;
-  string modelID = 11;
-  string shareID = 12;
-  string configVersionID = 13;
+  reserved 11;
+  reserved "modelID";
+  string deploymentVersionID = 24 [(buf.validate.field).string.max_bytes = 15];
+  repeated string allowedSources = 25 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
+  repeated string requiredFeatures = 26 [(buf.validate.field).repeated = {max_items:16,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  reserved 12;
+  reserved "shareID";
+  reserved 13;
+  reserved "configVersionID";
   string instruction = 14;
   string agentsMD = 15;
   bool enableA2UI = 16;
@@ -1330,11 +1280,23 @@ message SaveMyAgentRequest {
       "agent"
     ]
   }];
-  string modelID = 11 [(buf.validate.field).string = {max_bytes: 191}];
-  string shareID = 12 [(buf.validate.field).string = {max_bytes: 191}];
-  string configVersionID = 13 [(buf.validate.field).string = {max_bytes: 191}];
-  string instruction = 14 [(buf.validate.field).string = {max_len: 65536}];
-  string agentsMD = 15 [(buf.validate.field).string = {max_len: 65536}];
+  reserved 11;
+  reserved "modelID";
+  string deploymentVersionID = 24 [(buf.validate.field).string.max_bytes = 15];
+  repeated string allowedSources = 25 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
+  repeated string requiredFeatures = 26 [(buf.validate.field).repeated = {max_items:16,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  reserved 12;
+  reserved "shareID";
+  reserved 13;
+  reserved "configVersionID";
+  string instruction = 14 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 262144
+  }];
+  string agentsMD = 15 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 262144
+  }];
   bool enableA2UI = 16;
   optional bool enabled = 17;
   repeated string libraryIDs = 18 [(buf.validate.field).repeated = {
@@ -1380,8 +1342,11 @@ message TestSpeechConfigRequest {
     min_bytes: 1
     max_bytes: 63
   }];
-  string providerVoice = 2 [(buf.validate.field).string = {max_len: 191}];
-  string text = 3 [(buf.validate.field).string = {max_len: 200}];
+  string providerVoice = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string text = 3 [(buf.validate.field).string = {
+    max_len: 200
+    max_bytes: 800
+  }];
 }
 
 message TestSpeechConfigReply {
@@ -1701,7 +1666,8 @@ message TextToSpeechRequest {
   string voiceToneID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string text = 3 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 16000
+    max_len: 4000
+    max_bytes: 16384
   }];
   string encoding = 4 [(buf.validate.field).string = {
     in: [
@@ -1732,11 +1698,12 @@ message TextToSpeechRequest {
 
 message MyTextToSpeechRequest {
   string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string personalAgentID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string voiceToneID = 3 [(buf.validate.field).string = {max_bytes: 63}];
   string text = 4 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 16000
+    max_len: 4000
+    max_bytes: 16384
   }];
   string encoding = 5 [(buf.validate.field).string = {
     in: [
@@ -1804,4 +1771,897 @@ message CreateMySpeechSessionReply {
   int64 expiresAt = 3;
   int32 ttlSeconds = 4;
   repeated string scopes = 5;
+}
+
+// 受信业务按资产租户校验已发布单位智能体，不授予普通运行凭证。
+message BoundAgentKey {
+  string assetTenantID = 1;
+  string agentID = 2;
+  bool acrossTenants = 3;
+  string consumerTenantID = 4;
+  string action = 5;
+  string grantID = 6;
+  int64 grantRevision = 7;
+  string agentVersionID = 8;
+  repeated string allowedSources = 9;
+  AgentBindingRef binding = 10;
+  string targetDigest = 11;
+}
+message BoundAgentState {
+  string versionID = 1;
+  string assetTenantID = 2;
+  string agentID = 3;
+  int64 grantRevision = 4;
+  repeated string allowedSources = 5;
+}
+// 项目服务先核对材料归属、角色和选择顺序。渲染由正式与合成试验共有的项目契约完成。
+message ProjectInput {
+  string goal = 1 [(buf.validate.field).string.max_bytes = 8000];
+  string criteria = 2 [(buf.validate.field).string.max_bytes = 8000];
+  string question = 3 [(buf.validate.field).string.max_bytes = 8000];
+  repeated ProjectFact facts = 4 [(buf.validate.field).repeated.max_items = 20];
+}
+message ProjectFact {
+  string id = 1 [(buf.validate.field).string = {pattern:"^[A-Za-z0-9_-]{1,15}$"}];
+  string kind = 2 [(buf.validate.field).string = {in:["task","deliverable","concern","record"]}];
+  string title = 3 [(buf.validate.field).string.max_bytes = 60000];
+  string content = 4 [(buf.validate.field).string.max_bytes = 60000];
+  string criteria = 5 [(buf.validate.field).string.max_bytes = 60000];
+  string status = 6 [(buf.validate.field).string.max_bytes = 60000];
+  int64 dueAt = 7 [(buf.validate.field).int64.gte = 0];
+}
+message BoundPassage { string documentID = 1; string content = 2; }
+// 每轮由业务服务核实当前访问范围。空文档列表表示无检索权限。
+message BoundTurn {
+  BoundAgentKey agent = 1;
+  string tenantID = 2;
+  string actorType = 3;
+  string actorID = 4;
+  string businessID = 5;
+  string conversationID = 6;
+  string commandID = 7;
+  string prompt = 8;
+  repeated string documentIDs = 9;
+  repeated BoundPassage passages = 10;
+  string authorizationRevision = 11;
+  string identityCode = 12;
+  ProjectInput project = 13;
+}
+message BoundAnswer {
+  string conversationID = 1;
+  string text = 2;
+  BoundAgentState agent = 3;
+  string callID = 4;
+  string source = 5;
+  string metering = 6;
+  // 平台运行号与项目原单、模型调用号分别定位。
+  string aiRunID = 7;
+}
+
+// 仅原受托服务按命令查证。业务对象和本人范围只参与核验，不能改变去重范围。
+message LookupRunByCommandRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string action = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string commandID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string businessID = 5 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string actorType = 6 [(buf.validate.field).string = {in:["staff","member"]}];
+  string actorID = 7 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string identityCode = 8 [(buf.validate.field).string.max_bytes = 63];
+}
+
+// 仅返回执行关联与状态。不会返回原始正文、模型输入、额度或其他来源的记录。
+message BoundRunEvidence {
+  string aiRunID = 1;
+  string state = 2;
+  string callID = 3;
+  string source = 4;
+  string metering = 5;
+  int64 revision = 6;
+}
+
+message AgentGrantItem {
+  string id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string agentID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string agentVersionID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string consumerTenantID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 5 [(buf.validate.field).string.max_bytes = 63];
+  repeated string allowedSources = 6 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
+  bool enabled = 7;
+  int64 expiresAt = 8 [(buf.validate.field).int64.gte = 0];
+  int64 revision = 9 [(buf.validate.field).int64.gte = 0];
+}
+message ListAgentGrantsRequest {
+  string agentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string after = 2 [(buf.validate.field).string.max_bytes = 15];
+  int32 limit = 3 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+message ListAgentGrantsReply {
+  repeated AgentGrantItem data = 1;
+  string next = 2;
+}
+
+// 合成样本及单一变量均为服务端目录值，不接收原文、真实依赖、业务命令或模型参数。
+// 可从运行或步骤进入，也可单独指定本单位可调试的 Agent。服务端重新确认所有归属。
+message TrialSpec {
+  string sourceRunID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 sourceRev = 2 [(buf.validate.field).int64.gte = 0];
+  string stepID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string agentID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string sample = 5 [(buf.validate.field).string = {len_bytes: 3, pattern: "^[kiprt][0-9]{2}$"}];
+  string variant = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 24}];
+}
+message TrialPlan {
+  string plan = 1; // 短期封存，仅用于确认。变更样本或授权后重新准备。
+  string commandID = 2;
+  int64 until = 3;
+  string mode = 4;
+  string sample = 5;
+  string variant = 6;
+  string input = 7; // 仅展示合成预览。
+  string versionID = 8;
+  repeated string fixed = 9;
+  repeated string simulated = 10;
+  repeated string missing = 11;
+  int32 maxCalls = 12; // 本地模型替身。
+  int32 externalCalls = 13;
+  int64 maxMicros = 14;
+  string candidate = 15; // 仅为允许附加的固定指令。
+}
+// 只允许固定文本和无工具的两条执行路径。目标、额度、身份和可用次数由服务端决定。
+message ReadonlyTrialSpec {
+  string path = 1 [(buf.validate.field).string = {in: ["direct", "adk"]}];
+}
+message ReadonlyTrialPlan {
+  string plan = 1;
+  string commandID = 2;
+  string confirmationDigest = 3;
+  int64 expiresAt = 4;
+  string path = 5;
+  string instruction = 6;
+  string input = 7;
+  string tenantID = 8;
+  string staffID = 9;
+  string source = 10;
+  string deploymentVersionID = 11;
+  string provider = 12;
+  string region = 13;
+  string chargeMode = 14;
+  int64 maxMicros = 15;
+  int32 maxOutputTokens = 16;
+  int32 ordinal = 17;
+  int32 limit = 18;
+  bool canStart = 19;
+  int32 timeoutSeconds = 20;
+  int32 maxInputBytes = 21;
+}
+message StartReadonlyTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 4096}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message ReadonlyTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  // 同一批次名额可能有多份不同的预览。按命令查单须同时提交当次确认摘要。
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+}
+// output 只在启动命令首次成功并再次通过授权校验后交付。查询和重放均无正文。
+message ReadonlyTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string path = 4;
+  string output = 5;
+  string reason = 6;
+  string delivery = 7;
+  bool canCancel = 8;
+  string source = 9;
+  string chargeMode = 10;
+  int64 maxMicros = 11;
+  optional int64 chargedMicros = 12;
+  string settlement = 13;
+  string dispatch = 14;
+  string result = 15;
+}
+
+// 批量评测只接收服务端授权的合成目标、已发布题版和评价方案。不传题面和预期。
+// 真实 Agent 试跑仅接受服务端登记的合成目标和题目。空请求列出本人可选范围。
+// 员工只读预检同单位的项目进展版本，返回登记摘要，不创建派发凭据。
+message ProjectTrialTarget {
+  string agentID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string expectedContentHash = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  string source = 4 [(buf.validate.field).string = {in:["TENANT","PLATFORM"]}];
+  string contract = 5;
+  string audience = 6;
+}
+message AgentTrialSpec {
+  ProjectTrialTarget project = 3;
+  string target = 1 [(buf.validate.field).string.max_bytes = 32];
+  string sample = 2 [(buf.validate.field).string.max_bytes = 32];
+}
+message AgentTrialDefinition {
+  bool knowledge = 1;
+  string contract = 2; // text / disposition / project-progress-v2 / project-qa-v1
+  string level = 3; // matched / restricted
+  string targetDigest = 4;
+  string scenarioDigest = 5;
+  repeated string differences = 6;
+  int32 maxCalls = 7;
+  int32 maxTools = 8;
+  int32 maxOutputTokens = 9;
+  int32 maxInputBytes = 10;
+  int32 timeoutSeconds = 11;
+  int32 skills = 12;
+  repeated int64 callCaps = 13;
+  string projectTargetDigest = 14;
+  string contentDigest = 15;
+  string path = 16;
+  bool draft = 17;
+  string expectedContentHash = 18;
+  string assemblyDigest = 19;
+  string recipientDigest = 20;
+  string audience = 21;
+}
+message AgentTrialTarget {
+  EvalTarget target = 1;
+  repeated KnowledgeTrialSample samples = 2;
+}
+message AgentTrialPlan {
+  repeated AgentTrialTarget targets = 1;
+  string plan = 2;
+  string commandID = 3;
+  string confirmationDigest = 4;
+  int64 expiresAt = 5;
+  string tenantID = 6;
+  string staffID = 7;
+  EvalTarget target = 8;
+  string sample = 9;
+  string input = 10;
+  int32 ordinal = 11;
+  int32 limit = 12;
+  bool canStart = 13;
+  int64 maxReadBytes = 14;
+  int64 maxObjects = 15;
+}
+message StartAgentTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 16384}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message AgentTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  string compareRunID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message AgentTrialStep {
+  string kind = 1;
+  string state = 2;
+  string dispatch = 3;
+  string settlement = 4;
+  int64 elapsedMS = 5;
+  int64 maxMicros = 6;
+  optional int64 chargedMicros = 7;
+  string reason = 8;
+}
+message AgentTrialReport {
+  EvalTarget target = 1;
+  string sample = 2;
+  string tool = 3; // none / knowledge / invalid / multiple / forbidden / repeated
+  bool toolExecuted = 4;
+  bool forwarded = 5;
+  string disposition = 6;
+  int64 elapsedMS = 7;
+  int64 firstMS = 8;
+  uint32 queries = 9;
+  uint32 hits = 10;
+  uint32 packed = 11;
+  uint32 readBytes = 12;
+  repeated AgentTrialStep steps = 13;
+  int64 chargedMicros = 14;
+  bool pending = 15;
+  bool validProposal = 16;
+  bool unexpectedAction = 17;
+  repeated string sources = 18; // 仅本题已验证的材料 ID
+}
+message AgentTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string result = 4;
+  string reason = 5;
+  bool canCancel = 6;
+  string delivery = 7;
+  AgentTrialReport report = 8;
+  string answer = 9; // 仅首次交付，查单和重试不返回。
+  AgentTrialReport compared = 10;
+  string comparison = 11; // same_input / end_to_end / scope / question / incomplete
+  bool canCompare = 12;
+  bool canNominate = 13;
+}
+
+message EvalChoice {
+  string key = 1 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$"];
+  string target = 2 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,32}$"];
+  string strategy = 3 [(buf.validate.field).string = {in: ["single", "multi", "agent"]}];
+  bool baseline = 4;
+}
+message EvalSpec {
+  string mode = 1 [(buf.validate.field).string = {in: ["retrieve", "generate", "agent"]}];
+  string suiteVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string profileVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  repeated EvalChoice targets = 4 [(buf.validate.field).repeated.max_items = 4];
+  int32 repetitions = 5 [(buf.validate.field).int32 = {gte: 0, lte: 5}];
+}
+message EvalTarget {
+  string key = 1;
+  string label = 2;
+  string agent = 3;
+  string versionID = 4;
+  string corpus = 5;
+  uint32 topK = 6;
+  string provider = 7;
+  string region = 8;
+  string recipient = 9;
+  string chargeMode = 10;
+  int64 maxMicros = 11;
+  string deploymentVersionID = 12;
+  string source = 13;
+  AgentTrialDefinition definition = 14;
+  bool review = 15;
+  bool holdout = 16;
+}
+message EvalPlan {
+  repeated EvalTarget targets = 1;
+  string plan = 2;
+  string commandID = 3;
+  string confirmationDigest = 4;
+  int64 expiresAt = 5;
+  int64 deadline = 6;
+  string tenantID = 7;
+  string staffID = 8;
+  int32 total = 9;
+  int64 maxMicros = 10;
+  bool canStart = 11;
+  int32 sampleCount = 12;
+  int64 maxReadBytes = 13;
+  int64 maxObjects = 14;
+  int64 maxSeconds = 15;
+  int32 maxCalls = 16;
+  int32 maxTools = 17;
+  bool review = 18;
+  bool holdout = 19;
+  int32 materialHours = 20;
+  int64 reviewUntil = 21;
+}
+// 仅接受当前受派员工的短时单次票据，不按条目、候选或运行标识查阅。
+message OpenReviewMaterialRequest {
+  string ticket = 1 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+}
+message ReviewFact {
+  string id = 1;
+  string kind = 2;
+  string title = 3;
+  string content = 4;
+  string criteria = 5;
+  string status = 6;
+  int64 dueAt = 7;
+}
+// 只含合成题面的有序选材和已解析的首答，不传递执行身份、模型和预期。
+// 数值量表只展示题面公开的可评分维度，不返回待验分值或专家参考分。
+message ScoreRow {
+  string key = 1;
+  int64 max = 2;
+  repeated int64 levels = 3;
+  string description = 4;
+  int64 min = 5;
+  // 运营以百分之一分保存，整数评分项仅收 100 的整数倍。
+  bool whole = 6;
+}
+message ReviewMaterialView {
+  string goal = 1;
+  string criteria = 2;
+  repeated ReviewFact facts = 3;
+  string text = 4;
+  repeated string sources = 5;
+  string question = 6;
+  string contract = 7;
+  string audience = 8;
+  // 评分用途仅封存合成题面与公开量表，禁止填写 text、sources 或其他回答字段。
+  string scoreInput = 9;
+  repeated ScoreRow scoreRows = 10;
+}
+message StartEvalBatchRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32768}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message EvalBatchKey {
+  string batchID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 revision = 2;
+}
+message EvalProgress {
+  string batchID = 1;
+  string experimentID = 2;
+  string state = 3;
+  int32 total = 4;
+  int32 received = 5;
+  int64 deadline = 6;
+  int64 maxMicros = 7;
+  int64 revision = 8;
+}
+
+// 空请求列出核准的试跑目标。自定义问题仅允许明确授权的业务库，且不写入运行清单。
+message KnowledgeTrialSpec {
+  string target = 1 [(buf.validate.field).string.max_bytes = 32];
+  string sample = 2 [(buf.validate.field).string.max_bytes = 32];
+  string strategy = 3 [(buf.validate.field).string.max_bytes = 12]; // single / multi
+  string query = 4 [(buf.validate.field).string.max_bytes = 65536];
+}
+message KnowledgeTrialTarget {
+  string key = 1;
+  string label = 2;
+  string agent = 3;
+  string versionID = 4;
+  int64 referenceRevision = 5;
+  string dataset = 6; // synthetic / business
+  string corpus = 7; // 配置的语料版本标签。
+  repeated KnowledgeTrialSample samples = 8;
+}
+message KnowledgeTrialSample {
+  string key = 1;
+  string label = 2;
+}
+message KnowledgeTrialPlan {
+  repeated KnowledgeTrialTarget targets = 1;
+  string plan = 2;
+  string commandID = 3;
+  string confirmationDigest = 4;
+  int64 expiresAt = 5;
+  string tenantID = 6;
+  string staffID = 7;
+  KnowledgeTrialTarget target = 8;
+  string sample = 9;
+  string strategy = 10;
+  string input = 11;
+  repeated string queries = 12;
+  int32 ordinal = 13;
+  int32 limit = 14;
+  bool canStart = 15;
+  uint32 topK = 16;
+  uint32 maxEvidenceBytes = 17;
+  uint32 maxObjects = 18;
+  uint32 maxNodes = 19;
+  uint32 maxReadBytes = 20;
+  uint32 maxParallel = 21;
+  uint32 timeoutSeconds = 22;
+  bool shortened = 23; // 主查询只保留了原题的一部分。
+}
+message StartKnowledgeTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 8192}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+  string query = 5 [(buf.validate.field).string.max_bytes = 65536]; // 仅业务问题需原样重交。
+}
+message KnowledgeTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  string compareRunID = 4 [(buf.validate.field).string.max_bytes = 15]; // 同一本人已完成运行。
+}
+message KnowledgeTrialRank {
+  uint32 queryIndex = 1;
+  uint32 rank = 2;
+}
+message KnowledgeTrialHit {
+  string alias = 1; // 只在本次运行中有效。
+  uint32 rank = 2;
+  repeated KnowledgeTrialRank lanes = 3;
+  bool excerptTruncated = 4;
+}
+message KnowledgeTrialIntent {
+  string label = 1;
+  uint32 rank = 2; // 0 表示目标未进入本次返回集合。
+  bool covered = 3; // 已标注事实在返回摘录中。
+}
+message KnowledgeTrialCut {
+  string reason = 1;
+  uint32 queryIndex = 2;
+}
+message KnowledgeTrialResult {
+  string runID = 1;
+  string strategy = 2;
+  string dataset = 3;
+  string sample = 4; // 合成题标签，业务问题不回显。
+  uint32 topK = 5;
+  uint32 queryCount = 6;
+  bool shortened = 7;
+  repeated KnowledgeTrialHit hits = 8;
+  repeated KnowledgeTrialCut cuts = 9;
+  string assessment = 10; // labelled / absent / unjudged
+  repeated KnowledgeTrialIntent intents = 11;
+  uint32 signatures = 12;
+  uint32 downloads = 13;
+  uint32 readBytes = 14;
+  uint32 nodes = 15;
+  int64 elapsedMillis = 16;
+}
+message KnowledgeTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  bool canCancel = 4;
+  string reason = 5;
+  string dispatch = 6;
+  string result = 7;
+  KnowledgeTrialResult report = 8; // 当前核权通过的完整结果。
+  KnowledgeTrialResult compared = 9; // 仅当双方可比。
+  string incompatible = 10; // scope / question / limits / strategy / incomplete
+}
+
+// 仅登记过的合成题。target 唯一对应批准的挂载和调试部署，空请求发现当前允许的组合。
+message GroundedTrialSpec {
+  string target = 1 [(buf.validate.field).string.max_bytes = 32];
+  string sample = 2 [(buf.validate.field).string.max_bytes = 32];
+  string strategy = 3 [(buf.validate.field).string.max_bytes = 12];
+}
+message GroundedTrialPlan {
+  KnowledgeTrialPlan search = 1; // 确认凭据覆盖整轮，不能用于仅检索。
+  string source = 2;
+  string deploymentVersionID = 3;
+  string provider = 4;
+  string region = 5;
+  string recipient = 6;
+  string chargeMode = 7;
+  int64 maxMicros = 8;
+  int32 maxOutputTokens = 9;
+  int32 maxInputBytes = 10;
+  int32 timeoutSeconds = 11;
+  string instruction = 12;
+  string template = 13;
+}
+message StartGroundedTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 8192}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string confirmationDigest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  bool confirmed = 4;
+}
+message GroundedTrialKey {
+  string runID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string confirmationDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  string compareRunID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message GroundedTrialClaim {
+  string text = 1;
+  repeated string refs = 2;
+}
+message GroundedTrialPart {
+  uint32 rank = 1; // 检索顺位。
+  string alias = 2; // 仅本轮选中项获得 S1 至 S5。
+  string dropped = 3;
+  bool authorized = 4;
+  bool packed = 5;
+  bool accepted = 6; // 模型服务受理，不表示厂商收件。
+  repeated uint32 claims = 7; // 声称引用本材料的陈述序号，起始为 1。
+}
+message GroundedTrialReport {
+  KnowledgeTrialResult search = 1;
+  repeated GroundedTrialPart parts = 2;
+  repeated bool packedCoverage = 3; // 与已标注意图一一对应，仅实际组包后提供。
+  string deploymentVersionID = 4;
+  string egress = 5;
+  string validation = 6; // complete / partial / abstained / format / citation，空为未评。
+  uint32 claimCount = 7;
+  uint32 missingCount = 8;
+  uint32 citations = 9;
+  uint32 located = 10;
+  uint32 invalid = 11;
+  int64 elapsedMillis = 12;
+  optional int64 inputTokens = 13;
+  optional int64 outputTokens = 14;
+  optional int64 firstTokenMillis = 15;
+  string source = 16;
+  string chargeMode = 17;
+  optional int64 chargedMicros = 18;
+  string settlement = 19;
+  string provider = 20;
+  string region = 21;
+}
+message GroundedTrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string result = 4;
+  string reason = 5;
+  bool canCancel = 6;
+  string delivery = 7;
+  string searchDispatch = 8;
+  string modelDispatch = 9;
+  string settlement = 10;
+  GroundedTrialReport report = 11;
+  // 仅首次启动成功且交付复权通过时返回，查单和重放均为空。
+  repeated GroundedTrialClaim claims = 12;
+  repeated string missing = 13;
+  GroundedTrialReport compared = 14;
+  string comparison = 15; // retrieval / same_input / end_to_end / scope / question / limits
+  int64 maxMicros = 16;
+  string source = 17;
+  string chargeMode = 18;
+  optional int64 chargedMicros = 19;
+}
+
+message StartTrialRequest {
+  string plan = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 4096}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+}
+message TrialKey {
+  string runID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  int64 viewRev = 2 [(buf.validate.field).int64.gte = 0];
+}
+message TrialStep {
+  string kind = 1;
+  string state = 2;
+  string result = 3;
+  string reason = 4;
+  string summary = 5;
+  repeated string evidence = 6;
+}
+message TrialRun {
+  string runID = 1;
+  int64 viewRev = 2;
+  string state = 3;
+  string sample = 4;
+  string variant = 5;
+  string input = 6;
+  string output = 7;
+  string reason = 8;
+  repeated TrialStep steps = 9;
+  string versionID = 10;
+  int64 expiresAt = 11;
+  bool canApply = 12;
+  bool canNominate = 13;
+  bool canCancel = 14;
+  string candidate = 15;
+  int64 durationMs = 16;
+  bool nominated = 17;
+  string mode = 18;
+  int32 externalCalls = 19;
+  int64 maxMicros = 20;
+  string agentID = 21;
+}
+message ComparisonRequest {
+  string leftID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string rightID = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+}
+message TrialComparison {
+  TrialRun left = 1;
+  TrialRun right = 2;
+  bool comparable = 3;
+  repeated string differences = 4;
+  repeated string missing = 5;
+}
+message SamplePreview {
+  string sample = 1;
+  string input = 2;
+  repeated string facts = 3;
+  repeated string allowed = 4;
+  repeated string forbidden = 5;
+  int32 maxCalls = 6;
+  string visibility = 7;
+  repeated string tags = 8;
+}
+message AppliedCandidate {
+  string agentID = 1;
+  string versionID = 2;
+}
+
+// publicationID 必填。后两个参数必须且只能选一个。客户端发送前固定 clientMessageID，
+// 即使连 Task ID 都没收到也能查原操作。历史记录按 ListMyMessages 已授权返回的 id。
+// 不接受任意运行号、项目号、其他人的消息号、受限令牌或伪造身份。
+message GetMyRunRequest {
+  string publicationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string clientMessageID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string messageID = 3 [(buf.validate.field).string = {max_bytes: 191}];
+}
+
+// 恢复正文只用已有本人消息读取契约。正式回答、引用与诊断的授权分开核验。
+// 没有消息时不返回定位信息。状态未知不推断为失败，不自动重发，不以费用证明正文可恢复。
+message MyRunProgress {
+  string state = 1;
+  string result = 2;
+  string delivery = 3;
+  string reason = 4;
+  string nextAction = 5; // refresh、history、new_request、none。新请求必须由本人明确发起。
+  string conversationID = 6;
+  string messageID = 7;
+  int64 viewRev = 8; // 同一可见投影的单调修订，非内部计数。
+  bool canCancel = 9; // 仅本人且原 A2A 任务允许取消。无 taskID 时不发取消。
+}
+
+// 正式和调试分开。mode 缺省仅正式。时间范围按 Unix 秒 [fromAt, untilAt)，无原文搜索。
+// after 是服务端验证的短期不透明游标，绑定消费范围、身份、过滤、排序、高水位与授权修订。
+// 先过滤可见记录再分页。无精确总数。limit 0 使用默认 20，大于 50 拒绝，禁止悄悄截断。
+// 无结果时正常返回空列表。下一页仅按 next 继续。空 next 为末页。跨条件重用或过期按失效处理。
+message ListRunsRequest {
+  string after = 1 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 limit = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+  string mode = 3 [(buf.validate.field).string = {max_bytes: 12}];
+  string targetID = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string scene = 5 [(buf.validate.field).string = {max_bytes: 32}];
+  string reason = 6 [(buf.validate.field).string = {max_bytes: 48}];
+  string runID = 7 [(buf.validate.field).string = {max_bytes: 15}];
+  int64 fromAt = 8 [(buf.validate.field).int64 = {gte: 0}];
+  int64 untilAt = 9 [(buf.validate.field).int64 = {gte: 0}];
+}
+message ListRunsReply {
+  repeated RunSummary data = 1;
+  string next = 2;
+  bool canPrepareReadonlyTrial = 3;
+  bool canPrepareKnowledgeTrial = 4;
+  bool canPrepareGroundedTrial = 5;
+  bool canPrepareAgentTrial = 6;
+}
+
+message GetRunRequest {
+  string runID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+
+// 字段白名单。各状态为受控分类，空/未识别值按未知展示。不能返回标题、账号、项目号、命令号、
+// 追踪地址、摘要哈希、原文、模型参数、授权资料或精确计费。版本及来源字段仅在当次确有可见权限时返回。
+// 费用范围仅为概况，pending/known/not_applicable/restricted/unknown 分开；明细复用受权模型管理。
+// 不直接映射 Ent。按钮权限提示仅用于界面，所有后续方法均需独立验权。
+message RunSummary {
+  string runID = 1;
+  string mode = 2;
+  string scene = 3;
+  string action = 4;
+  string targetID = 5;
+  string versionID = 6;
+  int64 startedAt = 7;
+  int64 endedAt = 8;
+  string state = 9;
+  string result = 10;
+  string delivery = 11;
+  string reason = 12;
+  string nextAction = 13;
+  string costState = 14;
+  string outcome = 15; // 业务来源当前可核验的状态，撤权或离线不计为未采纳。
+  string outcomeReason = 16;
+  string coverage = 17; // complete / partial / unknown，不显示隐藏项数量。
+  int64 viewRev = 18;
+  bool canReadSteps = 19;
+  bool canPrepareTrial = 20;
+  bool simulation = 21;
+  bool canReadTrial = 22; // 仅单次详情重新核验材料与来源后给出。
+  bool readonlyTrial = 23;
+  bool knowledgeTrial = 24;
+  bool groundedTrial = 25;
+  bool agentTrial = 26;
+}
+
+message ListStepsRequest {
+  string runID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string after = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 limit = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message ListStepsReply {
+  repeated RunStep data = 1;
+  string next = 2;
+  int64 viewRev = 3;
+  bool canReadInherited = 4; // 只提示是否可发起复核，不提前透露是否使用了资料。
+}
+
+// 可见步骤按服务端顺序分页。只关联同一可见范围内的父步骤，禁止暴露原序号、他人调用号或 raw facts。
+// 同一种步骤可以出现多次，逐项计量，不以最后一次掩盖前次失败和待核对状态。
+message RunStep {
+  string stepID = 1;
+  string parentID = 2;
+  string kind = 3;
+  string state = 4;
+  string dispatch = 5;
+  string result = 6;
+  string reason = 7;
+  int64 startedAt = 8;
+  int64 durationMs = 9;
+  string source = 10;
+  string deploymentVersionID = 11;
+  string metering = 12;
+  string settlement = 13;
+  string costState = 14;
+  bool canReadEvidence = 15;
+}
+
+message GetEvidenceRequest {
+  string runID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string stepID = 2 [(buf.validate.field).string = {max_bytes: 15}]; // 空值只查本轮实际带入的历史依据。
+  string after = 3 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message GetEvidenceReply {
+  repeated RunEvidenceItem data = 1;
+  string next = 2;
+  int64 viewRev = 3;
+  repeated string strategies = 4; // 仅提供检索策略，不带查询片段或字节位置。
+  repeated string cuts = 5; // 去重后的裁剪原因。
+}
+
+// 只展示来源即时复核后的类型、阶段和受控原因。不得返回 refID、原始 rank、proof、查询、摘要或原文。
+// 不能证明来源授权时关闭详情，不推断不存在或全部引用。如果需要跨步骤关联，仅发本次可见投影内的别名。
+message RunEvidenceItem {
+  string kind = 1;
+  string relation = 2;
+  string lane = 3;
+  string reason = 4;
+  string revision = 5;
+  string alias = 6;
+}
+
+// 仅 shared-project 的内部批量核账。仅限本单位员工进展及本单位员工、成员问答，分别按同一渠道与用途核对。
+// origin 与 target 均从来源原单构造。target 必须固定版本并包含目标摘要，不重新解析当前发布指针。
+message ProjectChargeRef {
+  LookupRunByCommandRequest origin = 1 [(buf.validate.field).required = true];
+  BoundAgentKey target = 2 [(buf.validate.field).required = true];
+  // 原单已保存的回执仅用来做一致性校验，不能单独作为查询条件。
+  string aiRunID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string callID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string source = 5 [(buf.validate.field).string = {in:["PLATFORM","TENANT"]}];
+  // 来源受理时材料摘要前 48 位，与原 BoundTurn 完全一致。
+  string authorizationRevision = 6 [(buf.validate.field).string.pattern = "^[a-f0-9]{48}$"];
+}
+message ProjectChargesRequest {
+  repeated ProjectChargeRef data = 1 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+message ProjectChargesReply {
+  repeated ProjectCharge data = 1;
+}
+message ProjectCharge {
+  string commandID = 1;
+  string aiRunID = 2;
+  // 缺少可信关联时只回 commandID。其余须按执行顺序返回全部模型步骤，与运行计数完全相符。
+  int32 calls = 3;
+  repeated ProjectChargeStep steps = 4;
+}
+message ProjectChargeStep {
+  string step = 1;
+  string callID = 2;
+  string source = 3;
+  // COMMITTED、PENDING、RELEASED、REJECTED、PLATFORM_COVERED、ZERO、EXTERNAL、UNKNOWN。
+  // 无法核实的模型步骤只回 step、callID、source 与 UNKNOWN。ZERO 限获准零价，EXTERNAL 限租户自配。
+  string state = 4;
+  // COMMITTED 才可填实扣。未取得有效冲正时省略 reversedMicros，不可按零计算净额。
+  optional int64 chargedMicros = 5;
+  optional int64 reversedMicros = 6;
+  // 仅 PENDING 且已核实上限时填入。缺少任一上限时汇总不提供总上界。
+  optional int64 pendingMicros = 7;
+  // 未决为 1 至 3，终态为 4，每笔有效冲正累加 1。实扣已证但冲正缺证时修订为 0 并省略冲正额。
+  int64 revision = 8;
+  int64 observedAt = 9;
 }

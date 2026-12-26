@@ -5,10 +5,68 @@ option java_multiple_files = true;
 option java_package = "api.base.subscription";
 
 import "base/subscription/v1/plus_message.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 
 service BaseSubscriptionPortalPlus {
-  // 校验租户当前有效订阅与配额余量。
-  rpc CheckQuota(CheckQuotaRequest) returns (CheckQuotaReply);
-  // 按幂等业务键扣减或回滚租户配额用量。
-  rpc ConsumeQuota(ConsumeQuotaRequest) returns (ConsumeQuotaReply);
+  // 仅限静态存储服务读取单项平台额度，禁止对外注册。
+  rpc StorageCapacity(StorageCapacityRequest) returns (StorageCapacityReply);
+  // 员工只查本单位的资源包，不接受客户端指定的单位编号。
+  rpc ListResourcePacks(ListMyResourcePacksRequest) returns (ResourcePacksReply) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/term/resourcePacks", body: "*"};
+  }
+  // 员工查询本单位服务状态，套餐到期后仍可访问。
+  rpc CurrentTerm(CurrentTermRequest) returns (TermStatus) {
+    option (google.api.http) = {get: "/api/base/subscription/portal/term/current"};
+  }
+  // 仅内网供已核验资源单位的服务调用。
+  rpc IssueTenantValidity(IssueTenantValidityRequest) returns (IssueTenantValidityReply);
+  // 仅限目录工作负载列出本店可售套餐。
+  rpc ListSellablePlans(ListSellablePlansRequest) returns (SellablePlansReply);
+  // 仅限目录工作负载复核本店指定的一批修订。
+  rpc ResolveSellablePlans(ResolveSellablePlansRequest) returns (SellablePlansReply);
+  // 仅限交易工作负载预览受益单位时段。
+  rpc PreviewFulfillment(PreviewFulfillmentRequest) returns (FulfillmentPreview);
+  // 仅限交易工作负载按原订单行预留，不开通。
+  rpc ReserveFulfillment(ReserveFulfillmentRequest) returns (PurchaseReceipt);
+  // 仅限交易工作负载在出码前重新核准原预留。
+  rpc CheckReservationForPayment(ReservationRef) returns (PurchaseReceipt);
+  // 仅限交易工作负载按原范围查预留，不能代替支付准入。
+  rpc GetReservation(ReservationRef) returns (PurchaseReceipt);
+  // 仅限交易工作负载释放已确认无实收的原单。
+  rpc ReleaseReservation(ReservationRef) returns (PurchaseReceipt);
+  // 仅限履约工作负载兑现原预留。
+  rpc Fulfill(ReservationRef) returns (PurchaseReceipt);
+  // 仅限履约工作负载查询交付及当前权益处置。
+  rpc GetFulfillment(ReservationRef) returns (PurchaseReceipt);
+  // 仅限履约工作负载按原售后号冻结。
+  rpc PrepareRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 仅限履约工作负载核对冻结回执后撤销。
+  rpc CommitRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 仅限履约工作负载取消退订或核对冻结回执后解冻。
+  rpc ReleaseRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 仅限履约工作负载查询指定售后号的处置。
+  rpc GetRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 员工按受信会话查询本单位当前有效的模型点数。
+  rpc MyCreditBalance(google.protobuf.Empty) returns (CreditBalance) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/credits/balance", body: "*"};
+  }
+  // 查询本单位的点数预算和当前窗口。
+  rpc ListBudgets(ListBudgetsRequest) returns (ListBudgetsReply) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/budget/list", body: "*"};
+  }
+  // 按修订设置本单位的点数预算。
+  rpc SetBudget(SetBudgetRequest) returns (BudgetRule) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/budget/set", body: "*"};
+  }
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
+  rpc ReserveCredits(ReserveCreditsRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
+  rpc GetCreditReservation(GetCreditReservationRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
+  rpc CheckCreditCharges(CreditChargesRequest) returns (CreditChargesReply);
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
+  rpc CommitCredits(CommitCreditsRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。
+  rpc ReleaseCredits(ReleaseCreditsRequest) returns (CreditReservation);
 }

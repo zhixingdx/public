@@ -19,13 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseArtifactPortalPlus_CreateTask_FullMethodName      = "/api.base.artifact.BaseArtifactPortalPlus/CreateTask"
-	BaseArtifactPortalPlus_GetTask_FullMethodName         = "/api.base.artifact.BaseArtifactPortalPlus/GetTask"
-	BaseArtifactPortalPlus_BatchGetTasks_FullMethodName   = "/api.base.artifact.BaseArtifactPortalPlus/BatchGetTasks"
-	BaseArtifactPortalPlus_CancelTask_FullMethodName      = "/api.base.artifact.BaseArtifactPortalPlus/CancelTask"
-	BaseArtifactPortalPlus_RetryTask_FullMethodName       = "/api.base.artifact.BaseArtifactPortalPlus/RetryTask"
-	BaseArtifactPortalPlus_GetAccessURL_FullMethodName    = "/api.base.artifact.BaseArtifactPortalPlus/GetAccessURL"
-	BaseArtifactPortalPlus_CreateUploadURL_FullMethodName = "/api.base.artifact.BaseArtifactPortalPlus/CreateUploadURL"
+	BaseArtifactPortalPlus_CreateTask_FullMethodName             = "/api.base.artifact.BaseArtifactPortalPlus/CreateTask"
+	BaseArtifactPortalPlus_CreateVideoComposition_FullMethodName = "/api.base.artifact.BaseArtifactPortalPlus/CreateVideoComposition"
+	BaseArtifactPortalPlus_GetTask_FullMethodName                = "/api.base.artifact.BaseArtifactPortalPlus/GetTask"
+	BaseArtifactPortalPlus_BatchGetTasks_FullMethodName          = "/api.base.artifact.BaseArtifactPortalPlus/BatchGetTasks"
+	BaseArtifactPortalPlus_CancelTask_FullMethodName             = "/api.base.artifact.BaseArtifactPortalPlus/CancelTask"
+	BaseArtifactPortalPlus_RetryTask_FullMethodName              = "/api.base.artifact.BaseArtifactPortalPlus/RetryTask"
+	BaseArtifactPortalPlus_GetAccessURL_FullMethodName           = "/api.base.artifact.BaseArtifactPortalPlus/GetAccessURL"
+	BaseArtifactPortalPlus_CreateUploadURL_FullMethodName        = "/api.base.artifact.BaseArtifactPortalPlus/CreateUploadURL"
 )
 
 // BaseArtifactPortalPlusClient is the client API for BaseArtifactPortalPlus service.
@@ -36,6 +37,8 @@ const (
 type BaseArtifactPortalPlusClient interface {
 	// 创建租户业务产物处理任务。
 	CreateTask(ctx context.Context, in *CreateArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
+	// 仅供获准的内网服务按可信租户和服务身份提交多片段视频合成任务。
+	CreateVideoComposition(ctx context.Context, in *CreateVideoCompositionRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
 	// 查询单个产物处理任务详情与运行状态。
 	GetTask(ctx context.Context, in *ArtifactTaskIDRequest, opts ...grpc.CallOption) (*ArtifactTaskRuntimeReply, error)
 	// 批量查询产物处理任务状态。
@@ -62,6 +65,16 @@ func (c *baseArtifactPortalPlusClient) CreateTask(ctx context.Context, in *Creat
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ArtifactTaskDetailReply)
 	err := c.cc.Invoke(ctx, BaseArtifactPortalPlus_CreateTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseArtifactPortalPlusClient) CreateVideoComposition(ctx context.Context, in *CreateVideoCompositionRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactTaskDetailReply)
+	err := c.cc.Invoke(ctx, BaseArtifactPortalPlus_CreateVideoComposition_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -136,6 +149,8 @@ func (c *baseArtifactPortalPlusClient) CreateUploadURL(ctx context.Context, in *
 type BaseArtifactPortalPlusServer interface {
 	// 创建租户业务产物处理任务。
 	CreateTask(context.Context, *CreateArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// 仅供获准的内网服务按可信租户和服务身份提交多片段视频合成任务。
+	CreateVideoComposition(context.Context, *CreateVideoCompositionRequest) (*ArtifactTaskDetailReply, error)
 	// 查询单个产物处理任务详情与运行状态。
 	GetTask(context.Context, *ArtifactTaskIDRequest) (*ArtifactTaskRuntimeReply, error)
 	// 批量查询产物处理任务状态。
@@ -160,6 +175,9 @@ type UnimplementedBaseArtifactPortalPlusServer struct{}
 
 func (UnimplementedBaseArtifactPortalPlusServer) CreateTask(context.Context, *CreateArtifactTaskRequest) (*ArtifactTaskDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateTask not implemented")
+}
+func (UnimplementedBaseArtifactPortalPlusServer) CreateVideoComposition(context.Context, *CreateVideoCompositionRequest) (*ArtifactTaskDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateVideoComposition not implemented")
 }
 func (UnimplementedBaseArtifactPortalPlusServer) GetTask(context.Context, *ArtifactTaskIDRequest) (*ArtifactTaskRuntimeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTask not implemented")
@@ -215,6 +233,24 @@ func _BaseArtifactPortalPlus_CreateTask_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseArtifactPortalPlusServer).CreateTask(ctx, req.(*CreateArtifactTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseArtifactPortalPlus_CreateVideoComposition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateVideoCompositionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseArtifactPortalPlusServer).CreateVideoComposition(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseArtifactPortalPlus_CreateVideoComposition_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseArtifactPortalPlusServer).CreateVideoComposition(ctx, req.(*CreateVideoCompositionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -337,6 +373,10 @@ var BaseArtifactPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateTask",
 			Handler:    _BaseArtifactPortalPlus_CreateTask_Handler,
+		},
+		{
+			MethodName: "CreateVideoComposition",
+			Handler:    _BaseArtifactPortalPlus_CreateVideoComposition_Handler,
 		},
 		{
 			MethodName: "GetTask",

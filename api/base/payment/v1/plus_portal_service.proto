@@ -1,0 +1,158 @@
+syntax = "proto3";
+
+package api.base.payment;
+
+import "google/api/annotations.proto";
+import "base/payment/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/payment/v1;payment";
+option java_multiple_files = true;
+option java_package = "api.base.payment";
+
+service BasePaymentPortalPlus {
+  // 本人确认一次店铺财务命令，不执行资金操作。
+  rpc ConfirmShopFinance(ShopFinanceConfirmationRequest) returns (ShopFinanceConfirmation) {
+    option (google.api.http) = {post: "/api/base/payment/portal/finance/confirmation/confirm" body: "*"};
+  }
+  // 仅查本人命令的确认或消费状态，不返回单据详情。
+  rpc GetShopFinanceConfirmation(ShopFinanceConfirmationKey) returns (ShopFinanceConfirmation) {
+    option (google.api.http) = {post: "/api/base/payment/portal/finance/confirmation/get" body: "*"};
+  }
+  // 查看本单位实际商户的单人退款上限
+  rpc GetRefundLimit(RefundLimitKey) returns (RefundLimitView) {
+    option (google.api.http) = {post: "/api/base/payment/portal/refund/limit/detail" body: "*"};
+  }
+  // 调低、停用或恢复本单位实际商户的单人退款上限
+  rpc SetRefundLimit(RefundLimitInput) returns (RefundLimitView) {
+    option (google.api.http) = {post: "/api/base/payment/portal/refund/limit/set" body: "*"};
+  }
+
+  // 为本单位签发支付宝商家授权邀请
+  rpc StartAlipayAuthorization(PartnerListRequest) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/alipay/start" body: "*"};
+  }
+  // 核验本单位支付宝授权状态
+  rpc RefreshAlipayAuthorization(PartnerApplicationKey) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/alipay/refresh" body: "*"};
+  }
+  // 查看本单位商户总账授权
+  rpc GetMerchantGrant(MerchantGrantKey) returns (MerchantGrantInput) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/grant/detail" body: "*"};
+  }
+  // 授予或撤销本单位商户总账动作
+  rpc SetMerchantGrant(MerchantGrantInput) returns (MerchantGrantInput) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/grant/set" body: "*"};
+  }
+  // 查看本单位商户签约及解约进度
+  rpc ListMyPartners(PartnerListRequest) returns (PartnerMerchants) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/list" body: "*"};
+  }
+  // 转传企业进件材料
+  rpc UploadPartnerImage(PartnerImage) returns (PartnerImageRef) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/upload" body: "*"};
+  }
+  // 提交或补充企业进件申请
+  rpc SubmitPartnerApplication(EnterpriseApplication) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/submit" body: "*"};
+  }
+  // 获取微信审核结果和超管签约链接
+  rpc RefreshPartnerApplication(PartnerApplicationKey) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/refresh" body: "*"};
+  }
+  // 申请解约并停止全部绑定店铺的新收款
+  rpc RequestPartnerExit(PartnerExit) returns (PartnerMerchant) {
+    option (google.api.http) = {post: "/api/base/payment/portal/partner/exit" body: "*"};
+  }
+
+  // 查询本人订单列表
+  rpc ListMyOrders(Page) returns (OrderPage) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/orders/mine"
+      body: "*"
+    };
+  }
+  // 读取本人订单详情
+  rpc ReadMyOrder(Key) returns (OrderView) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/orders/detail"
+      body: "*"
+    };
+  }
+  // 为本人已付订单申请退款
+  rpc RequestMyRefund(RefundApplication) returns (RefundView) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/refunds/request"
+      body: "*"
+    };
+  }
+  // 查询本人退款列表
+  rpc ListMyRefunds(Page) returns (RefundPage) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/refunds/mine"
+      body: "*"
+    };
+  }
+  // 财务查询本租户收款订单
+  rpc FinanceOrders(Page) returns (OrderPage) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/finance/orders"
+      body: "*"
+    };
+  }
+  // 财务查询本租户退款记录
+  rpc FinanceRefunds(Page) returns (RefundPage) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/finance/refunds"
+      body: "*"
+    };
+  }
+  // 财务审批本租户退款申请
+  rpc ReviewRefund(RefundReview) returns (RefundView) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/finance/refunds/review"
+      body: "*"
+    };
+  }
+  // 财务向渠道核对处理中退款
+  rpc ReconcileRefund(Key) returns (RefundView) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/finance/refunds/reconcile"
+      body: "*"
+    };
+  }
+  // 财务按币种统计收支
+  rpc OrderStats(StatsWindow) returns (StatsReply) {
+    option (google.api.http) = {
+      post: "/api/base/payment/portal/finance/stats"
+      body: "*"
+    };
+  }
+  // 按独立的商户总账权限查看差异
+  rpc ListMerchantDifferences(ListTradeDifferencesRequest) returns (TradeDifferencesPage) {
+    option (google.api.http) = {post: "/api/base/payment/portal/trade/differences/list" body: "*"};
+  }
+  // 登记差异证据或由另一人复核
+  rpc ReviewMerchantDifference(ReviewTradeDifferenceRequest) returns (TradeDifferenceView) {
+    option (google.api.http) = {post: "/api/base/payment/portal/trade/differences/review" body: "*"};
+  }
+  // 商户账单原件限时私有上传
+  rpc PrepareChannelBillUpload(ChannelBillUploadRequest) returns (PayoutUpload) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/bill/upload" body: "*"};
+  }
+  // 归档私有原件并整批预检
+  rpc PrecheckChannelBill(PrecheckChannelBillRequest) returns (ChannelBillView) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/bill/precheck" body: "*"};
+  }
+  // 核对预检摘要，追加渠道账单证据
+  rpc ConfirmChannelBill(ConfirmChannelBillRequest) returns (ChannelBillView) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/bill/confirm" body: "*"};
+  }
+  // 查看本商户账单历史
+  rpc ListChannelBills(ListChannelBillsRequest) returns (ChannelBillsPage) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/bill/list" body: "*"};
+  }
+  // 分页查看本商户账单预检与更正依据
+  rpc GetChannelBill(GetChannelBillRequest) returns (ChannelBillDetail) {
+    option (google.api.http) = {post: "/api/base/payment/portal/merchant/bill/get" body: "*"};
+  }
+}

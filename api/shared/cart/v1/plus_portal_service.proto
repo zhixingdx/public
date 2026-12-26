@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package api.shared.cart;
+
+option go_package = "github.com/zhixingdx/public/api/shared/cart/v1;cart";
+option java_multiple_files = true;
+option java_package = "api.shared.cart";
+
+import "google/api/annotations.proto";
+import "shared/cart/v1/plus_message.proto";
+
+service SharedCartPortalPlus {
+  // [免权限] 本站成员查询本人在本店的购物车
+  rpc GetMyCart(GetMemberCartRequest) returns (MyCart) {
+    option (google.api.http) = {post: "/api/shared/cart/portal/plus/myCart/get" body: "*"};
+  }
+  // [免权限] 本站成员修改本人在本店的购物车
+  rpc ChangeMyCart(ChangeMemberCartRequest) returns (CartReceipt) {
+    option (google.api.http) = {post: "/api/shared/cart/portal/plus/myCart/change" body: "*"};
+  }
+}

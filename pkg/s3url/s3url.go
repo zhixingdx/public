@@ -5,8 +5,10 @@ package s3url
 import (
 	"encoding/json"
 	"net/url"
+	"path"
 	"regexp"
 	"strings"
+	"time"
 )
 
 // s3AuthParams 入库时需从 URL 查询串剥离的鉴权相关参数
@@ -131,6 +133,43 @@ func trimURLClosingParenthesis(raw string) string {
 	return raw
 }
 
+var managedService = regexp.MustCompile(`^(?:base|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$`)
+var managedScope = regexp.MustCompile(`/(staff/[^/]+|member/[a-f0-9]{2}/[^/]+|module/[^/]+/[0-9]{6}(?:[0-9]{2})?)/((?:base|shared)-[^/]+)/`)
+var managedID = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9_.@-]{0,127}$`)
+
+// matchManaged 只选择本服务生成的正式路径。动态域名、实际桶、租户和根目录仍由 Static 复核。
+func matchManaged(u *url.URL, service string) bool {
+	if !managedService.MatchString(service) || u.Scheme != "http" && u.Scheme != "https" ||
+		u.User != nil || u.Fragment != "" || u.RawPath != "" || u.Path != path.Clean(u.Path) ||
+		strings.ContainsAny(u.Path, "\\%?#\x00\r\n") || strings.Contains(u.Path, "/_upload/") {
+		return false
+	}
+	// 以首个分区为准，不能用业务子目录中另一个形似归属的后缀替换外层服务。
+	m := managedScope.FindStringSubmatch(u.Path)
+	if m == nil || m[2] != service || strings.HasPrefix(u.Path, m[0]) {
+		return false
+	}
+	owner := strings.Split(m[1], "/")
+	switch owner[0] {
+	case "staff":
+		return (service == "base-iam" || service == "shared-resource") && managedID.MatchString(owner[1])
+	case "member":
+		return (service == "shared-member" || service == "shared-resource") && managedID.MatchString(owner[2])
+	case "module":
+		_, module, _ := strings.Cut(service, "-")
+		if owner[1] != module {
+			return false
+		}
+		layout := "200601"
+		if len(owner[2]) == 8 {
+			layout = "20060102"
+		}
+		_, err := time.Parse(layout, owner[2])
+		return err == nil
+	}
+	return false
+}
+
 // MatchPrefix 检查 URL 是否匹配指定的域名/路径前缀列表
 // prefixes 为空时不匹配任何 URL（表示未配置预签名范围，不参与处理）
 func MatchPrefix(rawURL string, prefixes []string) bool {
@@ -147,6 +186,12 @@ func MatchPrefix(rawURL string, prefixes []string) bool {
 		targetPath = "/"
 	}
 	for _, prefix := range prefixes {
+		if service, managed := strings.CutPrefix(strings.TrimSpace(prefix), "static://managed/"); managed {
+			if matchManaged(parsed, service) {
+				return true
+			}
+			continue
+		}
 		host, path, ok := parsePrefix(prefix)
 		if !ok {
 			continue
@@ -176,7 +221,7 @@ func parsePrefix(prefix string) (host string, path string, ok bool) {
 		prefix = "https://" + prefix
 	}
 	parsed, err := url.Parse(prefix)
-	if err != nil || parsed.Hostname() == "" {
+	if err != nil || parsed.Hostname() == "" || parsed.Scheme == "static" {
 		return "", "", false
 	}
 	host = strings.ToLower(parsed.Hostname())

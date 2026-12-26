@@ -126,7 +126,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseIamPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加部门
 	AddDepartment(ctx context.Context, in *AddDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalDetailReply, error)
@@ -1292,7 +1292,7 @@ func (c *baseIamPortalClient) ListStaffWithoutMask(ctx context.Context, in *List
 // All implementations must embed UnimplementedBaseIamPortalServer
 // for forward compatibility.
 type BaseIamPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加部门
 	AddDepartment(context.Context, *AddDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)

@@ -602,9 +602,12 @@ func (x *FileTagRequest) GetTagIDs() []string {
 }
 
 type StartUploadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	FolderID      string                 `protobuf:"bytes,2,opt,name=folderID,proto3" json:"folderID,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Name     string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	FolderID string                 `protobuf:"bytes,2,opt,name=folderID,proto3" json:"folderID,omitempty"`
+	Type     string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,4,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -651,6 +654,20 @@ func (x *StartUploadRequest) GetFolderID() string {
 		return x.FolderID
 	}
 	return ""
+}
+
+func (x *StartUploadRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *StartUploadRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
 }
 
 type UploadPermit struct {
@@ -1142,18 +1159,22 @@ func (x *SubmitFileRequest) GetCommandID() string {
 }
 
 type SubmissionItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	FileID        string                 `protobuf:"bytes,2,opt,name=fileID,proto3" json:"fileID,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	CategoryID    string                 `protobuf:"bytes,4,opt,name=categoryID,proto3" json:"categoryID,omitempty"`
-	Audience      string                 `protobuf:"bytes,5,opt,name=audience,proto3" json:"audience,omitempty"`
-	State         string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
-	InstanceID    string                 `protobuf:"bytes,7,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
-	Size          int64                  `protobuf:"varint,8,opt,name=size,proto3" json:"size,omitempty"`
-	MimeType      string                 `protobuf:"bytes,9,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	FileID            string                 `protobuf:"bytes,2,opt,name=fileID,proto3" json:"fileID,omitempty"`
+	Name              string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	CategoryID        string                 `protobuf:"bytes,4,opt,name=categoryID,proto3" json:"categoryID,omitempty"`
+	Audience          string                 `protobuf:"bytes,5,opt,name=audience,proto3" json:"audience,omitempty"`
+	State             string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	InstanceID        string                 `protobuf:"bytes,7,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	Size              int64                  `protobuf:"varint,8,opt,name=size,proto3" json:"size,omitempty"`
+	MimeType          string                 `protobuf:"bytes,9,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
+	ApprovalState     string                 `protobuf:"bytes,10,opt,name=approvalState,proto3" json:"approvalState,omitempty"`
+	ExecutionState    string                 `protobuf:"bytes,11,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ExecutionRevision int64                  `protobuf:"varint,12,opt,name=executionRevision,proto3" json:"executionRevision,omitempty"`
+	DecisionID        string                 `protobuf:"bytes,13,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SubmissionItem) Reset() {
@@ -1245,6 +1266,34 @@ func (x *SubmissionItem) GetSize() int64 {
 func (x *SubmissionItem) GetMimeType() string {
 	if x != nil {
 		return x.MimeType
+	}
+	return ""
+}
+
+func (x *SubmissionItem) GetApprovalState() string {
+	if x != nil {
+		return x.ApprovalState
+	}
+	return ""
+}
+
+func (x *SubmissionItem) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *SubmissionItem) GetExecutionRevision() int64 {
+	if x != nil {
+		return x.ExecutionRevision
+	}
+	return 0
+}
+
+func (x *SubmissionItem) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
 	}
 	return ""
 }
@@ -1605,11 +1654,13 @@ const file_shared_resource_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\xbf\x01R\x04name\"d\n" +
 	"\x0eFileTagRequest\x12&\n" +
 	"\x03ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\x03ids\x12*\n" +
-	"\x06tagIDs\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10 \x18\x01\"\x06r\x04\x10\x01\x18\x0fR\x06tagIDs\"Y\n" +
+	"\x06tagIDs\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10 \x18\x01\"\x06r\x04\x10\x01\x18\x0fR\x06tagIDs\"\x9f\x01\n" +
 	"\x12StartUploadRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xbf\x01R\x04name\x12#\n" +
-	"\bfolderID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bfolderID\"f\n" +
+	"\bfolderID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bfolderID\x12\x1d\n" +
+	"\x04type\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12%\n" +
+	"\tsizeBytes\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytes\"f\n" +
 	"\fUploadPermit\x12\x1a\n" +
 	"\bticketID\x18\x01 \x01(\tR\bticketID\x12\x1c\n" +
 	"\tuploadURL\x18\x02 \x01(\tR\tuploadURL\x12\x1c\n" +
@@ -1647,7 +1698,7 @@ const file_shared_resource_v1_plus_message_proto_rawDesc = "" +
 	"categoryID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"categoryID\x126\n" +
 	"\baudience\x18\x04 \x01(\tB\x1a\xbaH\x17r\x15R\x00R\x05staffR\x04userR\x04bothR\baudience\x12'\n" +
-	"\tcommandID\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\tcommandIDJ\x04\b\x06\x10\a\"\xee\x01\n" +
+	"\tcommandID\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\tcommandIDJ\x04\b\x06\x10\a\"\x8a\x03\n" +
 	"\x0eSubmissionItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06fileID\x18\x02 \x01(\tR\x06fileID\x12\x12\n" +
@@ -1661,7 +1712,14 @@ const file_shared_resource_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x18\a \x01(\tR\n" +
 	"instanceID\x12\x12\n" +
 	"\x04size\x18\b \x01(\x03R\x04size\x12\x1a\n" +
-	"\bmimeType\x18\t \x01(\tR\bmimeType\"e\n" +
+	"\bmimeType\x18\t \x01(\tR\bmimeType\x12$\n" +
+	"\rapprovalState\x18\n" +
+	" \x01(\tR\rapprovalState\x12&\n" +
+	"\x0eexecutionState\x18\v \x01(\tR\x0eexecutionState\x12,\n" +
+	"\x11executionRevision\x18\f \x01(\x03R\x11executionRevision\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\r \x01(\tR\n" +
+	"decisionID\"e\n" +
 	"\x0eSubmissionPage\x129\n" +
 	"\x05items\x18\x01 \x03(\v2#.api.shared.resource.SubmissionItemR\x05items\x12\x18\n" +
 	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xdf\x01\n" +

@@ -190,7 +190,7 @@ type BaseTenantManageHTTPServer interface {
 	EnableTenant(context.Context, *MultiTenantRequest) (*v1.BigNum, error)
 	// GetTenantCache 获取租户详情缓存
 	GetTenantCache(context.Context, *OneTenantRequest) (*TenantDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListCoopRelationApproval 获取协作关系审批节点列表
 	ListCoopRelationApproval(context.Context, *ListCoopRelationApprovalRequest) (*CoopRelationApprovalListReply, error)
@@ -2023,7 +2023,7 @@ type BaseTenantManageHTTPClient interface {
 	EnableTenant(ctx context.Context, req *MultiTenantRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// GetTenantCache 获取租户详情缓存
 	GetTenantCache(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *TenantDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListCoopRelationApproval 获取协作关系审批节点列表
 	ListCoopRelationApproval(ctx context.Context, req *ListCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalListReply, err error)
@@ -2878,7 +2878,7 @@ func (c *BaseTenantManageHTTPClientImpl) GetTenantCache(ctx context.Context, in 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseTenantManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/tenant/manage/health"

@@ -11,6 +11,10 @@ option java_multiple_files = true;
 option java_package = "api.base.workflow";
 
 service BaseWorkflowPortalPlus {
+  // 仅 shared-approval 通过内网服务身份和租户上下文绑定受限工作流。
+  rpc BindDefinition(BindDefinitionRequest) returns (BindDefinitionReply) {}
+  // 仅 shared-approval 通过内网服务身份和租户上下文投递已关闭步骤的最小事件。
+  rpc DeliverEvent(DeliverEventRequest) returns (DeliverEventReply) {}
   // 启动业务工作流实例。
   rpc StartInstance(StartInstanceRequest) returns (InstanceDetailReply) {}
   // 按编码解析当前生效的已发布工作流定义。

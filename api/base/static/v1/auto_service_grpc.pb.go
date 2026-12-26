@@ -141,7 +141,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseStaticManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复音频归档
 	RestoreAudio(ctx context.Context, in *RestoreAudioRequest, opts ...grpc.CallOption) (*AudioDetailReply, error)
@@ -1487,7 +1487,7 @@ func (c *baseStaticManageClient) AllVideoCategory(ctx context.Context, in *AllVi
 // All implementations must embed UnimplementedBaseStaticManageServer
 // for forward compatibility.
 type BaseStaticManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 恢复音频归档
 	RestoreAudio(context.Context, *RestoreAudioRequest) (*AudioDetailReply, error)

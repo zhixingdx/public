@@ -10943,6 +10943,1001 @@ func (x *ListObjectRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type PrivateCatalogDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 目录命名空间
+	Namespace string `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// 名称
+	Title string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	// 说明
+	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 受校验的语义配置；空对象继承
+	SemanticConfig *structpb.Struct `protobuf:"bytes,5,opt,name=semanticConfig,proto3" json:"semanticConfig,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PrivateCatalogDetailReply) Reset() {
+	*x = PrivateCatalogDetailReply{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateCatalogDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateCatalogDetailReply) ProtoMessage() {}
+
+func (x *PrivateCatalogDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateCatalogDetailReply.ProtoReflect.Descriptor instead.
+func (*PrivateCatalogDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{96}
+}
+
+func (x *PrivateCatalogDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PrivateCatalogDetailReply) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
+func (x *PrivateCatalogDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PrivateCatalogDetailReply) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *PrivateCatalogDetailReply) GetSemanticConfig() *structpb.Struct {
+	if x != nil {
+		return x.SemanticConfig
+	}
+	return nil
+}
+
+func (x *PrivateCatalogDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *PrivateCatalogDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *PrivateCatalogDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *PrivateCatalogDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type PrivateCatalogMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*PrivateCatalogDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivateCatalogMultiReply) Reset() {
+	*x = PrivateCatalogMultiReply{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateCatalogMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateCatalogMultiReply) ProtoMessage() {}
+
+func (x *PrivateCatalogMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateCatalogMultiReply.ProtoReflect.Descriptor instead.
+func (*PrivateCatalogMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{97}
+}
+
+func (x *PrivateCatalogMultiReply) GetData() []*PrivateCatalogDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type PrivateCatalogListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*PrivateCatalogDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivateCatalogListReply) Reset() {
+	*x = PrivateCatalogListReply{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateCatalogListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateCatalogListReply) ProtoMessage() {}
+
+func (x *PrivateCatalogListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateCatalogListReply.ProtoReflect.Descriptor instead.
+func (*PrivateCatalogListReply) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{98}
+}
+
+func (x *PrivateCatalogListReply) GetData() []*PrivateCatalogDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *PrivateCatalogListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *PrivateCatalogListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *PrivateCatalogListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *PrivateCatalogListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OnePrivateCatalogRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OnePrivateCatalogRequest) Reset() {
+	*x = OnePrivateCatalogRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OnePrivateCatalogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OnePrivateCatalogRequest) ProtoMessage() {}
+
+func (x *OnePrivateCatalogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OnePrivateCatalogRequest.ProtoReflect.Descriptor instead.
+func (*OnePrivateCatalogRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *OnePrivateCatalogRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiPrivateCatalogRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiPrivateCatalogRequest) Reset() {
+	*x = MultiPrivateCatalogRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiPrivateCatalogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiPrivateCatalogRequest) ProtoMessage() {}
+
+func (x *MultiPrivateCatalogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiPrivateCatalogRequest.ProtoReflect.Descriptor instead.
+func (*MultiPrivateCatalogRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *MultiPrivateCatalogRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AddPrivateCatalogRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 目录命名空间
+	Namespace string `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// [必填] 名称
+	Title string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	// 说明
+	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 受校验的语义配置；空对象继承
+	SemanticConfig *structpb.Struct `protobuf:"bytes,5,opt,name=semanticConfig,proto3" json:"semanticConfig,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AddPrivateCatalogRequest) Reset() {
+	*x = AddPrivateCatalogRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddPrivateCatalogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddPrivateCatalogRequest) ProtoMessage() {}
+
+func (x *AddPrivateCatalogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddPrivateCatalogRequest.ProtoReflect.Descriptor instead.
+func (*AddPrivateCatalogRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{101}
+}
+
+func (x *AddPrivateCatalogRequest) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
+func (x *AddPrivateCatalogRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AddPrivateCatalogRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *AddPrivateCatalogRequest) GetSemanticConfig() *structpb.Struct {
+	if x != nil {
+		return x.SemanticConfig
+	}
+	return nil
+}
+
+type EditPrivateCatalogRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 名称
+	Title *string `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 说明
+	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 受校验的语义配置；空对象继承
+	SemanticConfig *structpb.Struct `protobuf:"bytes,5,opt,name=semanticConfig,proto3" json:"semanticConfig,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *EditPrivateCatalogRequest) Reset() {
+	*x = EditPrivateCatalogRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditPrivateCatalogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditPrivateCatalogRequest) ProtoMessage() {}
+
+func (x *EditPrivateCatalogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditPrivateCatalogRequest.ProtoReflect.Descriptor instead.
+func (*EditPrivateCatalogRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *EditPrivateCatalogRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditPrivateCatalogRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *EditPrivateCatalogRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *EditPrivateCatalogRequest) GetSemanticConfig() *structpb.Struct {
+	if x != nil {
+		return x.SemanticConfig
+	}
+	return nil
+}
+
+type PrivateDomainDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 关联 catalogID
+	CatalogID string `protobuf:"bytes,2,opt,name=catalogID,proto3" json:"catalogID,omitempty"`
+	// 稳定业务标识
+	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	// 名称
+	Title string `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	// 说明
+	Description *string `protobuf:"bytes,5,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 受校验的语义配置；空对象继承
+	SemanticConfig *structpb.Struct `protobuf:"bytes,6,opt,name=semanticConfig,proto3" json:"semanticConfig,omitempty"`
+	// 领域内的对象、属性和关系
+	Definition *structpb.Struct `protobuf:"bytes,7,opt,name=definition,proto3" json:"definition,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PrivateDomainDetailReply) Reset() {
+	*x = PrivateDomainDetailReply{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[103]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateDomainDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateDomainDetailReply) ProtoMessage() {}
+
+func (x *PrivateDomainDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[103]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateDomainDetailReply.ProtoReflect.Descriptor instead.
+func (*PrivateDomainDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{103}
+}
+
+func (x *PrivateDomainDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PrivateDomainDetailReply) GetCatalogID() string {
+	if x != nil {
+		return x.CatalogID
+	}
+	return ""
+}
+
+func (x *PrivateDomainDetailReply) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *PrivateDomainDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PrivateDomainDetailReply) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *PrivateDomainDetailReply) GetSemanticConfig() *structpb.Struct {
+	if x != nil {
+		return x.SemanticConfig
+	}
+	return nil
+}
+
+func (x *PrivateDomainDetailReply) GetDefinition() *structpb.Struct {
+	if x != nil {
+		return x.Definition
+	}
+	return nil
+}
+
+func (x *PrivateDomainDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *PrivateDomainDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *PrivateDomainDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *PrivateDomainDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type PrivateDomainMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*PrivateDomainDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivateDomainMultiReply) Reset() {
+	*x = PrivateDomainMultiReply{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateDomainMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateDomainMultiReply) ProtoMessage() {}
+
+func (x *PrivateDomainMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateDomainMultiReply.ProtoReflect.Descriptor instead.
+func (*PrivateDomainMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{104}
+}
+
+func (x *PrivateDomainMultiReply) GetData() []*PrivateDomainDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type PrivateDomainListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*PrivateDomainDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivateDomainListReply) Reset() {
+	*x = PrivateDomainListReply{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateDomainListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateDomainListReply) ProtoMessage() {}
+
+func (x *PrivateDomainListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateDomainListReply.ProtoReflect.Descriptor instead.
+func (*PrivateDomainListReply) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{105}
+}
+
+func (x *PrivateDomainListReply) GetData() []*PrivateDomainDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *PrivateDomainListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *PrivateDomainListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *PrivateDomainListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *PrivateDomainListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OnePrivateDomainRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OnePrivateDomainRequest) Reset() {
+	*x = OnePrivateDomainRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OnePrivateDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OnePrivateDomainRequest) ProtoMessage() {}
+
+func (x *OnePrivateDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OnePrivateDomainRequest.ProtoReflect.Descriptor instead.
+func (*OnePrivateDomainRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *OnePrivateDomainRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiPrivateDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiPrivateDomainRequest) Reset() {
+	*x = MultiPrivateDomainRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiPrivateDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiPrivateDomainRequest) ProtoMessage() {}
+
+func (x *MultiPrivateDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiPrivateDomainRequest.ProtoReflect.Descriptor instead.
+func (*MultiPrivateDomainRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *MultiPrivateDomainRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AddPrivateDomainRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 关联 catalogID
+	CatalogID string `protobuf:"bytes,2,opt,name=catalogID,proto3" json:"catalogID,omitempty"`
+	// [必填] 稳定业务标识
+	Code string `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	// [必填] 名称
+	Title string `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	// 说明
+	Description *string `protobuf:"bytes,5,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 受校验的语义配置；空对象继承
+	SemanticConfig *structpb.Struct `protobuf:"bytes,6,opt,name=semanticConfig,proto3" json:"semanticConfig,omitempty"`
+	// 领域内的对象、属性和关系
+	Definition    *structpb.Struct `protobuf:"bytes,7,opt,name=definition,proto3" json:"definition,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddPrivateDomainRequest) Reset() {
+	*x = AddPrivateDomainRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddPrivateDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddPrivateDomainRequest) ProtoMessage() {}
+
+func (x *AddPrivateDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddPrivateDomainRequest.ProtoReflect.Descriptor instead.
+func (*AddPrivateDomainRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *AddPrivateDomainRequest) GetCatalogID() string {
+	if x != nil {
+		return x.CatalogID
+	}
+	return ""
+}
+
+func (x *AddPrivateDomainRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *AddPrivateDomainRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AddPrivateDomainRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *AddPrivateDomainRequest) GetSemanticConfig() *structpb.Struct {
+	if x != nil {
+		return x.SemanticConfig
+	}
+	return nil
+}
+
+func (x *AddPrivateDomainRequest) GetDefinition() *structpb.Struct {
+	if x != nil {
+		return x.Definition
+	}
+	return nil
+}
+
+type EditPrivateDomainRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 名称
+	Title *string `protobuf:"bytes,4,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 说明
+	Description *string `protobuf:"bytes,5,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 受校验的语义配置；空对象继承
+	SemanticConfig *structpb.Struct `protobuf:"bytes,6,opt,name=semanticConfig,proto3" json:"semanticConfig,omitempty"`
+	// 领域内的对象、属性和关系
+	Definition    *structpb.Struct `protobuf:"bytes,7,opt,name=definition,proto3" json:"definition,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditPrivateDomainRequest) Reset() {
+	*x = EditPrivateDomainRequest{}
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditPrivateDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditPrivateDomainRequest) ProtoMessage() {}
+
+func (x *EditPrivateDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditPrivateDomainRequest.ProtoReflect.Descriptor instead.
+func (*EditPrivateDomainRequest) Descriptor() ([]byte, []int) {
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *EditPrivateDomainRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditPrivateDomainRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *EditPrivateDomainRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *EditPrivateDomainRequest) GetSemanticConfig() *structpb.Struct {
+	if x != nil {
+		return x.SemanticConfig
+	}
+	return nil
+}
+
+func (x *EditPrivateDomainRequest) GetDefinition() *structpb.Struct {
+	if x != nil {
+		return x.Definition
+	}
+	return nil
+}
+
 type PropertyDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -10973,7 +11968,7 @@ type PropertyDetailReply struct {
 
 func (x *PropertyDetailReply) Reset() {
 	*x = PropertyDetailReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10985,7 +11980,7 @@ func (x *PropertyDetailReply) String() string {
 func (*PropertyDetailReply) ProtoMessage() {}
 
 func (x *PropertyDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10998,7 +11993,7 @@ func (x *PropertyDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyDetailReply.ProtoReflect.Descriptor instead.
 func (*PropertyDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{96}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *PropertyDetailReply) GetId() string {
@@ -11087,7 +12082,7 @@ type PropertyMultiReply struct {
 
 func (x *PropertyMultiReply) Reset() {
 	*x = PropertyMultiReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[97]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11099,7 +12094,7 @@ func (x *PropertyMultiReply) String() string {
 func (*PropertyMultiReply) ProtoMessage() {}
 
 func (x *PropertyMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[97]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11112,7 +12107,7 @@ func (x *PropertyMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyMultiReply.ProtoReflect.Descriptor instead.
 func (*PropertyMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{97}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *PropertyMultiReply) GetData() []*PropertyDetailReply {
@@ -11150,7 +12145,7 @@ type PropertyRowsItem struct {
 
 func (x *PropertyRowsItem) Reset() {
 	*x = PropertyRowsItem{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[98]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11162,7 +12157,7 @@ func (x *PropertyRowsItem) String() string {
 func (*PropertyRowsItem) ProtoMessage() {}
 
 func (x *PropertyRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[98]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11175,7 +12170,7 @@ func (x *PropertyRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyRowsItem.ProtoReflect.Descriptor instead.
 func (*PropertyRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{98}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *PropertyRowsItem) GetId() string {
@@ -11257,7 +12252,7 @@ type PropertyRowsReply struct {
 
 func (x *PropertyRowsReply) Reset() {
 	*x = PropertyRowsReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[99]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11269,7 +12264,7 @@ func (x *PropertyRowsReply) String() string {
 func (*PropertyRowsReply) ProtoMessage() {}
 
 func (x *PropertyRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[99]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11282,7 +12277,7 @@ func (x *PropertyRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyRowsReply.ProtoReflect.Descriptor instead.
 func (*PropertyRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{99}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *PropertyRowsReply) GetData() []*PropertyRowsItem {
@@ -11310,7 +12305,7 @@ type PropertyListReply struct {
 
 func (x *PropertyListReply) Reset() {
 	*x = PropertyListReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[100]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11322,7 +12317,7 @@ func (x *PropertyListReply) String() string {
 func (*PropertyListReply) ProtoMessage() {}
 
 func (x *PropertyListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[100]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11335,7 +12330,7 @@ func (x *PropertyListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyListReply.ProtoReflect.Descriptor instead.
 func (*PropertyListReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{100}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *PropertyListReply) GetData() []*PropertyRowsItem {
@@ -11383,7 +12378,7 @@ type OnePropertyRequest struct {
 
 func (x *OnePropertyRequest) Reset() {
 	*x = OnePropertyRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[101]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11395,7 +12390,7 @@ func (x *OnePropertyRequest) String() string {
 func (*OnePropertyRequest) ProtoMessage() {}
 
 func (x *OnePropertyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[101]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11408,7 +12403,7 @@ func (x *OnePropertyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePropertyRequest.ProtoReflect.Descriptor instead.
 func (*OnePropertyRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{101}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *OnePropertyRequest) GetId() string {
@@ -11427,7 +12422,7 @@ type MultiPropertyRequest struct {
 
 func (x *MultiPropertyRequest) Reset() {
 	*x = MultiPropertyRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[102]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11439,7 +12434,7 @@ func (x *MultiPropertyRequest) String() string {
 func (*MultiPropertyRequest) ProtoMessage() {}
 
 func (x *MultiPropertyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[102]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11452,7 +12447,7 @@ func (x *MultiPropertyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPropertyRequest.ProtoReflect.Descriptor instead.
 func (*MultiPropertyRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{102}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *MultiPropertyRequest) GetIds() []string {
@@ -11482,7 +12477,7 @@ type AddPropertyRequest struct {
 
 func (x *AddPropertyRequest) Reset() {
 	*x = AddPropertyRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[103]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11494,7 +12489,7 @@ func (x *AddPropertyRequest) String() string {
 func (*AddPropertyRequest) ProtoMessage() {}
 
 func (x *AddPropertyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[103]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11507,7 +12502,7 @@ func (x *AddPropertyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPropertyRequest.ProtoReflect.Descriptor instead.
 func (*AddPropertyRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{103}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *AddPropertyRequest) GetObjectID() string {
@@ -11570,7 +12565,7 @@ type EditPropertyRequest struct {
 
 func (x *EditPropertyRequest) Reset() {
 	*x = EditPropertyRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[104]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11582,7 +12577,7 @@ func (x *EditPropertyRequest) String() string {
 func (*EditPropertyRequest) ProtoMessage() {}
 
 func (x *EditPropertyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[104]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11595,7 +12590,7 @@ func (x *EditPropertyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditPropertyRequest.ProtoReflect.Descriptor instead.
 func (*EditPropertyRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{104}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *EditPropertyRequest) GetId() string {
@@ -11711,7 +12706,7 @@ type ListPropertyRequest struct {
 
 func (x *ListPropertyRequest) Reset() {
 	*x = ListPropertyRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[105]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11723,7 +12718,7 @@ func (x *ListPropertyRequest) String() string {
 func (*ListPropertyRequest) ProtoMessage() {}
 
 func (x *ListPropertyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[105]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11736,7 +12731,7 @@ func (x *ListPropertyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPropertyRequest.ProtoReflect.Descriptor instead.
 func (*ListPropertyRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{105}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *ListPropertyRequest) GetId() string {
@@ -12018,7 +13013,7 @@ type RuleDetailReply struct {
 
 func (x *RuleDetailReply) Reset() {
 	*x = RuleDetailReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[106]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12030,7 +13025,7 @@ func (x *RuleDetailReply) String() string {
 func (*RuleDetailReply) ProtoMessage() {}
 
 func (x *RuleDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[106]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12043,7 +13038,7 @@ func (x *RuleDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleDetailReply.ProtoReflect.Descriptor instead.
 func (*RuleDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{106}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *RuleDetailReply) GetId() string {
@@ -12146,7 +13141,7 @@ type RuleMultiReply struct {
 
 func (x *RuleMultiReply) Reset() {
 	*x = RuleMultiReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[107]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12158,7 +13153,7 @@ func (x *RuleMultiReply) String() string {
 func (*RuleMultiReply) ProtoMessage() {}
 
 func (x *RuleMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[107]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12171,7 +13166,7 @@ func (x *RuleMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleMultiReply.ProtoReflect.Descriptor instead.
 func (*RuleMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{107}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *RuleMultiReply) GetData() []*RuleDetailReply {
@@ -12199,7 +13194,7 @@ type RuleListReply struct {
 
 func (x *RuleListReply) Reset() {
 	*x = RuleListReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[108]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12211,7 +13206,7 @@ func (x *RuleListReply) String() string {
 func (*RuleListReply) ProtoMessage() {}
 
 func (x *RuleListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[108]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12224,7 +13219,7 @@ func (x *RuleListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RuleListReply.ProtoReflect.Descriptor instead.
 func (*RuleListReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{108}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *RuleListReply) GetData() []*RuleDetailReply {
@@ -12272,7 +13267,7 @@ type OneRuleRequest struct {
 
 func (x *OneRuleRequest) Reset() {
 	*x = OneRuleRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[109]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12284,7 +13279,7 @@ func (x *OneRuleRequest) String() string {
 func (*OneRuleRequest) ProtoMessage() {}
 
 func (x *OneRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[109]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12297,7 +13292,7 @@ func (x *OneRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRuleRequest.ProtoReflect.Descriptor instead.
 func (*OneRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{109}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *OneRuleRequest) GetId() string {
@@ -12316,7 +13311,7 @@ type MultiRuleRequest struct {
 
 func (x *MultiRuleRequest) Reset() {
 	*x = MultiRuleRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[110]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12328,7 +13323,7 @@ func (x *MultiRuleRequest) String() string {
 func (*MultiRuleRequest) ProtoMessage() {}
 
 func (x *MultiRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[110]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12341,7 +13336,7 @@ func (x *MultiRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRuleRequest.ProtoReflect.Descriptor instead.
 func (*MultiRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{110}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *MultiRuleRequest) GetIds() []string {
@@ -12375,7 +13370,7 @@ type AddRuleRequest struct {
 
 func (x *AddRuleRequest) Reset() {
 	*x = AddRuleRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[111]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12387,7 +13382,7 @@ func (x *AddRuleRequest) String() string {
 func (*AddRuleRequest) ProtoMessage() {}
 
 func (x *AddRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[111]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12400,7 +13395,7 @@ func (x *AddRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddRuleRequest.ProtoReflect.Descriptor instead.
 func (*AddRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{111}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *AddRuleRequest) GetCatalogID() string {
@@ -12479,7 +13474,7 @@ type EditRuleRequest struct {
 
 func (x *EditRuleRequest) Reset() {
 	*x = EditRuleRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[112]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12491,7 +13486,7 @@ func (x *EditRuleRequest) String() string {
 func (*EditRuleRequest) ProtoMessage() {}
 
 func (x *EditRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[112]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12504,7 +13499,7 @@ func (x *EditRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditRuleRequest.ProtoReflect.Descriptor instead.
 func (*EditRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{112}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *EditRuleRequest) GetId() string {
@@ -12641,7 +13636,7 @@ type ListRuleRequest struct {
 
 func (x *ListRuleRequest) Reset() {
 	*x = ListRuleRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[113]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12653,7 +13648,7 @@ func (x *ListRuleRequest) String() string {
 func (*ListRuleRequest) ProtoMessage() {}
 
 func (x *ListRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[113]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12666,7 +13661,7 @@ func (x *ListRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRuleRequest.ProtoReflect.Descriptor instead.
 func (*ListRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{113}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *ListRuleRequest) GetId() string {
@@ -12993,7 +13988,7 @@ type SourceDetailReply struct {
 
 func (x *SourceDetailReply) Reset() {
 	*x = SourceDetailReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[114]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13005,7 +14000,7 @@ func (x *SourceDetailReply) String() string {
 func (*SourceDetailReply) ProtoMessage() {}
 
 func (x *SourceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[114]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13018,7 +14013,7 @@ func (x *SourceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceDetailReply.ProtoReflect.Descriptor instead.
 func (*SourceDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{114}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *SourceDetailReply) GetId() string {
@@ -13107,7 +14102,7 @@ type SourceMultiReply struct {
 
 func (x *SourceMultiReply) Reset() {
 	*x = SourceMultiReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[115]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13119,7 +14114,7 @@ func (x *SourceMultiReply) String() string {
 func (*SourceMultiReply) ProtoMessage() {}
 
 func (x *SourceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[115]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13132,7 +14127,7 @@ func (x *SourceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceMultiReply.ProtoReflect.Descriptor instead.
 func (*SourceMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{115}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *SourceMultiReply) GetData() []*SourceDetailReply {
@@ -13160,7 +14155,7 @@ type SourceListReply struct {
 
 func (x *SourceListReply) Reset() {
 	*x = SourceListReply{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[116]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13172,7 +14167,7 @@ func (x *SourceListReply) String() string {
 func (*SourceListReply) ProtoMessage() {}
 
 func (x *SourceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[116]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13185,7 +14180,7 @@ func (x *SourceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceListReply.ProtoReflect.Descriptor instead.
 func (*SourceListReply) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{116}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *SourceListReply) GetData() []*SourceDetailReply {
@@ -13233,7 +14228,7 @@ type OneSourceRequest struct {
 
 func (x *OneSourceRequest) Reset() {
 	*x = OneSourceRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[117]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13245,7 +14240,7 @@ func (x *OneSourceRequest) String() string {
 func (*OneSourceRequest) ProtoMessage() {}
 
 func (x *OneSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[117]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13258,7 +14253,7 @@ func (x *OneSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSourceRequest.ProtoReflect.Descriptor instead.
 func (*OneSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{117}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *OneSourceRequest) GetId() string {
@@ -13277,7 +14272,7 @@ type MultiSourceRequest struct {
 
 func (x *MultiSourceRequest) Reset() {
 	*x = MultiSourceRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[118]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13289,7 +14284,7 @@ func (x *MultiSourceRequest) String() string {
 func (*MultiSourceRequest) ProtoMessage() {}
 
 func (x *MultiSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[118]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13302,7 +14297,7 @@ func (x *MultiSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSourceRequest.ProtoReflect.Descriptor instead.
 func (*MultiSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{118}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *MultiSourceRequest) GetIds() []string {
@@ -13332,7 +14327,7 @@ type AddSourceRequest struct {
 
 func (x *AddSourceRequest) Reset() {
 	*x = AddSourceRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[119]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13344,7 +14339,7 @@ func (x *AddSourceRequest) String() string {
 func (*AddSourceRequest) ProtoMessage() {}
 
 func (x *AddSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[119]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13357,7 +14352,7 @@ func (x *AddSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSourceRequest.ProtoReflect.Descriptor instead.
 func (*AddSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{119}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *AddSourceRequest) GetCode() string {
@@ -13418,7 +14413,7 @@ type EditSourceRequest struct {
 
 func (x *EditSourceRequest) Reset() {
 	*x = EditSourceRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[120]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13430,7 +14425,7 @@ func (x *EditSourceRequest) String() string {
 func (*EditSourceRequest) ProtoMessage() {}
 
 func (x *EditSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[120]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13443,7 +14438,7 @@ func (x *EditSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSourceRequest.ProtoReflect.Descriptor instead.
 func (*EditSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{120}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *EditSourceRequest) GetId() string {
@@ -13558,7 +14553,7 @@ type ListSourceRequest struct {
 
 func (x *ListSourceRequest) Reset() {
 	*x = ListSourceRequest{}
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[121]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13570,7 +14565,7 @@ func (x *ListSourceRequest) String() string {
 func (*ListSourceRequest) ProtoMessage() {}
 
 func (x *ListSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[121]
+	mi := &file_base_ontology_v1_auto_message_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13583,7 +14578,7 @@ func (x *ListSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSourceRequest.ProtoReflect.Descriptor instead.
 func (*ListSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{121}
+	return file_base_ontology_v1_auto_message_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *ListSourceRequest) GetId() string {
@@ -15415,7 +16410,106 @@ const file_base_ontology_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcd\x03\n" +
+	"\t_pageSize\"\x9b\x03\n" +
+	"\x19PrivateCatalogDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
+	"\tnamespace\x18\x02 \x01(\tR\tnamespace\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12%\n" +
+	"\vdescription\x18\x04 \x01(\tH\x00R\vdescription\x88\x01\x01\x12?\n" +
+	"\x0esemanticConfig\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x0esemanticConfig\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x02R\x0eupdaterByStaff\x88\x01\x01B\x0e\n" +
+	"\f_descriptionB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaff\"\\\n" +
+	"\x18PrivateCatalogMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.ontology.PrivateCatalogDetailReplyR\x04data\"\xc1\x01\n" +
+	"\x17PrivateCatalogListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.ontology.PrivateCatalogDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OnePrivateCatalogRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiPrivateCatalogRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x86\x02\n" +
+	"\x18AddPrivateCatalogRequest\x12D\n" +
+	"\tnamespace\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e \x02(?2\x18^[a-z][a-z0-9._-]{1,62}$R\tnamespace\x12\"\n" +
+	"\x05title\x18\x03 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x05title\x12/\n" +
+	"\vdescription\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x00R\vdescription\x88\x01\x01\x12?\n" +
+	"\x0esemanticConfig\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x0esemanticConfigB\x0e\n" +
+	"\f_description\"\xdd\x01\n" +
+	"\x19EditPrivateCatalogRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12$\n" +
+	"\x05title\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fH\x00R\x05title\x88\x01\x01\x12/\n" +
+	"\vdescription\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x01R\vdescription\x88\x01\x01\x12?\n" +
+	"\x0esemanticConfig\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x0esemanticConfigB\b\n" +
+	"\x06_titleB\x0e\n" +
+	"\f_description\"\xe7\x03\n" +
+	"\x18PrivateDomainDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
+	"\tcatalogID\x18\x02 \x01(\tR\tcatalogID\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12%\n" +
+	"\vdescription\x18\x05 \x01(\tH\x00R\vdescription\x88\x01\x01\x12?\n" +
+	"\x0esemanticConfig\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x0esemanticConfig\x127\n" +
+	"\n" +
+	"definition\x18\a \x01(\v2\x17.google.protobuf.StructR\n" +
+	"definition\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x02R\x0eupdaterByStaff\x88\x01\x01B\x0e\n" +
+	"\f_descriptionB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaff\"Z\n" +
+	"\x17PrivateDomainMultiReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.ontology.PrivateDomainDetailReplyR\x04data\"\xbf\x01\n" +
+	"\x16PrivateDomainListReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.ontology.PrivateDomainDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OnePrivateDomainRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiPrivateDomainRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe0\x02\n" +
+	"\x17AddPrivateDomainRequest\x12*\n" +
+	"\tcatalogID\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x0fR\tcatalogID\x12:\n" +
+	"\x04code\x18\x03 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e \x02(?2\x18^[a-z][a-z0-9._-]{1,62}$R\x04code\x12\"\n" +
+	"\x05title\x18\x04 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x05title\x12/\n" +
+	"\vdescription\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x00R\vdescription\x88\x01\x01\x12?\n" +
+	"\x0esemanticConfig\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x0esemanticConfig\x127\n" +
+	"\n" +
+	"definition\x18\a \x01(\v2\x17.google.protobuf.StructR\n" +
+	"definitionB\x0e\n" +
+	"\f_description\"\x95\x02\n" +
+	"\x18EditPrivateDomainRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12$\n" +
+	"\x05title\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fH\x00R\x05title\x88\x01\x01\x12/\n" +
+	"\vdescription\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x01R\vdescription\x88\x01\x01\x12?\n" +
+	"\x0esemanticConfig\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x0esemanticConfig\x127\n" +
+	"\n" +
+	"definition\x18\a \x01(\v2\x17.google.protobuf.StructR\n" +
+	"definitionB\b\n" +
+	"\x06_titleB\x0e\n" +
+	"\f_description\"\xcd\x03\n" +
 	"\x13PropertyDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bobjectID\x18\x02 \x01(\tR\bobjectID\x12\x12\n" +
@@ -15867,7 +16961,7 @@ func file_base_ontology_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_ontology_v1_auto_message_proto_rawDescData
 }
 
-var file_base_ontology_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 122)
+var file_base_ontology_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 136)
 var file_base_ontology_v1_auto_message_proto_goTypes = []any{
 	(*ActionDetailReply)(nil),           // 0: api.base.ontology.ActionDetailReply
 	(*ActionMultiReply)(nil),            // 1: api.base.ontology.ActionMultiReply
@@ -15965,34 +17059,48 @@ var file_base_ontology_v1_auto_message_proto_goTypes = []any{
 	(*AddObjectRequest)(nil),            // 93: api.base.ontology.AddObjectRequest
 	(*EditObjectRequest)(nil),           // 94: api.base.ontology.EditObjectRequest
 	(*ListObjectRequest)(nil),           // 95: api.base.ontology.ListObjectRequest
-	(*PropertyDetailReply)(nil),         // 96: api.base.ontology.PropertyDetailReply
-	(*PropertyMultiReply)(nil),          // 97: api.base.ontology.PropertyMultiReply
-	(*PropertyRowsItem)(nil),            // 98: api.base.ontology.PropertyRowsItem
-	(*PropertyRowsReply)(nil),           // 99: api.base.ontology.PropertyRowsReply
-	(*PropertyListReply)(nil),           // 100: api.base.ontology.PropertyListReply
-	(*OnePropertyRequest)(nil),          // 101: api.base.ontology.OnePropertyRequest
-	(*MultiPropertyRequest)(nil),        // 102: api.base.ontology.MultiPropertyRequest
-	(*AddPropertyRequest)(nil),          // 103: api.base.ontology.AddPropertyRequest
-	(*EditPropertyRequest)(nil),         // 104: api.base.ontology.EditPropertyRequest
-	(*ListPropertyRequest)(nil),         // 105: api.base.ontology.ListPropertyRequest
-	(*RuleDetailReply)(nil),             // 106: api.base.ontology.RuleDetailReply
-	(*RuleMultiReply)(nil),              // 107: api.base.ontology.RuleMultiReply
-	(*RuleListReply)(nil),               // 108: api.base.ontology.RuleListReply
-	(*OneRuleRequest)(nil),              // 109: api.base.ontology.OneRuleRequest
-	(*MultiRuleRequest)(nil),            // 110: api.base.ontology.MultiRuleRequest
-	(*AddRuleRequest)(nil),              // 111: api.base.ontology.AddRuleRequest
-	(*EditRuleRequest)(nil),             // 112: api.base.ontology.EditRuleRequest
-	(*ListRuleRequest)(nil),             // 113: api.base.ontology.ListRuleRequest
-	(*SourceDetailReply)(nil),           // 114: api.base.ontology.SourceDetailReply
-	(*SourceMultiReply)(nil),            // 115: api.base.ontology.SourceMultiReply
-	(*SourceListReply)(nil),             // 116: api.base.ontology.SourceListReply
-	(*OneSourceRequest)(nil),            // 117: api.base.ontology.OneSourceRequest
-	(*MultiSourceRequest)(nil),          // 118: api.base.ontology.MultiSourceRequest
-	(*AddSourceRequest)(nil),            // 119: api.base.ontology.AddSourceRequest
-	(*EditSourceRequest)(nil),           // 120: api.base.ontology.EditSourceRequest
-	(*ListSourceRequest)(nil),           // 121: api.base.ontology.ListSourceRequest
-	(*v1.SortOrder)(nil),                // 122: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),             // 123: google.protobuf.Struct
+	(*PrivateCatalogDetailReply)(nil),   // 96: api.base.ontology.PrivateCatalogDetailReply
+	(*PrivateCatalogMultiReply)(nil),    // 97: api.base.ontology.PrivateCatalogMultiReply
+	(*PrivateCatalogListReply)(nil),     // 98: api.base.ontology.PrivateCatalogListReply
+	(*OnePrivateCatalogRequest)(nil),    // 99: api.base.ontology.OnePrivateCatalogRequest
+	(*MultiPrivateCatalogRequest)(nil),  // 100: api.base.ontology.MultiPrivateCatalogRequest
+	(*AddPrivateCatalogRequest)(nil),    // 101: api.base.ontology.AddPrivateCatalogRequest
+	(*EditPrivateCatalogRequest)(nil),   // 102: api.base.ontology.EditPrivateCatalogRequest
+	(*PrivateDomainDetailReply)(nil),    // 103: api.base.ontology.PrivateDomainDetailReply
+	(*PrivateDomainMultiReply)(nil),     // 104: api.base.ontology.PrivateDomainMultiReply
+	(*PrivateDomainListReply)(nil),      // 105: api.base.ontology.PrivateDomainListReply
+	(*OnePrivateDomainRequest)(nil),     // 106: api.base.ontology.OnePrivateDomainRequest
+	(*MultiPrivateDomainRequest)(nil),   // 107: api.base.ontology.MultiPrivateDomainRequest
+	(*AddPrivateDomainRequest)(nil),     // 108: api.base.ontology.AddPrivateDomainRequest
+	(*EditPrivateDomainRequest)(nil),    // 109: api.base.ontology.EditPrivateDomainRequest
+	(*PropertyDetailReply)(nil),         // 110: api.base.ontology.PropertyDetailReply
+	(*PropertyMultiReply)(nil),          // 111: api.base.ontology.PropertyMultiReply
+	(*PropertyRowsItem)(nil),            // 112: api.base.ontology.PropertyRowsItem
+	(*PropertyRowsReply)(nil),           // 113: api.base.ontology.PropertyRowsReply
+	(*PropertyListReply)(nil),           // 114: api.base.ontology.PropertyListReply
+	(*OnePropertyRequest)(nil),          // 115: api.base.ontology.OnePropertyRequest
+	(*MultiPropertyRequest)(nil),        // 116: api.base.ontology.MultiPropertyRequest
+	(*AddPropertyRequest)(nil),          // 117: api.base.ontology.AddPropertyRequest
+	(*EditPropertyRequest)(nil),         // 118: api.base.ontology.EditPropertyRequest
+	(*ListPropertyRequest)(nil),         // 119: api.base.ontology.ListPropertyRequest
+	(*RuleDetailReply)(nil),             // 120: api.base.ontology.RuleDetailReply
+	(*RuleMultiReply)(nil),              // 121: api.base.ontology.RuleMultiReply
+	(*RuleListReply)(nil),               // 122: api.base.ontology.RuleListReply
+	(*OneRuleRequest)(nil),              // 123: api.base.ontology.OneRuleRequest
+	(*MultiRuleRequest)(nil),            // 124: api.base.ontology.MultiRuleRequest
+	(*AddRuleRequest)(nil),              // 125: api.base.ontology.AddRuleRequest
+	(*EditRuleRequest)(nil),             // 126: api.base.ontology.EditRuleRequest
+	(*ListRuleRequest)(nil),             // 127: api.base.ontology.ListRuleRequest
+	(*SourceDetailReply)(nil),           // 128: api.base.ontology.SourceDetailReply
+	(*SourceMultiReply)(nil),            // 129: api.base.ontology.SourceMultiReply
+	(*SourceListReply)(nil),             // 130: api.base.ontology.SourceListReply
+	(*OneSourceRequest)(nil),            // 131: api.base.ontology.OneSourceRequest
+	(*MultiSourceRequest)(nil),          // 132: api.base.ontology.MultiSourceRequest
+	(*AddSourceRequest)(nil),            // 133: api.base.ontology.AddSourceRequest
+	(*EditSourceRequest)(nil),           // 134: api.base.ontology.EditSourceRequest
+	(*ListSourceRequest)(nil),           // 135: api.base.ontology.ListSourceRequest
+	(*v1.SortOrder)(nil),                // 136: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),             // 137: google.protobuf.Struct
 }
 var file_base_ontology_v1_auto_message_proto_depIdxs = []int32{
 	14,  // 0: api.base.ontology.ActionDetailReply.draftVersion:type_name -> api.base.ontology.ActionVersionDetailReply
@@ -16002,30 +17110,30 @@ var file_base_ontology_v1_auto_message_proto_depIdxs = []int32{
 	16,  // 4: api.base.ontology.ActionRowsItem.publishedVersion:type_name -> api.base.ontology.ActionVersionRowsItem
 	2,   // 5: api.base.ontology.ActionRowsReply.data:type_name -> api.base.ontology.ActionRowsItem
 	2,   // 6: api.base.ontology.ActionListReply.data:type_name -> api.base.ontology.ActionRowsItem
-	122, // 7: api.base.ontology.ListActionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 8: api.base.ontology.ActionDraftInput.executionConfig:type_name -> google.protobuf.Struct
-	123, // 9: api.base.ontology.ActionDraftInput.semanticConfig:type_name -> google.protobuf.Struct
+	136, // 7: api.base.ontology.ListActionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 8: api.base.ontology.ActionDraftInput.executionConfig:type_name -> google.protobuf.Struct
+	137, // 9: api.base.ontology.ActionDraftInput.semanticConfig:type_name -> google.protobuf.Struct
 	8,   // 10: api.base.ontology.AddActionRequest.draft:type_name -> api.base.ontology.ActionDraftInput
 	8,   // 11: api.base.ontology.AddActionDraftRequest.draft:type_name -> api.base.ontology.ActionDraftInput
 	8,   // 12: api.base.ontology.EditActionDraftRequest.draft:type_name -> api.base.ontology.ActionDraftInput
-	123, // 13: api.base.ontology.ActionVersionDetailReply.semanticConfig:type_name -> google.protobuf.Struct
-	123, // 14: api.base.ontology.ActionVersionDetailReply.executionConfig:type_name -> google.protobuf.Struct
+	137, // 13: api.base.ontology.ActionVersionDetailReply.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 14: api.base.ontology.ActionVersionDetailReply.executionConfig:type_name -> google.protobuf.Struct
 	14,  // 15: api.base.ontology.ActionVersionMultiReply.data:type_name -> api.base.ontology.ActionVersionDetailReply
 	16,  // 16: api.base.ontology.ActionVersionRowsReply.data:type_name -> api.base.ontology.ActionVersionRowsItem
 	16,  // 17: api.base.ontology.ActionVersionListReply.data:type_name -> api.base.ontology.ActionVersionRowsItem
-	122, // 18: api.base.ontology.ListActionVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 19: api.base.ontology.CatalogDetailReply.semanticConfig:type_name -> google.protobuf.Struct
+	136, // 18: api.base.ontology.ListActionVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 19: api.base.ontology.CatalogDetailReply.semanticConfig:type_name -> google.protobuf.Struct
 	22,  // 20: api.base.ontology.CatalogMultiReply.data:type_name -> api.base.ontology.CatalogDetailReply
 	22,  // 21: api.base.ontology.CatalogListReply.data:type_name -> api.base.ontology.CatalogDetailReply
-	123, // 22: api.base.ontology.AddCatalogRequest.semanticConfig:type_name -> google.protobuf.Struct
-	123, // 23: api.base.ontology.EditCatalogRequest.semanticConfig:type_name -> google.protobuf.Struct
-	122, // 24: api.base.ontology.ListCatalogRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 25: api.base.ontology.DomainDetailReply.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 22: api.base.ontology.AddCatalogRequest.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 23: api.base.ontology.EditCatalogRequest.semanticConfig:type_name -> google.protobuf.Struct
+	136, // 24: api.base.ontology.ListCatalogRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 25: api.base.ontology.DomainDetailReply.semanticConfig:type_name -> google.protobuf.Struct
 	30,  // 26: api.base.ontology.DomainMultiReply.data:type_name -> api.base.ontology.DomainDetailReply
 	30,  // 27: api.base.ontology.DomainListReply.data:type_name -> api.base.ontology.DomainDetailReply
-	123, // 28: api.base.ontology.AddDomainRequest.semanticConfig:type_name -> google.protobuf.Struct
-	123, // 29: api.base.ontology.EditDomainRequest.semanticConfig:type_name -> google.protobuf.Struct
-	122, // 30: api.base.ontology.ListDomainRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 28: api.base.ontology.AddDomainRequest.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 29: api.base.ontology.EditDomainRequest.semanticConfig:type_name -> google.protobuf.Struct
+	136, // 30: api.base.ontology.ListDomainRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	52,  // 31: api.base.ontology.EndpointDetailReply.draftVersion:type_name -> api.base.ontology.EndpointVersionDetailReply
 	52,  // 32: api.base.ontology.EndpointDetailReply.publishedVersion:type_name -> api.base.ontology.EndpointVersionDetailReply
 	38,  // 33: api.base.ontology.EndpointMultiReply.data:type_name -> api.base.ontology.EndpointDetailReply
@@ -16033,65 +17141,78 @@ var file_base_ontology_v1_auto_message_proto_depIdxs = []int32{
 	54,  // 35: api.base.ontology.EndpointRowsItem.publishedVersion:type_name -> api.base.ontology.EndpointVersionRowsItem
 	40,  // 36: api.base.ontology.EndpointRowsReply.data:type_name -> api.base.ontology.EndpointRowsItem
 	40,  // 37: api.base.ontology.EndpointListReply.data:type_name -> api.base.ontology.EndpointRowsItem
-	122, // 38: api.base.ontology.ListEndpointRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 39: api.base.ontology.EndpointDraftInput.inputSchema:type_name -> google.protobuf.Struct
-	123, // 40: api.base.ontology.EndpointDraftInput.inputUISchema:type_name -> google.protobuf.Struct
-	123, // 41: api.base.ontology.EndpointDraftInput.outputSchema:type_name -> google.protobuf.Struct
-	123, // 42: api.base.ontology.EndpointDraftInput.outputUISchema:type_name -> google.protobuf.Struct
-	123, // 43: api.base.ontology.EndpointDraftInput.parameterBindings:type_name -> google.protobuf.Struct
+	136, // 38: api.base.ontology.ListEndpointRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 39: api.base.ontology.EndpointDraftInput.inputSchema:type_name -> google.protobuf.Struct
+	137, // 40: api.base.ontology.EndpointDraftInput.inputUISchema:type_name -> google.protobuf.Struct
+	137, // 41: api.base.ontology.EndpointDraftInput.outputSchema:type_name -> google.protobuf.Struct
+	137, // 42: api.base.ontology.EndpointDraftInput.outputUISchema:type_name -> google.protobuf.Struct
+	137, // 43: api.base.ontology.EndpointDraftInput.parameterBindings:type_name -> google.protobuf.Struct
 	46,  // 44: api.base.ontology.AddEndpointRequest.draft:type_name -> api.base.ontology.EndpointDraftInput
 	46,  // 45: api.base.ontology.AddEndpointDraftRequest.draft:type_name -> api.base.ontology.EndpointDraftInput
 	46,  // 46: api.base.ontology.EditEndpointDraftRequest.draft:type_name -> api.base.ontology.EndpointDraftInput
-	123, // 47: api.base.ontology.EndpointVersionDetailReply.inputSchema:type_name -> google.protobuf.Struct
-	123, // 48: api.base.ontology.EndpointVersionDetailReply.outputSchema:type_name -> google.protobuf.Struct
-	123, // 49: api.base.ontology.EndpointVersionDetailReply.inputUISchema:type_name -> google.protobuf.Struct
-	123, // 50: api.base.ontology.EndpointVersionDetailReply.outputUISchema:type_name -> google.protobuf.Struct
-	123, // 51: api.base.ontology.EndpointVersionDetailReply.parameterBindings:type_name -> google.protobuf.Struct
+	137, // 47: api.base.ontology.EndpointVersionDetailReply.inputSchema:type_name -> google.protobuf.Struct
+	137, // 48: api.base.ontology.EndpointVersionDetailReply.outputSchema:type_name -> google.protobuf.Struct
+	137, // 49: api.base.ontology.EndpointVersionDetailReply.inputUISchema:type_name -> google.protobuf.Struct
+	137, // 50: api.base.ontology.EndpointVersionDetailReply.outputUISchema:type_name -> google.protobuf.Struct
+	137, // 51: api.base.ontology.EndpointVersionDetailReply.parameterBindings:type_name -> google.protobuf.Struct
 	52,  // 52: api.base.ontology.EndpointVersionMultiReply.data:type_name -> api.base.ontology.EndpointVersionDetailReply
 	54,  // 53: api.base.ontology.EndpointVersionRowsReply.data:type_name -> api.base.ontology.EndpointVersionRowsItem
 	54,  // 54: api.base.ontology.EndpointVersionListReply.data:type_name -> api.base.ontology.EndpointVersionRowsItem
-	122, // 55: api.base.ontology.ListEndpointVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	136, // 55: api.base.ontology.ListEndpointVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	60,  // 56: api.base.ontology.LinkMultiReply.data:type_name -> api.base.ontology.LinkDetailReply
 	60,  // 57: api.base.ontology.LinkListReply.data:type_name -> api.base.ontology.LinkDetailReply
-	122, // 58: api.base.ontology.ListLinkRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 59: api.base.ontology.LinkPropertyDetailReply.dataSchema:type_name -> google.protobuf.Struct
+	136, // 58: api.base.ontology.ListLinkRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 59: api.base.ontology.LinkPropertyDetailReply.dataSchema:type_name -> google.protobuf.Struct
 	68,  // 60: api.base.ontology.LinkPropertyMultiReply.data:type_name -> api.base.ontology.LinkPropertyDetailReply
 	70,  // 61: api.base.ontology.LinkPropertyRowsReply.data:type_name -> api.base.ontology.LinkPropertyRowsItem
 	70,  // 62: api.base.ontology.LinkPropertyListReply.data:type_name -> api.base.ontology.LinkPropertyRowsItem
-	123, // 63: api.base.ontology.AddLinkPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
-	123, // 64: api.base.ontology.EditLinkPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
-	122, // 65: api.base.ontology.ListLinkPropertyRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 66: api.base.ontology.MappingDetailReply.definition:type_name -> google.protobuf.Struct
+	137, // 63: api.base.ontology.AddLinkPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
+	137, // 64: api.base.ontology.EditLinkPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
+	136, // 65: api.base.ontology.ListLinkPropertyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 66: api.base.ontology.MappingDetailReply.definition:type_name -> google.protobuf.Struct
 	78,  // 67: api.base.ontology.MappingMultiReply.data:type_name -> api.base.ontology.MappingDetailReply
 	80,  // 68: api.base.ontology.MappingRowsReply.data:type_name -> api.base.ontology.MappingRowsItem
 	80,  // 69: api.base.ontology.MappingListReply.data:type_name -> api.base.ontology.MappingRowsItem
-	123, // 70: api.base.ontology.AddMappingRequest.definition:type_name -> google.protobuf.Struct
-	123, // 71: api.base.ontology.EditMappingRequest.definition:type_name -> google.protobuf.Struct
-	122, // 72: api.base.ontology.ListMappingRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 73: api.base.ontology.ObjectDetailReply.displayConfig:type_name -> google.protobuf.Struct
+	137, // 70: api.base.ontology.AddMappingRequest.definition:type_name -> google.protobuf.Struct
+	137, // 71: api.base.ontology.EditMappingRequest.definition:type_name -> google.protobuf.Struct
+	136, // 72: api.base.ontology.ListMappingRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 73: api.base.ontology.ObjectDetailReply.displayConfig:type_name -> google.protobuf.Struct
 	88,  // 74: api.base.ontology.ObjectMultiReply.data:type_name -> api.base.ontology.ObjectDetailReply
 	88,  // 75: api.base.ontology.ObjectListReply.data:type_name -> api.base.ontology.ObjectDetailReply
-	123, // 76: api.base.ontology.AddObjectRequest.displayConfig:type_name -> google.protobuf.Struct
-	123, // 77: api.base.ontology.EditObjectRequest.displayConfig:type_name -> google.protobuf.Struct
-	122, // 78: api.base.ontology.ListObjectRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	123, // 79: api.base.ontology.PropertyDetailReply.dataSchema:type_name -> google.protobuf.Struct
-	96,  // 80: api.base.ontology.PropertyMultiReply.data:type_name -> api.base.ontology.PropertyDetailReply
-	98,  // 81: api.base.ontology.PropertyRowsReply.data:type_name -> api.base.ontology.PropertyRowsItem
-	98,  // 82: api.base.ontology.PropertyListReply.data:type_name -> api.base.ontology.PropertyRowsItem
-	123, // 83: api.base.ontology.AddPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
-	123, // 84: api.base.ontology.EditPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
-	122, // 85: api.base.ontology.ListPropertyRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	106, // 86: api.base.ontology.RuleMultiReply.data:type_name -> api.base.ontology.RuleDetailReply
-	106, // 87: api.base.ontology.RuleListReply.data:type_name -> api.base.ontology.RuleDetailReply
-	122, // 88: api.base.ontology.ListRuleRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	114, // 89: api.base.ontology.SourceMultiReply.data:type_name -> api.base.ontology.SourceDetailReply
-	114, // 90: api.base.ontology.SourceListReply.data:type_name -> api.base.ontology.SourceDetailReply
-	122, // 91: api.base.ontology.ListSourceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	92,  // [92:92] is the sub-list for method output_type
-	92,  // [92:92] is the sub-list for method input_type
-	92,  // [92:92] is the sub-list for extension type_name
-	92,  // [92:92] is the sub-list for extension extendee
-	0,   // [0:92] is the sub-list for field type_name
+	137, // 76: api.base.ontology.AddObjectRequest.displayConfig:type_name -> google.protobuf.Struct
+	137, // 77: api.base.ontology.EditObjectRequest.displayConfig:type_name -> google.protobuf.Struct
+	136, // 78: api.base.ontology.ListObjectRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	137, // 79: api.base.ontology.PrivateCatalogDetailReply.semanticConfig:type_name -> google.protobuf.Struct
+	96,  // 80: api.base.ontology.PrivateCatalogMultiReply.data:type_name -> api.base.ontology.PrivateCatalogDetailReply
+	96,  // 81: api.base.ontology.PrivateCatalogListReply.data:type_name -> api.base.ontology.PrivateCatalogDetailReply
+	137, // 82: api.base.ontology.AddPrivateCatalogRequest.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 83: api.base.ontology.EditPrivateCatalogRequest.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 84: api.base.ontology.PrivateDomainDetailReply.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 85: api.base.ontology.PrivateDomainDetailReply.definition:type_name -> google.protobuf.Struct
+	103, // 86: api.base.ontology.PrivateDomainMultiReply.data:type_name -> api.base.ontology.PrivateDomainDetailReply
+	103, // 87: api.base.ontology.PrivateDomainListReply.data:type_name -> api.base.ontology.PrivateDomainDetailReply
+	137, // 88: api.base.ontology.AddPrivateDomainRequest.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 89: api.base.ontology.AddPrivateDomainRequest.definition:type_name -> google.protobuf.Struct
+	137, // 90: api.base.ontology.EditPrivateDomainRequest.semanticConfig:type_name -> google.protobuf.Struct
+	137, // 91: api.base.ontology.EditPrivateDomainRequest.definition:type_name -> google.protobuf.Struct
+	137, // 92: api.base.ontology.PropertyDetailReply.dataSchema:type_name -> google.protobuf.Struct
+	110, // 93: api.base.ontology.PropertyMultiReply.data:type_name -> api.base.ontology.PropertyDetailReply
+	112, // 94: api.base.ontology.PropertyRowsReply.data:type_name -> api.base.ontology.PropertyRowsItem
+	112, // 95: api.base.ontology.PropertyListReply.data:type_name -> api.base.ontology.PropertyRowsItem
+	137, // 96: api.base.ontology.AddPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
+	137, // 97: api.base.ontology.EditPropertyRequest.dataSchema:type_name -> google.protobuf.Struct
+	136, // 98: api.base.ontology.ListPropertyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	120, // 99: api.base.ontology.RuleMultiReply.data:type_name -> api.base.ontology.RuleDetailReply
+	120, // 100: api.base.ontology.RuleListReply.data:type_name -> api.base.ontology.RuleDetailReply
+	136, // 101: api.base.ontology.ListRuleRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	128, // 102: api.base.ontology.SourceMultiReply.data:type_name -> api.base.ontology.SourceDetailReply
+	128, // 103: api.base.ontology.SourceListReply.data:type_name -> api.base.ontology.SourceDetailReply
+	136, // 104: api.base.ontology.ListSourceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	105, // [105:105] is the sub-list for method output_type
+	105, // [105:105] is the sub-list for method input_type
+	105, // [105:105] is the sub-list for extension type_name
+	105, // [105:105] is the sub-list for extension extendee
+	0,   // [0:105] is the sub-list for field type_name
 }
 
 func init() { file_base_ontology_v1_auto_message_proto_init() }
@@ -16142,25 +17263,31 @@ func file_base_ontology_v1_auto_message_proto_init() {
 	file_base_ontology_v1_auto_message_proto_msgTypes[94].OneofWrappers = []any{}
 	file_base_ontology_v1_auto_message_proto_msgTypes[95].OneofWrappers = []any{}
 	file_base_ontology_v1_auto_message_proto_msgTypes[96].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[98].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[101].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[102].OneofWrappers = []any{}
 	file_base_ontology_v1_auto_message_proto_msgTypes[103].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[104].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[105].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[106].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[111].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[108].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[109].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[110].OneofWrappers = []any{}
 	file_base_ontology_v1_auto_message_proto_msgTypes[112].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[113].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[114].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[117].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[118].OneofWrappers = []any{}
 	file_base_ontology_v1_auto_message_proto_msgTypes[119].OneofWrappers = []any{}
 	file_base_ontology_v1_auto_message_proto_msgTypes[120].OneofWrappers = []any{}
-	file_base_ontology_v1_auto_message_proto_msgTypes[121].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[125].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[126].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[127].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[128].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[133].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[134].OneofWrappers = []any{}
+	file_base_ontology_v1_auto_message_proto_msgTypes[135].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_ontology_v1_auto_message_proto_rawDesc), len(file_base_ontology_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   122,
+			NumMessages:   136,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

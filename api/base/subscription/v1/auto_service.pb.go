@@ -30,7 +30,7 @@ var File_base_subscription_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/auto_service.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a'base/subscription/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x8c!\n" +
+	"'base/subscription/v1/auto_service.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a'base/subscription/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x93\x12\n" +
 	"\x16BaseSubscriptionManage\x12c\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\",\x82\xd3\xe4\x93\x02&\x12$/api/base/subscription/manage/health\x12\x8b\x01\n" +
 	"\aAddPlan\x12%.api.base.subscription.AddPlanRequest\x1a&.api.base.subscription.PlanDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/subscription/manage/plan/add\x12\x8e\x01\n" +
@@ -38,31 +38,16 @@ const file_base_subscription_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
 	"DetailPlan\x12%.api.base.subscription.OnePlanRequest\x1a&.api.base.subscription.PlanDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/subscription/manage/plan/detail\x12\x8d\x01\n" +
 	"\tMultiPlan\x12'.api.base.subscription.MultiPlanRequest\x1a%.api.base.subscription.PlanMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/subscription/manage/plan/multi\x12\x97\x01\n" +
-	"\fQueryOnePlan\x12'.api.base.subscription.QueryPlanRequest\x1a&.api.base.subscription.PlanDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/subscription/manage/plan/queryOne\x12\x90\x01\n" +
-	"\tQueryPlan\x12'.api.base.subscription.QueryPlanRequest\x1a%.api.base.subscription.PlanMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/manage/plan/query\x12\x80\x01\n" +
+	"\fQueryOnePlan\x12'.api.base.subscription.QueryPlanRequest\x1a&.api.base.subscription.PlanDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/subscription/manage/plan/queryOne\x12\x8f\x01\n" +
+	"\tQueryPlan\x12'.api.base.subscription.QueryPlanRequest\x1a$.api.base.subscription.PlanRowsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/manage/plan/query\x12\x80\x01\n" +
 	"\tCountPlan\x12'.api.base.subscription.QueryPlanRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/manage/plan/count\x12\x8c\x01\n" +
-	"\bListPlan\x12&.api.base.subscription.ListPlanRequest\x1a$.api.base.subscription.PlanListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/subscription/manage/plan/list\x12\x92\x01\n" +
-	"\vDetailQuota\x12&.api.base.subscription.OneQuotaRequest\x1a'.api.base.subscription.QuotaDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/subscription/manage/quota/detail\x12\x91\x01\n" +
-	"\n" +
-	"MultiQuota\x12(.api.base.subscription.MultiQuotaRequest\x1a&.api.base.subscription.QuotaMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/subscription/manage/quota/multi\x12\x9b\x01\n" +
-	"\rQueryOneQuota\x12(.api.base.subscription.QueryQuotaRequest\x1a'.api.base.subscription.QuotaDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/subscription/manage/quota/queryOne\x12\x94\x01\n" +
-	"\n" +
-	"QueryQuota\x12(.api.base.subscription.QueryQuotaRequest\x1a&.api.base.subscription.QuotaMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/subscription/manage/quota/query\x12\x83\x01\n" +
-	"\n" +
-	"CountQuota\x12(.api.base.subscription.QueryQuotaRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/subscription/manage/quota/count\x12\x90\x01\n" +
-	"\tListQuota\x12'.api.base.subscription.ListQuotaRequest\x1a%.api.base.subscription.QuotaListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/manage/quota/list\x12\xae\x01\n" +
+	"\bListPlan\x12&.api.base.subscription.ListPlanRequest\x1a$.api.base.subscription.PlanListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/subscription/manage/plan/list\x12\xae\x01\n" +
 	"\x12DetailSubscription\x12-.api.base.subscription.OneSubscriptionRequest\x1a..api.base.subscription.SubscriptionDetailReply\"9\x82\xd3\xe4\x93\x023\x121/api/base/subscription/manage/subscription/detail\x12\xad\x01\n" +
 	"\x11MultiSubscription\x12/.api.base.subscription.MultiSubscriptionRequest\x1a-.api.base.subscription.SubscriptionMultiReply\"8\x82\xd3\xe4\x93\x022\x120/api/base/subscription/manage/subscription/multi\x12\xb7\x01\n" +
 	"\x14QueryOneSubscription\x12/.api.base.subscription.QuerySubscriptionRequest\x1a..api.base.subscription.SubscriptionDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/base/subscription/manage/subscription/queryOne\x12\xb0\x01\n" +
 	"\x11QuerySubscription\x12/.api.base.subscription.QuerySubscriptionRequest\x1a-.api.base.subscription.SubscriptionMultiReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/manage/subscription/query\x12\x98\x01\n" +
 	"\x11CountSubscription\x12/.api.base.subscription.QuerySubscriptionRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/manage/subscription/count\x12\xac\x01\n" +
-	"\x10ListSubscription\x12..api.base.subscription.ListSubscriptionRequest\x1a,.api.base.subscription.SubscriptionListReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/subscription/list\x12\xaa\x01\n" +
-	"\x11DetailUsageRecord\x12,.api.base.subscription.OneUsageRecordRequest\x1a-.api.base.subscription.UsageRecordDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/base/subscription/manage/usageRecord/detail\x12\xa9\x01\n" +
-	"\x10MultiUsageRecord\x12..api.base.subscription.MultiUsageRecordRequest\x1a,.api.base.subscription.UsageRecordMultiReply\"7\x82\xd3\xe4\x93\x021\x12//api/base/subscription/manage/usageRecord/multi\x12\xb3\x01\n" +
-	"\x13QueryOneUsageRecord\x12..api.base.subscription.QueryUsageRecordRequest\x1a-.api.base.subscription.UsageRecordDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/base/subscription/manage/usageRecord/queryOne\x12\xac\x01\n" +
-	"\x10QueryUsageRecord\x12..api.base.subscription.QueryUsageRecordRequest\x1a,.api.base.subscription.UsageRecordMultiReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/usageRecord/query\x12\x95\x01\n" +
-	"\x10CountUsageRecord\x12..api.base.subscription.QueryUsageRecordRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/usageRecord/count\x12\xa8\x01\n" +
-	"\x0fListUsageRecord\x12-.api.base.subscription.ListUsageRecordRequest\x1a+.api.base.subscription.UsageRecordListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/subscription/manage/usageRecord/listB\\\n" +
+	"\x10ListSubscription\x12..api.base.subscription.ListSubscriptionRequest\x1a,.api.base.subscription.SubscriptionListReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/subscription/listB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_auto_service_proto_goTypes = []any{
@@ -73,32 +58,19 @@ var file_base_subscription_v1_auto_service_proto_goTypes = []any{
 	(*MultiPlanRequest)(nil),         // 4: api.base.subscription.MultiPlanRequest
 	(*QueryPlanRequest)(nil),         // 5: api.base.subscription.QueryPlanRequest
 	(*ListPlanRequest)(nil),          // 6: api.base.subscription.ListPlanRequest
-	(*OneQuotaRequest)(nil),          // 7: api.base.subscription.OneQuotaRequest
-	(*MultiQuotaRequest)(nil),        // 8: api.base.subscription.MultiQuotaRequest
-	(*QueryQuotaRequest)(nil),        // 9: api.base.subscription.QueryQuotaRequest
-	(*ListQuotaRequest)(nil),         // 10: api.base.subscription.ListQuotaRequest
-	(*OneSubscriptionRequest)(nil),   // 11: api.base.subscription.OneSubscriptionRequest
-	(*MultiSubscriptionRequest)(nil), // 12: api.base.subscription.MultiSubscriptionRequest
-	(*QuerySubscriptionRequest)(nil), // 13: api.base.subscription.QuerySubscriptionRequest
-	(*ListSubscriptionRequest)(nil),  // 14: api.base.subscription.ListSubscriptionRequest
-	(*OneUsageRecordRequest)(nil),    // 15: api.base.subscription.OneUsageRecordRequest
-	(*MultiUsageRecordRequest)(nil),  // 16: api.base.subscription.MultiUsageRecordRequest
-	(*QueryUsageRecordRequest)(nil),  // 17: api.base.subscription.QueryUsageRecordRequest
-	(*ListUsageRecordRequest)(nil),   // 18: api.base.subscription.ListUsageRecordRequest
-	(*v1.Bool)(nil),                  // 19: api.apicommon.Bool
-	(*PlanDetailReply)(nil),          // 20: api.base.subscription.PlanDetailReply
-	(*PlanMultiReply)(nil),           // 21: api.base.subscription.PlanMultiReply
-	(*v1.BigNum)(nil),                // 22: api.apicommon.BigNum
-	(*PlanListReply)(nil),            // 23: api.base.subscription.PlanListReply
-	(*QuotaDetailReply)(nil),         // 24: api.base.subscription.QuotaDetailReply
-	(*QuotaMultiReply)(nil),          // 25: api.base.subscription.QuotaMultiReply
-	(*QuotaListReply)(nil),           // 26: api.base.subscription.QuotaListReply
-	(*SubscriptionDetailReply)(nil),  // 27: api.base.subscription.SubscriptionDetailReply
-	(*SubscriptionMultiReply)(nil),   // 28: api.base.subscription.SubscriptionMultiReply
-	(*SubscriptionListReply)(nil),    // 29: api.base.subscription.SubscriptionListReply
-	(*UsageRecordDetailReply)(nil),   // 30: api.base.subscription.UsageRecordDetailReply
-	(*UsageRecordMultiReply)(nil),    // 31: api.base.subscription.UsageRecordMultiReply
-	(*UsageRecordListReply)(nil),     // 32: api.base.subscription.UsageRecordListReply
+	(*OneSubscriptionRequest)(nil),   // 7: api.base.subscription.OneSubscriptionRequest
+	(*MultiSubscriptionRequest)(nil), // 8: api.base.subscription.MultiSubscriptionRequest
+	(*QuerySubscriptionRequest)(nil), // 9: api.base.subscription.QuerySubscriptionRequest
+	(*ListSubscriptionRequest)(nil),  // 10: api.base.subscription.ListSubscriptionRequest
+	(*v1.Bool)(nil),                  // 11: api.apicommon.Bool
+	(*PlanDetailReply)(nil),          // 12: api.base.subscription.PlanDetailReply
+	(*PlanMultiReply)(nil),           // 13: api.base.subscription.PlanMultiReply
+	(*PlanRowsReply)(nil),            // 14: api.base.subscription.PlanRowsReply
+	(*v1.BigNum)(nil),                // 15: api.apicommon.BigNum
+	(*PlanListReply)(nil),            // 16: api.base.subscription.PlanListReply
+	(*SubscriptionDetailReply)(nil),  // 17: api.base.subscription.SubscriptionDetailReply
+	(*SubscriptionMultiReply)(nil),   // 18: api.base.subscription.SubscriptionMultiReply
+	(*SubscriptionListReply)(nil),    // 19: api.base.subscription.SubscriptionListReply
 }
 var file_base_subscription_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.subscription.BaseSubscriptionManage.Health:input_type -> google.protobuf.Empty
@@ -110,53 +82,29 @@ var file_base_subscription_v1_auto_service_proto_depIdxs = []int32{
 	5,  // 6: api.base.subscription.BaseSubscriptionManage.QueryPlan:input_type -> api.base.subscription.QueryPlanRequest
 	5,  // 7: api.base.subscription.BaseSubscriptionManage.CountPlan:input_type -> api.base.subscription.QueryPlanRequest
 	6,  // 8: api.base.subscription.BaseSubscriptionManage.ListPlan:input_type -> api.base.subscription.ListPlanRequest
-	7,  // 9: api.base.subscription.BaseSubscriptionManage.DetailQuota:input_type -> api.base.subscription.OneQuotaRequest
-	8,  // 10: api.base.subscription.BaseSubscriptionManage.MultiQuota:input_type -> api.base.subscription.MultiQuotaRequest
-	9,  // 11: api.base.subscription.BaseSubscriptionManage.QueryOneQuota:input_type -> api.base.subscription.QueryQuotaRequest
-	9,  // 12: api.base.subscription.BaseSubscriptionManage.QueryQuota:input_type -> api.base.subscription.QueryQuotaRequest
-	9,  // 13: api.base.subscription.BaseSubscriptionManage.CountQuota:input_type -> api.base.subscription.QueryQuotaRequest
-	10, // 14: api.base.subscription.BaseSubscriptionManage.ListQuota:input_type -> api.base.subscription.ListQuotaRequest
-	11, // 15: api.base.subscription.BaseSubscriptionManage.DetailSubscription:input_type -> api.base.subscription.OneSubscriptionRequest
-	12, // 16: api.base.subscription.BaseSubscriptionManage.MultiSubscription:input_type -> api.base.subscription.MultiSubscriptionRequest
-	13, // 17: api.base.subscription.BaseSubscriptionManage.QueryOneSubscription:input_type -> api.base.subscription.QuerySubscriptionRequest
-	13, // 18: api.base.subscription.BaseSubscriptionManage.QuerySubscription:input_type -> api.base.subscription.QuerySubscriptionRequest
-	13, // 19: api.base.subscription.BaseSubscriptionManage.CountSubscription:input_type -> api.base.subscription.QuerySubscriptionRequest
-	14, // 20: api.base.subscription.BaseSubscriptionManage.ListSubscription:input_type -> api.base.subscription.ListSubscriptionRequest
-	15, // 21: api.base.subscription.BaseSubscriptionManage.DetailUsageRecord:input_type -> api.base.subscription.OneUsageRecordRequest
-	16, // 22: api.base.subscription.BaseSubscriptionManage.MultiUsageRecord:input_type -> api.base.subscription.MultiUsageRecordRequest
-	17, // 23: api.base.subscription.BaseSubscriptionManage.QueryOneUsageRecord:input_type -> api.base.subscription.QueryUsageRecordRequest
-	17, // 24: api.base.subscription.BaseSubscriptionManage.QueryUsageRecord:input_type -> api.base.subscription.QueryUsageRecordRequest
-	17, // 25: api.base.subscription.BaseSubscriptionManage.CountUsageRecord:input_type -> api.base.subscription.QueryUsageRecordRequest
-	18, // 26: api.base.subscription.BaseSubscriptionManage.ListUsageRecord:input_type -> api.base.subscription.ListUsageRecordRequest
-	19, // 27: api.base.subscription.BaseSubscriptionManage.Health:output_type -> api.apicommon.Bool
-	20, // 28: api.base.subscription.BaseSubscriptionManage.AddPlan:output_type -> api.base.subscription.PlanDetailReply
-	20, // 29: api.base.subscription.BaseSubscriptionManage.EditPlan:output_type -> api.base.subscription.PlanDetailReply
-	20, // 30: api.base.subscription.BaseSubscriptionManage.DetailPlan:output_type -> api.base.subscription.PlanDetailReply
-	21, // 31: api.base.subscription.BaseSubscriptionManage.MultiPlan:output_type -> api.base.subscription.PlanMultiReply
-	20, // 32: api.base.subscription.BaseSubscriptionManage.QueryOnePlan:output_type -> api.base.subscription.PlanDetailReply
-	21, // 33: api.base.subscription.BaseSubscriptionManage.QueryPlan:output_type -> api.base.subscription.PlanMultiReply
-	22, // 34: api.base.subscription.BaseSubscriptionManage.CountPlan:output_type -> api.apicommon.BigNum
-	23, // 35: api.base.subscription.BaseSubscriptionManage.ListPlan:output_type -> api.base.subscription.PlanListReply
-	24, // 36: api.base.subscription.BaseSubscriptionManage.DetailQuota:output_type -> api.base.subscription.QuotaDetailReply
-	25, // 37: api.base.subscription.BaseSubscriptionManage.MultiQuota:output_type -> api.base.subscription.QuotaMultiReply
-	24, // 38: api.base.subscription.BaseSubscriptionManage.QueryOneQuota:output_type -> api.base.subscription.QuotaDetailReply
-	25, // 39: api.base.subscription.BaseSubscriptionManage.QueryQuota:output_type -> api.base.subscription.QuotaMultiReply
-	22, // 40: api.base.subscription.BaseSubscriptionManage.CountQuota:output_type -> api.apicommon.BigNum
-	26, // 41: api.base.subscription.BaseSubscriptionManage.ListQuota:output_type -> api.base.subscription.QuotaListReply
-	27, // 42: api.base.subscription.BaseSubscriptionManage.DetailSubscription:output_type -> api.base.subscription.SubscriptionDetailReply
-	28, // 43: api.base.subscription.BaseSubscriptionManage.MultiSubscription:output_type -> api.base.subscription.SubscriptionMultiReply
-	27, // 44: api.base.subscription.BaseSubscriptionManage.QueryOneSubscription:output_type -> api.base.subscription.SubscriptionDetailReply
-	28, // 45: api.base.subscription.BaseSubscriptionManage.QuerySubscription:output_type -> api.base.subscription.SubscriptionMultiReply
-	22, // 46: api.base.subscription.BaseSubscriptionManage.CountSubscription:output_type -> api.apicommon.BigNum
-	29, // 47: api.base.subscription.BaseSubscriptionManage.ListSubscription:output_type -> api.base.subscription.SubscriptionListReply
-	30, // 48: api.base.subscription.BaseSubscriptionManage.DetailUsageRecord:output_type -> api.base.subscription.UsageRecordDetailReply
-	31, // 49: api.base.subscription.BaseSubscriptionManage.MultiUsageRecord:output_type -> api.base.subscription.UsageRecordMultiReply
-	30, // 50: api.base.subscription.BaseSubscriptionManage.QueryOneUsageRecord:output_type -> api.base.subscription.UsageRecordDetailReply
-	31, // 51: api.base.subscription.BaseSubscriptionManage.QueryUsageRecord:output_type -> api.base.subscription.UsageRecordMultiReply
-	22, // 52: api.base.subscription.BaseSubscriptionManage.CountUsageRecord:output_type -> api.apicommon.BigNum
-	32, // 53: api.base.subscription.BaseSubscriptionManage.ListUsageRecord:output_type -> api.base.subscription.UsageRecordListReply
-	27, // [27:54] is the sub-list for method output_type
-	0,  // [0:27] is the sub-list for method input_type
+	7,  // 9: api.base.subscription.BaseSubscriptionManage.DetailSubscription:input_type -> api.base.subscription.OneSubscriptionRequest
+	8,  // 10: api.base.subscription.BaseSubscriptionManage.MultiSubscription:input_type -> api.base.subscription.MultiSubscriptionRequest
+	9,  // 11: api.base.subscription.BaseSubscriptionManage.QueryOneSubscription:input_type -> api.base.subscription.QuerySubscriptionRequest
+	9,  // 12: api.base.subscription.BaseSubscriptionManage.QuerySubscription:input_type -> api.base.subscription.QuerySubscriptionRequest
+	9,  // 13: api.base.subscription.BaseSubscriptionManage.CountSubscription:input_type -> api.base.subscription.QuerySubscriptionRequest
+	10, // 14: api.base.subscription.BaseSubscriptionManage.ListSubscription:input_type -> api.base.subscription.ListSubscriptionRequest
+	11, // 15: api.base.subscription.BaseSubscriptionManage.Health:output_type -> api.apicommon.Bool
+	12, // 16: api.base.subscription.BaseSubscriptionManage.AddPlan:output_type -> api.base.subscription.PlanDetailReply
+	12, // 17: api.base.subscription.BaseSubscriptionManage.EditPlan:output_type -> api.base.subscription.PlanDetailReply
+	12, // 18: api.base.subscription.BaseSubscriptionManage.DetailPlan:output_type -> api.base.subscription.PlanDetailReply
+	13, // 19: api.base.subscription.BaseSubscriptionManage.MultiPlan:output_type -> api.base.subscription.PlanMultiReply
+	12, // 20: api.base.subscription.BaseSubscriptionManage.QueryOnePlan:output_type -> api.base.subscription.PlanDetailReply
+	14, // 21: api.base.subscription.BaseSubscriptionManage.QueryPlan:output_type -> api.base.subscription.PlanRowsReply
+	15, // 22: api.base.subscription.BaseSubscriptionManage.CountPlan:output_type -> api.apicommon.BigNum
+	16, // 23: api.base.subscription.BaseSubscriptionManage.ListPlan:output_type -> api.base.subscription.PlanListReply
+	17, // 24: api.base.subscription.BaseSubscriptionManage.DetailSubscription:output_type -> api.base.subscription.SubscriptionDetailReply
+	18, // 25: api.base.subscription.BaseSubscriptionManage.MultiSubscription:output_type -> api.base.subscription.SubscriptionMultiReply
+	17, // 26: api.base.subscription.BaseSubscriptionManage.QueryOneSubscription:output_type -> api.base.subscription.SubscriptionDetailReply
+	18, // 27: api.base.subscription.BaseSubscriptionManage.QuerySubscription:output_type -> api.base.subscription.SubscriptionMultiReply
+	15, // 28: api.base.subscription.BaseSubscriptionManage.CountSubscription:output_type -> api.apicommon.BigNum
+	19, // 29: api.base.subscription.BaseSubscriptionManage.ListSubscription:output_type -> api.base.subscription.SubscriptionListReply
+	15, // [15:30] is the sub-list for method output_type
+	0,  // [0:15] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

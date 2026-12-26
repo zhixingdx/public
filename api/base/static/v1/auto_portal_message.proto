@@ -1495,6 +1495,46 @@ message ImageCategoryPortalListReply {
   int32 totalPages = 5;
 }
 
+message OneQuotaRulePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiQuotaRulePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message QuotaRulePortalDetailReply {
+  // ID
+  string id = 1;
+  // 单位、人员池、个人或模块
+  string scope = 2;
+  // 稳定账号或模块码，个人空主体表示每人默认
+  string subject = 3;
+  // 字节上限，零禁止新增
+  int64 limitBytes = 4;
+  // 调额的乐观锁版本
+  int64 revision = 5;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message QuotaRulePortalMultiReply {
+  repeated QuotaRulePortalDetailReply data = 1;
+}
+
+message QuotaRulePortalListReply {
+  repeated QuotaRulePortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
 // 恢复存储配置归档请求
 message RestoreSecretPortalRequest {
   // 审计归档记录 ID
@@ -1531,8 +1571,8 @@ message AddSecretPortalRequest {
   ];
   // [必填] 默认配置
   BucketConfig default = 4 [(buf.validate.field).required = true];
-  // [必填] 配置列表
-  repeated BucketConfig configs = 5 [(buf.validate.field).required = true];
+  // 按服务覆盖的桶配置，留空时使用默认桶
+  repeated BucketConfig configs = 5;
   // [必填] 加密存储的访问密钥 ID
   string secretID = 211 [
     (buf.validate.field).required = true,
@@ -1553,9 +1593,9 @@ message EditSecretPortalRequest {
   optional string provider = 3 [(buf.validate.field).string = {max_bytes: 63}];
   // 默认配置
   BucketConfig default = 4;
-  // 配置列表
+  // 按服务覆盖的桶配置，留空时使用默认桶
   repeated BucketConfig configs = 5;
-  // 配置列表 为空时忽略更新
+  // 按服务覆盖的桶配置，留空时使用默认桶 为空时忽略更新
   bool configsIgnoreUpdateIfEmpty = 601;
   // 加密存储的访问密钥 ID
   optional string secretID = 211 [(buf.validate.field).string = {max_bytes: 127}];
@@ -1723,7 +1763,7 @@ message SecretPortalDetailReply {
   string provider = 3;
   // 默认配置
   BucketConfig default = 4;
-  // 配置列表
+  // 按服务覆盖的桶配置，留空时使用默认桶
   repeated BucketConfig configs = 5;
   // 创建时间
   int64 createTime = 201;
@@ -2232,6 +2272,38 @@ message UploadTaskPortalRowsReply {
 
 message UploadTaskPortalListReply {
   repeated UploadTaskPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message OneUsageTotalPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiUsageTotalPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message UsageTotalPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message UsageTotalPortalMultiReply {
+  repeated UsageTotalPortalDetailReply data = 1;
+}
+
+message UsageTotalPortalListReply {
+  repeated UsageTotalPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;

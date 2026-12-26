@@ -147,6 +147,8 @@ message Attendee {
     ignore : IGNORE_IF_ZERO_VALUE,
     string : {in : [ "details", "free_busy_only", "hidden" ]}
   } ];
+  // 受邀员工所属单位，留空表示日程所属单位。
+  string tenantID = 6 [ (buf.validate.field).string.max_bytes = 63 ];
 }
 
 // Reminder 是 Event 的投递规则。
@@ -273,6 +275,14 @@ message Occurrence {
   // 仅 Manageable 视图返回当前物理 Event 的参与者；My/Accessible
   // 不暴露他人主体。
   repeated Attendee attendees = 12;
+  // 本人列表和详情在可看明细时返回本人关系。owner 表示日历所有者。
+  string myRole = 13;
+  string myResponseStatus = 14;
+  // 对象状态允许的 RPC 方法名，执行时仍须通过员工授权或成员身份核验。
+  repeated string myActions = 15;
+  string transparency = 16;
+  // 跨单位邀请的来源单位，本单位留空。
+  string eventTenantID = 17;
 }
 
 // Page 使用密封 keyset cursor，不公开 offset；limit=0 时由服务端归一默认 50。
@@ -461,6 +471,24 @@ message OccurrenceReply {
   Occurrence occurrence = 1;
   // 有权查看详情时提供 family CAS 版本，供单次改时和邀请答复复核。
   int64 eventVersion = 2;
+  // 仅个人日历所有者调用 GetMyOccurrence 时返回。
+  MyEventInfo myEvent = 3;
+}
+
+// MyEventInfo 提供整组编辑的根日程原值，避免用某次覆盖值覆盖全组。
+message MyEventInfo {
+  string title = 1;
+  string content = 2;
+  string location = 3;
+  string visibility = 4;
+  EventTime time = 5;
+  string transparency = 6;
+  string timezone = 7;
+  string timezoneVersion = 8;
+  bool isRecurring = 9;
+  bool isSplit = 10;
+  // 仅本人发起的日程可见当前单次的邀请和答复。
+  repeated Attendee attendees = 11;
 }
 
 message OccurrenceListReply {
@@ -807,6 +835,8 @@ message OccurrenceIDRequest {
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
   string eventID = 2 [ (buf.validate.field).string.max_bytes = 15 ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 0 ];
+  // 仅本人查询外部邀请时指定来源单位。
+  string eventTenantID = 4 [ (buf.validate.field).string.max_bytes = 63 ];
 }
 
 // OccurrenceSession 只记录实际开始的发生项执行事实，不随循环投影预建。
@@ -930,6 +960,8 @@ message RespondInvitationRequest {
   string responseStatus = 4 [ (buf.validate.field).string = {
     in : [ "accepted", "declined", "tentative" ]
   } ];
+  // 仅回复外部邀请时指定来源单位。
+  string eventTenantID = 5 [ (buf.validate.field).string.max_bytes = 63 ];
 }
 
 message BizCallRequest {

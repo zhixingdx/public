@@ -8,9 +8,11 @@ package ai
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,15 +21,375 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedAiManagePlus_IssueAccessToken_FullMethodName = "/api.shared.ai.SharedAiManagePlus/IssueAccessToken"
+	SharedAiManagePlus_QueryAgentBindings_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/QueryAgentBindings"
+	SharedAiManagePlus_AgentBindingHistory_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/AgentBindingHistory"
+	SharedAiManagePlus_AgentBindingAssets_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/AgentBindingAssets"
+	SharedAiManagePlus_SaveAgentBindingDraft_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/SaveAgentBindingDraft"
+	SharedAiManagePlus_PreviewAgentBinding_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/PreviewAgentBinding"
+	SharedAiManagePlus_PublishAgentBinding_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/PublishAgentBinding"
+	SharedAiManagePlus_ManageAgentBinding_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/ManageAgentBinding"
+	SharedAiManagePlus_SetAgentBusinessEligibility_FullMethodName     = "/api.shared.ai.SharedAiManagePlus/SetAgentBusinessEligibility"
+	SharedAiManagePlus_ListAgentBindings_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/ListAgentBindings"
+	SharedAiManagePlus_ResolveAgentBindings_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/ResolveAgentBindings"
+	SharedAiManagePlus_PrepareAgentTrial_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/PrepareAgentTrial"
+	SharedAiManagePlus_StartAgentTrial_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/StartAgentTrial"
+	SharedAiManagePlus_GetAgentTrial_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/GetAgentTrial"
+	SharedAiManagePlus_OpenReviewMaterial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/OpenReviewMaterial"
+	SharedAiManagePlus_PrepareEvalBatch_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/PrepareEvalBatch"
+	SharedAiManagePlus_StartEvalBatch_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/StartEvalBatch"
+	SharedAiManagePlus_GetEvalBatch_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/GetEvalBatch"
+	SharedAiManagePlus_StopEvalBatch_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/StopEvalBatch"
+	SharedAiManagePlus_PrepareTrial_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/PrepareTrial"
+	SharedAiManagePlus_StartTrial_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/StartTrial"
+	SharedAiManagePlus_GetTrial_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/GetTrial"
+	SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/PrepareReadonlyTrial"
+	SharedAiManagePlus_StartReadonlyTrial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/StartReadonlyTrial"
+	SharedAiManagePlus_GetReadonlyTrial_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/GetReadonlyTrial"
+	SharedAiManagePlus_PrepareKnowledgeTrial_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/PrepareKnowledgeTrial"
+	SharedAiManagePlus_StartKnowledgeTrial_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/StartKnowledgeTrial"
+	SharedAiManagePlus_GetKnowledgeTrial_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetKnowledgeTrial"
+	SharedAiManagePlus_PrepareGroundedTrial_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/PrepareGroundedTrial"
+	SharedAiManagePlus_StartGroundedTrial_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/StartGroundedTrial"
+	SharedAiManagePlus_GetGroundedTrial_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/GetGroundedTrial"
+	SharedAiManagePlus_CancelRun_FullMethodName                       = "/api.shared.ai.SharedAiManagePlus/CancelRun"
+	SharedAiManagePlus_CompareRuns_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/CompareRuns"
+	SharedAiManagePlus_NominateSample_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/NominateSample"
+	SharedAiManagePlus_ApplyCandidate_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/ApplyCandidate"
+	SharedAiManagePlus_GetMyRun_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/GetMyRun"
+	SharedAiManagePlus_ListRuns_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/ListRuns"
+	SharedAiManagePlus_GetRun_FullMethodName                          = "/api.shared.ai.SharedAiManagePlus/GetRun"
+	SharedAiManagePlus_ListSteps_FullMethodName                       = "/api.shared.ai.SharedAiManagePlus/ListSteps"
+	SharedAiManagePlus_GetEvidence_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/GetEvidence"
+	SharedAiManagePlus_UploadCredential_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UploadCredential"
+	SharedAiManagePlus_ResolveBoundExecution_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/ResolveBoundExecution"
+	SharedAiManagePlus_RunBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/RunBoundExecution"
+	SharedAiManagePlus_GetBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetBoundExecution"
+	SharedAiManagePlus_CheckBoundAgent_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/CheckBoundAgent"
+	SharedAiManagePlus_RunBoundAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RunBoundAgent"
+	SharedAiManagePlus_LookupRunByCommand_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/LookupRunByCommand"
+	SharedAiManagePlus_BatchProjectCharges_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/BatchProjectCharges"
+	SharedAiManagePlus_IssueAccessToken_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/IssueAccessToken"
+	SharedAiManagePlus_RenameMyConversation_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/RenameMyConversation"
+	SharedAiManagePlus_SetMyConversationFavorite_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
+	SharedAiManagePlus_DeleteMyConversation_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/DeleteMyConversation"
+	SharedAiManagePlus_FeedbackMyMessage_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/FeedbackMyMessage"
+	SharedAiManagePlus_ListMyConversations_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/ListMyConversations"
+	SharedAiManagePlus_GetMyConversation_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetMyConversation"
+	SharedAiManagePlus_ListMyMessages_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/ListMyMessages"
+	SharedAiManagePlus_ListAgentGrants_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListAgentGrants"
+	SharedAiManagePlus_UpsertAgentGrant_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant"
+	SharedAiManagePlus_ListProviders_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/ListProviders"
+	SharedAiManagePlus_ListAgents_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/ListAgents"
+	SharedAiManagePlus_ListConfigShares_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/ListConfigShares"
+	SharedAiManagePlus_DiscoverApplications_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/DiscoverApplications"
+	SharedAiManagePlus_TestProvider_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/TestProvider"
+	SharedAiManagePlus_ListAvailableConfigs_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/ListAvailableConfigs"
+	SharedAiManagePlus_PublishConfigShare_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/PublishConfigShare"
+	SharedAiManagePlus_RevokeConfigShare_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/RevokeConfigShare"
+	SharedAiManagePlus_ControlConfig_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/ControlConfig"
+	SharedAiManagePlus_RunAgent_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/RunAgent"
+	SharedAiManagePlus_CreateAccessToken_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/CreateAccessToken"
+	SharedAiManagePlus_TranslateText_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/TranslateText"
+	SharedAiManagePlus_UpdateConfigShareQuota_FullMethodName          = "/api.shared.ai.SharedAiManagePlus/UpdateConfigShareQuota"
+	SharedAiManagePlus_GetUsageSummary_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/GetUsageSummary"
+	SharedAiManagePlus_DebugAgent_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/DebugAgent"
+	SharedAiManagePlus_GetAgentDebugReport_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/GetAgentDebugReport"
+	SharedAiManagePlus_PublishAgentPublication_FullMethodName         = "/api.shared.ai.SharedAiManagePlus/PublishAgentPublication"
+	SharedAiManagePlus_UnpublishAgentPublication_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/UnpublishAgentPublication"
+	SharedAiManagePlus_ListAgentPublications_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/ListAgentPublications"
+	SharedAiManagePlus_ListPlazaAgents_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListPlazaAgents"
+	SharedAiManagePlus_GetPlazaAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/GetPlazaAgent"
+	SharedAiManagePlus_SetMyAgentFavorite_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/SetMyAgentFavorite"
+	SharedAiManagePlus_RunPlazaAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RunPlazaAgent"
+	SharedAiManagePlus_PublishMyMessageArtifact_FullMethodName        = "/api.shared.ai.SharedAiManagePlus/PublishMyMessageArtifact"
+	SharedAiManagePlus_ListMyArtifacts_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListMyArtifacts"
+	SharedAiManagePlus_GetMyArtifact_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/GetMyArtifact"
+	SharedAiManagePlus_SaveMyArtifact_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/SaveMyArtifact"
+	SharedAiManagePlus_ListAccessibleLibraries_FullMethodName         = "/api.shared.ai.SharedAiManagePlus/ListAccessibleLibraries"
+	SharedAiManagePlus_BindAgentLibrary_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/BindAgentLibrary"
+	SharedAiManagePlus_UnbindAgentLibrary_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/UnbindAgentLibrary"
+	SharedAiManagePlus_ListAgentLibraries_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/ListAgentLibraries"
+	SharedAiManagePlus_RetrieveAccessibleLibraryChunks_FullMethodName = "/api.shared.ai.SharedAiManagePlus/RetrieveAccessibleLibraryChunks"
+	SharedAiManagePlus_SetSkillVisibility_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/SetSkillVisibility"
+	SharedAiManagePlus_ListAccessibleSkills_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/ListAccessibleSkills"
+	SharedAiManagePlus_BindAgentSkill_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/BindAgentSkill"
+	SharedAiManagePlus_UnbindAgentSkill_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UnbindAgentSkill"
+	SharedAiManagePlus_ListAgentSkills_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListAgentSkills"
+	SharedAiManagePlus_UpsertOntologyAgentBinding_FullMethodName      = "/api.shared.ai.SharedAiManagePlus/UpsertOntologyAgentBinding"
+	SharedAiManagePlus_ListOntologyAgentBindings_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/ListOntologyAgentBindings"
+	SharedAiManagePlus_ListMyAgentCatalog_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/ListMyAgentCatalog"
+	SharedAiManagePlus_ListMyAgents_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/ListMyAgents"
+	SharedAiManagePlus_GetMyAgent_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/GetMyAgent"
+	SharedAiManagePlus_SaveMyAgent_FullMethodName                     = "/api.shared.ai.SharedAiManagePlus/SaveMyAgent"
+	SharedAiManagePlus_DeleteMyAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/DeleteMyAgent"
+	SharedAiManagePlus_TestSpeechConfig_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/TestSpeechConfig"
+	SharedAiManagePlus_SetVoiceToneVisibility_FullMethodName          = "/api.shared.ai.SharedAiManagePlus/SetVoiceToneVisibility"
+	SharedAiManagePlus_ListAccessibleVoiceTones_FullMethodName        = "/api.shared.ai.SharedAiManagePlus/ListAccessibleVoiceTones"
+	SharedAiManagePlus_BindAgentVoiceTone_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/BindAgentVoiceTone"
+	SharedAiManagePlus_UnbindAgentVoiceTone_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/UnbindAgentVoiceTone"
+	SharedAiManagePlus_ListAgentVoiceTones_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/ListAgentVoiceTones"
+	SharedAiManagePlus_SetDigitalHumanVisibility_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/SetDigitalHumanVisibility"
+	SharedAiManagePlus_ListAccessibleDigitalHumans_FullMethodName     = "/api.shared.ai.SharedAiManagePlus/ListAccessibleDigitalHumans"
+	SharedAiManagePlus_BindAgentDigitalHuman_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/BindAgentDigitalHuman"
+	SharedAiManagePlus_UnbindAgentDigitalHuman_FullMethodName         = "/api.shared.ai.SharedAiManagePlus/UnbindAgentDigitalHuman"
+	SharedAiManagePlus_ListAgentDigitalHumans_FullMethodName          = "/api.shared.ai.SharedAiManagePlus/ListAgentDigitalHumans"
+	SharedAiManagePlus_TextToSpeech_FullMethodName                    = "/api.shared.ai.SharedAiManagePlus/TextToSpeech"
+	SharedAiManagePlus_StreamSpeechTTS_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/StreamSpeechTTS"
+	SharedAiManagePlus_StreamSpeechASR_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/StreamSpeechASR"
+	SharedAiManagePlus_StreamSpeechRealtime_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/StreamSpeechRealtime"
+	SharedAiManagePlus_GetMySpeechProfile_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/GetMySpeechProfile"
+	SharedAiManagePlus_MyTextToSpeech_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/MyTextToSpeech"
+	SharedAiManagePlus_CreateMySpeechSession_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/CreateMySpeechSession"
 )
 
 // SharedAiManagePlusClient is the client API for SharedAiManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 查询本渠道业务绑定与生效版本
+	QueryAgentBindings(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingRecords, error)
+	// 查看业务绑定版本历史
+	AgentBindingHistory(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingHistory, error)
+	// 查看指定用途的已发布助手和可用授权
+	AgentBindingAssets(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingAssets, error)
+	// 创建或编辑业务绑定草稿
+	SaveAgentBindingDraft(ctx context.Context, in *BindingDraft, opts ...grpc.CallOption) (*BindingRecord, error)
+	// 预检绑定发布、历史激活与使用范围
+	PreviewAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingPreview, error)
+	// 发布或激活已预检的业务绑定版本
+	PublishAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error)
+	// 控制业务绑定启停、版本停用、弃稿或退役
+	ManageAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error)
+	// 停用或重新核准本单位智能体版本的业务使用资格
+	SetAgentBusinessEligibility(ctx context.Context, in *BusinessEligibility, opts ...grpc.CallOption) (*BindingAsset, error)
+	// 仅受信项目、测评与运营服务按当前消费单位查询用途候选
+	ListAgentBindings(ctx context.Context, in *AgentBindingQuery, opts ...grpc.CallOption) (*BindingChoices, error)
+	// 仅受信项目、测评与运营服务按当前消费单位解析确切绑定版本
+	ResolveAgentBindings(ctx context.Context, in *AgentBindingResolution, opts ...grpc.CallOption) (*BindingChoices, error)
+	// 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+	PrepareAgentTrial(ctx context.Context, in *AgentTrialSpec, opts ...grpc.CallOption) (*AgentTrialPlan, error)
+	// 明确确认后仅受理一次合成 Agent 试跑。
+	StartAgentTrial(ctx context.Context, in *StartAgentTrialRequest, opts ...grpc.CallOption) (*AgentTrialRun, error)
+	// 复核本人真实 Agent 运行与对照证据，不恢复回答。
+	GetAgentTrial(ctx context.Context, in *AgentTrialKey, opts ...grpc.CallOption) (*AgentTrialRun, error)
+	// 打开本人获派的合成盲评材料
+	OpenReviewMaterial(ctx context.Context, in *OpenReviewMaterialRequest, opts ...grpc.CallOption) (*ReviewMaterialView, error)
+	// 预览本人有权执行的合成评测与最坏消耗。
+	PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error)
+	// 确认清单后按命令号受理，执行在后台推进。
+	StartEvalBatch(ctx context.Context, in *StartEvalBatchRequest, opts ...grpc.CallOption) (*EvalProgress, error)
+	// 查询本人批次进度，不返回逐条执行输入或结果。
+	GetEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error)
+	// 撤销本人批次授权，已派发的原单仍须核对。
+	StopEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error)
+	// 校验隔离试验或分叉并预览合成输入。
+	PrepareTrial(ctx context.Context, in *TrialSpec, opts ...grpc.CallOption) (*TrialPlan, error)
+	// 启动本人零外发试验。
+	StartTrial(ctx context.Context, in *StartTrialRequest, opts ...grpc.CallOption) (*TrialRun, error)
+	// 查看本人的隔离试验。
+	GetTrial(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
+	// 准备本人一次有界文本试跑，不产生真实调用。
+	PrepareReadonlyTrial(ctx context.Context, in *ReadonlyTrialSpec, opts ...grpc.CallOption) (*ReadonlyTrialPlan, error)
+	// 确认密封计划并执行一次真实推理。
+	StartReadonlyTrial(ctx context.Context, in *StartReadonlyTrialRequest, opts ...grpc.CallOption) (*ReadonlyTrialRun, error)
+	// 按本人命令号或运行号查状态，不重放答案。
+	GetReadonlyTrial(ctx context.Context, in *ReadonlyTrialKey, opts ...grpc.CallOption) (*ReadonlyTrialRun, error)
+	// 准备本人一次受限的单库检索或列出已获准目标。
+	PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialSpec, opts ...grpc.CallOption) (*KnowledgeTrialPlan, error)
+	// 按本次确认执行一次仅检索试跑。
+	StartKnowledgeTrial(ctx context.Context, in *StartKnowledgeTrialRequest, opts ...grpc.CallOption) (*KnowledgeTrialRun, error)
+	// 查看本人检索试跑并对照同范围内的结果。
+	GetKnowledgeTrial(ctx context.Context, in *KnowledgeTrialKey, opts ...grpc.CallOption) (*KnowledgeTrialRun, error)
+	// 预览本人检索后生成的范围、接收方和最高费用。
+	PrepareGroundedTrial(ctx context.Context, in *GroundedTrialSpec, opts ...grpc.CallOption) (*GroundedTrialPlan, error)
+	// 根据本人确认的外发范围检索并执行至多一次真实生成。
+	StartGroundedTrial(ctx context.Context, in *StartGroundedTrialRequest, opts ...grpc.CallOption) (*GroundedTrialRun, error)
+	// 查看本人检索后生成的诊断事实，查单不恢复回答。
+	GetGroundedTrial(ctx context.Context, in *GroundedTrialKey, opts ...grpc.CallOption) (*GroundedTrialRun, error)
+	// 按预期修订取消本人隔离试验或已授权的真实试跑。
+	CancelRun(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error)
+	// 对照本人两次试验。
+	CompareRuns(ctx context.Context, in *ComparisonRequest, opts ...grpc.CallOption) (*TrialComparison, error)
+	// 生成脱敏样本提名。
+	NominateSample(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*SamplePreview, error)
+	// 按受试版本提交候选草稿。
+	ApplyCandidate(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*AppliedCandidate, error)
+	// [免权限] 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...grpc.CallOption) (*MyRunProgress, error)
+	// 分页查询有权排查的运行摘要
+	ListRuns(ctx context.Context, in *ListRunsRequest, opts ...grpc.CallOption) (*ListRunsReply, error)
+	// 读取单次运行的诊断结论
+	GetRun(ctx context.Context, in *GetRunRequest, opts ...grpc.CallOption) (*RunSummary, error)
+	// 分页读取有权排查的运行步骤
+	ListSteps(ctx context.Context, in *ListStepsRequest, opts ...grpc.CallOption) (*ListStepsReply, error)
+	// 按当前权限查看步骤的证据摘要
+	GetEvidence(ctx context.Context, in *GetEvidenceRequest, opts ...grpc.CallOption) (*GetEvidenceReply, error)
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
+	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
+	// callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
+	// 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
+	// purpose 是服务端登记的用途代码，长度 1 至 63 字节。身份、租户、用途及 Agent 授权逐次核验。
+	// 无 HTTP 映射。禁写普通会话、禁读历史、禁用工具、检索、外部 Agent 与后台委派。
+	// 访问日志、追踪、错误详情、队列载荷均不得包含输入正文、模型输出、提示词或密钥。
+	// 解析当前发布版或核对指定版。无模型调用，不产生执行授权或访问令牌。
+	ResolveBoundExecution(ctx context.Context, in *ResolveBoundExecutionRequest, opts ...grpc.CallOption) (*ResolveBoundExecutionReply, error)
+	// 先持久化命令，再异步执行。返回受理凭据。超时先按原 commandID 查询。
+	RunBoundExecution(ctx context.Context, in *RunBoundExecutionRequest, opts ...grpc.CallOption) (*RunBoundExecutionReply, error)
+	// 仅原调用服务在原租户、用途内回查。必须重新核验授权，拒绝无权读取的结果。
+	GetBoundExecution(ctx context.Context, in *GetBoundExecutionRequest, opts ...grpc.CallOption) (*GetBoundExecutionReply, error)
+	// 仅内网，校验受限场景可用的单位智能体
+	CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error)
+	// 受托运行。项目及运营必须提供已固定的绑定、版本及目标摘要，工作室使用专用授权。
+	RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error)
+	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
+	LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error)
+	// 仅项目服务通过双向认证专口按受理命令批量核对进展、问答费用。无 HTTP，不授予执行或个人详情权限。
+	BatchProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
+	// [免权限] 修改本人会话名称
+	RenameMyConversation(ctx context.Context, in *RenameMyConversationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 置顶或取消置顶本人会话
+	SetMyConversationFavorite(ctx context.Context, in *SetMyConversationFavoriteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 删除本人会话
+	DeleteMyConversation(ctx context.Context, in *MyConversationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 提交本人消息反馈
+	FeedbackMyMessage(ctx context.Context, in *FeedbackMyMessageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 分页查询本人会话列表
+	ListMyConversations(ctx context.Context, in *MyConversationListRequest, opts ...grpc.CallOption) (*MyConversationList, error)
+	// [免权限] 获取本人会话详情
+	GetMyConversation(ctx context.Context, in *MyConversationRequest, opts ...grpc.CallOption) (*MyConversationInfo, error)
+	// [免权限] 分页查询本人会话消息
+	ListMyMessages(ctx context.Context, in *MyMessageListRequest, opts ...grpc.CallOption) (*MyMessageList, error)
+	// 官方单位分页查询本渠道智能体业务授权
+	ListAgentGrants(ctx context.Context, in *ListAgentGrantsRequest, opts ...grpc.CallOption) (*ListAgentGrantsReply, error)
+	// 官方单位签发、变更或撤销特定消费单位的进展起草授权
+	UpsertAgentGrant(ctx context.Context, in *AgentGrantItem, opts ...grpc.CallOption) (*AgentGrantItem, error)
+	// 分页查询本租户供应商摘要
+	ListProviders(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error)
+	// 分页查询本租户智能体摘要
+	ListAgents(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error)
+	// 分页查询官方租户共享配置
+	ListConfigShares(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ConfigSharePage, error)
+	// 发现供应商远端可用应用
+	DiscoverApplications(ctx context.Context, in *DiscoverApplicationsRequest, opts ...grpc.CallOption) (*DiscoverApplicationsReply, error)
+	// 测试供应商连通性与凭据配置
+	TestProvider(ctx context.Context, in *TestProviderRequest, opts ...grpc.CallOption) (*TestProviderReply, error)
+	// 查询租户可用运行配置目录
+	ListAvailableConfigs(ctx context.Context, in *ConfigCatalogRequest, opts ...grpc.CallOption) (*ConfigCatalogReply, error)
+	// 发布官方配置跨租户共享
+	PublishConfigShare(ctx context.Context, in *PublishShareRequest, opts ...grpc.CallOption) (*ConfigID, error)
+	// 撤回官方配置跨租户共享
+	RevokeConfigShare(ctx context.Context, in *ConfigID, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 启停资源或轮换运行凭据
+	ControlConfig(ctx context.Context, in *ConfigControlRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 调用已发布智能体对话
+	RunAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 签发本租户受限 AI 运行令牌
+	CreateAccessToken(ctx context.Context, in *CreateAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
+	// 批量翻译多语言表单字段文本
+	TranslateText(ctx context.Context, in *TranslateTextRequest, opts ...grpc.CallOption) (*TranslateTextReply, error)
+	// 更新官方共享项单租户并发与配额限制
+	UpdateConfigShareQuota(ctx context.Context, in *UpdateShareQuotaRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询租户或官方共享项 AI 用量汇总
+	GetUsageSummary(ctx context.Context, in *UsageSummaryRequest, opts ...grpc.CallOption) (*UsageSummaryReply, error)
+	// 隔离试验的独立调试准入。该权限占位方法不执行对话，正式调用另走已发布版本。
+	DebugAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询智能体草稿调试运行诊断报告
+	GetAgentDebugReport(ctx context.Context, in *GetAgentDebugReportRequest, opts ...grpc.CallOption) (*GetAgentDebugReportReply, error)
+	// 发布或更新智能体市场上架记录
+	PublishAgentPublication(ctx context.Context, in *PublishAgentPublicationRequest, opts ...grpc.CallOption) (*AgentPublicationSummary, error)
+	// 下架智能体市场发布记录
+	UnpublishAgentPublication(ctx context.Context, in *UnpublishAgentPublicationRequest, opts ...grpc.CallOption) (*AgentPublicationSummary, error)
+	// 分页查询本租户智能体市场上架记录
+	ListAgentPublications(ctx context.Context, in *ListAgentPublicationsRequest, opts ...grpc.CallOption) (*ListAgentPublicationsReply, error)
+	// [免权限] 分页查询员工可见智能体广场列表
+	ListPlazaAgents(ctx context.Context, in *ListPlazaAgentsRequest, opts ...grpc.CallOption) (*ListPlazaAgentsReply, error)
+	// [免权限] 获取员工可见智能体广场详情
+	GetPlazaAgent(ctx context.Context, in *GetPlazaAgentRequest, opts ...grpc.CallOption) (*PlazaAgentItem, error)
+	// [免权限] 收藏或取消收藏广场智能体
+	SetMyAgentFavorite(ctx context.Context, in *SetMyAgentFavoriteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 调用智能体广场已上架智能体对话
+	RunPlazaAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 将本人已完成消息回答发布为可编辑文档产物
+	PublishMyMessageArtifact(ctx context.Context, in *PublishMyMessageArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error)
+	// [免权限] 分页查询本人 AI 生成产物列表
+	ListMyArtifacts(ctx context.Context, in *ListMyArtifactsRequest, opts ...grpc.CallOption) (*ListMyArtifactsReply, error)
+	// [免权限] 获取本人 AI 生成产物详情与正文
+	GetMyArtifact(ctx context.Context, in *GetMyArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error)
+	// [免权限] 基于期望内容摘要保存本人产物修订
+	SaveMyArtifact(ctx context.Context, in *SaveMyArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error)
+	// 分页查询当前租户可访问的自有及官方共享知识库
+	ListAccessibleLibraries(ctx context.Context, in *ListAccessibleLibrariesRequest, opts ...grpc.CallOption) (*ListAccessibleLibrariesReply, error)
+	// 为智能体挂载可访问知识库
+	BindAgentLibrary(ctx context.Context, in *BindAgentLibraryRequest, opts ...grpc.CallOption) (*AgentLibrarySummary, error)
+	// 解除智能体与知识库的挂载关系
+	UnbindAgentLibrary(ctx context.Context, in *UnbindAgentLibraryRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询智能体已挂载的知识库列表
+	ListAgentLibraries(ctx context.Context, in *ListAgentLibrariesRequest, opts ...grpc.CallOption) (*ListAgentLibrariesReply, error)
+	// 在可访问知识库范围内执行知识片段召回检索
+	RetrieveAccessibleLibraryChunks(ctx context.Context, in *RetrieveAccessibleLibraryChunksRequest, opts ...grpc.CallOption) (*RetrieveAccessibleLibraryChunksReply, error)
+	// 设置技能跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+	SetSkillVisibility(ctx context.Context, in *SetSkillVisibilityRequest, opts ...grpc.CallOption) (*SkillVisibilityReply, error)
+	// 分页查询当前租户可访问的自有及官方共享已发布技能
+	ListAccessibleSkills(ctx context.Context, in *ListAccessibleSkillsRequest, opts ...grpc.CallOption) (*ListAccessibleSkillsReply, error)
+	// 为智能体挂载可访问技能
+	BindAgentSkill(ctx context.Context, in *BindAgentSkillRequest, opts ...grpc.CallOption) (*AgentSkillSummary, error)
+	// 解除智能体与技能的挂载关系
+	UnbindAgentSkill(ctx context.Context, in *UnbindAgentSkillRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询智能体已挂载的技能列表
+	ListAgentSkills(ctx context.Context, in *ListAgentSkillsRequest, opts ...grpc.CallOption) (*ListAgentSkillsReply, error)
+	// 新增或更新本租户本体作用域到委派智能体的绑定
+	UpsertOntologyAgentBinding(ctx context.Context, in *UpsertOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingSummary, error)
+	// 分页查询本租户本体作用域与委派智能体绑定列表
+	ListOntologyAgentBindings(ctx context.Context, in *ListOntologyAgentBindingsRequest, opts ...grpc.CallOption) (*ListOntologyAgentBindingsReply, error)
+	// [免权限] 查询员工自建智能体可选的模型、知识库与技能目录
+	ListMyAgentCatalog(ctx context.Context, in *ListMyAgentCatalogRequest, opts ...grpc.CallOption) (*ListMyAgentCatalogReply, error)
+	// [免权限] 分页查询本人自建智能体列表
+	ListMyAgents(ctx context.Context, in *ListMyAgentsRequest, opts ...grpc.CallOption) (*ListMyAgentsReply, error)
+	// [免权限] 获取本人自建智能体详情
+	GetMyAgent(ctx context.Context, in *MyAgentIDRequest, opts ...grpc.CallOption) (*MyAgentDetail, error)
+	// [免权限] 创建或更新并发布本人自建智能体
+	SaveMyAgent(ctx context.Context, in *SaveMyAgentRequest, opts ...grpc.CallOption) (*MyAgentDetail, error)
+	// [免权限] 归档删除本人自建智能体
+	DeleteMyAgent(ctx context.Context, in *MyAgentIDRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 测试语音供应商配置连通性与合成能力
+	TestSpeechConfig(ctx context.Context, in *TestSpeechConfigRequest, opts ...grpc.CallOption) (*TestSpeechConfigReply, error)
+	// 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+	SetVoiceToneVisibility(ctx context.Context, in *SetVoiceToneVisibilityRequest, opts ...grpc.CallOption) (*VoiceToneVisibilityReply, error)
+	// 分页查询当前租户可访问的自有及官方共享音色
+	ListAccessibleVoiceTones(ctx context.Context, in *ListAccessibleVoiceTonesRequest, opts ...grpc.CallOption) (*ListAccessibleVoiceTonesReply, error)
+	// 为智能体挂载可访问音色
+	BindAgentVoiceTone(ctx context.Context, in *BindAgentVoiceToneRequest, opts ...grpc.CallOption) (*AgentVoiceToneSummary, error)
+	// 解除智能体与音色的挂载关系
+	UnbindAgentVoiceTone(ctx context.Context, in *UnbindAgentVoiceToneRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询智能体已挂载的音色列表
+	ListAgentVoiceTones(ctx context.Context, in *ListAgentVoiceTonesRequest, opts ...grpc.CallOption) (*ListAgentVoiceTonesReply, error)
+	// 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+	SetDigitalHumanVisibility(ctx context.Context, in *SetDigitalHumanVisibilityRequest, opts ...grpc.CallOption) (*DigitalHumanVisibilityReply, error)
+	// 分页查询当前租户可访问的自有及官方共享数字人形象
+	ListAccessibleDigitalHumans(ctx context.Context, in *ListAccessibleDigitalHumansRequest, opts ...grpc.CallOption) (*ListAccessibleDigitalHumansReply, error)
+	// 为智能体挂载可访问数字人形象
+	BindAgentDigitalHuman(ctx context.Context, in *BindAgentDigitalHumanRequest, opts ...grpc.CallOption) (*AgentDigitalHumanSummary, error)
+	// 解除智能体与数字人形象的挂载关系
+	UnbindAgentDigitalHuman(ctx context.Context, in *UnbindAgentDigitalHumanRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询智能体已挂载的数字人形象列表
+	ListAgentDigitalHumans(ctx context.Context, in *ListAgentDigitalHumansRequest, opts ...grpc.CallOption) (*ListAgentDigitalHumansReply, error)
+	// 调用租户智能体同步语音合成
+	TextToSpeech(ctx context.Context, in *TextToSpeechRequest, opts ...grpc.CallOption) (*TextToSpeechReply, error)
+	// 调用租户智能体流式语音合成（WebSocket 权限锚点）
+	StreamSpeechTTS(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 调用租户智能体流式语音识别（WebSocket 权限锚点）
+	StreamSpeechASR(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 调用租户智能体实时双向语音对话（WebSocket 权限锚点）
+	StreamSpeechRealtime(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// [免权限] 获取广场上架或本人自建智能体的语音与数字人配置
+	GetMySpeechProfile(ctx context.Context, in *GetMySpeechProfileRequest, opts ...grpc.CallOption) (*AgentSpeechProfileReply, error)
+	// [免权限] 调用广场上架或本人自建智能体同步语音合成
+	MyTextToSpeech(ctx context.Context, in *MyTextToSpeechRequest, opts ...grpc.CallOption) (*TextToSpeechReply, error)
+	// [免权限] 签发广场上架或本人自建智能体短期流式语音会话凭证
+	CreateMySpeechSession(ctx context.Context, in *CreateMySpeechSessionRequest, opts ...grpc.CallOption) (*CreateMySpeechSessionReply, error)
 }
 
 type sharedAiManagePlusClient struct {
@@ -36,6 +398,476 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) QueryAgentBindings(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingRecords, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecords)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_QueryAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) AgentBindingHistory(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingHistory, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingHistory)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_AgentBindingHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) AgentBindingAssets(ctx context.Context, in *BindingQuery, opts ...grpc.CallOption) (*BindingAssets, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingAssets)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_AgentBindingAssets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SaveAgentBindingDraft(ctx context.Context, in *BindingDraft, opts ...grpc.CallOption) (*BindingRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecord)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SaveAgentBindingDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PreviewAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingPreview)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PreviewAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PublishAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecord)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PublishAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ManageAgentBinding(ctx context.Context, in *BindingCommand, opts ...grpc.CallOption) (*BindingRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingRecord)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ManageAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetAgentBusinessEligibility(ctx context.Context, in *BusinessEligibility, opts ...grpc.CallOption) (*BindingAsset, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingAsset)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetAgentBusinessEligibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentBindings(ctx context.Context, in *AgentBindingQuery, opts ...grpc.CallOption) (*BindingChoices, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingChoices)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ResolveAgentBindings(ctx context.Context, in *AgentBindingResolution, opts ...grpc.CallOption) (*BindingChoices, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindingChoices)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ResolveAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareAgentTrial(ctx context.Context, in *AgentTrialSpec, opts ...grpc.CallOption) (*AgentTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartAgentTrial(ctx context.Context, in *StartAgentTrialRequest, opts ...grpc.CallOption) (*AgentTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetAgentTrial(ctx context.Context, in *AgentTrialKey, opts ...grpc.CallOption) (*AgentTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetAgentTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) OpenReviewMaterial(ctx context.Context, in *OpenReviewMaterialRequest, opts ...grpc.CallOption) (*ReviewMaterialView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReviewMaterialView)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_OpenReviewMaterial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareEvalBatch(ctx context.Context, in *EvalSpec, opts ...grpc.CallOption) (*EvalPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartEvalBatch(ctx context.Context, in *StartEvalBatchRequest, opts ...grpc.CallOption) (*EvalProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StopEvalBatch(ctx context.Context, in *EvalBatchKey, opts ...grpc.CallOption) (*EvalProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StopEvalBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareTrial(ctx context.Context, in *TrialSpec, opts ...grpc.CallOption) (*TrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartTrial(ctx context.Context, in *StartTrialRequest, opts ...grpc.CallOption) (*TrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetTrial(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareReadonlyTrial(ctx context.Context, in *ReadonlyTrialSpec, opts ...grpc.CallOption) (*ReadonlyTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadonlyTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartReadonlyTrial(ctx context.Context, in *StartReadonlyTrialRequest, opts ...grpc.CallOption) (*ReadonlyTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadonlyTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartReadonlyTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetReadonlyTrial(ctx context.Context, in *ReadonlyTrialKey, opts ...grpc.CallOption) (*ReadonlyTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadonlyTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetReadonlyTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareKnowledgeTrial(ctx context.Context, in *KnowledgeTrialSpec, opts ...grpc.CallOption) (*KnowledgeTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartKnowledgeTrial(ctx context.Context, in *StartKnowledgeTrialRequest, opts ...grpc.CallOption) (*KnowledgeTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetKnowledgeTrial(ctx context.Context, in *KnowledgeTrialKey, opts ...grpc.CallOption) (*KnowledgeTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetKnowledgeTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PrepareGroundedTrial(ctx context.Context, in *GroundedTrialSpec, opts ...grpc.CallOption) (*GroundedTrialPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroundedTrialPlan)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PrepareGroundedTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StartGroundedTrial(ctx context.Context, in *StartGroundedTrialRequest, opts ...grpc.CallOption) (*GroundedTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroundedTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StartGroundedTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetGroundedTrial(ctx context.Context, in *GroundedTrialKey, opts ...grpc.CallOption) (*GroundedTrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroundedTrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetGroundedTrial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CancelRun(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*TrialRun, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialRun)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CancelRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CompareRuns(ctx context.Context, in *ComparisonRequest, opts ...grpc.CallOption) (*TrialComparison, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TrialComparison)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CompareRuns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) NominateSample(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*SamplePreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SamplePreview)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_NominateSample_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ApplyCandidate(ctx context.Context, in *TrialKey, opts ...grpc.CallOption) (*AppliedCandidate, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppliedCandidate)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ApplyCandidate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetMyRun(ctx context.Context, in *GetMyRunRequest, opts ...grpc.CallOption) (*MyRunProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyRunProgress)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetMyRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListRuns(ctx context.Context, in *ListRunsRequest, opts ...grpc.CallOption) (*ListRunsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRunsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListRuns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetRun(ctx context.Context, in *GetRunRequest, opts ...grpc.CallOption) (*RunSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RunSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetRun_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListSteps(ctx context.Context, in *ListStepsRequest, opts ...grpc.CallOption) (*ListStepsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListStepsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListSteps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetEvidence(ctx context.Context, in *GetEvidenceRequest, opts ...grpc.CallOption) (*GetEvidenceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetEvidenceReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ResolveBoundExecution(ctx context.Context, in *ResolveBoundExecutionRequest, opts ...grpc.CallOption) (*ResolveBoundExecutionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveBoundExecutionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ResolveBoundExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RunBoundExecution(ctx context.Context, in *RunBoundExecutionRequest, opts ...grpc.CallOption) (*RunBoundExecutionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RunBoundExecutionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunBoundExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetBoundExecution(ctx context.Context, in *GetBoundExecutionRequest, opts ...grpc.CallOption) (*GetBoundExecutionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetBoundExecutionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetBoundExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoundAgentState)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CheckBoundAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoundAnswer)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunBoundAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) LookupRunByCommand(ctx context.Context, in *LookupRunByCommandRequest, opts ...grpc.CallOption) (*BoundRunEvidence, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoundRunEvidence)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_LookupRunByCommand_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) BatchProjectCharges(ctx context.Context, in *ProjectChargesRequest, opts ...grpc.CallOption) (*ProjectChargesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectChargesReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_BatchProjectCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error) {
@@ -48,12 +880,964 @@ func (c *sharedAiManagePlusClient) IssueAccessToken(ctx context.Context, in *Iss
 	return out, nil
 }
 
+func (c *sharedAiManagePlusClient) RenameMyConversation(ctx context.Context, in *RenameMyConversationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RenameMyConversation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetMyConversationFavorite(ctx context.Context, in *SetMyConversationFavoriteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetMyConversationFavorite_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) DeleteMyConversation(ctx context.Context, in *MyConversationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_DeleteMyConversation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) FeedbackMyMessage(ctx context.Context, in *FeedbackMyMessageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_FeedbackMyMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListMyConversations(ctx context.Context, in *MyConversationListRequest, opts ...grpc.CallOption) (*MyConversationList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyConversationList)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListMyConversations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetMyConversation(ctx context.Context, in *MyConversationRequest, opts ...grpc.CallOption) (*MyConversationInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyConversationInfo)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetMyConversation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListMyMessages(ctx context.Context, in *MyMessageListRequest, opts ...grpc.CallOption) (*MyMessageList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyMessageList)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListMyMessages_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentGrants(ctx context.Context, in *ListAgentGrantsRequest, opts ...grpc.CallOption) (*ListAgentGrantsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAgentGrantsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentGrants_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UpsertAgentGrant(ctx context.Context, in *AgentGrantItem, opts ...grpc.CallOption) (*AgentGrantItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentGrantItem)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UpsertAgentGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListProviders(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResourcePage)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListProviders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgents(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResourcePage)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListConfigShares(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ConfigSharePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConfigSharePage)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListConfigShares_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) DiscoverApplications(ctx context.Context, in *DiscoverApplicationsRequest, opts ...grpc.CallOption) (*DiscoverApplicationsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DiscoverApplicationsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_DiscoverApplications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) TestProvider(ctx context.Context, in *TestProviderRequest, opts ...grpc.CallOption) (*TestProviderReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TestProviderReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_TestProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAvailableConfigs(ctx context.Context, in *ConfigCatalogRequest, opts ...grpc.CallOption) (*ConfigCatalogReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConfigCatalogReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAvailableConfigs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PublishConfigShare(ctx context.Context, in *PublishShareRequest, opts ...grpc.CallOption) (*ConfigID, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConfigID)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PublishConfigShare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RevokeConfigShare(ctx context.Context, in *ConfigID, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RevokeConfigShare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ControlConfig(ctx context.Context, in *ConfigControlRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ControlConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RunAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CreateAccessToken(ctx context.Context, in *CreateAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AccessTokenReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CreateAccessToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) TranslateText(ctx context.Context, in *TranslateTextRequest, opts ...grpc.CallOption) (*TranslateTextReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TranslateTextReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_TranslateText_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UpdateConfigShareQuota(ctx context.Context, in *UpdateShareQuotaRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UpdateConfigShareQuota_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetUsageSummary(ctx context.Context, in *UsageSummaryRequest, opts ...grpc.CallOption) (*UsageSummaryReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UsageSummaryReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetUsageSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) DebugAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_DebugAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetAgentDebugReport(ctx context.Context, in *GetAgentDebugReportRequest, opts ...grpc.CallOption) (*GetAgentDebugReportReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAgentDebugReportReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetAgentDebugReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PublishAgentPublication(ctx context.Context, in *PublishAgentPublicationRequest, opts ...grpc.CallOption) (*AgentPublicationSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentPublicationSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PublishAgentPublication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UnpublishAgentPublication(ctx context.Context, in *UnpublishAgentPublicationRequest, opts ...grpc.CallOption) (*AgentPublicationSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentPublicationSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UnpublishAgentPublication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentPublications(ctx context.Context, in *ListAgentPublicationsRequest, opts ...grpc.CallOption) (*ListAgentPublicationsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAgentPublicationsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentPublications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListPlazaAgents(ctx context.Context, in *ListPlazaAgentsRequest, opts ...grpc.CallOption) (*ListPlazaAgentsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPlazaAgentsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListPlazaAgents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetPlazaAgent(ctx context.Context, in *GetPlazaAgentRequest, opts ...grpc.CallOption) (*PlazaAgentItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlazaAgentItem)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetPlazaAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetMyAgentFavorite(ctx context.Context, in *SetMyAgentFavoriteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetMyAgentFavorite_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RunPlazaAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunPlazaAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) PublishMyMessageArtifact(ctx context.Context, in *PublishMyMessageArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyArtifactDetail)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_PublishMyMessageArtifact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListMyArtifacts(ctx context.Context, in *ListMyArtifactsRequest, opts ...grpc.CallOption) (*ListMyArtifactsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMyArtifactsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListMyArtifacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetMyArtifact(ctx context.Context, in *GetMyArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyArtifactDetail)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetMyArtifact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SaveMyArtifact(ctx context.Context, in *SaveMyArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyArtifactDetail)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SaveMyArtifact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAccessibleLibraries(ctx context.Context, in *ListAccessibleLibrariesRequest, opts ...grpc.CallOption) (*ListAccessibleLibrariesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAccessibleLibrariesReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAccessibleLibraries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) BindAgentLibrary(ctx context.Context, in *BindAgentLibraryRequest, opts ...grpc.CallOption) (*AgentLibrarySummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentLibrarySummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_BindAgentLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UnbindAgentLibrary(ctx context.Context, in *UnbindAgentLibraryRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UnbindAgentLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentLibraries(ctx context.Context, in *ListAgentLibrariesRequest, opts ...grpc.CallOption) (*ListAgentLibrariesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAgentLibrariesReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentLibraries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RetrieveAccessibleLibraryChunks(ctx context.Context, in *RetrieveAccessibleLibraryChunksRequest, opts ...grpc.CallOption) (*RetrieveAccessibleLibraryChunksReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RetrieveAccessibleLibraryChunksReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RetrieveAccessibleLibraryChunks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetSkillVisibility(ctx context.Context, in *SetSkillVisibilityRequest, opts ...grpc.CallOption) (*SkillVisibilityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillVisibilityReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetSkillVisibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAccessibleSkills(ctx context.Context, in *ListAccessibleSkillsRequest, opts ...grpc.CallOption) (*ListAccessibleSkillsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAccessibleSkillsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAccessibleSkills_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) BindAgentSkill(ctx context.Context, in *BindAgentSkillRequest, opts ...grpc.CallOption) (*AgentSkillSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentSkillSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_BindAgentSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UnbindAgentSkill(ctx context.Context, in *UnbindAgentSkillRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UnbindAgentSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentSkills(ctx context.Context, in *ListAgentSkillsRequest, opts ...grpc.CallOption) (*ListAgentSkillsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAgentSkillsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentSkills_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UpsertOntologyAgentBinding(ctx context.Context, in *UpsertOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OntologyAgentBindingSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UpsertOntologyAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListOntologyAgentBindings(ctx context.Context, in *ListOntologyAgentBindingsRequest, opts ...grpc.CallOption) (*ListOntologyAgentBindingsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListOntologyAgentBindingsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListOntologyAgentBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListMyAgentCatalog(ctx context.Context, in *ListMyAgentCatalogRequest, opts ...grpc.CallOption) (*ListMyAgentCatalogReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMyAgentCatalogReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListMyAgentCatalog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListMyAgents(ctx context.Context, in *ListMyAgentsRequest, opts ...grpc.CallOption) (*ListMyAgentsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMyAgentsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListMyAgents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetMyAgent(ctx context.Context, in *MyAgentIDRequest, opts ...grpc.CallOption) (*MyAgentDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyAgentDetail)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetMyAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SaveMyAgent(ctx context.Context, in *SaveMyAgentRequest, opts ...grpc.CallOption) (*MyAgentDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyAgentDetail)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SaveMyAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) DeleteMyAgent(ctx context.Context, in *MyAgentIDRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_DeleteMyAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) TestSpeechConfig(ctx context.Context, in *TestSpeechConfigRequest, opts ...grpc.CallOption) (*TestSpeechConfigReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TestSpeechConfigReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_TestSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetVoiceToneVisibility(ctx context.Context, in *SetVoiceToneVisibilityRequest, opts ...grpc.CallOption) (*VoiceToneVisibilityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VoiceToneVisibilityReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetVoiceToneVisibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAccessibleVoiceTones(ctx context.Context, in *ListAccessibleVoiceTonesRequest, opts ...grpc.CallOption) (*ListAccessibleVoiceTonesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAccessibleVoiceTonesReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAccessibleVoiceTones_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) BindAgentVoiceTone(ctx context.Context, in *BindAgentVoiceToneRequest, opts ...grpc.CallOption) (*AgentVoiceToneSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentVoiceToneSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_BindAgentVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UnbindAgentVoiceTone(ctx context.Context, in *UnbindAgentVoiceToneRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UnbindAgentVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentVoiceTones(ctx context.Context, in *ListAgentVoiceTonesRequest, opts ...grpc.CallOption) (*ListAgentVoiceTonesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAgentVoiceTonesReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentVoiceTones_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) SetDigitalHumanVisibility(ctx context.Context, in *SetDigitalHumanVisibilityRequest, opts ...grpc.CallOption) (*DigitalHumanVisibilityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DigitalHumanVisibilityReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetDigitalHumanVisibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAccessibleDigitalHumans(ctx context.Context, in *ListAccessibleDigitalHumansRequest, opts ...grpc.CallOption) (*ListAccessibleDigitalHumansReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAccessibleDigitalHumansReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAccessibleDigitalHumans_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) BindAgentDigitalHuman(ctx context.Context, in *BindAgentDigitalHumanRequest, opts ...grpc.CallOption) (*AgentDigitalHumanSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDigitalHumanSummary)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_BindAgentDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UnbindAgentDigitalHuman(ctx context.Context, in *UnbindAgentDigitalHumanRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UnbindAgentDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListAgentDigitalHumans(ctx context.Context, in *ListAgentDigitalHumansRequest, opts ...grpc.CallOption) (*ListAgentDigitalHumansReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAgentDigitalHumansReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentDigitalHumans_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) TextToSpeech(ctx context.Context, in *TextToSpeechRequest, opts ...grpc.CallOption) (*TextToSpeechReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TextToSpeechReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_TextToSpeech_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StreamSpeechTTS(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StreamSpeechTTS_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StreamSpeechASR(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StreamSpeechASR_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) StreamSpeechRealtime(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_StreamSpeechRealtime_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetMySpeechProfile(ctx context.Context, in *GetMySpeechProfileRequest, opts ...grpc.CallOption) (*AgentSpeechProfileReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentSpeechProfileReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetMySpeechProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) MyTextToSpeech(ctx context.Context, in *MyTextToSpeechRequest, opts ...grpc.CallOption) (*TextToSpeechReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TextToSpeechReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_MyTextToSpeech_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in *CreateMySpeechSessionRequest, opts ...grpc.CallOption) (*CreateMySpeechSessionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateMySpeechSessionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CreateMySpeechSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedAiManagePlusServer is the server API for SharedAiManagePlus service.
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 查询本渠道业务绑定与生效版本
+	QueryAgentBindings(context.Context, *BindingQuery) (*BindingRecords, error)
+	// 查看业务绑定版本历史
+	AgentBindingHistory(context.Context, *BindingQuery) (*BindingHistory, error)
+	// 查看指定用途的已发布助手和可用授权
+	AgentBindingAssets(context.Context, *BindingQuery) (*BindingAssets, error)
+	// 创建或编辑业务绑定草稿
+	SaveAgentBindingDraft(context.Context, *BindingDraft) (*BindingRecord, error)
+	// 预检绑定发布、历史激活与使用范围
+	PreviewAgentBinding(context.Context, *BindingCommand) (*BindingPreview, error)
+	// 发布或激活已预检的业务绑定版本
+	PublishAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error)
+	// 控制业务绑定启停、版本停用、弃稿或退役
+	ManageAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error)
+	// 停用或重新核准本单位智能体版本的业务使用资格
+	SetAgentBusinessEligibility(context.Context, *BusinessEligibility) (*BindingAsset, error)
+	// 仅受信项目、测评与运营服务按当前消费单位查询用途候选
+	ListAgentBindings(context.Context, *AgentBindingQuery) (*BindingChoices, error)
+	// 仅受信项目、测评与运营服务按当前消费单位解析确切绑定版本
+	ResolveAgentBindings(context.Context, *AgentBindingResolution) (*BindingChoices, error)
+	// 预览员工获准的真实 Agent 目标、工具范围与逐轮上界。
+	PrepareAgentTrial(context.Context, *AgentTrialSpec) (*AgentTrialPlan, error)
+	// 明确确认后仅受理一次合成 Agent 试跑。
+	StartAgentTrial(context.Context, *StartAgentTrialRequest) (*AgentTrialRun, error)
+	// 复核本人真实 Agent 运行与对照证据，不恢复回答。
+	GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error)
+	// 打开本人获派的合成盲评材料
+	OpenReviewMaterial(context.Context, *OpenReviewMaterialRequest) (*ReviewMaterialView, error)
+	// 预览本人有权执行的合成评测与最坏消耗。
+	PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error)
+	// 确认清单后按命令号受理，执行在后台推进。
+	StartEvalBatch(context.Context, *StartEvalBatchRequest) (*EvalProgress, error)
+	// 查询本人批次进度，不返回逐条执行输入或结果。
+	GetEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
+	// 撤销本人批次授权，已派发的原单仍须核对。
+	StopEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error)
+	// 校验隔离试验或分叉并预览合成输入。
+	PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error)
+	// 启动本人零外发试验。
+	StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error)
+	// 查看本人的隔离试验。
+	GetTrial(context.Context, *TrialKey) (*TrialRun, error)
+	// 准备本人一次有界文本试跑，不产生真实调用。
+	PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error)
+	// 确认密封计划并执行一次真实推理。
+	StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error)
+	// 按本人命令号或运行号查状态，不重放答案。
+	GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error)
+	// 准备本人一次受限的单库检索或列出已获准目标。
+	PrepareKnowledgeTrial(context.Context, *KnowledgeTrialSpec) (*KnowledgeTrialPlan, error)
+	// 按本次确认执行一次仅检索试跑。
+	StartKnowledgeTrial(context.Context, *StartKnowledgeTrialRequest) (*KnowledgeTrialRun, error)
+	// 查看本人检索试跑并对照同范围内的结果。
+	GetKnowledgeTrial(context.Context, *KnowledgeTrialKey) (*KnowledgeTrialRun, error)
+	// 预览本人检索后生成的范围、接收方和最高费用。
+	PrepareGroundedTrial(context.Context, *GroundedTrialSpec) (*GroundedTrialPlan, error)
+	// 根据本人确认的外发范围检索并执行至多一次真实生成。
+	StartGroundedTrial(context.Context, *StartGroundedTrialRequest) (*GroundedTrialRun, error)
+	// 查看本人检索后生成的诊断事实，查单不恢复回答。
+	GetGroundedTrial(context.Context, *GroundedTrialKey) (*GroundedTrialRun, error)
+	// 按预期修订取消本人隔离试验或已授权的真实试跑。
+	CancelRun(context.Context, *TrialKey) (*TrialRun, error)
+	// 对照本人两次试验。
+	CompareRuns(context.Context, *ComparisonRequest) (*TrialComparison, error)
+	// 生成脱敏样本提名。
+	NominateSample(context.Context, *TrialKey) (*SamplePreview, error)
+	// 按受试版本提交候选草稿。
+	ApplyCandidate(context.Context, *TrialKey) (*AppliedCandidate, error)
+	// [免权限] 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error)
+	// 分页查询有权排查的运行摘要
+	ListRuns(context.Context, *ListRunsRequest) (*ListRunsReply, error)
+	// 读取单次运行的诊断结论
+	GetRun(context.Context, *GetRunRequest) (*RunSummary, error)
+	// 分页读取有权排查的运行步骤
+	ListSteps(context.Context, *ListStepsRequest) (*ListStepsReply, error)
+	// 按当前权限查看步骤的证据摘要
+	GetEvidence(context.Context, *GetEvidenceRequest) (*GetEvidenceReply, error)
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
+	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
+	// callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
+	// 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
+	// purpose 是服务端登记的用途代码，长度 1 至 63 字节。身份、租户、用途及 Agent 授权逐次核验。
+	// 无 HTTP 映射。禁写普通会话、禁读历史、禁用工具、检索、外部 Agent 与后台委派。
+	// 访问日志、追踪、错误详情、队列载荷均不得包含输入正文、模型输出、提示词或密钥。
+	// 解析当前发布版或核对指定版。无模型调用，不产生执行授权或访问令牌。
+	ResolveBoundExecution(context.Context, *ResolveBoundExecutionRequest) (*ResolveBoundExecutionReply, error)
+	// 先持久化命令，再异步执行。返回受理凭据。超时先按原 commandID 查询。
+	RunBoundExecution(context.Context, *RunBoundExecutionRequest) (*RunBoundExecutionReply, error)
+	// 仅原调用服务在原租户、用途内回查。必须重新核验授权，拒绝无权读取的结果。
+	GetBoundExecution(context.Context, *GetBoundExecutionRequest) (*GetBoundExecutionReply, error)
+	// 仅内网，校验受限场景可用的单位智能体
+	CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error)
+	// 受托运行。项目及运营必须提供已固定的绑定、版本及目标摘要，工作室使用专用授权。
+	RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error)
+	// 项目双向认证专口和已授权的运营服务按原命令核对各自的受托执行。无 HTTP 映射，不重新调用模型。
+	LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error)
+	// 仅项目服务通过双向认证专口按受理命令批量核对进展、问答费用。无 HTTP，不授予执行或个人详情权限。
+	BatchProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error)
+	// [免权限] 修改本人会话名称
+	RenameMyConversation(context.Context, *RenameMyConversationRequest) (*emptypb.Empty, error)
+	// [免权限] 置顶或取消置顶本人会话
+	SetMyConversationFavorite(context.Context, *SetMyConversationFavoriteRequest) (*emptypb.Empty, error)
+	// [免权限] 删除本人会话
+	DeleteMyConversation(context.Context, *MyConversationRequest) (*emptypb.Empty, error)
+	// [免权限] 提交本人消息反馈
+	FeedbackMyMessage(context.Context, *FeedbackMyMessageRequest) (*emptypb.Empty, error)
+	// [免权限] 分页查询本人会话列表
+	ListMyConversations(context.Context, *MyConversationListRequest) (*MyConversationList, error)
+	// [免权限] 获取本人会话详情
+	GetMyConversation(context.Context, *MyConversationRequest) (*MyConversationInfo, error)
+	// [免权限] 分页查询本人会话消息
+	ListMyMessages(context.Context, *MyMessageListRequest) (*MyMessageList, error)
+	// 官方单位分页查询本渠道智能体业务授权
+	ListAgentGrants(context.Context, *ListAgentGrantsRequest) (*ListAgentGrantsReply, error)
+	// 官方单位签发、变更或撤销特定消费单位的进展起草授权
+	UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error)
+	// 分页查询本租户供应商摘要
+	ListProviders(context.Context, *ConsolePageRequest) (*ResourcePage, error)
+	// 分页查询本租户智能体摘要
+	ListAgents(context.Context, *ConsolePageRequest) (*ResourcePage, error)
+	// 分页查询官方租户共享配置
+	ListConfigShares(context.Context, *ConsolePageRequest) (*ConfigSharePage, error)
+	// 发现供应商远端可用应用
+	DiscoverApplications(context.Context, *DiscoverApplicationsRequest) (*DiscoverApplicationsReply, error)
+	// 测试供应商连通性与凭据配置
+	TestProvider(context.Context, *TestProviderRequest) (*TestProviderReply, error)
+	// 查询租户可用运行配置目录
+	ListAvailableConfigs(context.Context, *ConfigCatalogRequest) (*ConfigCatalogReply, error)
+	// 发布官方配置跨租户共享
+	PublishConfigShare(context.Context, *PublishShareRequest) (*ConfigID, error)
+	// 撤回官方配置跨租户共享
+	RevokeConfigShare(context.Context, *ConfigID) (*emptypb.Empty, error)
+	// 启停资源或轮换运行凭据
+	ControlConfig(context.Context, *ConfigControlRequest) (*emptypb.Empty, error)
+	// 调用已发布智能体对话
+	RunAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// 签发本租户受限 AI 运行令牌
+	CreateAccessToken(context.Context, *CreateAccessTokenRequest) (*AccessTokenReply, error)
+	// 批量翻译多语言表单字段文本
+	TranslateText(context.Context, *TranslateTextRequest) (*TranslateTextReply, error)
+	// 更新官方共享项单租户并发与配额限制
+	UpdateConfigShareQuota(context.Context, *UpdateShareQuotaRequest) (*emptypb.Empty, error)
+	// 查询租户或官方共享项 AI 用量汇总
+	GetUsageSummary(context.Context, *UsageSummaryRequest) (*UsageSummaryReply, error)
+	// 隔离试验的独立调试准入。该权限占位方法不执行对话，正式调用另走已发布版本。
+	DebugAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// 查询智能体草稿调试运行诊断报告
+	GetAgentDebugReport(context.Context, *GetAgentDebugReportRequest) (*GetAgentDebugReportReply, error)
+	// 发布或更新智能体市场上架记录
+	PublishAgentPublication(context.Context, *PublishAgentPublicationRequest) (*AgentPublicationSummary, error)
+	// 下架智能体市场发布记录
+	UnpublishAgentPublication(context.Context, *UnpublishAgentPublicationRequest) (*AgentPublicationSummary, error)
+	// 分页查询本租户智能体市场上架记录
+	ListAgentPublications(context.Context, *ListAgentPublicationsRequest) (*ListAgentPublicationsReply, error)
+	// [免权限] 分页查询员工可见智能体广场列表
+	ListPlazaAgents(context.Context, *ListPlazaAgentsRequest) (*ListPlazaAgentsReply, error)
+	// [免权限] 获取员工可见智能体广场详情
+	GetPlazaAgent(context.Context, *GetPlazaAgentRequest) (*PlazaAgentItem, error)
+	// [免权限] 收藏或取消收藏广场智能体
+	SetMyAgentFavorite(context.Context, *SetMyAgentFavoriteRequest) (*emptypb.Empty, error)
+	// [免权限] 调用智能体广场已上架智能体对话
+	RunPlazaAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// [免权限] 将本人已完成消息回答发布为可编辑文档产物
+	PublishMyMessageArtifact(context.Context, *PublishMyMessageArtifactRequest) (*MyArtifactDetail, error)
+	// [免权限] 分页查询本人 AI 生成产物列表
+	ListMyArtifacts(context.Context, *ListMyArtifactsRequest) (*ListMyArtifactsReply, error)
+	// [免权限] 获取本人 AI 生成产物详情与正文
+	GetMyArtifact(context.Context, *GetMyArtifactRequest) (*MyArtifactDetail, error)
+	// [免权限] 基于期望内容摘要保存本人产物修订
+	SaveMyArtifact(context.Context, *SaveMyArtifactRequest) (*MyArtifactDetail, error)
+	// 分页查询当前租户可访问的自有及官方共享知识库
+	ListAccessibleLibraries(context.Context, *ListAccessibleLibrariesRequest) (*ListAccessibleLibrariesReply, error)
+	// 为智能体挂载可访问知识库
+	BindAgentLibrary(context.Context, *BindAgentLibraryRequest) (*AgentLibrarySummary, error)
+	// 解除智能体与知识库的挂载关系
+	UnbindAgentLibrary(context.Context, *UnbindAgentLibraryRequest) (*emptypb.Empty, error)
+	// 查询智能体已挂载的知识库列表
+	ListAgentLibraries(context.Context, *ListAgentLibrariesRequest) (*ListAgentLibrariesReply, error)
+	// 在可访问知识库范围内执行知识片段召回检索
+	RetrieveAccessibleLibraryChunks(context.Context, *RetrieveAccessibleLibraryChunksRequest) (*RetrieveAccessibleLibraryChunksReply, error)
+	// 设置技能跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+	SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error)
+	// 分页查询当前租户可访问的自有及官方共享已发布技能
+	ListAccessibleSkills(context.Context, *ListAccessibleSkillsRequest) (*ListAccessibleSkillsReply, error)
+	// 为智能体挂载可访问技能
+	BindAgentSkill(context.Context, *BindAgentSkillRequest) (*AgentSkillSummary, error)
+	// 解除智能体与技能的挂载关系
+	UnbindAgentSkill(context.Context, *UnbindAgentSkillRequest) (*emptypb.Empty, error)
+	// 查询智能体已挂载的技能列表
+	ListAgentSkills(context.Context, *ListAgentSkillsRequest) (*ListAgentSkillsReply, error)
+	// 新增或更新本租户本体作用域到委派智能体的绑定
+	UpsertOntologyAgentBinding(context.Context, *UpsertOntologyAgentBindingRequest) (*OntologyAgentBindingSummary, error)
+	// 分页查询本租户本体作用域与委派智能体绑定列表
+	ListOntologyAgentBindings(context.Context, *ListOntologyAgentBindingsRequest) (*ListOntologyAgentBindingsReply, error)
+	// [免权限] 查询员工自建智能体可选的模型、知识库与技能目录
+	ListMyAgentCatalog(context.Context, *ListMyAgentCatalogRequest) (*ListMyAgentCatalogReply, error)
+	// [免权限] 分页查询本人自建智能体列表
+	ListMyAgents(context.Context, *ListMyAgentsRequest) (*ListMyAgentsReply, error)
+	// [免权限] 获取本人自建智能体详情
+	GetMyAgent(context.Context, *MyAgentIDRequest) (*MyAgentDetail, error)
+	// [免权限] 创建或更新并发布本人自建智能体
+	SaveMyAgent(context.Context, *SaveMyAgentRequest) (*MyAgentDetail, error)
+	// [免权限] 归档删除本人自建智能体
+	DeleteMyAgent(context.Context, *MyAgentIDRequest) (*emptypb.Empty, error)
+	// 测试语音供应商配置连通性与合成能力
+	TestSpeechConfig(context.Context, *TestSpeechConfigRequest) (*TestSpeechConfigReply, error)
+	// 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+	SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error)
+	// 分页查询当前租户可访问的自有及官方共享音色
+	ListAccessibleVoiceTones(context.Context, *ListAccessibleVoiceTonesRequest) (*ListAccessibleVoiceTonesReply, error)
+	// 为智能体挂载可访问音色
+	BindAgentVoiceTone(context.Context, *BindAgentVoiceToneRequest) (*AgentVoiceToneSummary, error)
+	// 解除智能体与音色的挂载关系
+	UnbindAgentVoiceTone(context.Context, *UnbindAgentVoiceToneRequest) (*emptypb.Empty, error)
+	// 查询智能体已挂载的音色列表
+	ListAgentVoiceTones(context.Context, *ListAgentVoiceTonesRequest) (*ListAgentVoiceTonesReply, error)
+	// 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+	SetDigitalHumanVisibility(context.Context, *SetDigitalHumanVisibilityRequest) (*DigitalHumanVisibilityReply, error)
+	// 分页查询当前租户可访问的自有及官方共享数字人形象
+	ListAccessibleDigitalHumans(context.Context, *ListAccessibleDigitalHumansRequest) (*ListAccessibleDigitalHumansReply, error)
+	// 为智能体挂载可访问数字人形象
+	BindAgentDigitalHuman(context.Context, *BindAgentDigitalHumanRequest) (*AgentDigitalHumanSummary, error)
+	// 解除智能体与数字人形象的挂载关系
+	UnbindAgentDigitalHuman(context.Context, *UnbindAgentDigitalHumanRequest) (*emptypb.Empty, error)
+	// 查询智能体已挂载的数字人形象列表
+	ListAgentDigitalHumans(context.Context, *ListAgentDigitalHumansRequest) (*ListAgentDigitalHumansReply, error)
+	// 调用租户智能体同步语音合成
+	TextToSpeech(context.Context, *TextToSpeechRequest) (*TextToSpeechReply, error)
+	// 调用租户智能体流式语音合成（WebSocket 权限锚点）
+	StreamSpeechTTS(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// 调用租户智能体流式语音识别（WebSocket 权限锚点）
+	StreamSpeechASR(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// 调用租户智能体实时双向语音对话（WebSocket 权限锚点）
+	StreamSpeechRealtime(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	// [免权限] 获取广场上架或本人自建智能体的语音与数字人配置
+	GetMySpeechProfile(context.Context, *GetMySpeechProfileRequest) (*AgentSpeechProfileReply, error)
+	// [免权限] 调用广场上架或本人自建智能体同步语音合成
+	MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error)
+	// [免权限] 签发广场上架或本人自建智能体短期流式语音会话凭证
+	CreateMySpeechSession(context.Context, *CreateMySpeechSessionRequest) (*CreateMySpeechSessionReply, error)
 	mustEmbedUnimplementedSharedAiManagePlusServer()
 }
 
@@ -64,8 +1848,362 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) QueryAgentBindings(context.Context, *BindingQuery) (*BindingRecords, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) AgentBindingHistory(context.Context, *BindingQuery) (*BindingHistory, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentBindingHistory not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) AgentBindingAssets(context.Context, *BindingQuery) (*BindingAssets, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentBindingAssets not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SaveAgentBindingDraft(context.Context, *BindingDraft) (*BindingRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveAgentBindingDraft not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PreviewAgentBinding(context.Context, *BindingCommand) (*BindingPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PublishAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ManageAgentBinding(context.Context, *BindingCommand) (*BindingRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method ManageAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetAgentBusinessEligibility(context.Context, *BusinessEligibility) (*BindingAsset, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAgentBusinessEligibility not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentBindings(context.Context, *AgentBindingQuery) (*BindingChoices, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ResolveAgentBindings(context.Context, *AgentBindingResolution) (*BindingChoices, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareAgentTrial(context.Context, *AgentTrialSpec) (*AgentTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareAgentTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartAgentTrial(context.Context, *StartAgentTrialRequest) (*AgentTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartAgentTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetAgentTrial(context.Context, *AgentTrialKey) (*AgentTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAgentTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) OpenReviewMaterial(context.Context, *OpenReviewMaterialRequest) (*ReviewMaterialView, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpenReviewMaterial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareEvalBatch(context.Context, *EvalSpec) (*EvalPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartEvalBatch(context.Context, *StartEvalBatchRequest) (*EvalProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StopEvalBatch(context.Context, *EvalBatchKey) (*EvalProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method StopEvalBatch not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareTrial(context.Context, *TrialSpec) (*TrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartTrial(context.Context, *StartTrialRequest) (*TrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetTrial(context.Context, *TrialKey) (*TrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareReadonlyTrial(context.Context, *ReadonlyTrialSpec) (*ReadonlyTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareReadonlyTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartReadonlyTrial(context.Context, *StartReadonlyTrialRequest) (*ReadonlyTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartReadonlyTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetReadonlyTrial(context.Context, *ReadonlyTrialKey) (*ReadonlyTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReadonlyTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareKnowledgeTrial(context.Context, *KnowledgeTrialSpec) (*KnowledgeTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareKnowledgeTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartKnowledgeTrial(context.Context, *StartKnowledgeTrialRequest) (*KnowledgeTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartKnowledgeTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetKnowledgeTrial(context.Context, *KnowledgeTrialKey) (*KnowledgeTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetKnowledgeTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PrepareGroundedTrial(context.Context, *GroundedTrialSpec) (*GroundedTrialPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareGroundedTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StartGroundedTrial(context.Context, *StartGroundedTrialRequest) (*GroundedTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartGroundedTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetGroundedTrial(context.Context, *GroundedTrialKey) (*GroundedTrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetGroundedTrial not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CancelRun(context.Context, *TrialKey) (*TrialRun, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelRun not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CompareRuns(context.Context, *ComparisonRequest) (*TrialComparison, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompareRuns not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) NominateSample(context.Context, *TrialKey) (*SamplePreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method NominateSample not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ApplyCandidate(context.Context, *TrialKey) (*AppliedCandidate, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyCandidate not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetMyRun(context.Context, *GetMyRunRequest) (*MyRunProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyRun not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListRuns(context.Context, *ListRunsRequest) (*ListRunsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRuns not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetRun(context.Context, *GetRunRequest) (*RunSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRun not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListSteps(context.Context, *ListStepsRequest) (*ListStepsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSteps not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetEvidence(context.Context, *GetEvidenceRequest) (*GetEvidenceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetEvidence not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ResolveBoundExecution(context.Context, *ResolveBoundExecutionRequest) (*ResolveBoundExecutionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveBoundExecution not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RunBoundExecution(context.Context, *RunBoundExecutionRequest) (*RunBoundExecutionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunBoundExecution not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetBoundExecution(context.Context, *GetBoundExecutionRequest) (*GetBoundExecutionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetBoundExecution not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckBoundAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunBoundAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) LookupRunByCommand(context.Context, *LookupRunByCommandRequest) (*BoundRunEvidence, error) {
+	return nil, status.Error(codes.Unimplemented, "method LookupRunByCommand not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) BatchProjectCharges(context.Context, *ProjectChargesRequest) (*ProjectChargesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchProjectCharges not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method IssueAccessToken not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RenameMyConversation(context.Context, *RenameMyConversationRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RenameMyConversation not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetMyConversationFavorite(context.Context, *SetMyConversationFavoriteRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetMyConversationFavorite not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) DeleteMyConversation(context.Context, *MyConversationRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteMyConversation not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) FeedbackMyMessage(context.Context, *FeedbackMyMessageRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method FeedbackMyMessage not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListMyConversations(context.Context, *MyConversationListRequest) (*MyConversationList, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyConversations not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetMyConversation(context.Context, *MyConversationRequest) (*MyConversationInfo, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyConversation not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListMyMessages(context.Context, *MyMessageListRequest) (*MyMessageList, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyMessages not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentGrants(context.Context, *ListAgentGrantsRequest) (*ListAgentGrantsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentGrants not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpsertAgentGrant not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListProviders(context.Context, *ConsolePageRequest) (*ResourcePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListProviders not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgents(context.Context, *ConsolePageRequest) (*ResourcePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgents not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListConfigShares(context.Context, *ConsolePageRequest) (*ConfigSharePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListConfigShares not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) DiscoverApplications(context.Context, *DiscoverApplicationsRequest) (*DiscoverApplicationsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DiscoverApplications not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) TestProvider(context.Context, *TestProviderRequest) (*TestProviderReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method TestProvider not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAvailableConfigs(context.Context, *ConfigCatalogRequest) (*ConfigCatalogReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAvailableConfigs not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PublishConfigShare(context.Context, *PublishShareRequest) (*ConfigID, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishConfigShare not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RevokeConfigShare(context.Context, *ConfigID) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokeConfigShare not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ControlConfig(context.Context, *ConfigControlRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method ControlConfig not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RunAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CreateAccessToken(context.Context, *CreateAccessTokenRequest) (*AccessTokenReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateAccessToken not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) TranslateText(context.Context, *TranslateTextRequest) (*TranslateTextReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method TranslateText not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UpdateConfigShareQuota(context.Context, *UpdateShareQuotaRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateConfigShareQuota not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetUsageSummary(context.Context, *UsageSummaryRequest) (*UsageSummaryReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUsageSummary not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) DebugAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DebugAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetAgentDebugReport(context.Context, *GetAgentDebugReportRequest) (*GetAgentDebugReportReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAgentDebugReport not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PublishAgentPublication(context.Context, *PublishAgentPublicationRequest) (*AgentPublicationSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishAgentPublication not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UnpublishAgentPublication(context.Context, *UnpublishAgentPublicationRequest) (*AgentPublicationSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnpublishAgentPublication not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentPublications(context.Context, *ListAgentPublicationsRequest) (*ListAgentPublicationsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentPublications not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListPlazaAgents(context.Context, *ListPlazaAgentsRequest) (*ListPlazaAgentsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPlazaAgents not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetPlazaAgent(context.Context, *GetPlazaAgentRequest) (*PlazaAgentItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPlazaAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetMyAgentFavorite(context.Context, *SetMyAgentFavoriteRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetMyAgentFavorite not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RunPlazaAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunPlazaAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) PublishMyMessageArtifact(context.Context, *PublishMyMessageArtifactRequest) (*MyArtifactDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishMyMessageArtifact not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListMyArtifacts(context.Context, *ListMyArtifactsRequest) (*ListMyArtifactsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyArtifacts not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetMyArtifact(context.Context, *GetMyArtifactRequest) (*MyArtifactDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyArtifact not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SaveMyArtifact(context.Context, *SaveMyArtifactRequest) (*MyArtifactDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyArtifact not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAccessibleLibraries(context.Context, *ListAccessibleLibrariesRequest) (*ListAccessibleLibrariesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessibleLibraries not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) BindAgentLibrary(context.Context, *BindAgentLibraryRequest) (*AgentLibrarySummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindAgentLibrary not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UnbindAgentLibrary(context.Context, *UnbindAgentLibraryRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbindAgentLibrary not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentLibraries(context.Context, *ListAgentLibrariesRequest) (*ListAgentLibrariesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentLibraries not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RetrieveAccessibleLibraryChunks(context.Context, *RetrieveAccessibleLibraryChunksRequest) (*RetrieveAccessibleLibraryChunksReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetrieveAccessibleLibraryChunks not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetSkillVisibility not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAccessibleSkills(context.Context, *ListAccessibleSkillsRequest) (*ListAccessibleSkillsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessibleSkills not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) BindAgentSkill(context.Context, *BindAgentSkillRequest) (*AgentSkillSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindAgentSkill not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UnbindAgentSkill(context.Context, *UnbindAgentSkillRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbindAgentSkill not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentSkills(context.Context, *ListAgentSkillsRequest) (*ListAgentSkillsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentSkills not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UpsertOntologyAgentBinding(context.Context, *UpsertOntologyAgentBindingRequest) (*OntologyAgentBindingSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpsertOntologyAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListOntologyAgentBindings(context.Context, *ListOntologyAgentBindingsRequest) (*ListOntologyAgentBindingsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOntologyAgentBindings not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListMyAgentCatalog(context.Context, *ListMyAgentCatalogRequest) (*ListMyAgentCatalogReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyAgentCatalog not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListMyAgents(context.Context, *ListMyAgentsRequest) (*ListMyAgentsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyAgents not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetMyAgent(context.Context, *MyAgentIDRequest) (*MyAgentDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SaveMyAgent(context.Context, *SaveMyAgentRequest) (*MyAgentDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) DeleteMyAgent(context.Context, *MyAgentIDRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteMyAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) TestSpeechConfig(context.Context, *TestSpeechConfigRequest) (*TestSpeechConfigReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method TestSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetVoiceToneVisibility not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAccessibleVoiceTones(context.Context, *ListAccessibleVoiceTonesRequest) (*ListAccessibleVoiceTonesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessibleVoiceTones not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) BindAgentVoiceTone(context.Context, *BindAgentVoiceToneRequest) (*AgentVoiceToneSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindAgentVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UnbindAgentVoiceTone(context.Context, *UnbindAgentVoiceToneRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbindAgentVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentVoiceTones(context.Context, *ListAgentVoiceTonesRequest) (*ListAgentVoiceTonesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentVoiceTones not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) SetDigitalHumanVisibility(context.Context, *SetDigitalHumanVisibilityRequest) (*DigitalHumanVisibilityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetDigitalHumanVisibility not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAccessibleDigitalHumans(context.Context, *ListAccessibleDigitalHumansRequest) (*ListAccessibleDigitalHumansReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessibleDigitalHumans not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) BindAgentDigitalHuman(context.Context, *BindAgentDigitalHumanRequest) (*AgentDigitalHumanSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindAgentDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UnbindAgentDigitalHuman(context.Context, *UnbindAgentDigitalHumanRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbindAgentDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListAgentDigitalHumans(context.Context, *ListAgentDigitalHumansRequest) (*ListAgentDigitalHumansReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentDigitalHumans not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) TextToSpeech(context.Context, *TextToSpeechRequest) (*TextToSpeechReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method TextToSpeech not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StreamSpeechTTS(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method StreamSpeechTTS not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StreamSpeechASR(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method StreamSpeechASR not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) StreamSpeechRealtime(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method StreamSpeechRealtime not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetMySpeechProfile(context.Context, *GetMySpeechProfileRequest) (*AgentSpeechProfileReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMySpeechProfile not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) MyTextToSpeech(context.Context, *MyTextToSpeechRequest) (*TextToSpeechReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyTextToSpeech not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) CreateMySpeechSession(context.Context, *CreateMySpeechSessionRequest) (*CreateMySpeechSessionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMySpeechSession not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) mustEmbedUnimplementedSharedAiManagePlusServer() {}
 func (UnimplementedSharedAiManagePlusServer) testEmbeddedByValue()                            {}
@@ -88,6 +2226,852 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
 }
 
+func _SharedAiManagePlus_QueryAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).QueryAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_QueryAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).QueryAgentBindings(ctx, req.(*BindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_AgentBindingHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).AgentBindingHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_AgentBindingHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).AgentBindingHistory(ctx, req.(*BindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_AgentBindingAssets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).AgentBindingAssets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_AgentBindingAssets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).AgentBindingAssets(ctx, req.(*BindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SaveAgentBindingDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingDraft)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SaveAgentBindingDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SaveAgentBindingDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SaveAgentBindingDraft(ctx, req.(*BindingDraft))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PreviewAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PreviewAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PreviewAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PreviewAgentBinding(ctx, req.(*BindingCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PublishAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PublishAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PublishAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PublishAgentBinding(ctx, req.(*BindingCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ManageAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindingCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ManageAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ManageAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ManageAgentBinding(ctx, req.(*BindingCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetAgentBusinessEligibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BusinessEligibility)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetAgentBusinessEligibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetAgentBusinessEligibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetAgentBusinessEligibility(ctx, req.(*BusinessEligibility))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentBindingQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentBindings(ctx, req.(*AgentBindingQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ResolveAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentBindingResolution)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ResolveAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ResolveAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ResolveAgentBindings(ctx, req.(*AgentBindingResolution))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareAgentTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareAgentTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareAgentTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareAgentTrial(ctx, req.(*AgentTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartAgentTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartAgentTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartAgentTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartAgentTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartAgentTrial(ctx, req.(*StartAgentTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetAgentTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetAgentTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetAgentTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetAgentTrial(ctx, req.(*AgentTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_OpenReviewMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpenReviewMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).OpenReviewMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_OpenReviewMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).OpenReviewMaterial(ctx, req.(*OpenReviewMaterialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareEvalBatch(ctx, req.(*EvalSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartEvalBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartEvalBatch(ctx, req.(*StartEvalBatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalBatchKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetEvalBatch(ctx, req.(*EvalBatchKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StopEvalBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalBatchKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StopEvalBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StopEvalBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StopEvalBatch(ctx, req.(*EvalBatchKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareTrial(ctx, req.(*TrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartTrial(ctx, req.(*StartTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetTrial(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareReadonlyTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadonlyTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareReadonlyTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareReadonlyTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareReadonlyTrial(ctx, req.(*ReadonlyTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartReadonlyTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartReadonlyTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartReadonlyTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartReadonlyTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartReadonlyTrial(ctx, req.(*StartReadonlyTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetReadonlyTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadonlyTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetReadonlyTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetReadonlyTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetReadonlyTrial(ctx, req.(*ReadonlyTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgeTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareKnowledgeTrial(ctx, req.(*KnowledgeTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartKnowledgeTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartKnowledgeTrial(ctx, req.(*StartKnowledgeTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetKnowledgeTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgeTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetKnowledgeTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetKnowledgeTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetKnowledgeTrial(ctx, req.(*KnowledgeTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PrepareGroundedTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroundedTrialSpec)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PrepareGroundedTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PrepareGroundedTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PrepareGroundedTrial(ctx, req.(*GroundedTrialSpec))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StartGroundedTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartGroundedTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StartGroundedTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StartGroundedTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StartGroundedTrial(ctx, req.(*StartGroundedTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetGroundedTrial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroundedTrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetGroundedTrial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetGroundedTrial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetGroundedTrial(ctx, req.(*GroundedTrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CancelRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CancelRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CancelRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CancelRun(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CompareRuns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ComparisonRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CompareRuns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CompareRuns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CompareRuns(ctx, req.(*ComparisonRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_NominateSample_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).NominateSample(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_NominateSample_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).NominateSample(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ApplyCandidate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TrialKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ApplyCandidate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ApplyCandidate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ApplyCandidate(ctx, req.(*TrialKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetMyRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMyRunRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetMyRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetMyRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetMyRun(ctx, req.(*GetMyRunRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListRuns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRunsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListRuns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListRuns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListRuns(ctx, req.(*ListRunsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRunRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetRun(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetRun_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetRun(ctx, req.(*GetRunRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListSteps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListStepsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListSteps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListSteps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListSteps(ctx, req.(*ListStepsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetEvidenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetEvidence(ctx, req.(*GetEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ResolveBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveBoundExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ResolveBoundExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ResolveBoundExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ResolveBoundExecution(ctx, req.(*ResolveBoundExecutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RunBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RunBoundExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RunBoundExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RunBoundExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RunBoundExecution(ctx, req.(*RunBoundExecutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetBoundExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetBoundExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetBoundExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetBoundExecution(ctx, req.(*GetBoundExecutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CheckBoundAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoundAgentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CheckBoundAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CheckBoundAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CheckBoundAgent(ctx, req.(*BoundAgentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RunBoundAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoundTurn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RunBoundAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RunBoundAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RunBoundAgent(ctx, req.(*BoundTurn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_LookupRunByCommand_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LookupRunByCommandRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).LookupRunByCommand(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_LookupRunByCommand_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).LookupRunByCommand(ctx, req.(*LookupRunByCommandRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_BatchProjectCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProjectChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).BatchProjectCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_BatchProjectCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).BatchProjectCharges(ctx, req.(*ProjectChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedAiManagePlus_IssueAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IssueAccessTokenRequest)
 	if err := dec(in); err != nil {
@@ -106,6 +3090,1284 @@ func _SharedAiManagePlus_IssueAccessToken_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedAiManagePlus_RenameMyConversation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RenameMyConversationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RenameMyConversation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RenameMyConversation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RenameMyConversation(ctx, req.(*RenameMyConversationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetMyConversationFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetMyConversationFavoriteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetMyConversationFavorite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetMyConversationFavorite_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetMyConversationFavorite(ctx, req.(*SetMyConversationFavoriteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_DeleteMyConversation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyConversationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).DeleteMyConversation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_DeleteMyConversation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).DeleteMyConversation(ctx, req.(*MyConversationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_FeedbackMyMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FeedbackMyMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).FeedbackMyMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_FeedbackMyMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).FeedbackMyMessage(ctx, req.(*FeedbackMyMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListMyConversations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyConversationListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListMyConversations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListMyConversations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListMyConversations(ctx, req.(*MyConversationListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetMyConversation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyConversationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetMyConversation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetMyConversation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetMyConversation(ctx, req.(*MyConversationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListMyMessages_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyMessageListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListMyMessages(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListMyMessages_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListMyMessages(ctx, req.(*MyMessageListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentGrants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentGrantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentGrants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentGrants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentGrants(ctx, req.(*ListAgentGrantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UpsertAgentGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentGrantItem)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UpsertAgentGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UpsertAgentGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UpsertAgentGrant(ctx, req.(*AgentGrantItem))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListProviders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConsolePageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListProviders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListProviders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListProviders(ctx, req.(*ConsolePageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConsolePageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgents(ctx, req.(*ConsolePageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListConfigShares_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConsolePageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListConfigShares(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListConfigShares_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListConfigShares(ctx, req.(*ConsolePageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_DiscoverApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DiscoverApplicationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).DiscoverApplications(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_DiscoverApplications_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).DiscoverApplications(ctx, req.(*DiscoverApplicationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_TestProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TestProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).TestProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_TestProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).TestProvider(ctx, req.(*TestProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAvailableConfigs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfigCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAvailableConfigs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAvailableConfigs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAvailableConfigs(ctx, req.(*ConfigCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PublishConfigShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishShareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PublishConfigShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PublishConfigShare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PublishConfigShare(ctx, req.(*PublishShareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RevokeConfigShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfigID)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RevokeConfigShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RevokeConfigShare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RevokeConfigShare(ctx, req.(*ConfigID))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ControlConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfigControlRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ControlConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ControlConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ControlConfig(ctx, req.(*ConfigControlRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RunAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RunAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RunAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RunAgent(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CreateAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateAccessTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CreateAccessToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CreateAccessToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CreateAccessToken(ctx, req.(*CreateAccessTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_TranslateText_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TranslateTextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).TranslateText(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_TranslateText_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).TranslateText(ctx, req.(*TranslateTextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UpdateConfigShareQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateShareQuotaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UpdateConfigShareQuota(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UpdateConfigShareQuota_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UpdateConfigShareQuota(ctx, req.(*UpdateShareQuotaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetUsageSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UsageSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetUsageSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetUsageSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetUsageSummary(ctx, req.(*UsageSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_DebugAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).DebugAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_DebugAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).DebugAgent(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetAgentDebugReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAgentDebugReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetAgentDebugReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetAgentDebugReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetAgentDebugReport(ctx, req.(*GetAgentDebugReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PublishAgentPublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishAgentPublicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PublishAgentPublication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PublishAgentPublication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PublishAgentPublication(ctx, req.(*PublishAgentPublicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UnpublishAgentPublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnpublishAgentPublicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UnpublishAgentPublication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UnpublishAgentPublication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UnpublishAgentPublication(ctx, req.(*UnpublishAgentPublicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentPublications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentPublicationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentPublications(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentPublications_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentPublications(ctx, req.(*ListAgentPublicationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListPlazaAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPlazaAgentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListPlazaAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListPlazaAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListPlazaAgents(ctx, req.(*ListPlazaAgentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetPlazaAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPlazaAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetPlazaAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetPlazaAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetPlazaAgent(ctx, req.(*GetPlazaAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetMyAgentFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetMyAgentFavoriteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetMyAgentFavorite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetMyAgentFavorite_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetMyAgentFavorite(ctx, req.(*SetMyAgentFavoriteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RunPlazaAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RunPlazaAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RunPlazaAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RunPlazaAgent(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_PublishMyMessageArtifact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishMyMessageArtifactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).PublishMyMessageArtifact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_PublishMyMessageArtifact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).PublishMyMessageArtifact(ctx, req.(*PublishMyMessageArtifactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListMyArtifacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyArtifactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListMyArtifacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListMyArtifacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListMyArtifacts(ctx, req.(*ListMyArtifactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetMyArtifact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMyArtifactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetMyArtifact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetMyArtifact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetMyArtifact(ctx, req.(*GetMyArtifactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SaveMyArtifact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveMyArtifactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SaveMyArtifact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SaveMyArtifact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SaveMyArtifact(ctx, req.(*SaveMyArtifactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAccessibleLibraries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAccessibleLibrariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAccessibleLibraries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAccessibleLibraries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAccessibleLibraries(ctx, req.(*ListAccessibleLibrariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_BindAgentLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindAgentLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).BindAgentLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_BindAgentLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).BindAgentLibrary(ctx, req.(*BindAgentLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UnbindAgentLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnbindAgentLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UnbindAgentLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UnbindAgentLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UnbindAgentLibrary(ctx, req.(*UnbindAgentLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentLibraries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentLibrariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentLibraries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentLibraries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentLibraries(ctx, req.(*ListAgentLibrariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RetrieveAccessibleLibraryChunks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetrieveAccessibleLibraryChunksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RetrieveAccessibleLibraryChunks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RetrieveAccessibleLibraryChunks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RetrieveAccessibleLibraryChunks(ctx, req.(*RetrieveAccessibleLibraryChunksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetSkillVisibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetSkillVisibilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetSkillVisibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetSkillVisibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetSkillVisibility(ctx, req.(*SetSkillVisibilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAccessibleSkills_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAccessibleSkillsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAccessibleSkills(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAccessibleSkills_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAccessibleSkills(ctx, req.(*ListAccessibleSkillsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_BindAgentSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindAgentSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).BindAgentSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_BindAgentSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).BindAgentSkill(ctx, req.(*BindAgentSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UnbindAgentSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnbindAgentSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UnbindAgentSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UnbindAgentSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UnbindAgentSkill(ctx, req.(*UnbindAgentSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentSkills_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentSkillsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentSkills(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentSkills_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentSkills(ctx, req.(*ListAgentSkillsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UpsertOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpsertOntologyAgentBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UpsertOntologyAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UpsertOntologyAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UpsertOntologyAgentBinding(ctx, req.(*UpsertOntologyAgentBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListOntologyAgentBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListOntologyAgentBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListOntologyAgentBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListOntologyAgentBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListOntologyAgentBindings(ctx, req.(*ListOntologyAgentBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListMyAgentCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyAgentCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListMyAgentCatalog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListMyAgentCatalog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListMyAgentCatalog(ctx, req.(*ListMyAgentCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListMyAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyAgentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListMyAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListMyAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListMyAgents(ctx, req.(*ListMyAgentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetMyAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyAgentIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetMyAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetMyAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetMyAgent(ctx, req.(*MyAgentIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SaveMyAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveMyAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SaveMyAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SaveMyAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SaveMyAgent(ctx, req.(*SaveMyAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_DeleteMyAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyAgentIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).DeleteMyAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_DeleteMyAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).DeleteMyAgent(ctx, req.(*MyAgentIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_TestSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TestSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).TestSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_TestSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).TestSpeechConfig(ctx, req.(*TestSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetVoiceToneVisibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetVoiceToneVisibilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetVoiceToneVisibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetVoiceToneVisibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetVoiceToneVisibility(ctx, req.(*SetVoiceToneVisibilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAccessibleVoiceTones_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAccessibleVoiceTonesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAccessibleVoiceTones(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAccessibleVoiceTones_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAccessibleVoiceTones(ctx, req.(*ListAccessibleVoiceTonesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_BindAgentVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindAgentVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).BindAgentVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_BindAgentVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).BindAgentVoiceTone(ctx, req.(*BindAgentVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UnbindAgentVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnbindAgentVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UnbindAgentVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UnbindAgentVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UnbindAgentVoiceTone(ctx, req.(*UnbindAgentVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentVoiceTones_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentVoiceTonesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentVoiceTones(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentVoiceTones_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentVoiceTones(ctx, req.(*ListAgentVoiceTonesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_SetDigitalHumanVisibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDigitalHumanVisibilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).SetDigitalHumanVisibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_SetDigitalHumanVisibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).SetDigitalHumanVisibility(ctx, req.(*SetDigitalHumanVisibilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAccessibleDigitalHumans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAccessibleDigitalHumansRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAccessibleDigitalHumans(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAccessibleDigitalHumans_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAccessibleDigitalHumans(ctx, req.(*ListAccessibleDigitalHumansRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_BindAgentDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindAgentDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).BindAgentDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_BindAgentDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).BindAgentDigitalHuman(ctx, req.(*BindAgentDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UnbindAgentDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnbindAgentDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UnbindAgentDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UnbindAgentDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UnbindAgentDigitalHuman(ctx, req.(*UnbindAgentDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListAgentDigitalHumans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentDigitalHumansRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListAgentDigitalHumans(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListAgentDigitalHumans_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListAgentDigitalHumans(ctx, req.(*ListAgentDigitalHumansRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_TextToSpeech_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TextToSpeechRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).TextToSpeech(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_TextToSpeech_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).TextToSpeech(ctx, req.(*TextToSpeechRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StreamSpeechTTS_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StreamSpeechTTS(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StreamSpeechTTS_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StreamSpeechTTS(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StreamSpeechASR_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StreamSpeechASR(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StreamSpeechASR_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StreamSpeechASR(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_StreamSpeechRealtime_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).StreamSpeechRealtime(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_StreamSpeechRealtime_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).StreamSpeechRealtime(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetMySpeechProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMySpeechProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetMySpeechProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetMySpeechProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetMySpeechProfile(ctx, req.(*GetMySpeechProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_MyTextToSpeech_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MyTextToSpeechRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).MyTextToSpeech(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_MyTextToSpeech_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).MyTextToSpeech(ctx, req.(*MyTextToSpeechRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_CreateMySpeechSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateMySpeechSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CreateMySpeechSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CreateMySpeechSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CreateMySpeechSession(ctx, req.(*CreateMySpeechSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedAiManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedAiManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,8 +4376,480 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "QueryAgentBindings",
+			Handler:    _SharedAiManagePlus_QueryAgentBindings_Handler,
+		},
+		{
+			MethodName: "AgentBindingHistory",
+			Handler:    _SharedAiManagePlus_AgentBindingHistory_Handler,
+		},
+		{
+			MethodName: "AgentBindingAssets",
+			Handler:    _SharedAiManagePlus_AgentBindingAssets_Handler,
+		},
+		{
+			MethodName: "SaveAgentBindingDraft",
+			Handler:    _SharedAiManagePlus_SaveAgentBindingDraft_Handler,
+		},
+		{
+			MethodName: "PreviewAgentBinding",
+			Handler:    _SharedAiManagePlus_PreviewAgentBinding_Handler,
+		},
+		{
+			MethodName: "PublishAgentBinding",
+			Handler:    _SharedAiManagePlus_PublishAgentBinding_Handler,
+		},
+		{
+			MethodName: "ManageAgentBinding",
+			Handler:    _SharedAiManagePlus_ManageAgentBinding_Handler,
+		},
+		{
+			MethodName: "SetAgentBusinessEligibility",
+			Handler:    _SharedAiManagePlus_SetAgentBusinessEligibility_Handler,
+		},
+		{
+			MethodName: "ListAgentBindings",
+			Handler:    _SharedAiManagePlus_ListAgentBindings_Handler,
+		},
+		{
+			MethodName: "ResolveAgentBindings",
+			Handler:    _SharedAiManagePlus_ResolveAgentBindings_Handler,
+		},
+		{
+			MethodName: "PrepareAgentTrial",
+			Handler:    _SharedAiManagePlus_PrepareAgentTrial_Handler,
+		},
+		{
+			MethodName: "StartAgentTrial",
+			Handler:    _SharedAiManagePlus_StartAgentTrial_Handler,
+		},
+		{
+			MethodName: "GetAgentTrial",
+			Handler:    _SharedAiManagePlus_GetAgentTrial_Handler,
+		},
+		{
+			MethodName: "OpenReviewMaterial",
+			Handler:    _SharedAiManagePlus_OpenReviewMaterial_Handler,
+		},
+		{
+			MethodName: "PrepareEvalBatch",
+			Handler:    _SharedAiManagePlus_PrepareEvalBatch_Handler,
+		},
+		{
+			MethodName: "StartEvalBatch",
+			Handler:    _SharedAiManagePlus_StartEvalBatch_Handler,
+		},
+		{
+			MethodName: "GetEvalBatch",
+			Handler:    _SharedAiManagePlus_GetEvalBatch_Handler,
+		},
+		{
+			MethodName: "StopEvalBatch",
+			Handler:    _SharedAiManagePlus_StopEvalBatch_Handler,
+		},
+		{
+			MethodName: "PrepareTrial",
+			Handler:    _SharedAiManagePlus_PrepareTrial_Handler,
+		},
+		{
+			MethodName: "StartTrial",
+			Handler:    _SharedAiManagePlus_StartTrial_Handler,
+		},
+		{
+			MethodName: "GetTrial",
+			Handler:    _SharedAiManagePlus_GetTrial_Handler,
+		},
+		{
+			MethodName: "PrepareReadonlyTrial",
+			Handler:    _SharedAiManagePlus_PrepareReadonlyTrial_Handler,
+		},
+		{
+			MethodName: "StartReadonlyTrial",
+			Handler:    _SharedAiManagePlus_StartReadonlyTrial_Handler,
+		},
+		{
+			MethodName: "GetReadonlyTrial",
+			Handler:    _SharedAiManagePlus_GetReadonlyTrial_Handler,
+		},
+		{
+			MethodName: "PrepareKnowledgeTrial",
+			Handler:    _SharedAiManagePlus_PrepareKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "StartKnowledgeTrial",
+			Handler:    _SharedAiManagePlus_StartKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "GetKnowledgeTrial",
+			Handler:    _SharedAiManagePlus_GetKnowledgeTrial_Handler,
+		},
+		{
+			MethodName: "PrepareGroundedTrial",
+			Handler:    _SharedAiManagePlus_PrepareGroundedTrial_Handler,
+		},
+		{
+			MethodName: "StartGroundedTrial",
+			Handler:    _SharedAiManagePlus_StartGroundedTrial_Handler,
+		},
+		{
+			MethodName: "GetGroundedTrial",
+			Handler:    _SharedAiManagePlus_GetGroundedTrial_Handler,
+		},
+		{
+			MethodName: "CancelRun",
+			Handler:    _SharedAiManagePlus_CancelRun_Handler,
+		},
+		{
+			MethodName: "CompareRuns",
+			Handler:    _SharedAiManagePlus_CompareRuns_Handler,
+		},
+		{
+			MethodName: "NominateSample",
+			Handler:    _SharedAiManagePlus_NominateSample_Handler,
+		},
+		{
+			MethodName: "ApplyCandidate",
+			Handler:    _SharedAiManagePlus_ApplyCandidate_Handler,
+		},
+		{
+			MethodName: "GetMyRun",
+			Handler:    _SharedAiManagePlus_GetMyRun_Handler,
+		},
+		{
+			MethodName: "ListRuns",
+			Handler:    _SharedAiManagePlus_ListRuns_Handler,
+		},
+		{
+			MethodName: "GetRun",
+			Handler:    _SharedAiManagePlus_GetRun_Handler,
+		},
+		{
+			MethodName: "ListSteps",
+			Handler:    _SharedAiManagePlus_ListSteps_Handler,
+		},
+		{
+			MethodName: "GetEvidence",
+			Handler:    _SharedAiManagePlus_GetEvidence_Handler,
+		},
+		{
+			MethodName: "UploadCredential",
+			Handler:    _SharedAiManagePlus_UploadCredential_Handler,
+		},
+		{
+			MethodName: "ResolveBoundExecution",
+			Handler:    _SharedAiManagePlus_ResolveBoundExecution_Handler,
+		},
+		{
+			MethodName: "RunBoundExecution",
+			Handler:    _SharedAiManagePlus_RunBoundExecution_Handler,
+		},
+		{
+			MethodName: "GetBoundExecution",
+			Handler:    _SharedAiManagePlus_GetBoundExecution_Handler,
+		},
+		{
+			MethodName: "CheckBoundAgent",
+			Handler:    _SharedAiManagePlus_CheckBoundAgent_Handler,
+		},
+		{
+			MethodName: "RunBoundAgent",
+			Handler:    _SharedAiManagePlus_RunBoundAgent_Handler,
+		},
+		{
+			MethodName: "LookupRunByCommand",
+			Handler:    _SharedAiManagePlus_LookupRunByCommand_Handler,
+		},
+		{
+			MethodName: "BatchProjectCharges",
+			Handler:    _SharedAiManagePlus_BatchProjectCharges_Handler,
+		},
+		{
 			MethodName: "IssueAccessToken",
 			Handler:    _SharedAiManagePlus_IssueAccessToken_Handler,
+		},
+		{
+			MethodName: "RenameMyConversation",
+			Handler:    _SharedAiManagePlus_RenameMyConversation_Handler,
+		},
+		{
+			MethodName: "SetMyConversationFavorite",
+			Handler:    _SharedAiManagePlus_SetMyConversationFavorite_Handler,
+		},
+		{
+			MethodName: "DeleteMyConversation",
+			Handler:    _SharedAiManagePlus_DeleteMyConversation_Handler,
+		},
+		{
+			MethodName: "FeedbackMyMessage",
+			Handler:    _SharedAiManagePlus_FeedbackMyMessage_Handler,
+		},
+		{
+			MethodName: "ListMyConversations",
+			Handler:    _SharedAiManagePlus_ListMyConversations_Handler,
+		},
+		{
+			MethodName: "GetMyConversation",
+			Handler:    _SharedAiManagePlus_GetMyConversation_Handler,
+		},
+		{
+			MethodName: "ListMyMessages",
+			Handler:    _SharedAiManagePlus_ListMyMessages_Handler,
+		},
+		{
+			MethodName: "ListAgentGrants",
+			Handler:    _SharedAiManagePlus_ListAgentGrants_Handler,
+		},
+		{
+			MethodName: "UpsertAgentGrant",
+			Handler:    _SharedAiManagePlus_UpsertAgentGrant_Handler,
+		},
+		{
+			MethodName: "ListProviders",
+			Handler:    _SharedAiManagePlus_ListProviders_Handler,
+		},
+		{
+			MethodName: "ListAgents",
+			Handler:    _SharedAiManagePlus_ListAgents_Handler,
+		},
+		{
+			MethodName: "ListConfigShares",
+			Handler:    _SharedAiManagePlus_ListConfigShares_Handler,
+		},
+		{
+			MethodName: "DiscoverApplications",
+			Handler:    _SharedAiManagePlus_DiscoverApplications_Handler,
+		},
+		{
+			MethodName: "TestProvider",
+			Handler:    _SharedAiManagePlus_TestProvider_Handler,
+		},
+		{
+			MethodName: "ListAvailableConfigs",
+			Handler:    _SharedAiManagePlus_ListAvailableConfigs_Handler,
+		},
+		{
+			MethodName: "PublishConfigShare",
+			Handler:    _SharedAiManagePlus_PublishConfigShare_Handler,
+		},
+		{
+			MethodName: "RevokeConfigShare",
+			Handler:    _SharedAiManagePlus_RevokeConfigShare_Handler,
+		},
+		{
+			MethodName: "ControlConfig",
+			Handler:    _SharedAiManagePlus_ControlConfig_Handler,
+		},
+		{
+			MethodName: "RunAgent",
+			Handler:    _SharedAiManagePlus_RunAgent_Handler,
+		},
+		{
+			MethodName: "CreateAccessToken",
+			Handler:    _SharedAiManagePlus_CreateAccessToken_Handler,
+		},
+		{
+			MethodName: "TranslateText",
+			Handler:    _SharedAiManagePlus_TranslateText_Handler,
+		},
+		{
+			MethodName: "UpdateConfigShareQuota",
+			Handler:    _SharedAiManagePlus_UpdateConfigShareQuota_Handler,
+		},
+		{
+			MethodName: "GetUsageSummary",
+			Handler:    _SharedAiManagePlus_GetUsageSummary_Handler,
+		},
+		{
+			MethodName: "DebugAgent",
+			Handler:    _SharedAiManagePlus_DebugAgent_Handler,
+		},
+		{
+			MethodName: "GetAgentDebugReport",
+			Handler:    _SharedAiManagePlus_GetAgentDebugReport_Handler,
+		},
+		{
+			MethodName: "PublishAgentPublication",
+			Handler:    _SharedAiManagePlus_PublishAgentPublication_Handler,
+		},
+		{
+			MethodName: "UnpublishAgentPublication",
+			Handler:    _SharedAiManagePlus_UnpublishAgentPublication_Handler,
+		},
+		{
+			MethodName: "ListAgentPublications",
+			Handler:    _SharedAiManagePlus_ListAgentPublications_Handler,
+		},
+		{
+			MethodName: "ListPlazaAgents",
+			Handler:    _SharedAiManagePlus_ListPlazaAgents_Handler,
+		},
+		{
+			MethodName: "GetPlazaAgent",
+			Handler:    _SharedAiManagePlus_GetPlazaAgent_Handler,
+		},
+		{
+			MethodName: "SetMyAgentFavorite",
+			Handler:    _SharedAiManagePlus_SetMyAgentFavorite_Handler,
+		},
+		{
+			MethodName: "RunPlazaAgent",
+			Handler:    _SharedAiManagePlus_RunPlazaAgent_Handler,
+		},
+		{
+			MethodName: "PublishMyMessageArtifact",
+			Handler:    _SharedAiManagePlus_PublishMyMessageArtifact_Handler,
+		},
+		{
+			MethodName: "ListMyArtifacts",
+			Handler:    _SharedAiManagePlus_ListMyArtifacts_Handler,
+		},
+		{
+			MethodName: "GetMyArtifact",
+			Handler:    _SharedAiManagePlus_GetMyArtifact_Handler,
+		},
+		{
+			MethodName: "SaveMyArtifact",
+			Handler:    _SharedAiManagePlus_SaveMyArtifact_Handler,
+		},
+		{
+			MethodName: "ListAccessibleLibraries",
+			Handler:    _SharedAiManagePlus_ListAccessibleLibraries_Handler,
+		},
+		{
+			MethodName: "BindAgentLibrary",
+			Handler:    _SharedAiManagePlus_BindAgentLibrary_Handler,
+		},
+		{
+			MethodName: "UnbindAgentLibrary",
+			Handler:    _SharedAiManagePlus_UnbindAgentLibrary_Handler,
+		},
+		{
+			MethodName: "ListAgentLibraries",
+			Handler:    _SharedAiManagePlus_ListAgentLibraries_Handler,
+		},
+		{
+			MethodName: "RetrieveAccessibleLibraryChunks",
+			Handler:    _SharedAiManagePlus_RetrieveAccessibleLibraryChunks_Handler,
+		},
+		{
+			MethodName: "SetSkillVisibility",
+			Handler:    _SharedAiManagePlus_SetSkillVisibility_Handler,
+		},
+		{
+			MethodName: "ListAccessibleSkills",
+			Handler:    _SharedAiManagePlus_ListAccessibleSkills_Handler,
+		},
+		{
+			MethodName: "BindAgentSkill",
+			Handler:    _SharedAiManagePlus_BindAgentSkill_Handler,
+		},
+		{
+			MethodName: "UnbindAgentSkill",
+			Handler:    _SharedAiManagePlus_UnbindAgentSkill_Handler,
+		},
+		{
+			MethodName: "ListAgentSkills",
+			Handler:    _SharedAiManagePlus_ListAgentSkills_Handler,
+		},
+		{
+			MethodName: "UpsertOntologyAgentBinding",
+			Handler:    _SharedAiManagePlus_UpsertOntologyAgentBinding_Handler,
+		},
+		{
+			MethodName: "ListOntologyAgentBindings",
+			Handler:    _SharedAiManagePlus_ListOntologyAgentBindings_Handler,
+		},
+		{
+			MethodName: "ListMyAgentCatalog",
+			Handler:    _SharedAiManagePlus_ListMyAgentCatalog_Handler,
+		},
+		{
+			MethodName: "ListMyAgents",
+			Handler:    _SharedAiManagePlus_ListMyAgents_Handler,
+		},
+		{
+			MethodName: "GetMyAgent",
+			Handler:    _SharedAiManagePlus_GetMyAgent_Handler,
+		},
+		{
+			MethodName: "SaveMyAgent",
+			Handler:    _SharedAiManagePlus_SaveMyAgent_Handler,
+		},
+		{
+			MethodName: "DeleteMyAgent",
+			Handler:    _SharedAiManagePlus_DeleteMyAgent_Handler,
+		},
+		{
+			MethodName: "TestSpeechConfig",
+			Handler:    _SharedAiManagePlus_TestSpeechConfig_Handler,
+		},
+		{
+			MethodName: "SetVoiceToneVisibility",
+			Handler:    _SharedAiManagePlus_SetVoiceToneVisibility_Handler,
+		},
+		{
+			MethodName: "ListAccessibleVoiceTones",
+			Handler:    _SharedAiManagePlus_ListAccessibleVoiceTones_Handler,
+		},
+		{
+			MethodName: "BindAgentVoiceTone",
+			Handler:    _SharedAiManagePlus_BindAgentVoiceTone_Handler,
+		},
+		{
+			MethodName: "UnbindAgentVoiceTone",
+			Handler:    _SharedAiManagePlus_UnbindAgentVoiceTone_Handler,
+		},
+		{
+			MethodName: "ListAgentVoiceTones",
+			Handler:    _SharedAiManagePlus_ListAgentVoiceTones_Handler,
+		},
+		{
+			MethodName: "SetDigitalHumanVisibility",
+			Handler:    _SharedAiManagePlus_SetDigitalHumanVisibility_Handler,
+		},
+		{
+			MethodName: "ListAccessibleDigitalHumans",
+			Handler:    _SharedAiManagePlus_ListAccessibleDigitalHumans_Handler,
+		},
+		{
+			MethodName: "BindAgentDigitalHuman",
+			Handler:    _SharedAiManagePlus_BindAgentDigitalHuman_Handler,
+		},
+		{
+			MethodName: "UnbindAgentDigitalHuman",
+			Handler:    _SharedAiManagePlus_UnbindAgentDigitalHuman_Handler,
+		},
+		{
+			MethodName: "ListAgentDigitalHumans",
+			Handler:    _SharedAiManagePlus_ListAgentDigitalHumans_Handler,
+		},
+		{
+			MethodName: "TextToSpeech",
+			Handler:    _SharedAiManagePlus_TextToSpeech_Handler,
+		},
+		{
+			MethodName: "StreamSpeechTTS",
+			Handler:    _SharedAiManagePlus_StreamSpeechTTS_Handler,
+		},
+		{
+			MethodName: "StreamSpeechASR",
+			Handler:    _SharedAiManagePlus_StreamSpeechASR_Handler,
+		},
+		{
+			MethodName: "StreamSpeechRealtime",
+			Handler:    _SharedAiManagePlus_StreamSpeechRealtime_Handler,
+		},
+		{
+			MethodName: "GetMySpeechProfile",
+			Handler:    _SharedAiManagePlus_GetMySpeechProfile_Handler,
+		},
+		{
+			MethodName: "MyTextToSpeech",
+			Handler:    _SharedAiManagePlus_MyTextToSpeech_Handler,
+		},
+		{
+			MethodName: "CreateMySpeechSession",
+			Handler:    _SharedAiManagePlus_CreateMySpeechSession_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

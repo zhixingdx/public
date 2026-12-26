@@ -14,22 +14,9 @@ option java_multiple_files = true;
 option java_package = "api.base.subscription";
 
 service BaseSubscriptionPortal {
-  // 健康检查 Health
+  // [免鉴权] 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/base/subscription/portal/health"};
-  }
-
-  // 获取订阅配额详情
-  rpc DetailQuota(OneQuotaPortalRequest) returns (QuotaPortalDetailReply) {
-    option (google.api.http) = {get: "/api/base/subscription/portal/quota/detail"};
-  }
-
-  // 获取订阅配额列表
-  rpc ListQuota(ListQuotaPortalRequest) returns (QuotaPortalListReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/portal/quota/list"
-      body: "*"
-    };
   }
 
   // 获取租户订阅详情

@@ -1,0 +1,153 @@
+syntax = "proto3";
+
+package api.shared.finance;
+
+option go_package = "github.com/zhixingdx/public/api/shared/finance/v1;finance";
+option java_multiple_files = true;
+option java_package = "api.shared.finance";
+
+import "google/api/annotations.proto";
+import "shared/finance/v1/plus_message.proto";
+
+service SharedFinanceManagePlus {
+  // 设置授权
+  rpc SetAuthority(AuthorityChange) returns (AuthorityView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/setAuthority" body: "*"};
+  }
+  // 查询授权
+  rpc ListAuthorities(AuthorityQuery) returns (Authorities) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listAuthorities" body: "*"};
+  }
+  // 登记或重建来源
+  rpc StartFeed(FeedCommand) returns (FeedView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/startFeed" body: "*"};
+  }
+  // 核对下一页
+  rpc SyncFeed(FeedCommand) returns (FeedView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/syncFeed" body: "*"};
+  }
+  // 查看取数进度
+  rpc ListFeeds(FeedQuery) returns (Feeds) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listFeeds" body: "*"};
+  }
+  // 来源独立补查
+  rpc CheckSource(Lookup) returns (LookupResult) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/checkSource" body: "*"};
+  }
+  // 我的财务范围
+  rpc ListMyScopes(ScopeQuery) returns (ScopePage) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listMyScopes" body: "*"};
+  }
+  // 查询经营汇总或单位支出
+  rpc GetReport(ReportQuery) returns (Report) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/getReport" body: "*"};
+  }
+  // 财务分项和原单明细
+  rpc ListEntries(EntryQuery) returns (EntryPage) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listEntries" body: "*"};
+  }
+  // 核实账户或停用账户
+  rpc ManageBankAccount(AccountChange) returns (AccountView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/manageBankAccount" body: "*"};
+  }
+  // 账户范围
+  rpc ListBankAccounts(AccountQuery) returns (Accounts) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listBankAccounts" body: "*"};
+  }
+  // 申请银行凭据私有上传
+  rpc PrepareBankUpload(BankUpload) returns (BankUploadTicket) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/prepareBankUpload" body: "*"};
+  }
+  // 银行文件预检或单笔凭证补录预览
+  rpc PreviewBankImport(BankPreview) returns (ImportView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/previewBankImport" body: "*"};
+  }
+  // 核实导入与重复行
+  rpc ConfirmBankImport(BankConfirmation) returns (ImportView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/confirmBankImport" body: "*"};
+  }
+  // 查询导入与证据范围
+  rpc ListBankImports(ImportQuery) returns (Imports) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listBankImports" body: "*"};
+  }
+  // 获取原件临时查阅凭据
+  rpc GetBankOriginal(BankOriginal) returns (BankAccess) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/getBankOriginal" body: "*"};
+  }
+  // 银行记账与待核余额
+  rpc ListBankLines(BankLineQuery) returns (BankLines) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listBankLines" body: "*"};
+  }
+  // 打款与待核余额
+  rpc ListRemittances(RemittanceQuery) returns (Remittances) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listRemittances" body: "*"};
+  }
+  // 按编号和金额核实候选
+  rpc SuggestMatches(MatchQuery) returns (Matches) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/suggestMatches" body: "*"};
+  }
+  // 确认分笔或合并到账
+  rpc MatchPayout(AllocationCommand) returns (Matches) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/matchPayout" body: "*"};
+  }
+  // 查询银行分配
+  rpc ListMatches(MatchQuery) returns (Matches) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listMatches" body: "*"};
+  }
+  // 发起撤销
+  rpc RequestMatchReversal(ReversalCommand) returns (MatchView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/requestMatchReversal" body: "*"};
+  }
+  // 独立复核撤销
+  rpc ReviewMatchReversal(ReversalCommand) returns (MatchView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/reviewMatchReversal" body: "*"};
+  }
+  // 按授权范围查看对账待办
+  rpc ListDifferences(DifferenceQuery) returns (Differences) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listDifferences" body: "*"};
+  }
+  // 登记、跟进或提交例外
+  rpc TrackDifference(DifferenceCommand) returns (DifferenceView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/trackDifference" body: "*"};
+  }
+  // 独立复核例外销差
+  rpc ReviewDifference(DifferenceDecision) returns (DifferenceView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/reviewDifference" body: "*"};
+  }
+  // 按销售主体和月份核对封存条件
+  rpc PreviewPeriod(PeriodKey) returns (PeriodPreview) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/previewPeriod" body: "*"};
+  }
+  // 申请分项封存
+  rpc ClosePeriod(PeriodRequest) returns (PeriodView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/closePeriod" body: "*"};
+  }
+  // 独立复核月结依据
+  rpc ReviewPeriod(PeriodReview) returns (PeriodView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/reviewPeriod" body: "*"};
+  }
+  // 查看原封存数、当期和前期更正
+  rpc GetPeriod(PeriodKey) returns (PeriodView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/getPeriod" body: "*"};
+  }
+  // 穿透前期更正或调整去向
+  rpc ListCorrections(CorrectionQuery) returns (Corrections) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listCorrections" body: "*"};
+  }
+  // 按明确范围提交报表导出
+  rpc ExportReport(ExportRequest) returns (ExportView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/exportReport" body: "*"};
+  }
+  // 查看本人导出任务及分卷
+  rpc GetExport(ExportQuery) returns (ExportView) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/getExport" body: "*"};
+  }
+  // 按本职员列出导出任务
+  rpc ListExports(ExportListQuery) returns (Exports) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/listExports" body: "*"};
+  }
+  // 重新核权并取回临时文件
+  rpc GetExportAccess(ExportDownload) returns (ExportFile) {
+    option (google.api.http) = {post: "/api/shared/finance/manage/plus/getExportAccess" body: "*"};
+  }
+}

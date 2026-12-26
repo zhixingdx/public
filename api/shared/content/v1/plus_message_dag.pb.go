@@ -836,6 +836,8 @@ type PublishedArticlePortalDetailReply struct {
 	AttachmentsLocal []*v1.FileAttachment `protobuf:"bytes,307,rep,name=attachmentsLocal,proto3" json:"attachmentsLocal,omitempty"`
 	// 统计信息
 	Count map[string]int64 `protobuf:"bytes,50,rep,name=count,proto3" json:"count,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	// 统计后端暂不可用，客户端隐藏计数。
+	CountsUnavailable bool `protobuf:"varint,51,opt,name=countsUnavailable,proto3" json:"countsUnavailable,omitempty"`
 	// 分类数据
 	ArticleCategories []*ArticleCategoryPortalDetailReply `protobuf:"bytes,581,rep,name=articleCategories,proto3" json:"articleCategories,omitempty"`
 	// 作者数据
@@ -1066,6 +1068,13 @@ func (x *PublishedArticlePortalDetailReply) GetCount() map[string]int64 {
 	return nil
 }
 
+func (x *PublishedArticlePortalDetailReply) GetCountsUnavailable() bool {
+	if x != nil {
+		return x.CountsUnavailable
+	}
+	return false
+}
+
 func (x *PublishedArticlePortalDetailReply) GetArticleCategories() []*ArticleCategoryPortalDetailReply {
 	if x != nil {
 		return x.ArticleCategories
@@ -1142,6 +1151,8 @@ type PublishedArticlePortalRowsItem struct {
 	SubTitleLocal *string `protobuf:"bytes,305,opt,name=subTitleLocal,proto3,oneof" json:"subTitleLocal,omitempty"`
 	// 统计信息
 	Count map[string]int64 `protobuf:"bytes,50,rep,name=count,proto3" json:"count,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	// 统计后端暂不可用，客户端隐藏计数。
+	CountsUnavailable bool `protobuf:"varint,51,opt,name=countsUnavailable,proto3" json:"countsUnavailable,omitempty"`
 	// 分类数据
 	ArticleCategories []*ArticleCategoryPortalDetailReply `protobuf:"bytes,581,rep,name=articleCategories,proto3" json:"articleCategories,omitempty"`
 	// 作者数据
@@ -1342,6 +1353,13 @@ func (x *PublishedArticlePortalRowsItem) GetCount() map[string]int64 {
 		return x.Count
 	}
 	return nil
+}
+
+func (x *PublishedArticlePortalRowsItem) GetCountsUnavailable() bool {
+	if x != nil {
+		return x.CountsUnavailable
+	}
+	return false
 }
 
 func (x *PublishedArticlePortalRowsItem) GetArticleCategories() []*ArticleCategoryPortalDetailReply {
@@ -4700,7 +4718,7 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xfa\v\n" +
+	"\t_pageSize\"\xa8\f\n" +
 	"!PublishedArticlePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\vpublishTime\x18\x02 \x01(\x03H\x00R\vpublishTime\x88\x01\x01\x12$\n" +
@@ -4739,7 +4757,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"titleLocal\x12*\n" +
 	"\rsubTitleLocal\x18\xb1\x02 \x01(\tH\tR\rsubTitleLocal\x88\x01\x01\x12J\n" +
 	"\x10attachmentsLocal\x18\xb3\x02 \x03(\v2\x1d.api.apicommon.FileAttachmentR\x10attachmentsLocal\x12V\n" +
-	"\x05count\x182 \x03(\v2@.api.shared.content.PublishedArticlePortalDetailReply.CountEntryR\x05count\x12c\n" +
+	"\x05count\x182 \x03(\v2@.api.shared.content.PublishedArticlePortalDetailReply.CountEntryR\x05count\x12,\n" +
+	"\x11countsUnavailable\x183 \x01(\bR\x11countsUnavailable\x12c\n" +
 	"\x11articleCategories\x18\xc5\x04 \x03(\v24.api.shared.content.ArticleCategoryPortalDetailReplyR\x11articleCategories\x12F\n" +
 	"\aauthors\x18\xed\x04 \x03(\v2+.api.shared.content.AuthorPortalDetailReplyR\aauthors\x12\x1c\n" +
 	"\tversionID\x18& \x01(\tR\tversionID\x12\x1b\n" +
@@ -4760,7 +4779,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\r_contentLocalB\x0f\n" +
 	"\r_summaryLocalB\r\n" +
 	"\v_coverLocalB\x10\n" +
-	"\x0e_subTitleLocal\"\xff\t\n" +
+	"\x0e_subTitleLocal\"\xad\n" +
+	"\n" +
 	"\x1ePublishedArticlePortalRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\vpublishTime\x18\x02 \x01(\x03H\x00R\vpublishTime\x88\x01\x01\x12$\n" +
@@ -4795,7 +4815,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"titleLocal\x18\xb0\x02 \x01(\tR\n" +
 	"titleLocal\x12*\n" +
 	"\rsubTitleLocal\x18\xb1\x02 \x01(\tH\aR\rsubTitleLocal\x88\x01\x01\x12S\n" +
-	"\x05count\x182 \x03(\v2=.api.shared.content.PublishedArticlePortalRowsItem.CountEntryR\x05count\x12c\n" +
+	"\x05count\x182 \x03(\v2=.api.shared.content.PublishedArticlePortalRowsItem.CountEntryR\x05count\x12,\n" +
+	"\x11countsUnavailable\x183 \x01(\bR\x11countsUnavailable\x12c\n" +
 	"\x11articleCategories\x18\xc5\x04 \x03(\v24.api.shared.content.ArticleCategoryPortalDetailReplyR\x11articleCategories\x12F\n" +
 	"\aauthors\x18\xed\x04 \x03(\v2+.api.shared.content.AuthorPortalDetailReplyR\aauthors\x12\x1c\n" +
 	"\tversionID\x18& \x01(\tR\tversionID\x12\x1b\n" +
@@ -5061,7 +5082,7 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.content.PublishedPagePortalDetailReplyR\x04data\"6\n" +
 	"\x14OnePageByPathRequest\x12\x1e\n" +
 	"\x04path\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04path\"\xca\x19\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04path\"\x8b\x1a\n" +
 	"\x14SearchContentRequest\x12\x1c\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\x00R\x02id\x88\x01\x01\x12%\n" +
 	"\vpublishTime\x18\x02 \x01(\x03H\x01R\vpublishTime\x88\x01\x01\x12)\n" +
@@ -5084,8 +5105,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\n" +
 	"R\x05title\x88\x01\x01\x125\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\vR\x0ecreatorByStaff\x88\x01\x01\x125\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\fR\x0eupdaterByStaff\x88\x01\x01\x12m\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v27.api.shared.content.SearchContentRequest.TitleI18nEntryB\x15\xbaH\x12\x9a\x01\x0f\x10@\"\x04r\x02\x18\x10*\x05r\x03\x18\xff\x03R\ttitleI18n\x12#\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\fR\x0eupdaterByStaff\x88\x01\x01\x12\x82\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v27.api.shared.content.SearchContentRequest.TitleI18nEntryB*\xbaH'\x9a\x01$\x10@\"\x19r\x172\x15^[A-Za-z0-9_-]{1,35}$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12#\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tB\a\xbaH\x04r\x02\x18@H\rR\x05idNot\x88\x01\x01\x12#\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02\x18@R\x04idIn\x12)\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02\x18@R\aidNotIn\x12*\n" +
@@ -5114,9 +5135,9 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02\x18@R\x13creatorByStaffNotIn\x12;\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tB\a\xbaH\x04r\x02\x18@H\x1eR\x11updaterByStaffNot\x88\x01\x01\x12;\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02\x18@R\x10updaterByStaffIn\x12A\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02\x18@R\x13updaterByStaffNotIn\x12y\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2;.api.shared.content.SearchContentRequest.TitleI18nLikeEntryB\x15\xbaH\x12\x9a\x01\x0f\x10@\"\x04r\x02\x18\x10*\x05r\x03\x18\xff\x03R\rtitleI18nLike\x12\x82\x01\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2>.api.shared.content.SearchContentRequest.TitleI18nNotLikeEntryB\x15\xbaH\x12\x9a\x01\x0f\x10@\"\x04r\x02\x18\x10*\x05r\x03\x18\xff\x03R\x10titleI18nNotLike\x12,\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02\x18@R\x13updaterByStaffNotIn\x12\x8e\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2;.api.shared.content.SearchContentRequest.TitleI18nLikeEntryB*\xbaH'\x9a\x01$\x10@\"\x19r\x172\x15^[A-Za-z0-9_-]{1,35}$*\x05r\x03\x18\xff\x03R\rtitleI18nLike\x12\x97\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2>.api.shared.content.SearchContentRequest.TitleI18nNotLikeEntryB*\xbaH'\x9a\x01$\x10@\"\x19r\x172\x15^[A-Za-z0-9_-]{1,35}$*\x05r\x03\x18\xff\x03R\x10titleI18nNotLike\x12,\n" +
 	"\n" +
 	"sourceType\x18< \x01(\tB\a\xbaH\x04r\x02\x18 H\x1fR\n" +
 	"sourceType\x88\x01\x01\x12*\n" +

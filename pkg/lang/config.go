@@ -70,6 +70,16 @@ const (
 	canNotEmptyKey               MsgKey = "can_not_empty"                // 不能为空
 	expiredKey                   MsgKey = "expired"                      // 已过期
 
+	// 租户有效期拒绝提示可用于匿名入口，不包含单位标识、合同或套餐信息。
+	tenantContextInvalidKey    MsgKey = "tenant_context_invalid"
+	tenantTokenInvalidKey      MsgKey = "tenant_token_invalid"
+	subscriptionDeniedKey      MsgKey = "subscription_denied"
+	subscriptionExpiredKey     MsgKey = "subscription_expired"
+	subscriptionRequiredKey    MsgKey = "subscription_required"
+	subscriptionTerminatedKey  MsgKey = "subscription_terminated"
+	subscriptionNotStartedKey  MsgKey = "subscription_not_started"
+	subscriptionUnavailableKey MsgKey = "subscription_unavailable"
+
 	// 数据相关错误消息键
 	dataAbnormalKey        MsgKey = "data_abnormal"         // 数据异常
 	dataNotFoundKey        MsgKey = "data_not_found"        // 数据未找到
@@ -363,6 +373,15 @@ var dfMsgMap = map[MsgKey]*i18n.Message{
 	canNotEmptyKey:          {ID: canNotEmptyKey.String(), Other: "{{.Name}} can not be empty"},
 	expiredKey:              {ID: expiredKey.String(), Other: "{{.Name}} has expired"},
 
+	tenantContextInvalidKey:    {ID: tenantContextInvalidKey.String(), Other: "Invalid tenant context"},
+	tenantTokenInvalidKey:      {ID: tenantTokenInvalidKey.String(), Other: "Invalid service token. Please reload."},
+	subscriptionDeniedKey:      {ID: subscriptionDeniedKey.String(), Other: "Organization unavailable. Contact your administrator."},
+	subscriptionExpiredKey:     {ID: subscriptionExpiredKey.String(), Other: "Service expired. Please contact your administrator."},
+	subscriptionRequiredKey:    {ID: subscriptionRequiredKey.String(), Other: "Service is not enabled. Contact your administrator."},
+	subscriptionTerminatedKey:  {ID: subscriptionTerminatedKey.String(), Other: "Service has ended. Contact your administrator."},
+	subscriptionNotStartedKey:  {ID: subscriptionNotStartedKey.String(), Other: "Service has not started yet."},
+	subscriptionUnavailableKey: {ID: subscriptionUnavailableKey.String(), Other: "Service status unavailable. Please retry later."},
+
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} data abnormal"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "Data not found"},
 	dataDuplicateKey:       {ID: dataDuplicateKey.String(), Other: "The data already exists, please do not add it repeatedly"},
@@ -647,6 +666,15 @@ var zhMsgMap = map[MsgKey]*i18n.Message{
 	notConfiguredKey:                  {ID: notConfiguredKey.String(), Other: "{{.Name}} 未配置"},
 	canNotEmptyKey:                    {ID: canNotEmptyKey.String(), Other: "{{.Name}} 不能为空"},
 	expiredKey:                        {ID: expiredKey.String(), Other: "{{.Name}} 已过期"},
+
+	tenantContextInvalidKey:    {ID: tenantContextInvalidKey.String(), Other: "缺少有效的单位信息"},
+	tenantTokenInvalidKey:      {ID: tenantTokenInvalidKey.String(), Other: "单位服务凭证无效，请刷新后重试"},
+	subscriptionDeniedKey:      {ID: subscriptionDeniedKey.String(), Other: "当前单位不可用，请联系管理员"},
+	subscriptionExpiredKey:     {ID: subscriptionExpiredKey.String(), Other: "单位服务已到期，请联系管理员"},
+	subscriptionRequiredKey:    {ID: subscriptionRequiredKey.String(), Other: "单位尚未开通服务，请联系管理员"},
+	subscriptionTerminatedKey:  {ID: subscriptionTerminatedKey.String(), Other: "单位服务已终止，请联系管理员"},
+	subscriptionNotStartedKey:  {ID: subscriptionNotStartedKey.String(), Other: "单位服务尚未生效"},
+	subscriptionUnavailableKey: {ID: subscriptionUnavailableKey.String(), Other: "暂时无法确认服务状态，请稍后重试"},
 
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} 数据异常"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "找不到数据"},
@@ -933,6 +961,15 @@ var zhHKMsgMap = map[MsgKey]*i18n.Message{
 	notConfiguredKey:             {ID: notConfiguredKey.String(), Other: "{{.Name}} 未設定"},
 	canNotEmptyKey:               {ID: canNotEmptyKey.String(), Other: "{{.Name}} 不能為空"},
 	expiredKey:                   {ID: expiredKey.String(), Other: "{{.Name}} 已過期"},
+
+	tenantContextInvalidKey:    {ID: tenantContextInvalidKey.String(), Other: "缺少有效的單位資訊"},
+	tenantTokenInvalidKey:      {ID: tenantTokenInvalidKey.String(), Other: "單位服務憑證無效，請重新整理後重試"},
+	subscriptionDeniedKey:      {ID: subscriptionDeniedKey.String(), Other: "目前單位無法使用，請聯絡管理員"},
+	subscriptionExpiredKey:     {ID: subscriptionExpiredKey.String(), Other: "單位服務已到期，請聯絡管理員"},
+	subscriptionRequiredKey:    {ID: subscriptionRequiredKey.String(), Other: "單位尚未開通服務，請聯絡管理員"},
+	subscriptionTerminatedKey:  {ID: subscriptionTerminatedKey.String(), Other: "單位服務已終止，請聯絡管理員"},
+	subscriptionNotStartedKey:  {ID: subscriptionNotStartedKey.String(), Other: "單位服務尚未生效"},
+	subscriptionUnavailableKey: {ID: subscriptionUnavailableKey.String(), Other: "暫時無法確認服務狀態，請稍後再試"},
 
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} 資料異常"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "找不到資料"},
@@ -1222,6 +1259,15 @@ var ruMsgMap = map[MsgKey]*i18n.Message{
 	canNotEmptyKey:          {ID: canNotEmptyKey.String(), Other: "{{.Name}} не может быть пустым"},
 	expiredKey:              {ID: expiredKey.String(), Other: "{{.Name}} истек срок действия"},
 
+	tenantContextInvalidKey:    {ID: tenantContextInvalidKey.String(), Other: "Некорректный контекст организации"},
+	tenantTokenInvalidKey:      {ID: tenantTokenInvalidKey.String(), Other: "Обновите страницу для проверки доступа"},
+	subscriptionDeniedKey:      {ID: subscriptionDeniedKey.String(), Other: "Организация недоступна. Обратитесь к администратору"},
+	subscriptionExpiredKey:     {ID: subscriptionExpiredKey.String(), Other: "Срок обслуживания истёк. Обратитесь к администратору"},
+	subscriptionRequiredKey:    {ID: subscriptionRequiredKey.String(), Other: "Услуга не подключена. Обратитесь к администратору"},
+	subscriptionTerminatedKey:  {ID: subscriptionTerminatedKey.String(), Other: "Обслуживание прекращено. Обратитесь к администратору"},
+	subscriptionNotStartedKey:  {ID: subscriptionNotStartedKey.String(), Other: "Срок обслуживания ещё не начался"},
+	subscriptionUnavailableKey: {ID: subscriptionUnavailableKey.String(), Other: "Не удалось проверить статус. Повторите попытку позже"},
+
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} данные аномальные"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "Данные не найдены"},
 	dataDuplicateKey:       {ID: dataDuplicateKey.String(), Other: "Эти данные уже существуют, пожалуйста, не добавляйте их повторно"},
@@ -1509,6 +1555,15 @@ var frMsgMap = map[MsgKey]*i18n.Message{
 	notConfiguredKey:        {ID: notConfiguredKey.String(), Other: "{{.Name}} non configuré"},
 	canNotEmptyKey:          {ID: canNotEmptyKey.String(), Other: "{{.Name}} ne peut pas être vide"},
 	expiredKey:              {ID: expiredKey.String(), Other: "{{.Name}} a expiré"},
+
+	tenantContextInvalidKey:    {ID: tenantContextInvalidKey.String(), Other: "Contexte d’organisation non valide"},
+	tenantTokenInvalidKey:      {ID: tenantTokenInvalidKey.String(), Other: "Jeton de service non valide. Veuillez actualiser la page."},
+	subscriptionDeniedKey:      {ID: subscriptionDeniedKey.String(), Other: "Organisation indisponible. Contactez votre administrateur."},
+	subscriptionExpiredKey:     {ID: subscriptionExpiredKey.String(), Other: "Le service a expiré. Contactez votre administrateur."},
+	subscriptionRequiredKey:    {ID: subscriptionRequiredKey.String(), Other: "Le service n’est pas activé. Contactez votre administrateur."},
+	subscriptionTerminatedKey:  {ID: subscriptionTerminatedKey.String(), Other: "Le service a pris fin. Contactez votre administrateur."},
+	subscriptionNotStartedKey:  {ID: subscriptionNotStartedKey.String(), Other: "Le service n’a pas encore démarré."},
+	subscriptionUnavailableKey: {ID: subscriptionUnavailableKey.String(), Other: "Impossible de vérifier l’état du service. Veuillez réessayer plus tard."},
 
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} données anormales"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "Données non trouvées"},

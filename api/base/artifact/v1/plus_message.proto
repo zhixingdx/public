@@ -39,6 +39,21 @@ message CreateArtifactTaskRequest {
       [ (buf.validate.field).string = {in : [ "private", "public" ]} ];
 }
 
+// VideoClip 描述一段有序输入。临时地址属于敏感数据，不在任务详情和执行日志中返回。
+message VideoClip {
+  string sourceURI = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 4095}];
+  string protocol = 2 [(buf.validate.field).string = {in: ["mp4", "ps", "flv", "m3u8"]}];
+  int64 offsetSec = 3 [(buf.validate.field).int64 = {gte: 0}];
+  int64 durationSec = 4 [(buf.validate.field).int64 = {gte: 1, lte: 7200}];
+}
+
+// CreateVideoCompositionRequest 只生成私有 MP4，存储配置由调用服务的专用策略指定。
+message CreateVideoCompositionRequest {
+  string idempotencyKey = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  string bizID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  repeated VideoClip clips = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 256}];
+}
+
 // CreateManagedArtifactTaskRequest 允许平台在明确调用方策略下发起人工任务。
 message CreateManagedArtifactTaskRequest {
   string callerService = 1 [

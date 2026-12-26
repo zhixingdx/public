@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"github.com/samber/lo"
 	"github.com/zhixingdx/public/ent/ann"
@@ -228,5 +229,77 @@ func getPgJSONIntQuery(field string, value int) *sql.Predicate {
 }
 
 func isPostgres(s *sql.Selector) bool {
-	return s.Dialect() == "postgres"
+	return s.Dialect() == dialect.Postgres
+}
+
+// ValidJSONLangKey 校验 JSON 多语言字段键名是否符合合法语言标签边界（1..35 位 ASCII 字母、数字、连字符或下划线，且不为 *）。
+func ValidJSONLangKey(key string) bool {
+	if len(key) == 0 || len(key) > 35 || key == "*" {
+		return false
+	}
+	for i := 0; i < len(key); i++ {
+		c := key[i]
+		if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' {
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+// JSONStringKeyEQ 生成全参数化的 JSON 对象字符串键精确匹配谓词；非法键、缺失键或 NULL 列均闭合为 FALSE，避免 NOT(OR(...)) 三值逻辑吞掉合法记录。
+func JSONStringKeyEQ(field, key, val string) func(s *sql.Selector) {
+	return func(s *sql.Selector) {
+		if !ValidJSONLangKey(key) {
+			s.Where(sql.False())
+			return
+		}
+		s.Where(sql.P(func(b *sql.Builder) {
+			b.Wrap(func(b *sql.Builder) {
+				writeJSONStringValue(b, field, key)
+				b.WriteString(" IS NOT NULL AND ")
+				writeJSONStringValue(b, field, key)
+				b.WriteOp(sql.OpEQ)
+				b.Arg(val)
+			})
+		}))
+	}
+}
+
+// JSONStringKeyContains 生成全参数化的 JSON 对象字符串键子串匹配谓词；非法键、缺失键或 NULL 列均闭合为 FALSE。
+func JSONStringKeyContains(field, key, sub string) func(s *sql.Selector) {
+	return func(s *sql.Selector) {
+		if !ValidJSONLangKey(key) {
+			s.Where(sql.False())
+			return
+		}
+		s.Where(sql.P(func(b *sql.Builder) {
+			b.Wrap(func(b *sql.Builder) {
+				writeJSONStringValue(b, field, key)
+				b.WriteString(" IS NOT NULL AND ")
+				writeJSONStringValue(b, field, key)
+				b.Join(sql.Contains("", sub))
+			})
+		}))
+	}
+}
+
+func writeJSONStringValue(b *sql.Builder, field, key string) {
+	switch b.Dialect() {
+	case dialect.Postgres:
+		b.Ident(field).WriteString(" ->> ").Arg(key)
+	case dialect.MySQL:
+		b.WriteString("JSON_UNQUOTE(JSON_EXTRACT(")
+		b.Ident(field).Comma().Arg(jsonObjectKeyPath(key))
+		b.WriteString("))")
+	default:
+		b.WriteString("JSON_EXTRACT(")
+		b.Ident(field).Comma().Arg(jsonObjectKeyPath(key))
+		b.WriteString(")")
+	}
+}
+
+func jsonObjectKeyPath(key string) string {
+	encoded, _ := json.Marshal(key)
+	return "$." + string(encoded)
 }

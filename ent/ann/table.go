@@ -130,6 +130,11 @@ type Table struct {
 	HTTPAPI string `json:"httpApi"`
 	// Portal 提供给前端的接口, 通过是部分用于管理的字段不返回给前端
 	PortalAPI TableFn `json:"portalApi"`
+	// PortalNoAuth 仅允许显式开启的普通 Portal 读操作匿名访问，同时生成协议标记与 PortalNoAuthMethods。
+	// 不继承缓存、当前版本或本人接口的授权。携带会话时的资源范围仍由服务核验。
+	PortalNoAuth TableReadFn `json:"portalNoAuth,omitempty"`
+	// PortalNoPermission 要求登录但免操作权限，同时生成协议标记与 PortalPublicMethods。与 PortalNoAuth 逐项互斥。
+	PortalNoPermission TableReadFn `json:"portalNoPermission,omitempty"`
 	// 加密的密钥 Key 如不填则使用默认
 	SecretKey string `json:"secretKey"`
 
@@ -189,8 +194,13 @@ type Table struct {
 	// ResourceMetadata 配置 owner 实体对专属 metadata 表的显式生成能力。
 	// OwnerField/ScopeField 只由 metadata Schema 的 ResourceMetadataStorage 声明，避免双份配置漂移。
 	ResourceMetadata *ResourceMetadataConfig `json:"resourceMetadata,omitempty"`
+	Approval         *ApprovalConfig         `json:"approval,omitempty"`
+	// ResourceInteraction 按端生成本人互动接口和本地关系查询。
+	ResourceInteraction *ResourceInteractionConfig `json:"resourceInteraction,omitempty"`
 
 	PublicReadableFn TableReadFn `json:"publicReadableFn"`
+	// MyProjections 声明按业务关系判定归属的员工本人读取。领域用例必须校验归属。
+	MyProjections []MyProjection `json:"myProjections,omitempty"`
 	// MyOwnerFn 配置 Manage /my/ 作用域；一张表只能配置一个 MyOwner 字段。
 	// 传统字段归属的 Add/Edit 使用 MyOwnerWrite，带人员类型的 Add 使用 MyAdd。
 	// Del 显式生成整批个人删除，要求原生字符串主键与不可变的原生字符串 MyOwner、租户归属；每次最多 100 个 ID。
@@ -699,9 +709,27 @@ type TableFn struct {
 	MoveTree bool `json:"moveTree"`
 }
 
+// MyProjection 对一个资源生成 Manage 的 POST /my/list 和 /my/detail，未配置的动作不开放。
+type MyProjection struct {
+	HTTPAPI string              `json:"httpAPI"`
+	List    *MyProjectionMethod `json:"list,omitempty"`
+	Detail  *MyProjectionMethod `json:"detail,omitempty"`
+}
+
+// MyProjectionMethod 使用同一服务 plus_message.proto 中的投影消息。
+type MyProjectionMethod struct {
+	Name    string `json:"name"`
+	Request string `json:"request"`
+	Reply   string `json:"reply"`
+}
+
 // AccessibleProjection 声明可访问查询的筛选消息、响应和端侧动作。
 // Manage 复用 AccessibleFn 的动作，Portal 显式选择。Detail 使用标准主键请求。
 type AccessibleProjection struct {
+	// Parent 和 ParentID 一起声明直接父实体与子表上的不可变外键。
+	// 仅生成投影入口，业务查询负责校验父级受众、关系与权益。
+	Parent   string `json:"parent,omitempty"`
+	ParentID string `json:"parentID,omitempty"`
 	// PortalOnly 仅门户使用业务投影，员工继续使用标准 Accessible 查询。
 	PortalOnly bool `json:"portalOnly,omitempty"`
 	// StandardReply 由本端标准映射生成响应，业务查询只提供可见的业务字段。

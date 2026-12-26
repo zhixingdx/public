@@ -32,7 +32,7 @@ type SharedResourceManageHTTPServer interface {
 	EditTenantFile(context.Context, *EditTenantFileRequest) (*TenantFileDetailReply, error)
 	// EditTenantFileCategory 编辑资料分类
 	EditTenantFileCategory(context.Context, *EditTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListTenantFileCategory 获取资料分类列表
 	ListTenantFileCategory(context.Context, *ListTenantFileCategoryRequest) (*TenantFileCategoryListReply, error)
@@ -149,7 +149,7 @@ type SharedResourceManageHTTPClient interface {
 	EditTenantFile(ctx context.Context, req *EditTenantFileRequest, opts ...http.CallOption) (rsp *TenantFileDetailReply, err error)
 	// EditTenantFileCategory 编辑资料分类
 	EditTenantFileCategory(ctx context.Context, req *EditTenantFileCategoryRequest, opts ...http.CallOption) (rsp *TenantFileCategoryDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListTenantFileCategory 获取资料分类列表
 	ListTenantFileCategory(ctx context.Context, req *ListTenantFileCategoryRequest, opts ...http.CallOption) (rsp *TenantFileCategoryListReply, err error)
@@ -217,7 +217,7 @@ func (c *SharedResourceManageHTTPClientImpl) EditTenantFileCategory(ctx context.
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedResourceManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/resource/manage/health"

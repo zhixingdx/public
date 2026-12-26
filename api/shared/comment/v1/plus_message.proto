@@ -12,7 +12,7 @@ import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 
-// Comment 是评论对外安全视图；不暴露 threadID、租户、运行表或原始 document。
+// Comment 是评论对外安全视图；作者租户仅供可信代理区分同号员工，不得透传到消费端。
 message Comment {
   string id = 1;
   string parentID = 2;
@@ -26,6 +26,7 @@ message Comment {
   int64 replyCount = 10;
   google.protobuf.Timestamp createTime = 11;
   google.protobuf.Timestamp updateTime = 12;
+  string creatorTenantID = 13;
 }
 
 // CommentReply 承载一个已按身份、目标状态和可见性裁剪的评论。
@@ -43,7 +44,7 @@ message CommentPageReply {
   string nextCursor = 2;
 }
 
-// TargetCommentState 是目标状态与两类调用者的显式策略。
+// TargetCommentState 是目标状态与各类调用者的显式策略。
 message TargetCommentState {
   api.apicommon.BizCall bizCall = 1;
   string status = 2;
@@ -51,6 +52,7 @@ message TargetCommentState {
   string userPolicy = 4;
   int64 version = 5;
   int64 commentCount = 6;
+  string memberPolicy = 7;
 }
 
 // TargetCommentStateReply 返回一个目标的当前策略和版本。
@@ -172,8 +174,11 @@ message DeleteMyCommentByBizCallRequest {
       [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
 }
 
-// UpsertTargetCommentPolicyRequest 仅供内部 gRPC 注册目标或修改双策略。
+// UpsertTargetCommentPolicyRequest 仅供内部 gRPC 注册目标或修改访问策略。
 message UpsertTargetCommentPolicyRequest {
+  // 未显式启用成员评论时拒绝成员访问。
+  string memberPolicy = 6
+      [ (buf.validate.field).string = {in : [ "", "disabled", "proxy_only" ]} ];
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64 = {gte : 0} ];
   string staffPolicy = 3

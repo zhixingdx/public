@@ -81,6 +81,8 @@ message ListAgentScopesRequest {
   int32 page = 4;
   int32 pageSize = 5;
   repeated string ids = 6;
+  // 同时检索登录员工所在租户的私有定义。
+  bool includePrivate = 7;
 }
 // AgentScope 仅投影公开标识、名称与目录归属。
 message AgentScope {
@@ -88,6 +90,8 @@ message AgentScope {
   string title = 2;
   string scopeType = 3;
   string catalogID = 4;
+  // true 表示当前租户私有。
+  bool isPrivate = 5;
 }
 // ListAgentScopesReply 复用生成查询，避免暴露管理正文。
 message ListAgentScopesReply {

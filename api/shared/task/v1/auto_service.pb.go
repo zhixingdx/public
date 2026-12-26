@@ -30,23 +30,113 @@ var File_shared_task_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_task_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"!shared/task/v1/auto_service.proto\x12\x0fapi.shared.task\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2q\n" +
+	"!shared/task/v1/auto_service.proto\x12\x0fapi.shared.task\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a!shared/task/v1/auto_message.proto2\xb0\x1b\n" +
 	"\x10SharedTaskManage\x12]\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/shared/task/manage/healthBH\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/shared/task/manage/health\x12\x8c\x01\n" +
+	"\x0eDetailTemplate\x12#.api.shared.task.OneTemplateRequest\x1a$.api.shared.task.TemplateDetailReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/shared/task/manage/template/detail\x12\x8b\x01\n" +
+	"\rMultiTemplate\x12%.api.shared.task.MultiTemplateRequest\x1a#.api.shared.task.TemplateMultiReply\".\x82\xd3\xe4\x93\x02(\x12&/api/shared/task/manage/template/multi\x12\x95\x01\n" +
+	"\x10QueryOneTemplate\x12%.api.shared.task.QueryTemplateRequest\x1a$.api.shared.task.TemplateDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/template/queryOne\x12\x8d\x01\n" +
+	"\rQueryTemplate\x12%.api.shared.task.QueryTemplateRequest\x1a\".api.shared.task.TemplateRowsReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/task/manage/template/query\x12\x80\x01\n" +
+	"\rCountTemplate\x12%.api.shared.task.QueryTemplateRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/task/manage/template/count\x12\x8a\x01\n" +
+	"\fListTemplate\x12$.api.shared.task.ListTemplateRequest\x1a\".api.shared.task.TemplateListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/task/manage/template/list\x12\x82\x01\n" +
+	"\x0eEnableTemplate\x12%.api.shared.task.MultiTemplateRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/template/enable\x12\x84\x01\n" +
+	"\x0fDisableTemplate\x12%.api.shared.task.MultiTemplateRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/task/manage/template/disable\x12\x89\x01\n" +
+	"\vAddTemplate\x12#.api.shared.task.AddTemplateRequest\x1a$.api.shared.task.TemplateDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/task/manage/template/add\x12\x98\x01\n" +
+	"\x10AddTemplateDraft\x12(.api.shared.task.AddTemplateDraftRequest\x1a$.api.shared.task.TemplateDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/template/addDraft\x12\x9b\x01\n" +
+	"\x11EditTemplateDraft\x12).api.shared.task.EditTemplateDraftRequest\x1a$.api.shared.task.TemplateDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/task/manage/template/editDraft\x12\xa4\x01\n" +
+	"\x14PublishTemplateDraft\x12,.api.shared.task.PublishTemplateDraftRequest\x1a$.api.shared.task.TemplateDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/task/manage/template/publishDraft\x12\x98\x01\n" +
+	"\x10DelTemplateDraft\x12(.api.shared.task.DelTemplateDraftRequest\x1a$.api.shared.task.TemplateDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/template/delDraft\x12\xaa\x01\n" +
+	"\x18DeprecateTemplateVersion\x12*.api.shared.task.OneTemplateVersionRequest\x1a$.api.shared.task.TemplateDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/task/manage/template/deprecateVersion\x12\xad\x01\n" +
+	"\x17ActivateTemplateVersion\x12/.api.shared.task.ActivateTemplateVersionRequest\x1a$.api.shared.task.TemplateDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/task/manage/template/activateVersion\x12\xa8\x01\n" +
+	"\x15DetailTemplateVersion\x12*.api.shared.task.OneTemplateVersionRequest\x1a+.api.shared.task.TemplateVersionDetailReply\"6\x82\xd3\xe4\x93\x020\x12./api/shared/task/manage/templateVersion/detail\x12\xa7\x01\n" +
+	"\x14MultiTemplateVersion\x12,.api.shared.task.MultiTemplateVersionRequest\x1a*.api.shared.task.TemplateVersionMultiReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/task/manage/templateVersion/multi\x12\xb1\x01\n" +
+	"\x17QueryOneTemplateVersion\x12,.api.shared.task.QueryTemplateVersionRequest\x1a+.api.shared.task.TemplateVersionDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/task/manage/templateVersion/queryOne\x12\xa9\x01\n" +
+	"\x14QueryTemplateVersion\x12,.api.shared.task.QueryTemplateVersionRequest\x1a).api.shared.task.TemplateVersionRowsReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/task/manage/templateVersion/query\x12\x95\x01\n" +
+	"\x14CountTemplateVersion\x12,.api.shared.task.QueryTemplateVersionRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/task/manage/templateVersion/count\x12\xa6\x01\n" +
+	"\x13ListTemplateVersion\x12+.api.shared.task.ListTemplateVersionRequest\x1a).api.shared.task.TemplateVersionListReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/task/manage/templateVersion/list\x12\x81\x01\n" +
+	"\x1bEditTemplateVersionMetadata\x123.api.shared.task.EditTemplateVersionMetadataRequest\x1a+.api.shared.task.TemplateVersionDetailReply\"\x00BH\n" +
 	"\x0fapi.shared.taskP\x01Z3github.com/zhixingdx/public/api/shared/task/v1;taskb\x06proto3"
 
 var file_shared_task_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
-	(*v1.Bool)(nil),       // 1: api.apicommon.Bool
+	(*emptypb.Empty)(nil),                      // 0: google.protobuf.Empty
+	(*OneTemplateRequest)(nil),                 // 1: api.shared.task.OneTemplateRequest
+	(*MultiTemplateRequest)(nil),               // 2: api.shared.task.MultiTemplateRequest
+	(*QueryTemplateRequest)(nil),               // 3: api.shared.task.QueryTemplateRequest
+	(*ListTemplateRequest)(nil),                // 4: api.shared.task.ListTemplateRequest
+	(*AddTemplateRequest)(nil),                 // 5: api.shared.task.AddTemplateRequest
+	(*AddTemplateDraftRequest)(nil),            // 6: api.shared.task.AddTemplateDraftRequest
+	(*EditTemplateDraftRequest)(nil),           // 7: api.shared.task.EditTemplateDraftRequest
+	(*PublishTemplateDraftRequest)(nil),        // 8: api.shared.task.PublishTemplateDraftRequest
+	(*DelTemplateDraftRequest)(nil),            // 9: api.shared.task.DelTemplateDraftRequest
+	(*OneTemplateVersionRequest)(nil),          // 10: api.shared.task.OneTemplateVersionRequest
+	(*ActivateTemplateVersionRequest)(nil),     // 11: api.shared.task.ActivateTemplateVersionRequest
+	(*MultiTemplateVersionRequest)(nil),        // 12: api.shared.task.MultiTemplateVersionRequest
+	(*QueryTemplateVersionRequest)(nil),        // 13: api.shared.task.QueryTemplateVersionRequest
+	(*ListTemplateVersionRequest)(nil),         // 14: api.shared.task.ListTemplateVersionRequest
+	(*EditTemplateVersionMetadataRequest)(nil), // 15: api.shared.task.EditTemplateVersionMetadataRequest
+	(*v1.Bool)(nil),                            // 16: api.apicommon.Bool
+	(*TemplateDetailReply)(nil),                // 17: api.shared.task.TemplateDetailReply
+	(*TemplateMultiReply)(nil),                 // 18: api.shared.task.TemplateMultiReply
+	(*TemplateRowsReply)(nil),                  // 19: api.shared.task.TemplateRowsReply
+	(*v1.BigNum)(nil),                          // 20: api.apicommon.BigNum
+	(*TemplateListReply)(nil),                  // 21: api.shared.task.TemplateListReply
+	(*TemplateVersionDetailReply)(nil),         // 22: api.shared.task.TemplateVersionDetailReply
+	(*TemplateVersionMultiReply)(nil),          // 23: api.shared.task.TemplateVersionMultiReply
+	(*TemplateVersionRowsReply)(nil),           // 24: api.shared.task.TemplateVersionRowsReply
+	(*TemplateVersionListReply)(nil),           // 25: api.shared.task.TemplateVersionListReply
 }
 var file_shared_task_v1_auto_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.task.SharedTaskManage.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.shared.task.SharedTaskManage.Health:output_type -> api.apicommon.Bool
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.shared.task.SharedTaskManage.Health:input_type -> google.protobuf.Empty
+	1,  // 1: api.shared.task.SharedTaskManage.DetailTemplate:input_type -> api.shared.task.OneTemplateRequest
+	2,  // 2: api.shared.task.SharedTaskManage.MultiTemplate:input_type -> api.shared.task.MultiTemplateRequest
+	3,  // 3: api.shared.task.SharedTaskManage.QueryOneTemplate:input_type -> api.shared.task.QueryTemplateRequest
+	3,  // 4: api.shared.task.SharedTaskManage.QueryTemplate:input_type -> api.shared.task.QueryTemplateRequest
+	3,  // 5: api.shared.task.SharedTaskManage.CountTemplate:input_type -> api.shared.task.QueryTemplateRequest
+	4,  // 6: api.shared.task.SharedTaskManage.ListTemplate:input_type -> api.shared.task.ListTemplateRequest
+	2,  // 7: api.shared.task.SharedTaskManage.EnableTemplate:input_type -> api.shared.task.MultiTemplateRequest
+	2,  // 8: api.shared.task.SharedTaskManage.DisableTemplate:input_type -> api.shared.task.MultiTemplateRequest
+	5,  // 9: api.shared.task.SharedTaskManage.AddTemplate:input_type -> api.shared.task.AddTemplateRequest
+	6,  // 10: api.shared.task.SharedTaskManage.AddTemplateDraft:input_type -> api.shared.task.AddTemplateDraftRequest
+	7,  // 11: api.shared.task.SharedTaskManage.EditTemplateDraft:input_type -> api.shared.task.EditTemplateDraftRequest
+	8,  // 12: api.shared.task.SharedTaskManage.PublishTemplateDraft:input_type -> api.shared.task.PublishTemplateDraftRequest
+	9,  // 13: api.shared.task.SharedTaskManage.DelTemplateDraft:input_type -> api.shared.task.DelTemplateDraftRequest
+	10, // 14: api.shared.task.SharedTaskManage.DeprecateTemplateVersion:input_type -> api.shared.task.OneTemplateVersionRequest
+	11, // 15: api.shared.task.SharedTaskManage.ActivateTemplateVersion:input_type -> api.shared.task.ActivateTemplateVersionRequest
+	10, // 16: api.shared.task.SharedTaskManage.DetailTemplateVersion:input_type -> api.shared.task.OneTemplateVersionRequest
+	12, // 17: api.shared.task.SharedTaskManage.MultiTemplateVersion:input_type -> api.shared.task.MultiTemplateVersionRequest
+	13, // 18: api.shared.task.SharedTaskManage.QueryOneTemplateVersion:input_type -> api.shared.task.QueryTemplateVersionRequest
+	13, // 19: api.shared.task.SharedTaskManage.QueryTemplateVersion:input_type -> api.shared.task.QueryTemplateVersionRequest
+	13, // 20: api.shared.task.SharedTaskManage.CountTemplateVersion:input_type -> api.shared.task.QueryTemplateVersionRequest
+	14, // 21: api.shared.task.SharedTaskManage.ListTemplateVersion:input_type -> api.shared.task.ListTemplateVersionRequest
+	15, // 22: api.shared.task.SharedTaskManage.EditTemplateVersionMetadata:input_type -> api.shared.task.EditTemplateVersionMetadataRequest
+	16, // 23: api.shared.task.SharedTaskManage.Health:output_type -> api.apicommon.Bool
+	17, // 24: api.shared.task.SharedTaskManage.DetailTemplate:output_type -> api.shared.task.TemplateDetailReply
+	18, // 25: api.shared.task.SharedTaskManage.MultiTemplate:output_type -> api.shared.task.TemplateMultiReply
+	17, // 26: api.shared.task.SharedTaskManage.QueryOneTemplate:output_type -> api.shared.task.TemplateDetailReply
+	19, // 27: api.shared.task.SharedTaskManage.QueryTemplate:output_type -> api.shared.task.TemplateRowsReply
+	20, // 28: api.shared.task.SharedTaskManage.CountTemplate:output_type -> api.apicommon.BigNum
+	21, // 29: api.shared.task.SharedTaskManage.ListTemplate:output_type -> api.shared.task.TemplateListReply
+	20, // 30: api.shared.task.SharedTaskManage.EnableTemplate:output_type -> api.apicommon.BigNum
+	20, // 31: api.shared.task.SharedTaskManage.DisableTemplate:output_type -> api.apicommon.BigNum
+	17, // 32: api.shared.task.SharedTaskManage.AddTemplate:output_type -> api.shared.task.TemplateDetailReply
+	17, // 33: api.shared.task.SharedTaskManage.AddTemplateDraft:output_type -> api.shared.task.TemplateDetailReply
+	17, // 34: api.shared.task.SharedTaskManage.EditTemplateDraft:output_type -> api.shared.task.TemplateDetailReply
+	17, // 35: api.shared.task.SharedTaskManage.PublishTemplateDraft:output_type -> api.shared.task.TemplateDetailReply
+	17, // 36: api.shared.task.SharedTaskManage.DelTemplateDraft:output_type -> api.shared.task.TemplateDetailReply
+	17, // 37: api.shared.task.SharedTaskManage.DeprecateTemplateVersion:output_type -> api.shared.task.TemplateDetailReply
+	17, // 38: api.shared.task.SharedTaskManage.ActivateTemplateVersion:output_type -> api.shared.task.TemplateDetailReply
+	22, // 39: api.shared.task.SharedTaskManage.DetailTemplateVersion:output_type -> api.shared.task.TemplateVersionDetailReply
+	23, // 40: api.shared.task.SharedTaskManage.MultiTemplateVersion:output_type -> api.shared.task.TemplateVersionMultiReply
+	22, // 41: api.shared.task.SharedTaskManage.QueryOneTemplateVersion:output_type -> api.shared.task.TemplateVersionDetailReply
+	24, // 42: api.shared.task.SharedTaskManage.QueryTemplateVersion:output_type -> api.shared.task.TemplateVersionRowsReply
+	20, // 43: api.shared.task.SharedTaskManage.CountTemplateVersion:output_type -> api.apicommon.BigNum
+	25, // 44: api.shared.task.SharedTaskManage.ListTemplateVersion:output_type -> api.shared.task.TemplateVersionListReply
+	22, // 45: api.shared.task.SharedTaskManage.EditTemplateVersionMetadata:output_type -> api.shared.task.TemplateVersionDetailReply
+	23, // [23:46] is the sub-list for method output_type
+	0,  // [0:23] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_task_v1_auto_service_proto_init() }
@@ -54,6 +144,7 @@ func file_shared_task_v1_auto_service_proto_init() {
 	if File_shared_task_v1_auto_service_proto != nil {
 		return
 	}
+	file_shared_task_v1_auto_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

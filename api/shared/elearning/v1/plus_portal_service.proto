@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package api.shared.elearning;
+
+option go_package = "github.com/zhixingdx/public/api/shared/elearning/v1;elearning";
+option java_multiple_files = true;
+option java_package = "api.shared.elearning";
+
+import "google/api/annotations.proto";
+import "shared/elearning/v1/plus_message.proto";
+
+service SharedElearningPortalPlus {
+  // [免权限] 查看课程并计次
+  rpc DetailAccessibleCourse(CourseKey) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/course/accessible/detail" body: "*"};
+  }
+  // [免权限] 刷新已授权课程
+  rpc RefreshAccessibleCourse(CourseKey) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/course/accessible/refresh" body: "*"};
+  }
+  // [免权限] 获取短期播放授权
+  rpc PlayAccessibleLesson(PlaybackRequest) returns (Playback) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/accessible/play" body: "*"};
+  }
+  // [免权限] 报送本人播放信号
+  rpc ReportMyLessonWatch(WatchEvent) returns (WatchState) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/my/watch/report" body: "*"};
+  }
+  // [免权限] 续期本人播放会话
+  rpc RefreshMyLessonWatch(WatchEvent) returns (WatchState) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/my/watch/refresh" body: "*"};
+  }
+  // [免权限] 关闭本人播放会话
+  rpc CloseMyLessonWatch(WatchEvent) returns (WatchState) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/my/watch/close" body: "*"};
+  }
+  // [免权限] 本人有效观看时长
+  rpc GetMyLessonProgress(LessonKey) returns (WatchRecord) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/my/watch/progress" body: "*"};
+  }
+  // [免权限] 本人观看历史
+  rpc ListMyLessonHistory(WatchQuery) returns (WatchPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/my/watch/history" body: "*"};
+  }
+  // [免权限] 可见课次评论
+  rpc ListAccessibleLessonComments(CommentQuery) returns (LessonCommentPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/accessible/comment/list" body: "*"};
+  }
+  // [免权限] 发表课次评论
+  rpc AddMyLessonComment(CommentInput) returns (LessonCommentView) {
+    option (google.api.http) = {post: "/api/shared/elearning/portal/lesson/my/comment/add" body: "*"};
+  }
+}

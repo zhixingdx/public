@@ -8,7 +8,8 @@ package user
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -21,6 +22,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseUserManagePlus_UploadCredential_FullMethodName        = "/api.base.user.BaseUserManagePlus/UploadCredential"
 	BaseUserManagePlus_DetailAuth_FullMethodName              = "/api.base.user.BaseUserManagePlus/DetailAuth"
 	BaseUserManagePlus_EditAuth_FullMethodName                = "/api.base.user.BaseUserManagePlus/EditAuth"
 	BaseUserManagePlus_GetAuthCache_FullMethodName            = "/api.base.user.BaseUserManagePlus/GetAuthCache"
@@ -39,6 +41,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserManagePlusClient interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 获取全局认证配置详情
 	DetailAuth(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error)
 	// 编辑全局认证配置
@@ -46,13 +50,13 @@ type BaseUserManagePlusClient interface {
 	// 获取全局认证配置缓存
 	GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error)
 	// 设置全局认证配置缓存
-	SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 删除全局认证配置缓存
-	DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 根据已确认归档重建停用用户，返回新的用户 ID。
-	RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...grpc.CallOption) (*v11.Str, error)
 	// 根据已确认归档重建停用应用，返回新的应用 ID。
-	RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*v11.Str, error)
 	// 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	DeleteThirdAccountSync(ctx context.Context, in *ThirdAccountSyncRequest, opts ...grpc.CallOption) (*ThirdAccountSyncReply, error)
 	// 默认预览并封存批次，mode=EXECUTE 才写入；每次最多100条，执行前复核目标。
@@ -71,6 +75,16 @@ type baseUserManagePlusClient struct {
 
 func NewBaseUserManagePlusClient(cc grpc.ClientConnInterface) BaseUserManagePlusClient {
 	return &baseUserManagePlusClient{cc}
+}
+
+func (c *baseUserManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseUserManagePlusClient) DetailAuth(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error) {
@@ -103,9 +117,9 @@ func (c *baseUserManagePlusClient) GetAuthCache(ctx context.Context, in *emptypb
 	return out, nil
 }
 
-func (c *baseUserManagePlusClient) SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseUserManagePlusClient) SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseUserManagePlus_SetAuthCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -113,9 +127,9 @@ func (c *baseUserManagePlusClient) SetAuthCache(ctx context.Context, in *emptypb
 	return out, nil
 }
 
-func (c *baseUserManagePlusClient) DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseUserManagePlusClient) DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseUserManagePlus_DelAuthCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -123,9 +137,9 @@ func (c *baseUserManagePlusClient) DelAuthCache(ctx context.Context, in *emptypb
 	return out, nil
 }
 
-func (c *baseUserManagePlusClient) RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...grpc.CallOption) (*v1.Str, error) {
+func (c *baseUserManagePlusClient) RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...grpc.CallOption) (*v11.Str, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
+	out := new(v11.Str)
 	err := c.cc.Invoke(ctx, BaseUserManagePlus_RestoreUser_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -133,9 +147,9 @@ func (c *baseUserManagePlusClient) RestoreUser(ctx context.Context, in *RestoreU
 	return out, nil
 }
 
-func (c *baseUserManagePlusClient) RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*v1.Str, error) {
+func (c *baseUserManagePlusClient) RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*v11.Str, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
+	out := new(v11.Str)
 	err := c.cc.Invoke(ctx, BaseUserManagePlus_RestoreApp_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -197,6 +211,8 @@ func (c *baseUserManagePlusClient) QueryOneUser(ctx context.Context, in *UserLoo
 // All implementations must embed UnimplementedBaseUserManagePlusServer
 // for forward compatibility.
 type BaseUserManagePlusServer interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// 获取全局认证配置详情
 	DetailAuth(context.Context, *emptypb.Empty) (*AuthDetailReply, error)
 	// 编辑全局认证配置
@@ -204,13 +220,13 @@ type BaseUserManagePlusServer interface {
 	// 获取全局认证配置缓存
 	GetAuthCache(context.Context, *emptypb.Empty) (*AuthDetailReply, error)
 	// 设置全局认证配置缓存
-	SetAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	SetAuthCache(context.Context, *emptypb.Empty) (*v11.Bool, error)
 	// 删除全局认证配置缓存
-	DelAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	DelAuthCache(context.Context, *emptypb.Empty) (*v11.Bool, error)
 	// 根据已确认归档重建停用用户，返回新的用户 ID。
-	RestoreUser(context.Context, *RestoreUserRequest) (*v1.Str, error)
+	RestoreUser(context.Context, *RestoreUserRequest) (*v11.Str, error)
 	// 根据已确认归档重建停用应用，返回新的应用 ID。
-	RestoreApp(context.Context, *RestoreAppRequest) (*v1.Str, error)
+	RestoreApp(context.Context, *RestoreAppRequest) (*v11.Str, error)
 	// 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	DeleteThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error)
 	// 默认预览并封存批次，mode=EXECUTE 才写入；每次最多100条，执行前复核目标。
@@ -231,6 +247,9 @@ type BaseUserManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseUserManagePlusServer struct{}
 
+func (UnimplementedBaseUserManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
 func (UnimplementedBaseUserManagePlusServer) DetailAuth(context.Context, *emptypb.Empty) (*AuthDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAuth not implemented")
 }
@@ -240,16 +259,16 @@ func (UnimplementedBaseUserManagePlusServer) EditAuth(context.Context, *EditAuth
 func (UnimplementedBaseUserManagePlusServer) GetAuthCache(context.Context, *emptypb.Empty) (*AuthDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthCache not implemented")
 }
-func (UnimplementedBaseUserManagePlusServer) SetAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
+func (UnimplementedBaseUserManagePlusServer) SetAuthCache(context.Context, *emptypb.Empty) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetAuthCache not implemented")
 }
-func (UnimplementedBaseUserManagePlusServer) DelAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
+func (UnimplementedBaseUserManagePlusServer) DelAuthCache(context.Context, *emptypb.Empty) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelAuthCache not implemented")
 }
-func (UnimplementedBaseUserManagePlusServer) RestoreUser(context.Context, *RestoreUserRequest) (*v1.Str, error) {
+func (UnimplementedBaseUserManagePlusServer) RestoreUser(context.Context, *RestoreUserRequest) (*v11.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreUser not implemented")
 }
-func (UnimplementedBaseUserManagePlusServer) RestoreApp(context.Context, *RestoreAppRequest) (*v1.Str, error) {
+func (UnimplementedBaseUserManagePlusServer) RestoreApp(context.Context, *RestoreAppRequest) (*v11.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreApp not implemented")
 }
 func (UnimplementedBaseUserManagePlusServer) DeleteThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error) {
@@ -286,6 +305,24 @@ func RegisterBaseUserManagePlusServer(s grpc.ServiceRegistrar, srv BaseUserManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseUserManagePlus_ServiceDesc, srv)
+}
+
+func _BaseUserManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseUserManagePlus_DetailAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -511,6 +548,10 @@ var BaseUserManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.user.BaseUserManagePlus",
 	HandlerType: (*BaseUserManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "UploadCredential",
+			Handler:    _BaseUserManagePlus_UploadCredential_Handler,
+		},
 		{
 			MethodName: "DetailAuth",
 			Handler:    _BaseUserManagePlus_DetailAuth_Handler,

@@ -5,6 +5,7 @@ syntax = "proto3";
 package api.base.iam;
 
 import "apicommon/v1/common.proto";
+import "base/iam/v1/plus_message.proto";
 import "base/tenant/v1/plus_message.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
@@ -2914,16 +2915,16 @@ message StaffPortalPublicListReply {
   int32 totalPages = 5;
 }
 
-message OneThirdOAuthStaffAccountPortalRequest {
+message OneThirdAccountPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message MultiThirdOAuthStaffAccountPortalRequest {
+message MultiThirdAccountPortalRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message QueryThirdOAuthStaffAccountPortalRequest {
+message QueryThirdAccountPortalRequest {
   // ID
   optional string id = 1;
   // 提供商
@@ -2950,6 +2951,10 @@ message QueryThirdOAuthStaffAccountPortalRequest {
   optional string organizationName = 12;
   // 最后登录时间
   optional int64 lastLoginTime = 13;
+  // 已验证的身份发行方
+  optional string issuer = 18;
+  // 外部稳定主体
+  optional string subject = 19;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3053,7 +3058,7 @@ message QueryThirdOAuthStaffAccountPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListThirdOAuthStaffAccountPortalRequest {
+message ListThirdAccountPortalRequest {
   // ID
   optional string id = 1;
   // 提供商
@@ -3080,6 +3085,10 @@ message ListThirdOAuthStaffAccountPortalRequest {
   optional string organizationName = 12;
   // 最后登录时间
   optional int64 lastLoginTime = 13;
+  // 已验证的身份发行方
+  optional string issuer = 18;
+  // 外部稳定主体
+  optional string subject = 19;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3183,7 +3192,7 @@ message ListThirdOAuthStaffAccountPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ThirdOAuthStaffAccountPortalDetailReply {
+message ThirdAccountPortalDetailReply {
   // ID
   string id = 1;
   // 提供商
@@ -3210,6 +3219,10 @@ message ThirdOAuthStaffAccountPortalDetailReply {
   optional string organizationName = 12;
   // 最后登录时间
   int64 lastLoginTime = 13;
+  // 已验证的身份发行方
+  optional string issuer = 18;
+  // 外部稳定主体
+  optional string subject = 19;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -3228,12 +3241,53 @@ message ThirdOAuthStaffAccountPortalDetailReply {
   // 边
 }
 
-message ThirdOAuthStaffAccountPortalMultiReply {
-  repeated ThirdOAuthStaffAccountPortalDetailReply data = 1;
+message ThirdAccountPortalMultiReply {
+  repeated ThirdAccountPortalDetailReply data = 1;
 }
 
-message ThirdOAuthStaffAccountPortalListReply {
-  repeated ThirdOAuthStaffAccountPortalDetailReply data = 1;
+message ThirdAccountPortalListReply {
+  repeated ThirdAccountPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message ThirdAuthProviderPortalDetailReply {
+  // ID
+  string id = 1;
+  // 服务商
+  string provider = 2;
+  // 服务商连接参数
+  ThirdAuthProviderOptions options = 3;
+  // 应用标识
+  string clientID = 4;
+  // 启用登录
+  bool switch = 6;
+  // 登录按钮名称
+  string name = 7;
+  // 认证协议
+  string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  bool autoCreate = 17;
+  // 信任本单位专属连接
+  bool tenantExclusive = 18;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ThirdAuthProviderPortalMultiReply {
+  repeated ThirdAuthProviderPortalDetailReply data = 1;
+}
+
+message ThirdAuthProviderPortalListReply {
+  repeated ThirdAuthProviderPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;

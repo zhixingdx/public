@@ -683,15 +683,17 @@ func (x *SemanticContext) GetConfigHash() string {
 
 // ListAgentScopesRequest 只允许安全的名称检索和有界精确标识过滤。
 type ListAgentScopesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ScopeType     string                 `protobuf:"bytes,1,opt,name=scopeType,proto3" json:"scopeType,omitempty"`
-	CatalogID     string                 `protobuf:"bytes,2,opt,name=catalogID,proto3" json:"catalogID,omitempty"`
-	Query         string                 `protobuf:"bytes,3,opt,name=query,proto3" json:"query,omitempty"`
-	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,5,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	Ids           []string               `protobuf:"bytes,6,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ScopeType string                 `protobuf:"bytes,1,opt,name=scopeType,proto3" json:"scopeType,omitempty"`
+	CatalogID string                 `protobuf:"bytes,2,opt,name=catalogID,proto3" json:"catalogID,omitempty"`
+	Query     string                 `protobuf:"bytes,3,opt,name=query,proto3" json:"query,omitempty"`
+	Page      int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize  int32                  `protobuf:"varint,5,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Ids       []string               `protobuf:"bytes,6,rep,name=ids,proto3" json:"ids,omitempty"`
+	// 同时检索登录员工所在租户的私有定义。
+	IncludePrivate bool `protobuf:"varint,7,opt,name=includePrivate,proto3" json:"includePrivate,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListAgentScopesRequest) Reset() {
@@ -766,13 +768,22 @@ func (x *ListAgentScopesRequest) GetIds() []string {
 	return nil
 }
 
+func (x *ListAgentScopesRequest) GetIncludePrivate() bool {
+	if x != nil {
+		return x.IncludePrivate
+	}
+	return false
+}
+
 // AgentScope 仅投影公开标识、名称与目录归属。
 type AgentScope struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	ScopeType     string                 `protobuf:"bytes,3,opt,name=scopeType,proto3" json:"scopeType,omitempty"`
-	CatalogID     string                 `protobuf:"bytes,4,opt,name=catalogID,proto3" json:"catalogID,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Id        string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title     string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	ScopeType string                 `protobuf:"bytes,3,opt,name=scopeType,proto3" json:"scopeType,omitempty"`
+	CatalogID string                 `protobuf:"bytes,4,opt,name=catalogID,proto3" json:"catalogID,omitempty"`
+	// true 表示当前租户私有。
+	IsPrivate     bool `protobuf:"varint,5,opt,name=isPrivate,proto3" json:"isPrivate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -833,6 +844,13 @@ func (x *AgentScope) GetCatalogID() string {
 		return x.CatalogID
 	}
 	return ""
+}
+
+func (x *AgentScope) GetIsPrivate() bool {
+	if x != nil {
+		return x.IsPrivate
+	}
+	return false
 }
 
 // ListAgentScopesReply 复用生成查询，避免暴露管理正文。
@@ -941,20 +959,22 @@ const file_base_ontology_v1_plus_message_proto_rawDesc = "" +
 	"\x0feffectiveConfig\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x0feffectiveConfig\x12\x1e\n" +
 	"\n" +
 	"configHash\x18\x06 \x01(\tR\n" +
-	"configHash\"\xac\x01\n" +
+	"configHash\"\xd4\x01\n" +
 	"\x16ListAgentScopesRequest\x12\x1c\n" +
 	"\tscopeType\x18\x01 \x01(\tR\tscopeType\x12\x1c\n" +
 	"\tcatalogID\x18\x02 \x01(\tR\tcatalogID\x12\x14\n" +
 	"\x05query\x18\x03 \x01(\tR\x05query\x12\x12\n" +
 	"\x04page\x18\x04 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x05 \x01(\x05R\bpageSize\x12\x10\n" +
-	"\x03ids\x18\x06 \x03(\tR\x03ids\"n\n" +
+	"\x03ids\x18\x06 \x03(\tR\x03ids\x12&\n" +
+	"\x0eincludePrivate\x18\a \x01(\bR\x0eincludePrivate\"\x8c\x01\n" +
 	"\n" +
 	"AgentScope\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1c\n" +
 	"\tscopeType\x18\x03 \x01(\tR\tscopeType\x12\x1c\n" +
-	"\tcatalogID\x18\x04 \x01(\tR\tcatalogID\"_\n" +
+	"\tcatalogID\x18\x04 \x01(\tR\tcatalogID\x12\x1c\n" +
+	"\tisPrivate\x18\x05 \x01(\bR\tisPrivate\"_\n" +
 	"\x14ListAgentScopesReply\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.base.ontology.AgentScopeR\x04data\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05totalBP\n" +

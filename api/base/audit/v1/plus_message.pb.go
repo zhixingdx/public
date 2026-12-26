@@ -1885,6 +1885,196 @@ func (x *PayloadReply) GetPayloadSchemaVersion() int32 {
 	return 0
 }
 
+// ResolveAccountStateRequest 只在证书绑定的项目与当前资源租户内点查，不按操作人或 Realm 筛选删除事实。
+type ResolveAccountStateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	AccountType   string                 `protobuf:"bytes,2,opt,name=accountType,proto3" json:"accountType,omitempty"`
+	AccountIDs    []string               `protobuf:"bytes,3,rep,name=accountIDs,proto3" json:"accountIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolveAccountStateRequest) Reset() {
+	*x = ResolveAccountStateRequest{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveAccountStateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveAccountStateRequest) ProtoMessage() {}
+
+func (x *ResolveAccountStateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveAccountStateRequest.ProtoReflect.Descriptor instead.
+func (*ResolveAccountStateRequest) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ResolveAccountStateRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *ResolveAccountStateRequest) GetAccountType() string {
+	if x != nil {
+		return x.AccountType
+	}
+	return ""
+}
+
+func (x *ResolveAccountStateRequest) GetAccountIDs() []string {
+	if x != nil {
+		return x.AccountIDs
+	}
+	return nil
+}
+
+// 仅计已提交的删除，恢复不抵消次数。此结果不能用作账号存在、在职或准入证明。
+type AccountArchiveState struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	AccountID          string                 `protobuf:"bytes,1,opt,name=accountID,proto3" json:"accountID,omitempty"`
+	ConfirmedDeletions int64                  `protobuf:"varint,2,opt,name=confirmedDeletions,proto3" json:"confirmedDeletions,omitempty"`
+	RestorePending     bool                   `protobuf:"varint,3,opt,name=restorePending,proto3" json:"restorePending,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AccountArchiveState) Reset() {
+	*x = AccountArchiveState{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountArchiveState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountArchiveState) ProtoMessage() {}
+
+func (x *AccountArchiveState) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountArchiveState.ProtoReflect.Descriptor instead.
+func (*AccountArchiveState) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *AccountArchiveState) GetAccountID() string {
+	if x != nil {
+		return x.AccountID
+	}
+	return ""
+}
+
+func (x *AccountArchiveState) GetConfirmedDeletions() int64 {
+	if x != nil {
+		return x.ConfirmedDeletions
+	}
+	return 0
+}
+
+func (x *AccountArchiveState) GetRestorePending() bool {
+	if x != nil {
+		return x.RestorePending
+	}
+	return false
+}
+
+type ResolveAccountStateReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	TenantID      string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	AccountType   string                 `protobuf:"bytes,3,opt,name=accountType,proto3" json:"accountType,omitempty"`
+	Items         []*AccountArchiveState `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolveAccountStateReply) Reset() {
+	*x = ResolveAccountStateReply{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveAccountStateReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveAccountStateReply) ProtoMessage() {}
+
+func (x *ResolveAccountStateReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveAccountStateReply.ProtoReflect.Descriptor instead.
+func (*ResolveAccountStateReply) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ResolveAccountStateReply) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *ResolveAccountStateReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ResolveAccountStateReply) GetAccountType() string {
+	if x != nil {
+		return x.AccountType
+	}
+	return ""
+}
+
+func (x *ResolveAccountStateReply) GetItems() []*AccountArchiveState {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 var File_base_audit_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_audit_v1_plus_message_proto_rawDesc = "" +
@@ -2088,7 +2278,22 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\achanges\x18\x03 \x03(\v2\x16.api.base.audit.ChangeR\achanges\x12\x1a\n" +
 	"\bsnapshot\x18\x04 \x01(\tR\bsnapshot\x12$\n" +
 	"\romittedFields\x18\x05 \x03(\tR\romittedFields\x122\n" +
-	"\x14payloadSchemaVersion\x18\x06 \x01(\x05R\x14payloadSchemaVersionBG\n" +
+	"\x14payloadSchemaVersion\x18\x06 \x01(\x05R\x14payloadSchemaVersion\"\xc2\x01\n" +
+	"\x1aResolveAccountStateRequest\x12#\n" +
+	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aproject\x126\n" +
+	"\vaccountType\x18\x02 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\vaccountType\x12G\n" +
+	"\n" +
+	"accountIDs\x18\x03 \x03(\tB'\xbaH$\x92\x01!\b\x01\x102\x18\x01\"\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\n" +
+	"accountIDs\"\x8b\x01\n" +
+	"\x13AccountArchiveState\x12\x1c\n" +
+	"\taccountID\x18\x01 \x01(\tR\taccountID\x12.\n" +
+	"\x12confirmedDeletions\x18\x02 \x01(\x03R\x12confirmedDeletions\x12&\n" +
+	"\x0erestorePending\x18\x03 \x01(\bR\x0erestorePending\"\xad\x01\n" +
+	"\x18ResolveAccountStateReply\x12\x18\n" +
+	"\aproject\x18\x01 \x01(\tR\aproject\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12 \n" +
+	"\vaccountType\x18\x03 \x01(\tR\vaccountType\x129\n" +
+	"\x05items\x18\x04 \x03(\v2#.api.base.audit.AccountArchiveStateR\x05itemsBG\n" +
 	"\x0eapi.base.auditP\x01Z3github.com/zhixingdx/public/api/base/audit/v1;auditb\x06proto3"
 
 var (
@@ -2103,7 +2308,7 @@ func file_base_audit_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_audit_v1_plus_message_proto_rawDescData
 }
 
-var file_base_audit_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_base_audit_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_base_audit_v1_plus_message_proto_goTypes = []any{
 	(*Change)(nil),                             // 0: api.base.audit.Change
 	(*RecordEnvelope)(nil),                     // 1: api.base.audit.RecordEnvelope
@@ -2126,10 +2331,13 @@ var file_base_audit_v1_plus_message_proto_goTypes = []any{
 	(*ManageReadPayloadRequest)(nil),           // 18: api.base.audit.ManageReadPayloadRequest
 	(*PortalReadPayloadRequest)(nil),           // 19: api.base.audit.PortalReadPayloadRequest
 	(*PayloadReply)(nil),                       // 20: api.base.audit.PayloadReply
-	(*v1.BizCall)(nil),                         // 21: api.apicommon.BizCall
+	(*ResolveAccountStateRequest)(nil),         // 21: api.base.audit.ResolveAccountStateRequest
+	(*AccountArchiveState)(nil),                // 22: api.base.audit.AccountArchiveState
+	(*ResolveAccountStateReply)(nil),           // 23: api.base.audit.ResolveAccountStateReply
+	(*v1.BizCall)(nil),                         // 24: api.apicommon.BizCall
 }
 var file_base_audit_v1_plus_message_proto_depIdxs = []int32{
-	21, // 0: api.base.audit.RecordEnvelope.bizCall:type_name -> api.apicommon.BizCall
+	24, // 0: api.base.audit.RecordEnvelope.bizCall:type_name -> api.apicommon.BizCall
 	0,  // 1: api.base.audit.RecordEnvelope.changes:type_name -> api.base.audit.Change
 	1,  // 2: api.base.audit.AppendRecordsRequest.items:type_name -> api.base.audit.RecordEnvelope
 	1,  // 3: api.base.audit.ManageAppendRecordsRequest.items:type_name -> api.base.audit.RecordEnvelope
@@ -2138,15 +2346,16 @@ var file_base_audit_v1_plus_message_proto_depIdxs = []int32{
 	8,  // 6: api.base.audit.ManageConfirmArchiveRestoreRequest.items:type_name -> api.base.audit.ArchiveRestoreItem
 	11, // 7: api.base.audit.ManageQueryRecordsRequest.filter:type_name -> api.base.audit.RecordFilter
 	11, // 8: api.base.audit.PortalQueryRecordsRequest.filter:type_name -> api.base.audit.RecordFilter
-	21, // 9: api.base.audit.RecordSummary.bizCall:type_name -> api.apicommon.BizCall
+	24, // 9: api.base.audit.RecordSummary.bizCall:type_name -> api.apicommon.BizCall
 	14, // 10: api.base.audit.QueryRecordsReply.data:type_name -> api.base.audit.RecordSummary
 	14, // 11: api.base.audit.PayloadReply.metadata:type_name -> api.base.audit.RecordSummary
 	0,  // 12: api.base.audit.PayloadReply.changes:type_name -> api.base.audit.Change
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	22, // 13: api.base.audit.ResolveAccountStateReply.items:type_name -> api.base.audit.AccountArchiveState
+	14, // [14:14] is the sub-list for method output_type
+	14, // [14:14] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_base_audit_v1_plus_message_proto_init() }
@@ -2164,7 +2373,7 @@ func file_base_audit_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_audit_v1_plus_message_proto_rawDesc), len(file_base_audit_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

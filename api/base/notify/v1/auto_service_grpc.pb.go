@@ -67,7 +67,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseNotifyManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复邮件配置归档
 	RestoreMailConfig(ctx context.Context, in *RestoreMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error)
@@ -525,7 +525,7 @@ func (c *baseNotifyManageClient) ListSmsRecord(ctx context.Context, in *ListSmsR
 // All implementations must embed UnimplementedBaseNotifyManageServer
 // for forward compatibility.
 type BaseNotifyManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 恢复邮件配置归档
 	RestoreMailConfig(context.Context, *RestoreMailConfigRequest) (*MailConfigDetailReply, error)

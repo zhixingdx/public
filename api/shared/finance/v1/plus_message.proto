@@ -1,0 +1,380 @@
+syntax = "proto3";
+
+package api.shared.finance;
+
+option go_package = "github.com/zhixingdx/public/api/shared/finance/v1;finance";
+option java_multiple_files = true;
+option java_package = "api.shared.finance";
+
+message AuthorityChange {
+  string commandID = 1;
+  int64 revision = 2;
+  string staffID = 3;
+  string scope = 4;
+  string reference = 5;
+  repeated string roles = 6;
+}
+message AuthorityQuery {
+  string staffID = 1;
+  string afterID = 2;
+  int32 limit = 3;
+}
+message AuthorityView {
+  string id = 1;
+  string staffID = 2;
+  string scope = 3;
+  string reference = 4;
+  repeated string roles = 5;
+  int64 revision = 6;
+}
+message Authorities {
+  repeated AuthorityView items = 1;
+  string nextID = 2;
+}
+message FeedCommand {
+  string commandID = 1;
+  string view = 2;
+  string source = 3;
+  string id = 4;
+  int64 revision = 5;
+  bool rebuild = 6;
+}
+message FeedView {
+  string id = 1;
+  string view = 2;
+  string source = 3;
+  string status = 4;
+  int64 sequence = 5;
+  int64 upper = 6;
+  int64 validated = 7;
+  int64 verifiedAt = 8;
+  int64 attempts = 9;
+  int64 revision = 10;
+  int64 generation = 11;
+  string previousID = 12;
+}
+message FeedQuery { string view = 1; }
+message Feeds { repeated FeedView items = 1; }
+message Lookup {
+  string id = 1;
+  int64 revision = 2;
+  repeated string resourceIDs = 3;
+  int32 fromDay = 4;
+  int32 throughDay = 5;
+}
+message LookupResult {
+  int64 asOf = 1;
+  int64 checked = 2;
+  int64 differences = 3;
+  bool complete = 4;
+}
+
+// 店铺按经营期取交集。销方可单独授予完整主体权。商户仅查看收退、账单、打款及费用。
+message ScopeQuery {
+  string afterID = 1;
+  int32 limit = 2;
+}
+message ScopeOption {
+  string scope = 1;
+  string reference = 2;
+  repeated string roles = 3;
+  string shopName = 4;
+  string sellerPartyID = 5;
+  string sellerBindingID = 6;
+  string sellerName = 7;
+  bool historical = 8;
+}
+message ScopePage {
+  repeated ScopeOption items = 1;
+  string nextID = 2;
+}
+message ReportScope {
+  string scope = 1;
+  string reference = 2;
+  string sellerPartyID = 3;
+  string sellerBindingID = 4;
+}
+message ReportQuery {
+  repeated ReportScope ranges = 1;
+  int32 fromDay = 2;
+  int32 throughDay = 3;
+  // occurrence 按各项发生日，cohort 按原成交日选单后回看至当前已核实版本。
+  string basis = 4;
+  string tradeOrderID = 5;
+}
+message Coverage {
+  string source = 1;
+  string status = 2;
+  int64 verifiedAt = 3;
+}
+message Measure {
+  string metric = 1;
+  // 有金额时按分，未知金额保留空值。数量按单位分开。
+  optional int64 amount = 2;
+  int64 count = 3;
+  int64 quantity = 4;
+  string salesUnit = 5;
+  string status = 6;
+  int64 unknownCount = 7;
+}
+message Report {
+  string view = 1;
+  int32 fromDay = 2;
+  int32 throughDay = 3;
+  string basis = 4;
+  string currency = 5;
+  repeated Coverage sources = 6;
+  repeated Measure totals = 7;
+  int64 checkedAt = 8;
+  string version = 9;
+  bool partial = 10;
+}
+message EntryQuery {
+  ReportQuery report = 1;
+  string metric = 2;
+  string version = 3;
+  string cursor = 4;
+  int32 limit = 5;
+}
+message Entry {
+  string id = 1;
+  string metric = 2;
+  string source = 3;
+  string resourceID = 4;
+  string tradeOrderID = 5;
+  int32 businessDay = 6;
+  int64 occurredAt = 7;
+  optional int64 amount = 8;
+  string salesUnit = 9;
+  int64 quantity = 10;
+  string shopID = 11;
+  string sellerPartyID = 12;
+  string sellerBindingID = 13;
+  string state = 14;
+  string orderLineID = 15;
+  string title = 16;
+  string reference = 17;
+  string reason = 18;
+  int32 acceptedDay = 19;
+  string sellerName = 20;
+}
+message EntryPage {
+  repeated Entry items = 1;
+  string next = 2;
+  string version = 3;
+}
+
+// 账户号、原始流水与证明只在受控操作中使用，列表仅显示尾号。
+message AccountChange {
+  string commandID = 1;
+  string id = 2;
+  int64 revision = 3;
+  string sellerPartyID = 4;
+  string bankCode = 5;
+  string accountNo = 6;
+  string holder = 7;
+  repeated string merchantRefs = 8;
+  int32 validFrom = 9;
+  int32 validThrough = 10;
+  string proofRef = 11;
+  bool disable = 12;
+}
+message AccountView {
+  string id = 1;
+  int64 revision = 2;
+  string sellerPartyID = 3;
+  string bankCode = 4;
+  string suffix = 5;
+  int32 validFrom = 6;
+  int32 validThrough = 7;
+  bool enabled = 8;
+  repeated string merchantRefs = 9;
+}
+message AccountQuery {string afterID=1;int32 limit=2;string id=3;}
+message Accounts {repeated AccountView items=1;string nextID=2;}
+message BankUpload {
+  string commandID=1;
+  string accountID=2;
+  int64 accountRevision=3;
+  string format=4;
+  int64 sizeBytes=5;
+  string sha256=6;
+}
+message BankUploadTicket {string uploadID=1;string temporaryURL=2;string uploadURL=3;int64 expiresAt=4;}
+message BankRecord {
+  int32 businessDay=1;
+  string direction=2;
+  int64 amount=3;
+  string reference=4;
+  string relatedRef=5;
+  string counterparty=6;
+  string memo=7;
+}
+message BankPreview {
+  string commandID=1;
+  BankUpload request=2;
+  string uploadID=3;
+  string temporaryURL=4;
+  BankRecord manual=5;
+}
+message ImportRow {
+  int32 ordinal=1;
+  int32 businessDay=2;
+  string direction=3;
+  int64 amount=4;
+  string reference=5;
+  string relatedRef=6;
+  string status=7;
+  repeated string candidateIDs=8;repeated int64 candidateRevisions=9;string lineID=10;
+}
+message ImportView {
+  string id=1;
+  int64 revision=2;
+  string accountID=3;
+  string source=4;
+  string status=5;
+  string format=6;
+  int32 fromDay=7;
+  int32 throughDay=8;
+  int64 lineCount=9;
+  int64 credit=10;
+  int64 debit=11;
+  repeated ImportRow rows=12;
+  string previewID=13;
+}
+message RowDecision {
+ int32 ordinal=1;
+ string originalID=2;
+ int64 revision=3;
+ bool distinct=4;
+ string reason=5;
+}
+message BankConfirmation {
+ string commandID=1;
+ string accountID=2;
+ string id=3;
+ int64 revision=4;
+ string previewID=5;
+ repeated RowDecision decisions=6;
+}
+message ImportQuery {string accountID=1;string id=2;string afterID=3;int32 limit=4;}
+message Imports {repeated ImportView items=1;string nextID=2;}
+message BankOriginal {string accountID=1;string id=2;string reason=3;}
+message BankAccess {string url=1;int64 expiresAt=2;}
+message BankLineQuery {string accountID=1;int32 fromDay=2;int32 throughDay=3;string direction=4;string afterID=5;int32 limit=6;string status=7;}
+message BankLineView {
+ string id=1;
+ string accountID=2;
+ int64 revision=3;
+ string batchID=4;
+ string source=5;
+ string status=6;
+ int32 businessDay=7;
+ string direction=8;
+ int64 amount=9;
+ int64 assigned=10;
+ string reference=11;
+ string relatedRef=12;
+}
+message BankLines {repeated BankLineView items=1;string nextID=2;}
+message RemittanceQuery {string accountID=1;string merchantRef=2;int32 fromDay=3;int32 throughDay=4;string afterID=5;int32 limit=6;}
+message Remittance {
+ string id=1;
+ int64 revision=2;
+ string merchantRef=3;
+ int32 businessDay=4;
+ string reference=5;
+ int64 amount=6;
+ int64 assigned=7;
+ string status=8;
+ string coverage=9;
+}
+message Remittances {repeated Remittance items=1;string nextID=2;}
+message MatchQuery {string accountID=1;string merchantRef=2;string lineID=3;string afterID=4;int32 limit=5;string status=6;}
+message BankAllocation {string lineID=1;int64 lineRevision=2;string sourceRef=3;int64 sourceRevision=4;int64 amount=5;string typeCode=6;string originalID=7;}
+message AllocationCommand {string commandID=1;string accountID=2;int64 accountRevision=3;string merchantRef=4;repeated BankAllocation entries=5;string proofRef=6;}
+message MatchView {
+ string id=1;
+ int64 revision=2;
+ string accountID=3;
+ string lineID=4;
+ string typeCode=5;
+ string sourceRef=6;
+ int64 sourceRevision=7;
+ string merchantRef=8;
+ string originalID=9;
+ int64 amount=10;
+ int32 businessDay=11;
+ string status=12;
+ string policy=13;
+ string staffID=14;
+}
+message Matches {repeated MatchView items=1;string nextID=2;}
+message ReversalCommand {string commandID=1;string accountID=2;string id=3;int64 revision=4;string proofRef=5;bool approve=6;}
+
+message DifferenceQuery {string scope=1;string reference=2;string afterID=3;int32 limit=4;string status=5;}
+message DifferenceCommand {
+ string commandID=1;string scope=2;string reference=3;string objectRef=4;string ruleCode=5;
+ int64 revision=6;string status=7;string assigneeID=8;int64 nextCheckAt=9;string proofRef=10;string note=11;
+}
+message DifferenceDecision {string commandID=1;string scope=2;string reference=3;string id=4;int64 revision=5;bool approve=6;string proofRef=7;}
+message DifferenceView {
+ string id=1;string scope=2;string reference=3;string objectRef=4;string ruleCode=5;
+ int64 revision=6;string status=7;string assigneeID=8;int64 nextCheckAt=9;int64 amount=10;
+ string operatorID=11;string reviewerID=12;int64 episode=13;string note=14;string proofRef=15;
+}
+message Differences {repeated DifferenceView items=1;string nextID=2;}
+// 按原销售主体、北京时间自然月和单个核对项封存。跨主体报表不能作为封存依据。
+message PeriodKey {string sellerPartyID=1;int32 month=2;string section=3;}
+message PeriodPreview {
+ PeriodKey key=1;
+ string digest=2;
+ string status=3;
+ repeated Measure amounts=4;
+ repeated Coverage sources=5;
+ repeated string blockers=6;
+ int64 bookRevision=7;
+ repeated Measure carry=8;
+ int64 evidenceCount=9;
+ repeated PeriodControl controls=10;
+}
+message PeriodRequest {
+ string commandID=1;PeriodKey key=2;int64 revision=3;string digest=4;string proofRef=5;
+ repeated PeriodControl checks=6;
+}
+message PeriodControl {
+ string reference=1;
+ string proofRef=2;
+ int64 count=3;
+ int64 credit=4;
+ int64 debit=5;
+ optional int64 opening=6;
+ optional int64 closing=7;
+}
+message PeriodReview {string commandID=1;PeriodKey key=2;int64 revision=3;bool approve=4;string proofRef=5;}
+message PeriodView {
+ PeriodKey key=1;
+ string status=2;
+ int64 revision=3;
+ string applicantID=4;
+ string reviewerID=5;
+ int64 requestedAt=6;
+ int64 closedAt=7;
+ PeriodPreview submitted=8;
+ PeriodPreview current=9;
+ repeated PeriodControl checks=10;
+ string proofRef=11;
+ string reviewProof=12;
+}
+message CorrectionQuery {PeriodKey key=1;bool incoming=2;string afterID=3;int32 limit=4;}
+message CorrectionView {string id=1;PeriodKey original=2;int32 bookedMonth=3;int64 bookRevision=4;int64 registeredAt=5;repeated Measure delta=6;}
+message Corrections {repeated CorrectionView items=1;string nextID=2;}
+// 导出不授予新的可见范围。只在有效期内提供加密保存的分卷。
+message ExportRequest {string commandID=1;ReportQuery report=2;string version=3;string format=4;PeriodKey original=5;}
+message ExportQuery {string id=1;}
+message ExportListQuery {string afterID=1;int32 limit=2;}
+message ExportView {string id=1;string status=2;string format=3;string version=4;int64 requestedAt=5;int64 expiresAt=6;repeated Volume parts=7;int64 rows=8;}
+message Volume {int32 number=1;string filename=2;string mime=3;int64 sizeBytes=4;int64 rows=5;}
+message Exports {repeated ExportView items=1;string nextID=2;}
+message ExportDownload {string id=1;int32 number=2;}
+message ExportFile {Volume part=1;bytes content=2;}

@@ -449,3 +449,15 @@ message OAuthAccessReply {
 message AppSupplierAccessReply {
   repeated string allowedSupplierCodes = 1;
 }
+
+// 使用当前站点登记的回调地址发起第三方授权。
+message GetThirdAuthURLRequest {
+  string provider = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+  string clientID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string redirectURI = 3 [(buf.validate.field).string = {min_len: 1, max_len: 1023}];
+}
+
+message GetThirdAuthURLReply {
+  string authorizeURL = 1;
+  string state = 2;
+}

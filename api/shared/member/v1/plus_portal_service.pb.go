@@ -27,7 +27,7 @@ var File_shared_member_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"*shared/member/v1/plus_portal_service.proto\x12\x11api.shared.member\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a#shared/member/v1/plus_message.proto2\x86\x1e\n" +
+	"*shared/member/v1/plus_portal_service.proto\x12\x11api.shared.member\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a#shared/member/v1/plus_message.proto2\x93\x1e\n" +
 	"\x16SharedMemberPortalPlus\x12\x80\x01\n" +
 	"\rGetAuthConfig\x12\x16.google.protobuf.Empty\x1a(.api.shared.member.PublicAuthConfigReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/shared/member/portal/auth/config\x12l\n" +
 	"\x0eCreateClientID\x12\x16.google.protobuf.Empty\x1a\x12.api.apicommon.Str\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/member/portal/id/create\x12\x8f\x01\n" +
@@ -40,9 +40,9 @@ const file_shared_member_v1_plus_portal_service_proto_rawDesc = "" +
 	"\rResetPassword\x12'.api.shared.member.ResetPasswordRequest\x1a\x13.api.apicommon.Bool\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/member/portal/password/reset\x12\x95\x01\n" +
 	"\x0fLoginByPassport\x12).api.shared.member.LoginByPassportRequest\x1a\".api.shared.member.MemberAuthReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/member/portal/login/passport\x12\x9c\x01\n" +
 	"\x11LoginByWechatMini\x12+.api.shared.member.LoginByWechatMiniRequest\x1a\".api.shared.member.ThirdLoginReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/member/portal/login/wechat/mini\x12\xac\x01\n" +
-	"\x16LoginByWechatMiniPhone\x120.api.shared.member.LoginByWechatMiniPhoneRequest\x1a\".api.shared.member.MemberAuthReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/member/portal/login/wechat/mini/phone\x12\x9b\x01\n" +
-	"\x0fGetThirdAuthURL\x12).api.shared.member.GetThirdAuthURLRequest\x1a'.api.shared.member.GetThirdAuthURLReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/member/portal/login/third/url\x12\x99\x01\n" +
-	"\x10LoginByThirdCode\x12*.api.shared.member.LoginByThirdCodeRequest\x1a\".api.shared.member.ThirdLoginReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/member/portal/login/third/code\x12r\n" +
+	"\x16LoginByWechatMiniPhone\x120.api.shared.member.LoginByWechatMiniPhoneRequest\x1a\".api.shared.member.MemberAuthReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/member/portal/login/wechat/mini/phone\x12\xa1\x01\n" +
+	"\x0fGetThirdAuthURL\x12).api.shared.member.GetThirdAuthURLRequest\x1a'.api.shared.member.GetThirdAuthURLReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/member/portal/oauth/third/authorize\x12\xa0\x01\n" +
+	"\x10LoginByThirdCode\x12*.api.shared.member.LoginByThirdCodeRequest\x1a\".api.shared.member.ThirdLoginReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/member/portal/oauth/third/loginByCode\x12r\n" +
 	"\tGetMyInfo\x12\x16.google.protobuf.Empty\x1a\".api.shared.member.MemberAuthReply\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/member/portal/my/info\x12e\n" +
 	"\x06Logout\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/member/portal/my/logout\x12\x96\x01\n" +
 	"\x10UpdateMyIdentity\x12*.api.shared.member.UpdateMyIdentityRequest\x1a\x1f.api.shared.member.IdentityView\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/member/portal/my/identity/edit\x12\xc0\x01\n" +

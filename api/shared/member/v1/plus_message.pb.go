@@ -421,7 +421,7 @@ func (x *OAuthEndpoints) GetUserInfoMethod() string {
 // OAuthFieldMap 定义第三方用户信息 JSON 字段到绑定快照的提取键名。
 type OAuthFieldMap struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	OpenID        string                 `protobuf:"bytes,1,opt,name=openID,proto3" json:"openID,omitempty"`
+	Subject       string                 `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
 	UnionID       string                 `protobuf:"bytes,2,opt,name=unionID,proto3" json:"unionID,omitempty"`
 	Nickname      string                 `protobuf:"bytes,3,opt,name=nickname,proto3" json:"nickname,omitempty"`
 	Avatar        string                 `protobuf:"bytes,4,opt,name=avatar,proto3" json:"avatar,omitempty"`
@@ -459,9 +459,9 @@ func (*OAuthFieldMap) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *OAuthFieldMap) GetOpenID() string {
+func (x *OAuthFieldMap) GetSubject() string {
 	if x != nil {
-		return x.OpenID
+		return x.Subject
 	}
 	return ""
 }
@@ -551,8 +551,8 @@ func (x *OAuthConfig) GetFieldMap() *OAuthFieldMap {
 // PublicProviderView 是登录页可见的脱敏第三方认证源信息（不含任何密钥、授权范围、回调白名单与内部端点）。
 type PublicProviderView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,2,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	Logo          string                 `protobuf:"bytes,4,opt,name=logo,proto3" json:"logo,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -589,16 +589,16 @@ func (*PublicProviderView) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *PublicProviderView) GetType() string {
+func (x *PublicProviderView) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *PublicProviderView) GetAppID() string {
+func (x *PublicProviderView) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -1816,7 +1816,7 @@ func (x *LoginByPassportRequest) GetPassportToken() string {
 // LoginByWechatMiniRequest 使用微信小程序 jsCode 登录。
 type LoginByWechatMiniRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	AppID         string                 `protobuf:"bytes,1,opt,name=appID,proto3" json:"appID,omitempty"`
+	ClientID      string                 `protobuf:"bytes,1,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	JsCode        string                 `protobuf:"bytes,2,opt,name=jsCode,proto3" json:"jsCode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1852,9 +1852,9 @@ func (*LoginByWechatMiniRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
-func (x *LoginByWechatMiniRequest) GetAppID() string {
+func (x *LoginByWechatMiniRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -1869,7 +1869,7 @@ func (x *LoginByWechatMiniRequest) GetJsCode() string {
 // LoginByWechatMiniPhoneRequest 使用微信小程序手机号授权码快捷登录。
 type LoginByWechatMiniPhoneRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	AppID         string                 `protobuf:"bytes,1,opt,name=appID,proto3" json:"appID,omitempty"`
+	ClientID      string                 `protobuf:"bytes,1,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	BindTicket    string                 `protobuf:"bytes,3,opt,name=bindTicket,proto3" json:"bindTicket,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1906,9 +1906,9 @@ func (*LoginByWechatMiniPhoneRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
-func (x *LoginByWechatMiniPhoneRequest) GetAppID() string {
+func (x *LoginByWechatMiniPhoneRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -1930,8 +1930,8 @@ func (x *LoginByWechatMiniPhoneRequest) GetBindTicket() string {
 // GetThirdAuthURLRequest 构造第三方 OAuth 授权跳转链接。
 type GetThirdAuthURLRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
-	Type        string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	AppID       string                 `protobuf:"bytes,2,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider    string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID    string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	RedirectURI string                 `protobuf:"bytes,3,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
 	// purpose 取值：login | bind。
 	Purpose       string `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
@@ -1969,16 +1969,16 @@ func (*GetThirdAuthURLRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
-func (x *GetThirdAuthURLRequest) GetType() string {
+func (x *GetThirdAuthURLRequest) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *GetThirdAuthURLRequest) GetAppID() string {
+func (x *GetThirdAuthURLRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -2053,8 +2053,8 @@ func (x *GetThirdAuthURLReply) GetState() string {
 // LoginByThirdCodeRequest 使用第三方授权回调 code 与 state 登录。
 type LoginByThirdCodeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,2,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Code          string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
 	RedirectURI   string                 `protobuf:"bytes,5,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
@@ -2092,16 +2092,16 @@ func (*LoginByThirdCodeRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
-func (x *LoginByThirdCodeRequest) GetType() string {
+func (x *LoginByThirdCodeRequest) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *LoginByThirdCodeRequest) GetAppID() string {
+func (x *LoginByThirdCodeRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -2206,8 +2206,11 @@ func (x *UpdateMyIdentityRequest) GetExtra() *structpb.Struct {
 
 // AvatarUploadCredentialRequest 申请本人头像上传凭证。
 type AvatarUploadCredentialRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Filename      string                 `protobuf:"bytes,1,opt,name=filename,proto3" json:"filename,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Filename string                 `protobuf:"bytes,1,opt,name=filename,proto3" json:"filename,omitempty"`
+	Type     string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,3,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2247,6 +2250,20 @@ func (x *AvatarUploadCredentialRequest) GetFilename() string {
 		return x.Filename
 	}
 	return ""
+}
+
+func (x *AvatarUploadCredentialRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *AvatarUploadCredentialRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
 }
 
 // AvatarUploadCredentialReply 返回对象存储直传与预览地址。
@@ -2558,8 +2575,8 @@ func (x *BindMyPassportRequest) GetPassportToken() string {
 type MyBindingView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,3,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,3,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Nickname      string                 `protobuf:"bytes,4,opt,name=nickname,proto3" json:"nickname,omitempty"`
 	Avatar        string                 `protobuf:"bytes,5,opt,name=avatar,proto3" json:"avatar,omitempty"`
 	LastLoginTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=lastLoginTime,proto3" json:"lastLoginTime,omitempty"`
@@ -2605,16 +2622,16 @@ func (x *MyBindingView) GetId() string {
 	return ""
 }
 
-func (x *MyBindingView) GetType() string {
+func (x *MyBindingView) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *MyBindingView) GetAppID() string {
+func (x *MyBindingView) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -2696,8 +2713,8 @@ func (x *ListMyBindingsReply) GetData() []*MyBindingView {
 type BindMyThirdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BindTicket    string                 `protobuf:"bytes,1,opt,name=bindTicket,proto3" json:"bindTicket,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,3,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,3,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Code          string                 `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
 	State         string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
 	RedirectURI   string                 `protobuf:"bytes,6,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
@@ -2742,16 +2759,16 @@ func (x *BindMyThirdRequest) GetBindTicket() string {
 	return ""
 }
 
-func (x *BindMyThirdRequest) GetType() string {
+func (x *BindMyThirdRequest) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *BindMyThirdRequest) GetAppID() string {
+func (x *BindMyThirdRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -3356,6 +3373,173 @@ func (x *QueryMemberKeyRequest) GetUserID() string {
 	return ""
 }
 
+// 按已核验的租户上下文查询启用账号。指定身份取并集，未指定时匹配任一启用身份。每个账号仅返回一次。
+type ListActiveMemberIDsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	IdentityCodes []string               `protobuf:"bytes,1,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 按 ID 升序，下一页传上页最后一个 ID，首页留空。
+	After         string `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
+	Limit         int32  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListActiveMemberIDsRequest) Reset() {
+	*x = ListActiveMemberIDsRequest{}
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListActiveMemberIDsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListActiveMemberIDsRequest) ProtoMessage() {}
+
+func (x *ListActiveMemberIDsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListActiveMemberIDsRequest.ProtoReflect.Descriptor instead.
+func (*ListActiveMemberIDsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ListActiveMemberIDsRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *ListActiveMemberIDsRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListActiveMemberIDsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListActiveMemberIDsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	HasMore       bool                   `protobuf:"varint,2,opt,name=hasMore,proto3" json:"hasMore,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListActiveMemberIDsReply) Reset() {
+	*x = ListActiveMemberIDsReply{}
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListActiveMemberIDsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListActiveMemberIDsReply) ProtoMessage() {}
+
+func (x *ListActiveMemberIDsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListActiveMemberIDsReply.ProtoReflect.Descriptor instead.
+func (*ListActiveMemberIDsReply) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *ListActiveMemberIDsReply) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *ListActiveMemberIDsReply) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
+// 按上下文租户核验点选名单。每个启用账号须有任一指定的启用身份，未指定时仅要求有启用身份。
+type ValidateActiveMembersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MemberIDs     []string               `protobuf:"bytes,1,rep,name=memberIDs,proto3" json:"memberIDs,omitempty"`
+	IdentityCodes []string               `protobuf:"bytes,2,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ValidateActiveMembersRequest) Reset() {
+	*x = ValidateActiveMembersRequest{}
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ValidateActiveMembersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ValidateActiveMembersRequest) ProtoMessage() {}
+
+func (x *ValidateActiveMembersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ValidateActiveMembersRequest.ProtoReflect.Descriptor instead.
+func (*ValidateActiveMembersRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ValidateActiveMembersRequest) GetMemberIDs() []string {
+	if x != nil {
+		return x.MemberIDs
+	}
+	return nil
+}
+
+func (x *ValidateActiveMembersRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 var File_shared_member_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_plus_message_proto_rawDesc = "" +
@@ -3399,19 +3583,19 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\btokenURL\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\btokenURL\x12*\n" +
 	"\vuserInfoURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vuserInfoURL\x12)\n" +
 	"\vtokenMethod\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\vtokenMethod\x12/\n" +
-	"\x0euserInfoMethod\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x0euserInfoMethod\"\x99\x01\n" +
-	"\rOAuthFieldMap\x12\x1f\n" +
-	"\x06openID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x06openID\x12!\n" +
+	"\x0euserInfoMethod\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x0euserInfoMethod\"\x9b\x01\n" +
+	"\rOAuthFieldMap\x12!\n" +
+	"\asubject\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\asubject\x12!\n" +
 	"\aunionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\aunionID\x12#\n" +
 	"\bnickname\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?R\bnickname\x12\x1f\n" +
 	"\x06avatar\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06avatar\"\xb0\x01\n" +
 	"\vOAuthConfig\x12\"\n" +
 	"\abaseURL\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\abaseURL\x12?\n" +
 	"\tendpoints\x18\x02 \x01(\v2!.api.shared.member.OAuthEndpointsR\tendpoints\x12<\n" +
-	"\bfieldMap\x18\x03 \x01(\v2 .api.shared.member.OAuthFieldMapR\bfieldMap\"f\n" +
-	"\x12PublicProviderView\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +
-	"\x05appID\x18\x02 \x01(\tR\x05appID\x12\x12\n" +
+	"\bfieldMap\x18\x03 \x01(\v2 .api.shared.member.OAuthFieldMapR\bfieldMap\"t\n" +
+	"\x12PublicProviderView\x12\x1a\n" +
+	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1a\n" +
+	"\bclientID\x18\x02 \x01(\tR\bclientID\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
 	"\x04logo\x18\x04 \x01(\tR\x04logo\"\xd1\x01\n" +
 	"\x15PublicAuthConfigReply\x12=\n" +
@@ -3529,30 +3713,30 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\x80 R\bpassword\"J\n" +
 	"\x16LoginByPassportRequest\x120\n" +
 	"\rpassportToken\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"_\n" +
-	"\x18LoginByWechatMiniRequest\x12\x1f\n" +
-	"\x05appID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12\"\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"e\n" +
+	"\x18LoginByWechatMiniRequest\x12%\n" +
+	"\bclientID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12\"\n" +
 	"\x06jsCode\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x06jsCode\"\x89\x01\n" +
-	"\x1dLoginByWechatMiniPhoneRequest\x12\x1f\n" +
-	"\x05appID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12\x1e\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x06jsCode\"\x8f\x01\n" +
+	"\x1dLoginByWechatMiniPhoneRequest\x12%\n" +
+	"\bclientID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04code\x12'\n" +
 	"\n" +
 	"bindTicket\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\n" +
-	"bindTicket\"\xa9\x01\n" +
-	"\x16GetThirdAuthURLRequest\x12\x1d\n" +
-	"\x04type\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x04type\x12\x1f\n" +
-	"\x05appID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12,\n" +
+	"bindTicket\"\xb7\x01\n" +
+	"\x16GetThirdAuthURLRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12,\n" +
 	"\vredirectURI\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectURI\x12!\n" +
 	"\apurpose\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\apurpose\"P\n" +
 	"\x14GetThirdAuthURLReply\x12\"\n" +
 	"\fauthorizeURL\x18\x01 \x01(\tR\fauthorizeURL\x12\x14\n" +
-	"\x05state\x18\x02 \x01(\tR\x05state\"\xc7\x01\n" +
-	"\x17LoginByThirdCodeRequest\x12\x1d\n" +
-	"\x04type\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x04type\x12\x1f\n" +
-	"\x05appID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12\x1e\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\"\xd5\x01\n" +
+	"\x17LoginByThirdCodeRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12\x1e\n" +
 	"\x04code\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\bR\x04code\x12 \n" +
 	"\x05state\x18\x04 \x01(\tB\n" +
@@ -3566,10 +3750,12 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\x05extra\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05extraB\v\n" +
 	"\t_nicknameB\t\n" +
 	"\a_avatarB\x06\n" +
-	"\x04_bio\"G\n" +
+	"\x04_bio\"\x8d\x01\n" +
 	"\x1dAvatarUploadCredentialRequest\x12&\n" +
 	"\bfilename\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bfilename\"\x84\x02\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bfilename\x12\x1d\n" +
+	"\x04type\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12%\n" +
+	"\tsizeBytes\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytes\"\x84\x02\n" +
 	"\x1bAvatarUploadCredentialReply\x12\x1c\n" +
 	"\tuploadURL\x18\x01 \x01(\tR\tuploadURL\x12\x1c\n" +
 	"\taccessURL\x18\x02 \x01(\tR\taccessURL\x12\x16\n" +
@@ -3595,11 +3781,11 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\x04code\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x10R\x04code\"I\n" +
 	"\x15BindMyPassportRequest\x120\n" +
 	"\rpassportToken\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"\xfb\x01\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"\x89\x02\n" +
 	"\rMyBindingView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
-	"\x05appID\x18\x03 \x01(\tR\x05appID\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
+	"\bclientID\x18\x03 \x01(\tR\bclientID\x12\x1a\n" +
 	"\bnickname\x18\x04 \x01(\tR\bnickname\x12\x16\n" +
 	"\x06avatar\x18\x05 \x01(\tR\x06avatar\x12@\n" +
 	"\rlastLoginTime\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\rlastLoginTime\x12:\n" +
@@ -3607,13 +3793,13 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"createTime\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\"K\n" +
 	"\x13ListMyBindingsReply\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.shared.member.MyBindingViewR\x04data\"\xe3\x01\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.member.MyBindingViewR\x04data\"\xf1\x01\n" +
 	"\x12BindMyThirdRequest\x12'\n" +
 	"\n" +
 	"bindTicket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\n" +
-	"bindTicket\x12\x1b\n" +
-	"\x04type\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x04type\x12\x1d\n" +
-	"\x05appID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\x05appID\x12\x1c\n" +
+	"bindTicket\x12#\n" +
+	"\bprovider\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\bprovider\x12#\n" +
+	"\bclientID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\bclientID\x12\x1c\n" +
 	"\x04code\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04code\x12\x1e\n" +
 	"\x05state\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x05state\x12*\n" +
 	"\vredirectURI\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vredirectURI\"1\n" +
@@ -3659,7 +3845,18 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\vphonePrefix\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\aR\vphonePrefix\x12\x1d\n" +
 	"\x05phone\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05phone\x12\x1b\n" +
 	"\x04mail\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04mail\x12\x1f\n" +
-	"\x06userID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x06userIDBN\n" +
+	"\x06userID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x06userID\"\x97\x01\n" +
+	"\x1aListActiveMemberIDsRequest\x128\n" +
+	"\ridentityCodes\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\x12\x1d\n" +
+	"\x05after\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05after\x12 \n" +
+	"\x05limit\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xf4\x03(\x01R\x05limit\"F\n" +
+	"\x18ListActiveMemberIDsReply\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x18\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\x8c\x01\n" +
+	"\x1cValidateActiveMembersRequest\x122\n" +
+	"\tmemberIDs\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\tmemberIDs\x128\n" +
+	"\ridentityCodes\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04 \x01(?R\ridentityCodesBN\n" +
 	"\x11api.shared.memberP\x01Z7github.com/zhixingdx/public/api/shared/member/v1;memberb\x06proto3"
 
 var (
@@ -3674,7 +3871,7 @@ func file_shared_member_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_member_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_member_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
+var file_shared_member_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
 var file_shared_member_v1_plus_message_proto_goTypes = []any{
 	(*RegisterConfig)(nil),                 // 0: api.shared.member.RegisterConfig
 	(*LoginConfig)(nil),                    // 1: api.shared.member.LoginConfig
@@ -3724,14 +3921,17 @@ var file_shared_member_v1_plus_message_proto_goTypes = []any{
 	(*GrantIdentityRequest)(nil),           // 45: api.shared.member.GrantIdentityRequest
 	(*DisableIdentityRequest)(nil),         // 46: api.shared.member.DisableIdentityRequest
 	(*QueryMemberKeyRequest)(nil),          // 47: api.shared.member.QueryMemberKeyRequest
-	nil,                                    // 48: api.shared.member.AvatarUploadCredentialReply.HeadersEntry
-	(*timestamppb.Timestamp)(nil),          // 49: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                // 50: google.protobuf.Struct
+	(*ListActiveMemberIDsRequest)(nil),     // 48: api.shared.member.ListActiveMemberIDsRequest
+	(*ListActiveMemberIDsReply)(nil),       // 49: api.shared.member.ListActiveMemberIDsReply
+	(*ValidateActiveMembersRequest)(nil),   // 50: api.shared.member.ValidateActiveMembersRequest
+	nil,                                    // 51: api.shared.member.AvatarUploadCredentialReply.HeadersEntry
+	(*timestamppb.Timestamp)(nil),          // 52: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                // 53: google.protobuf.Struct
 }
 var file_shared_member_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.member.AuthSettingReply.register:type_name -> api.shared.member.RegisterConfig
 	1,  // 1: api.shared.member.AuthSettingReply.login:type_name -> api.shared.member.LoginConfig
-	49, // 2: api.shared.member.AuthSettingReply.updateTime:type_name -> google.protobuf.Timestamp
+	52, // 2: api.shared.member.AuthSettingReply.updateTime:type_name -> google.protobuf.Timestamp
 	0,  // 3: api.shared.member.SaveAuthRequest.register:type_name -> api.shared.member.RegisterConfig
 	1,  // 4: api.shared.member.SaveAuthRequest.login:type_name -> api.shared.member.LoginConfig
 	4,  // 5: api.shared.member.OAuthConfig.endpoints:type_name -> api.shared.member.OAuthEndpoints
@@ -3739,21 +3939,21 @@ var file_shared_member_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 7: api.shared.member.PublicAuthConfigReply.register:type_name -> api.shared.member.RegisterConfig
 	1,  // 8: api.shared.member.PublicAuthConfigReply.login:type_name -> api.shared.member.LoginConfig
 	7,  // 9: api.shared.member.PublicAuthConfigReply.providers:type_name -> api.shared.member.PublicProviderView
-	50, // 10: api.shared.member.IdentityView.extra:type_name -> google.protobuf.Struct
-	49, // 11: api.shared.member.MemberView.createTime:type_name -> google.protobuf.Timestamp
-	49, // 12: api.shared.member.MemberView.updateTime:type_name -> google.protobuf.Timestamp
+	53, // 10: api.shared.member.IdentityView.extra:type_name -> google.protobuf.Struct
+	52, // 11: api.shared.member.MemberView.createTime:type_name -> google.protobuf.Timestamp
+	52, // 12: api.shared.member.MemberView.updateTime:type_name -> google.protobuf.Timestamp
 	15, // 13: api.shared.member.MemberAuthReply.member:type_name -> api.shared.member.MemberView
 	14, // 14: api.shared.member.MemberAuthReply.currentIdentity:type_name -> api.shared.member.IdentityView
 	14, // 15: api.shared.member.MemberAuthReply.identities:type_name -> api.shared.member.IdentityView
 	16, // 16: api.shared.member.ThirdLoginReply.auth:type_name -> api.shared.member.MemberAuthReply
-	50, // 17: api.shared.member.UpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
-	48, // 18: api.shared.member.AvatarUploadCredentialReply.headers:type_name -> api.shared.member.AvatarUploadCredentialReply.HeadersEntry
-	49, // 19: api.shared.member.MyBindingView.lastLoginTime:type_name -> google.protobuf.Timestamp
-	49, // 20: api.shared.member.MyBindingView.createTime:type_name -> google.protobuf.Timestamp
+	53, // 17: api.shared.member.UpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
+	51, // 18: api.shared.member.AvatarUploadCredentialReply.headers:type_name -> api.shared.member.AvatarUploadCredentialReply.HeadersEntry
+	52, // 19: api.shared.member.MyBindingView.lastLoginTime:type_name -> google.protobuf.Timestamp
+	52, // 20: api.shared.member.MyBindingView.createTime:type_name -> google.protobuf.Timestamp
 	35, // 21: api.shared.member.ListMyBindingsReply.data:type_name -> api.shared.member.MyBindingView
 	42, // 22: api.shared.member.BatchGetIdentityDisplayRequest.items:type_name -> api.shared.member.IdentityDisplayQuery
 	14, // 23: api.shared.member.BatchGetIdentityDisplayReply.data:type_name -> api.shared.member.IdentityView
-	50, // 24: api.shared.member.GrantIdentityRequest.extra:type_name -> google.protobuf.Struct
+	53, // 24: api.shared.member.GrantIdentityRequest.extra:type_name -> google.protobuf.Struct
 	25, // [25:25] is the sub-list for method output_type
 	25, // [25:25] is the sub-list for method input_type
 	25, // [25:25] is the sub-list for extension type_name
@@ -3774,7 +3974,7 @@ func file_shared_member_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_member_v1_plus_message_proto_rawDesc), len(file_shared_member_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   49,
+			NumMessages:   52,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -7,7 +7,6 @@
 package task
 
 import (
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -26,131 +25,136 @@ var File_shared_task_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_task_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"!shared/task/v1/plus_service.proto\x12\x0fapi.shared.task\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a!shared/task/v1/plus_message.proto2\x88\x1b\n" +
-	"\x14SharedTaskManagePlus\x12N\n" +
-	"\x12RestoreSourceTasks\x12\x1c.api.shared.task.TaskRestore\x1a\x1a.api.shared.task.TaskViews\x12G\n" +
-	"\tQueryTask\x12\x1e.api.shared.task.TaskSelection\x1a\x1a.api.shared.task.TaskViews\x12A\n" +
+	"!shared/task/v1/plus_service.proto\x12\x0fapi.shared.task\x1a\x1cgoogle/api/annotations.proto\x1a!shared/task/v1/plus_message.proto2\x91\x1e\n" +
+	"\x14SharedTaskManagePlus\x12M\n" +
+	"\x0eSyncSourceTodo\x12\x1b.api.shared.task.SourceTodo\x1a\x1e.api.shared.task.SourceReceipt\x12K\n" +
+	"\rGetSourceTodo\x12\x1a.api.shared.task.SourceKey\x1a\x1e.api.shared.task.SourceReceipt\x12S\n" +
+	"\x13BatchGetSourceTodos\x12\x1b.api.shared.task.SourceKeys\x1a\x1f.api.shared.task.SourceReceipts\x12q\n" +
+	"\vListMyTasks\x12\x1b.api.shared.task.PageFilter\x1a\x19.api.shared.task.WorkList\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/shared/task/manage/my/list\x12t\n" +
+	"\fCountMyTasks\x12\x1b.api.shared.task.PageFilter\x1a\x1a.api.shared.task.WorkCount\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/shared/task/manage/my/count\x12p\n" +
 	"\n" +
-	"DetailTask\x12\x18.api.shared.task.TaskKey\x1a\x19.api.shared.task.TaskView\x12U\n" +
-	"\x15CreateTaskCrossTenant\x12 .api.shared.task.DispatchRequest\x1a\x1a.api.shared.task.TaskViews\x12[\n" +
-	"\x19UpdateTaskTreeCrossTenant\x12\".api.shared.task.TreeChangeRequest\x1a\x1a.api.shared.task.TaskViews\x12N\n" +
-	"\fAddChildTask\x12\".api.shared.task.TreeChangeRequest\x1a\x1a.api.shared.task.TaskViews\x12M\n" +
-	"\x17AdminDelTaskCrossTenant\x12\x1b.api.shared.task.TaskDelete\x1a\x15.api.apicommon.BigNum\x12C\n" +
-	"\x0eAdminResetTask\x12\x1c.api.shared.task.TaskCommand\x1a\x13.api.apicommon.Bool\x12D\n" +
-	"\x0fAdminTaskAction\x12\x1c.api.shared.task.TaskCommand\x1a\x13.api.apicommon.Bool\x12A\n" +
-	"\fMyTaskAction\x12\x1c.api.shared.task.TaskCommand\x1a\x13.api.apicommon.Bool\x12I\n" +
-	"\vQueryMyTask\x12\x1e.api.shared.task.TaskSelection\x1a\x1a.api.shared.task.TaskViews\x12G\n" +
+	"ReadMyTask\x12\x19.api.shared.task.Identify\x1a\x19.api.shared.task.WorkItem\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/shared/task/manage/my/detail\x12s\n" +
+	"\vStartMyTask\x12\x1c.api.shared.task.WorkCommand\x1a\x19.api.shared.task.WorkItem\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/shared/task/manage/my/start\x12s\n" +
+	"\vSaveMyDraft\x12\x1c.api.shared.task.WorkCommand\x1a\x19.api.shared.task.WorkItem\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/shared/task/manage/my/draft\x12u\n" +
+	"\fSubmitMyTask\x12\x1c.api.shared.task.WorkCommand\x1a\x19.api.shared.task.WorkItem\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/shared/task/manage/my/submit\x12y\n" +
+	"\x0eCompleteMyTask\x12\x1c.api.shared.task.WorkCommand\x1a\x19.api.shared.task.WorkItem\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/task/manage/my/complete\x12q\n" +
 	"\n" +
-	"ListMyTask\x12\x1e.api.shared.task.TaskSelection\x1a\x19.api.shared.task.TaskPage\x12[\n" +
-	"!BatchPatchAssignedTaskCrossTenant\x12\x1a.api.shared.task.TaskPatch\x1a\x1a.api.shared.task.TaskViews\x12_\n" +
-	"\x1dAcceptAssignedTaskCrossTenant\x12\".api.shared.task.AcceptTaskRequest\x1a\x1a.api.shared.task.TaskViews\x12t\n" +
-	"\vListMyTasks\x12\x1e.api.shared.task.TaskSelection\x1a\x19.api.shared.task.TaskPage\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/shared/task/manage/my/list\x12o\n" +
+	"HideMyTask\x12\x1c.api.shared.task.WorkCommand\x1a\x19.api.shared.task.WorkItem\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/shared/task/manage/my/hide\x12|\n" +
+	"\vAssignTasks\x12\x1d.api.shared.task.IssueRequest\x1a\x1a.api.shared.task.BatchView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/assign\x12\x80\x01\n" +
+	"\x10AssignStaffBatch\x12\x1d.api.shared.task.IssueRequest\x1a\x1a.api.shared.task.BatchView\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/task/manage/assigned/batch\x12\x82\x01\n" +
+	"\x11AssignMemberTasks\x12\x1d.api.shared.task.IssueRequest\x1a\x1a.api.shared.task.BatchView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/member\x12\x87\x01\n" +
+	"\x11AssignMemberBatch\x12\x1d.api.shared.task.IssueRequest\x1a\x1a.api.shared.task.BatchView\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/task/manage/assigned/memberBatch\x12x\n" +
+	"\vListBatches\x12\x1b.api.shared.task.PageFilter\x1a\x1a.api.shared.task.BatchPage\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/task/manage/assigned/list\x12v\n" +
+	"\tReadBatch\x12\x19.api.shared.task.Identify\x1a\x1a.api.shared.task.BatchView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/detail\x12v\n" +
 	"\n" +
-	"ReadMyTask\x12\x18.api.shared.task.TaskKey\x1a\x19.api.shared.task.TaskView\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/shared/task/manage/my/detail\x12s\n" +
-	"\x0eCompleteMyTask\x12\x1c.api.shared.task.TaskCommand\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/task/manage/my/complete\x12\x7f\n" +
-	"\vAssignTasks\x12 .api.shared.task.DispatchRequest\x1a\x1a.api.shared.task.TaskViews\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/assign\x12\x80\x01\n" +
-	"\x11ListAssignedTasks\x12\x1e.api.shared.task.TaskSelection\x1a\x19.api.shared.task.TaskPage\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/task/manage/assigned/list\x12{\n" +
-	"\x10ReadAssignedTask\x12\x18.api.shared.task.TaskKey\x1a\x19.api.shared.task.TaskView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/detail\x12{\n" +
-	"\x10EditAssignedTask\x12\x19.api.shared.task.TaskEdit\x1a\x1a.api.shared.task.TaskViews\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/task/manage/assigned/edit\x12\x7f\n" +
-	"\x14WithdrawAssignedTask\x12\x1c.api.shared.task.TaskCommand\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/assigned/withdraw\x12}\n" +
-	"\x13DeleteAssignedTasks\x12\x1b.api.shared.task.TaskDelete\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/delete\x12\x85\x01\n" +
-	"\x14RestoreAssignedTasks\x12\x1c.api.shared.task.TaskRestore\x1a\x1a.api.shared.task.TaskViews\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/task/manage/assigned/restore\x12\x86\x01\n" +
-	"\rListTemplates\x12\".api.shared.task.TemplateSelection\x1a\x1e.api.shared.task.TaskTemplates\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/task/manage/templates/list\x12\x8a\x01\n" +
-	"\fReadTemplate\x12\".api.shared.task.TemplateSelection\x1a!.api.shared.task.TaskTemplateView\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/task/manage/templates/detail\x12\x86\x01\n" +
-	"\vAddTemplate\x12\".api.shared.task.TaskTemplateInput\x1a!.api.shared.task.TaskTemplateView\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/task/manage/templates/add\x12\x88\x01\n" +
-	"\fEditTemplate\x12\".api.shared.task.TaskTemplateInput\x1a!.api.shared.task.TaskTemplateView\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/task/manage/templates/edit\x12\x81\x01\n" +
-	"\x0fEnableTemplates\x12\".api.shared.task.TemplateSelection\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/task/manage/templates/enable\x12\x83\x01\n" +
-	"\x10DisableTemplates\x12\".api.shared.task.TemplateSelection\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/templates/disable\x12\x81\x01\n" +
-	"\x0fDeleteTemplates\x12\".api.shared.task.TemplateSelection\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/task/manage/templates/delete\x12\x86\x01\n" +
-	"\x10RestoreTemplates\x12\x1c.api.shared.task.TaskRestore\x1a\x1e.api.shared.task.TaskTemplates\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/templates/restoreBH\n" +
+	"ReadResult\x12\x19.api.shared.task.Identify\x1a\x19.api.shared.task.WorkItem\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/result\x12v\n" +
+	"\vAdjustTasks\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/adjust\x12z\n" +
+	"\rWithdrawTasks\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/assigned/withdraw\x12y\n" +
+	"\fReassignTask\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/assigned/reassign\x12u\n" +
+	"\n" +
+	"ReopenTask\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/reopen\x12v\n" +
+	"\vRemindTasks\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/task/manage/assigned/remind\x12z\n" +
+	"\rHandOverBatch\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/assigned/handover\x12z\n" +
+	"\rTakeOverBatch\x12\x17.api.shared.task.Govern\x1a\x1a.api.shared.task.BatchView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/assigned/takeover\x12s\n" +
+	"\tListFlows\x12\x19.api.shared.task.NoFilter\x1a\x1c.api.shared.task.FlowOptions\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/shared/task/manage/flows/list\x12y\n" +
+	"\fReadFlowRuns\x12\x19.api.shared.task.Identify\x1a\x1c.api.shared.task.FlowHistory\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/task/manage/flows/history\x12o\n" +
+	"\tRetryFlow\x12\x17.api.shared.task.Govern\x1a\x19.api.shared.task.FlowView\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/task/manage/flows/retry\x12~\n" +
+	"\x0eDeleteTemplate\x12\x19.api.shared.task.Identify\x1a\x1c.api.shared.task.TemplateKey\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/task/manage/templates/delete\x12\x82\x01\n" +
+	"\x0fRestoreTemplate\x12\x1b.api.shared.task.ArchiveKey\x1a\x1c.api.shared.task.TemplateKey\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/task/manage/templates/restore\x12\x91\x01\n" +
+	"\x17ListAccessibleTemplates\x12\x1b.api.shared.task.PageFilter\x1a .api.shared.task.TemplateOptions\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/task/manage/templates/accessible\x12\x93\x01\n" +
+	"\x15SetTemplateVisibility\x12#.api.shared.task.TemplateVisibility\x1a\x1c.api.shared.task.TemplateKey\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/task/manage/templates/visibilityBH\n" +
 	"\x0fapi.shared.taskP\x01Z3github.com/zhixingdx/public/api/shared/task/v1;taskb\x06proto3"
 
 var file_shared_task_v1_plus_service_proto_goTypes = []any{
-	(*TaskRestore)(nil),       // 0: api.shared.task.TaskRestore
-	(*TaskSelection)(nil),     // 1: api.shared.task.TaskSelection
-	(*TaskKey)(nil),           // 2: api.shared.task.TaskKey
-	(*DispatchRequest)(nil),   // 3: api.shared.task.DispatchRequest
-	(*TreeChangeRequest)(nil), // 4: api.shared.task.TreeChangeRequest
-	(*TaskDelete)(nil),        // 5: api.shared.task.TaskDelete
-	(*TaskCommand)(nil),       // 6: api.shared.task.TaskCommand
-	(*TaskPatch)(nil),         // 7: api.shared.task.TaskPatch
-	(*AcceptTaskRequest)(nil), // 8: api.shared.task.AcceptTaskRequest
-	(*TaskEdit)(nil),          // 9: api.shared.task.TaskEdit
-	(*TemplateSelection)(nil), // 10: api.shared.task.TemplateSelection
-	(*TaskTemplateInput)(nil), // 11: api.shared.task.TaskTemplateInput
-	(*TaskViews)(nil),         // 12: api.shared.task.TaskViews
-	(*TaskView)(nil),          // 13: api.shared.task.TaskView
-	(*v1.BigNum)(nil),         // 14: api.apicommon.BigNum
-	(*v1.Bool)(nil),           // 15: api.apicommon.Bool
-	(*TaskPage)(nil),          // 16: api.shared.task.TaskPage
-	(*TaskTemplates)(nil),     // 17: api.shared.task.TaskTemplates
-	(*TaskTemplateView)(nil),  // 18: api.shared.task.TaskTemplateView
+	(*SourceTodo)(nil),         // 0: api.shared.task.SourceTodo
+	(*SourceKey)(nil),          // 1: api.shared.task.SourceKey
+	(*SourceKeys)(nil),         // 2: api.shared.task.SourceKeys
+	(*PageFilter)(nil),         // 3: api.shared.task.PageFilter
+	(*Identify)(nil),           // 4: api.shared.task.Identify
+	(*WorkCommand)(nil),        // 5: api.shared.task.WorkCommand
+	(*IssueRequest)(nil),       // 6: api.shared.task.IssueRequest
+	(*Govern)(nil),             // 7: api.shared.task.Govern
+	(*NoFilter)(nil),           // 8: api.shared.task.NoFilter
+	(*ArchiveKey)(nil),         // 9: api.shared.task.ArchiveKey
+	(*TemplateVisibility)(nil), // 10: api.shared.task.TemplateVisibility
+	(*SourceReceipt)(nil),      // 11: api.shared.task.SourceReceipt
+	(*SourceReceipts)(nil),     // 12: api.shared.task.SourceReceipts
+	(*WorkList)(nil),           // 13: api.shared.task.WorkList
+	(*WorkCount)(nil),          // 14: api.shared.task.WorkCount
+	(*WorkItem)(nil),           // 15: api.shared.task.WorkItem
+	(*BatchView)(nil),          // 16: api.shared.task.BatchView
+	(*BatchPage)(nil),          // 17: api.shared.task.BatchPage
+	(*FlowOptions)(nil),        // 18: api.shared.task.FlowOptions
+	(*FlowHistory)(nil),        // 19: api.shared.task.FlowHistory
+	(*FlowView)(nil),           // 20: api.shared.task.FlowView
+	(*TemplateKey)(nil),        // 21: api.shared.task.TemplateKey
+	(*TemplateOptions)(nil),    // 22: api.shared.task.TemplateOptions
 }
 var file_shared_task_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.task.SharedTaskManagePlus.RestoreSourceTasks:input_type -> api.shared.task.TaskRestore
-	1,  // 1: api.shared.task.SharedTaskManagePlus.QueryTask:input_type -> api.shared.task.TaskSelection
-	2,  // 2: api.shared.task.SharedTaskManagePlus.DetailTask:input_type -> api.shared.task.TaskKey
-	3,  // 3: api.shared.task.SharedTaskManagePlus.CreateTaskCrossTenant:input_type -> api.shared.task.DispatchRequest
-	4,  // 4: api.shared.task.SharedTaskManagePlus.UpdateTaskTreeCrossTenant:input_type -> api.shared.task.TreeChangeRequest
-	4,  // 5: api.shared.task.SharedTaskManagePlus.AddChildTask:input_type -> api.shared.task.TreeChangeRequest
-	5,  // 6: api.shared.task.SharedTaskManagePlus.AdminDelTaskCrossTenant:input_type -> api.shared.task.TaskDelete
-	6,  // 7: api.shared.task.SharedTaskManagePlus.AdminResetTask:input_type -> api.shared.task.TaskCommand
-	6,  // 8: api.shared.task.SharedTaskManagePlus.AdminTaskAction:input_type -> api.shared.task.TaskCommand
-	6,  // 9: api.shared.task.SharedTaskManagePlus.MyTaskAction:input_type -> api.shared.task.TaskCommand
-	1,  // 10: api.shared.task.SharedTaskManagePlus.QueryMyTask:input_type -> api.shared.task.TaskSelection
-	1,  // 11: api.shared.task.SharedTaskManagePlus.ListMyTask:input_type -> api.shared.task.TaskSelection
-	7,  // 12: api.shared.task.SharedTaskManagePlus.BatchPatchAssignedTaskCrossTenant:input_type -> api.shared.task.TaskPatch
-	8,  // 13: api.shared.task.SharedTaskManagePlus.AcceptAssignedTaskCrossTenant:input_type -> api.shared.task.AcceptTaskRequest
-	1,  // 14: api.shared.task.SharedTaskManagePlus.ListMyTasks:input_type -> api.shared.task.TaskSelection
-	2,  // 15: api.shared.task.SharedTaskManagePlus.ReadMyTask:input_type -> api.shared.task.TaskKey
-	6,  // 16: api.shared.task.SharedTaskManagePlus.CompleteMyTask:input_type -> api.shared.task.TaskCommand
-	3,  // 17: api.shared.task.SharedTaskManagePlus.AssignTasks:input_type -> api.shared.task.DispatchRequest
-	1,  // 18: api.shared.task.SharedTaskManagePlus.ListAssignedTasks:input_type -> api.shared.task.TaskSelection
-	2,  // 19: api.shared.task.SharedTaskManagePlus.ReadAssignedTask:input_type -> api.shared.task.TaskKey
-	9,  // 20: api.shared.task.SharedTaskManagePlus.EditAssignedTask:input_type -> api.shared.task.TaskEdit
-	6,  // 21: api.shared.task.SharedTaskManagePlus.WithdrawAssignedTask:input_type -> api.shared.task.TaskCommand
-	5,  // 22: api.shared.task.SharedTaskManagePlus.DeleteAssignedTasks:input_type -> api.shared.task.TaskDelete
-	0,  // 23: api.shared.task.SharedTaskManagePlus.RestoreAssignedTasks:input_type -> api.shared.task.TaskRestore
-	10, // 24: api.shared.task.SharedTaskManagePlus.ListTemplates:input_type -> api.shared.task.TemplateSelection
-	10, // 25: api.shared.task.SharedTaskManagePlus.ReadTemplate:input_type -> api.shared.task.TemplateSelection
-	11, // 26: api.shared.task.SharedTaskManagePlus.AddTemplate:input_type -> api.shared.task.TaskTemplateInput
-	11, // 27: api.shared.task.SharedTaskManagePlus.EditTemplate:input_type -> api.shared.task.TaskTemplateInput
-	10, // 28: api.shared.task.SharedTaskManagePlus.EnableTemplates:input_type -> api.shared.task.TemplateSelection
-	10, // 29: api.shared.task.SharedTaskManagePlus.DisableTemplates:input_type -> api.shared.task.TemplateSelection
-	10, // 30: api.shared.task.SharedTaskManagePlus.DeleteTemplates:input_type -> api.shared.task.TemplateSelection
-	0,  // 31: api.shared.task.SharedTaskManagePlus.RestoreTemplates:input_type -> api.shared.task.TaskRestore
-	12, // 32: api.shared.task.SharedTaskManagePlus.RestoreSourceTasks:output_type -> api.shared.task.TaskViews
-	12, // 33: api.shared.task.SharedTaskManagePlus.QueryTask:output_type -> api.shared.task.TaskViews
-	13, // 34: api.shared.task.SharedTaskManagePlus.DetailTask:output_type -> api.shared.task.TaskView
-	12, // 35: api.shared.task.SharedTaskManagePlus.CreateTaskCrossTenant:output_type -> api.shared.task.TaskViews
-	12, // 36: api.shared.task.SharedTaskManagePlus.UpdateTaskTreeCrossTenant:output_type -> api.shared.task.TaskViews
-	12, // 37: api.shared.task.SharedTaskManagePlus.AddChildTask:output_type -> api.shared.task.TaskViews
-	14, // 38: api.shared.task.SharedTaskManagePlus.AdminDelTaskCrossTenant:output_type -> api.apicommon.BigNum
-	15, // 39: api.shared.task.SharedTaskManagePlus.AdminResetTask:output_type -> api.apicommon.Bool
-	15, // 40: api.shared.task.SharedTaskManagePlus.AdminTaskAction:output_type -> api.apicommon.Bool
-	15, // 41: api.shared.task.SharedTaskManagePlus.MyTaskAction:output_type -> api.apicommon.Bool
-	12, // 42: api.shared.task.SharedTaskManagePlus.QueryMyTask:output_type -> api.shared.task.TaskViews
-	16, // 43: api.shared.task.SharedTaskManagePlus.ListMyTask:output_type -> api.shared.task.TaskPage
-	12, // 44: api.shared.task.SharedTaskManagePlus.BatchPatchAssignedTaskCrossTenant:output_type -> api.shared.task.TaskViews
-	12, // 45: api.shared.task.SharedTaskManagePlus.AcceptAssignedTaskCrossTenant:output_type -> api.shared.task.TaskViews
-	16, // 46: api.shared.task.SharedTaskManagePlus.ListMyTasks:output_type -> api.shared.task.TaskPage
-	13, // 47: api.shared.task.SharedTaskManagePlus.ReadMyTask:output_type -> api.shared.task.TaskView
-	15, // 48: api.shared.task.SharedTaskManagePlus.CompleteMyTask:output_type -> api.apicommon.Bool
-	12, // 49: api.shared.task.SharedTaskManagePlus.AssignTasks:output_type -> api.shared.task.TaskViews
-	16, // 50: api.shared.task.SharedTaskManagePlus.ListAssignedTasks:output_type -> api.shared.task.TaskPage
-	13, // 51: api.shared.task.SharedTaskManagePlus.ReadAssignedTask:output_type -> api.shared.task.TaskView
-	12, // 52: api.shared.task.SharedTaskManagePlus.EditAssignedTask:output_type -> api.shared.task.TaskViews
-	15, // 53: api.shared.task.SharedTaskManagePlus.WithdrawAssignedTask:output_type -> api.apicommon.Bool
-	14, // 54: api.shared.task.SharedTaskManagePlus.DeleteAssignedTasks:output_type -> api.apicommon.BigNum
-	12, // 55: api.shared.task.SharedTaskManagePlus.RestoreAssignedTasks:output_type -> api.shared.task.TaskViews
-	17, // 56: api.shared.task.SharedTaskManagePlus.ListTemplates:output_type -> api.shared.task.TaskTemplates
-	18, // 57: api.shared.task.SharedTaskManagePlus.ReadTemplate:output_type -> api.shared.task.TaskTemplateView
-	18, // 58: api.shared.task.SharedTaskManagePlus.AddTemplate:output_type -> api.shared.task.TaskTemplateView
-	18, // 59: api.shared.task.SharedTaskManagePlus.EditTemplate:output_type -> api.shared.task.TaskTemplateView
-	14, // 60: api.shared.task.SharedTaskManagePlus.EnableTemplates:output_type -> api.apicommon.BigNum
-	14, // 61: api.shared.task.SharedTaskManagePlus.DisableTemplates:output_type -> api.apicommon.BigNum
-	14, // 62: api.shared.task.SharedTaskManagePlus.DeleteTemplates:output_type -> api.apicommon.BigNum
-	17, // 63: api.shared.task.SharedTaskManagePlus.RestoreTemplates:output_type -> api.shared.task.TaskTemplates
+	0,  // 0: api.shared.task.SharedTaskManagePlus.SyncSourceTodo:input_type -> api.shared.task.SourceTodo
+	1,  // 1: api.shared.task.SharedTaskManagePlus.GetSourceTodo:input_type -> api.shared.task.SourceKey
+	2,  // 2: api.shared.task.SharedTaskManagePlus.BatchGetSourceTodos:input_type -> api.shared.task.SourceKeys
+	3,  // 3: api.shared.task.SharedTaskManagePlus.ListMyTasks:input_type -> api.shared.task.PageFilter
+	3,  // 4: api.shared.task.SharedTaskManagePlus.CountMyTasks:input_type -> api.shared.task.PageFilter
+	4,  // 5: api.shared.task.SharedTaskManagePlus.ReadMyTask:input_type -> api.shared.task.Identify
+	5,  // 6: api.shared.task.SharedTaskManagePlus.StartMyTask:input_type -> api.shared.task.WorkCommand
+	5,  // 7: api.shared.task.SharedTaskManagePlus.SaveMyDraft:input_type -> api.shared.task.WorkCommand
+	5,  // 8: api.shared.task.SharedTaskManagePlus.SubmitMyTask:input_type -> api.shared.task.WorkCommand
+	5,  // 9: api.shared.task.SharedTaskManagePlus.CompleteMyTask:input_type -> api.shared.task.WorkCommand
+	5,  // 10: api.shared.task.SharedTaskManagePlus.HideMyTask:input_type -> api.shared.task.WorkCommand
+	6,  // 11: api.shared.task.SharedTaskManagePlus.AssignTasks:input_type -> api.shared.task.IssueRequest
+	6,  // 12: api.shared.task.SharedTaskManagePlus.AssignStaffBatch:input_type -> api.shared.task.IssueRequest
+	6,  // 13: api.shared.task.SharedTaskManagePlus.AssignMemberTasks:input_type -> api.shared.task.IssueRequest
+	6,  // 14: api.shared.task.SharedTaskManagePlus.AssignMemberBatch:input_type -> api.shared.task.IssueRequest
+	3,  // 15: api.shared.task.SharedTaskManagePlus.ListBatches:input_type -> api.shared.task.PageFilter
+	4,  // 16: api.shared.task.SharedTaskManagePlus.ReadBatch:input_type -> api.shared.task.Identify
+	4,  // 17: api.shared.task.SharedTaskManagePlus.ReadResult:input_type -> api.shared.task.Identify
+	7,  // 18: api.shared.task.SharedTaskManagePlus.AdjustTasks:input_type -> api.shared.task.Govern
+	7,  // 19: api.shared.task.SharedTaskManagePlus.WithdrawTasks:input_type -> api.shared.task.Govern
+	7,  // 20: api.shared.task.SharedTaskManagePlus.ReassignTask:input_type -> api.shared.task.Govern
+	7,  // 21: api.shared.task.SharedTaskManagePlus.ReopenTask:input_type -> api.shared.task.Govern
+	7,  // 22: api.shared.task.SharedTaskManagePlus.RemindTasks:input_type -> api.shared.task.Govern
+	7,  // 23: api.shared.task.SharedTaskManagePlus.HandOverBatch:input_type -> api.shared.task.Govern
+	7,  // 24: api.shared.task.SharedTaskManagePlus.TakeOverBatch:input_type -> api.shared.task.Govern
+	8,  // 25: api.shared.task.SharedTaskManagePlus.ListFlows:input_type -> api.shared.task.NoFilter
+	4,  // 26: api.shared.task.SharedTaskManagePlus.ReadFlowRuns:input_type -> api.shared.task.Identify
+	7,  // 27: api.shared.task.SharedTaskManagePlus.RetryFlow:input_type -> api.shared.task.Govern
+	4,  // 28: api.shared.task.SharedTaskManagePlus.DeleteTemplate:input_type -> api.shared.task.Identify
+	9,  // 29: api.shared.task.SharedTaskManagePlus.RestoreTemplate:input_type -> api.shared.task.ArchiveKey
+	3,  // 30: api.shared.task.SharedTaskManagePlus.ListAccessibleTemplates:input_type -> api.shared.task.PageFilter
+	10, // 31: api.shared.task.SharedTaskManagePlus.SetTemplateVisibility:input_type -> api.shared.task.TemplateVisibility
+	11, // 32: api.shared.task.SharedTaskManagePlus.SyncSourceTodo:output_type -> api.shared.task.SourceReceipt
+	11, // 33: api.shared.task.SharedTaskManagePlus.GetSourceTodo:output_type -> api.shared.task.SourceReceipt
+	12, // 34: api.shared.task.SharedTaskManagePlus.BatchGetSourceTodos:output_type -> api.shared.task.SourceReceipts
+	13, // 35: api.shared.task.SharedTaskManagePlus.ListMyTasks:output_type -> api.shared.task.WorkList
+	14, // 36: api.shared.task.SharedTaskManagePlus.CountMyTasks:output_type -> api.shared.task.WorkCount
+	15, // 37: api.shared.task.SharedTaskManagePlus.ReadMyTask:output_type -> api.shared.task.WorkItem
+	15, // 38: api.shared.task.SharedTaskManagePlus.StartMyTask:output_type -> api.shared.task.WorkItem
+	15, // 39: api.shared.task.SharedTaskManagePlus.SaveMyDraft:output_type -> api.shared.task.WorkItem
+	15, // 40: api.shared.task.SharedTaskManagePlus.SubmitMyTask:output_type -> api.shared.task.WorkItem
+	15, // 41: api.shared.task.SharedTaskManagePlus.CompleteMyTask:output_type -> api.shared.task.WorkItem
+	15, // 42: api.shared.task.SharedTaskManagePlus.HideMyTask:output_type -> api.shared.task.WorkItem
+	16, // 43: api.shared.task.SharedTaskManagePlus.AssignTasks:output_type -> api.shared.task.BatchView
+	16, // 44: api.shared.task.SharedTaskManagePlus.AssignStaffBatch:output_type -> api.shared.task.BatchView
+	16, // 45: api.shared.task.SharedTaskManagePlus.AssignMemberTasks:output_type -> api.shared.task.BatchView
+	16, // 46: api.shared.task.SharedTaskManagePlus.AssignMemberBatch:output_type -> api.shared.task.BatchView
+	17, // 47: api.shared.task.SharedTaskManagePlus.ListBatches:output_type -> api.shared.task.BatchPage
+	16, // 48: api.shared.task.SharedTaskManagePlus.ReadBatch:output_type -> api.shared.task.BatchView
+	15, // 49: api.shared.task.SharedTaskManagePlus.ReadResult:output_type -> api.shared.task.WorkItem
+	16, // 50: api.shared.task.SharedTaskManagePlus.AdjustTasks:output_type -> api.shared.task.BatchView
+	16, // 51: api.shared.task.SharedTaskManagePlus.WithdrawTasks:output_type -> api.shared.task.BatchView
+	16, // 52: api.shared.task.SharedTaskManagePlus.ReassignTask:output_type -> api.shared.task.BatchView
+	16, // 53: api.shared.task.SharedTaskManagePlus.ReopenTask:output_type -> api.shared.task.BatchView
+	16, // 54: api.shared.task.SharedTaskManagePlus.RemindTasks:output_type -> api.shared.task.BatchView
+	16, // 55: api.shared.task.SharedTaskManagePlus.HandOverBatch:output_type -> api.shared.task.BatchView
+	16, // 56: api.shared.task.SharedTaskManagePlus.TakeOverBatch:output_type -> api.shared.task.BatchView
+	18, // 57: api.shared.task.SharedTaskManagePlus.ListFlows:output_type -> api.shared.task.FlowOptions
+	19, // 58: api.shared.task.SharedTaskManagePlus.ReadFlowRuns:output_type -> api.shared.task.FlowHistory
+	20, // 59: api.shared.task.SharedTaskManagePlus.RetryFlow:output_type -> api.shared.task.FlowView
+	21, // 60: api.shared.task.SharedTaskManagePlus.DeleteTemplate:output_type -> api.shared.task.TemplateKey
+	21, // 61: api.shared.task.SharedTaskManagePlus.RestoreTemplate:output_type -> api.shared.task.TemplateKey
+	22, // 62: api.shared.task.SharedTaskManagePlus.ListAccessibleTemplates:output_type -> api.shared.task.TemplateOptions
+	21, // 63: api.shared.task.SharedTaskManagePlus.SetTemplateVisibility:output_type -> api.shared.task.TemplateKey
 	32, // [32:64] is the sub-list for method output_type
 	0,  // [0:32] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name

@@ -37,7 +37,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseRtcManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取云录制任务详情
 	DetailRecording(ctx context.Context, in *OneRecordingRequest, opts ...grpc.CallOption) (*RecordingDetailReply, error)
@@ -135,7 +135,7 @@ func (c *baseRtcManageClient) ListRoomParticipant(ctx context.Context, in *ListR
 // All implementations must embed UnimplementedBaseRtcManageServer
 // for forward compatibility.
 type BaseRtcManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取云录制任务详情
 	DetailRecording(context.Context, *OneRecordingRequest) (*RecordingDetailReply, error)

@@ -89,7 +89,7 @@ func AuthMiddle(
 
 			token := strings.TrimSpace(meta.OAuthAccessToken(ctx, ""))
 			if token == "" {
-				if isGray {
+				if isGray && !meta.HasAccessTokenHeader(ctx) {
 					return handler(ctx, req)
 				}
 				return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
@@ -101,16 +101,10 @@ func AuthMiddle(
 				Identity:  requestedIdentity,
 			})
 			if err != nil {
-				if isGray {
-					return handler(ctx, req)
-				}
 				return nil, err
 			}
 			if reply == nil || reply.Member == nil || strings.TrimSpace(reply.Member.Id) == "" ||
 				reply.CurrentIdentity == nil || strings.TrimSpace(reply.CurrentIdentity.Code) == "" {
-				if isGray {
-					return handler(ctx, req)
-				}
 				return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 			}
 

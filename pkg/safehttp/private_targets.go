@@ -23,6 +23,20 @@ func NewPublicClientWithPrivateTargets(timeout time.Duration, targets map[string
 	return newPublicClientWithNetwork(timeout, net.DefaultResolver, dialer, policy), nil
 }
 
+// NewPublicClientWithHeaderTimeout 允许非流式服务在请求总时限内等待首个响应头。
+// 两个时限均须显式设置，调用方的更短上下文截止仍优先。目标授权规则与普通客户端相同。
+func NewPublicClientWithHeaderTimeout(timeout, headers time.Duration, targets map[string][]string) (*http.Client, error) {
+	if headers <= 0 || headers > timeout {
+		return nil, fmt.Errorf("响应头等待时限必须为正且不超过请求总时限")
+	}
+	policy, err := parsePrivateTargets(targets)
+	if err != nil {
+		return nil, err
+	}
+	dialer := &net.Dialer{Timeout: publicHTTPDialTimeout, KeepAlive: publicHTTPKeepAlive}
+	return newClientWithTimeouts(timeout, headers, net.DefaultResolver, dialer, policy), nil
+}
+
 // NewPublicDialContextWithPrivateTargets 构造带公网 DNS 重绑定阻断与私网白名单校验的安全拨号函数（供 WSS 出站连接复用）。
 func NewPublicDialContextWithPrivateTargets(targets map[string][]string) (func(ctx context.Context, network, address string) (net.Conn, error), error) {
 	policy, err := parsePrivateTargets(targets)

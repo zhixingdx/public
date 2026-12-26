@@ -7,7 +7,6 @@
 package content
 
 import (
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
 	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -27,7 +26,7 @@ var File_shared_content_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/content/v1/plus_portal_service.proto\x12\x12api.shared.content\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto\x1a$shared/comment/v1/plus_message.proto\x1a$shared/content/v1/plus_message.proto\x1a$shared/content/v1/auto_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\xd7\x13\n" +
+	"+shared/content/v1/plus_portal_service.proto\x12\x12api.shared.content\x1a\x1cgoogle/api/annotations.proto\x1a$shared/comment/v1/plus_message.proto\x1a$shared/content/v1/plus_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\xb7\t\n" +
 	"\x17SharedContentPortalPlus\x12\xa9\x01\n" +
 	"\x13PortalSearchContent\x12..api.shared.content.PortalSearchContentRequest\x1a,.api.shared.content.PortalSearchContentReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/portal/content/search\x12\x9f\x01\n" +
 	"\x13ListContentComments\x12..api.shared.content.ListContentCommentsRequest\x1a$.api.shared.comment.CommentPageReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/portal/comment/list\x12\xa0\x01\n" +
@@ -35,74 +34,41 @@ const file_shared_content_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x14CreateContentComment\x12/.api.shared.content.CreateContentCommentRequest\x1a(.api.shared.comment.CommentMutationReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/portal/comment/create\x12\xa4\x01\n" +
 	"\x13ReplyContentComment\x12..api.shared.content.ReplyContentCommentRequest\x1a(.api.shared.comment.CommentMutationReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/content/portal/comment/reply\x12\xa8\x01\n" +
 	"\x14EditMyContentComment\x12/.api.shared.content.EditMyContentCommentRequest\x1a(.api.shared.comment.CommentMutationReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/content/portal/comment/my/edit\x12\xae\x01\n" +
-	"\x16DeleteMyContentComment\x121.api.shared.content.DeleteMyContentCommentRequest\x1a(.api.shared.comment.CommentMutationReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/portal/comment/my/delete\x12\x94\x01\n" +
-	"\vLikeArticle\x12%.api.shared.content.OneArticleRequest\x1a*.api.shared.content.ArticleLikeDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/portal/article/like\x12\x81\x01\n" +
-	"\rUnLikeArticle\x12%.api.shared.content.OneArticleRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/portal/article/unlike\x12\xbb\x01\n" +
-	"\x11GetMyLikeArticles\x125.api.shared.content.PublishedListArticlePortalRequest\x1a3.api.shared.content.PublishedArticlePortalListReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/portal/article/my/like/list\x12\xa0\x01\n" +
-	"\x10MyIsLikeArticles\x12'.api.shared.content.MultiArticleRequest\x1a).api.shared.content.ArticleLikeMultiReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/content/portal/article/my/like/is\x12\xa0\x01\n" +
-	"\x0fFavoriteArticle\x12%.api.shared.content.OneArticleRequest\x1a..api.shared.content.ArticleFavoriteDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/portal/article/favorite\x12\x89\x01\n" +
-	"\x11UnFavoriteArticle\x12%.api.shared.content.OneArticleRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/content/portal/article/unfavorite\x12\xc3\x01\n" +
-	"\x15GetMyFavoriteArticles\x125.api.shared.content.PublishedListArticlePortalRequest\x1a3.api.shared.content.PublishedArticlePortalListReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/content/portal/article/my/favorite/list\x12\xac\x01\n" +
-	"\x14MyIsFavoriteArticles\x12'.api.shared.content.MultiArticleRequest\x1a-.api.shared.content.ArticleFavoriteMultiReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/content/portal/article/my/favorite/isBQ\n" +
+	"\x16DeleteMyContentComment\x121.api.shared.content.DeleteMyContentCommentRequest\x1a(.api.shared.comment.CommentMutationReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/portal/comment/my/deleteBQ\n" +
 	"\x12api.shared.contentP\x01Z9github.com/zhixingdx/public/api/shared/content/v1;contentb\x06proto3"
 
 var file_shared_content_v1_plus_portal_service_proto_goTypes = []any{
-	(*PortalSearchContentRequest)(nil),        // 0: api.shared.content.PortalSearchContentRequest
-	(*ListContentCommentsRequest)(nil),        // 1: api.shared.content.ListContentCommentsRequest
-	(*ListContentRepliesRequest)(nil),         // 2: api.shared.content.ListContentRepliesRequest
-	(*CreateContentCommentRequest)(nil),       // 3: api.shared.content.CreateContentCommentRequest
-	(*ReplyContentCommentRequest)(nil),        // 4: api.shared.content.ReplyContentCommentRequest
-	(*EditMyContentCommentRequest)(nil),       // 5: api.shared.content.EditMyContentCommentRequest
-	(*DeleteMyContentCommentRequest)(nil),     // 6: api.shared.content.DeleteMyContentCommentRequest
-	(*OneArticleRequest)(nil),                 // 7: api.shared.content.OneArticleRequest
-	(*PublishedListArticlePortalRequest)(nil), // 8: api.shared.content.PublishedListArticlePortalRequest
-	(*MultiArticleRequest)(nil),               // 9: api.shared.content.MultiArticleRequest
-	(*PortalSearchContentReply)(nil),          // 10: api.shared.content.PortalSearchContentReply
-	(*v1.CommentPageReply)(nil),               // 11: api.shared.comment.CommentPageReply
-	(*v1.CommentMutationReply)(nil),           // 12: api.shared.comment.CommentMutationReply
-	(*ArticleLikeDetailReply)(nil),            // 13: api.shared.content.ArticleLikeDetailReply
-	(*v11.Bool)(nil),                          // 14: api.apicommon.Bool
-	(*PublishedArticlePortalListReply)(nil),   // 15: api.shared.content.PublishedArticlePortalListReply
-	(*ArticleLikeMultiReply)(nil),             // 16: api.shared.content.ArticleLikeMultiReply
-	(*ArticleFavoriteDetailReply)(nil),        // 17: api.shared.content.ArticleFavoriteDetailReply
-	(*ArticleFavoriteMultiReply)(nil),         // 18: api.shared.content.ArticleFavoriteMultiReply
+	(*PortalSearchContentRequest)(nil),    // 0: api.shared.content.PortalSearchContentRequest
+	(*ListContentCommentsRequest)(nil),    // 1: api.shared.content.ListContentCommentsRequest
+	(*ListContentRepliesRequest)(nil),     // 2: api.shared.content.ListContentRepliesRequest
+	(*CreateContentCommentRequest)(nil),   // 3: api.shared.content.CreateContentCommentRequest
+	(*ReplyContentCommentRequest)(nil),    // 4: api.shared.content.ReplyContentCommentRequest
+	(*EditMyContentCommentRequest)(nil),   // 5: api.shared.content.EditMyContentCommentRequest
+	(*DeleteMyContentCommentRequest)(nil), // 6: api.shared.content.DeleteMyContentCommentRequest
+	(*PortalSearchContentReply)(nil),      // 7: api.shared.content.PortalSearchContentReply
+	(*v1.CommentPageReply)(nil),           // 8: api.shared.comment.CommentPageReply
+	(*v1.CommentMutationReply)(nil),       // 9: api.shared.comment.CommentMutationReply
 }
 var file_shared_content_v1_plus_portal_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.content.SharedContentPortalPlus.PortalSearchContent:input_type -> api.shared.content.PortalSearchContentRequest
-	1,  // 1: api.shared.content.SharedContentPortalPlus.ListContentComments:input_type -> api.shared.content.ListContentCommentsRequest
-	2,  // 2: api.shared.content.SharedContentPortalPlus.ListContentReplies:input_type -> api.shared.content.ListContentRepliesRequest
-	3,  // 3: api.shared.content.SharedContentPortalPlus.CreateContentComment:input_type -> api.shared.content.CreateContentCommentRequest
-	4,  // 4: api.shared.content.SharedContentPortalPlus.ReplyContentComment:input_type -> api.shared.content.ReplyContentCommentRequest
-	5,  // 5: api.shared.content.SharedContentPortalPlus.EditMyContentComment:input_type -> api.shared.content.EditMyContentCommentRequest
-	6,  // 6: api.shared.content.SharedContentPortalPlus.DeleteMyContentComment:input_type -> api.shared.content.DeleteMyContentCommentRequest
-	7,  // 7: api.shared.content.SharedContentPortalPlus.LikeArticle:input_type -> api.shared.content.OneArticleRequest
-	7,  // 8: api.shared.content.SharedContentPortalPlus.UnLikeArticle:input_type -> api.shared.content.OneArticleRequest
-	8,  // 9: api.shared.content.SharedContentPortalPlus.GetMyLikeArticles:input_type -> api.shared.content.PublishedListArticlePortalRequest
-	9,  // 10: api.shared.content.SharedContentPortalPlus.MyIsLikeArticles:input_type -> api.shared.content.MultiArticleRequest
-	7,  // 11: api.shared.content.SharedContentPortalPlus.FavoriteArticle:input_type -> api.shared.content.OneArticleRequest
-	7,  // 12: api.shared.content.SharedContentPortalPlus.UnFavoriteArticle:input_type -> api.shared.content.OneArticleRequest
-	8,  // 13: api.shared.content.SharedContentPortalPlus.GetMyFavoriteArticles:input_type -> api.shared.content.PublishedListArticlePortalRequest
-	9,  // 14: api.shared.content.SharedContentPortalPlus.MyIsFavoriteArticles:input_type -> api.shared.content.MultiArticleRequest
-	10, // 15: api.shared.content.SharedContentPortalPlus.PortalSearchContent:output_type -> api.shared.content.PortalSearchContentReply
-	11, // 16: api.shared.content.SharedContentPortalPlus.ListContentComments:output_type -> api.shared.comment.CommentPageReply
-	11, // 17: api.shared.content.SharedContentPortalPlus.ListContentReplies:output_type -> api.shared.comment.CommentPageReply
-	12, // 18: api.shared.content.SharedContentPortalPlus.CreateContentComment:output_type -> api.shared.comment.CommentMutationReply
-	12, // 19: api.shared.content.SharedContentPortalPlus.ReplyContentComment:output_type -> api.shared.comment.CommentMutationReply
-	12, // 20: api.shared.content.SharedContentPortalPlus.EditMyContentComment:output_type -> api.shared.comment.CommentMutationReply
-	12, // 21: api.shared.content.SharedContentPortalPlus.DeleteMyContentComment:output_type -> api.shared.comment.CommentMutationReply
-	13, // 22: api.shared.content.SharedContentPortalPlus.LikeArticle:output_type -> api.shared.content.ArticleLikeDetailReply
-	14, // 23: api.shared.content.SharedContentPortalPlus.UnLikeArticle:output_type -> api.apicommon.Bool
-	15, // 24: api.shared.content.SharedContentPortalPlus.GetMyLikeArticles:output_type -> api.shared.content.PublishedArticlePortalListReply
-	16, // 25: api.shared.content.SharedContentPortalPlus.MyIsLikeArticles:output_type -> api.shared.content.ArticleLikeMultiReply
-	17, // 26: api.shared.content.SharedContentPortalPlus.FavoriteArticle:output_type -> api.shared.content.ArticleFavoriteDetailReply
-	14, // 27: api.shared.content.SharedContentPortalPlus.UnFavoriteArticle:output_type -> api.apicommon.Bool
-	15, // 28: api.shared.content.SharedContentPortalPlus.GetMyFavoriteArticles:output_type -> api.shared.content.PublishedArticlePortalListReply
-	18, // 29: api.shared.content.SharedContentPortalPlus.MyIsFavoriteArticles:output_type -> api.shared.content.ArticleFavoriteMultiReply
-	15, // [15:30] is the sub-list for method output_type
-	0,  // [0:15] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	0, // 0: api.shared.content.SharedContentPortalPlus.PortalSearchContent:input_type -> api.shared.content.PortalSearchContentRequest
+	1, // 1: api.shared.content.SharedContentPortalPlus.ListContentComments:input_type -> api.shared.content.ListContentCommentsRequest
+	2, // 2: api.shared.content.SharedContentPortalPlus.ListContentReplies:input_type -> api.shared.content.ListContentRepliesRequest
+	3, // 3: api.shared.content.SharedContentPortalPlus.CreateContentComment:input_type -> api.shared.content.CreateContentCommentRequest
+	4, // 4: api.shared.content.SharedContentPortalPlus.ReplyContentComment:input_type -> api.shared.content.ReplyContentCommentRequest
+	5, // 5: api.shared.content.SharedContentPortalPlus.EditMyContentComment:input_type -> api.shared.content.EditMyContentCommentRequest
+	6, // 6: api.shared.content.SharedContentPortalPlus.DeleteMyContentComment:input_type -> api.shared.content.DeleteMyContentCommentRequest
+	7, // 7: api.shared.content.SharedContentPortalPlus.PortalSearchContent:output_type -> api.shared.content.PortalSearchContentReply
+	8, // 8: api.shared.content.SharedContentPortalPlus.ListContentComments:output_type -> api.shared.comment.CommentPageReply
+	8, // 9: api.shared.content.SharedContentPortalPlus.ListContentReplies:output_type -> api.shared.comment.CommentPageReply
+	9, // 10: api.shared.content.SharedContentPortalPlus.CreateContentComment:output_type -> api.shared.comment.CommentMutationReply
+	9, // 11: api.shared.content.SharedContentPortalPlus.ReplyContentComment:output_type -> api.shared.comment.CommentMutationReply
+	9, // 12: api.shared.content.SharedContentPortalPlus.EditMyContentComment:output_type -> api.shared.comment.CommentMutationReply
+	9, // 13: api.shared.content.SharedContentPortalPlus.DeleteMyContentComment:output_type -> api.shared.comment.CommentMutationReply
+	7, // [7:14] is the sub-list for method output_type
+	0, // [0:7] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_content_v1_plus_portal_service_proto_init() }
@@ -111,7 +77,6 @@ func file_shared_content_v1_plus_portal_service_proto_init() {
 		return
 	}
 	file_shared_content_v1_plus_message_proto_init()
-	file_shared_content_v1_auto_message_proto_init()
 	file_shared_content_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

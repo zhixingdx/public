@@ -25,8 +25,10 @@ var File_base_workflow_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"*base/workflow/v1/plus_portal_service.proto\x12\x11api.base.workflow\x1a\x1bapicommon/v1/biz_call.proto\x1a#base/workflow/v1/auto_message.proto\x1a#base/workflow/v1/plus_message.proto2\x85\x06\n" +
-	"\x16BaseWorkflowPortalPlus\x12b\n" +
+	"*base/workflow/v1/plus_portal_service.proto\x12\x11api.base.workflow\x1a\x1bapicommon/v1/biz_call.proto\x1a#base/workflow/v1/auto_message.proto\x1a#base/workflow/v1/plus_message.proto2\xcb\a\n" +
+	"\x16BaseWorkflowPortalPlus\x12d\n" +
+	"\x0eBindDefinition\x12(.api.base.workflow.BindDefinitionRequest\x1a&.api.base.workflow.BindDefinitionReply\"\x00\x12^\n" +
+	"\fDeliverEvent\x12&.api.base.workflow.DeliverEventRequest\x1a$.api.base.workflow.DeliverEventReply\"\x00\x12b\n" +
 	"\rStartInstance\x12'.api.base.workflow.StartInstanceRequest\x1a&.api.base.workflow.InstanceDetailReply\"\x00\x12o\n" +
 	"\x11ResolveDefinition\x12+.api.base.workflow.ResolveDefinitionRequest\x1a+.api.base.workflow.PublishedDefinitionReply\"\x00\x12a\n" +
 	"\x0eDetailInstance\x12%.api.base.workflow.OneInstanceRequest\x1a&.api.base.workflow.InstanceDetailReply\"\x00\x12f\n" +
@@ -37,37 +39,45 @@ const file_base_workflow_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x11api.base.workflowP\x01Z9github.com/zhixingdx/public/api/base/workflow/v1;workflowb\x06proto3"
 
 var file_base_workflow_v1_plus_portal_service_proto_goTypes = []any{
-	(*StartInstanceRequest)(nil),               // 0: api.base.workflow.StartInstanceRequest
-	(*ResolveDefinitionRequest)(nil),           // 1: api.base.workflow.ResolveDefinitionRequest
-	(*OneInstanceRequest)(nil),                 // 2: api.base.workflow.OneInstanceRequest
-	(*MultiInstanceRequest)(nil),               // 3: api.base.workflow.MultiInstanceRequest
-	(*v1.BizCallRequest)(nil),                  // 4: api.apicommon.BizCallRequest
-	(*QueryInstancesByInputDocIDsRequest)(nil), // 5: api.base.workflow.QueryInstancesByInputDocIDsRequest
-	(*InstanceDetailReply)(nil),                // 6: api.base.workflow.InstanceDetailReply
-	(*PublishedDefinitionReply)(nil),           // 7: api.base.workflow.PublishedDefinitionReply
-	(*InstanceRowsReply)(nil),                  // 8: api.base.workflow.InstanceRowsReply
-	(*InstanceInputDocIDRowsReply)(nil),        // 9: api.base.workflow.InstanceInputDocIDRowsReply
+	(*BindDefinitionRequest)(nil),              // 0: api.base.workflow.BindDefinitionRequest
+	(*DeliverEventRequest)(nil),                // 1: api.base.workflow.DeliverEventRequest
+	(*StartInstanceRequest)(nil),               // 2: api.base.workflow.StartInstanceRequest
+	(*ResolveDefinitionRequest)(nil),           // 3: api.base.workflow.ResolveDefinitionRequest
+	(*OneInstanceRequest)(nil),                 // 4: api.base.workflow.OneInstanceRequest
+	(*MultiInstanceRequest)(nil),               // 5: api.base.workflow.MultiInstanceRequest
+	(*v1.BizCallRequest)(nil),                  // 6: api.apicommon.BizCallRequest
+	(*QueryInstancesByInputDocIDsRequest)(nil), // 7: api.base.workflow.QueryInstancesByInputDocIDsRequest
+	(*BindDefinitionReply)(nil),                // 8: api.base.workflow.BindDefinitionReply
+	(*DeliverEventReply)(nil),                  // 9: api.base.workflow.DeliverEventReply
+	(*InstanceDetailReply)(nil),                // 10: api.base.workflow.InstanceDetailReply
+	(*PublishedDefinitionReply)(nil),           // 11: api.base.workflow.PublishedDefinitionReply
+	(*InstanceRowsReply)(nil),                  // 12: api.base.workflow.InstanceRowsReply
+	(*InstanceInputDocIDRowsReply)(nil),        // 13: api.base.workflow.InstanceInputDocIDRowsReply
 }
 var file_base_workflow_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.base.workflow.BaseWorkflowPortalPlus.StartInstance:input_type -> api.base.workflow.StartInstanceRequest
-	1, // 1: api.base.workflow.BaseWorkflowPortalPlus.ResolveDefinition:input_type -> api.base.workflow.ResolveDefinitionRequest
-	2, // 2: api.base.workflow.BaseWorkflowPortalPlus.DetailInstance:input_type -> api.base.workflow.OneInstanceRequest
-	3, // 3: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByIDs:input_type -> api.base.workflow.MultiInstanceRequest
-	4, // 4: api.base.workflow.BaseWorkflowPortalPlus.QueryInstanceByBizCall:input_type -> api.apicommon.BizCallRequest
-	5, // 5: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByInputDocIDs:input_type -> api.base.workflow.QueryInstancesByInputDocIDsRequest
-	2, // 6: api.base.workflow.BaseWorkflowPortalPlus.CancelInstance:input_type -> api.base.workflow.OneInstanceRequest
-	6, // 7: api.base.workflow.BaseWorkflowPortalPlus.StartInstance:output_type -> api.base.workflow.InstanceDetailReply
-	7, // 8: api.base.workflow.BaseWorkflowPortalPlus.ResolveDefinition:output_type -> api.base.workflow.PublishedDefinitionReply
-	6, // 9: api.base.workflow.BaseWorkflowPortalPlus.DetailInstance:output_type -> api.base.workflow.InstanceDetailReply
-	8, // 10: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByIDs:output_type -> api.base.workflow.InstanceRowsReply
-	8, // 11: api.base.workflow.BaseWorkflowPortalPlus.QueryInstanceByBizCall:output_type -> api.base.workflow.InstanceRowsReply
-	9, // 12: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByInputDocIDs:output_type -> api.base.workflow.InstanceInputDocIDRowsReply
-	6, // 13: api.base.workflow.BaseWorkflowPortalPlus.CancelInstance:output_type -> api.base.workflow.InstanceDetailReply
-	7, // [7:14] is the sub-list for method output_type
-	0, // [0:7] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.base.workflow.BaseWorkflowPortalPlus.BindDefinition:input_type -> api.base.workflow.BindDefinitionRequest
+	1,  // 1: api.base.workflow.BaseWorkflowPortalPlus.DeliverEvent:input_type -> api.base.workflow.DeliverEventRequest
+	2,  // 2: api.base.workflow.BaseWorkflowPortalPlus.StartInstance:input_type -> api.base.workflow.StartInstanceRequest
+	3,  // 3: api.base.workflow.BaseWorkflowPortalPlus.ResolveDefinition:input_type -> api.base.workflow.ResolveDefinitionRequest
+	4,  // 4: api.base.workflow.BaseWorkflowPortalPlus.DetailInstance:input_type -> api.base.workflow.OneInstanceRequest
+	5,  // 5: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByIDs:input_type -> api.base.workflow.MultiInstanceRequest
+	6,  // 6: api.base.workflow.BaseWorkflowPortalPlus.QueryInstanceByBizCall:input_type -> api.apicommon.BizCallRequest
+	7,  // 7: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByInputDocIDs:input_type -> api.base.workflow.QueryInstancesByInputDocIDsRequest
+	4,  // 8: api.base.workflow.BaseWorkflowPortalPlus.CancelInstance:input_type -> api.base.workflow.OneInstanceRequest
+	8,  // 9: api.base.workflow.BaseWorkflowPortalPlus.BindDefinition:output_type -> api.base.workflow.BindDefinitionReply
+	9,  // 10: api.base.workflow.BaseWorkflowPortalPlus.DeliverEvent:output_type -> api.base.workflow.DeliverEventReply
+	10, // 11: api.base.workflow.BaseWorkflowPortalPlus.StartInstance:output_type -> api.base.workflow.InstanceDetailReply
+	11, // 12: api.base.workflow.BaseWorkflowPortalPlus.ResolveDefinition:output_type -> api.base.workflow.PublishedDefinitionReply
+	10, // 13: api.base.workflow.BaseWorkflowPortalPlus.DetailInstance:output_type -> api.base.workflow.InstanceDetailReply
+	12, // 14: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByIDs:output_type -> api.base.workflow.InstanceRowsReply
+	12, // 15: api.base.workflow.BaseWorkflowPortalPlus.QueryInstanceByBizCall:output_type -> api.base.workflow.InstanceRowsReply
+	13, // 16: api.base.workflow.BaseWorkflowPortalPlus.QueryInstancesByInputDocIDs:output_type -> api.base.workflow.InstanceInputDocIDRowsReply
+	10, // 17: api.base.workflow.BaseWorkflowPortalPlus.CancelInstance:output_type -> api.base.workflow.InstanceDetailReply
+	9,  // [9:18] is the sub-list for method output_type
+	0,  // [0:9] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_base_workflow_v1_plus_portal_service_proto_init() }

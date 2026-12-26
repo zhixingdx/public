@@ -16,6 +16,8 @@ service BaseAuditPortalPlus {
   rpc ConfirmArchiveRestore(ConfirmArchiveRestoreRequest) returns (AppendRecordsReply);
   // 仅内部RPC按租户读取并留存访问证据。
   rpc GetPayload(GetPayloadRequest) returns (PayloadReply);
+  // 只向获权证书提供账号永久归档确认状态，无 HTTP 入口。
+  rpc ResolveAccountState(ResolveAccountStateRequest) returns (ResolveAccountStateReply);
   // 只允许租户HTTP索引查询。
   rpc QueryRecords(PortalQueryRecordsRequest) returns (QueryRecordsReply) {
     option (google.api.http) = {
@@ -23,7 +25,7 @@ service BaseAuditPortalPlus {
       body : "*"
     };
   }
-  // [免权限] 只允许租户HTTP授权回读。
+  // 校验租户员工操作权限并记录访问结果后回读审计正文。
   rpc ReadPayload(PortalReadPayloadRequest) returns (PayloadReply) {
     option (google.api.http) = {
       post : "/api/base/audit/portal/plus/record/readPayload"

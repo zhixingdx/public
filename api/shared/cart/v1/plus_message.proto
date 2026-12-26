@@ -1,0 +1,207 @@
+syntax = "proto3";
+
+package api.shared.cart;
+
+option go_package = "github.com/zhixingdx/public/api/shared/cart/v1;cart";
+option java_multiple_files = true;
+option java_package = "api.shared.cart";
+
+import "buf/validate/validate.proto";
+
+message GetStaffCartRequest {
+  string sellerTenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+
+message GetMemberCartRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+
+message ChangeStaffCartRequest {
+  string sellerTenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  CartEdit edit = 3 [(buf.validate.field).required = true];
+}
+
+message ChangeMemberCartRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  CartEdit edit = 2 [(buf.validate.field).required = true];
+}
+
+// 每次命令仅提交当前动作所需字段。加购传增量，改量和改选传目标数量，移除和清空不能传数量。
+message CartEdit {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string editToken = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+  string action = 3 [(buf.validate.field).string = {in: ["add", "setQuantity", "reselect", "acceptVersion", "remove", "clear", "removeUnavailable"]}];
+  string cartID = 4 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 5 [(buf.validate.field).int64.gte = 0];
+  string selectionLineID = 6 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedLineRevision = 7 [(buf.validate.field).int64.gte = 0];
+  int32 quantity = 8 [(buf.validate.field).int32 = {gte: 0, lte: 999}];
+  string listingID = 9 [(buf.validate.field).string.max_bytes = 15];
+  string skuID = 10 [(buf.validate.field).string.max_bytes = 15];
+  string productVersionID = 11 [(buf.validate.field).string.max_bytes = 15];
+  string deliveryMethod = 12 [(buf.validate.field).string = {in: ["", "manual_service", "pickup"]}];
+  string selectionRevision = 13 [(buf.validate.field).string.max_bytes = 64];
+  // 仅用于批量移除已列出且经目录再次核实的失效行。
+  repeated SelectionKey unavailable = 14 [(buf.validate.field).repeated.max_items = 50];
+}
+
+message SelectionKey {
+  string selectionLineID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 revision = 2 [(buf.validate.field).int64.gt = 0];
+}
+
+// 变更只返回不可用来还原商品的回执。展示始终重读本店。
+message CartReceipt {
+  string commandID = 1;
+  string cartID = 2;
+  int64 revision = 3;
+  string selectionLineID = 4;
+  string removedLineID = 5;
+  bool merged = 6;
+}
+
+message MyCart {
+  string cartID = 1;
+  int64 revision = 2;
+  bool canChange = 3;
+  string editToken = 4;
+  int64 editUntil = 5;
+  int64 checkedAt = 6;
+  repeated CartGroup groups = 7;
+  repeated CartEntry unavailable = 8;
+  int32 visibleQuantity = 9;
+  bool pendingCheck = 10;
+  // 单独显示，不计入可编辑数量或小计。不可见时不返回内容和数量。
+  repeated SubmittingSelection submitting = 11;
+}
+
+message CartGroup {
+  string deliveryMethod = 1;
+  repeated CartEntry lines = 2;
+  // 仅含当前可选行，金额以分计。无可选行时不返回金额。
+  optional int64 subtotal = 3;
+  string currency = 4;
+}
+
+// unavailable 或 pendingCheck 时仅提供本人的不透明行号、行修订和统一状态。
+message CartEntry {
+  string selectionLineID = 1;
+  int64 revision = 2;
+  string state = 3;
+  int32 quantity = 4;
+  CartOffer current = 5;
+  optional int64 referenceUnitAmount = 6;
+  optional int64 difference = 7;
+  string selectionRevision = 8;
+  string mergeTargetLineID = 9;
+  int32 mergedQuantity = 10;
+}
+
+message CartOffer {
+  string listingID = 1;
+  string skuID = 2;
+  string productVersionID = 3;
+  string title = 4;
+  string skuCode = 5;
+  repeated CartSpec specs = 6;
+  string salesUnit = 7;
+  string deliveryMode = 8;
+  string serviceTerms = 9;
+  string acceptanceTerms = 10;
+  string afterSaleTerms = 11;
+  int32 afterSaleDays = 12;
+  string confirmationNotice = 13;
+  string imageURL = 14;
+  int64 unitAmount = 15;
+  string currency = 16;
+  int64 saleUntil = 17;
+  int32 minQuantity = 18;
+  int32 maxQuantity = 19;
+  string sellerName = 20;
+}
+
+message CartSpec {
+  string name = 1;
+  string value = 2;
+}
+
+message SubmittingSelection {
+  string selectionLineID = 1;
+  string title = 2;
+  int32 quantity = 3;
+  string salesUnit = 4;
+}
+
+// 仅限交易工作负载，以本次核验的账号、身份和店铺发起。各次调用保持选中行顺序。
+message CartSelection {
+  string project = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string tenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string realm = 3 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
+  string buyerType = 4 [(buf.validate.field).string = {in: ["member", "staff"]}];
+  string buyerID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string identityCode = 6 [(buf.validate.field).string.max_bytes = 64];
+  string sellerTenantID = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string shopID = 8 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string cartID = 9 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string deliveryMethod = 10 [(buf.validate.field).string = {in: ["manual_service", "pickup"]}];
+  repeated SelectionKey lines = 11 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+// 仅用于回源。正式销售条件和新价格由交易另向目录查询。
+message ResolvedSelection {
+  string selectionDigest = 1;
+  repeated ResolvedCartLine lines = 2;
+}
+
+message ResolvedCartLine {
+  SelectionKey line = 1;
+  string listingID = 2;
+  string skuID = 3;
+  string productVersionID = 4;
+  int32 quantity = 5;
+  string salesUnit = 6;
+  string deliveryMode = 7;
+  string measureRef = 8;
+  optional int64 referenceUnitAmount = 9;
+  string currency = 10;
+}
+
+// 从交易登记来源到终决查证，始终提交原绑定。来源、商单与报价分别唯一。
+message SelectionOrigin {
+  CartSelection selection = 1 [(buf.validate.field).required = true];
+  string sourceID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string orderID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string quoteID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string selectionDigest = 5 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+}
+
+message HoldSelectionRequest {
+  SelectionOrigin origin = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+}
+
+message DecideSelectionRequest {
+  SelectionOrigin origin = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string decisionID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  // 消费须已转待付或核实免付。释放须已明确失败并封闭本轮。
+  string outcome = 4 [(buf.validate.field).string = {in: ["payable", "waived", "failed"]}];
+}
+
+// 仅确认提交状态与原行去向，不回显车内商品。unknown 不能作为释放成功依据。
+message SelectionHoldResult {
+  string sourceID = 1;
+  string state = 2;
+  int64 cartRevision = 3;
+  string decisionID = 4;
+  string outcome = 5;
+  repeated SelectionDisposition results = 6;
+}
+
+message SelectionDisposition {
+  string selectionLineID = 1;
+  // consumed、restored、deleted 或 notHeld。
+  string disposition = 2;
+}
