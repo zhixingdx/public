@@ -1495,6 +1495,70 @@ message ImageCategoryPortalListReply {
   int32 totalPages = 5;
 }
 
+message OneObjectReferencePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiObjectReferencePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ObjectReferencePortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ObjectReferencePortalMultiReply {
+  repeated ObjectReferencePortalDetailReply data = 1;
+}
+
+message ObjectReferencePortalListReply {
+  repeated ObjectReferencePortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message OneObjectVersionPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiObjectVersionPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ObjectVersionPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ObjectVersionPortalMultiReply {
+  repeated ObjectVersionPortalDetailReply data = 1;
+}
+
+message ObjectVersionPortalListReply {
+  repeated ObjectVersionPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
 message OneQuotaRulePortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];

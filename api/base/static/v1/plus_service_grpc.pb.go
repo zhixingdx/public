@@ -362,3 +362,151 @@ var BaseStaticManagePlus_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "base/static/v1/plus_service.proto",
 }
+
+const (
+	BaseStaticReferences_BindObjectReferences_FullMethodName   = "/api.base.static.BaseStaticReferences/BindObjectReferences"
+	BaseStaticReferences_UnbindObjectReferences_FullMethodName = "/api.base.static.BaseStaticReferences/UnbindObjectReferences"
+)
+
+// BaseStaticReferencesClient is the client API for BaseStaticReferences service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// 仅供内网资源和课程服务，租户与调用方来自受信上下文。
+type BaseStaticReferencesClient interface {
+	// shared-resource 登记本人文件，shared-elearning 登记已审批的课次，重复登记校验原版本。
+	BindObjectReferences(ctx context.Context, in *ObjectReferencesRequest, opts ...grpc.CallOption) (*ObjectReferencesReply, error)
+	// 仅持有方最终清理业务记录时释放，不物理删除，不用于归档和下架。
+	UnbindObjectReferences(ctx context.Context, in *ObjectReferencesRequest, opts ...grpc.CallOption) (*ObjectReferencesReply, error)
+}
+
+type baseStaticReferencesClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewBaseStaticReferencesClient(cc grpc.ClientConnInterface) BaseStaticReferencesClient {
+	return &baseStaticReferencesClient{cc}
+}
+
+func (c *baseStaticReferencesClient) BindObjectReferences(ctx context.Context, in *ObjectReferencesRequest, opts ...grpc.CallOption) (*ObjectReferencesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectReferencesReply)
+	err := c.cc.Invoke(ctx, BaseStaticReferences_BindObjectReferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticReferencesClient) UnbindObjectReferences(ctx context.Context, in *ObjectReferencesRequest, opts ...grpc.CallOption) (*ObjectReferencesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectReferencesReply)
+	err := c.cc.Invoke(ctx, BaseStaticReferences_UnbindObjectReferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// BaseStaticReferencesServer is the server API for BaseStaticReferences service.
+// All implementations must embed UnimplementedBaseStaticReferencesServer
+// for forward compatibility.
+//
+// 仅供内网资源和课程服务，租户与调用方来自受信上下文。
+type BaseStaticReferencesServer interface {
+	// shared-resource 登记本人文件，shared-elearning 登记已审批的课次，重复登记校验原版本。
+	BindObjectReferences(context.Context, *ObjectReferencesRequest) (*ObjectReferencesReply, error)
+	// 仅持有方最终清理业务记录时释放，不物理删除，不用于归档和下架。
+	UnbindObjectReferences(context.Context, *ObjectReferencesRequest) (*ObjectReferencesReply, error)
+	mustEmbedUnimplementedBaseStaticReferencesServer()
+}
+
+// UnimplementedBaseStaticReferencesServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedBaseStaticReferencesServer struct{}
+
+func (UnimplementedBaseStaticReferencesServer) BindObjectReferences(context.Context, *ObjectReferencesRequest) (*ObjectReferencesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindObjectReferences not implemented")
+}
+func (UnimplementedBaseStaticReferencesServer) UnbindObjectReferences(context.Context, *ObjectReferencesRequest) (*ObjectReferencesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbindObjectReferences not implemented")
+}
+func (UnimplementedBaseStaticReferencesServer) mustEmbedUnimplementedBaseStaticReferencesServer() {}
+func (UnimplementedBaseStaticReferencesServer) testEmbeddedByValue()                              {}
+
+// UnsafeBaseStaticReferencesServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to BaseStaticReferencesServer will
+// result in compilation errors.
+type UnsafeBaseStaticReferencesServer interface {
+	mustEmbedUnimplementedBaseStaticReferencesServer()
+}
+
+func RegisterBaseStaticReferencesServer(s grpc.ServiceRegistrar, srv BaseStaticReferencesServer) {
+	// If the following call panics, it indicates UnimplementedBaseStaticReferencesServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&BaseStaticReferences_ServiceDesc, srv)
+}
+
+func _BaseStaticReferences_BindObjectReferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ObjectReferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticReferencesServer).BindObjectReferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticReferences_BindObjectReferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticReferencesServer).BindObjectReferences(ctx, req.(*ObjectReferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticReferences_UnbindObjectReferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ObjectReferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticReferencesServer).UnbindObjectReferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticReferences_UnbindObjectReferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticReferencesServer).UnbindObjectReferences(ctx, req.(*ObjectReferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// BaseStaticReferences_ServiceDesc is the grpc.ServiceDesc for BaseStaticReferences service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var BaseStaticReferences_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "api.base.static.BaseStaticReferences",
+	HandlerType: (*BaseStaticReferencesServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "BindObjectReferences",
+			Handler:    _BaseStaticReferences_BindObjectReferences_Handler,
+		},
+		{
+			MethodName: "UnbindObjectReferences",
+			Handler:    _BaseStaticReferences_UnbindObjectReferences_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "base/static/v1/plus_service.proto",
+}

@@ -10,9 +10,9 @@ import "google/api/annotations.proto";
 import "shared/elearning/v1/plus_message.proto";
 
 service SharedElearningManagePlus {
-  // 课程服务向绑定行业服务核验课次媒体独立许可，本服务不注册、不开放 HTTP
+  // 内网核验课次媒体许可。课程服务向行业方核验来源，base-static 向课程服务核对当前上架课次的对象引用。
   rpc CheckLicense(MediaAccessRequest) returns (MediaAccessReply);
-  // 课程服务向绑定行业服务申请短期媒体播放签名，本服务不注册、不开放 HTTP
+  // 内网申请短期播放签名。课程服务向行业方申请，行业方可将已绑定的课次许可交给 base-static 签发。
   rpc SignPlayback(MediaAccessRequest) returns (MediaAccessReply);
   // 课程服务向绑定行业服务异步投递已发布课程版本回调，本服务不注册、不开放 HTTP
   rpc CoursePublished(CourseView) returns (CourseResult);

@@ -2168,6 +2168,88 @@ message AllImageCategoryRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message ObjectReferenceDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message ObjectReferenceMultiReply {
+  repeated ObjectReferenceDetailReply data = 1;
+}
+
+message ObjectReferenceListReply {
+  // 数据
+  repeated ObjectReferenceDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneObjectReferenceRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiObjectReferenceRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message ObjectVersionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message ObjectVersionMultiReply {
+  repeated ObjectVersionDetailReply data = 1;
+}
+
+message ObjectVersionListReply {
+  // 数据
+  repeated ObjectVersionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneObjectVersionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiObjectVersionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
 message QuotaRuleDetailReply {
   // ID
   string id = 1;

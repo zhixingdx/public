@@ -315,3 +315,20 @@ message ScopedUploadCredentialRequest {
   // 仅从已有资源新建草稿时填 addDraft；新建记录和编辑由资源 ID 是否存在区分。
   string action = 7 [(buf.validate.field).string = {in: ["", "addDraft"]}];
 }
+
+// 文件、课程课次分别使用不可变文件 ID 或课程/版本/课次三元组。仅允许无签名的正式对象地址。
+message ObjectReferenceInput {
+  string objectURL = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 2048}];
+  string fileID = 2 [(buf.validate.field).string.max_bytes = 128];
+  string courseID = 3 [(buf.validate.field).string.max_bytes = 128];
+  string versionID = 4 [(buf.validate.field).string.max_bytes = 128];
+  string lessonID = 5 [(buf.validate.field).string.max_bytes = 128];
+  string creatorID = 6 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 128}];
+  int64 size = 7 [(buf.validate.field).int64.gte = 0];
+}
+message ObjectReferencesRequest {
+  repeated ObjectReferenceInput data = 1 [(buf.validate.field).repeated = {min_items: 1 max_items: 200}];
+}
+message ObjectReferencesReply {
+  repeated string fingerprints = 1;
+}

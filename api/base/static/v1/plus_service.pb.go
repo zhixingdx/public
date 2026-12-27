@@ -33,7 +33,10 @@ const file_base_static_v1_plus_service_proto_rawDesc = "" +
 	"\x17ConfirmTemporaryUploads\x125.api.base.static.ManageConfirmTemporaryUploadsRequest\x1a-.api.base.static.ConfirmTemporaryUploadsReply\"\x00\x12x\n" +
 	"\x14GetPrivateFileAccess\x122.api.base.static.ManageGetPrivateFileAccessRequest\x1a*.api.base.static.GetPrivateFileAccessReply\"\x00\x12i\n" +
 	"\x0fGetFileMetadata\x12-.api.base.static.ManageGetFileMetadataRequest\x1a%.api.base.static.GetFileMetadataReply\"\x00\x12c\n" +
-	"\rDeleteObjects\x12+.api.base.static.ManageDeleteObjectsRequest\x1a#.api.base.static.DeleteObjectsReply\"\x00BJ\n" +
+	"\rDeleteObjects\x12+.api.base.static.ManageDeleteObjectsRequest\x1a#.api.base.static.DeleteObjectsReply\"\x002\xf0\x01\n" +
+	"\x14BaseStaticReferences\x12j\n" +
+	"\x14BindObjectReferences\x12(.api.base.static.ObjectReferencesRequest\x1a&.api.base.static.ObjectReferencesReply\"\x00\x12l\n" +
+	"\x16UnbindObjectReferences\x12(.api.base.static.ObjectReferencesRequest\x1a&.api.base.static.ObjectReferencesReply\"\x00BJ\n" +
 	"\x0fapi.base.staticP\x01Z5github.com/zhixingdx/public/api/base/static/v1;staticb\x06proto3"
 
 var file_base_static_v1_plus_service_proto_goTypes = []any{
@@ -43,13 +46,15 @@ var file_base_static_v1_plus_service_proto_goTypes = []any{
 	(*ManageGetPrivateFileAccessRequest)(nil),    // 3: api.base.static.ManageGetPrivateFileAccessRequest
 	(*ManageGetFileMetadataRequest)(nil),         // 4: api.base.static.ManageGetFileMetadataRequest
 	(*ManageDeleteObjectsRequest)(nil),           // 5: api.base.static.ManageDeleteObjectsRequest
-	(*UploadTaskDetailReply)(nil),                // 6: api.base.static.UploadTaskDetailReply
-	(*v1.Bool)(nil),                              // 7: api.apicommon.Bool
-	(*GetUploadCredentialReply)(nil),             // 8: api.base.static.GetUploadCredentialReply
-	(*ConfirmTemporaryUploadsReply)(nil),         // 9: api.base.static.ConfirmTemporaryUploadsReply
-	(*GetPrivateFileAccessReply)(nil),            // 10: api.base.static.GetPrivateFileAccessReply
-	(*GetFileMetadataReply)(nil),                 // 11: api.base.static.GetFileMetadataReply
-	(*DeleteObjectsReply)(nil),                   // 12: api.base.static.DeleteObjectsReply
+	(*ObjectReferencesRequest)(nil),              // 6: api.base.static.ObjectReferencesRequest
+	(*UploadTaskDetailReply)(nil),                // 7: api.base.static.UploadTaskDetailReply
+	(*v1.Bool)(nil),                              // 8: api.apicommon.Bool
+	(*GetUploadCredentialReply)(nil),             // 9: api.base.static.GetUploadCredentialReply
+	(*ConfirmTemporaryUploadsReply)(nil),         // 10: api.base.static.ConfirmTemporaryUploadsReply
+	(*GetPrivateFileAccessReply)(nil),            // 11: api.base.static.GetPrivateFileAccessReply
+	(*GetFileMetadataReply)(nil),                 // 12: api.base.static.GetFileMetadataReply
+	(*DeleteObjectsReply)(nil),                   // 13: api.base.static.DeleteObjectsReply
+	(*ObjectReferencesReply)(nil),                // 14: api.base.static.ObjectReferencesReply
 }
 var file_base_static_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.static.BaseStaticManagePlus.GetUploadTaskCrossTenant:input_type -> api.base.static.OneUploadTaskPortalRequest
@@ -59,15 +64,19 @@ var file_base_static_v1_plus_service_proto_depIdxs = []int32{
 	3,  // 4: api.base.static.BaseStaticManagePlus.GetPrivateFileAccess:input_type -> api.base.static.ManageGetPrivateFileAccessRequest
 	4,  // 5: api.base.static.BaseStaticManagePlus.GetFileMetadata:input_type -> api.base.static.ManageGetFileMetadataRequest
 	5,  // 6: api.base.static.BaseStaticManagePlus.DeleteObjects:input_type -> api.base.static.ManageDeleteObjectsRequest
-	6,  // 7: api.base.static.BaseStaticManagePlus.GetUploadTaskCrossTenant:output_type -> api.base.static.UploadTaskDetailReply
-	7,  // 8: api.base.static.BaseStaticManagePlus.CancelUploadTaskCrossTenant:output_type -> api.apicommon.Bool
-	8,  // 9: api.base.static.BaseStaticManagePlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
-	9,  // 10: api.base.static.BaseStaticManagePlus.ConfirmTemporaryUploads:output_type -> api.base.static.ConfirmTemporaryUploadsReply
-	10, // 11: api.base.static.BaseStaticManagePlus.GetPrivateFileAccess:output_type -> api.base.static.GetPrivateFileAccessReply
-	11, // 12: api.base.static.BaseStaticManagePlus.GetFileMetadata:output_type -> api.base.static.GetFileMetadataReply
-	12, // 13: api.base.static.BaseStaticManagePlus.DeleteObjects:output_type -> api.base.static.DeleteObjectsReply
-	7,  // [7:14] is the sub-list for method output_type
-	0,  // [0:7] is the sub-list for method input_type
+	6,  // 7: api.base.static.BaseStaticReferences.BindObjectReferences:input_type -> api.base.static.ObjectReferencesRequest
+	6,  // 8: api.base.static.BaseStaticReferences.UnbindObjectReferences:input_type -> api.base.static.ObjectReferencesRequest
+	7,  // 9: api.base.static.BaseStaticManagePlus.GetUploadTaskCrossTenant:output_type -> api.base.static.UploadTaskDetailReply
+	8,  // 10: api.base.static.BaseStaticManagePlus.CancelUploadTaskCrossTenant:output_type -> api.apicommon.Bool
+	9,  // 11: api.base.static.BaseStaticManagePlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	10, // 12: api.base.static.BaseStaticManagePlus.ConfirmTemporaryUploads:output_type -> api.base.static.ConfirmTemporaryUploadsReply
+	11, // 13: api.base.static.BaseStaticManagePlus.GetPrivateFileAccess:output_type -> api.base.static.GetPrivateFileAccessReply
+	12, // 14: api.base.static.BaseStaticManagePlus.GetFileMetadata:output_type -> api.base.static.GetFileMetadataReply
+	13, // 15: api.base.static.BaseStaticManagePlus.DeleteObjects:output_type -> api.base.static.DeleteObjectsReply
+	14, // 16: api.base.static.BaseStaticReferences.BindObjectReferences:output_type -> api.base.static.ObjectReferencesReply
+	14, // 17: api.base.static.BaseStaticReferences.UnbindObjectReferences:output_type -> api.base.static.ObjectReferencesReply
+	9,  // [9:18] is the sub-list for method output_type
+	0,  // [0:9] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -89,7 +98,7 @@ func file_base_static_v1_plus_service_proto_init() {
 			NumEnums:      0,
 			NumMessages:   0,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_base_static_v1_plus_service_proto_goTypes,
 		DependencyIndexes: file_base_static_v1_plus_service_proto_depIdxs,

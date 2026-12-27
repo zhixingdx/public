@@ -1798,6 +1798,187 @@ func (x *ScopedUploadCredentialRequest) GetAction() string {
 	return ""
 }
 
+// 文件、课程课次分别使用不可变文件 ID 或课程/版本/课次三元组。仅允许无签名的正式对象地址。
+type ObjectReferenceInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ObjectURL     string                 `protobuf:"bytes,1,opt,name=objectURL,proto3" json:"objectURL,omitempty"`
+	FileID        string                 `protobuf:"bytes,2,opt,name=fileID,proto3" json:"fileID,omitempty"`
+	CourseID      string                 `protobuf:"bytes,3,opt,name=courseID,proto3" json:"courseID,omitempty"`
+	VersionID     string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	LessonID      string                 `protobuf:"bytes,5,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
+	CreatorID     string                 `protobuf:"bytes,6,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
+	Size          int64                  `protobuf:"varint,7,opt,name=size,proto3" json:"size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ObjectReferenceInput) Reset() {
+	*x = ObjectReferenceInput{}
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ObjectReferenceInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ObjectReferenceInput) ProtoMessage() {}
+
+func (x *ObjectReferenceInput) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ObjectReferenceInput.ProtoReflect.Descriptor instead.
+func (*ObjectReferenceInput) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ObjectReferenceInput) GetObjectURL() string {
+	if x != nil {
+		return x.ObjectURL
+	}
+	return ""
+}
+
+func (x *ObjectReferenceInput) GetFileID() string {
+	if x != nil {
+		return x.FileID
+	}
+	return ""
+}
+
+func (x *ObjectReferenceInput) GetCourseID() string {
+	if x != nil {
+		return x.CourseID
+	}
+	return ""
+}
+
+func (x *ObjectReferenceInput) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *ObjectReferenceInput) GetLessonID() string {
+	if x != nil {
+		return x.LessonID
+	}
+	return ""
+}
+
+func (x *ObjectReferenceInput) GetCreatorID() string {
+	if x != nil {
+		return x.CreatorID
+	}
+	return ""
+}
+
+func (x *ObjectReferenceInput) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+type ObjectReferencesRequest struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Data          []*ObjectReferenceInput `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ObjectReferencesRequest) Reset() {
+	*x = ObjectReferencesRequest{}
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ObjectReferencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ObjectReferencesRequest) ProtoMessage() {}
+
+func (x *ObjectReferencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ObjectReferencesRequest.ProtoReflect.Descriptor instead.
+func (*ObjectReferencesRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ObjectReferencesRequest) GetData() []*ObjectReferenceInput {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ObjectReferencesReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Fingerprints  []string               `protobuf:"bytes,1,rep,name=fingerprints,proto3" json:"fingerprints,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ObjectReferencesReply) Reset() {
+	*x = ObjectReferencesReply{}
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ObjectReferencesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ObjectReferencesReply) ProtoMessage() {}
+
+func (x *ObjectReferencesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ObjectReferencesReply.ProtoReflect.Descriptor instead.
+func (*ObjectReferencesReply) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ObjectReferencesReply) GetFingerprints() []string {
+	if x != nil {
+		return x.Fingerprints
+	}
+	return nil
+}
+
 var File_base_static_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_plus_message_proto_rawDesc = "" +
@@ -1988,7 +2169,21 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"resourceID\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\n" +
 	"resourceID\x12\x1b\n" +
 	"\x04kind\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18@R\x04kind\x12)\n" +
-	"\x06action\x18\a \x01(\tB\x11\xbaH\x0er\fR\x00R\baddDraftR\x06actionBJ\n" +
+	"\x06action\x18\a \x01(\tB\x11\xbaH\x0er\fR\x00R\baddDraftR\x06action\"\x9d\x02\n" +
+	"\x14ObjectReferenceInput\x12(\n" +
+	"\tobjectURL\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x10R\tobjectURL\x12 \n" +
+	"\x06fileID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x06fileID\x12$\n" +
+	"\bcourseID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\bcourseID\x12&\n" +
+	"\tversionID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\tversionID\x12$\n" +
+	"\blessonID\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\blessonID\x12(\n" +
+	"\tcreatorID\x18\x06 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\tcreatorID\x12\x1b\n" +
+	"\x04size\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x04size\"a\n" +
+	"\x17ObjectReferencesRequest\x12F\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.static.ObjectReferenceInputB\v\xbaH\b\x92\x01\x05\b\x01\x10\xc8\x01R\x04data\";\n" +
+	"\x15ObjectReferencesReply\x12\"\n" +
+	"\ffingerprints\x18\x01 \x03(\tR\ffingerprintsBJ\n" +
 	"\x0fapi.base.staticP\x01Z5github.com/zhixingdx/public/api/base/static/v1;staticb\x06proto3"
 
 var (
@@ -2003,7 +2198,7 @@ func file_base_static_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_static_v1_plus_message_proto_rawDescData
 }
 
-var file_base_static_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_base_static_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_base_static_v1_plus_message_proto_goTypes = []any{
 	(*CDNAuthConfig)(nil),                        // 0: api.base.static.CDNAuthConfig
 	(*BucketConfig)(nil),                         // 1: api.base.static.BucketConfig
@@ -2029,35 +2224,39 @@ var file_base_static_v1_plus_message_proto_goTypes = []any{
 	(*ManageGetFileMetadataRequest)(nil),         // 21: api.base.static.ManageGetFileMetadataRequest
 	(*ManageDeleteObjectsRequest)(nil),           // 22: api.base.static.ManageDeleteObjectsRequest
 	(*ScopedUploadCredentialRequest)(nil),        // 23: api.base.static.ScopedUploadCredentialRequest
-	nil,                                          // 24: api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
-	nil,                                          // 25: api.base.static.GetFileMetadataReply.MetadataEntry
-	nil,                                          // 26: api.base.static.GetPrivateFileAccessReply.UrlsEntry
-	nil,                                          // 27: api.base.static.GetPrivateFileAccessReply.ErrorsEntry
-	nil,                                          // 28: api.base.static.GetPublicFileAccessReply.UrlsEntry
-	nil,                                          // 29: api.base.static.GetPublicFileAccessReply.ErrorsEntry
-	(*v1.StartWorkflowExecutionRequest)(nil),     // 30: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*ObjectReferenceInput)(nil),                 // 24: api.base.static.ObjectReferenceInput
+	(*ObjectReferencesRequest)(nil),              // 25: api.base.static.ObjectReferencesRequest
+	(*ObjectReferencesReply)(nil),                // 26: api.base.static.ObjectReferencesReply
+	nil,                                          // 27: api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
+	nil,                                          // 28: api.base.static.GetFileMetadataReply.MetadataEntry
+	nil,                                          // 29: api.base.static.GetPrivateFileAccessReply.UrlsEntry
+	nil,                                          // 30: api.base.static.GetPrivateFileAccessReply.ErrorsEntry
+	nil,                                          // 31: api.base.static.GetPublicFileAccessReply.UrlsEntry
+	nil,                                          // 32: api.base.static.GetPublicFileAccessReply.ErrorsEntry
+	(*v1.StartWorkflowExecutionRequest)(nil),     // 33: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_static_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.static.BucketConfig.cdnAuth:type_name -> api.base.static.CDNAuthConfig
 	2,  // 1: api.base.static.GetUploadCredentialRequest.scope:type_name -> api.base.static.UploadScope
 	2,  // 2: api.base.static.ConfirmTemporaryUploadsRequest.scope:type_name -> api.base.static.UploadScope
-	24, // 3: api.base.static.ConfirmTemporaryUploadsReply.urls:type_name -> api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
-	25, // 4: api.base.static.GetFileMetadataReply.metadata:type_name -> api.base.static.GetFileMetadataReply.MetadataEntry
-	26, // 5: api.base.static.GetPrivateFileAccessReply.urls:type_name -> api.base.static.GetPrivateFileAccessReply.UrlsEntry
-	27, // 6: api.base.static.GetPrivateFileAccessReply.errors:type_name -> api.base.static.GetPrivateFileAccessReply.ErrorsEntry
-	28, // 7: api.base.static.GetPublicFileAccessReply.urls:type_name -> api.base.static.GetPublicFileAccessReply.UrlsEntry
-	29, // 8: api.base.static.GetPublicFileAccessReply.errors:type_name -> api.base.static.GetPublicFileAccessReply.ErrorsEntry
-	30, // 9: api.base.static.UploadFromURLRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	27, // 3: api.base.static.ConfirmTemporaryUploadsReply.urls:type_name -> api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
+	28, // 4: api.base.static.GetFileMetadataReply.metadata:type_name -> api.base.static.GetFileMetadataReply.MetadataEntry
+	29, // 5: api.base.static.GetPrivateFileAccessReply.urls:type_name -> api.base.static.GetPrivateFileAccessReply.UrlsEntry
+	30, // 6: api.base.static.GetPrivateFileAccessReply.errors:type_name -> api.base.static.GetPrivateFileAccessReply.ErrorsEntry
+	31, // 7: api.base.static.GetPublicFileAccessReply.urls:type_name -> api.base.static.GetPublicFileAccessReply.UrlsEntry
+	32, // 8: api.base.static.GetPublicFileAccessReply.errors:type_name -> api.base.static.GetPublicFileAccessReply.ErrorsEntry
+	33, // 9: api.base.static.UploadFromURLRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 	3,  // 10: api.base.static.ManageGetUploadCredentialRequest.request:type_name -> api.base.static.GetUploadCredentialRequest
 	6,  // 11: api.base.static.ManageConfirmTemporaryUploadsRequest.request:type_name -> api.base.static.ConfirmTemporaryUploadsRequest
 	12, // 12: api.base.static.ManageGetPrivateFileAccessRequest.request:type_name -> api.base.static.GetPrivateFileAccessRequest
 	10, // 13: api.base.static.ManageGetFileMetadataRequest.request:type_name -> api.base.static.GetFileMetadataRequest
 	8,  // 14: api.base.static.ManageDeleteObjectsRequest.request:type_name -> api.base.static.DeleteObjectsRequest
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	24, // 15: api.base.static.ObjectReferencesRequest.data:type_name -> api.base.static.ObjectReferenceInput
+	16, // [16:16] is the sub-list for method output_type
+	16, // [16:16] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_base_static_v1_plus_message_proto_init() }
@@ -2079,7 +2278,7 @@ func file_base_static_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_static_v1_plus_message_proto_rawDesc), len(file_base_static_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   30,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

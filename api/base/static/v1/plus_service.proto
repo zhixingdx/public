@@ -32,3 +32,11 @@ service BaseStaticManagePlus {
   rpc DeleteObjects(ManageDeleteObjectsRequest)
       returns (DeleteObjectsReply) {};
 }
+
+// 仅供内网资源和课程服务，租户与调用方来自受信上下文。
+service BaseStaticReferences {
+  // shared-resource 登记本人文件，shared-elearning 登记已审批的课次，重复登记校验原版本。
+  rpc BindObjectReferences(ObjectReferencesRequest) returns (ObjectReferencesReply) {};
+  // 仅持有方最终清理业务记录时释放，不物理删除，不用于归档和下架。
+  rpc UnbindObjectReferences(ObjectReferencesRequest) returns (ObjectReferencesReply) {};
+}

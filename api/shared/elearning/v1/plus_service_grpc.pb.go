@@ -61,9 +61,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedElearningManagePlusClient interface {
-	// 课程服务向绑定行业服务核验课次媒体独立许可，本服务不注册、不开放 HTTP
+	// 内网核验课次媒体许可。课程服务向行业方核验来源，base-static 向课程服务核对当前上架课次的对象引用。
 	CheckLicense(ctx context.Context, in *MediaAccessRequest, opts ...grpc.CallOption) (*MediaAccessReply, error)
-	// 课程服务向绑定行业服务申请短期媒体播放签名，本服务不注册、不开放 HTTP
+	// 内网申请短期播放签名。课程服务向行业方申请，行业方可将已绑定的课次许可交给 base-static 签发。
 	SignPlayback(ctx context.Context, in *MediaAccessRequest, opts ...grpc.CallOption) (*MediaAccessReply, error)
 	// 课程服务向绑定行业服务异步投递已发布课程版本回调，本服务不注册、不开放 HTTP
 	CoursePublished(ctx context.Context, in *CourseView, opts ...grpc.CallOption) (*CourseResult, error)
@@ -507,9 +507,9 @@ func (c *sharedElearningManagePlusClient) ExportLessonWatchWithComments(ctx cont
 // All implementations must embed UnimplementedSharedElearningManagePlusServer
 // for forward compatibility.
 type SharedElearningManagePlusServer interface {
-	// 课程服务向绑定行业服务核验课次媒体独立许可，本服务不注册、不开放 HTTP
+	// 内网核验课次媒体许可。课程服务向行业方核验来源，base-static 向课程服务核对当前上架课次的对象引用。
 	CheckLicense(context.Context, *MediaAccessRequest) (*MediaAccessReply, error)
-	// 课程服务向绑定行业服务申请短期媒体播放签名，本服务不注册、不开放 HTTP
+	// 内网申请短期播放签名。课程服务向行业方申请，行业方可将已绑定的课次许可交给 base-static 签发。
 	SignPlayback(context.Context, *MediaAccessRequest) (*MediaAccessReply, error)
 	// 课程服务向绑定行业服务异步投递已发布课程版本回调，本服务不注册、不开放 HTTP
 	CoursePublished(context.Context, *CourseView) (*CourseResult, error)
