@@ -2630,14 +2630,14 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\aprimary\x18\x05 \x01(\bR\aprimary\"W\n" +
 	"\vBindingPage\x122\n" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.studio.BindingViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"\xba\x01\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xca\x01\n" +
 	"\n" +
 	"ColumnView\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
 	"\bstudioID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12\x1e\n" +
 	"\x04name\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\x80\x01R\x04name\x120\n" +
-	"\x04tier\x18\x04 \x01(\tB\x1c\xbaH\x19r\x17R\x00R\x06normalR\vmanage_onlyR\x04tier\x12\x1a\n" +
+	"\xbaH\ar\x05\x10\x01(\x80\x01R\x04name\x12@\n" +
+	"\x04tier\x18\x04 \x01(\tB,\xbaH)r'R\x00R\x03allR\x06normalR\x03vipR\x04svipR\vmanage_onlyR\x04tier\x12\x1a\n" +
 	"\bposition\x18\x05 \x01(\x03R\bposition\"U\n" +
 	"\n" +
 	"ColumnPage\x121\n" +
@@ -2650,7 +2650,7 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"ColumnMove\x124\n" +
 	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.studio.ItemKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\x12\n" +
-	"\x04down\x18\x02 \x01(\bR\x04down\"\xdf\x04\n" +
+	"\x04down\x18\x02 \x01(\bR\x04down\"\xef\x04\n" +
 	"\fResourceView\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12%\n" +
 	"\bstudioID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
@@ -2660,8 +2660,8 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\vdescription\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\vdescription\x12\x1c\n" +
 	"\x04mime\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x04mime\x12#\n" +
 	"\bbyteSize\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bbyteSize\x12\x1a\n" +
-	"\bdownload\x18\b \x01(\bR\bdownload\x127\n" +
-	"\x04tier\x18\t \x01(\tB#\xbaH r\x1eR\ainheritR\x06normalR\vmanage_onlyR\x04tier\x12\x1a\n" +
+	"\bdownload\x18\b \x01(\bR\bdownload\x12G\n" +
+	"\x04tier\x18\t \x01(\tB3\xbaH0r.R\ainheritR\x03allR\x06normalR\x03vipR\x04svipR\vmanage_onlyR\x04tier\x12\x1a\n" +
 	"\bposition\x18\n" +
 	" \x01(\x03R\bposition\x12+\n" +
 	"\fprocessState\x18\v \x01(\tB\a\xbaH\x04r\x02(\x14R\fprocessState\x12\x18\n" +
@@ -2675,7 +2675,7 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"_favorites\"Y\n" +
 	"\fResourcePage\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.studio.ResourceViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"\xa0\x02\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xb0\x02\n" +
 	"\n" +
 	"UploadItem\x12(\n" +
 	"\tobjectKey\x18\x01 \x01(\tB\n" +
@@ -2685,8 +2685,8 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\x04mime\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\x80\x01R\x04mime\x12#\n" +
 	"\bbyteSize\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bbyteSize\x12\x1a\n" +
-	"\bdownload\x18\x05 \x01(\bR\bdownload\x129\n" +
-	"\x04tier\x18\x06 \x01(\tB%\xbaH\"r R\x00R\ainheritR\x06normalR\vmanage_onlyR\x04tier\x12*\n" +
+	"\bdownload\x18\x05 \x01(\bR\bdownload\x12I\n" +
+	"\x04tier\x18\x06 \x01(\tB5\xbaH2r0R\x00R\ainheritR\x03allR\x06normalR\x03vipR\x04svipR\vmanage_onlyR\x04tier\x12*\n" +
 	"\vdescription\x18\a \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\vdescription\"\x9c\x01\n" +
 	"\vUploadBatch\x12%\n" +
 	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
