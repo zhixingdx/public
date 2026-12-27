@@ -6,7 +6,7 @@ services:
         syncRBAC:
           policies:
             data:
-              - {id: app-console, name: app-console, level: app, service: base-iam, title: 租户管理, root_id: app-console, switch: true}
+              - {id: app-console, name: app-console, level: app, service: base-iam, title: 管理台, root_id: app-console, switch: true}
               - {name: base-tenant-info, level: menu, service: base-tenant, title: 单位信息, parent_id: app-console, root_id: app-console, path: /system/tenant, sort: 0, switch: true}
               - {name: base-iam-members, level: menu, service: base-iam, title: 成员管理, parent_id: app-console, root_id: app-console, path: /system/organization/members, sort: 10, switch: true}
               - {name: base-iam-roles, level: menu, service: base-iam, title: 角色管理, parent_id: app-console, root_id: app-console, path: /system/organization/roles, sort: 20, switch: true}
@@ -42,7 +42,7 @@ services:
               - {name: shared-catalog, level: menu, service: shared-catalog, title: 商品目录, parent_id: app-console, root_id: app-console, path: /admin/catalog, sort: 303, switch: true}
               - {name: shared-trade, level: menu, service: shared-trade, title: 销售订单, parent_id: app-console, root_id: app-console, path: /admin/trade, sort: 304, switch: true}
               - {name: trade-finance, level: menu, service: base-payment, title: 交易财务, parent_id: app-console, root_id: app-console, path: /admin/trade-finance, sort: 305, switch: true}
-              - {id: app-workspace, name: app-workspace, level: app, service: base-iam, title: 员工工作台, root_id: app-workspace, switch: true}
+              - {id: app-workspace, name: app-workspace, level: app, service: base-iam, title: 工作台, root_id: app-workspace, switch: true}
               - {name: workspace-knowledge, level: menu, service: base-knowledge, title: 知识检索, parent_id: app-workspace, root_id: app-workspace, path: /workspace/knowledge, sort: 80, switch: true}
               - {id: app-personal, name: app-personal, level: app, service: base-iam, title: 个人菜单, root_id: app-personal, switch: true}
               - {name: base-user-account, level: menu, service: base-user, title: 账号安全, parent_id: app-personal, root_id: app-personal, path: /workspace/account, sort: 10, switch: true}

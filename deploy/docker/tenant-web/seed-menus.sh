@@ -36,4 +36,4 @@ if [[ $result != 0 ]]; then
   "${compose[@]}" restart --no-deps base-iam
   wait_for_iam
 fi
-echo "租户菜单初始化完成，新增 $result 条策略、操作和关联记录"
+echo "租户菜单初始化完成，新增或更新 $result 条策略、操作和关联记录"

@@ -1,4 +1,4 @@
--- 本地租户 IAM 的增量目录。只补定义和操作关联，不向员工、角色或租户授权。
+-- 本地租户 IAM 的增量目录。补充定义和操作关联，更新旧版默认菜单名，不向员工、角色或租户授权。
 -- 由 seed-menus.sh 传入当前 Compose 的服务名。统计查询须另行发布模板、设置 extra.statTemplateCode 并启用。
 CREATE TEMPORARY TABLE menu_seed (
   name VARCHAR(64) PRIMARY KEY, title VARCHAR(64), service VARCHAR(64), app VARCHAR(32),
@@ -45,7 +45,6 @@ INSERT INTO menu_seed VALUES
   ('personal-tasks', '我的任务', 'shared-task', 'app-personal', '/workspace/tasks', 16, 1),
   ('shared-approval-inbox', '记录管理', 'shared-approval', 'app-console', '/system/approval', 270, 1),
   ('shared-approval-templates', '模板管理', 'shared-approval', 'app-console', '/system/approval/templates', 280, 1),
-  ('shared-operations-workspace', '活动与合作', 'shared-operations', 'app-workspace', '/workspace/operations', 75, 1),
   ('shared-operations-admin', '运营管理', 'shared-operations', 'app-console', '/system/operations', 300, 1),
   -- 销售与店铺财务共用本人范围查询。无页面，避免给这两类员工附带商品目录入口。
   ('shared-catalog-scope', '本人店铺和原单范围', 'shared-catalog', 'app-console', NULL, 302, 1),
@@ -86,7 +85,7 @@ INSERT INTO menu_seed VALUES
   ('shared-ai-speech', '语音与数字人', 'shared-ai', 'app-console', '/system/ai/speech', 430, 1),
   ('base-user-account', '账号安全', 'base-user', 'app-personal', '/workspace/account', 10, 1),
   ('personal-approval', '审批中心', 'shared-approval', 'app-personal', '/workspace/audit', 15, 1),
-  ('personal-console', '管理后台', 'base-iam', 'app-personal', '/admin', 20, 1),
+  ('personal-console', '管理台', 'base-iam', 'app-personal', '/admin', 20, 1),
   ('personal-switch-tenant', '切换单位', 'base-iam', 'app-personal', '_action:switch-tenant', 30, 1),
   ('personal-logout', '退出登录', 'base-iam', 'app-personal', '_action:logout', 40, 1);
 
@@ -1499,8 +1498,8 @@ START TRANSACTION;
 INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch`,create_time,update_time)
 SELECT a.name,a.name,a.title,'app','base-iam',a.name,'',a.sort,1,NOW(),NOW()
 FROM (
-  SELECT 'app-workspace' name,'员工工作台' title,10 sort
-  UNION ALL SELECT 'app-console','管理后台',20
+  SELECT 'app-workspace' name,'工作台' title,10 sort
+  UNION ALL SELECT 'app-console','管理台',20
   UNION ALL SELECT 'app-personal','个人中心',30
 ) a LEFT JOIN policies p ON p.name=a.name WHERE p.id IS NULL;
 SET @added = ROW_COUNT();
@@ -1509,6 +1508,14 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,path,sort,`s
 SELECT CONCAT('tm',LEFT(SHA2(s.name,256),13)),s.name,s.title,'menu',s.service,r.id,r.id,s.path,s.sort,s.enabled,NOW(),NOW()
 FROM menu_seed s JOIN policies r ON r.name=s.app LEFT JOIN policies p ON p.name=s.name
 WHERE p.id IS NULL;
+SET @added = @added + ROW_COUNT();
+
+-- 仅更新旧版默认名称，保留自定义标题和授权。
+UPDATE policies
+SET title=IF(name='app-workspace','工作台','管理台'), update_time=NOW()
+WHERE (name='app-workspace' AND level='app' AND title='员工工作台')
+   OR (name='app-console' AND level='app' AND title IN ('单位管理台','管理后台'))
+   OR (name='personal-console' AND level='menu' AND service='base-iam' AND path='/admin' AND title IN ('单位管理台','管理后台'));
 SET @added = @added + ROW_COUNT();
 
 INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch`,create_time,update_time)
