@@ -28,6 +28,43 @@ service MemberMemberService {
     };
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // 批量读取当前成员本人的偏好。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc BatchGetMyPreferences(MemberMemberServiceBatchGetMyPreferencesRequest) returns (MemberMemberServiceBatchGetMyPreferencesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/member/me/preferences:batchGet"
+      body: "*"
+    };
+  }
+  // 按已知修订整体保存本人的单个偏好对象。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc SaveMyPreference(MemberMemberServiceSaveMyPreferenceRequest) returns (MemberMemberServiceSaveMyPreferenceResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/member/me/preferences:save"
+      body: "*"
+    };
+  }
+  // 按已知修订恢复本人的单个偏好对象为默认状态。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc ResetMyPreference(MemberMemberServiceResetMyPreferenceRequest) returns (MemberMemberServiceResetMyPreferenceResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/member/me/preferences:reset"
+      body: "*"
+    };
+  }
   // 获取租户门户公开认证配置与已启用第三方认证源
   // [自定义] 免登录，无需 IAM 权限。按站点核验租户和渠道。
   rpc GetAuthConfig(MemberMemberServiceGetAuthConfigRequest) returns (MemberMemberServiceGetAuthConfigResponse) {

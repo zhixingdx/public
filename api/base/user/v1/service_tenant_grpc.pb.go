@@ -23,6 +23,9 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	UserTenantService_Health_FullMethodName                     = "/base.user.v1.UserTenantService/Health"
 	UserTenantService_GetAppCacheByDomain_FullMethodName        = "/base.user.v1.UserTenantService/GetAppCacheByDomain"
+	UserTenantService_BatchGetMyPreferences_FullMethodName      = "/base.user.v1.UserTenantService/BatchGetMyPreferences"
+	UserTenantService_SaveMyPreference_FullMethodName           = "/base.user.v1.UserTenantService/SaveMyPreference"
+	UserTenantService_ResetMyPreference_FullMethodName          = "/base.user.v1.UserTenantService/ResetMyPreference"
 	UserTenantService_CreateThirdAuthURL_FullMethodName         = "/base.user.v1.UserTenantService/CreateThirdAuthURL"
 	UserTenantService_GetAppDisplay_FullMethodName              = "/base.user.v1.UserTenantService/GetAppDisplay"
 	UserTenantService_GetTimestamp_FullMethodName               = "/base.user.v1.UserTenantService/GetTimestamp"
@@ -84,6 +87,15 @@ type UserTenantServiceClient interface {
 	// 通过访问域名读取应用缓存
 	// 须登录用户通行证，无需 IAM 权限或租户 ID。
 	GetAppCacheByDomain(ctx context.Context, in *UserTenantServiceGetAppCacheByDomainRequest, opts ...grpc.CallOption) (*UserTenantServiceGetAppCacheByDomainResponse, error)
+	// 批量读取当前通行证本人的偏好。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	BatchGetMyPreferences(ctx context.Context, in *UserTenantServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*UserTenantServiceBatchGetMyPreferencesResponse, error)
+	// 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	SaveMyPreference(ctx context.Context, in *UserTenantServiceSaveMyPreferenceRequest, opts ...grpc.CallOption) (*UserTenantServiceSaveMyPreferenceResponse, error)
+	// 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	ResetMyPreference(ctx context.Context, in *UserTenantServiceResetMyPreferenceRequest, opts ...grpc.CallOption) (*UserTenantServiceResetMyPreferenceResponse, error)
 	// 发起第三方登录，生成绑定设备和身份域的单次授权地址
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateThirdAuthURL(ctx context.Context, in *UserTenantServiceCreateThirdAuthURLRequest, opts ...grpc.CallOption) (*UserTenantServiceCreateThirdAuthURLResponse, error)
@@ -249,6 +261,36 @@ func (c *userTenantServiceClient) GetAppCacheByDomain(ctx context.Context, in *U
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserTenantServiceGetAppCacheByDomainResponse)
 	err := c.cc.Invoke(ctx, UserTenantService_GetAppCacheByDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userTenantServiceClient) BatchGetMyPreferences(ctx context.Context, in *UserTenantServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*UserTenantServiceBatchGetMyPreferencesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserTenantServiceBatchGetMyPreferencesResponse)
+	err := c.cc.Invoke(ctx, UserTenantService_BatchGetMyPreferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userTenantServiceClient) SaveMyPreference(ctx context.Context, in *UserTenantServiceSaveMyPreferenceRequest, opts ...grpc.CallOption) (*UserTenantServiceSaveMyPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserTenantServiceSaveMyPreferenceResponse)
+	err := c.cc.Invoke(ctx, UserTenantService_SaveMyPreference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userTenantServiceClient) ResetMyPreference(ctx context.Context, in *UserTenantServiceResetMyPreferenceRequest, opts ...grpc.CallOption) (*UserTenantServiceResetMyPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserTenantServiceResetMyPreferenceResponse)
+	err := c.cc.Invoke(ctx, UserTenantService_ResetMyPreference_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -737,6 +779,15 @@ type UserTenantServiceServer interface {
 	// 通过访问域名读取应用缓存
 	// 须登录用户通行证，无需 IAM 权限或租户 ID。
 	GetAppCacheByDomain(context.Context, *UserTenantServiceGetAppCacheByDomainRequest) (*UserTenantServiceGetAppCacheByDomainResponse, error)
+	// 批量读取当前通行证本人的偏好。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	BatchGetMyPreferences(context.Context, *UserTenantServiceBatchGetMyPreferencesRequest) (*UserTenantServiceBatchGetMyPreferencesResponse, error)
+	// 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	SaveMyPreference(context.Context, *UserTenantServiceSaveMyPreferenceRequest) (*UserTenantServiceSaveMyPreferenceResponse, error)
+	// 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	ResetMyPreference(context.Context, *UserTenantServiceResetMyPreferenceRequest) (*UserTenantServiceResetMyPreferenceResponse, error)
 	// 发起第三方登录，生成绑定设备和身份域的单次授权地址
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateThirdAuthURL(context.Context, *UserTenantServiceCreateThirdAuthURLRequest) (*UserTenantServiceCreateThirdAuthURLResponse, error)
@@ -893,6 +944,15 @@ func (UnimplementedUserTenantServiceServer) Health(context.Context, *UserTenantS
 }
 func (UnimplementedUserTenantServiceServer) GetAppCacheByDomain(context.Context, *UserTenantServiceGetAppCacheByDomainRequest) (*UserTenantServiceGetAppCacheByDomainResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAppCacheByDomain not implemented")
+}
+func (UnimplementedUserTenantServiceServer) BatchGetMyPreferences(context.Context, *UserTenantServiceBatchGetMyPreferencesRequest) (*UserTenantServiceBatchGetMyPreferencesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyPreferences not implemented")
+}
+func (UnimplementedUserTenantServiceServer) SaveMyPreference(context.Context, *UserTenantServiceSaveMyPreferenceRequest) (*UserTenantServiceSaveMyPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyPreference not implemented")
+}
+func (UnimplementedUserTenantServiceServer) ResetMyPreference(context.Context, *UserTenantServiceResetMyPreferenceRequest) (*UserTenantServiceResetMyPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetMyPreference not implemented")
 }
 func (UnimplementedUserTenantServiceServer) CreateThirdAuthURL(context.Context, *UserTenantServiceCreateThirdAuthURLRequest) (*UserTenantServiceCreateThirdAuthURLResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateThirdAuthURL not implemented")
@@ -1088,6 +1148,60 @@ func _UserTenantService_GetAppCacheByDomain_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(UserTenantServiceServer).GetAppCacheByDomain(ctx, req.(*UserTenantServiceGetAppCacheByDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserTenantService_BatchGetMyPreferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserTenantServiceBatchGetMyPreferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserTenantServiceServer).BatchGetMyPreferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserTenantService_BatchGetMyPreferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserTenantServiceServer).BatchGetMyPreferences(ctx, req.(*UserTenantServiceBatchGetMyPreferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserTenantService_SaveMyPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserTenantServiceSaveMyPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserTenantServiceServer).SaveMyPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserTenantService_SaveMyPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserTenantServiceServer).SaveMyPreference(ctx, req.(*UserTenantServiceSaveMyPreferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserTenantService_ResetMyPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserTenantServiceResetMyPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserTenantServiceServer).ResetMyPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserTenantService_ResetMyPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserTenantServiceServer).ResetMyPreference(ctx, req.(*UserTenantServiceResetMyPreferenceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1952,6 +2066,18 @@ var UserTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAppCacheByDomain",
 			Handler:    _UserTenantService_GetAppCacheByDomain_Handler,
+		},
+		{
+			MethodName: "BatchGetMyPreferences",
+			Handler:    _UserTenantService_BatchGetMyPreferences_Handler,
+		},
+		{
+			MethodName: "SaveMyPreference",
+			Handler:    _UserTenantService_SaveMyPreference_Handler,
+		},
+		{
+			MethodName: "ResetMyPreference",
+			Handler:    _UserTenantService_ResetMyPreference_Handler,
 		},
 		{
 			MethodName: "CreateThirdAuthURL",

@@ -28,10 +28,13 @@ var File_shared_member_v1_service_member_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_service_member_proto_rawDesc = "" +
 	"\n" +
-	"%shared/member/v1/service_member.proto\x12\x10shared.member.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a#shared/member/v1/message_auto.proto\x1a+shared/member/v1/message_command_auto.proto2\xabH\n" +
+	"%shared/member/v1/service_member.proto\x12\x10shared.member.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a#shared/member/v1/message_auto.proto\x1a+shared/member/v1/message_command_auto.proto2\xcaM\n" +
 	"\x13MemberMemberService\x12\xd8\x01\n" +
 	"\x06Health\x122.shared.member.v1.MemberMemberServiceHealthRequest\x1a3.shared.member.v1.MemberMemberServiceHealthResponse\"e\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02TZ-B+\n" +
-	"\x04HEAD\x12#/api/member/v1/shared/member/health\x12#/api/member/v1/shared/member/health\x12\xc3\x01\n" +
+	"\x04HEAD\x12#/api/member/v1/shared/member/health\x12#/api/member/v1/shared/member/health\x12\xea\x01\n" +
+	"\x15BatchGetMyPreferences\x12A.shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest\x1aB.shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x029:\x01*\"4/api/member/v1/shared/member/me/preferences:batchGet\x12\xd4\x01\n" +
+	"\x10SaveMyPreference\x12<.shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest\x1a=.shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse\"C\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x025:\x01*\"0/api/member/v1/shared/member/me/preferences:save\x12\xd8\x01\n" +
+	"\x11ResetMyPreference\x12=.shared.member.v1.MemberMemberServiceResetMyPreferenceRequest\x1a>.shared.member.v1.MemberMemberServiceResetMyPreferenceResponse\"D\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x026:\x01*\"1/api/member/v1/shared/member/me/preferences:reset\x12\xc3\x01\n" +
 	"\rGetAuthConfig\x129.shared.member.v1.MemberMemberServiceGetAuthConfigRequest\x1a:.shared.member.v1.MemberMemberServiceGetAuthConfigResponse\";\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x05\x82\xd3\xe4\x93\x02*\x12(/api/member/v1/shared/member/auth/config\x12\xc4\x01\n" +
 	"\x0eCreateClientID\x12:.shared.member.v1.MemberMemberServiceCreateClientIDRequest\x1a;.shared.member.v1.MemberMemberServiceCreateClientIDResponse\"9\x8a\xb5\x18\x04\b\x03\x10\x05\x82\xd3\xe4\x93\x02+:\x01*\"&/api/member/v1/shared/member/clientIds\x12\xd0\x01\n" +
 	"\x11CreatePasswordKey\x12=.shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest\x1a>.shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse\"<\x8a\xb5\x18\x04\b\x03\x10\x05\x82\xd3\xe4\x93\x02.:\x01*\")/api/member/v1/shared/member/passwordKeys\x12\xd4\x01\n" +
@@ -77,181 +80,193 @@ const file_shared_member_v1_service_member_proto_rawDesc = "" +
 
 var file_shared_member_v1_service_member_proto_goTypes = []any{
 	(*MemberMemberServiceHealthRequest)(nil),                          // 0: shared.member.v1.MemberMemberServiceHealthRequest
-	(*MemberMemberServiceGetAuthConfigRequest)(nil),                   // 1: shared.member.v1.MemberMemberServiceGetAuthConfigRequest
-	(*MemberMemberServiceCreateClientIDRequest)(nil),                  // 2: shared.member.v1.MemberMemberServiceCreateClientIDRequest
-	(*MemberMemberServiceCreatePasswordKeyRequest)(nil),               // 3: shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest
-	(*MemberMemberServiceCreateImageCaptchaRequest)(nil),              // 4: shared.member.v1.MemberMemberServiceCreateImageCaptchaRequest
-	(*MemberMemberServiceSendVerificationCodeRequest)(nil),            // 5: shared.member.v1.MemberMemberServiceSendVerificationCodeRequest
-	(*MemberMemberServiceRegisterRequest)(nil),                        // 6: shared.member.v1.MemberMemberServiceRegisterRequest
-	(*MemberMemberServiceLoginByPasswordRequest)(nil),                 // 7: shared.member.v1.MemberMemberServiceLoginByPasswordRequest
-	(*MemberMemberServiceLoginByCodeRequest)(nil),                     // 8: shared.member.v1.MemberMemberServiceLoginByCodeRequest
-	(*MemberMemberServiceResetPasswordRequest)(nil),                   // 9: shared.member.v1.MemberMemberServiceResetPasswordRequest
-	(*MemberMemberServiceLoginByPassportRequest)(nil),                 // 10: shared.member.v1.MemberMemberServiceLoginByPassportRequest
-	(*MemberMemberServiceLoginByWechatMiniCodeRequest)(nil),           // 11: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeRequest
-	(*MemberMemberServiceLoginByWechatMiniPhoneRequest)(nil),          // 12: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneRequest
-	(*MemberMemberServiceCreateThirdAuthURLRequest)(nil),              // 13: shared.member.v1.MemberMemberServiceCreateThirdAuthURLRequest
-	(*MemberMemberServiceLoginByThirdCodeRequest)(nil),                // 14: shared.member.v1.MemberMemberServiceLoginByThirdCodeRequest
-	(*MemberMemberServiceRefreshSessionRequest)(nil),                  // 15: shared.member.v1.MemberMemberServiceRefreshSessionRequest
-	(*MemberMemberServiceResolveDeviceAuthorizationRequest)(nil),      // 16: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationRequest
-	(*MemberMemberServiceDescribeAuthorizationRequest)(nil),           // 17: shared.member.v1.MemberMemberServiceDescribeAuthorizationRequest
-	(*MemberMemberServiceDecideAuthorizationRequest)(nil),             // 18: shared.member.v1.MemberMemberServiceDecideAuthorizationRequest
-	(*MemberMemberServiceGetSecuritySummaryRequest)(nil),              // 19: shared.member.v1.MemberMemberServiceGetSecuritySummaryRequest
-	(*MemberMemberServiceBeginTotpEnrollmentRequest)(nil),             // 20: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentRequest
-	(*MemberMemberServiceConfirmTotpEnrollmentRequest)(nil),           // 21: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentRequest
-	(*MemberMemberServiceDisableTotpRequest)(nil),                     // 22: shared.member.v1.MemberMemberServiceDisableTotpRequest
-	(*MemberMemberServiceBeginPasskeyEnrollmentRequest)(nil),          // 23: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentRequest
-	(*MemberMemberServiceConfirmPasskeyEnrollmentRequest)(nil),        // 24: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentRequest
-	(*MemberMemberServiceRemovePasskeyRequest)(nil),                   // 25: shared.member.v1.MemberMemberServiceRemovePasskeyRequest
-	(*MemberMemberServiceRememberDeviceRequest)(nil),                  // 26: shared.member.v1.MemberMemberServiceRememberDeviceRequest
-	(*MemberMemberServiceForgetDeviceRequest)(nil),                    // 27: shared.member.v1.MemberMemberServiceForgetDeviceRequest
-	(*MemberMemberServiceBeginPasskeyLoginRequest)(nil),               // 28: shared.member.v1.MemberMemberServiceBeginPasskeyLoginRequest
-	(*MemberMemberServiceLoginByPasskeyRequest)(nil),                  // 29: shared.member.v1.MemberMemberServiceLoginByPasskeyRequest
-	(*MemberMemberServiceGetMyInfoRequest)(nil),                       // 30: shared.member.v1.MemberMemberServiceGetMyInfoRequest
-	(*MemberMemberServiceLogoutRequest)(nil),                          // 31: shared.member.v1.MemberMemberServiceLogoutRequest
-	(*MemberMemberServiceUpdateMyIdentityRequest)(nil),                // 32: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest
-	(*MemberMemberServiceCreateMyAvatarUploadCredentialRequest)(nil),  // 33: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialRequest
-	(*MemberMemberServiceInitializeMyPasswordRequest)(nil),            // 34: shared.member.v1.MemberMemberServiceInitializeMyPasswordRequest
-	(*MemberMemberServiceChangeMyPasswordRequest)(nil),                // 35: shared.member.v1.MemberMemberServiceChangeMyPasswordRequest
-	(*MemberMemberServiceBindMyContactRequest)(nil),                   // 36: shared.member.v1.MemberMemberServiceBindMyContactRequest
-	(*MemberMemberServiceBindMyPassportRequest)(nil),                  // 37: shared.member.v1.MemberMemberServiceBindMyPassportRequest
-	(*MemberMemberServiceUnbindMyPassportRequest)(nil),                // 38: shared.member.v1.MemberMemberServiceUnbindMyPassportRequest
-	(*MemberMemberServiceListMyBindingsRequest)(nil),                  // 39: shared.member.v1.MemberMemberServiceListMyBindingsRequest
-	(*MemberMemberServiceBindMyThirdAccountRequest)(nil),              // 40: shared.member.v1.MemberMemberServiceBindMyThirdAccountRequest
-	(*MemberMemberServiceUnbindMyThirdAccountRequest)(nil),            // 41: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountRequest
-	(*MemberMemberServiceDeleteMyAccountRequest)(nil),                 // 42: shared.member.v1.MemberMemberServiceDeleteMyAccountRequest
-	(*MemberMemberServiceHealthResponse)(nil),                         // 43: shared.member.v1.MemberMemberServiceHealthResponse
-	(*MemberMemberServiceGetAuthConfigResponse)(nil),                  // 44: shared.member.v1.MemberMemberServiceGetAuthConfigResponse
-	(*MemberMemberServiceCreateClientIDResponse)(nil),                 // 45: shared.member.v1.MemberMemberServiceCreateClientIDResponse
-	(*MemberMemberServiceCreatePasswordKeyResponse)(nil),              // 46: shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse
-	(*MemberMemberServiceCreateImageCaptchaResponse)(nil),             // 47: shared.member.v1.MemberMemberServiceCreateImageCaptchaResponse
-	(*MemberMemberServiceSendVerificationCodeResponse)(nil),           // 48: shared.member.v1.MemberMemberServiceSendVerificationCodeResponse
-	(*MemberMemberServiceRegisterResponse)(nil),                       // 49: shared.member.v1.MemberMemberServiceRegisterResponse
-	(*MemberMemberServiceLoginByPasswordResponse)(nil),                // 50: shared.member.v1.MemberMemberServiceLoginByPasswordResponse
-	(*MemberMemberServiceLoginByCodeResponse)(nil),                    // 51: shared.member.v1.MemberMemberServiceLoginByCodeResponse
-	(*MemberMemberServiceResetPasswordResponse)(nil),                  // 52: shared.member.v1.MemberMemberServiceResetPasswordResponse
-	(*MemberMemberServiceLoginByPassportResponse)(nil),                // 53: shared.member.v1.MemberMemberServiceLoginByPassportResponse
-	(*MemberMemberServiceLoginByWechatMiniCodeResponse)(nil),          // 54: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse
-	(*MemberMemberServiceLoginByWechatMiniPhoneResponse)(nil),         // 55: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse
-	(*MemberMemberServiceCreateThirdAuthURLResponse)(nil),             // 56: shared.member.v1.MemberMemberServiceCreateThirdAuthURLResponse
-	(*MemberMemberServiceLoginByThirdCodeResponse)(nil),               // 57: shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse
-	(*MemberMemberServiceRefreshSessionResponse)(nil),                 // 58: shared.member.v1.MemberMemberServiceRefreshSessionResponse
-	(*MemberMemberServiceResolveDeviceAuthorizationResponse)(nil),     // 59: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationResponse
-	(*MemberMemberServiceDescribeAuthorizationResponse)(nil),          // 60: shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse
-	(*MemberMemberServiceDecideAuthorizationResponse)(nil),            // 61: shared.member.v1.MemberMemberServiceDecideAuthorizationResponse
-	(*MemberMemberServiceGetSecuritySummaryResponse)(nil),             // 62: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse
-	(*MemberMemberServiceBeginTotpEnrollmentResponse)(nil),            // 63: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse
-	(*MemberMemberServiceConfirmTotpEnrollmentResponse)(nil),          // 64: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentResponse
-	(*MemberMemberServiceDisableTotpResponse)(nil),                    // 65: shared.member.v1.MemberMemberServiceDisableTotpResponse
-	(*MemberMemberServiceBeginPasskeyEnrollmentResponse)(nil),         // 66: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse
-	(*MemberMemberServiceConfirmPasskeyEnrollmentResponse)(nil),       // 67: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentResponse
-	(*MemberMemberServiceRemovePasskeyResponse)(nil),                  // 68: shared.member.v1.MemberMemberServiceRemovePasskeyResponse
-	(*MemberMemberServiceRememberDeviceResponse)(nil),                 // 69: shared.member.v1.MemberMemberServiceRememberDeviceResponse
-	(*MemberMemberServiceForgetDeviceResponse)(nil),                   // 70: shared.member.v1.MemberMemberServiceForgetDeviceResponse
-	(*MemberMemberServiceBeginPasskeyLoginResponse)(nil),              // 71: shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse
-	(*MemberMemberServiceLoginByPasskeyResponse)(nil),                 // 72: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse
-	(*MemberMemberServiceGetMyInfoResponse)(nil),                      // 73: shared.member.v1.MemberMemberServiceGetMyInfoResponse
-	(*MemberMemberServiceLogoutResponse)(nil),                         // 74: shared.member.v1.MemberMemberServiceLogoutResponse
-	(*MemberMemberServiceUpdateMyIdentityResponse)(nil),               // 75: shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse
-	(*MemberMemberServiceCreateMyAvatarUploadCredentialResponse)(nil), // 76: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse
-	(*MemberMemberServiceInitializeMyPasswordResponse)(nil),           // 77: shared.member.v1.MemberMemberServiceInitializeMyPasswordResponse
-	(*MemberMemberServiceChangeMyPasswordResponse)(nil),               // 78: shared.member.v1.MemberMemberServiceChangeMyPasswordResponse
-	(*MemberMemberServiceBindMyContactResponse)(nil),                  // 79: shared.member.v1.MemberMemberServiceBindMyContactResponse
-	(*MemberMemberServiceBindMyPassportResponse)(nil),                 // 80: shared.member.v1.MemberMemberServiceBindMyPassportResponse
-	(*MemberMemberServiceUnbindMyPassportResponse)(nil),               // 81: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse
-	(*MemberMemberServiceListMyBindingsResponse)(nil),                 // 82: shared.member.v1.MemberMemberServiceListMyBindingsResponse
-	(*MemberMemberServiceBindMyThirdAccountResponse)(nil),             // 83: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse
-	(*MemberMemberServiceUnbindMyThirdAccountResponse)(nil),           // 84: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountResponse
-	(*MemberMemberServiceDeleteMyAccountResponse)(nil),                // 85: shared.member.v1.MemberMemberServiceDeleteMyAccountResponse
+	(*MemberMemberServiceBatchGetMyPreferencesRequest)(nil),           // 1: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest
+	(*MemberMemberServiceSaveMyPreferenceRequest)(nil),                // 2: shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest
+	(*MemberMemberServiceResetMyPreferenceRequest)(nil),               // 3: shared.member.v1.MemberMemberServiceResetMyPreferenceRequest
+	(*MemberMemberServiceGetAuthConfigRequest)(nil),                   // 4: shared.member.v1.MemberMemberServiceGetAuthConfigRequest
+	(*MemberMemberServiceCreateClientIDRequest)(nil),                  // 5: shared.member.v1.MemberMemberServiceCreateClientIDRequest
+	(*MemberMemberServiceCreatePasswordKeyRequest)(nil),               // 6: shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest
+	(*MemberMemberServiceCreateImageCaptchaRequest)(nil),              // 7: shared.member.v1.MemberMemberServiceCreateImageCaptchaRequest
+	(*MemberMemberServiceSendVerificationCodeRequest)(nil),            // 8: shared.member.v1.MemberMemberServiceSendVerificationCodeRequest
+	(*MemberMemberServiceRegisterRequest)(nil),                        // 9: shared.member.v1.MemberMemberServiceRegisterRequest
+	(*MemberMemberServiceLoginByPasswordRequest)(nil),                 // 10: shared.member.v1.MemberMemberServiceLoginByPasswordRequest
+	(*MemberMemberServiceLoginByCodeRequest)(nil),                     // 11: shared.member.v1.MemberMemberServiceLoginByCodeRequest
+	(*MemberMemberServiceResetPasswordRequest)(nil),                   // 12: shared.member.v1.MemberMemberServiceResetPasswordRequest
+	(*MemberMemberServiceLoginByPassportRequest)(nil),                 // 13: shared.member.v1.MemberMemberServiceLoginByPassportRequest
+	(*MemberMemberServiceLoginByWechatMiniCodeRequest)(nil),           // 14: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeRequest
+	(*MemberMemberServiceLoginByWechatMiniPhoneRequest)(nil),          // 15: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneRequest
+	(*MemberMemberServiceCreateThirdAuthURLRequest)(nil),              // 16: shared.member.v1.MemberMemberServiceCreateThirdAuthURLRequest
+	(*MemberMemberServiceLoginByThirdCodeRequest)(nil),                // 17: shared.member.v1.MemberMemberServiceLoginByThirdCodeRequest
+	(*MemberMemberServiceRefreshSessionRequest)(nil),                  // 18: shared.member.v1.MemberMemberServiceRefreshSessionRequest
+	(*MemberMemberServiceResolveDeviceAuthorizationRequest)(nil),      // 19: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationRequest
+	(*MemberMemberServiceDescribeAuthorizationRequest)(nil),           // 20: shared.member.v1.MemberMemberServiceDescribeAuthorizationRequest
+	(*MemberMemberServiceDecideAuthorizationRequest)(nil),             // 21: shared.member.v1.MemberMemberServiceDecideAuthorizationRequest
+	(*MemberMemberServiceGetSecuritySummaryRequest)(nil),              // 22: shared.member.v1.MemberMemberServiceGetSecuritySummaryRequest
+	(*MemberMemberServiceBeginTotpEnrollmentRequest)(nil),             // 23: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentRequest
+	(*MemberMemberServiceConfirmTotpEnrollmentRequest)(nil),           // 24: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentRequest
+	(*MemberMemberServiceDisableTotpRequest)(nil),                     // 25: shared.member.v1.MemberMemberServiceDisableTotpRequest
+	(*MemberMemberServiceBeginPasskeyEnrollmentRequest)(nil),          // 26: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentRequest
+	(*MemberMemberServiceConfirmPasskeyEnrollmentRequest)(nil),        // 27: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentRequest
+	(*MemberMemberServiceRemovePasskeyRequest)(nil),                   // 28: shared.member.v1.MemberMemberServiceRemovePasskeyRequest
+	(*MemberMemberServiceRememberDeviceRequest)(nil),                  // 29: shared.member.v1.MemberMemberServiceRememberDeviceRequest
+	(*MemberMemberServiceForgetDeviceRequest)(nil),                    // 30: shared.member.v1.MemberMemberServiceForgetDeviceRequest
+	(*MemberMemberServiceBeginPasskeyLoginRequest)(nil),               // 31: shared.member.v1.MemberMemberServiceBeginPasskeyLoginRequest
+	(*MemberMemberServiceLoginByPasskeyRequest)(nil),                  // 32: shared.member.v1.MemberMemberServiceLoginByPasskeyRequest
+	(*MemberMemberServiceGetMyInfoRequest)(nil),                       // 33: shared.member.v1.MemberMemberServiceGetMyInfoRequest
+	(*MemberMemberServiceLogoutRequest)(nil),                          // 34: shared.member.v1.MemberMemberServiceLogoutRequest
+	(*MemberMemberServiceUpdateMyIdentityRequest)(nil),                // 35: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest
+	(*MemberMemberServiceCreateMyAvatarUploadCredentialRequest)(nil),  // 36: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialRequest
+	(*MemberMemberServiceInitializeMyPasswordRequest)(nil),            // 37: shared.member.v1.MemberMemberServiceInitializeMyPasswordRequest
+	(*MemberMemberServiceChangeMyPasswordRequest)(nil),                // 38: shared.member.v1.MemberMemberServiceChangeMyPasswordRequest
+	(*MemberMemberServiceBindMyContactRequest)(nil),                   // 39: shared.member.v1.MemberMemberServiceBindMyContactRequest
+	(*MemberMemberServiceBindMyPassportRequest)(nil),                  // 40: shared.member.v1.MemberMemberServiceBindMyPassportRequest
+	(*MemberMemberServiceUnbindMyPassportRequest)(nil),                // 41: shared.member.v1.MemberMemberServiceUnbindMyPassportRequest
+	(*MemberMemberServiceListMyBindingsRequest)(nil),                  // 42: shared.member.v1.MemberMemberServiceListMyBindingsRequest
+	(*MemberMemberServiceBindMyThirdAccountRequest)(nil),              // 43: shared.member.v1.MemberMemberServiceBindMyThirdAccountRequest
+	(*MemberMemberServiceUnbindMyThirdAccountRequest)(nil),            // 44: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountRequest
+	(*MemberMemberServiceDeleteMyAccountRequest)(nil),                 // 45: shared.member.v1.MemberMemberServiceDeleteMyAccountRequest
+	(*MemberMemberServiceHealthResponse)(nil),                         // 46: shared.member.v1.MemberMemberServiceHealthResponse
+	(*MemberMemberServiceBatchGetMyPreferencesResponse)(nil),          // 47: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse
+	(*MemberMemberServiceSaveMyPreferenceResponse)(nil),               // 48: shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse
+	(*MemberMemberServiceResetMyPreferenceResponse)(nil),              // 49: shared.member.v1.MemberMemberServiceResetMyPreferenceResponse
+	(*MemberMemberServiceGetAuthConfigResponse)(nil),                  // 50: shared.member.v1.MemberMemberServiceGetAuthConfigResponse
+	(*MemberMemberServiceCreateClientIDResponse)(nil),                 // 51: shared.member.v1.MemberMemberServiceCreateClientIDResponse
+	(*MemberMemberServiceCreatePasswordKeyResponse)(nil),              // 52: shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse
+	(*MemberMemberServiceCreateImageCaptchaResponse)(nil),             // 53: shared.member.v1.MemberMemberServiceCreateImageCaptchaResponse
+	(*MemberMemberServiceSendVerificationCodeResponse)(nil),           // 54: shared.member.v1.MemberMemberServiceSendVerificationCodeResponse
+	(*MemberMemberServiceRegisterResponse)(nil),                       // 55: shared.member.v1.MemberMemberServiceRegisterResponse
+	(*MemberMemberServiceLoginByPasswordResponse)(nil),                // 56: shared.member.v1.MemberMemberServiceLoginByPasswordResponse
+	(*MemberMemberServiceLoginByCodeResponse)(nil),                    // 57: shared.member.v1.MemberMemberServiceLoginByCodeResponse
+	(*MemberMemberServiceResetPasswordResponse)(nil),                  // 58: shared.member.v1.MemberMemberServiceResetPasswordResponse
+	(*MemberMemberServiceLoginByPassportResponse)(nil),                // 59: shared.member.v1.MemberMemberServiceLoginByPassportResponse
+	(*MemberMemberServiceLoginByWechatMiniCodeResponse)(nil),          // 60: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse
+	(*MemberMemberServiceLoginByWechatMiniPhoneResponse)(nil),         // 61: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse
+	(*MemberMemberServiceCreateThirdAuthURLResponse)(nil),             // 62: shared.member.v1.MemberMemberServiceCreateThirdAuthURLResponse
+	(*MemberMemberServiceLoginByThirdCodeResponse)(nil),               // 63: shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse
+	(*MemberMemberServiceRefreshSessionResponse)(nil),                 // 64: shared.member.v1.MemberMemberServiceRefreshSessionResponse
+	(*MemberMemberServiceResolveDeviceAuthorizationResponse)(nil),     // 65: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationResponse
+	(*MemberMemberServiceDescribeAuthorizationResponse)(nil),          // 66: shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse
+	(*MemberMemberServiceDecideAuthorizationResponse)(nil),            // 67: shared.member.v1.MemberMemberServiceDecideAuthorizationResponse
+	(*MemberMemberServiceGetSecuritySummaryResponse)(nil),             // 68: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse
+	(*MemberMemberServiceBeginTotpEnrollmentResponse)(nil),            // 69: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse
+	(*MemberMemberServiceConfirmTotpEnrollmentResponse)(nil),          // 70: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentResponse
+	(*MemberMemberServiceDisableTotpResponse)(nil),                    // 71: shared.member.v1.MemberMemberServiceDisableTotpResponse
+	(*MemberMemberServiceBeginPasskeyEnrollmentResponse)(nil),         // 72: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse
+	(*MemberMemberServiceConfirmPasskeyEnrollmentResponse)(nil),       // 73: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentResponse
+	(*MemberMemberServiceRemovePasskeyResponse)(nil),                  // 74: shared.member.v1.MemberMemberServiceRemovePasskeyResponse
+	(*MemberMemberServiceRememberDeviceResponse)(nil),                 // 75: shared.member.v1.MemberMemberServiceRememberDeviceResponse
+	(*MemberMemberServiceForgetDeviceResponse)(nil),                   // 76: shared.member.v1.MemberMemberServiceForgetDeviceResponse
+	(*MemberMemberServiceBeginPasskeyLoginResponse)(nil),              // 77: shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse
+	(*MemberMemberServiceLoginByPasskeyResponse)(nil),                 // 78: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse
+	(*MemberMemberServiceGetMyInfoResponse)(nil),                      // 79: shared.member.v1.MemberMemberServiceGetMyInfoResponse
+	(*MemberMemberServiceLogoutResponse)(nil),                         // 80: shared.member.v1.MemberMemberServiceLogoutResponse
+	(*MemberMemberServiceUpdateMyIdentityResponse)(nil),               // 81: shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse
+	(*MemberMemberServiceCreateMyAvatarUploadCredentialResponse)(nil), // 82: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse
+	(*MemberMemberServiceInitializeMyPasswordResponse)(nil),           // 83: shared.member.v1.MemberMemberServiceInitializeMyPasswordResponse
+	(*MemberMemberServiceChangeMyPasswordResponse)(nil),               // 84: shared.member.v1.MemberMemberServiceChangeMyPasswordResponse
+	(*MemberMemberServiceBindMyContactResponse)(nil),                  // 85: shared.member.v1.MemberMemberServiceBindMyContactResponse
+	(*MemberMemberServiceBindMyPassportResponse)(nil),                 // 86: shared.member.v1.MemberMemberServiceBindMyPassportResponse
+	(*MemberMemberServiceUnbindMyPassportResponse)(nil),               // 87: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse
+	(*MemberMemberServiceListMyBindingsResponse)(nil),                 // 88: shared.member.v1.MemberMemberServiceListMyBindingsResponse
+	(*MemberMemberServiceBindMyThirdAccountResponse)(nil),             // 89: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse
+	(*MemberMemberServiceUnbindMyThirdAccountResponse)(nil),           // 90: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountResponse
+	(*MemberMemberServiceDeleteMyAccountResponse)(nil),                // 91: shared.member.v1.MemberMemberServiceDeleteMyAccountResponse
 }
 var file_shared_member_v1_service_member_proto_depIdxs = []int32{
 	0,  // 0: shared.member.v1.MemberMemberService.Health:input_type -> shared.member.v1.MemberMemberServiceHealthRequest
-	1,  // 1: shared.member.v1.MemberMemberService.GetAuthConfig:input_type -> shared.member.v1.MemberMemberServiceGetAuthConfigRequest
-	2,  // 2: shared.member.v1.MemberMemberService.CreateClientID:input_type -> shared.member.v1.MemberMemberServiceCreateClientIDRequest
-	3,  // 3: shared.member.v1.MemberMemberService.CreatePasswordKey:input_type -> shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest
-	4,  // 4: shared.member.v1.MemberMemberService.CreateImageCaptcha:input_type -> shared.member.v1.MemberMemberServiceCreateImageCaptchaRequest
-	5,  // 5: shared.member.v1.MemberMemberService.SendVerificationCode:input_type -> shared.member.v1.MemberMemberServiceSendVerificationCodeRequest
-	6,  // 6: shared.member.v1.MemberMemberService.Register:input_type -> shared.member.v1.MemberMemberServiceRegisterRequest
-	7,  // 7: shared.member.v1.MemberMemberService.LoginByPassword:input_type -> shared.member.v1.MemberMemberServiceLoginByPasswordRequest
-	8,  // 8: shared.member.v1.MemberMemberService.LoginByCode:input_type -> shared.member.v1.MemberMemberServiceLoginByCodeRequest
-	9,  // 9: shared.member.v1.MemberMemberService.ResetPassword:input_type -> shared.member.v1.MemberMemberServiceResetPasswordRequest
-	10, // 10: shared.member.v1.MemberMemberService.LoginByPassport:input_type -> shared.member.v1.MemberMemberServiceLoginByPassportRequest
-	11, // 11: shared.member.v1.MemberMemberService.LoginByWechatMiniCode:input_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeRequest
-	12, // 12: shared.member.v1.MemberMemberService.LoginByWechatMiniPhone:input_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneRequest
-	13, // 13: shared.member.v1.MemberMemberService.CreateThirdAuthURL:input_type -> shared.member.v1.MemberMemberServiceCreateThirdAuthURLRequest
-	14, // 14: shared.member.v1.MemberMemberService.LoginByThirdCode:input_type -> shared.member.v1.MemberMemberServiceLoginByThirdCodeRequest
-	15, // 15: shared.member.v1.MemberMemberService.RefreshSession:input_type -> shared.member.v1.MemberMemberServiceRefreshSessionRequest
-	16, // 16: shared.member.v1.MemberMemberService.ResolveDeviceAuthorization:input_type -> shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationRequest
-	17, // 17: shared.member.v1.MemberMemberService.DescribeAuthorization:input_type -> shared.member.v1.MemberMemberServiceDescribeAuthorizationRequest
-	18, // 18: shared.member.v1.MemberMemberService.DecideAuthorization:input_type -> shared.member.v1.MemberMemberServiceDecideAuthorizationRequest
-	19, // 19: shared.member.v1.MemberMemberService.GetSecuritySummary:input_type -> shared.member.v1.MemberMemberServiceGetSecuritySummaryRequest
-	20, // 20: shared.member.v1.MemberMemberService.BeginTotpEnrollment:input_type -> shared.member.v1.MemberMemberServiceBeginTotpEnrollmentRequest
-	21, // 21: shared.member.v1.MemberMemberService.ConfirmTotpEnrollment:input_type -> shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentRequest
-	22, // 22: shared.member.v1.MemberMemberService.DisableTotp:input_type -> shared.member.v1.MemberMemberServiceDisableTotpRequest
-	23, // 23: shared.member.v1.MemberMemberService.BeginPasskeyEnrollment:input_type -> shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentRequest
-	24, // 24: shared.member.v1.MemberMemberService.ConfirmPasskeyEnrollment:input_type -> shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentRequest
-	25, // 25: shared.member.v1.MemberMemberService.RemovePasskey:input_type -> shared.member.v1.MemberMemberServiceRemovePasskeyRequest
-	26, // 26: shared.member.v1.MemberMemberService.RememberDevice:input_type -> shared.member.v1.MemberMemberServiceRememberDeviceRequest
-	27, // 27: shared.member.v1.MemberMemberService.ForgetDevice:input_type -> shared.member.v1.MemberMemberServiceForgetDeviceRequest
-	28, // 28: shared.member.v1.MemberMemberService.BeginPasskeyLogin:input_type -> shared.member.v1.MemberMemberServiceBeginPasskeyLoginRequest
-	29, // 29: shared.member.v1.MemberMemberService.LoginByPasskey:input_type -> shared.member.v1.MemberMemberServiceLoginByPasskeyRequest
-	30, // 30: shared.member.v1.MemberMemberService.GetMyInfo:input_type -> shared.member.v1.MemberMemberServiceGetMyInfoRequest
-	31, // 31: shared.member.v1.MemberMemberService.Logout:input_type -> shared.member.v1.MemberMemberServiceLogoutRequest
-	32, // 32: shared.member.v1.MemberMemberService.UpdateMyIdentity:input_type -> shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest
-	33, // 33: shared.member.v1.MemberMemberService.CreateMyAvatarUploadCredential:input_type -> shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialRequest
-	34, // 34: shared.member.v1.MemberMemberService.InitializeMyPassword:input_type -> shared.member.v1.MemberMemberServiceInitializeMyPasswordRequest
-	35, // 35: shared.member.v1.MemberMemberService.ChangeMyPassword:input_type -> shared.member.v1.MemberMemberServiceChangeMyPasswordRequest
-	36, // 36: shared.member.v1.MemberMemberService.BindMyContact:input_type -> shared.member.v1.MemberMemberServiceBindMyContactRequest
-	37, // 37: shared.member.v1.MemberMemberService.BindMyPassport:input_type -> shared.member.v1.MemberMemberServiceBindMyPassportRequest
-	38, // 38: shared.member.v1.MemberMemberService.UnbindMyPassport:input_type -> shared.member.v1.MemberMemberServiceUnbindMyPassportRequest
-	39, // 39: shared.member.v1.MemberMemberService.ListMyBindings:input_type -> shared.member.v1.MemberMemberServiceListMyBindingsRequest
-	40, // 40: shared.member.v1.MemberMemberService.BindMyThirdAccount:input_type -> shared.member.v1.MemberMemberServiceBindMyThirdAccountRequest
-	41, // 41: shared.member.v1.MemberMemberService.UnbindMyThirdAccount:input_type -> shared.member.v1.MemberMemberServiceUnbindMyThirdAccountRequest
-	42, // 42: shared.member.v1.MemberMemberService.DeleteMyAccount:input_type -> shared.member.v1.MemberMemberServiceDeleteMyAccountRequest
-	43, // 43: shared.member.v1.MemberMemberService.Health:output_type -> shared.member.v1.MemberMemberServiceHealthResponse
-	44, // 44: shared.member.v1.MemberMemberService.GetAuthConfig:output_type -> shared.member.v1.MemberMemberServiceGetAuthConfigResponse
-	45, // 45: shared.member.v1.MemberMemberService.CreateClientID:output_type -> shared.member.v1.MemberMemberServiceCreateClientIDResponse
-	46, // 46: shared.member.v1.MemberMemberService.CreatePasswordKey:output_type -> shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse
-	47, // 47: shared.member.v1.MemberMemberService.CreateImageCaptcha:output_type -> shared.member.v1.MemberMemberServiceCreateImageCaptchaResponse
-	48, // 48: shared.member.v1.MemberMemberService.SendVerificationCode:output_type -> shared.member.v1.MemberMemberServiceSendVerificationCodeResponse
-	49, // 49: shared.member.v1.MemberMemberService.Register:output_type -> shared.member.v1.MemberMemberServiceRegisterResponse
-	50, // 50: shared.member.v1.MemberMemberService.LoginByPassword:output_type -> shared.member.v1.MemberMemberServiceLoginByPasswordResponse
-	51, // 51: shared.member.v1.MemberMemberService.LoginByCode:output_type -> shared.member.v1.MemberMemberServiceLoginByCodeResponse
-	52, // 52: shared.member.v1.MemberMemberService.ResetPassword:output_type -> shared.member.v1.MemberMemberServiceResetPasswordResponse
-	53, // 53: shared.member.v1.MemberMemberService.LoginByPassport:output_type -> shared.member.v1.MemberMemberServiceLoginByPassportResponse
-	54, // 54: shared.member.v1.MemberMemberService.LoginByWechatMiniCode:output_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse
-	55, // 55: shared.member.v1.MemberMemberService.LoginByWechatMiniPhone:output_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse
-	56, // 56: shared.member.v1.MemberMemberService.CreateThirdAuthURL:output_type -> shared.member.v1.MemberMemberServiceCreateThirdAuthURLResponse
-	57, // 57: shared.member.v1.MemberMemberService.LoginByThirdCode:output_type -> shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse
-	58, // 58: shared.member.v1.MemberMemberService.RefreshSession:output_type -> shared.member.v1.MemberMemberServiceRefreshSessionResponse
-	59, // 59: shared.member.v1.MemberMemberService.ResolveDeviceAuthorization:output_type -> shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationResponse
-	60, // 60: shared.member.v1.MemberMemberService.DescribeAuthorization:output_type -> shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse
-	61, // 61: shared.member.v1.MemberMemberService.DecideAuthorization:output_type -> shared.member.v1.MemberMemberServiceDecideAuthorizationResponse
-	62, // 62: shared.member.v1.MemberMemberService.GetSecuritySummary:output_type -> shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse
-	63, // 63: shared.member.v1.MemberMemberService.BeginTotpEnrollment:output_type -> shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse
-	64, // 64: shared.member.v1.MemberMemberService.ConfirmTotpEnrollment:output_type -> shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentResponse
-	65, // 65: shared.member.v1.MemberMemberService.DisableTotp:output_type -> shared.member.v1.MemberMemberServiceDisableTotpResponse
-	66, // 66: shared.member.v1.MemberMemberService.BeginPasskeyEnrollment:output_type -> shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse
-	67, // 67: shared.member.v1.MemberMemberService.ConfirmPasskeyEnrollment:output_type -> shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentResponse
-	68, // 68: shared.member.v1.MemberMemberService.RemovePasskey:output_type -> shared.member.v1.MemberMemberServiceRemovePasskeyResponse
-	69, // 69: shared.member.v1.MemberMemberService.RememberDevice:output_type -> shared.member.v1.MemberMemberServiceRememberDeviceResponse
-	70, // 70: shared.member.v1.MemberMemberService.ForgetDevice:output_type -> shared.member.v1.MemberMemberServiceForgetDeviceResponse
-	71, // 71: shared.member.v1.MemberMemberService.BeginPasskeyLogin:output_type -> shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse
-	72, // 72: shared.member.v1.MemberMemberService.LoginByPasskey:output_type -> shared.member.v1.MemberMemberServiceLoginByPasskeyResponse
-	73, // 73: shared.member.v1.MemberMemberService.GetMyInfo:output_type -> shared.member.v1.MemberMemberServiceGetMyInfoResponse
-	74, // 74: shared.member.v1.MemberMemberService.Logout:output_type -> shared.member.v1.MemberMemberServiceLogoutResponse
-	75, // 75: shared.member.v1.MemberMemberService.UpdateMyIdentity:output_type -> shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse
-	76, // 76: shared.member.v1.MemberMemberService.CreateMyAvatarUploadCredential:output_type -> shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse
-	77, // 77: shared.member.v1.MemberMemberService.InitializeMyPassword:output_type -> shared.member.v1.MemberMemberServiceInitializeMyPasswordResponse
-	78, // 78: shared.member.v1.MemberMemberService.ChangeMyPassword:output_type -> shared.member.v1.MemberMemberServiceChangeMyPasswordResponse
-	79, // 79: shared.member.v1.MemberMemberService.BindMyContact:output_type -> shared.member.v1.MemberMemberServiceBindMyContactResponse
-	80, // 80: shared.member.v1.MemberMemberService.BindMyPassport:output_type -> shared.member.v1.MemberMemberServiceBindMyPassportResponse
-	81, // 81: shared.member.v1.MemberMemberService.UnbindMyPassport:output_type -> shared.member.v1.MemberMemberServiceUnbindMyPassportResponse
-	82, // 82: shared.member.v1.MemberMemberService.ListMyBindings:output_type -> shared.member.v1.MemberMemberServiceListMyBindingsResponse
-	83, // 83: shared.member.v1.MemberMemberService.BindMyThirdAccount:output_type -> shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse
-	84, // 84: shared.member.v1.MemberMemberService.UnbindMyThirdAccount:output_type -> shared.member.v1.MemberMemberServiceUnbindMyThirdAccountResponse
-	85, // 85: shared.member.v1.MemberMemberService.DeleteMyAccount:output_type -> shared.member.v1.MemberMemberServiceDeleteMyAccountResponse
-	43, // [43:86] is the sub-list for method output_type
-	0,  // [0:43] is the sub-list for method input_type
+	1,  // 1: shared.member.v1.MemberMemberService.BatchGetMyPreferences:input_type -> shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest
+	2,  // 2: shared.member.v1.MemberMemberService.SaveMyPreference:input_type -> shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest
+	3,  // 3: shared.member.v1.MemberMemberService.ResetMyPreference:input_type -> shared.member.v1.MemberMemberServiceResetMyPreferenceRequest
+	4,  // 4: shared.member.v1.MemberMemberService.GetAuthConfig:input_type -> shared.member.v1.MemberMemberServiceGetAuthConfigRequest
+	5,  // 5: shared.member.v1.MemberMemberService.CreateClientID:input_type -> shared.member.v1.MemberMemberServiceCreateClientIDRequest
+	6,  // 6: shared.member.v1.MemberMemberService.CreatePasswordKey:input_type -> shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest
+	7,  // 7: shared.member.v1.MemberMemberService.CreateImageCaptcha:input_type -> shared.member.v1.MemberMemberServiceCreateImageCaptchaRequest
+	8,  // 8: shared.member.v1.MemberMemberService.SendVerificationCode:input_type -> shared.member.v1.MemberMemberServiceSendVerificationCodeRequest
+	9,  // 9: shared.member.v1.MemberMemberService.Register:input_type -> shared.member.v1.MemberMemberServiceRegisterRequest
+	10, // 10: shared.member.v1.MemberMemberService.LoginByPassword:input_type -> shared.member.v1.MemberMemberServiceLoginByPasswordRequest
+	11, // 11: shared.member.v1.MemberMemberService.LoginByCode:input_type -> shared.member.v1.MemberMemberServiceLoginByCodeRequest
+	12, // 12: shared.member.v1.MemberMemberService.ResetPassword:input_type -> shared.member.v1.MemberMemberServiceResetPasswordRequest
+	13, // 13: shared.member.v1.MemberMemberService.LoginByPassport:input_type -> shared.member.v1.MemberMemberServiceLoginByPassportRequest
+	14, // 14: shared.member.v1.MemberMemberService.LoginByWechatMiniCode:input_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeRequest
+	15, // 15: shared.member.v1.MemberMemberService.LoginByWechatMiniPhone:input_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneRequest
+	16, // 16: shared.member.v1.MemberMemberService.CreateThirdAuthURL:input_type -> shared.member.v1.MemberMemberServiceCreateThirdAuthURLRequest
+	17, // 17: shared.member.v1.MemberMemberService.LoginByThirdCode:input_type -> shared.member.v1.MemberMemberServiceLoginByThirdCodeRequest
+	18, // 18: shared.member.v1.MemberMemberService.RefreshSession:input_type -> shared.member.v1.MemberMemberServiceRefreshSessionRequest
+	19, // 19: shared.member.v1.MemberMemberService.ResolveDeviceAuthorization:input_type -> shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationRequest
+	20, // 20: shared.member.v1.MemberMemberService.DescribeAuthorization:input_type -> shared.member.v1.MemberMemberServiceDescribeAuthorizationRequest
+	21, // 21: shared.member.v1.MemberMemberService.DecideAuthorization:input_type -> shared.member.v1.MemberMemberServiceDecideAuthorizationRequest
+	22, // 22: shared.member.v1.MemberMemberService.GetSecuritySummary:input_type -> shared.member.v1.MemberMemberServiceGetSecuritySummaryRequest
+	23, // 23: shared.member.v1.MemberMemberService.BeginTotpEnrollment:input_type -> shared.member.v1.MemberMemberServiceBeginTotpEnrollmentRequest
+	24, // 24: shared.member.v1.MemberMemberService.ConfirmTotpEnrollment:input_type -> shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentRequest
+	25, // 25: shared.member.v1.MemberMemberService.DisableTotp:input_type -> shared.member.v1.MemberMemberServiceDisableTotpRequest
+	26, // 26: shared.member.v1.MemberMemberService.BeginPasskeyEnrollment:input_type -> shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentRequest
+	27, // 27: shared.member.v1.MemberMemberService.ConfirmPasskeyEnrollment:input_type -> shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentRequest
+	28, // 28: shared.member.v1.MemberMemberService.RemovePasskey:input_type -> shared.member.v1.MemberMemberServiceRemovePasskeyRequest
+	29, // 29: shared.member.v1.MemberMemberService.RememberDevice:input_type -> shared.member.v1.MemberMemberServiceRememberDeviceRequest
+	30, // 30: shared.member.v1.MemberMemberService.ForgetDevice:input_type -> shared.member.v1.MemberMemberServiceForgetDeviceRequest
+	31, // 31: shared.member.v1.MemberMemberService.BeginPasskeyLogin:input_type -> shared.member.v1.MemberMemberServiceBeginPasskeyLoginRequest
+	32, // 32: shared.member.v1.MemberMemberService.LoginByPasskey:input_type -> shared.member.v1.MemberMemberServiceLoginByPasskeyRequest
+	33, // 33: shared.member.v1.MemberMemberService.GetMyInfo:input_type -> shared.member.v1.MemberMemberServiceGetMyInfoRequest
+	34, // 34: shared.member.v1.MemberMemberService.Logout:input_type -> shared.member.v1.MemberMemberServiceLogoutRequest
+	35, // 35: shared.member.v1.MemberMemberService.UpdateMyIdentity:input_type -> shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest
+	36, // 36: shared.member.v1.MemberMemberService.CreateMyAvatarUploadCredential:input_type -> shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialRequest
+	37, // 37: shared.member.v1.MemberMemberService.InitializeMyPassword:input_type -> shared.member.v1.MemberMemberServiceInitializeMyPasswordRequest
+	38, // 38: shared.member.v1.MemberMemberService.ChangeMyPassword:input_type -> shared.member.v1.MemberMemberServiceChangeMyPasswordRequest
+	39, // 39: shared.member.v1.MemberMemberService.BindMyContact:input_type -> shared.member.v1.MemberMemberServiceBindMyContactRequest
+	40, // 40: shared.member.v1.MemberMemberService.BindMyPassport:input_type -> shared.member.v1.MemberMemberServiceBindMyPassportRequest
+	41, // 41: shared.member.v1.MemberMemberService.UnbindMyPassport:input_type -> shared.member.v1.MemberMemberServiceUnbindMyPassportRequest
+	42, // 42: shared.member.v1.MemberMemberService.ListMyBindings:input_type -> shared.member.v1.MemberMemberServiceListMyBindingsRequest
+	43, // 43: shared.member.v1.MemberMemberService.BindMyThirdAccount:input_type -> shared.member.v1.MemberMemberServiceBindMyThirdAccountRequest
+	44, // 44: shared.member.v1.MemberMemberService.UnbindMyThirdAccount:input_type -> shared.member.v1.MemberMemberServiceUnbindMyThirdAccountRequest
+	45, // 45: shared.member.v1.MemberMemberService.DeleteMyAccount:input_type -> shared.member.v1.MemberMemberServiceDeleteMyAccountRequest
+	46, // 46: shared.member.v1.MemberMemberService.Health:output_type -> shared.member.v1.MemberMemberServiceHealthResponse
+	47, // 47: shared.member.v1.MemberMemberService.BatchGetMyPreferences:output_type -> shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse
+	48, // 48: shared.member.v1.MemberMemberService.SaveMyPreference:output_type -> shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse
+	49, // 49: shared.member.v1.MemberMemberService.ResetMyPreference:output_type -> shared.member.v1.MemberMemberServiceResetMyPreferenceResponse
+	50, // 50: shared.member.v1.MemberMemberService.GetAuthConfig:output_type -> shared.member.v1.MemberMemberServiceGetAuthConfigResponse
+	51, // 51: shared.member.v1.MemberMemberService.CreateClientID:output_type -> shared.member.v1.MemberMemberServiceCreateClientIDResponse
+	52, // 52: shared.member.v1.MemberMemberService.CreatePasswordKey:output_type -> shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse
+	53, // 53: shared.member.v1.MemberMemberService.CreateImageCaptcha:output_type -> shared.member.v1.MemberMemberServiceCreateImageCaptchaResponse
+	54, // 54: shared.member.v1.MemberMemberService.SendVerificationCode:output_type -> shared.member.v1.MemberMemberServiceSendVerificationCodeResponse
+	55, // 55: shared.member.v1.MemberMemberService.Register:output_type -> shared.member.v1.MemberMemberServiceRegisterResponse
+	56, // 56: shared.member.v1.MemberMemberService.LoginByPassword:output_type -> shared.member.v1.MemberMemberServiceLoginByPasswordResponse
+	57, // 57: shared.member.v1.MemberMemberService.LoginByCode:output_type -> shared.member.v1.MemberMemberServiceLoginByCodeResponse
+	58, // 58: shared.member.v1.MemberMemberService.ResetPassword:output_type -> shared.member.v1.MemberMemberServiceResetPasswordResponse
+	59, // 59: shared.member.v1.MemberMemberService.LoginByPassport:output_type -> shared.member.v1.MemberMemberServiceLoginByPassportResponse
+	60, // 60: shared.member.v1.MemberMemberService.LoginByWechatMiniCode:output_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse
+	61, // 61: shared.member.v1.MemberMemberService.LoginByWechatMiniPhone:output_type -> shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse
+	62, // 62: shared.member.v1.MemberMemberService.CreateThirdAuthURL:output_type -> shared.member.v1.MemberMemberServiceCreateThirdAuthURLResponse
+	63, // 63: shared.member.v1.MemberMemberService.LoginByThirdCode:output_type -> shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse
+	64, // 64: shared.member.v1.MemberMemberService.RefreshSession:output_type -> shared.member.v1.MemberMemberServiceRefreshSessionResponse
+	65, // 65: shared.member.v1.MemberMemberService.ResolveDeviceAuthorization:output_type -> shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationResponse
+	66, // 66: shared.member.v1.MemberMemberService.DescribeAuthorization:output_type -> shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse
+	67, // 67: shared.member.v1.MemberMemberService.DecideAuthorization:output_type -> shared.member.v1.MemberMemberServiceDecideAuthorizationResponse
+	68, // 68: shared.member.v1.MemberMemberService.GetSecuritySummary:output_type -> shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse
+	69, // 69: shared.member.v1.MemberMemberService.BeginTotpEnrollment:output_type -> shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse
+	70, // 70: shared.member.v1.MemberMemberService.ConfirmTotpEnrollment:output_type -> shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentResponse
+	71, // 71: shared.member.v1.MemberMemberService.DisableTotp:output_type -> shared.member.v1.MemberMemberServiceDisableTotpResponse
+	72, // 72: shared.member.v1.MemberMemberService.BeginPasskeyEnrollment:output_type -> shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse
+	73, // 73: shared.member.v1.MemberMemberService.ConfirmPasskeyEnrollment:output_type -> shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentResponse
+	74, // 74: shared.member.v1.MemberMemberService.RemovePasskey:output_type -> shared.member.v1.MemberMemberServiceRemovePasskeyResponse
+	75, // 75: shared.member.v1.MemberMemberService.RememberDevice:output_type -> shared.member.v1.MemberMemberServiceRememberDeviceResponse
+	76, // 76: shared.member.v1.MemberMemberService.ForgetDevice:output_type -> shared.member.v1.MemberMemberServiceForgetDeviceResponse
+	77, // 77: shared.member.v1.MemberMemberService.BeginPasskeyLogin:output_type -> shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse
+	78, // 78: shared.member.v1.MemberMemberService.LoginByPasskey:output_type -> shared.member.v1.MemberMemberServiceLoginByPasskeyResponse
+	79, // 79: shared.member.v1.MemberMemberService.GetMyInfo:output_type -> shared.member.v1.MemberMemberServiceGetMyInfoResponse
+	80, // 80: shared.member.v1.MemberMemberService.Logout:output_type -> shared.member.v1.MemberMemberServiceLogoutResponse
+	81, // 81: shared.member.v1.MemberMemberService.UpdateMyIdentity:output_type -> shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse
+	82, // 82: shared.member.v1.MemberMemberService.CreateMyAvatarUploadCredential:output_type -> shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse
+	83, // 83: shared.member.v1.MemberMemberService.InitializeMyPassword:output_type -> shared.member.v1.MemberMemberServiceInitializeMyPasswordResponse
+	84, // 84: shared.member.v1.MemberMemberService.ChangeMyPassword:output_type -> shared.member.v1.MemberMemberServiceChangeMyPasswordResponse
+	85, // 85: shared.member.v1.MemberMemberService.BindMyContact:output_type -> shared.member.v1.MemberMemberServiceBindMyContactResponse
+	86, // 86: shared.member.v1.MemberMemberService.BindMyPassport:output_type -> shared.member.v1.MemberMemberServiceBindMyPassportResponse
+	87, // 87: shared.member.v1.MemberMemberService.UnbindMyPassport:output_type -> shared.member.v1.MemberMemberServiceUnbindMyPassportResponse
+	88, // 88: shared.member.v1.MemberMemberService.ListMyBindings:output_type -> shared.member.v1.MemberMemberServiceListMyBindingsResponse
+	89, // 89: shared.member.v1.MemberMemberService.BindMyThirdAccount:output_type -> shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse
+	90, // 90: shared.member.v1.MemberMemberService.UnbindMyThirdAccount:output_type -> shared.member.v1.MemberMemberServiceUnbindMyThirdAccountResponse
+	91, // 91: shared.member.v1.MemberMemberService.DeleteMyAccount:output_type -> shared.member.v1.MemberMemberServiceDeleteMyAccountResponse
+	46, // [46:92] is the sub-list for method output_type
+	0,  // [0:46] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

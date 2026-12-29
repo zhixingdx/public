@@ -28,7 +28,7 @@ var File_base_iam_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	" base/iam/v1/service_tenant.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/access.proto\x1a\x1ebase/iam/v1/message_auto.proto\x1a&base/iam/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xe4\xee\x01\n" +
+	" base/iam/v1/service_tenant.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/access.proto\x1a\x1ebase/iam/v1/message_auto.proto\x1a&base/iam/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xc4\xf3\x01\n" +
 	"\x10IamTenantService\x12\xbe\x01\n" +
 	"\x06Health\x12*.base.iam.v1.IamTenantServiceHealthRequest\x1a+.base.iam.v1.IamTenantServiceHealthResponse\"[\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02JZ(B&\n" +
 	"\x04HEAD\x12\x1e/api/tenant/v1/base/iam/health\x12\x1e/api/tenant/v1/base/iam/health\x12\xc2\x01\n" +
@@ -122,7 +122,10 @@ const file_base_iam_v1_service_tenant_proto_rawDesc = "" +
 	"\x1cCountCrossTenantStaffMembers\x12@.base.iam.v1.IamTenantServiceCountCrossTenantStaffMembersRequest\x1aA.base.iam.v1.IamTenantServiceCountCrossTenantStaffMembersResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/base/iam/crossTenantStaffMembers:count\x12\xd5\x01\n" +
 	"\x17GetStaffCollectionCache\x12;.base.iam.v1.IamTenantServiceGetStaffCollectionCacheRequest\x1a<.base.iam.v1.IamTenantServiceGetStaffCollectionCacheResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.\x12,/api/tenant/v1/base/iam/staffCollectionCache\x12\xb5\x01\n" +
 	"\rGetStaffCache\x121.base.iam.v1.IamTenantServiceGetStaffCacheRequest\x1a2.base.iam.v1.IamTenantServiceGetStaffCacheResponse\"=\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02,\x12*/api/tenant/v1/base/iam/staffCaches:lookup\x12\xc9\x01\n" +
-	"\x13BatchGetStaffCaches\x127.base.iam.v1.IamTenantServiceBatchGetStaffCachesRequest\x1a8.base.iam.v1.IamTenantServiceBatchGetStaffCachesResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.\x12,/api/tenant/v1/base/iam/staffCaches:batchGet\x12\xbf\x01\n" +
+	"\x13BatchGetStaffCaches\x127.base.iam.v1.IamTenantServiceBatchGetStaffCachesRequest\x1a8.base.iam.v1.IamTenantServiceBatchGetStaffCachesResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.\x12,/api/tenant/v1/base/iam/staffCaches:batchGet\x12\xd5\x01\n" +
+	"\x15BatchGetMyPreferences\x129.base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest\x1a:.base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse\"E\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/base/iam/me/preferences:batchGet\x12\xbf\x01\n" +
+	"\x10SaveMyPreference\x124.base.iam.v1.IamTenantServiceSaveMyPreferenceRequest\x1a5.base.iam.v1.IamTenantServiceSaveMyPreferenceResponse\">\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/base/iam/me/preferences:save\x12\xc3\x01\n" +
+	"\x11ResetMyPreference\x125.base.iam.v1.IamTenantServiceResetMyPreferenceRequest\x1a6.base.iam.v1.IamTenantServiceResetMyPreferenceResponse\"?\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/base/iam/me/preferences:reset\x12\xbf\x01\n" +
 	"\x12CreateThirdAuthURL\x126.base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest\x1a7.base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse\"8\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02*:\x01*\"%/api/tenant/v1/base/iam/thirdAuthUrls\x12\xbb\x01\n" +
 	"\x11CreatePasswordKey\x125.base.iam.v1.IamTenantServiceCreatePasswordKeyRequest\x1a6.base.iam.v1.IamTenantServiceCreatePasswordKeyResponse\"7\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02):\x01*\"$/api/tenant/v1/base/iam/passwordKeys\x12\xd6\x01\n" +
 	"\x16ResolveMyStaffBindings\x12:.base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest\x1a;.base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse\"C\x8a\xb5\x18\x04\b\a\x10\x04\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/base/iam/me/staffBindings:resolve\x12\xbe\x01\n" +
@@ -276,217 +279,223 @@ var file_base_iam_v1_service_tenant_proto_goTypes = []any{
 	(*IamTenantServiceGetStaffCollectionCacheRequest)(nil),          // 88: base.iam.v1.IamTenantServiceGetStaffCollectionCacheRequest
 	(*IamTenantServiceGetStaffCacheRequest)(nil),                    // 89: base.iam.v1.IamTenantServiceGetStaffCacheRequest
 	(*IamTenantServiceBatchGetStaffCachesRequest)(nil),              // 90: base.iam.v1.IamTenantServiceBatchGetStaffCachesRequest
-	(*IamTenantServiceCreateThirdAuthURLRequest)(nil),               // 91: base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest
-	(*IamTenantServiceCreatePasswordKeyRequest)(nil),                // 92: base.iam.v1.IamTenantServiceCreatePasswordKeyRequest
-	(*IamTenantServiceResolveMyStaffBindingsRequest)(nil),           // 93: base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest
-	(*IamTenantServiceProvisionMyStaffRequest)(nil),                 // 94: base.iam.v1.IamTenantServiceProvisionMyStaffRequest
-	(*IamTenantServiceLoginByUserRequest)(nil),                      // 95: base.iam.v1.IamTenantServiceLoginByUserRequest
-	(*IamTenantServiceCreateImageCaptchaRequest)(nil),               // 96: base.iam.v1.IamTenantServiceCreateImageCaptchaRequest
-	(*IamTenantServiceLoginRequest)(nil),                            // 97: base.iam.v1.IamTenantServiceLoginRequest
-	(*IamTenantServiceRefreshSessionRequest)(nil),                   // 98: base.iam.v1.IamTenantServiceRefreshSessionRequest
-	(*IamTenantServiceResolveDeviceAuthorizationRequest)(nil),       // 99: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationRequest
-	(*IamTenantServiceDescribeAuthorizationRequest)(nil),            // 100: base.iam.v1.IamTenantServiceDescribeAuthorizationRequest
-	(*IamTenantServiceDecideAuthorizationRequest)(nil),              // 101: base.iam.v1.IamTenantServiceDecideAuthorizationRequest
-	(*IamTenantServiceGetSecuritySummaryRequest)(nil),               // 102: base.iam.v1.IamTenantServiceGetSecuritySummaryRequest
-	(*IamTenantServiceBeginTotpEnrollmentRequest)(nil),              // 103: base.iam.v1.IamTenantServiceBeginTotpEnrollmentRequest
-	(*IamTenantServiceConfirmTotpEnrollmentRequest)(nil),            // 104: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentRequest
-	(*IamTenantServiceDisableTotpRequest)(nil),                      // 105: base.iam.v1.IamTenantServiceDisableTotpRequest
-	(*IamTenantServiceBeginPasskeyEnrollmentRequest)(nil),           // 106: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentRequest
-	(*IamTenantServiceConfirmPasskeyEnrollmentRequest)(nil),         // 107: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentRequest
-	(*IamTenantServiceRemovePasskeyRequest)(nil),                    // 108: base.iam.v1.IamTenantServiceRemovePasskeyRequest
-	(*IamTenantServiceRememberDeviceRequest)(nil),                   // 109: base.iam.v1.IamTenantServiceRememberDeviceRequest
-	(*IamTenantServiceForgetDeviceRequest)(nil),                     // 110: base.iam.v1.IamTenantServiceForgetDeviceRequest
-	(*IamTenantServiceBeginPasskeyLoginRequest)(nil),                // 111: base.iam.v1.IamTenantServiceBeginPasskeyLoginRequest
-	(*IamTenantServiceLoginByPasskeyRequest)(nil),                   // 112: base.iam.v1.IamTenantServiceLoginByPasskeyRequest
-	(*IamTenantServiceLogoutRequest)(nil),                           // 113: base.iam.v1.IamTenantServiceLogoutRequest
-	(*IamTenantServiceChangeMyPasswordRequest)(nil),                 // 114: base.iam.v1.IamTenantServiceChangeMyPasswordRequest
-	(*IamTenantServiceResetStaffPasswordRequest)(nil),               // 115: base.iam.v1.IamTenantServiceResetStaffPasswordRequest
-	(*IamTenantServiceGetMyStaffInfoRequest)(nil),                   // 116: base.iam.v1.IamTenantServiceGetMyStaffInfoRequest
-	(*IamTenantServiceGetTimestampRequest)(nil),                     // 117: base.iam.v1.IamTenantServiceGetTimestampRequest
-	(*IamTenantServiceCreateIDRequest)(nil),                         // 118: base.iam.v1.IamTenantServiceCreateIDRequest
-	(*IamTenantServiceGetMyMenuRequest)(nil),                        // 119: base.iam.v1.IamTenantServiceGetMyMenuRequest
-	(*IamTenantServiceCheckStaffPermissionRequest)(nil),             // 120: base.iam.v1.IamTenantServiceCheckStaffPermissionRequest
-	(*IamTenantServiceGetStaffRolesRequest)(nil),                    // 121: base.iam.v1.IamTenantServiceGetStaffRolesRequest
-	(*IamTenantServiceGetStaffPoliciesRequest)(nil),                 // 122: base.iam.v1.IamTenantServiceGetStaffPoliciesRequest
-	(*IamTenantServiceGetStaffOperationsRequest)(nil),               // 123: base.iam.v1.IamTenantServiceGetStaffOperationsRequest
-	(*IamTenantServiceGetTenantPoliciesRequest)(nil),                // 124: base.iam.v1.IamTenantServiceGetTenantPoliciesRequest
-	(*IamTenantServiceGetTenantPolicyTreeRequest)(nil),              // 125: base.iam.v1.IamTenantServiceGetTenantPolicyTreeRequest
-	(*IamTenantServiceGetMergedRoleTreeRequest)(nil),                // 126: base.iam.v1.IamTenantServiceGetMergedRoleTreeRequest
-	(*IamTenantServiceGetRolePoliciesRequest)(nil),                  // 127: base.iam.v1.IamTenantServiceGetRolePoliciesRequest
-	(*IamTenantServiceGetPrivateRolePoliciesRequest)(nil),           // 128: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesRequest
-	(*IamTenantServiceGrantPrivateRolePoliciesRequest)(nil),         // 129: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesRequest
-	(*IamTenantServiceRevokePrivateRolePoliciesRequest)(nil),        // 130: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesRequest
-	(*IamTenantServiceGetPrivateRoleOperationsRequest)(nil),         // 131: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsRequest
-	(*IamTenantServiceReplaceStaffRolesRequest)(nil),                // 132: base.iam.v1.IamTenantServiceReplaceStaffRolesRequest
-	(*IamTenantServiceGetRoleMembersRequest)(nil),                   // 133: base.iam.v1.IamTenantServiceGetRoleMembersRequest
-	(*IamTenantServiceReplaceRoleMembersRequest)(nil),               // 134: base.iam.v1.IamTenantServiceReplaceRoleMembersRequest
-	(*IamTenantServiceRemoveRoleMembersRequest)(nil),                // 135: base.iam.v1.IamTenantServiceRemoveRoleMembersRequest
-	(*IamTenantServiceAssignRoleMembersRequest)(nil),                // 136: base.iam.v1.IamTenantServiceAssignRoleMembersRequest
-	(*IamTenantServiceCreateMyUploadCredentialRequest)(nil),         // 137: base.iam.v1.IamTenantServiceCreateMyUploadCredentialRequest
-	(*IamTenantServiceGetDepartmentMembersRequest)(nil),             // 138: base.iam.v1.IamTenantServiceGetDepartmentMembersRequest
-	(*IamTenantServiceCreateInviteLinkRequest)(nil),                 // 139: base.iam.v1.IamTenantServiceCreateInviteLinkRequest
-	(*IamTenantServiceVerifyInviteLinkRequest)(nil),                 // 140: base.iam.v1.IamTenantServiceVerifyInviteLinkRequest
-	(*IamTenantServiceListGroupStaffMembersRequest)(nil),            // 141: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest
-	(*IamTenantServiceRemoveGroupStaffMembersRequest)(nil),          // 142: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersRequest
-	(*IamTenantServiceQueryAccessibleDepartmentsRequest)(nil),       // 143: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest
-	(*IamTenantServiceQueryAccessibleStaffMembersRequest)(nil),      // 144: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest
-	(*IamTenantServiceListStaffRecordsRequest)(nil),                 // 145: base.iam.v1.IamTenantServiceListStaffRecordsRequest
-	(*IamTenantServiceListMyOAuthTenantsRequest)(nil),               // 146: base.iam.v1.IamTenantServiceListMyOAuthTenantsRequest
-	(*IamTenantServiceGetThirdAuthProviderSettingsRequest)(nil),     // 147: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsRequest
-	(*IamTenantServiceUpdateThirdAuthProviderSettingsRequest)(nil),  // 148: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest
-	(*IamTenantServiceListThirdOAuthProvidersRequest)(nil),          // 149: base.iam.v1.IamTenantServiceListThirdOAuthProvidersRequest
-	(*IamTenantServiceLoginByThirdOAuthCodeRequest)(nil),            // 150: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeRequest
-	(*IamTenantServiceHealthResponse)(nil),                          // 151: base.iam.v1.IamTenantServiceHealthResponse
-	(*IamTenantServiceRestoreDepartmentResponse)(nil),               // 152: base.iam.v1.IamTenantServiceRestoreDepartmentResponse
-	(*IamTenantServiceCreateDepartmentResponse)(nil),                // 153: base.iam.v1.IamTenantServiceCreateDepartmentResponse
-	(*IamTenantServiceBatchCreateDepartmentsResponse)(nil),          // 154: base.iam.v1.IamTenantServiceBatchCreateDepartmentsResponse
-	(*IamTenantServiceUpdateDepartmentResponse)(nil),                // 155: base.iam.v1.IamTenantServiceUpdateDepartmentResponse
-	(*IamTenantServiceBatchUpdateDepartmentsResponse)(nil),          // 156: base.iam.v1.IamTenantServiceBatchUpdateDepartmentsResponse
-	(*IamTenantServiceGetDepartmentResponse)(nil),                   // 157: base.iam.v1.IamTenantServiceGetDepartmentResponse
-	(*IamTenantServiceBatchGetDepartmentsResponse)(nil),             // 158: base.iam.v1.IamTenantServiceBatchGetDepartmentsResponse
-	(*IamTenantServiceDeleteDepartmentsResponse)(nil),               // 159: base.iam.v1.IamTenantServiceDeleteDepartmentsResponse
-	(*IamTenantServiceFindUniqueDepartmentResponse)(nil),            // 160: base.iam.v1.IamTenantServiceFindUniqueDepartmentResponse
-	(*IamTenantServiceQueryDepartmentRowsResponse)(nil),             // 161: base.iam.v1.IamTenantServiceQueryDepartmentRowsResponse
-	(*IamTenantServiceListDepartmentsResponse)(nil),                 // 162: base.iam.v1.IamTenantServiceListDepartmentsResponse
-	(*IamTenantServiceListAllDepartmentsResponse)(nil),              // 163: base.iam.v1.IamTenantServiceListAllDepartmentsResponse
-	(*IamTenantServiceEnableDepartmentsResponse)(nil),               // 164: base.iam.v1.IamTenantServiceEnableDepartmentsResponse
-	(*IamTenantServiceDisableDepartmentsResponse)(nil),              // 165: base.iam.v1.IamTenantServiceDisableDepartmentsResponse
-	(*IamTenantServiceGetCrossTenantDepartmentResponse)(nil),        // 166: base.iam.v1.IamTenantServiceGetCrossTenantDepartmentResponse
-	(*IamTenantServiceBatchGetCrossTenantDepartmentsResponse)(nil),  // 167: base.iam.v1.IamTenantServiceBatchGetCrossTenantDepartmentsResponse
-	(*IamTenantServiceFindUniqueCrossTenantDepartmentResponse)(nil), // 168: base.iam.v1.IamTenantServiceFindUniqueCrossTenantDepartmentResponse
-	(*IamTenantServiceQueryCrossTenantDepartmentRowsResponse)(nil),  // 169: base.iam.v1.IamTenantServiceQueryCrossTenantDepartmentRowsResponse
-	(*IamTenantServiceListCrossTenantDepartmentsResponse)(nil),      // 170: base.iam.v1.IamTenantServiceListCrossTenantDepartmentsResponse
-	(*IamTenantServiceCountCrossTenantDepartmentsResponse)(nil),     // 171: base.iam.v1.IamTenantServiceCountCrossTenantDepartmentsResponse
-	(*IamTenantServiceGetDepartmentCollectionCacheResponse)(nil),    // 172: base.iam.v1.IamTenantServiceGetDepartmentCollectionCacheResponse
-	(*IamTenantServiceRestoreGroupResponse)(nil),                    // 173: base.iam.v1.IamTenantServiceRestoreGroupResponse
-	(*IamTenantServiceCreateGroupResponse)(nil),                     // 174: base.iam.v1.IamTenantServiceCreateGroupResponse
-	(*IamTenantServiceBatchCreateGroupsResponse)(nil),               // 175: base.iam.v1.IamTenantServiceBatchCreateGroupsResponse
-	(*IamTenantServiceUpdateGroupResponse)(nil),                     // 176: base.iam.v1.IamTenantServiceUpdateGroupResponse
-	(*IamTenantServiceBatchUpdateGroupsResponse)(nil),               // 177: base.iam.v1.IamTenantServiceBatchUpdateGroupsResponse
-	(*IamTenantServiceGetGroupResponse)(nil),                        // 178: base.iam.v1.IamTenantServiceGetGroupResponse
-	(*IamTenantServiceBatchGetGroupsResponse)(nil),                  // 179: base.iam.v1.IamTenantServiceBatchGetGroupsResponse
-	(*IamTenantServiceDeleteGroupsResponse)(nil),                    // 180: base.iam.v1.IamTenantServiceDeleteGroupsResponse
-	(*IamTenantServiceFindUniqueGroupResponse)(nil),                 // 181: base.iam.v1.IamTenantServiceFindUniqueGroupResponse
-	(*IamTenantServiceQueryGroupRowsResponse)(nil),                  // 182: base.iam.v1.IamTenantServiceQueryGroupRowsResponse
-	(*IamTenantServiceListGroupsResponse)(nil),                      // 183: base.iam.v1.IamTenantServiceListGroupsResponse
-	(*IamTenantServiceListAllGroupsResponse)(nil),                   // 184: base.iam.v1.IamTenantServiceListAllGroupsResponse
-	(*IamTenantServiceEnableGroupsResponse)(nil),                    // 185: base.iam.v1.IamTenantServiceEnableGroupsResponse
-	(*IamTenantServiceDisableGroupsResponse)(nil),                   // 186: base.iam.v1.IamTenantServiceDisableGroupsResponse
-	(*IamTenantServiceGetGroupCollectionCacheResponse)(nil),         // 187: base.iam.v1.IamTenantServiceGetGroupCollectionCacheResponse
-	(*IamTenantServiceCreateGroupMemberResponse)(nil),               // 188: base.iam.v1.IamTenantServiceCreateGroupMemberResponse
-	(*IamTenantServiceBatchCreateGroupMembersResponse)(nil),         // 189: base.iam.v1.IamTenantServiceBatchCreateGroupMembersResponse
-	(*IamTenantServiceUpdateGroupMemberResponse)(nil),               // 190: base.iam.v1.IamTenantServiceUpdateGroupMemberResponse
-	(*IamTenantServiceBatchUpdateGroupMembersResponse)(nil),         // 191: base.iam.v1.IamTenantServiceBatchUpdateGroupMembersResponse
-	(*IamTenantServiceGetGroupMemberResponse)(nil),                  // 192: base.iam.v1.IamTenantServiceGetGroupMemberResponse
-	(*IamTenantServiceBatchGetGroupMembersResponse)(nil),            // 193: base.iam.v1.IamTenantServiceBatchGetGroupMembersResponse
-	(*IamTenantServiceDeleteGroupMembersResponse)(nil),              // 194: base.iam.v1.IamTenantServiceDeleteGroupMembersResponse
-	(*IamTenantServiceFindUniqueGroupMemberResponse)(nil),           // 195: base.iam.v1.IamTenantServiceFindUniqueGroupMemberResponse
-	(*IamTenantServiceQueryGroupMemberRowsResponse)(nil),            // 196: base.iam.v1.IamTenantServiceQueryGroupMemberRowsResponse
-	(*IamTenantServiceListGroupMembersResponse)(nil),                // 197: base.iam.v1.IamTenantServiceListGroupMembersResponse
-	(*IamTenantServiceListAllGroupMembersResponse)(nil),             // 198: base.iam.v1.IamTenantServiceListAllGroupMembersResponse
-	(*IamTenantServiceEnableGroupMembersResponse)(nil),              // 199: base.iam.v1.IamTenantServiceEnableGroupMembersResponse
-	(*IamTenantServiceDisableGroupMembersResponse)(nil),             // 200: base.iam.v1.IamTenantServiceDisableGroupMembersResponse
-	(*IamTenantServiceGetGroupMemberCollectionCacheResponse)(nil),   // 201: base.iam.v1.IamTenantServiceGetGroupMemberCollectionCacheResponse
-	(*IamTenantServiceCreatePrivateRoleResponse)(nil),               // 202: base.iam.v1.IamTenantServiceCreatePrivateRoleResponse
-	(*IamTenantServiceBatchCreatePrivateRolesResponse)(nil),         // 203: base.iam.v1.IamTenantServiceBatchCreatePrivateRolesResponse
-	(*IamTenantServiceUpdatePrivateRoleResponse)(nil),               // 204: base.iam.v1.IamTenantServiceUpdatePrivateRoleResponse
-	(*IamTenantServiceBatchUpdatePrivateRolesResponse)(nil),         // 205: base.iam.v1.IamTenantServiceBatchUpdatePrivateRolesResponse
-	(*IamTenantServiceGetPrivateRoleResponse)(nil),                  // 206: base.iam.v1.IamTenantServiceGetPrivateRoleResponse
-	(*IamTenantServiceBatchGetPrivateRolesResponse)(nil),            // 207: base.iam.v1.IamTenantServiceBatchGetPrivateRolesResponse
-	(*IamTenantServiceDeletePrivateRolesResponse)(nil),              // 208: base.iam.v1.IamTenantServiceDeletePrivateRolesResponse
-	(*IamTenantServiceFindUniquePrivateRoleResponse)(nil),           // 209: base.iam.v1.IamTenantServiceFindUniquePrivateRoleResponse
-	(*IamTenantServiceQueryPrivateRoleRowsResponse)(nil),            // 210: base.iam.v1.IamTenantServiceQueryPrivateRoleRowsResponse
-	(*IamTenantServiceListPrivateRolesResponse)(nil),                // 211: base.iam.v1.IamTenantServiceListPrivateRolesResponse
-	(*IamTenantServiceListAllPrivateRolesResponse)(nil),             // 212: base.iam.v1.IamTenantServiceListAllPrivateRolesResponse
-	(*IamTenantServiceRestoreStaffResponse)(nil),                    // 213: base.iam.v1.IamTenantServiceRestoreStaffResponse
-	(*IamTenantServiceCreateStaffResponse)(nil),                     // 214: base.iam.v1.IamTenantServiceCreateStaffResponse
-	(*IamTenantServiceBatchCreateStaffMembersResponse)(nil),         // 215: base.iam.v1.IamTenantServiceBatchCreateStaffMembersResponse
-	(*IamTenantServiceUpdateStaffResponse)(nil),                     // 216: base.iam.v1.IamTenantServiceUpdateStaffResponse
-	(*IamTenantServiceBatchUpdateStaffMembersResponse)(nil),         // 217: base.iam.v1.IamTenantServiceBatchUpdateStaffMembersResponse
-	(*IamTenantServiceGetStaffResponse)(nil),                        // 218: base.iam.v1.IamTenantServiceGetStaffResponse
-	(*IamTenantServiceBatchGetStaffMembersResponse)(nil),            // 219: base.iam.v1.IamTenantServiceBatchGetStaffMembersResponse
-	(*IamTenantServiceDeleteStaffMembersResponse)(nil),              // 220: base.iam.v1.IamTenantServiceDeleteStaffMembersResponse
-	(*IamTenantServiceFindUniqueStaffResponse)(nil),                 // 221: base.iam.v1.IamTenantServiceFindUniqueStaffResponse
-	(*IamTenantServiceQueryStaffRowsResponse)(nil),                  // 222: base.iam.v1.IamTenantServiceQueryStaffRowsResponse
-	(*IamTenantServiceCountStaffMembersResponse)(nil),               // 223: base.iam.v1.IamTenantServiceCountStaffMembersResponse
-	(*IamTenantServiceListStaffMembersResponse)(nil),                // 224: base.iam.v1.IamTenantServiceListStaffMembersResponse
-	(*IamTenantServiceListAllStaffMembersResponse)(nil),             // 225: base.iam.v1.IamTenantServiceListAllStaffMembersResponse
-	(*IamTenantServiceEnableStaffMembersResponse)(nil),              // 226: base.iam.v1.IamTenantServiceEnableStaffMembersResponse
-	(*IamTenantServiceDisableStaffMembersResponse)(nil),             // 227: base.iam.v1.IamTenantServiceDisableStaffMembersResponse
-	(*IamTenantServiceGetPublicStaffResponse)(nil),                  // 228: base.iam.v1.IamTenantServiceGetPublicStaffResponse
-	(*IamTenantServiceBatchGetPublicStaffMembersResponse)(nil),      // 229: base.iam.v1.IamTenantServiceBatchGetPublicStaffMembersResponse
-	(*IamTenantServiceQueryPublicStaffRowsResponse)(nil),            // 230: base.iam.v1.IamTenantServiceQueryPublicStaffRowsResponse
-	(*IamTenantServiceListPublicStaffMembersResponse)(nil),          // 231: base.iam.v1.IamTenantServiceListPublicStaffMembersResponse
-	(*IamTenantServiceListAllPublicStaffMembersResponse)(nil),       // 232: base.iam.v1.IamTenantServiceListAllPublicStaffMembersResponse
-	(*IamTenantServiceGetCrossTenantStaffResponse)(nil),             // 233: base.iam.v1.IamTenantServiceGetCrossTenantStaffResponse
-	(*IamTenantServiceBatchGetCrossTenantStaffMembersResponse)(nil), // 234: base.iam.v1.IamTenantServiceBatchGetCrossTenantStaffMembersResponse
-	(*IamTenantServiceFindUniqueCrossTenantStaffResponse)(nil),      // 235: base.iam.v1.IamTenantServiceFindUniqueCrossTenantStaffResponse
-	(*IamTenantServiceQueryCrossTenantStaffRowsResponse)(nil),       // 236: base.iam.v1.IamTenantServiceQueryCrossTenantStaffRowsResponse
-	(*IamTenantServiceListCrossTenantStaffMembersResponse)(nil),     // 237: base.iam.v1.IamTenantServiceListCrossTenantStaffMembersResponse
-	(*IamTenantServiceCountCrossTenantStaffMembersResponse)(nil),    // 238: base.iam.v1.IamTenantServiceCountCrossTenantStaffMembersResponse
-	(*IamTenantServiceGetStaffCollectionCacheResponse)(nil),         // 239: base.iam.v1.IamTenantServiceGetStaffCollectionCacheResponse
-	(*IamTenantServiceGetStaffCacheResponse)(nil),                   // 240: base.iam.v1.IamTenantServiceGetStaffCacheResponse
-	(*IamTenantServiceBatchGetStaffCachesResponse)(nil),             // 241: base.iam.v1.IamTenantServiceBatchGetStaffCachesResponse
-	(*IamTenantServiceCreateThirdAuthURLResponse)(nil),              // 242: base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse
-	(*IamTenantServiceCreatePasswordKeyResponse)(nil),               // 243: base.iam.v1.IamTenantServiceCreatePasswordKeyResponse
-	(*IamTenantServiceResolveMyStaffBindingsResponse)(nil),          // 244: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse
-	(*IamTenantServiceProvisionMyStaffResponse)(nil),                // 245: base.iam.v1.IamTenantServiceProvisionMyStaffResponse
-	(*IamTenantServiceLoginByUserResponse)(nil),                     // 246: base.iam.v1.IamTenantServiceLoginByUserResponse
-	(*IamTenantServiceCreateImageCaptchaResponse)(nil),              // 247: base.iam.v1.IamTenantServiceCreateImageCaptchaResponse
-	(*IamTenantServiceLoginResponse)(nil),                           // 248: base.iam.v1.IamTenantServiceLoginResponse
-	(*IamTenantServiceRefreshSessionResponse)(nil),                  // 249: base.iam.v1.IamTenantServiceRefreshSessionResponse
-	(*IamTenantServiceResolveDeviceAuthorizationResponse)(nil),      // 250: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationResponse
-	(*IamTenantServiceDescribeAuthorizationResponse)(nil),           // 251: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse
-	(*IamTenantServiceDecideAuthorizationResponse)(nil),             // 252: base.iam.v1.IamTenantServiceDecideAuthorizationResponse
-	(*IamTenantServiceGetSecuritySummaryResponse)(nil),              // 253: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse
-	(*IamTenantServiceBeginTotpEnrollmentResponse)(nil),             // 254: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse
-	(*IamTenantServiceConfirmTotpEnrollmentResponse)(nil),           // 255: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentResponse
-	(*IamTenantServiceDisableTotpResponse)(nil),                     // 256: base.iam.v1.IamTenantServiceDisableTotpResponse
-	(*IamTenantServiceBeginPasskeyEnrollmentResponse)(nil),          // 257: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse
-	(*IamTenantServiceConfirmPasskeyEnrollmentResponse)(nil),        // 258: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentResponse
-	(*IamTenantServiceRemovePasskeyResponse)(nil),                   // 259: base.iam.v1.IamTenantServiceRemovePasskeyResponse
-	(*IamTenantServiceRememberDeviceResponse)(nil),                  // 260: base.iam.v1.IamTenantServiceRememberDeviceResponse
-	(*IamTenantServiceForgetDeviceResponse)(nil),                    // 261: base.iam.v1.IamTenantServiceForgetDeviceResponse
-	(*IamTenantServiceBeginPasskeyLoginResponse)(nil),               // 262: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse
-	(*IamTenantServiceLoginByPasskeyResponse)(nil),                  // 263: base.iam.v1.IamTenantServiceLoginByPasskeyResponse
-	(*IamTenantServiceLogoutResponse)(nil),                          // 264: base.iam.v1.IamTenantServiceLogoutResponse
-	(*IamTenantServiceChangeMyPasswordResponse)(nil),                // 265: base.iam.v1.IamTenantServiceChangeMyPasswordResponse
-	(*IamTenantServiceResetStaffPasswordResponse)(nil),              // 266: base.iam.v1.IamTenantServiceResetStaffPasswordResponse
-	(*IamTenantServiceGetMyStaffInfoResponse)(nil),                  // 267: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse
-	(*IamTenantServiceGetTimestampResponse)(nil),                    // 268: base.iam.v1.IamTenantServiceGetTimestampResponse
-	(*IamTenantServiceCreateIDResponse)(nil),                        // 269: base.iam.v1.IamTenantServiceCreateIDResponse
-	(*IamTenantServiceGetMyMenuResponse)(nil),                       // 270: base.iam.v1.IamTenantServiceGetMyMenuResponse
-	(*IamTenantServiceCheckStaffPermissionResponse)(nil),            // 271: base.iam.v1.IamTenantServiceCheckStaffPermissionResponse
-	(*IamTenantServiceGetStaffRolesResponse)(nil),                   // 272: base.iam.v1.IamTenantServiceGetStaffRolesResponse
-	(*IamTenantServiceGetStaffPoliciesResponse)(nil),                // 273: base.iam.v1.IamTenantServiceGetStaffPoliciesResponse
-	(*IamTenantServiceGetStaffOperationsResponse)(nil),              // 274: base.iam.v1.IamTenantServiceGetStaffOperationsResponse
-	(*IamTenantServiceGetTenantPoliciesResponse)(nil),               // 275: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse
-	(*IamTenantServiceGetTenantPolicyTreeResponse)(nil),             // 276: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse
-	(*IamTenantServiceGetMergedRoleTreeResponse)(nil),               // 277: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse
-	(*IamTenantServiceGetRolePoliciesResponse)(nil),                 // 278: base.iam.v1.IamTenantServiceGetRolePoliciesResponse
-	(*IamTenantServiceGetPrivateRolePoliciesResponse)(nil),          // 279: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesResponse
-	(*IamTenantServiceGrantPrivateRolePoliciesResponse)(nil),        // 280: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesResponse
-	(*IamTenantServiceRevokePrivateRolePoliciesResponse)(nil),       // 281: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesResponse
-	(*IamTenantServiceGetPrivateRoleOperationsResponse)(nil),        // 282: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsResponse
-	(*IamTenantServiceReplaceStaffRolesResponse)(nil),               // 283: base.iam.v1.IamTenantServiceReplaceStaffRolesResponse
-	(*IamTenantServiceGetRoleMembersResponse)(nil),                  // 284: base.iam.v1.IamTenantServiceGetRoleMembersResponse
-	(*IamTenantServiceReplaceRoleMembersResponse)(nil),              // 285: base.iam.v1.IamTenantServiceReplaceRoleMembersResponse
-	(*IamTenantServiceRemoveRoleMembersResponse)(nil),               // 286: base.iam.v1.IamTenantServiceRemoveRoleMembersResponse
-	(*IamTenantServiceAssignRoleMembersResponse)(nil),               // 287: base.iam.v1.IamTenantServiceAssignRoleMembersResponse
-	(*IamTenantServiceCreateMyUploadCredentialResponse)(nil),        // 288: base.iam.v1.IamTenantServiceCreateMyUploadCredentialResponse
-	(*IamTenantServiceGetDepartmentMembersResponse)(nil),            // 289: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse
-	(*IamTenantServiceCreateInviteLinkResponse)(nil),                // 290: base.iam.v1.IamTenantServiceCreateInviteLinkResponse
-	(*IamTenantServiceVerifyInviteLinkResponse)(nil),                // 291: base.iam.v1.IamTenantServiceVerifyInviteLinkResponse
-	(*IamTenantServiceListGroupStaffMembersResponse)(nil),           // 292: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse
-	(*IamTenantServiceRemoveGroupStaffMembersResponse)(nil),         // 293: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersResponse
-	(*IamTenantServiceQueryAccessibleDepartmentsResponse)(nil),      // 294: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse
-	(*IamTenantServiceQueryAccessibleStaffMembersResponse)(nil),     // 295: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse
-	(*IamTenantServiceListStaffRecordsResponse)(nil),                // 296: base.iam.v1.IamTenantServiceListStaffRecordsResponse
-	(*IamTenantServiceListMyOAuthTenantsResponse)(nil),              // 297: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse
-	(*IamTenantServiceGetThirdAuthProviderSettingsResponse)(nil),    // 298: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse
-	(*IamTenantServiceUpdateThirdAuthProviderSettingsResponse)(nil), // 299: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsResponse
-	(*IamTenantServiceListThirdOAuthProvidersResponse)(nil),         // 300: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse
-	(*IamTenantServiceLoginByThirdOAuthCodeResponse)(nil),           // 301: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse
+	(*IamTenantServiceBatchGetMyPreferencesRequest)(nil),            // 91: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest
+	(*IamTenantServiceSaveMyPreferenceRequest)(nil),                 // 92: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest
+	(*IamTenantServiceResetMyPreferenceRequest)(nil),                // 93: base.iam.v1.IamTenantServiceResetMyPreferenceRequest
+	(*IamTenantServiceCreateThirdAuthURLRequest)(nil),               // 94: base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest
+	(*IamTenantServiceCreatePasswordKeyRequest)(nil),                // 95: base.iam.v1.IamTenantServiceCreatePasswordKeyRequest
+	(*IamTenantServiceResolveMyStaffBindingsRequest)(nil),           // 96: base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest
+	(*IamTenantServiceProvisionMyStaffRequest)(nil),                 // 97: base.iam.v1.IamTenantServiceProvisionMyStaffRequest
+	(*IamTenantServiceLoginByUserRequest)(nil),                      // 98: base.iam.v1.IamTenantServiceLoginByUserRequest
+	(*IamTenantServiceCreateImageCaptchaRequest)(nil),               // 99: base.iam.v1.IamTenantServiceCreateImageCaptchaRequest
+	(*IamTenantServiceLoginRequest)(nil),                            // 100: base.iam.v1.IamTenantServiceLoginRequest
+	(*IamTenantServiceRefreshSessionRequest)(nil),                   // 101: base.iam.v1.IamTenantServiceRefreshSessionRequest
+	(*IamTenantServiceResolveDeviceAuthorizationRequest)(nil),       // 102: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationRequest
+	(*IamTenantServiceDescribeAuthorizationRequest)(nil),            // 103: base.iam.v1.IamTenantServiceDescribeAuthorizationRequest
+	(*IamTenantServiceDecideAuthorizationRequest)(nil),              // 104: base.iam.v1.IamTenantServiceDecideAuthorizationRequest
+	(*IamTenantServiceGetSecuritySummaryRequest)(nil),               // 105: base.iam.v1.IamTenantServiceGetSecuritySummaryRequest
+	(*IamTenantServiceBeginTotpEnrollmentRequest)(nil),              // 106: base.iam.v1.IamTenantServiceBeginTotpEnrollmentRequest
+	(*IamTenantServiceConfirmTotpEnrollmentRequest)(nil),            // 107: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentRequest
+	(*IamTenantServiceDisableTotpRequest)(nil),                      // 108: base.iam.v1.IamTenantServiceDisableTotpRequest
+	(*IamTenantServiceBeginPasskeyEnrollmentRequest)(nil),           // 109: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentRequest
+	(*IamTenantServiceConfirmPasskeyEnrollmentRequest)(nil),         // 110: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentRequest
+	(*IamTenantServiceRemovePasskeyRequest)(nil),                    // 111: base.iam.v1.IamTenantServiceRemovePasskeyRequest
+	(*IamTenantServiceRememberDeviceRequest)(nil),                   // 112: base.iam.v1.IamTenantServiceRememberDeviceRequest
+	(*IamTenantServiceForgetDeviceRequest)(nil),                     // 113: base.iam.v1.IamTenantServiceForgetDeviceRequest
+	(*IamTenantServiceBeginPasskeyLoginRequest)(nil),                // 114: base.iam.v1.IamTenantServiceBeginPasskeyLoginRequest
+	(*IamTenantServiceLoginByPasskeyRequest)(nil),                   // 115: base.iam.v1.IamTenantServiceLoginByPasskeyRequest
+	(*IamTenantServiceLogoutRequest)(nil),                           // 116: base.iam.v1.IamTenantServiceLogoutRequest
+	(*IamTenantServiceChangeMyPasswordRequest)(nil),                 // 117: base.iam.v1.IamTenantServiceChangeMyPasswordRequest
+	(*IamTenantServiceResetStaffPasswordRequest)(nil),               // 118: base.iam.v1.IamTenantServiceResetStaffPasswordRequest
+	(*IamTenantServiceGetMyStaffInfoRequest)(nil),                   // 119: base.iam.v1.IamTenantServiceGetMyStaffInfoRequest
+	(*IamTenantServiceGetTimestampRequest)(nil),                     // 120: base.iam.v1.IamTenantServiceGetTimestampRequest
+	(*IamTenantServiceCreateIDRequest)(nil),                         // 121: base.iam.v1.IamTenantServiceCreateIDRequest
+	(*IamTenantServiceGetMyMenuRequest)(nil),                        // 122: base.iam.v1.IamTenantServiceGetMyMenuRequest
+	(*IamTenantServiceCheckStaffPermissionRequest)(nil),             // 123: base.iam.v1.IamTenantServiceCheckStaffPermissionRequest
+	(*IamTenantServiceGetStaffRolesRequest)(nil),                    // 124: base.iam.v1.IamTenantServiceGetStaffRolesRequest
+	(*IamTenantServiceGetStaffPoliciesRequest)(nil),                 // 125: base.iam.v1.IamTenantServiceGetStaffPoliciesRequest
+	(*IamTenantServiceGetStaffOperationsRequest)(nil),               // 126: base.iam.v1.IamTenantServiceGetStaffOperationsRequest
+	(*IamTenantServiceGetTenantPoliciesRequest)(nil),                // 127: base.iam.v1.IamTenantServiceGetTenantPoliciesRequest
+	(*IamTenantServiceGetTenantPolicyTreeRequest)(nil),              // 128: base.iam.v1.IamTenantServiceGetTenantPolicyTreeRequest
+	(*IamTenantServiceGetMergedRoleTreeRequest)(nil),                // 129: base.iam.v1.IamTenantServiceGetMergedRoleTreeRequest
+	(*IamTenantServiceGetRolePoliciesRequest)(nil),                  // 130: base.iam.v1.IamTenantServiceGetRolePoliciesRequest
+	(*IamTenantServiceGetPrivateRolePoliciesRequest)(nil),           // 131: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesRequest
+	(*IamTenantServiceGrantPrivateRolePoliciesRequest)(nil),         // 132: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesRequest
+	(*IamTenantServiceRevokePrivateRolePoliciesRequest)(nil),        // 133: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesRequest
+	(*IamTenantServiceGetPrivateRoleOperationsRequest)(nil),         // 134: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsRequest
+	(*IamTenantServiceReplaceStaffRolesRequest)(nil),                // 135: base.iam.v1.IamTenantServiceReplaceStaffRolesRequest
+	(*IamTenantServiceGetRoleMembersRequest)(nil),                   // 136: base.iam.v1.IamTenantServiceGetRoleMembersRequest
+	(*IamTenantServiceReplaceRoleMembersRequest)(nil),               // 137: base.iam.v1.IamTenantServiceReplaceRoleMembersRequest
+	(*IamTenantServiceRemoveRoleMembersRequest)(nil),                // 138: base.iam.v1.IamTenantServiceRemoveRoleMembersRequest
+	(*IamTenantServiceAssignRoleMembersRequest)(nil),                // 139: base.iam.v1.IamTenantServiceAssignRoleMembersRequest
+	(*IamTenantServiceCreateMyUploadCredentialRequest)(nil),         // 140: base.iam.v1.IamTenantServiceCreateMyUploadCredentialRequest
+	(*IamTenantServiceGetDepartmentMembersRequest)(nil),             // 141: base.iam.v1.IamTenantServiceGetDepartmentMembersRequest
+	(*IamTenantServiceCreateInviteLinkRequest)(nil),                 // 142: base.iam.v1.IamTenantServiceCreateInviteLinkRequest
+	(*IamTenantServiceVerifyInviteLinkRequest)(nil),                 // 143: base.iam.v1.IamTenantServiceVerifyInviteLinkRequest
+	(*IamTenantServiceListGroupStaffMembersRequest)(nil),            // 144: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest
+	(*IamTenantServiceRemoveGroupStaffMembersRequest)(nil),          // 145: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersRequest
+	(*IamTenantServiceQueryAccessibleDepartmentsRequest)(nil),       // 146: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest
+	(*IamTenantServiceQueryAccessibleStaffMembersRequest)(nil),      // 147: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest
+	(*IamTenantServiceListStaffRecordsRequest)(nil),                 // 148: base.iam.v1.IamTenantServiceListStaffRecordsRequest
+	(*IamTenantServiceListMyOAuthTenantsRequest)(nil),               // 149: base.iam.v1.IamTenantServiceListMyOAuthTenantsRequest
+	(*IamTenantServiceGetThirdAuthProviderSettingsRequest)(nil),     // 150: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsRequest
+	(*IamTenantServiceUpdateThirdAuthProviderSettingsRequest)(nil),  // 151: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest
+	(*IamTenantServiceListThirdOAuthProvidersRequest)(nil),          // 152: base.iam.v1.IamTenantServiceListThirdOAuthProvidersRequest
+	(*IamTenantServiceLoginByThirdOAuthCodeRequest)(nil),            // 153: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeRequest
+	(*IamTenantServiceHealthResponse)(nil),                          // 154: base.iam.v1.IamTenantServiceHealthResponse
+	(*IamTenantServiceRestoreDepartmentResponse)(nil),               // 155: base.iam.v1.IamTenantServiceRestoreDepartmentResponse
+	(*IamTenantServiceCreateDepartmentResponse)(nil),                // 156: base.iam.v1.IamTenantServiceCreateDepartmentResponse
+	(*IamTenantServiceBatchCreateDepartmentsResponse)(nil),          // 157: base.iam.v1.IamTenantServiceBatchCreateDepartmentsResponse
+	(*IamTenantServiceUpdateDepartmentResponse)(nil),                // 158: base.iam.v1.IamTenantServiceUpdateDepartmentResponse
+	(*IamTenantServiceBatchUpdateDepartmentsResponse)(nil),          // 159: base.iam.v1.IamTenantServiceBatchUpdateDepartmentsResponse
+	(*IamTenantServiceGetDepartmentResponse)(nil),                   // 160: base.iam.v1.IamTenantServiceGetDepartmentResponse
+	(*IamTenantServiceBatchGetDepartmentsResponse)(nil),             // 161: base.iam.v1.IamTenantServiceBatchGetDepartmentsResponse
+	(*IamTenantServiceDeleteDepartmentsResponse)(nil),               // 162: base.iam.v1.IamTenantServiceDeleteDepartmentsResponse
+	(*IamTenantServiceFindUniqueDepartmentResponse)(nil),            // 163: base.iam.v1.IamTenantServiceFindUniqueDepartmentResponse
+	(*IamTenantServiceQueryDepartmentRowsResponse)(nil),             // 164: base.iam.v1.IamTenantServiceQueryDepartmentRowsResponse
+	(*IamTenantServiceListDepartmentsResponse)(nil),                 // 165: base.iam.v1.IamTenantServiceListDepartmentsResponse
+	(*IamTenantServiceListAllDepartmentsResponse)(nil),              // 166: base.iam.v1.IamTenantServiceListAllDepartmentsResponse
+	(*IamTenantServiceEnableDepartmentsResponse)(nil),               // 167: base.iam.v1.IamTenantServiceEnableDepartmentsResponse
+	(*IamTenantServiceDisableDepartmentsResponse)(nil),              // 168: base.iam.v1.IamTenantServiceDisableDepartmentsResponse
+	(*IamTenantServiceGetCrossTenantDepartmentResponse)(nil),        // 169: base.iam.v1.IamTenantServiceGetCrossTenantDepartmentResponse
+	(*IamTenantServiceBatchGetCrossTenantDepartmentsResponse)(nil),  // 170: base.iam.v1.IamTenantServiceBatchGetCrossTenantDepartmentsResponse
+	(*IamTenantServiceFindUniqueCrossTenantDepartmentResponse)(nil), // 171: base.iam.v1.IamTenantServiceFindUniqueCrossTenantDepartmentResponse
+	(*IamTenantServiceQueryCrossTenantDepartmentRowsResponse)(nil),  // 172: base.iam.v1.IamTenantServiceQueryCrossTenantDepartmentRowsResponse
+	(*IamTenantServiceListCrossTenantDepartmentsResponse)(nil),      // 173: base.iam.v1.IamTenantServiceListCrossTenantDepartmentsResponse
+	(*IamTenantServiceCountCrossTenantDepartmentsResponse)(nil),     // 174: base.iam.v1.IamTenantServiceCountCrossTenantDepartmentsResponse
+	(*IamTenantServiceGetDepartmentCollectionCacheResponse)(nil),    // 175: base.iam.v1.IamTenantServiceGetDepartmentCollectionCacheResponse
+	(*IamTenantServiceRestoreGroupResponse)(nil),                    // 176: base.iam.v1.IamTenantServiceRestoreGroupResponse
+	(*IamTenantServiceCreateGroupResponse)(nil),                     // 177: base.iam.v1.IamTenantServiceCreateGroupResponse
+	(*IamTenantServiceBatchCreateGroupsResponse)(nil),               // 178: base.iam.v1.IamTenantServiceBatchCreateGroupsResponse
+	(*IamTenantServiceUpdateGroupResponse)(nil),                     // 179: base.iam.v1.IamTenantServiceUpdateGroupResponse
+	(*IamTenantServiceBatchUpdateGroupsResponse)(nil),               // 180: base.iam.v1.IamTenantServiceBatchUpdateGroupsResponse
+	(*IamTenantServiceGetGroupResponse)(nil),                        // 181: base.iam.v1.IamTenantServiceGetGroupResponse
+	(*IamTenantServiceBatchGetGroupsResponse)(nil),                  // 182: base.iam.v1.IamTenantServiceBatchGetGroupsResponse
+	(*IamTenantServiceDeleteGroupsResponse)(nil),                    // 183: base.iam.v1.IamTenantServiceDeleteGroupsResponse
+	(*IamTenantServiceFindUniqueGroupResponse)(nil),                 // 184: base.iam.v1.IamTenantServiceFindUniqueGroupResponse
+	(*IamTenantServiceQueryGroupRowsResponse)(nil),                  // 185: base.iam.v1.IamTenantServiceQueryGroupRowsResponse
+	(*IamTenantServiceListGroupsResponse)(nil),                      // 186: base.iam.v1.IamTenantServiceListGroupsResponse
+	(*IamTenantServiceListAllGroupsResponse)(nil),                   // 187: base.iam.v1.IamTenantServiceListAllGroupsResponse
+	(*IamTenantServiceEnableGroupsResponse)(nil),                    // 188: base.iam.v1.IamTenantServiceEnableGroupsResponse
+	(*IamTenantServiceDisableGroupsResponse)(nil),                   // 189: base.iam.v1.IamTenantServiceDisableGroupsResponse
+	(*IamTenantServiceGetGroupCollectionCacheResponse)(nil),         // 190: base.iam.v1.IamTenantServiceGetGroupCollectionCacheResponse
+	(*IamTenantServiceCreateGroupMemberResponse)(nil),               // 191: base.iam.v1.IamTenantServiceCreateGroupMemberResponse
+	(*IamTenantServiceBatchCreateGroupMembersResponse)(nil),         // 192: base.iam.v1.IamTenantServiceBatchCreateGroupMembersResponse
+	(*IamTenantServiceUpdateGroupMemberResponse)(nil),               // 193: base.iam.v1.IamTenantServiceUpdateGroupMemberResponse
+	(*IamTenantServiceBatchUpdateGroupMembersResponse)(nil),         // 194: base.iam.v1.IamTenantServiceBatchUpdateGroupMembersResponse
+	(*IamTenantServiceGetGroupMemberResponse)(nil),                  // 195: base.iam.v1.IamTenantServiceGetGroupMemberResponse
+	(*IamTenantServiceBatchGetGroupMembersResponse)(nil),            // 196: base.iam.v1.IamTenantServiceBatchGetGroupMembersResponse
+	(*IamTenantServiceDeleteGroupMembersResponse)(nil),              // 197: base.iam.v1.IamTenantServiceDeleteGroupMembersResponse
+	(*IamTenantServiceFindUniqueGroupMemberResponse)(nil),           // 198: base.iam.v1.IamTenantServiceFindUniqueGroupMemberResponse
+	(*IamTenantServiceQueryGroupMemberRowsResponse)(nil),            // 199: base.iam.v1.IamTenantServiceQueryGroupMemberRowsResponse
+	(*IamTenantServiceListGroupMembersResponse)(nil),                // 200: base.iam.v1.IamTenantServiceListGroupMembersResponse
+	(*IamTenantServiceListAllGroupMembersResponse)(nil),             // 201: base.iam.v1.IamTenantServiceListAllGroupMembersResponse
+	(*IamTenantServiceEnableGroupMembersResponse)(nil),              // 202: base.iam.v1.IamTenantServiceEnableGroupMembersResponse
+	(*IamTenantServiceDisableGroupMembersResponse)(nil),             // 203: base.iam.v1.IamTenantServiceDisableGroupMembersResponse
+	(*IamTenantServiceGetGroupMemberCollectionCacheResponse)(nil),   // 204: base.iam.v1.IamTenantServiceGetGroupMemberCollectionCacheResponse
+	(*IamTenantServiceCreatePrivateRoleResponse)(nil),               // 205: base.iam.v1.IamTenantServiceCreatePrivateRoleResponse
+	(*IamTenantServiceBatchCreatePrivateRolesResponse)(nil),         // 206: base.iam.v1.IamTenantServiceBatchCreatePrivateRolesResponse
+	(*IamTenantServiceUpdatePrivateRoleResponse)(nil),               // 207: base.iam.v1.IamTenantServiceUpdatePrivateRoleResponse
+	(*IamTenantServiceBatchUpdatePrivateRolesResponse)(nil),         // 208: base.iam.v1.IamTenantServiceBatchUpdatePrivateRolesResponse
+	(*IamTenantServiceGetPrivateRoleResponse)(nil),                  // 209: base.iam.v1.IamTenantServiceGetPrivateRoleResponse
+	(*IamTenantServiceBatchGetPrivateRolesResponse)(nil),            // 210: base.iam.v1.IamTenantServiceBatchGetPrivateRolesResponse
+	(*IamTenantServiceDeletePrivateRolesResponse)(nil),              // 211: base.iam.v1.IamTenantServiceDeletePrivateRolesResponse
+	(*IamTenantServiceFindUniquePrivateRoleResponse)(nil),           // 212: base.iam.v1.IamTenantServiceFindUniquePrivateRoleResponse
+	(*IamTenantServiceQueryPrivateRoleRowsResponse)(nil),            // 213: base.iam.v1.IamTenantServiceQueryPrivateRoleRowsResponse
+	(*IamTenantServiceListPrivateRolesResponse)(nil),                // 214: base.iam.v1.IamTenantServiceListPrivateRolesResponse
+	(*IamTenantServiceListAllPrivateRolesResponse)(nil),             // 215: base.iam.v1.IamTenantServiceListAllPrivateRolesResponse
+	(*IamTenantServiceRestoreStaffResponse)(nil),                    // 216: base.iam.v1.IamTenantServiceRestoreStaffResponse
+	(*IamTenantServiceCreateStaffResponse)(nil),                     // 217: base.iam.v1.IamTenantServiceCreateStaffResponse
+	(*IamTenantServiceBatchCreateStaffMembersResponse)(nil),         // 218: base.iam.v1.IamTenantServiceBatchCreateStaffMembersResponse
+	(*IamTenantServiceUpdateStaffResponse)(nil),                     // 219: base.iam.v1.IamTenantServiceUpdateStaffResponse
+	(*IamTenantServiceBatchUpdateStaffMembersResponse)(nil),         // 220: base.iam.v1.IamTenantServiceBatchUpdateStaffMembersResponse
+	(*IamTenantServiceGetStaffResponse)(nil),                        // 221: base.iam.v1.IamTenantServiceGetStaffResponse
+	(*IamTenantServiceBatchGetStaffMembersResponse)(nil),            // 222: base.iam.v1.IamTenantServiceBatchGetStaffMembersResponse
+	(*IamTenantServiceDeleteStaffMembersResponse)(nil),              // 223: base.iam.v1.IamTenantServiceDeleteStaffMembersResponse
+	(*IamTenantServiceFindUniqueStaffResponse)(nil),                 // 224: base.iam.v1.IamTenantServiceFindUniqueStaffResponse
+	(*IamTenantServiceQueryStaffRowsResponse)(nil),                  // 225: base.iam.v1.IamTenantServiceQueryStaffRowsResponse
+	(*IamTenantServiceCountStaffMembersResponse)(nil),               // 226: base.iam.v1.IamTenantServiceCountStaffMembersResponse
+	(*IamTenantServiceListStaffMembersResponse)(nil),                // 227: base.iam.v1.IamTenantServiceListStaffMembersResponse
+	(*IamTenantServiceListAllStaffMembersResponse)(nil),             // 228: base.iam.v1.IamTenantServiceListAllStaffMembersResponse
+	(*IamTenantServiceEnableStaffMembersResponse)(nil),              // 229: base.iam.v1.IamTenantServiceEnableStaffMembersResponse
+	(*IamTenantServiceDisableStaffMembersResponse)(nil),             // 230: base.iam.v1.IamTenantServiceDisableStaffMembersResponse
+	(*IamTenantServiceGetPublicStaffResponse)(nil),                  // 231: base.iam.v1.IamTenantServiceGetPublicStaffResponse
+	(*IamTenantServiceBatchGetPublicStaffMembersResponse)(nil),      // 232: base.iam.v1.IamTenantServiceBatchGetPublicStaffMembersResponse
+	(*IamTenantServiceQueryPublicStaffRowsResponse)(nil),            // 233: base.iam.v1.IamTenantServiceQueryPublicStaffRowsResponse
+	(*IamTenantServiceListPublicStaffMembersResponse)(nil),          // 234: base.iam.v1.IamTenantServiceListPublicStaffMembersResponse
+	(*IamTenantServiceListAllPublicStaffMembersResponse)(nil),       // 235: base.iam.v1.IamTenantServiceListAllPublicStaffMembersResponse
+	(*IamTenantServiceGetCrossTenantStaffResponse)(nil),             // 236: base.iam.v1.IamTenantServiceGetCrossTenantStaffResponse
+	(*IamTenantServiceBatchGetCrossTenantStaffMembersResponse)(nil), // 237: base.iam.v1.IamTenantServiceBatchGetCrossTenantStaffMembersResponse
+	(*IamTenantServiceFindUniqueCrossTenantStaffResponse)(nil),      // 238: base.iam.v1.IamTenantServiceFindUniqueCrossTenantStaffResponse
+	(*IamTenantServiceQueryCrossTenantStaffRowsResponse)(nil),       // 239: base.iam.v1.IamTenantServiceQueryCrossTenantStaffRowsResponse
+	(*IamTenantServiceListCrossTenantStaffMembersResponse)(nil),     // 240: base.iam.v1.IamTenantServiceListCrossTenantStaffMembersResponse
+	(*IamTenantServiceCountCrossTenantStaffMembersResponse)(nil),    // 241: base.iam.v1.IamTenantServiceCountCrossTenantStaffMembersResponse
+	(*IamTenantServiceGetStaffCollectionCacheResponse)(nil),         // 242: base.iam.v1.IamTenantServiceGetStaffCollectionCacheResponse
+	(*IamTenantServiceGetStaffCacheResponse)(nil),                   // 243: base.iam.v1.IamTenantServiceGetStaffCacheResponse
+	(*IamTenantServiceBatchGetStaffCachesResponse)(nil),             // 244: base.iam.v1.IamTenantServiceBatchGetStaffCachesResponse
+	(*IamTenantServiceBatchGetMyPreferencesResponse)(nil),           // 245: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse
+	(*IamTenantServiceSaveMyPreferenceResponse)(nil),                // 246: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse
+	(*IamTenantServiceResetMyPreferenceResponse)(nil),               // 247: base.iam.v1.IamTenantServiceResetMyPreferenceResponse
+	(*IamTenantServiceCreateThirdAuthURLResponse)(nil),              // 248: base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse
+	(*IamTenantServiceCreatePasswordKeyResponse)(nil),               // 249: base.iam.v1.IamTenantServiceCreatePasswordKeyResponse
+	(*IamTenantServiceResolveMyStaffBindingsResponse)(nil),          // 250: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse
+	(*IamTenantServiceProvisionMyStaffResponse)(nil),                // 251: base.iam.v1.IamTenantServiceProvisionMyStaffResponse
+	(*IamTenantServiceLoginByUserResponse)(nil),                     // 252: base.iam.v1.IamTenantServiceLoginByUserResponse
+	(*IamTenantServiceCreateImageCaptchaResponse)(nil),              // 253: base.iam.v1.IamTenantServiceCreateImageCaptchaResponse
+	(*IamTenantServiceLoginResponse)(nil),                           // 254: base.iam.v1.IamTenantServiceLoginResponse
+	(*IamTenantServiceRefreshSessionResponse)(nil),                  // 255: base.iam.v1.IamTenantServiceRefreshSessionResponse
+	(*IamTenantServiceResolveDeviceAuthorizationResponse)(nil),      // 256: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationResponse
+	(*IamTenantServiceDescribeAuthorizationResponse)(nil),           // 257: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse
+	(*IamTenantServiceDecideAuthorizationResponse)(nil),             // 258: base.iam.v1.IamTenantServiceDecideAuthorizationResponse
+	(*IamTenantServiceGetSecuritySummaryResponse)(nil),              // 259: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse
+	(*IamTenantServiceBeginTotpEnrollmentResponse)(nil),             // 260: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse
+	(*IamTenantServiceConfirmTotpEnrollmentResponse)(nil),           // 261: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentResponse
+	(*IamTenantServiceDisableTotpResponse)(nil),                     // 262: base.iam.v1.IamTenantServiceDisableTotpResponse
+	(*IamTenantServiceBeginPasskeyEnrollmentResponse)(nil),          // 263: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse
+	(*IamTenantServiceConfirmPasskeyEnrollmentResponse)(nil),        // 264: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentResponse
+	(*IamTenantServiceRemovePasskeyResponse)(nil),                   // 265: base.iam.v1.IamTenantServiceRemovePasskeyResponse
+	(*IamTenantServiceRememberDeviceResponse)(nil),                  // 266: base.iam.v1.IamTenantServiceRememberDeviceResponse
+	(*IamTenantServiceForgetDeviceResponse)(nil),                    // 267: base.iam.v1.IamTenantServiceForgetDeviceResponse
+	(*IamTenantServiceBeginPasskeyLoginResponse)(nil),               // 268: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse
+	(*IamTenantServiceLoginByPasskeyResponse)(nil),                  // 269: base.iam.v1.IamTenantServiceLoginByPasskeyResponse
+	(*IamTenantServiceLogoutResponse)(nil),                          // 270: base.iam.v1.IamTenantServiceLogoutResponse
+	(*IamTenantServiceChangeMyPasswordResponse)(nil),                // 271: base.iam.v1.IamTenantServiceChangeMyPasswordResponse
+	(*IamTenantServiceResetStaffPasswordResponse)(nil),              // 272: base.iam.v1.IamTenantServiceResetStaffPasswordResponse
+	(*IamTenantServiceGetMyStaffInfoResponse)(nil),                  // 273: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse
+	(*IamTenantServiceGetTimestampResponse)(nil),                    // 274: base.iam.v1.IamTenantServiceGetTimestampResponse
+	(*IamTenantServiceCreateIDResponse)(nil),                        // 275: base.iam.v1.IamTenantServiceCreateIDResponse
+	(*IamTenantServiceGetMyMenuResponse)(nil),                       // 276: base.iam.v1.IamTenantServiceGetMyMenuResponse
+	(*IamTenantServiceCheckStaffPermissionResponse)(nil),            // 277: base.iam.v1.IamTenantServiceCheckStaffPermissionResponse
+	(*IamTenantServiceGetStaffRolesResponse)(nil),                   // 278: base.iam.v1.IamTenantServiceGetStaffRolesResponse
+	(*IamTenantServiceGetStaffPoliciesResponse)(nil),                // 279: base.iam.v1.IamTenantServiceGetStaffPoliciesResponse
+	(*IamTenantServiceGetStaffOperationsResponse)(nil),              // 280: base.iam.v1.IamTenantServiceGetStaffOperationsResponse
+	(*IamTenantServiceGetTenantPoliciesResponse)(nil),               // 281: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse
+	(*IamTenantServiceGetTenantPolicyTreeResponse)(nil),             // 282: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse
+	(*IamTenantServiceGetMergedRoleTreeResponse)(nil),               // 283: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse
+	(*IamTenantServiceGetRolePoliciesResponse)(nil),                 // 284: base.iam.v1.IamTenantServiceGetRolePoliciesResponse
+	(*IamTenantServiceGetPrivateRolePoliciesResponse)(nil),          // 285: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesResponse
+	(*IamTenantServiceGrantPrivateRolePoliciesResponse)(nil),        // 286: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesResponse
+	(*IamTenantServiceRevokePrivateRolePoliciesResponse)(nil),       // 287: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesResponse
+	(*IamTenantServiceGetPrivateRoleOperationsResponse)(nil),        // 288: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsResponse
+	(*IamTenantServiceReplaceStaffRolesResponse)(nil),               // 289: base.iam.v1.IamTenantServiceReplaceStaffRolesResponse
+	(*IamTenantServiceGetRoleMembersResponse)(nil),                  // 290: base.iam.v1.IamTenantServiceGetRoleMembersResponse
+	(*IamTenantServiceReplaceRoleMembersResponse)(nil),              // 291: base.iam.v1.IamTenantServiceReplaceRoleMembersResponse
+	(*IamTenantServiceRemoveRoleMembersResponse)(nil),               // 292: base.iam.v1.IamTenantServiceRemoveRoleMembersResponse
+	(*IamTenantServiceAssignRoleMembersResponse)(nil),               // 293: base.iam.v1.IamTenantServiceAssignRoleMembersResponse
+	(*IamTenantServiceCreateMyUploadCredentialResponse)(nil),        // 294: base.iam.v1.IamTenantServiceCreateMyUploadCredentialResponse
+	(*IamTenantServiceGetDepartmentMembersResponse)(nil),            // 295: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse
+	(*IamTenantServiceCreateInviteLinkResponse)(nil),                // 296: base.iam.v1.IamTenantServiceCreateInviteLinkResponse
+	(*IamTenantServiceVerifyInviteLinkResponse)(nil),                // 297: base.iam.v1.IamTenantServiceVerifyInviteLinkResponse
+	(*IamTenantServiceListGroupStaffMembersResponse)(nil),           // 298: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse
+	(*IamTenantServiceRemoveGroupStaffMembersResponse)(nil),         // 299: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersResponse
+	(*IamTenantServiceQueryAccessibleDepartmentsResponse)(nil),      // 300: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse
+	(*IamTenantServiceQueryAccessibleStaffMembersResponse)(nil),     // 301: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse
+	(*IamTenantServiceListStaffRecordsResponse)(nil),                // 302: base.iam.v1.IamTenantServiceListStaffRecordsResponse
+	(*IamTenantServiceListMyOAuthTenantsResponse)(nil),              // 303: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse
+	(*IamTenantServiceGetThirdAuthProviderSettingsResponse)(nil),    // 304: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse
+	(*IamTenantServiceUpdateThirdAuthProviderSettingsResponse)(nil), // 305: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsResponse
+	(*IamTenantServiceListThirdOAuthProvidersResponse)(nil),         // 306: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse
+	(*IamTenantServiceLoginByThirdOAuthCodeResponse)(nil),           // 307: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse
 }
 var file_base_iam_v1_service_tenant_proto_depIdxs = []int32{
 	0,   // 0: base.iam.v1.IamTenantService.Health:input_type -> base.iam.v1.IamTenantServiceHealthRequest
@@ -580,219 +589,225 @@ var file_base_iam_v1_service_tenant_proto_depIdxs = []int32{
 	88,  // 88: base.iam.v1.IamTenantService.GetStaffCollectionCache:input_type -> base.iam.v1.IamTenantServiceGetStaffCollectionCacheRequest
 	89,  // 89: base.iam.v1.IamTenantService.GetStaffCache:input_type -> base.iam.v1.IamTenantServiceGetStaffCacheRequest
 	90,  // 90: base.iam.v1.IamTenantService.BatchGetStaffCaches:input_type -> base.iam.v1.IamTenantServiceBatchGetStaffCachesRequest
-	91,  // 91: base.iam.v1.IamTenantService.CreateThirdAuthURL:input_type -> base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest
-	92,  // 92: base.iam.v1.IamTenantService.CreatePasswordKey:input_type -> base.iam.v1.IamTenantServiceCreatePasswordKeyRequest
-	93,  // 93: base.iam.v1.IamTenantService.ResolveMyStaffBindings:input_type -> base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest
-	94,  // 94: base.iam.v1.IamTenantService.ProvisionMyStaff:input_type -> base.iam.v1.IamTenantServiceProvisionMyStaffRequest
-	95,  // 95: base.iam.v1.IamTenantService.LoginByUser:input_type -> base.iam.v1.IamTenantServiceLoginByUserRequest
-	96,  // 96: base.iam.v1.IamTenantService.CreateImageCaptcha:input_type -> base.iam.v1.IamTenantServiceCreateImageCaptchaRequest
-	97,  // 97: base.iam.v1.IamTenantService.Login:input_type -> base.iam.v1.IamTenantServiceLoginRequest
-	98,  // 98: base.iam.v1.IamTenantService.RefreshSession:input_type -> base.iam.v1.IamTenantServiceRefreshSessionRequest
-	99,  // 99: base.iam.v1.IamTenantService.ResolveDeviceAuthorization:input_type -> base.iam.v1.IamTenantServiceResolveDeviceAuthorizationRequest
-	100, // 100: base.iam.v1.IamTenantService.DescribeAuthorization:input_type -> base.iam.v1.IamTenantServiceDescribeAuthorizationRequest
-	101, // 101: base.iam.v1.IamTenantService.DecideAuthorization:input_type -> base.iam.v1.IamTenantServiceDecideAuthorizationRequest
-	102, // 102: base.iam.v1.IamTenantService.GetSecuritySummary:input_type -> base.iam.v1.IamTenantServiceGetSecuritySummaryRequest
-	103, // 103: base.iam.v1.IamTenantService.BeginTotpEnrollment:input_type -> base.iam.v1.IamTenantServiceBeginTotpEnrollmentRequest
-	104, // 104: base.iam.v1.IamTenantService.ConfirmTotpEnrollment:input_type -> base.iam.v1.IamTenantServiceConfirmTotpEnrollmentRequest
-	105, // 105: base.iam.v1.IamTenantService.DisableTotp:input_type -> base.iam.v1.IamTenantServiceDisableTotpRequest
-	106, // 106: base.iam.v1.IamTenantService.BeginPasskeyEnrollment:input_type -> base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentRequest
-	107, // 107: base.iam.v1.IamTenantService.ConfirmPasskeyEnrollment:input_type -> base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentRequest
-	108, // 108: base.iam.v1.IamTenantService.RemovePasskey:input_type -> base.iam.v1.IamTenantServiceRemovePasskeyRequest
-	109, // 109: base.iam.v1.IamTenantService.RememberDevice:input_type -> base.iam.v1.IamTenantServiceRememberDeviceRequest
-	110, // 110: base.iam.v1.IamTenantService.ForgetDevice:input_type -> base.iam.v1.IamTenantServiceForgetDeviceRequest
-	111, // 111: base.iam.v1.IamTenantService.BeginPasskeyLogin:input_type -> base.iam.v1.IamTenantServiceBeginPasskeyLoginRequest
-	112, // 112: base.iam.v1.IamTenantService.LoginByPasskey:input_type -> base.iam.v1.IamTenantServiceLoginByPasskeyRequest
-	113, // 113: base.iam.v1.IamTenantService.Logout:input_type -> base.iam.v1.IamTenantServiceLogoutRequest
-	114, // 114: base.iam.v1.IamTenantService.ChangeMyPassword:input_type -> base.iam.v1.IamTenantServiceChangeMyPasswordRequest
-	115, // 115: base.iam.v1.IamTenantService.ResetStaffPassword:input_type -> base.iam.v1.IamTenantServiceResetStaffPasswordRequest
-	116, // 116: base.iam.v1.IamTenantService.GetMyStaffInfo:input_type -> base.iam.v1.IamTenantServiceGetMyStaffInfoRequest
-	117, // 117: base.iam.v1.IamTenantService.GetTimestamp:input_type -> base.iam.v1.IamTenantServiceGetTimestampRequest
-	118, // 118: base.iam.v1.IamTenantService.CreateID:input_type -> base.iam.v1.IamTenantServiceCreateIDRequest
-	119, // 119: base.iam.v1.IamTenantService.GetMyMenu:input_type -> base.iam.v1.IamTenantServiceGetMyMenuRequest
-	120, // 120: base.iam.v1.IamTenantService.CheckStaffPermission:input_type -> base.iam.v1.IamTenantServiceCheckStaffPermissionRequest
-	121, // 121: base.iam.v1.IamTenantService.GetStaffRoles:input_type -> base.iam.v1.IamTenantServiceGetStaffRolesRequest
-	122, // 122: base.iam.v1.IamTenantService.GetStaffPolicies:input_type -> base.iam.v1.IamTenantServiceGetStaffPoliciesRequest
-	123, // 123: base.iam.v1.IamTenantService.GetStaffOperations:input_type -> base.iam.v1.IamTenantServiceGetStaffOperationsRequest
-	124, // 124: base.iam.v1.IamTenantService.GetTenantPolicies:input_type -> base.iam.v1.IamTenantServiceGetTenantPoliciesRequest
-	125, // 125: base.iam.v1.IamTenantService.GetTenantPolicyTree:input_type -> base.iam.v1.IamTenantServiceGetTenantPolicyTreeRequest
-	126, // 126: base.iam.v1.IamTenantService.GetMergedRoleTree:input_type -> base.iam.v1.IamTenantServiceGetMergedRoleTreeRequest
-	127, // 127: base.iam.v1.IamTenantService.GetRolePolicies:input_type -> base.iam.v1.IamTenantServiceGetRolePoliciesRequest
-	128, // 128: base.iam.v1.IamTenantService.GetPrivateRolePolicies:input_type -> base.iam.v1.IamTenantServiceGetPrivateRolePoliciesRequest
-	129, // 129: base.iam.v1.IamTenantService.GrantPrivateRolePolicies:input_type -> base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesRequest
-	130, // 130: base.iam.v1.IamTenantService.RevokePrivateRolePolicies:input_type -> base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesRequest
-	131, // 131: base.iam.v1.IamTenantService.GetPrivateRoleOperations:input_type -> base.iam.v1.IamTenantServiceGetPrivateRoleOperationsRequest
-	132, // 132: base.iam.v1.IamTenantService.ReplaceStaffRoles:input_type -> base.iam.v1.IamTenantServiceReplaceStaffRolesRequest
-	133, // 133: base.iam.v1.IamTenantService.GetRoleMembers:input_type -> base.iam.v1.IamTenantServiceGetRoleMembersRequest
-	134, // 134: base.iam.v1.IamTenantService.ReplaceRoleMembers:input_type -> base.iam.v1.IamTenantServiceReplaceRoleMembersRequest
-	135, // 135: base.iam.v1.IamTenantService.RemoveRoleMembers:input_type -> base.iam.v1.IamTenantServiceRemoveRoleMembersRequest
-	136, // 136: base.iam.v1.IamTenantService.AssignRoleMembers:input_type -> base.iam.v1.IamTenantServiceAssignRoleMembersRequest
-	137, // 137: base.iam.v1.IamTenantService.CreateMyUploadCredential:input_type -> base.iam.v1.IamTenantServiceCreateMyUploadCredentialRequest
-	138, // 138: base.iam.v1.IamTenantService.GetDepartmentMembers:input_type -> base.iam.v1.IamTenantServiceGetDepartmentMembersRequest
-	139, // 139: base.iam.v1.IamTenantService.CreateInviteLink:input_type -> base.iam.v1.IamTenantServiceCreateInviteLinkRequest
-	140, // 140: base.iam.v1.IamTenantService.VerifyInviteLink:input_type -> base.iam.v1.IamTenantServiceVerifyInviteLinkRequest
-	141, // 141: base.iam.v1.IamTenantService.ListGroupStaffMembers:input_type -> base.iam.v1.IamTenantServiceListGroupStaffMembersRequest
-	142, // 142: base.iam.v1.IamTenantService.RemoveGroupStaffMembers:input_type -> base.iam.v1.IamTenantServiceRemoveGroupStaffMembersRequest
-	143, // 143: base.iam.v1.IamTenantService.QueryAccessibleDepartments:input_type -> base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest
-	144, // 144: base.iam.v1.IamTenantService.QueryAccessibleStaffMembers:input_type -> base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest
-	145, // 145: base.iam.v1.IamTenantService.ListStaffRecords:input_type -> base.iam.v1.IamTenantServiceListStaffRecordsRequest
-	146, // 146: base.iam.v1.IamTenantService.ListMyOAuthTenants:input_type -> base.iam.v1.IamTenantServiceListMyOAuthTenantsRequest
-	147, // 147: base.iam.v1.IamTenantService.GetThirdAuthProviderSettings:input_type -> base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsRequest
-	148, // 148: base.iam.v1.IamTenantService.UpdateThirdAuthProviderSettings:input_type -> base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest
-	149, // 149: base.iam.v1.IamTenantService.ListThirdOAuthProviders:input_type -> base.iam.v1.IamTenantServiceListThirdOAuthProvidersRequest
-	150, // 150: base.iam.v1.IamTenantService.LoginByThirdOAuthCode:input_type -> base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeRequest
-	151, // 151: base.iam.v1.IamTenantService.Health:output_type -> base.iam.v1.IamTenantServiceHealthResponse
-	152, // 152: base.iam.v1.IamTenantService.RestoreDepartment:output_type -> base.iam.v1.IamTenantServiceRestoreDepartmentResponse
-	153, // 153: base.iam.v1.IamTenantService.CreateDepartment:output_type -> base.iam.v1.IamTenantServiceCreateDepartmentResponse
-	154, // 154: base.iam.v1.IamTenantService.BatchCreateDepartments:output_type -> base.iam.v1.IamTenantServiceBatchCreateDepartmentsResponse
-	155, // 155: base.iam.v1.IamTenantService.UpdateDepartment:output_type -> base.iam.v1.IamTenantServiceUpdateDepartmentResponse
-	156, // 156: base.iam.v1.IamTenantService.BatchUpdateDepartments:output_type -> base.iam.v1.IamTenantServiceBatchUpdateDepartmentsResponse
-	157, // 157: base.iam.v1.IamTenantService.GetDepartment:output_type -> base.iam.v1.IamTenantServiceGetDepartmentResponse
-	158, // 158: base.iam.v1.IamTenantService.BatchGetDepartments:output_type -> base.iam.v1.IamTenantServiceBatchGetDepartmentsResponse
-	159, // 159: base.iam.v1.IamTenantService.DeleteDepartments:output_type -> base.iam.v1.IamTenantServiceDeleteDepartmentsResponse
-	160, // 160: base.iam.v1.IamTenantService.FindUniqueDepartment:output_type -> base.iam.v1.IamTenantServiceFindUniqueDepartmentResponse
-	161, // 161: base.iam.v1.IamTenantService.QueryDepartmentRows:output_type -> base.iam.v1.IamTenantServiceQueryDepartmentRowsResponse
-	162, // 162: base.iam.v1.IamTenantService.ListDepartments:output_type -> base.iam.v1.IamTenantServiceListDepartmentsResponse
-	163, // 163: base.iam.v1.IamTenantService.ListAllDepartments:output_type -> base.iam.v1.IamTenantServiceListAllDepartmentsResponse
-	164, // 164: base.iam.v1.IamTenantService.EnableDepartments:output_type -> base.iam.v1.IamTenantServiceEnableDepartmentsResponse
-	165, // 165: base.iam.v1.IamTenantService.DisableDepartments:output_type -> base.iam.v1.IamTenantServiceDisableDepartmentsResponse
-	166, // 166: base.iam.v1.IamTenantService.GetCrossTenantDepartment:output_type -> base.iam.v1.IamTenantServiceGetCrossTenantDepartmentResponse
-	167, // 167: base.iam.v1.IamTenantService.BatchGetCrossTenantDepartments:output_type -> base.iam.v1.IamTenantServiceBatchGetCrossTenantDepartmentsResponse
-	168, // 168: base.iam.v1.IamTenantService.FindUniqueCrossTenantDepartment:output_type -> base.iam.v1.IamTenantServiceFindUniqueCrossTenantDepartmentResponse
-	169, // 169: base.iam.v1.IamTenantService.QueryCrossTenantDepartmentRows:output_type -> base.iam.v1.IamTenantServiceQueryCrossTenantDepartmentRowsResponse
-	170, // 170: base.iam.v1.IamTenantService.ListCrossTenantDepartments:output_type -> base.iam.v1.IamTenantServiceListCrossTenantDepartmentsResponse
-	171, // 171: base.iam.v1.IamTenantService.CountCrossTenantDepartments:output_type -> base.iam.v1.IamTenantServiceCountCrossTenantDepartmentsResponse
-	172, // 172: base.iam.v1.IamTenantService.GetDepartmentCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetDepartmentCollectionCacheResponse
-	173, // 173: base.iam.v1.IamTenantService.RestoreGroup:output_type -> base.iam.v1.IamTenantServiceRestoreGroupResponse
-	174, // 174: base.iam.v1.IamTenantService.CreateGroup:output_type -> base.iam.v1.IamTenantServiceCreateGroupResponse
-	175, // 175: base.iam.v1.IamTenantService.BatchCreateGroups:output_type -> base.iam.v1.IamTenantServiceBatchCreateGroupsResponse
-	176, // 176: base.iam.v1.IamTenantService.UpdateGroup:output_type -> base.iam.v1.IamTenantServiceUpdateGroupResponse
-	177, // 177: base.iam.v1.IamTenantService.BatchUpdateGroups:output_type -> base.iam.v1.IamTenantServiceBatchUpdateGroupsResponse
-	178, // 178: base.iam.v1.IamTenantService.GetGroup:output_type -> base.iam.v1.IamTenantServiceGetGroupResponse
-	179, // 179: base.iam.v1.IamTenantService.BatchGetGroups:output_type -> base.iam.v1.IamTenantServiceBatchGetGroupsResponse
-	180, // 180: base.iam.v1.IamTenantService.DeleteGroups:output_type -> base.iam.v1.IamTenantServiceDeleteGroupsResponse
-	181, // 181: base.iam.v1.IamTenantService.FindUniqueGroup:output_type -> base.iam.v1.IamTenantServiceFindUniqueGroupResponse
-	182, // 182: base.iam.v1.IamTenantService.QueryGroupRows:output_type -> base.iam.v1.IamTenantServiceQueryGroupRowsResponse
-	183, // 183: base.iam.v1.IamTenantService.ListGroups:output_type -> base.iam.v1.IamTenantServiceListGroupsResponse
-	184, // 184: base.iam.v1.IamTenantService.ListAllGroups:output_type -> base.iam.v1.IamTenantServiceListAllGroupsResponse
-	185, // 185: base.iam.v1.IamTenantService.EnableGroups:output_type -> base.iam.v1.IamTenantServiceEnableGroupsResponse
-	186, // 186: base.iam.v1.IamTenantService.DisableGroups:output_type -> base.iam.v1.IamTenantServiceDisableGroupsResponse
-	187, // 187: base.iam.v1.IamTenantService.GetGroupCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetGroupCollectionCacheResponse
-	188, // 188: base.iam.v1.IamTenantService.CreateGroupMember:output_type -> base.iam.v1.IamTenantServiceCreateGroupMemberResponse
-	189, // 189: base.iam.v1.IamTenantService.BatchCreateGroupMembers:output_type -> base.iam.v1.IamTenantServiceBatchCreateGroupMembersResponse
-	190, // 190: base.iam.v1.IamTenantService.UpdateGroupMember:output_type -> base.iam.v1.IamTenantServiceUpdateGroupMemberResponse
-	191, // 191: base.iam.v1.IamTenantService.BatchUpdateGroupMembers:output_type -> base.iam.v1.IamTenantServiceBatchUpdateGroupMembersResponse
-	192, // 192: base.iam.v1.IamTenantService.GetGroupMember:output_type -> base.iam.v1.IamTenantServiceGetGroupMemberResponse
-	193, // 193: base.iam.v1.IamTenantService.BatchGetGroupMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetGroupMembersResponse
-	194, // 194: base.iam.v1.IamTenantService.DeleteGroupMembers:output_type -> base.iam.v1.IamTenantServiceDeleteGroupMembersResponse
-	195, // 195: base.iam.v1.IamTenantService.FindUniqueGroupMember:output_type -> base.iam.v1.IamTenantServiceFindUniqueGroupMemberResponse
-	196, // 196: base.iam.v1.IamTenantService.QueryGroupMemberRows:output_type -> base.iam.v1.IamTenantServiceQueryGroupMemberRowsResponse
-	197, // 197: base.iam.v1.IamTenantService.ListGroupMembers:output_type -> base.iam.v1.IamTenantServiceListGroupMembersResponse
-	198, // 198: base.iam.v1.IamTenantService.ListAllGroupMembers:output_type -> base.iam.v1.IamTenantServiceListAllGroupMembersResponse
-	199, // 199: base.iam.v1.IamTenantService.EnableGroupMembers:output_type -> base.iam.v1.IamTenantServiceEnableGroupMembersResponse
-	200, // 200: base.iam.v1.IamTenantService.DisableGroupMembers:output_type -> base.iam.v1.IamTenantServiceDisableGroupMembersResponse
-	201, // 201: base.iam.v1.IamTenantService.GetGroupMemberCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetGroupMemberCollectionCacheResponse
-	202, // 202: base.iam.v1.IamTenantService.CreatePrivateRole:output_type -> base.iam.v1.IamTenantServiceCreatePrivateRoleResponse
-	203, // 203: base.iam.v1.IamTenantService.BatchCreatePrivateRoles:output_type -> base.iam.v1.IamTenantServiceBatchCreatePrivateRolesResponse
-	204, // 204: base.iam.v1.IamTenantService.UpdatePrivateRole:output_type -> base.iam.v1.IamTenantServiceUpdatePrivateRoleResponse
-	205, // 205: base.iam.v1.IamTenantService.BatchUpdatePrivateRoles:output_type -> base.iam.v1.IamTenantServiceBatchUpdatePrivateRolesResponse
-	206, // 206: base.iam.v1.IamTenantService.GetPrivateRole:output_type -> base.iam.v1.IamTenantServiceGetPrivateRoleResponse
-	207, // 207: base.iam.v1.IamTenantService.BatchGetPrivateRoles:output_type -> base.iam.v1.IamTenantServiceBatchGetPrivateRolesResponse
-	208, // 208: base.iam.v1.IamTenantService.DeletePrivateRoles:output_type -> base.iam.v1.IamTenantServiceDeletePrivateRolesResponse
-	209, // 209: base.iam.v1.IamTenantService.FindUniquePrivateRole:output_type -> base.iam.v1.IamTenantServiceFindUniquePrivateRoleResponse
-	210, // 210: base.iam.v1.IamTenantService.QueryPrivateRoleRows:output_type -> base.iam.v1.IamTenantServiceQueryPrivateRoleRowsResponse
-	211, // 211: base.iam.v1.IamTenantService.ListPrivateRoles:output_type -> base.iam.v1.IamTenantServiceListPrivateRolesResponse
-	212, // 212: base.iam.v1.IamTenantService.ListAllPrivateRoles:output_type -> base.iam.v1.IamTenantServiceListAllPrivateRolesResponse
-	213, // 213: base.iam.v1.IamTenantService.RestoreStaff:output_type -> base.iam.v1.IamTenantServiceRestoreStaffResponse
-	214, // 214: base.iam.v1.IamTenantService.CreateStaff:output_type -> base.iam.v1.IamTenantServiceCreateStaffResponse
-	215, // 215: base.iam.v1.IamTenantService.BatchCreateStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchCreateStaffMembersResponse
-	216, // 216: base.iam.v1.IamTenantService.UpdateStaff:output_type -> base.iam.v1.IamTenantServiceUpdateStaffResponse
-	217, // 217: base.iam.v1.IamTenantService.BatchUpdateStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchUpdateStaffMembersResponse
-	218, // 218: base.iam.v1.IamTenantService.GetStaff:output_type -> base.iam.v1.IamTenantServiceGetStaffResponse
-	219, // 219: base.iam.v1.IamTenantService.BatchGetStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetStaffMembersResponse
-	220, // 220: base.iam.v1.IamTenantService.DeleteStaffMembers:output_type -> base.iam.v1.IamTenantServiceDeleteStaffMembersResponse
-	221, // 221: base.iam.v1.IamTenantService.FindUniqueStaff:output_type -> base.iam.v1.IamTenantServiceFindUniqueStaffResponse
-	222, // 222: base.iam.v1.IamTenantService.QueryStaffRows:output_type -> base.iam.v1.IamTenantServiceQueryStaffRowsResponse
-	223, // 223: base.iam.v1.IamTenantService.CountStaffMembers:output_type -> base.iam.v1.IamTenantServiceCountStaffMembersResponse
-	224, // 224: base.iam.v1.IamTenantService.ListStaffMembers:output_type -> base.iam.v1.IamTenantServiceListStaffMembersResponse
-	225, // 225: base.iam.v1.IamTenantService.ListAllStaffMembers:output_type -> base.iam.v1.IamTenantServiceListAllStaffMembersResponse
-	226, // 226: base.iam.v1.IamTenantService.EnableStaffMembers:output_type -> base.iam.v1.IamTenantServiceEnableStaffMembersResponse
-	227, // 227: base.iam.v1.IamTenantService.DisableStaffMembers:output_type -> base.iam.v1.IamTenantServiceDisableStaffMembersResponse
-	228, // 228: base.iam.v1.IamTenantService.GetPublicStaff:output_type -> base.iam.v1.IamTenantServiceGetPublicStaffResponse
-	229, // 229: base.iam.v1.IamTenantService.BatchGetPublicStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetPublicStaffMembersResponse
-	230, // 230: base.iam.v1.IamTenantService.QueryPublicStaffRows:output_type -> base.iam.v1.IamTenantServiceQueryPublicStaffRowsResponse
-	231, // 231: base.iam.v1.IamTenantService.ListPublicStaffMembers:output_type -> base.iam.v1.IamTenantServiceListPublicStaffMembersResponse
-	232, // 232: base.iam.v1.IamTenantService.ListAllPublicStaffMembers:output_type -> base.iam.v1.IamTenantServiceListAllPublicStaffMembersResponse
-	233, // 233: base.iam.v1.IamTenantService.GetCrossTenantStaff:output_type -> base.iam.v1.IamTenantServiceGetCrossTenantStaffResponse
-	234, // 234: base.iam.v1.IamTenantService.BatchGetCrossTenantStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetCrossTenantStaffMembersResponse
-	235, // 235: base.iam.v1.IamTenantService.FindUniqueCrossTenantStaff:output_type -> base.iam.v1.IamTenantServiceFindUniqueCrossTenantStaffResponse
-	236, // 236: base.iam.v1.IamTenantService.QueryCrossTenantStaffRows:output_type -> base.iam.v1.IamTenantServiceQueryCrossTenantStaffRowsResponse
-	237, // 237: base.iam.v1.IamTenantService.ListCrossTenantStaffMembers:output_type -> base.iam.v1.IamTenantServiceListCrossTenantStaffMembersResponse
-	238, // 238: base.iam.v1.IamTenantService.CountCrossTenantStaffMembers:output_type -> base.iam.v1.IamTenantServiceCountCrossTenantStaffMembersResponse
-	239, // 239: base.iam.v1.IamTenantService.GetStaffCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetStaffCollectionCacheResponse
-	240, // 240: base.iam.v1.IamTenantService.GetStaffCache:output_type -> base.iam.v1.IamTenantServiceGetStaffCacheResponse
-	241, // 241: base.iam.v1.IamTenantService.BatchGetStaffCaches:output_type -> base.iam.v1.IamTenantServiceBatchGetStaffCachesResponse
-	242, // 242: base.iam.v1.IamTenantService.CreateThirdAuthURL:output_type -> base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse
-	243, // 243: base.iam.v1.IamTenantService.CreatePasswordKey:output_type -> base.iam.v1.IamTenantServiceCreatePasswordKeyResponse
-	244, // 244: base.iam.v1.IamTenantService.ResolveMyStaffBindings:output_type -> base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse
-	245, // 245: base.iam.v1.IamTenantService.ProvisionMyStaff:output_type -> base.iam.v1.IamTenantServiceProvisionMyStaffResponse
-	246, // 246: base.iam.v1.IamTenantService.LoginByUser:output_type -> base.iam.v1.IamTenantServiceLoginByUserResponse
-	247, // 247: base.iam.v1.IamTenantService.CreateImageCaptcha:output_type -> base.iam.v1.IamTenantServiceCreateImageCaptchaResponse
-	248, // 248: base.iam.v1.IamTenantService.Login:output_type -> base.iam.v1.IamTenantServiceLoginResponse
-	249, // 249: base.iam.v1.IamTenantService.RefreshSession:output_type -> base.iam.v1.IamTenantServiceRefreshSessionResponse
-	250, // 250: base.iam.v1.IamTenantService.ResolveDeviceAuthorization:output_type -> base.iam.v1.IamTenantServiceResolveDeviceAuthorizationResponse
-	251, // 251: base.iam.v1.IamTenantService.DescribeAuthorization:output_type -> base.iam.v1.IamTenantServiceDescribeAuthorizationResponse
-	252, // 252: base.iam.v1.IamTenantService.DecideAuthorization:output_type -> base.iam.v1.IamTenantServiceDecideAuthorizationResponse
-	253, // 253: base.iam.v1.IamTenantService.GetSecuritySummary:output_type -> base.iam.v1.IamTenantServiceGetSecuritySummaryResponse
-	254, // 254: base.iam.v1.IamTenantService.BeginTotpEnrollment:output_type -> base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse
-	255, // 255: base.iam.v1.IamTenantService.ConfirmTotpEnrollment:output_type -> base.iam.v1.IamTenantServiceConfirmTotpEnrollmentResponse
-	256, // 256: base.iam.v1.IamTenantService.DisableTotp:output_type -> base.iam.v1.IamTenantServiceDisableTotpResponse
-	257, // 257: base.iam.v1.IamTenantService.BeginPasskeyEnrollment:output_type -> base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse
-	258, // 258: base.iam.v1.IamTenantService.ConfirmPasskeyEnrollment:output_type -> base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentResponse
-	259, // 259: base.iam.v1.IamTenantService.RemovePasskey:output_type -> base.iam.v1.IamTenantServiceRemovePasskeyResponse
-	260, // 260: base.iam.v1.IamTenantService.RememberDevice:output_type -> base.iam.v1.IamTenantServiceRememberDeviceResponse
-	261, // 261: base.iam.v1.IamTenantService.ForgetDevice:output_type -> base.iam.v1.IamTenantServiceForgetDeviceResponse
-	262, // 262: base.iam.v1.IamTenantService.BeginPasskeyLogin:output_type -> base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse
-	263, // 263: base.iam.v1.IamTenantService.LoginByPasskey:output_type -> base.iam.v1.IamTenantServiceLoginByPasskeyResponse
-	264, // 264: base.iam.v1.IamTenantService.Logout:output_type -> base.iam.v1.IamTenantServiceLogoutResponse
-	265, // 265: base.iam.v1.IamTenantService.ChangeMyPassword:output_type -> base.iam.v1.IamTenantServiceChangeMyPasswordResponse
-	266, // 266: base.iam.v1.IamTenantService.ResetStaffPassword:output_type -> base.iam.v1.IamTenantServiceResetStaffPasswordResponse
-	267, // 267: base.iam.v1.IamTenantService.GetMyStaffInfo:output_type -> base.iam.v1.IamTenantServiceGetMyStaffInfoResponse
-	268, // 268: base.iam.v1.IamTenantService.GetTimestamp:output_type -> base.iam.v1.IamTenantServiceGetTimestampResponse
-	269, // 269: base.iam.v1.IamTenantService.CreateID:output_type -> base.iam.v1.IamTenantServiceCreateIDResponse
-	270, // 270: base.iam.v1.IamTenantService.GetMyMenu:output_type -> base.iam.v1.IamTenantServiceGetMyMenuResponse
-	271, // 271: base.iam.v1.IamTenantService.CheckStaffPermission:output_type -> base.iam.v1.IamTenantServiceCheckStaffPermissionResponse
-	272, // 272: base.iam.v1.IamTenantService.GetStaffRoles:output_type -> base.iam.v1.IamTenantServiceGetStaffRolesResponse
-	273, // 273: base.iam.v1.IamTenantService.GetStaffPolicies:output_type -> base.iam.v1.IamTenantServiceGetStaffPoliciesResponse
-	274, // 274: base.iam.v1.IamTenantService.GetStaffOperations:output_type -> base.iam.v1.IamTenantServiceGetStaffOperationsResponse
-	275, // 275: base.iam.v1.IamTenantService.GetTenantPolicies:output_type -> base.iam.v1.IamTenantServiceGetTenantPoliciesResponse
-	276, // 276: base.iam.v1.IamTenantService.GetTenantPolicyTree:output_type -> base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse
-	277, // 277: base.iam.v1.IamTenantService.GetMergedRoleTree:output_type -> base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse
-	278, // 278: base.iam.v1.IamTenantService.GetRolePolicies:output_type -> base.iam.v1.IamTenantServiceGetRolePoliciesResponse
-	279, // 279: base.iam.v1.IamTenantService.GetPrivateRolePolicies:output_type -> base.iam.v1.IamTenantServiceGetPrivateRolePoliciesResponse
-	280, // 280: base.iam.v1.IamTenantService.GrantPrivateRolePolicies:output_type -> base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesResponse
-	281, // 281: base.iam.v1.IamTenantService.RevokePrivateRolePolicies:output_type -> base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesResponse
-	282, // 282: base.iam.v1.IamTenantService.GetPrivateRoleOperations:output_type -> base.iam.v1.IamTenantServiceGetPrivateRoleOperationsResponse
-	283, // 283: base.iam.v1.IamTenantService.ReplaceStaffRoles:output_type -> base.iam.v1.IamTenantServiceReplaceStaffRolesResponse
-	284, // 284: base.iam.v1.IamTenantService.GetRoleMembers:output_type -> base.iam.v1.IamTenantServiceGetRoleMembersResponse
-	285, // 285: base.iam.v1.IamTenantService.ReplaceRoleMembers:output_type -> base.iam.v1.IamTenantServiceReplaceRoleMembersResponse
-	286, // 286: base.iam.v1.IamTenantService.RemoveRoleMembers:output_type -> base.iam.v1.IamTenantServiceRemoveRoleMembersResponse
-	287, // 287: base.iam.v1.IamTenantService.AssignRoleMembers:output_type -> base.iam.v1.IamTenantServiceAssignRoleMembersResponse
-	288, // 288: base.iam.v1.IamTenantService.CreateMyUploadCredential:output_type -> base.iam.v1.IamTenantServiceCreateMyUploadCredentialResponse
-	289, // 289: base.iam.v1.IamTenantService.GetDepartmentMembers:output_type -> base.iam.v1.IamTenantServiceGetDepartmentMembersResponse
-	290, // 290: base.iam.v1.IamTenantService.CreateInviteLink:output_type -> base.iam.v1.IamTenantServiceCreateInviteLinkResponse
-	291, // 291: base.iam.v1.IamTenantService.VerifyInviteLink:output_type -> base.iam.v1.IamTenantServiceVerifyInviteLinkResponse
-	292, // 292: base.iam.v1.IamTenantService.ListGroupStaffMembers:output_type -> base.iam.v1.IamTenantServiceListGroupStaffMembersResponse
-	293, // 293: base.iam.v1.IamTenantService.RemoveGroupStaffMembers:output_type -> base.iam.v1.IamTenantServiceRemoveGroupStaffMembersResponse
-	294, // 294: base.iam.v1.IamTenantService.QueryAccessibleDepartments:output_type -> base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse
-	295, // 295: base.iam.v1.IamTenantService.QueryAccessibleStaffMembers:output_type -> base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse
-	296, // 296: base.iam.v1.IamTenantService.ListStaffRecords:output_type -> base.iam.v1.IamTenantServiceListStaffRecordsResponse
-	297, // 297: base.iam.v1.IamTenantService.ListMyOAuthTenants:output_type -> base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse
-	298, // 298: base.iam.v1.IamTenantService.GetThirdAuthProviderSettings:output_type -> base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse
-	299, // 299: base.iam.v1.IamTenantService.UpdateThirdAuthProviderSettings:output_type -> base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsResponse
-	300, // 300: base.iam.v1.IamTenantService.ListThirdOAuthProviders:output_type -> base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse
-	301, // 301: base.iam.v1.IamTenantService.LoginByThirdOAuthCode:output_type -> base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse
-	151, // [151:302] is the sub-list for method output_type
-	0,   // [0:151] is the sub-list for method input_type
+	91,  // 91: base.iam.v1.IamTenantService.BatchGetMyPreferences:input_type -> base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest
+	92,  // 92: base.iam.v1.IamTenantService.SaveMyPreference:input_type -> base.iam.v1.IamTenantServiceSaveMyPreferenceRequest
+	93,  // 93: base.iam.v1.IamTenantService.ResetMyPreference:input_type -> base.iam.v1.IamTenantServiceResetMyPreferenceRequest
+	94,  // 94: base.iam.v1.IamTenantService.CreateThirdAuthURL:input_type -> base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest
+	95,  // 95: base.iam.v1.IamTenantService.CreatePasswordKey:input_type -> base.iam.v1.IamTenantServiceCreatePasswordKeyRequest
+	96,  // 96: base.iam.v1.IamTenantService.ResolveMyStaffBindings:input_type -> base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest
+	97,  // 97: base.iam.v1.IamTenantService.ProvisionMyStaff:input_type -> base.iam.v1.IamTenantServiceProvisionMyStaffRequest
+	98,  // 98: base.iam.v1.IamTenantService.LoginByUser:input_type -> base.iam.v1.IamTenantServiceLoginByUserRequest
+	99,  // 99: base.iam.v1.IamTenantService.CreateImageCaptcha:input_type -> base.iam.v1.IamTenantServiceCreateImageCaptchaRequest
+	100, // 100: base.iam.v1.IamTenantService.Login:input_type -> base.iam.v1.IamTenantServiceLoginRequest
+	101, // 101: base.iam.v1.IamTenantService.RefreshSession:input_type -> base.iam.v1.IamTenantServiceRefreshSessionRequest
+	102, // 102: base.iam.v1.IamTenantService.ResolveDeviceAuthorization:input_type -> base.iam.v1.IamTenantServiceResolveDeviceAuthorizationRequest
+	103, // 103: base.iam.v1.IamTenantService.DescribeAuthorization:input_type -> base.iam.v1.IamTenantServiceDescribeAuthorizationRequest
+	104, // 104: base.iam.v1.IamTenantService.DecideAuthorization:input_type -> base.iam.v1.IamTenantServiceDecideAuthorizationRequest
+	105, // 105: base.iam.v1.IamTenantService.GetSecuritySummary:input_type -> base.iam.v1.IamTenantServiceGetSecuritySummaryRequest
+	106, // 106: base.iam.v1.IamTenantService.BeginTotpEnrollment:input_type -> base.iam.v1.IamTenantServiceBeginTotpEnrollmentRequest
+	107, // 107: base.iam.v1.IamTenantService.ConfirmTotpEnrollment:input_type -> base.iam.v1.IamTenantServiceConfirmTotpEnrollmentRequest
+	108, // 108: base.iam.v1.IamTenantService.DisableTotp:input_type -> base.iam.v1.IamTenantServiceDisableTotpRequest
+	109, // 109: base.iam.v1.IamTenantService.BeginPasskeyEnrollment:input_type -> base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentRequest
+	110, // 110: base.iam.v1.IamTenantService.ConfirmPasskeyEnrollment:input_type -> base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentRequest
+	111, // 111: base.iam.v1.IamTenantService.RemovePasskey:input_type -> base.iam.v1.IamTenantServiceRemovePasskeyRequest
+	112, // 112: base.iam.v1.IamTenantService.RememberDevice:input_type -> base.iam.v1.IamTenantServiceRememberDeviceRequest
+	113, // 113: base.iam.v1.IamTenantService.ForgetDevice:input_type -> base.iam.v1.IamTenantServiceForgetDeviceRequest
+	114, // 114: base.iam.v1.IamTenantService.BeginPasskeyLogin:input_type -> base.iam.v1.IamTenantServiceBeginPasskeyLoginRequest
+	115, // 115: base.iam.v1.IamTenantService.LoginByPasskey:input_type -> base.iam.v1.IamTenantServiceLoginByPasskeyRequest
+	116, // 116: base.iam.v1.IamTenantService.Logout:input_type -> base.iam.v1.IamTenantServiceLogoutRequest
+	117, // 117: base.iam.v1.IamTenantService.ChangeMyPassword:input_type -> base.iam.v1.IamTenantServiceChangeMyPasswordRequest
+	118, // 118: base.iam.v1.IamTenantService.ResetStaffPassword:input_type -> base.iam.v1.IamTenantServiceResetStaffPasswordRequest
+	119, // 119: base.iam.v1.IamTenantService.GetMyStaffInfo:input_type -> base.iam.v1.IamTenantServiceGetMyStaffInfoRequest
+	120, // 120: base.iam.v1.IamTenantService.GetTimestamp:input_type -> base.iam.v1.IamTenantServiceGetTimestampRequest
+	121, // 121: base.iam.v1.IamTenantService.CreateID:input_type -> base.iam.v1.IamTenantServiceCreateIDRequest
+	122, // 122: base.iam.v1.IamTenantService.GetMyMenu:input_type -> base.iam.v1.IamTenantServiceGetMyMenuRequest
+	123, // 123: base.iam.v1.IamTenantService.CheckStaffPermission:input_type -> base.iam.v1.IamTenantServiceCheckStaffPermissionRequest
+	124, // 124: base.iam.v1.IamTenantService.GetStaffRoles:input_type -> base.iam.v1.IamTenantServiceGetStaffRolesRequest
+	125, // 125: base.iam.v1.IamTenantService.GetStaffPolicies:input_type -> base.iam.v1.IamTenantServiceGetStaffPoliciesRequest
+	126, // 126: base.iam.v1.IamTenantService.GetStaffOperations:input_type -> base.iam.v1.IamTenantServiceGetStaffOperationsRequest
+	127, // 127: base.iam.v1.IamTenantService.GetTenantPolicies:input_type -> base.iam.v1.IamTenantServiceGetTenantPoliciesRequest
+	128, // 128: base.iam.v1.IamTenantService.GetTenantPolicyTree:input_type -> base.iam.v1.IamTenantServiceGetTenantPolicyTreeRequest
+	129, // 129: base.iam.v1.IamTenantService.GetMergedRoleTree:input_type -> base.iam.v1.IamTenantServiceGetMergedRoleTreeRequest
+	130, // 130: base.iam.v1.IamTenantService.GetRolePolicies:input_type -> base.iam.v1.IamTenantServiceGetRolePoliciesRequest
+	131, // 131: base.iam.v1.IamTenantService.GetPrivateRolePolicies:input_type -> base.iam.v1.IamTenantServiceGetPrivateRolePoliciesRequest
+	132, // 132: base.iam.v1.IamTenantService.GrantPrivateRolePolicies:input_type -> base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesRequest
+	133, // 133: base.iam.v1.IamTenantService.RevokePrivateRolePolicies:input_type -> base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesRequest
+	134, // 134: base.iam.v1.IamTenantService.GetPrivateRoleOperations:input_type -> base.iam.v1.IamTenantServiceGetPrivateRoleOperationsRequest
+	135, // 135: base.iam.v1.IamTenantService.ReplaceStaffRoles:input_type -> base.iam.v1.IamTenantServiceReplaceStaffRolesRequest
+	136, // 136: base.iam.v1.IamTenantService.GetRoleMembers:input_type -> base.iam.v1.IamTenantServiceGetRoleMembersRequest
+	137, // 137: base.iam.v1.IamTenantService.ReplaceRoleMembers:input_type -> base.iam.v1.IamTenantServiceReplaceRoleMembersRequest
+	138, // 138: base.iam.v1.IamTenantService.RemoveRoleMembers:input_type -> base.iam.v1.IamTenantServiceRemoveRoleMembersRequest
+	139, // 139: base.iam.v1.IamTenantService.AssignRoleMembers:input_type -> base.iam.v1.IamTenantServiceAssignRoleMembersRequest
+	140, // 140: base.iam.v1.IamTenantService.CreateMyUploadCredential:input_type -> base.iam.v1.IamTenantServiceCreateMyUploadCredentialRequest
+	141, // 141: base.iam.v1.IamTenantService.GetDepartmentMembers:input_type -> base.iam.v1.IamTenantServiceGetDepartmentMembersRequest
+	142, // 142: base.iam.v1.IamTenantService.CreateInviteLink:input_type -> base.iam.v1.IamTenantServiceCreateInviteLinkRequest
+	143, // 143: base.iam.v1.IamTenantService.VerifyInviteLink:input_type -> base.iam.v1.IamTenantServiceVerifyInviteLinkRequest
+	144, // 144: base.iam.v1.IamTenantService.ListGroupStaffMembers:input_type -> base.iam.v1.IamTenantServiceListGroupStaffMembersRequest
+	145, // 145: base.iam.v1.IamTenantService.RemoveGroupStaffMembers:input_type -> base.iam.v1.IamTenantServiceRemoveGroupStaffMembersRequest
+	146, // 146: base.iam.v1.IamTenantService.QueryAccessibleDepartments:input_type -> base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest
+	147, // 147: base.iam.v1.IamTenantService.QueryAccessibleStaffMembers:input_type -> base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest
+	148, // 148: base.iam.v1.IamTenantService.ListStaffRecords:input_type -> base.iam.v1.IamTenantServiceListStaffRecordsRequest
+	149, // 149: base.iam.v1.IamTenantService.ListMyOAuthTenants:input_type -> base.iam.v1.IamTenantServiceListMyOAuthTenantsRequest
+	150, // 150: base.iam.v1.IamTenantService.GetThirdAuthProviderSettings:input_type -> base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsRequest
+	151, // 151: base.iam.v1.IamTenantService.UpdateThirdAuthProviderSettings:input_type -> base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest
+	152, // 152: base.iam.v1.IamTenantService.ListThirdOAuthProviders:input_type -> base.iam.v1.IamTenantServiceListThirdOAuthProvidersRequest
+	153, // 153: base.iam.v1.IamTenantService.LoginByThirdOAuthCode:input_type -> base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeRequest
+	154, // 154: base.iam.v1.IamTenantService.Health:output_type -> base.iam.v1.IamTenantServiceHealthResponse
+	155, // 155: base.iam.v1.IamTenantService.RestoreDepartment:output_type -> base.iam.v1.IamTenantServiceRestoreDepartmentResponse
+	156, // 156: base.iam.v1.IamTenantService.CreateDepartment:output_type -> base.iam.v1.IamTenantServiceCreateDepartmentResponse
+	157, // 157: base.iam.v1.IamTenantService.BatchCreateDepartments:output_type -> base.iam.v1.IamTenantServiceBatchCreateDepartmentsResponse
+	158, // 158: base.iam.v1.IamTenantService.UpdateDepartment:output_type -> base.iam.v1.IamTenantServiceUpdateDepartmentResponse
+	159, // 159: base.iam.v1.IamTenantService.BatchUpdateDepartments:output_type -> base.iam.v1.IamTenantServiceBatchUpdateDepartmentsResponse
+	160, // 160: base.iam.v1.IamTenantService.GetDepartment:output_type -> base.iam.v1.IamTenantServiceGetDepartmentResponse
+	161, // 161: base.iam.v1.IamTenantService.BatchGetDepartments:output_type -> base.iam.v1.IamTenantServiceBatchGetDepartmentsResponse
+	162, // 162: base.iam.v1.IamTenantService.DeleteDepartments:output_type -> base.iam.v1.IamTenantServiceDeleteDepartmentsResponse
+	163, // 163: base.iam.v1.IamTenantService.FindUniqueDepartment:output_type -> base.iam.v1.IamTenantServiceFindUniqueDepartmentResponse
+	164, // 164: base.iam.v1.IamTenantService.QueryDepartmentRows:output_type -> base.iam.v1.IamTenantServiceQueryDepartmentRowsResponse
+	165, // 165: base.iam.v1.IamTenantService.ListDepartments:output_type -> base.iam.v1.IamTenantServiceListDepartmentsResponse
+	166, // 166: base.iam.v1.IamTenantService.ListAllDepartments:output_type -> base.iam.v1.IamTenantServiceListAllDepartmentsResponse
+	167, // 167: base.iam.v1.IamTenantService.EnableDepartments:output_type -> base.iam.v1.IamTenantServiceEnableDepartmentsResponse
+	168, // 168: base.iam.v1.IamTenantService.DisableDepartments:output_type -> base.iam.v1.IamTenantServiceDisableDepartmentsResponse
+	169, // 169: base.iam.v1.IamTenantService.GetCrossTenantDepartment:output_type -> base.iam.v1.IamTenantServiceGetCrossTenantDepartmentResponse
+	170, // 170: base.iam.v1.IamTenantService.BatchGetCrossTenantDepartments:output_type -> base.iam.v1.IamTenantServiceBatchGetCrossTenantDepartmentsResponse
+	171, // 171: base.iam.v1.IamTenantService.FindUniqueCrossTenantDepartment:output_type -> base.iam.v1.IamTenantServiceFindUniqueCrossTenantDepartmentResponse
+	172, // 172: base.iam.v1.IamTenantService.QueryCrossTenantDepartmentRows:output_type -> base.iam.v1.IamTenantServiceQueryCrossTenantDepartmentRowsResponse
+	173, // 173: base.iam.v1.IamTenantService.ListCrossTenantDepartments:output_type -> base.iam.v1.IamTenantServiceListCrossTenantDepartmentsResponse
+	174, // 174: base.iam.v1.IamTenantService.CountCrossTenantDepartments:output_type -> base.iam.v1.IamTenantServiceCountCrossTenantDepartmentsResponse
+	175, // 175: base.iam.v1.IamTenantService.GetDepartmentCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetDepartmentCollectionCacheResponse
+	176, // 176: base.iam.v1.IamTenantService.RestoreGroup:output_type -> base.iam.v1.IamTenantServiceRestoreGroupResponse
+	177, // 177: base.iam.v1.IamTenantService.CreateGroup:output_type -> base.iam.v1.IamTenantServiceCreateGroupResponse
+	178, // 178: base.iam.v1.IamTenantService.BatchCreateGroups:output_type -> base.iam.v1.IamTenantServiceBatchCreateGroupsResponse
+	179, // 179: base.iam.v1.IamTenantService.UpdateGroup:output_type -> base.iam.v1.IamTenantServiceUpdateGroupResponse
+	180, // 180: base.iam.v1.IamTenantService.BatchUpdateGroups:output_type -> base.iam.v1.IamTenantServiceBatchUpdateGroupsResponse
+	181, // 181: base.iam.v1.IamTenantService.GetGroup:output_type -> base.iam.v1.IamTenantServiceGetGroupResponse
+	182, // 182: base.iam.v1.IamTenantService.BatchGetGroups:output_type -> base.iam.v1.IamTenantServiceBatchGetGroupsResponse
+	183, // 183: base.iam.v1.IamTenantService.DeleteGroups:output_type -> base.iam.v1.IamTenantServiceDeleteGroupsResponse
+	184, // 184: base.iam.v1.IamTenantService.FindUniqueGroup:output_type -> base.iam.v1.IamTenantServiceFindUniqueGroupResponse
+	185, // 185: base.iam.v1.IamTenantService.QueryGroupRows:output_type -> base.iam.v1.IamTenantServiceQueryGroupRowsResponse
+	186, // 186: base.iam.v1.IamTenantService.ListGroups:output_type -> base.iam.v1.IamTenantServiceListGroupsResponse
+	187, // 187: base.iam.v1.IamTenantService.ListAllGroups:output_type -> base.iam.v1.IamTenantServiceListAllGroupsResponse
+	188, // 188: base.iam.v1.IamTenantService.EnableGroups:output_type -> base.iam.v1.IamTenantServiceEnableGroupsResponse
+	189, // 189: base.iam.v1.IamTenantService.DisableGroups:output_type -> base.iam.v1.IamTenantServiceDisableGroupsResponse
+	190, // 190: base.iam.v1.IamTenantService.GetGroupCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetGroupCollectionCacheResponse
+	191, // 191: base.iam.v1.IamTenantService.CreateGroupMember:output_type -> base.iam.v1.IamTenantServiceCreateGroupMemberResponse
+	192, // 192: base.iam.v1.IamTenantService.BatchCreateGroupMembers:output_type -> base.iam.v1.IamTenantServiceBatchCreateGroupMembersResponse
+	193, // 193: base.iam.v1.IamTenantService.UpdateGroupMember:output_type -> base.iam.v1.IamTenantServiceUpdateGroupMemberResponse
+	194, // 194: base.iam.v1.IamTenantService.BatchUpdateGroupMembers:output_type -> base.iam.v1.IamTenantServiceBatchUpdateGroupMembersResponse
+	195, // 195: base.iam.v1.IamTenantService.GetGroupMember:output_type -> base.iam.v1.IamTenantServiceGetGroupMemberResponse
+	196, // 196: base.iam.v1.IamTenantService.BatchGetGroupMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetGroupMembersResponse
+	197, // 197: base.iam.v1.IamTenantService.DeleteGroupMembers:output_type -> base.iam.v1.IamTenantServiceDeleteGroupMembersResponse
+	198, // 198: base.iam.v1.IamTenantService.FindUniqueGroupMember:output_type -> base.iam.v1.IamTenantServiceFindUniqueGroupMemberResponse
+	199, // 199: base.iam.v1.IamTenantService.QueryGroupMemberRows:output_type -> base.iam.v1.IamTenantServiceQueryGroupMemberRowsResponse
+	200, // 200: base.iam.v1.IamTenantService.ListGroupMembers:output_type -> base.iam.v1.IamTenantServiceListGroupMembersResponse
+	201, // 201: base.iam.v1.IamTenantService.ListAllGroupMembers:output_type -> base.iam.v1.IamTenantServiceListAllGroupMembersResponse
+	202, // 202: base.iam.v1.IamTenantService.EnableGroupMembers:output_type -> base.iam.v1.IamTenantServiceEnableGroupMembersResponse
+	203, // 203: base.iam.v1.IamTenantService.DisableGroupMembers:output_type -> base.iam.v1.IamTenantServiceDisableGroupMembersResponse
+	204, // 204: base.iam.v1.IamTenantService.GetGroupMemberCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetGroupMemberCollectionCacheResponse
+	205, // 205: base.iam.v1.IamTenantService.CreatePrivateRole:output_type -> base.iam.v1.IamTenantServiceCreatePrivateRoleResponse
+	206, // 206: base.iam.v1.IamTenantService.BatchCreatePrivateRoles:output_type -> base.iam.v1.IamTenantServiceBatchCreatePrivateRolesResponse
+	207, // 207: base.iam.v1.IamTenantService.UpdatePrivateRole:output_type -> base.iam.v1.IamTenantServiceUpdatePrivateRoleResponse
+	208, // 208: base.iam.v1.IamTenantService.BatchUpdatePrivateRoles:output_type -> base.iam.v1.IamTenantServiceBatchUpdatePrivateRolesResponse
+	209, // 209: base.iam.v1.IamTenantService.GetPrivateRole:output_type -> base.iam.v1.IamTenantServiceGetPrivateRoleResponse
+	210, // 210: base.iam.v1.IamTenantService.BatchGetPrivateRoles:output_type -> base.iam.v1.IamTenantServiceBatchGetPrivateRolesResponse
+	211, // 211: base.iam.v1.IamTenantService.DeletePrivateRoles:output_type -> base.iam.v1.IamTenantServiceDeletePrivateRolesResponse
+	212, // 212: base.iam.v1.IamTenantService.FindUniquePrivateRole:output_type -> base.iam.v1.IamTenantServiceFindUniquePrivateRoleResponse
+	213, // 213: base.iam.v1.IamTenantService.QueryPrivateRoleRows:output_type -> base.iam.v1.IamTenantServiceQueryPrivateRoleRowsResponse
+	214, // 214: base.iam.v1.IamTenantService.ListPrivateRoles:output_type -> base.iam.v1.IamTenantServiceListPrivateRolesResponse
+	215, // 215: base.iam.v1.IamTenantService.ListAllPrivateRoles:output_type -> base.iam.v1.IamTenantServiceListAllPrivateRolesResponse
+	216, // 216: base.iam.v1.IamTenantService.RestoreStaff:output_type -> base.iam.v1.IamTenantServiceRestoreStaffResponse
+	217, // 217: base.iam.v1.IamTenantService.CreateStaff:output_type -> base.iam.v1.IamTenantServiceCreateStaffResponse
+	218, // 218: base.iam.v1.IamTenantService.BatchCreateStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchCreateStaffMembersResponse
+	219, // 219: base.iam.v1.IamTenantService.UpdateStaff:output_type -> base.iam.v1.IamTenantServiceUpdateStaffResponse
+	220, // 220: base.iam.v1.IamTenantService.BatchUpdateStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchUpdateStaffMembersResponse
+	221, // 221: base.iam.v1.IamTenantService.GetStaff:output_type -> base.iam.v1.IamTenantServiceGetStaffResponse
+	222, // 222: base.iam.v1.IamTenantService.BatchGetStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetStaffMembersResponse
+	223, // 223: base.iam.v1.IamTenantService.DeleteStaffMembers:output_type -> base.iam.v1.IamTenantServiceDeleteStaffMembersResponse
+	224, // 224: base.iam.v1.IamTenantService.FindUniqueStaff:output_type -> base.iam.v1.IamTenantServiceFindUniqueStaffResponse
+	225, // 225: base.iam.v1.IamTenantService.QueryStaffRows:output_type -> base.iam.v1.IamTenantServiceQueryStaffRowsResponse
+	226, // 226: base.iam.v1.IamTenantService.CountStaffMembers:output_type -> base.iam.v1.IamTenantServiceCountStaffMembersResponse
+	227, // 227: base.iam.v1.IamTenantService.ListStaffMembers:output_type -> base.iam.v1.IamTenantServiceListStaffMembersResponse
+	228, // 228: base.iam.v1.IamTenantService.ListAllStaffMembers:output_type -> base.iam.v1.IamTenantServiceListAllStaffMembersResponse
+	229, // 229: base.iam.v1.IamTenantService.EnableStaffMembers:output_type -> base.iam.v1.IamTenantServiceEnableStaffMembersResponse
+	230, // 230: base.iam.v1.IamTenantService.DisableStaffMembers:output_type -> base.iam.v1.IamTenantServiceDisableStaffMembersResponse
+	231, // 231: base.iam.v1.IamTenantService.GetPublicStaff:output_type -> base.iam.v1.IamTenantServiceGetPublicStaffResponse
+	232, // 232: base.iam.v1.IamTenantService.BatchGetPublicStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetPublicStaffMembersResponse
+	233, // 233: base.iam.v1.IamTenantService.QueryPublicStaffRows:output_type -> base.iam.v1.IamTenantServiceQueryPublicStaffRowsResponse
+	234, // 234: base.iam.v1.IamTenantService.ListPublicStaffMembers:output_type -> base.iam.v1.IamTenantServiceListPublicStaffMembersResponse
+	235, // 235: base.iam.v1.IamTenantService.ListAllPublicStaffMembers:output_type -> base.iam.v1.IamTenantServiceListAllPublicStaffMembersResponse
+	236, // 236: base.iam.v1.IamTenantService.GetCrossTenantStaff:output_type -> base.iam.v1.IamTenantServiceGetCrossTenantStaffResponse
+	237, // 237: base.iam.v1.IamTenantService.BatchGetCrossTenantStaffMembers:output_type -> base.iam.v1.IamTenantServiceBatchGetCrossTenantStaffMembersResponse
+	238, // 238: base.iam.v1.IamTenantService.FindUniqueCrossTenantStaff:output_type -> base.iam.v1.IamTenantServiceFindUniqueCrossTenantStaffResponse
+	239, // 239: base.iam.v1.IamTenantService.QueryCrossTenantStaffRows:output_type -> base.iam.v1.IamTenantServiceQueryCrossTenantStaffRowsResponse
+	240, // 240: base.iam.v1.IamTenantService.ListCrossTenantStaffMembers:output_type -> base.iam.v1.IamTenantServiceListCrossTenantStaffMembersResponse
+	241, // 241: base.iam.v1.IamTenantService.CountCrossTenantStaffMembers:output_type -> base.iam.v1.IamTenantServiceCountCrossTenantStaffMembersResponse
+	242, // 242: base.iam.v1.IamTenantService.GetStaffCollectionCache:output_type -> base.iam.v1.IamTenantServiceGetStaffCollectionCacheResponse
+	243, // 243: base.iam.v1.IamTenantService.GetStaffCache:output_type -> base.iam.v1.IamTenantServiceGetStaffCacheResponse
+	244, // 244: base.iam.v1.IamTenantService.BatchGetStaffCaches:output_type -> base.iam.v1.IamTenantServiceBatchGetStaffCachesResponse
+	245, // 245: base.iam.v1.IamTenantService.BatchGetMyPreferences:output_type -> base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse
+	246, // 246: base.iam.v1.IamTenantService.SaveMyPreference:output_type -> base.iam.v1.IamTenantServiceSaveMyPreferenceResponse
+	247, // 247: base.iam.v1.IamTenantService.ResetMyPreference:output_type -> base.iam.v1.IamTenantServiceResetMyPreferenceResponse
+	248, // 248: base.iam.v1.IamTenantService.CreateThirdAuthURL:output_type -> base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse
+	249, // 249: base.iam.v1.IamTenantService.CreatePasswordKey:output_type -> base.iam.v1.IamTenantServiceCreatePasswordKeyResponse
+	250, // 250: base.iam.v1.IamTenantService.ResolveMyStaffBindings:output_type -> base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse
+	251, // 251: base.iam.v1.IamTenantService.ProvisionMyStaff:output_type -> base.iam.v1.IamTenantServiceProvisionMyStaffResponse
+	252, // 252: base.iam.v1.IamTenantService.LoginByUser:output_type -> base.iam.v1.IamTenantServiceLoginByUserResponse
+	253, // 253: base.iam.v1.IamTenantService.CreateImageCaptcha:output_type -> base.iam.v1.IamTenantServiceCreateImageCaptchaResponse
+	254, // 254: base.iam.v1.IamTenantService.Login:output_type -> base.iam.v1.IamTenantServiceLoginResponse
+	255, // 255: base.iam.v1.IamTenantService.RefreshSession:output_type -> base.iam.v1.IamTenantServiceRefreshSessionResponse
+	256, // 256: base.iam.v1.IamTenantService.ResolveDeviceAuthorization:output_type -> base.iam.v1.IamTenantServiceResolveDeviceAuthorizationResponse
+	257, // 257: base.iam.v1.IamTenantService.DescribeAuthorization:output_type -> base.iam.v1.IamTenantServiceDescribeAuthorizationResponse
+	258, // 258: base.iam.v1.IamTenantService.DecideAuthorization:output_type -> base.iam.v1.IamTenantServiceDecideAuthorizationResponse
+	259, // 259: base.iam.v1.IamTenantService.GetSecuritySummary:output_type -> base.iam.v1.IamTenantServiceGetSecuritySummaryResponse
+	260, // 260: base.iam.v1.IamTenantService.BeginTotpEnrollment:output_type -> base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse
+	261, // 261: base.iam.v1.IamTenantService.ConfirmTotpEnrollment:output_type -> base.iam.v1.IamTenantServiceConfirmTotpEnrollmentResponse
+	262, // 262: base.iam.v1.IamTenantService.DisableTotp:output_type -> base.iam.v1.IamTenantServiceDisableTotpResponse
+	263, // 263: base.iam.v1.IamTenantService.BeginPasskeyEnrollment:output_type -> base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse
+	264, // 264: base.iam.v1.IamTenantService.ConfirmPasskeyEnrollment:output_type -> base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentResponse
+	265, // 265: base.iam.v1.IamTenantService.RemovePasskey:output_type -> base.iam.v1.IamTenantServiceRemovePasskeyResponse
+	266, // 266: base.iam.v1.IamTenantService.RememberDevice:output_type -> base.iam.v1.IamTenantServiceRememberDeviceResponse
+	267, // 267: base.iam.v1.IamTenantService.ForgetDevice:output_type -> base.iam.v1.IamTenantServiceForgetDeviceResponse
+	268, // 268: base.iam.v1.IamTenantService.BeginPasskeyLogin:output_type -> base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse
+	269, // 269: base.iam.v1.IamTenantService.LoginByPasskey:output_type -> base.iam.v1.IamTenantServiceLoginByPasskeyResponse
+	270, // 270: base.iam.v1.IamTenantService.Logout:output_type -> base.iam.v1.IamTenantServiceLogoutResponse
+	271, // 271: base.iam.v1.IamTenantService.ChangeMyPassword:output_type -> base.iam.v1.IamTenantServiceChangeMyPasswordResponse
+	272, // 272: base.iam.v1.IamTenantService.ResetStaffPassword:output_type -> base.iam.v1.IamTenantServiceResetStaffPasswordResponse
+	273, // 273: base.iam.v1.IamTenantService.GetMyStaffInfo:output_type -> base.iam.v1.IamTenantServiceGetMyStaffInfoResponse
+	274, // 274: base.iam.v1.IamTenantService.GetTimestamp:output_type -> base.iam.v1.IamTenantServiceGetTimestampResponse
+	275, // 275: base.iam.v1.IamTenantService.CreateID:output_type -> base.iam.v1.IamTenantServiceCreateIDResponse
+	276, // 276: base.iam.v1.IamTenantService.GetMyMenu:output_type -> base.iam.v1.IamTenantServiceGetMyMenuResponse
+	277, // 277: base.iam.v1.IamTenantService.CheckStaffPermission:output_type -> base.iam.v1.IamTenantServiceCheckStaffPermissionResponse
+	278, // 278: base.iam.v1.IamTenantService.GetStaffRoles:output_type -> base.iam.v1.IamTenantServiceGetStaffRolesResponse
+	279, // 279: base.iam.v1.IamTenantService.GetStaffPolicies:output_type -> base.iam.v1.IamTenantServiceGetStaffPoliciesResponse
+	280, // 280: base.iam.v1.IamTenantService.GetStaffOperations:output_type -> base.iam.v1.IamTenantServiceGetStaffOperationsResponse
+	281, // 281: base.iam.v1.IamTenantService.GetTenantPolicies:output_type -> base.iam.v1.IamTenantServiceGetTenantPoliciesResponse
+	282, // 282: base.iam.v1.IamTenantService.GetTenantPolicyTree:output_type -> base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse
+	283, // 283: base.iam.v1.IamTenantService.GetMergedRoleTree:output_type -> base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse
+	284, // 284: base.iam.v1.IamTenantService.GetRolePolicies:output_type -> base.iam.v1.IamTenantServiceGetRolePoliciesResponse
+	285, // 285: base.iam.v1.IamTenantService.GetPrivateRolePolicies:output_type -> base.iam.v1.IamTenantServiceGetPrivateRolePoliciesResponse
+	286, // 286: base.iam.v1.IamTenantService.GrantPrivateRolePolicies:output_type -> base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesResponse
+	287, // 287: base.iam.v1.IamTenantService.RevokePrivateRolePolicies:output_type -> base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesResponse
+	288, // 288: base.iam.v1.IamTenantService.GetPrivateRoleOperations:output_type -> base.iam.v1.IamTenantServiceGetPrivateRoleOperationsResponse
+	289, // 289: base.iam.v1.IamTenantService.ReplaceStaffRoles:output_type -> base.iam.v1.IamTenantServiceReplaceStaffRolesResponse
+	290, // 290: base.iam.v1.IamTenantService.GetRoleMembers:output_type -> base.iam.v1.IamTenantServiceGetRoleMembersResponse
+	291, // 291: base.iam.v1.IamTenantService.ReplaceRoleMembers:output_type -> base.iam.v1.IamTenantServiceReplaceRoleMembersResponse
+	292, // 292: base.iam.v1.IamTenantService.RemoveRoleMembers:output_type -> base.iam.v1.IamTenantServiceRemoveRoleMembersResponse
+	293, // 293: base.iam.v1.IamTenantService.AssignRoleMembers:output_type -> base.iam.v1.IamTenantServiceAssignRoleMembersResponse
+	294, // 294: base.iam.v1.IamTenantService.CreateMyUploadCredential:output_type -> base.iam.v1.IamTenantServiceCreateMyUploadCredentialResponse
+	295, // 295: base.iam.v1.IamTenantService.GetDepartmentMembers:output_type -> base.iam.v1.IamTenantServiceGetDepartmentMembersResponse
+	296, // 296: base.iam.v1.IamTenantService.CreateInviteLink:output_type -> base.iam.v1.IamTenantServiceCreateInviteLinkResponse
+	297, // 297: base.iam.v1.IamTenantService.VerifyInviteLink:output_type -> base.iam.v1.IamTenantServiceVerifyInviteLinkResponse
+	298, // 298: base.iam.v1.IamTenantService.ListGroupStaffMembers:output_type -> base.iam.v1.IamTenantServiceListGroupStaffMembersResponse
+	299, // 299: base.iam.v1.IamTenantService.RemoveGroupStaffMembers:output_type -> base.iam.v1.IamTenantServiceRemoveGroupStaffMembersResponse
+	300, // 300: base.iam.v1.IamTenantService.QueryAccessibleDepartments:output_type -> base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse
+	301, // 301: base.iam.v1.IamTenantService.QueryAccessibleStaffMembers:output_type -> base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse
+	302, // 302: base.iam.v1.IamTenantService.ListStaffRecords:output_type -> base.iam.v1.IamTenantServiceListStaffRecordsResponse
+	303, // 303: base.iam.v1.IamTenantService.ListMyOAuthTenants:output_type -> base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse
+	304, // 304: base.iam.v1.IamTenantService.GetThirdAuthProviderSettings:output_type -> base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse
+	305, // 305: base.iam.v1.IamTenantService.UpdateThirdAuthProviderSettings:output_type -> base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsResponse
+	306, // 306: base.iam.v1.IamTenantService.ListThirdOAuthProviders:output_type -> base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse
+	307, // 307: base.iam.v1.IamTenantService.LoginByThirdOAuthCode:output_type -> base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse
+	154, // [154:308] is the sub-list for method output_type
+	0,   // [0:154] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

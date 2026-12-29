@@ -17,6 +17,7 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationMemberMemberServiceBatchGetMyPreferences = "/shared.member.v1.MemberMemberService/BatchGetMyPreferences"
 const OperationMemberMemberServiceBeginPasskeyEnrollment = "/shared.member.v1.MemberMemberService/BeginPasskeyEnrollment"
 const OperationMemberMemberServiceBeginPasskeyLogin = "/shared.member.v1.MemberMemberService/BeginPasskeyLogin"
 const OperationMemberMemberServiceBeginTotpEnrollment = "/shared.member.v1.MemberMemberService/BeginTotpEnrollment"
@@ -54,14 +55,19 @@ const OperationMemberMemberServiceRefreshSession = "/shared.member.v1.MemberMemb
 const OperationMemberMemberServiceRegister = "/shared.member.v1.MemberMemberService/Register"
 const OperationMemberMemberServiceRememberDevice = "/shared.member.v1.MemberMemberService/RememberDevice"
 const OperationMemberMemberServiceRemovePasskey = "/shared.member.v1.MemberMemberService/RemovePasskey"
+const OperationMemberMemberServiceResetMyPreference = "/shared.member.v1.MemberMemberService/ResetMyPreference"
 const OperationMemberMemberServiceResetPassword = "/shared.member.v1.MemberMemberService/ResetPassword"
 const OperationMemberMemberServiceResolveDeviceAuthorization = "/shared.member.v1.MemberMemberService/ResolveDeviceAuthorization"
+const OperationMemberMemberServiceSaveMyPreference = "/shared.member.v1.MemberMemberService/SaveMyPreference"
 const OperationMemberMemberServiceSendVerificationCode = "/shared.member.v1.MemberMemberService/SendVerificationCode"
 const OperationMemberMemberServiceUnbindMyPassport = "/shared.member.v1.MemberMemberService/UnbindMyPassport"
 const OperationMemberMemberServiceUnbindMyThirdAccount = "/shared.member.v1.MemberMemberService/UnbindMyThirdAccount"
 const OperationMemberMemberServiceUpdateMyIdentity = "/shared.member.v1.MemberMemberService/UpdateMyIdentity"
 
 type MemberMemberServiceHTTPServer interface {
+	// BatchGetMyPreferences 批量读取当前成员本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	BatchGetMyPreferences(context.Context, *MemberMemberServiceBatchGetMyPreferencesRequest) (*MemberMemberServiceBatchGetMyPreferencesResponse, error)
 	// BeginPasskeyEnrollment 申请本人通行密钥登记挑战
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	BeginPasskeyEnrollment(context.Context, *MemberMemberServiceBeginPasskeyEnrollmentRequest) (*MemberMemberServiceBeginPasskeyEnrollmentResponse, error)
@@ -173,12 +179,18 @@ type MemberMemberServiceHTTPServer interface {
 	// RemovePasskey 移除本人通行密钥
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	RemovePasskey(context.Context, *MemberMemberServiceRemovePasskeyRequest) (*MemberMemberServiceRemovePasskeyResponse, error)
+	// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ResetMyPreference(context.Context, *MemberMemberServiceResetMyPreferenceRequest) (*MemberMemberServiceResetMyPreferenceResponse, error)
 	// ResetPassword 通过验证码重置登录口令
 	// [自定义] 免登录，无需 IAM 权限。按站点核验租户和渠道。
 	ResetPassword(context.Context, *MemberMemberServiceResetPasswordRequest) (*MemberMemberServiceResetPasswordResponse, error)
 	// ResolveDeviceAuthorization 使用本人会话解析设备用户码，取得待确认请求
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ResolveDeviceAuthorization(context.Context, *MemberMemberServiceResolveDeviceAuthorizationRequest) (*MemberMemberServiceResolveDeviceAuthorizationResponse, error)
+	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyPreference(context.Context, *MemberMemberServiceSaveMyPreferenceRequest) (*MemberMemberServiceSaveMyPreferenceResponse, error)
 	// SendVerificationCode 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 	// [自定义] 可匿名调用，提供凭证时须验证成员身份。按站点核验租户和渠道。
 	SendVerificationCode(context.Context, *MemberMemberServiceSendVerificationCodeRequest) (*MemberMemberServiceSendVerificationCodeResponse, error)
@@ -197,6 +209,9 @@ func RegisterMemberMemberServiceHTTPServer(s *http.Server, srv MemberMemberServi
 	r := s.Route("/")
 	r.Handle("HEAD", "/api/member/v1/shared/member/health", _MemberMemberService_Health0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/member/v1/shared/member/health", _MemberMemberService_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/member/me/preferences:batchGet", _MemberMemberService_BatchGetMyPreferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/member/me/preferences:save", _MemberMemberService_SaveMyPreference0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/member/me/preferences:reset", _MemberMemberService_ResetMyPreference0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/member/v1/shared/member/auth/config", _MemberMemberService_GetAuthConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/member/v1/shared/member/clientIds", _MemberMemberService_CreateClientID0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/member/v1/shared/member/passwordKeys", _MemberMemberService_CreatePasswordKey0_HTTP_Handler(srv))
@@ -275,6 +290,63 @@ func _MemberMemberService_Health1_HTTP_Handler(srv MemberMemberServiceHTTPServer
 			return err
 		}
 		reply := out.(*MemberMemberServiceHealthResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberMemberService_BatchGetMyPreferences0_HTTP_Handler(srv MemberMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberMemberServiceBatchGetMyPreferencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberMemberServiceBatchGetMyPreferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetMyPreferences(ctx, req.(*MemberMemberServiceBatchGetMyPreferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberMemberServiceBatchGetMyPreferencesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberMemberService_SaveMyPreference0_HTTP_Handler(srv MemberMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberMemberServiceSaveMyPreferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberMemberServiceSaveMyPreference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyPreference(ctx, req.(*MemberMemberServiceSaveMyPreferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberMemberServiceSaveMyPreferenceResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberMemberService_ResetMyPreference0_HTTP_Handler(srv MemberMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberMemberServiceResetMyPreferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberMemberServiceResetMyPreference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResetMyPreference(ctx, req.(*MemberMemberServiceResetMyPreferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberMemberServiceResetMyPreferenceResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1078,6 +1150,9 @@ func _MemberMemberService_DeleteMyAccount0_HTTP_Handler(srv MemberMemberServiceH
 }
 
 type MemberMemberServiceHTTPClient interface {
+	// BatchGetMyPreferences 批量读取当前成员本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	BatchGetMyPreferences(ctx context.Context, req *MemberMemberServiceBatchGetMyPreferencesRequest, opts ...http.CallOption) (rsp *MemberMemberServiceBatchGetMyPreferencesResponse, err error)
 	// BeginPasskeyEnrollment 申请本人通行密钥登记挑战
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	BeginPasskeyEnrollment(ctx context.Context, req *MemberMemberServiceBeginPasskeyEnrollmentRequest, opts ...http.CallOption) (rsp *MemberMemberServiceBeginPasskeyEnrollmentResponse, err error)
@@ -1189,12 +1264,18 @@ type MemberMemberServiceHTTPClient interface {
 	// RemovePasskey 移除本人通行密钥
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	RemovePasskey(ctx context.Context, req *MemberMemberServiceRemovePasskeyRequest, opts ...http.CallOption) (rsp *MemberMemberServiceRemovePasskeyResponse, err error)
+	// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ResetMyPreference(ctx context.Context, req *MemberMemberServiceResetMyPreferenceRequest, opts ...http.CallOption) (rsp *MemberMemberServiceResetMyPreferenceResponse, err error)
 	// ResetPassword 通过验证码重置登录口令
 	// [自定义] 免登录，无需 IAM 权限。按站点核验租户和渠道。
 	ResetPassword(ctx context.Context, req *MemberMemberServiceResetPasswordRequest, opts ...http.CallOption) (rsp *MemberMemberServiceResetPasswordResponse, err error)
 	// ResolveDeviceAuthorization 使用本人会话解析设备用户码，取得待确认请求
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ResolveDeviceAuthorization(ctx context.Context, req *MemberMemberServiceResolveDeviceAuthorizationRequest, opts ...http.CallOption) (rsp *MemberMemberServiceResolveDeviceAuthorizationResponse, err error)
+	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyPreference(ctx context.Context, req *MemberMemberServiceSaveMyPreferenceRequest, opts ...http.CallOption) (rsp *MemberMemberServiceSaveMyPreferenceResponse, err error)
 	// SendVerificationCode 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 	// [自定义] 可匿名调用，提供凭证时须验证成员身份。按站点核验租户和渠道。
 	SendVerificationCode(ctx context.Context, req *MemberMemberServiceSendVerificationCodeRequest, opts ...http.CallOption) (rsp *MemberMemberServiceSendVerificationCodeResponse, err error)
@@ -1215,6 +1296,25 @@ type MemberMemberServiceHTTPClientImpl struct {
 
 func NewMemberMemberServiceHTTPClient(client *http.Client) MemberMemberServiceHTTPClient {
 	return &MemberMemberServiceHTTPClientImpl{client}
+}
+
+// BatchGetMyPreferences 批量读取当前成员本人的偏好。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *MemberMemberServiceHTTPClientImpl) BatchGetMyPreferences(ctx context.Context, in *MemberMemberServiceBatchGetMyPreferencesRequest, opts ...http.CallOption) (*MemberMemberServiceBatchGetMyPreferencesResponse, error) {
+	var out MemberMemberServiceBatchGetMyPreferencesResponse
+	pattern := "/api/member/v1/shared/member/me/preferences:batchGet"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberMemberServiceBatchGetMyPreferences),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // BeginPasskeyEnrollment 申请本人通行密钥登记挑战
@@ -1915,6 +2015,25 @@ func (c *MemberMemberServiceHTTPClientImpl) RemovePasskey(ctx context.Context, i
 	return &out, nil
 }
 
+// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *MemberMemberServiceHTTPClientImpl) ResetMyPreference(ctx context.Context, in *MemberMemberServiceResetMyPreferenceRequest, opts ...http.CallOption) (*MemberMemberServiceResetMyPreferenceResponse, error) {
+	var out MemberMemberServiceResetMyPreferenceResponse
+	pattern := "/api/member/v1/shared/member/me/preferences:reset"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberMemberServiceResetMyPreference),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ResetPassword 通过验证码重置登录口令
 // [自定义] 免登录，无需 IAM 权限。按站点核验租户和渠道。
 func (c *MemberMemberServiceHTTPClientImpl) ResetPassword(ctx context.Context, in *MemberMemberServiceResetPasswordRequest, opts ...http.CallOption) (*MemberMemberServiceResetPasswordResponse, error) {
@@ -1944,6 +2063,25 @@ func (c *MemberMemberServiceHTTPClientImpl) ResolveDeviceAuthorization(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationMemberMemberServiceResolveDeviceAuthorization),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *MemberMemberServiceHTTPClientImpl) SaveMyPreference(ctx context.Context, in *MemberMemberServiceSaveMyPreferenceRequest, opts ...http.CallOption) (*MemberMemberServiceSaveMyPreferenceResponse, error) {
+	var out MemberMemberServiceSaveMyPreferenceResponse
+	pattern := "/api/member/v1/shared/member/me/preferences:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberMemberServiceSaveMyPreference),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

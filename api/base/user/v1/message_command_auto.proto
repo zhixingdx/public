@@ -5,7 +5,9 @@ package base.user.v1;
 import "base/auth/v1/message_factor.proto";
 import "base/user/v1/message_auth.proto";
 import "base/user/v1/message_domain_auto.proto";
+import "base/user/v1/message_preference.proto";
 import "buf/validate/validate.proto";
+import "google/api/field_behavior.proto";
 import "google/protobuf/field_mask.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
@@ -299,6 +301,78 @@ message UserPlatformServiceGetProfileBackfillResponse {
   int64 limit = 16;
   bool has_more = 17;
   map<string, int64> problem_reasons = 18;
+}
+message UserTenantServiceBatchGetMyPreferencesRequest {
+  repeated MyPreferenceQuery items = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 16
+  }];
+}
+message UserTenantServiceBatchGetMyPreferencesResponse {
+  repeated MyPreferenceSnapshot items = 1;
+}
+message UserTenantServiceSaveMyPreferenceRequest {
+  string kind = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).string = {
+      in: [
+        "ui",
+        "workspace",
+        "table"
+      ]
+    }
+  ];
+  string preference_key = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 96
+  }];
+  int32 schema_version = 3 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).int32.const = 1
+  ];
+  optional int64 expected_revision = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int64.gte = 0
+  ];
+  google.protobuf.Struct payload = 5 [(buf.validate.field).required = true];
+}
+message UserTenantServiceSaveMyPreferenceResponse {
+  string kind = 1;
+  string preference_key = 2;
+  string channel_scope = 3;
+  string status = 4;
+  int64 revision = 5;
+  int32 schema_version = 6;
+  google.protobuf.Struct payload = 7;
+}
+message UserTenantServiceResetMyPreferenceRequest {
+  string kind = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).string = {
+      in: [
+        "ui",
+        "workspace",
+        "table"
+      ]
+    }
+  ];
+  string preference_key = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 96
+  }];
+  optional int64 expected_revision = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int64.gte = 0
+  ];
+}
+message UserTenantServiceResetMyPreferenceResponse {
+  string kind = 1;
+  string preference_key = 2;
+  string channel_scope = 3;
+  string status = 4;
+  int64 revision = 5;
+  int32 schema_version = 6;
+  google.protobuf.Struct payload = 7;
 }
 message UserTenantServiceCreateThirdAuthURLRequest {
   string provider = 1 [(buf.validate.field).string = {

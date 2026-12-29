@@ -691,6 +691,37 @@ message OneAuthRequest {
 message MultiAuthRequest {
   repeated string codes = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
+message PreferenceDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message PreferenceMultiReply {
+  repeated PreferenceDetailReply data = 1;
+}
+message PreferenceListReply {
+  // 数据
+  repeated PreferenceDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OnePreferenceRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPreferenceRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
 message ThirdAccountDetailReply {
   // ID
   string id = 1;
@@ -2696,6 +2727,8 @@ message AuthPortalListReply {
   int64 count = 4;
   int32 total_pages = 5;
 }
+// 查询字段相同 使用 PreferenceQueryRequest
+// 查询字段相同 使用 ListPreferenceRequest
 // 添加字段相同 使用 AddThirdAccountRequest
 // 编辑字段相同 使用 ThirdAccountEditRequest
 // 查询字段相同 使用 ThirdAccountQueryRequest

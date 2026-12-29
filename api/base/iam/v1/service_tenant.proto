@@ -1095,6 +1095,43 @@ service IamTenantService {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {get: "/api/tenant/v1/base/iam/staffCaches:batchGet"};
   }
+  // 批量读取当前员工本人的偏好。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc BatchGetMyPreferences(IamTenantServiceBatchGetMyPreferencesRequest) returns (IamTenantServiceBatchGetMyPreferencesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/me/preferences:batchGet"
+      body: "*"
+    };
+  }
+  // 按已知修订整体保存本人的单个偏好对象。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc SaveMyPreference(IamTenantServiceSaveMyPreferenceRequest) returns (IamTenantServiceSaveMyPreferenceResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/me/preferences:save"
+      body: "*"
+    };
+  }
+  // 按已知修订恢复本人的单个偏好对象为默认状态。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ResetMyPreference(IamTenantServiceResetMyPreferenceRequest) returns (IamTenantServiceResetMyPreferenceResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/me/preferences:reset"
+      body: "*"
+    };
+  }
   // 发起第三方登录，生成绑定设备和身份域的单次授权地址
   // [自定义] 免登录，无需 IAM 权限或租户 ID。
   rpc CreateThirdAuthURL(IamTenantServiceCreateThirdAuthURLRequest) returns (IamTenantServiceCreateThirdAuthURLResponse) {

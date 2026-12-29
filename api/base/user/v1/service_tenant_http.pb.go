@@ -17,6 +17,7 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationUserTenantServiceBatchGetMyPreferences = "/base.user.v1.UserTenantService/BatchGetMyPreferences"
 const OperationUserTenantServiceBeginPasskeyEnrollment = "/base.user.v1.UserTenantService/BeginPasskeyEnrollment"
 const OperationUserTenantServiceBeginPasskeyLogin = "/base.user.v1.UserTenantService/BeginPasskeyLogin"
 const OperationUserTenantServiceBeginTotpEnrollment = "/base.user.v1.UserTenantService/BeginTotpEnrollment"
@@ -59,8 +60,10 @@ const OperationUserTenantServiceRegister = "/base.user.v1.UserTenantService/Regi
 const OperationUserTenantServiceRememberDevice = "/base.user.v1.UserTenantService/RememberDevice"
 const OperationUserTenantServiceRemovePasskey = "/base.user.v1.UserTenantService/RemovePasskey"
 const OperationUserTenantServiceReplaceMyAvatar = "/base.user.v1.UserTenantService/ReplaceMyAvatar"
+const OperationUserTenantServiceResetMyPreference = "/base.user.v1.UserTenantService/ResetMyPreference"
 const OperationUserTenantServiceResetPassword = "/base.user.v1.UserTenantService/ResetPassword"
 const OperationUserTenantServiceResolveDeviceAuthorization = "/base.user.v1.UserTenantService/ResolveDeviceAuthorization"
+const OperationUserTenantServiceSaveMyPreference = "/base.user.v1.UserTenantService/SaveMyPreference"
 const OperationUserTenantServiceSendMailCaptcha = "/base.user.v1.UserTenantService/SendMailCaptcha"
 const OperationUserTenantServiceSendMyPhoneCaptcha = "/base.user.v1.UserTenantService/SendMyPhoneCaptcha"
 const OperationUserTenantServiceSendPhoneCaptcha = "/base.user.v1.UserTenantService/SendPhoneCaptcha"
@@ -68,6 +71,9 @@ const OperationUserTenantServiceUpdateMyInfo = "/base.user.v1.UserTenantService/
 const OperationUserTenantServiceVerifyMyPhoneCaptcha = "/base.user.v1.UserTenantService/VerifyMyPhoneCaptcha"
 
 type UserTenantServiceHTTPServer interface {
+	// BatchGetMyPreferences 批量读取当前通行证本人的偏好。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	BatchGetMyPreferences(context.Context, *UserTenantServiceBatchGetMyPreferencesRequest) (*UserTenantServiceBatchGetMyPreferencesResponse, error)
 	// BeginPasskeyEnrollment BeginPasskeyEnrollment
 	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
 	BeginPasskeyEnrollment(context.Context, *UserTenantServiceBeginPasskeyEnrollmentRequest) (*UserTenantServiceBeginPasskeyEnrollmentResponse, error)
@@ -194,12 +200,18 @@ type UserTenantServiceHTTPServer interface {
 	// ReplaceMyAvatar 更新我的头像
 	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
 	ReplaceMyAvatar(context.Context, *UserTenantServiceReplaceMyAvatarRequest) (*UserTenantServiceReplaceMyAvatarResponse, error)
+	// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	ResetMyPreference(context.Context, *UserTenantServiceResetMyPreferenceRequest) (*UserTenantServiceResetMyPreferenceResponse, error)
 	// ResetPassword 重置密码
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	ResetPassword(context.Context, *UserTenantServiceResetPasswordRequest) (*UserTenantServiceResetPasswordResponse, error)
 	// ResolveDeviceAuthorization 使用本人会话解析设备用户码，取得待确认请求
 	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
 	ResolveDeviceAuthorization(context.Context, *UserTenantServiceResolveDeviceAuthorizationRequest) (*UserTenantServiceResolveDeviceAuthorizationResponse, error)
+	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	SaveMyPreference(context.Context, *UserTenantServiceSaveMyPreferenceRequest) (*UserTenantServiceSaveMyPreferenceResponse, error)
 	// SendMailCaptcha 获取邮箱验证码
 	// [自定义] 可匿名调用，提供凭证时须验证用户通行证。无需租户 ID。
 	SendMailCaptcha(context.Context, *UserTenantServiceSendMailCaptchaRequest) (*UserTenantServiceSendMailCaptchaResponse, error)
@@ -222,6 +234,9 @@ func RegisterUserTenantServiceHTTPServer(s *http.Server, srv UserTenantServiceHT
 	r.Handle("HEAD", "/api/tenant/v1/base/user/health", _UserTenantService_Health2_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/user/health", _UserTenantService_Health3_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/user/appCaches:lookupByDomain", _UserTenantService_GetAppCacheByDomain1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/user/me/preferences:batchGet", _UserTenantService_BatchGetMyPreferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/user/me/preferences:save", _UserTenantService_SaveMyPreference0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/user/me/preferences:reset", _UserTenantService_ResetMyPreference0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/user/thirdAuthUrls", _UserTenantService_CreateThirdAuthURL0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/user/apps/{id}/display", _UserTenantService_GetAppDisplay0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/user/timestamp", _UserTenantService_GetTimestamp0_HTTP_Handler(srv))
@@ -324,6 +339,63 @@ func _UserTenantService_GetAppCacheByDomain1_HTTP_Handler(srv UserTenantServiceH
 			return err
 		}
 		reply := out.(*UserTenantServiceGetAppCacheByDomainResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserTenantService_BatchGetMyPreferences0_HTTP_Handler(srv UserTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserTenantServiceBatchGetMyPreferencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserTenantServiceBatchGetMyPreferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetMyPreferences(ctx, req.(*UserTenantServiceBatchGetMyPreferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserTenantServiceBatchGetMyPreferencesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserTenantService_SaveMyPreference0_HTTP_Handler(srv UserTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserTenantServiceSaveMyPreferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserTenantServiceSaveMyPreference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyPreference(ctx, req.(*UserTenantServiceSaveMyPreferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserTenantServiceSaveMyPreferenceResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserTenantService_ResetMyPreference0_HTTP_Handler(srv UserTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserTenantServiceResetMyPreferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserTenantServiceResetMyPreference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResetMyPreference(ctx, req.(*UserTenantServiceResetMyPreferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserTenantServiceResetMyPreferenceResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1225,6 +1297,9 @@ func _UserTenantService_LoginByPasskey0_HTTP_Handler(srv UserTenantServiceHTTPSe
 }
 
 type UserTenantServiceHTTPClient interface {
+	// BatchGetMyPreferences 批量读取当前通行证本人的偏好。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	BatchGetMyPreferences(ctx context.Context, req *UserTenantServiceBatchGetMyPreferencesRequest, opts ...http.CallOption) (rsp *UserTenantServiceBatchGetMyPreferencesResponse, err error)
 	// BeginPasskeyEnrollment BeginPasskeyEnrollment
 	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
 	BeginPasskeyEnrollment(ctx context.Context, req *UserTenantServiceBeginPasskeyEnrollmentRequest, opts ...http.CallOption) (rsp *UserTenantServiceBeginPasskeyEnrollmentResponse, err error)
@@ -1351,12 +1426,18 @@ type UserTenantServiceHTTPClient interface {
 	// ReplaceMyAvatar 更新我的头像
 	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
 	ReplaceMyAvatar(ctx context.Context, req *UserTenantServiceReplaceMyAvatarRequest, opts ...http.CallOption) (rsp *UserTenantServiceReplaceMyAvatarResponse, err error)
+	// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	ResetMyPreference(ctx context.Context, req *UserTenantServiceResetMyPreferenceRequest, opts ...http.CallOption) (rsp *UserTenantServiceResetMyPreferenceResponse, err error)
 	// ResetPassword 重置密码
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	ResetPassword(ctx context.Context, req *UserTenantServiceResetPasswordRequest, opts ...http.CallOption) (rsp *UserTenantServiceResetPasswordResponse, err error)
 	// ResolveDeviceAuthorization 使用本人会话解析设备用户码，取得待确认请求
 	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
 	ResolveDeviceAuthorization(ctx context.Context, req *UserTenantServiceResolveDeviceAuthorizationRequest, opts ...http.CallOption) (rsp *UserTenantServiceResolveDeviceAuthorizationResponse, err error)
+	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+	SaveMyPreference(ctx context.Context, req *UserTenantServiceSaveMyPreferenceRequest, opts ...http.CallOption) (rsp *UserTenantServiceSaveMyPreferenceResponse, err error)
 	// SendMailCaptcha 获取邮箱验证码
 	// [自定义] 可匿名调用，提供凭证时须验证用户通行证。无需租户 ID。
 	SendMailCaptcha(ctx context.Context, req *UserTenantServiceSendMailCaptchaRequest, opts ...http.CallOption) (rsp *UserTenantServiceSendMailCaptchaResponse, err error)
@@ -1380,6 +1461,25 @@ type UserTenantServiceHTTPClientImpl struct {
 
 func NewUserTenantServiceHTTPClient(client *http.Client) UserTenantServiceHTTPClient {
 	return &UserTenantServiceHTTPClientImpl{client}
+}
+
+// BatchGetMyPreferences 批量读取当前通行证本人的偏好。
+// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+func (c *UserTenantServiceHTTPClientImpl) BatchGetMyPreferences(ctx context.Context, in *UserTenantServiceBatchGetMyPreferencesRequest, opts ...http.CallOption) (*UserTenantServiceBatchGetMyPreferencesResponse, error) {
+	var out UserTenantServiceBatchGetMyPreferencesResponse
+	pattern := "/api/tenant/v1/base/user/me/preferences:batchGet"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserTenantServiceBatchGetMyPreferences),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // BeginPasskeyEnrollment BeginPasskeyEnrollment
@@ -2170,6 +2270,25 @@ func (c *UserTenantServiceHTTPClientImpl) ReplaceMyAvatar(ctx context.Context, i
 	return &out, nil
 }
 
+// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+func (c *UserTenantServiceHTTPClientImpl) ResetMyPreference(ctx context.Context, in *UserTenantServiceResetMyPreferenceRequest, opts ...http.CallOption) (*UserTenantServiceResetMyPreferenceResponse, error) {
+	var out UserTenantServiceResetMyPreferenceResponse
+	pattern := "/api/tenant/v1/base/user/me/preferences:reset"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserTenantServiceResetMyPreference),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ResetPassword 重置密码
 // [自定义] 免登录，无需 IAM 权限或租户 ID。
 func (c *UserTenantServiceHTTPClientImpl) ResetPassword(ctx context.Context, in *UserTenantServiceResetPasswordRequest, opts ...http.CallOption) (*UserTenantServiceResetPasswordResponse, error) {
@@ -2199,6 +2318,25 @@ func (c *UserTenantServiceHTTPClientImpl) ResolveDeviceAuthorization(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationUserTenantServiceResolveDeviceAuthorization),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+// [自定义] 须登录用户通行证，无需 IAM 权限或租户 ID。
+func (c *UserTenantServiceHTTPClientImpl) SaveMyPreference(ctx context.Context, in *UserTenantServiceSaveMyPreferenceRequest, opts ...http.CallOption) (*UserTenantServiceSaveMyPreferenceResponse, error) {
+	var out UserTenantServiceSaveMyPreferenceResponse
+	pattern := "/api/tenant/v1/base/user/me/preferences:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserTenantServiceSaveMyPreference),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

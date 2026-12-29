@@ -22,6 +22,9 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	MemberMemberService_Health_FullMethodName                         = "/shared.member.v1.MemberMemberService/Health"
+	MemberMemberService_BatchGetMyPreferences_FullMethodName          = "/shared.member.v1.MemberMemberService/BatchGetMyPreferences"
+	MemberMemberService_SaveMyPreference_FullMethodName               = "/shared.member.v1.MemberMemberService/SaveMyPreference"
+	MemberMemberService_ResetMyPreference_FullMethodName              = "/shared.member.v1.MemberMemberService/ResetMyPreference"
 	MemberMemberService_GetAuthConfig_FullMethodName                  = "/shared.member.v1.MemberMemberService/GetAuthConfig"
 	MemberMemberService_CreateClientID_FullMethodName                 = "/shared.member.v1.MemberMemberService/CreateClientID"
 	MemberMemberService_CreatePasswordKey_FullMethodName              = "/shared.member.v1.MemberMemberService/CreatePasswordKey"
@@ -75,6 +78,15 @@ type MemberMemberServiceClient interface {
 	// 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, in *MemberMemberServiceHealthRequest, opts ...grpc.CallOption) (*MemberMemberServiceHealthResponse, error)
+	// 批量读取当前成员本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	BatchGetMyPreferences(ctx context.Context, in *MemberMemberServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*MemberMemberServiceBatchGetMyPreferencesResponse, error)
+	// 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyPreference(ctx context.Context, in *MemberMemberServiceSaveMyPreferenceRequest, opts ...grpc.CallOption) (*MemberMemberServiceSaveMyPreferenceResponse, error)
+	// 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ResetMyPreference(ctx context.Context, in *MemberMemberServiceResetMyPreferenceRequest, opts ...grpc.CallOption) (*MemberMemberServiceResetMyPreferenceResponse, error)
 	// 获取租户门户公开认证配置与已启用第三方认证源
 	// [自定义] 免登录，无需 IAM 权限。按站点核验租户和渠道。
 	GetAuthConfig(ctx context.Context, in *MemberMemberServiceGetAuthConfigRequest, opts ...grpc.CallOption) (*MemberMemberServiceGetAuthConfigResponse, error)
@@ -215,6 +227,36 @@ func (c *memberMemberServiceClient) Health(ctx context.Context, in *MemberMember
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MemberMemberServiceHealthResponse)
 	err := c.cc.Invoke(ctx, MemberMemberService_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberMemberServiceClient) BatchGetMyPreferences(ctx context.Context, in *MemberMemberServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*MemberMemberServiceBatchGetMyPreferencesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberMemberServiceBatchGetMyPreferencesResponse)
+	err := c.cc.Invoke(ctx, MemberMemberService_BatchGetMyPreferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberMemberServiceClient) SaveMyPreference(ctx context.Context, in *MemberMemberServiceSaveMyPreferenceRequest, opts ...grpc.CallOption) (*MemberMemberServiceSaveMyPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberMemberServiceSaveMyPreferenceResponse)
+	err := c.cc.Invoke(ctx, MemberMemberService_SaveMyPreference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberMemberServiceClient) ResetMyPreference(ctx context.Context, in *MemberMemberServiceResetMyPreferenceRequest, opts ...grpc.CallOption) (*MemberMemberServiceResetMyPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberMemberServiceResetMyPreferenceResponse)
+	err := c.cc.Invoke(ctx, MemberMemberService_ResetMyPreference_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -650,6 +692,15 @@ type MemberMemberServiceServer interface {
 	// 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *MemberMemberServiceHealthRequest) (*MemberMemberServiceHealthResponse, error)
+	// 批量读取当前成员本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	BatchGetMyPreferences(context.Context, *MemberMemberServiceBatchGetMyPreferencesRequest) (*MemberMemberServiceBatchGetMyPreferencesResponse, error)
+	// 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyPreference(context.Context, *MemberMemberServiceSaveMyPreferenceRequest) (*MemberMemberServiceSaveMyPreferenceResponse, error)
+	// 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ResetMyPreference(context.Context, *MemberMemberServiceResetMyPreferenceRequest) (*MemberMemberServiceResetMyPreferenceResponse, error)
 	// 获取租户门户公开认证配置与已启用第三方认证源
 	// [自定义] 免登录，无需 IAM 权限。按站点核验租户和渠道。
 	GetAuthConfig(context.Context, *MemberMemberServiceGetAuthConfigRequest) (*MemberMemberServiceGetAuthConfigResponse, error)
@@ -788,6 +839,15 @@ type UnimplementedMemberMemberServiceServer struct{}
 
 func (UnimplementedMemberMemberServiceServer) Health(context.Context, *MemberMemberServiceHealthRequest) (*MemberMemberServiceHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedMemberMemberServiceServer) BatchGetMyPreferences(context.Context, *MemberMemberServiceBatchGetMyPreferencesRequest) (*MemberMemberServiceBatchGetMyPreferencesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyPreferences not implemented")
+}
+func (UnimplementedMemberMemberServiceServer) SaveMyPreference(context.Context, *MemberMemberServiceSaveMyPreferenceRequest) (*MemberMemberServiceSaveMyPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyPreference not implemented")
+}
+func (UnimplementedMemberMemberServiceServer) ResetMyPreference(context.Context, *MemberMemberServiceResetMyPreferenceRequest) (*MemberMemberServiceResetMyPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetMyPreference not implemented")
 }
 func (UnimplementedMemberMemberServiceServer) GetAuthConfig(context.Context, *MemberMemberServiceGetAuthConfigRequest) (*MemberMemberServiceGetAuthConfigResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthConfig not implemented")
@@ -950,6 +1010,60 @@ func _MemberMemberService_Health_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MemberMemberServiceServer).Health(ctx, req.(*MemberMemberServiceHealthRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberMemberService_BatchGetMyPreferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberMemberServiceBatchGetMyPreferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberMemberServiceServer).BatchGetMyPreferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberMemberService_BatchGetMyPreferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberMemberServiceServer).BatchGetMyPreferences(ctx, req.(*MemberMemberServiceBatchGetMyPreferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberMemberService_SaveMyPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberMemberServiceSaveMyPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberMemberServiceServer).SaveMyPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberMemberService_SaveMyPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberMemberServiceServer).SaveMyPreference(ctx, req.(*MemberMemberServiceSaveMyPreferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberMemberService_ResetMyPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberMemberServiceResetMyPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberMemberServiceServer).ResetMyPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberMemberService_ResetMyPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberMemberServiceServer).ResetMyPreference(ctx, req.(*MemberMemberServiceResetMyPreferenceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1720,6 +1834,18 @@ var MemberMemberService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _MemberMemberService_Health_Handler,
+		},
+		{
+			MethodName: "BatchGetMyPreferences",
+			Handler:    _MemberMemberService_BatchGetMyPreferences_Handler,
+		},
+		{
+			MethodName: "SaveMyPreference",
+			Handler:    _MemberMemberService_SaveMyPreference_Handler,
+		},
+		{
+			MethodName: "ResetMyPreference",
+			Handler:    _MemberMemberService_ResetMyPreference_Handler,
 		},
 		{
 			MethodName: "GetAuthConfig",

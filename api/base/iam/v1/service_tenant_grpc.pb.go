@@ -112,6 +112,9 @@ const (
 	IamTenantService_GetStaffCollectionCache_FullMethodName         = "/base.iam.v1.IamTenantService/GetStaffCollectionCache"
 	IamTenantService_GetStaffCache_FullMethodName                   = "/base.iam.v1.IamTenantService/GetStaffCache"
 	IamTenantService_BatchGetStaffCaches_FullMethodName             = "/base.iam.v1.IamTenantService/BatchGetStaffCaches"
+	IamTenantService_BatchGetMyPreferences_FullMethodName           = "/base.iam.v1.IamTenantService/BatchGetMyPreferences"
+	IamTenantService_SaveMyPreference_FullMethodName                = "/base.iam.v1.IamTenantService/SaveMyPreference"
+	IamTenantService_ResetMyPreference_FullMethodName               = "/base.iam.v1.IamTenantService/ResetMyPreference"
 	IamTenantService_CreateThirdAuthURL_FullMethodName              = "/base.iam.v1.IamTenantService/CreateThirdAuthURL"
 	IamTenantService_CreatePasswordKey_FullMethodName               = "/base.iam.v1.IamTenantService/CreatePasswordKey"
 	IamTenantService_ResolveMyStaffBindings_FullMethodName          = "/base.iam.v1.IamTenantService/ResolveMyStaffBindings"
@@ -451,6 +454,15 @@ type IamTenantServiceClient interface {
 	// 批量读取人员缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetStaffCaches(ctx context.Context, in *IamTenantServiceBatchGetStaffCachesRequest, opts ...grpc.CallOption) (*IamTenantServiceBatchGetStaffCachesResponse, error)
+	// 批量读取当前员工本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	BatchGetMyPreferences(ctx context.Context, in *IamTenantServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*IamTenantServiceBatchGetMyPreferencesResponse, error)
+	// 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyPreference(ctx context.Context, in *IamTenantServiceSaveMyPreferenceRequest, opts ...grpc.CallOption) (*IamTenantServiceSaveMyPreferenceResponse, error)
+	// 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResetMyPreference(ctx context.Context, in *IamTenantServiceResetMyPreferenceRequest, opts ...grpc.CallOption) (*IamTenantServiceResetMyPreferenceResponse, error)
 	// 发起第三方登录，生成绑定设备和身份域的单次授权地址
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateThirdAuthURL(ctx context.Context, in *IamTenantServiceCreateThirdAuthURLRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateThirdAuthURLResponse, error)
@@ -1551,6 +1563,36 @@ func (c *iamTenantServiceClient) BatchGetStaffCaches(ctx context.Context, in *Ia
 	return out, nil
 }
 
+func (c *iamTenantServiceClient) BatchGetMyPreferences(ctx context.Context, in *IamTenantServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*IamTenantServiceBatchGetMyPreferencesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceBatchGetMyPreferencesResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_BatchGetMyPreferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) SaveMyPreference(ctx context.Context, in *IamTenantServiceSaveMyPreferenceRequest, opts ...grpc.CallOption) (*IamTenantServiceSaveMyPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceSaveMyPreferenceResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_SaveMyPreference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) ResetMyPreference(ctx context.Context, in *IamTenantServiceResetMyPreferenceRequest, opts ...grpc.CallOption) (*IamTenantServiceResetMyPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceResetMyPreferenceResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_ResetMyPreference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *iamTenantServiceClient) CreateThirdAuthURL(ctx context.Context, in *IamTenantServiceCreateThirdAuthURLRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateThirdAuthURLResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceCreateThirdAuthURLResponse)
@@ -2428,6 +2470,15 @@ type IamTenantServiceServer interface {
 	// 批量读取人员缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetStaffCaches(context.Context, *IamTenantServiceBatchGetStaffCachesRequest) (*IamTenantServiceBatchGetStaffCachesResponse, error)
+	// 批量读取当前员工本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	BatchGetMyPreferences(context.Context, *IamTenantServiceBatchGetMyPreferencesRequest) (*IamTenantServiceBatchGetMyPreferencesResponse, error)
+	// 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyPreference(context.Context, *IamTenantServiceSaveMyPreferenceRequest) (*IamTenantServiceSaveMyPreferenceResponse, error)
+	// 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResetMyPreference(context.Context, *IamTenantServiceResetMyPreferenceRequest) (*IamTenantServiceResetMyPreferenceResponse, error)
 	// 发起第三方登录，生成绑定设备和身份域的单次授权地址
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateThirdAuthURL(context.Context, *IamTenantServiceCreateThirdAuthURLRequest) (*IamTenantServiceCreateThirdAuthURLResponse, error)
@@ -2890,6 +2941,15 @@ func (UnimplementedIamTenantServiceServer) GetStaffCache(context.Context, *IamTe
 }
 func (UnimplementedIamTenantServiceServer) BatchGetStaffCaches(context.Context, *IamTenantServiceBatchGetStaffCachesRequest) (*IamTenantServiceBatchGetStaffCachesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetStaffCaches not implemented")
+}
+func (UnimplementedIamTenantServiceServer) BatchGetMyPreferences(context.Context, *IamTenantServiceBatchGetMyPreferencesRequest) (*IamTenantServiceBatchGetMyPreferencesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyPreferences not implemented")
+}
+func (UnimplementedIamTenantServiceServer) SaveMyPreference(context.Context, *IamTenantServiceSaveMyPreferenceRequest) (*IamTenantServiceSaveMyPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyPreference not implemented")
+}
+func (UnimplementedIamTenantServiceServer) ResetMyPreference(context.Context, *IamTenantServiceResetMyPreferenceRequest) (*IamTenantServiceResetMyPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetMyPreference not implemented")
 }
 func (UnimplementedIamTenantServiceServer) CreateThirdAuthURL(context.Context, *IamTenantServiceCreateThirdAuthURLRequest) (*IamTenantServiceCreateThirdAuthURLResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateThirdAuthURL not implemented")
@@ -4730,6 +4790,60 @@ func _IamTenantService_BatchGetStaffCaches_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IamTenantService_BatchGetMyPreferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceBatchGetMyPreferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).BatchGetMyPreferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_BatchGetMyPreferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).BatchGetMyPreferences(ctx, req.(*IamTenantServiceBatchGetMyPreferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_SaveMyPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceSaveMyPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).SaveMyPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_SaveMyPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).SaveMyPreference(ctx, req.(*IamTenantServiceSaveMyPreferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_ResetMyPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceResetMyPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).ResetMyPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_ResetMyPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).ResetMyPreference(ctx, req.(*IamTenantServiceResetMyPreferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IamTenantService_CreateThirdAuthURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IamTenantServiceCreateThirdAuthURLRequest)
 	if err := dec(in); err != nil {
@@ -6180,6 +6294,18 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetStaffCaches",
 			Handler:    _IamTenantService_BatchGetStaffCaches_Handler,
+		},
+		{
+			MethodName: "BatchGetMyPreferences",
+			Handler:    _IamTenantService_BatchGetMyPreferences_Handler,
+		},
+		{
+			MethodName: "SaveMyPreference",
+			Handler:    _IamTenantService_SaveMyPreference_Handler,
+		},
+		{
+			MethodName: "ResetMyPreference",
+			Handler:    _IamTenantService_ResetMyPreference_Handler,
 		},
 		{
 			MethodName: "CreateThirdAuthURL",

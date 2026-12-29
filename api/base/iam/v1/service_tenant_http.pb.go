@@ -29,6 +29,7 @@ const OperationIamTenantServiceBatchGetCrossTenantStaffMembers = "/base.iam.v1.I
 const OperationIamTenantServiceBatchGetDepartments = "/base.iam.v1.IamTenantService/BatchGetDepartments"
 const OperationIamTenantServiceBatchGetGroupMembers = "/base.iam.v1.IamTenantService/BatchGetGroupMembers"
 const OperationIamTenantServiceBatchGetGroups = "/base.iam.v1.IamTenantService/BatchGetGroups"
+const OperationIamTenantServiceBatchGetMyPreferences = "/base.iam.v1.IamTenantService/BatchGetMyPreferences"
 const OperationIamTenantServiceBatchGetPrivateRoles = "/base.iam.v1.IamTenantService/BatchGetPrivateRoles"
 const OperationIamTenantServiceBatchGetPublicStaffMembers = "/base.iam.v1.IamTenantService/BatchGetPublicStaffMembers"
 const OperationIamTenantServiceBatchGetStaffCaches = "/base.iam.v1.IamTenantService/BatchGetStaffCaches"
@@ -155,6 +156,7 @@ const OperationIamTenantServiceRemovePasskey = "/base.iam.v1.IamTenantService/Re
 const OperationIamTenantServiceRemoveRoleMembers = "/base.iam.v1.IamTenantService/RemoveRoleMembers"
 const OperationIamTenantServiceReplaceRoleMembers = "/base.iam.v1.IamTenantService/ReplaceRoleMembers"
 const OperationIamTenantServiceReplaceStaffRoles = "/base.iam.v1.IamTenantService/ReplaceStaffRoles"
+const OperationIamTenantServiceResetMyPreference = "/base.iam.v1.IamTenantService/ResetMyPreference"
 const OperationIamTenantServiceResetStaffPassword = "/base.iam.v1.IamTenantService/ResetStaffPassword"
 const OperationIamTenantServiceResolveDeviceAuthorization = "/base.iam.v1.IamTenantService/ResolveDeviceAuthorization"
 const OperationIamTenantServiceResolveMyStaffBindings = "/base.iam.v1.IamTenantService/ResolveMyStaffBindings"
@@ -162,6 +164,7 @@ const OperationIamTenantServiceRestoreDepartment = "/base.iam.v1.IamTenantServic
 const OperationIamTenantServiceRestoreGroup = "/base.iam.v1.IamTenantService/RestoreGroup"
 const OperationIamTenantServiceRestoreStaff = "/base.iam.v1.IamTenantService/RestoreStaff"
 const OperationIamTenantServiceRevokePrivateRolePolicies = "/base.iam.v1.IamTenantService/RevokePrivateRolePolicies"
+const OperationIamTenantServiceSaveMyPreference = "/base.iam.v1.IamTenantService/SaveMyPreference"
 const OperationIamTenantServiceUpdateDepartment = "/base.iam.v1.IamTenantService/UpdateDepartment"
 const OperationIamTenantServiceUpdateGroup = "/base.iam.v1.IamTenantService/UpdateGroup"
 const OperationIamTenantServiceUpdateGroupMember = "/base.iam.v1.IamTenantService/UpdateGroupMember"
@@ -204,6 +207,9 @@ type IamTenantServiceHTTPServer interface {
 	// BatchGetGroups 批量获取员工组详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetGroups(context.Context, *IamTenantServiceBatchGetGroupsRequest) (*IamTenantServiceBatchGetGroupsResponse, error)
+	// BatchGetMyPreferences 批量读取当前员工本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	BatchGetMyPreferences(context.Context, *IamTenantServiceBatchGetMyPreferencesRequest) (*IamTenantServiceBatchGetMyPreferencesResponse, error)
 	// BatchGetPrivateRoles 批量获取私有角色详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetPrivateRoles(context.Context, *IamTenantServiceBatchGetPrivateRolesRequest) (*IamTenantServiceBatchGetPrivateRolesResponse, error)
@@ -582,6 +588,9 @@ type IamTenantServiceHTTPServer interface {
 	// ReplaceStaffRoles 更新员工的角色
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceStaffRoles(context.Context, *IamTenantServiceReplaceStaffRolesRequest) (*IamTenantServiceReplaceStaffRolesResponse, error)
+	// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResetMyPreference(context.Context, *IamTenantServiceResetMyPreferenceRequest) (*IamTenantServiceResetMyPreferenceResponse, error)
 	// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResetStaffPassword(context.Context, *IamTenantServiceResetStaffPasswordRequest) (*IamTenantServiceResetStaffPasswordResponse, error)
@@ -603,6 +612,9 @@ type IamTenantServiceHTTPServer interface {
 	// RevokePrivateRolePolicies 给私有角色删除策略
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RevokePrivateRolePolicies(context.Context, *IamTenantServiceRevokePrivateRolePoliciesRequest) (*IamTenantServiceRevokePrivateRolePoliciesResponse, error)
+	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyPreference(context.Context, *IamTenantServiceSaveMyPreferenceRequest) (*IamTenantServiceSaveMyPreferenceResponse, error)
 	// UpdateDepartment 更新部门
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDepartment(context.Context, *IamTenantServiceUpdateDepartmentRequest) (*IamTenantServiceUpdateDepartmentResponse, error)
@@ -720,6 +732,9 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCollectionCache", _IamTenantService_GetStaffCollectionCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCaches:lookup", _IamTenantService_GetStaffCache1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCaches:batchGet", _IamTenantService_BatchGetStaffCaches0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/me/preferences:batchGet", _IamTenantService_BatchGetMyPreferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/me/preferences:save", _IamTenantService_SaveMyPreference0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/me/preferences:reset", _IamTenantService_ResetMyPreference0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/thirdAuthUrls", _IamTenantService_CreateThirdAuthURL0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/passwordKeys", _IamTenantService_CreatePasswordKey0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/staffBindings:resolve", _IamTenantService_ResolveMyStaffBindings0_HTTP_Handler(srv))
@@ -2569,6 +2584,63 @@ func _IamTenantService_BatchGetStaffCaches0_HTTP_Handler(srv IamTenantServiceHTT
 	}
 }
 
+func _IamTenantService_BatchGetMyPreferences0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceBatchGetMyPreferencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceBatchGetMyPreferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetMyPreferences(ctx, req.(*IamTenantServiceBatchGetMyPreferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceBatchGetMyPreferencesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_SaveMyPreference0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceSaveMyPreferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceSaveMyPreference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyPreference(ctx, req.(*IamTenantServiceSaveMyPreferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceSaveMyPreferenceResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_ResetMyPreference0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceResetMyPreferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceResetMyPreference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResetMyPreference(ctx, req.(*IamTenantServiceResetMyPreferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceResetMyPreferenceResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _IamTenantService_CreateThirdAuthURL0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in IamTenantServiceCreateThirdAuthURLRequest
@@ -3743,6 +3815,9 @@ type IamTenantServiceHTTPClient interface {
 	// BatchGetGroups 批量获取员工组详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetGroups(ctx context.Context, req *IamTenantServiceBatchGetGroupsRequest, opts ...http.CallOption) (rsp *IamTenantServiceBatchGetGroupsResponse, err error)
+	// BatchGetMyPreferences 批量读取当前员工本人的偏好。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	BatchGetMyPreferences(ctx context.Context, req *IamTenantServiceBatchGetMyPreferencesRequest, opts ...http.CallOption) (rsp *IamTenantServiceBatchGetMyPreferencesResponse, err error)
 	// BatchGetPrivateRoles 批量获取私有角色详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetPrivateRoles(ctx context.Context, req *IamTenantServiceBatchGetPrivateRolesRequest, opts ...http.CallOption) (rsp *IamTenantServiceBatchGetPrivateRolesResponse, err error)
@@ -4121,6 +4196,9 @@ type IamTenantServiceHTTPClient interface {
 	// ReplaceStaffRoles 更新员工的角色
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceStaffRoles(ctx context.Context, req *IamTenantServiceReplaceStaffRolesRequest, opts ...http.CallOption) (rsp *IamTenantServiceReplaceStaffRolesResponse, err error)
+	// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResetMyPreference(ctx context.Context, req *IamTenantServiceResetMyPreferenceRequest, opts ...http.CallOption) (rsp *IamTenantServiceResetMyPreferenceResponse, err error)
 	// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResetStaffPassword(ctx context.Context, req *IamTenantServiceResetStaffPasswordRequest, opts ...http.CallOption) (rsp *IamTenantServiceResetStaffPasswordResponse, err error)
@@ -4142,6 +4220,9 @@ type IamTenantServiceHTTPClient interface {
 	// RevokePrivateRolePolicies 给私有角色删除策略
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RevokePrivateRolePolicies(ctx context.Context, req *IamTenantServiceRevokePrivateRolePoliciesRequest, opts ...http.CallOption) (rsp *IamTenantServiceRevokePrivateRolePoliciesResponse, err error)
+	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyPreference(ctx context.Context, req *IamTenantServiceSaveMyPreferenceRequest, opts ...http.CallOption) (rsp *IamTenantServiceSaveMyPreferenceResponse, err error)
 	// UpdateDepartment 更新部门
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDepartment(ctx context.Context, req *IamTenantServiceUpdateDepartmentRequest, opts ...http.CallOption) (rsp *IamTenantServiceUpdateDepartmentResponse, err error)
@@ -4371,6 +4452,25 @@ func (c *IamTenantServiceHTTPClientImpl) BatchGetGroups(ctx context.Context, in 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchGetMyPreferences 批量读取当前员工本人的偏好。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) BatchGetMyPreferences(ctx context.Context, in *IamTenantServiceBatchGetMyPreferencesRequest, opts ...http.CallOption) (*IamTenantServiceBatchGetMyPreferencesResponse, error) {
+	var out IamTenantServiceBatchGetMyPreferencesResponse
+	pattern := "/api/tenant/v1/base/iam/me/preferences:batchGet"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceBatchGetMyPreferences),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6737,6 +6837,25 @@ func (c *IamTenantServiceHTTPClientImpl) ReplaceStaffRoles(ctx context.Context, 
 	return &out, nil
 }
 
+// ResetMyPreference 按已知修订恢复本人的单个偏好对象为默认状态。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) ResetMyPreference(ctx context.Context, in *IamTenantServiceResetMyPreferenceRequest, opts ...http.CallOption) (*IamTenantServiceResetMyPreferenceResponse, error) {
+	var out IamTenantServiceResetMyPreferenceResponse
+	pattern := "/api/tenant/v1/base/iam/me/preferences:reset"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceResetMyPreference),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *IamTenantServiceHTTPClientImpl) ResetStaffPassword(ctx context.Context, in *IamTenantServiceResetStaffPasswordRequest, opts ...http.CallOption) (*IamTenantServiceResetStaffPasswordResponse, error) {
@@ -6861,6 +6980,25 @@ func (c *IamTenantServiceHTTPClientImpl) RevokePrivateRolePolicies(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationIamTenantServiceRevokePrivateRolePolicies),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) SaveMyPreference(ctx context.Context, in *IamTenantServiceSaveMyPreferenceRequest, opts ...http.CallOption) (*IamTenantServiceSaveMyPreferenceResponse, error) {
+	var out IamTenantServiceSaveMyPreferenceResponse
+	pattern := "/api/tenant/v1/base/iam/me/preferences:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceSaveMyPreference),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

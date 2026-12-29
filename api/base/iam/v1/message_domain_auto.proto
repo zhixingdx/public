@@ -1920,6 +1920,41 @@ message TreePoliciesRequest {
   // 父级策略ID
   string parent_id = 6;
 }
+message PreferenceDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 租户 ID
+  string tenant_id = 205;
+  // 边
+}
+message PreferenceMultiReply {
+  repeated PreferenceDetailReply data = 1;
+}
+message PreferenceListReply {
+  // 数据
+  repeated PreferenceDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OnePreferenceRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPreferenceRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
 message PrivateRoleDetailReply {
   // ID
   string id = 1;
@@ -5342,6 +5377,32 @@ message PoliciesPortalTreeItem {
 message PoliciesPortalTreeReply {
   // 数据
   repeated PoliciesPortalTreeItem data = 1;
+}
+message OnePreferencePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPreferencePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message PreferencePortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message PreferencePortalMultiReply {
+  repeated PreferencePortalDetailReply data = 1;
+}
+message PreferencePortalListReply {
+  repeated PreferencePortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
 }
 message OnePrivateRolePortalRequest {
   // ID
