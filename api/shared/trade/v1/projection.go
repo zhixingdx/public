@@ -46,7 +46,6 @@ func (in *InvoicePreview) AsPreviewInvoiceResponse() *PreviewInvoiceResponse {
 		BuyerTenantId:  in.BuyerTenantId,
 		BuyerType:      in.BuyerType,
 		MemberId:       in.MemberId,
-		MemberEpoch:    in.MemberEpoch,
 		Subscription:   in.Subscription,
 		Currency:       in.Currency,
 		ConfirmedAt:    in.ConfirmedAt,
@@ -71,7 +70,6 @@ func (in *PreviewInvoiceResponse) AsInvoicePreview() *InvoicePreview {
 		BuyerTenantId:  in.BuyerTenantId,
 		BuyerType:      in.BuyerType,
 		MemberId:       in.MemberId,
-		MemberEpoch:    in.MemberEpoch,
 		Subscription:   in.Subscription,
 		Currency:       in.Currency,
 		ConfirmedAt:    in.ConfirmedAt,
@@ -667,9 +665,8 @@ func (in *ReturnScope) AsResolveReturnScopeResponse() *ResolveReturnScopeRespons
 		return nil
 	}
 	return &ResolveReturnScopeResponse{
-		Source:     in.Source,
-		BuyerEpoch: in.BuyerEpoch,
-		Bindings:   in.Bindings,
+		Source:   in.Source,
+		Bindings: in.Bindings,
 	}
 }
 
@@ -679,9 +676,8 @@ func (in *ResolveReturnScopeResponse) AsReturnScope() *ReturnScope {
 		return nil
 	}
 	return &ReturnScope{
-		Source:     in.Source,
-		BuyerEpoch: in.BuyerEpoch,
-		Bindings:   in.Bindings,
+		Source:   in.Source,
+		Bindings: in.Bindings,
 	}
 }
 
@@ -1127,7 +1123,6 @@ func (in *ReturnPreview) AsPreviewReturnResponse() *PreviewReturnResponse {
 		Work:         in.Work,
 		Shares:       in.Shares,
 		CheckedAt:    in.CheckedAt,
-		BuyerEpoch:   in.BuyerEpoch,
 		Redeliveries: in.Redeliveries,
 		Balances:     in.Balances,
 	}
@@ -1147,7 +1142,6 @@ func (in *PreviewReturnResponse) AsReturnPreview() *ReturnPreview {
 		Work:         in.Work,
 		Shares:       in.Shares,
 		CheckedAt:    in.CheckedAt,
-		BuyerEpoch:   in.BuyerEpoch,
 		Redeliveries: in.Redeliveries,
 		Balances:     in.Balances,
 	}

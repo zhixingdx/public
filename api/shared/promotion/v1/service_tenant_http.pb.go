@@ -37,7 +37,6 @@ const OperationPromotionTenantServicePauseCampaign = "/shared.promotion.v1.Promo
 const OperationPromotionTenantServicePreparePromotionHandover = "/shared.promotion.v1.PromotionTenantService/PreparePromotionHandover"
 const OperationPromotionTenantServicePreviewCampaign = "/shared.promotion.v1.PromotionTenantService/PreviewCampaign"
 const OperationPromotionTenantServicePublishCampaign = "/shared.promotion.v1.PromotionTenantService/PublishCampaign"
-const OperationPromotionTenantServiceRecoverCoupon = "/shared.promotion.v1.PromotionTenantService/RecoverCoupon"
 const OperationPromotionTenantServiceResumeCampaign = "/shared.promotion.v1.PromotionTenantService/ResumeCampaign"
 const OperationPromotionTenantServiceSaveCampaignDraft = "/shared.promotion.v1.PromotionTenantService/SaveCampaignDraft"
 const OperationPromotionTenantServiceSaveSharedCampaignDraft = "/shared.promotion.v1.PromotionTenantService/SaveSharedCampaignDraft"
@@ -100,9 +99,6 @@ type PromotionTenantServiceHTTPServer interface {
 	// PublishCampaign 确认各店折让责任并发布活动。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PublishCampaign(context.Context, *PromotionTenantServicePublishCampaignRequest) (*PromotionTenantServicePublishCampaignResponse, error)
-	// RecoverCoupon 核实本人后找回原有效券。
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RecoverCoupon(context.Context, *PromotionTenantServiceRecoverCouponRequest) (*PromotionTenantServiceRecoverCouponResponse, error)
 	// ResumeCampaign 恢复新优惠。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResumeCampaign(context.Context, *PromotionTenantServiceResumeCampaignRequest) (*PromotionTenantServiceResumeCampaignResponse, error)
@@ -134,7 +130,6 @@ func RegisterPromotionTenantServiceHTTPServer(s *http.Server, srv PromotionTenan
 	r.Handle("GET", "/api/tenant/v1/shared/promotion/campaigns/{campaign_id}/budget", _PromotionTenantService_GetCampaignBudget0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/promotion/campaignBudgets:adjust", _PromotionTenantService_AdjustBudget0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/promotion/campaignCoupons:list", _PromotionTenantService_ListCampaignCoupons0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/tenant/v1/shared/promotion/coupons:recover", _PromotionTenantService_RecoverCoupon0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/promotion/promotionHandovers:prepare", _PromotionTenantService_PreparePromotionHandover0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/promotion/promotionHandovers:inspect", _PromotionTenantService_InspectPromotionHandover0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/promotion/promotionHandovers:confirm", _PromotionTenantService_ConfirmPromotionHandover0_HTTP_Handler(srv))
@@ -493,25 +488,6 @@ func _PromotionTenantService_ListCampaignCoupons0_HTTP_Handler(srv PromotionTena
 	}
 }
 
-func _PromotionTenantService_RecoverCoupon0_HTTP_Handler(srv PromotionTenantServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PromotionTenantServiceRecoverCouponRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationPromotionTenantServiceRecoverCoupon)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RecoverCoupon(ctx, req.(*PromotionTenantServiceRecoverCouponRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PromotionTenantServiceRecoverCouponResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _PromotionTenantService_PreparePromotionHandover0_HTTP_Handler(srv PromotionTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PromotionTenantServicePreparePromotionHandoverRequest
@@ -665,9 +641,6 @@ type PromotionTenantServiceHTTPClient interface {
 	// PublishCampaign 确认各店折让责任并发布活动。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PublishCampaign(ctx context.Context, req *PromotionTenantServicePublishCampaignRequest, opts ...http.CallOption) (rsp *PromotionTenantServicePublishCampaignResponse, err error)
-	// RecoverCoupon 核实本人后找回原有效券。
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RecoverCoupon(ctx context.Context, req *PromotionTenantServiceRecoverCouponRequest, opts ...http.CallOption) (rsp *PromotionTenantServiceRecoverCouponResponse, err error)
 	// ResumeCampaign 恢复新优惠。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResumeCampaign(ctx context.Context, req *PromotionTenantServiceResumeCampaignRequest, opts ...http.CallOption) (rsp *PromotionTenantServiceResumeCampaignResponse, err error)
@@ -1035,25 +1008,6 @@ func (c *PromotionTenantServiceHTTPClientImpl) PublishCampaign(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationPromotionTenantServicePublishCampaign),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RecoverCoupon 核实本人后找回原有效券。
-// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-func (c *PromotionTenantServiceHTTPClientImpl) RecoverCoupon(ctx context.Context, in *PromotionTenantServiceRecoverCouponRequest, opts ...http.CallOption) (*PromotionTenantServiceRecoverCouponResponse, error) {
-	var out PromotionTenantServiceRecoverCouponResponse
-	pattern := "/api/tenant/v1/shared/promotion/coupons:recover"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationPromotionTenantServiceRecoverCoupon),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

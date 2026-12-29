@@ -597,6 +597,25 @@ message PlatformRecycledStaffCommand {
   string purpose = 4 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
 }
 
+// 仅面向已授权的工作负载。租户来自当前请求元数据。
+message ResolveStaffClosuresRequest {
+  string project = 1 [(buf.validate.field).string.min_len = 1];
+  repeated string account_ids = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true}];
+}
+
+// 未提供 closed 表示缺少可确认的开通记录。false 也可能处于回收期，不代表允许登录。
+message AccountClosure {
+  string account_id = 1;
+  optional bool closed = 2;
+}
+
+// 逐项对应请求顺序，不携带账号资料或回收原因。
+message ResolveStaffClosuresResponse {
+  string project = 1;
+  string tenant_id = 2;
+  repeated AccountClosure items = 3;
+}
+
 // 由 PermissionResult 派生，供 ValidateActiveStaff 使用。
 message ValidateActiveStaffResponse { bool value = 1; }
 

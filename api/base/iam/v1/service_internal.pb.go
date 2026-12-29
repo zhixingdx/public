@@ -27,7 +27,7 @@ var File_base_iam_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"\"base/iam/v1/service_internal.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/access.proto\x1a base/iam/v1/message_access.proto\x1a\x1ebase/iam/v1/message_auto.proto\x1a%base/iam/v1/message_domain_auto.proto\x1a!base/iam/v1/message_session.proto2\xbb\x0f\n" +
+	"\"base/iam/v1/service_internal.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/access.proto\x1a base/iam/v1/message_access.proto\x1a\x1ebase/iam/v1/message_auto.proto\x1a%base/iam/v1/message_domain_auto.proto\x1a!base/iam/v1/message_session.proto2\xb5\x10\n" +
 	"\x12IamInternalService\x12T\n" +
 	"\bGetStaff\x12\x1c.base.iam.v1.GetStaffRequest\x1a\x1d.base.iam.v1.GetStaffResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12f\n" +
 	"\x0eQueryStaffRows\x12\".base.iam.v1.QueryStaffRowsRequest\x1a#.base.iam.v1.QueryStaffRowsResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12u\n" +
@@ -35,7 +35,8 @@ const file_base_iam_v1_service_internal_proto_rawDesc = "" +
 	"\x1fBatchGetStaffMembersWithoutMask\x123.base.iam.v1.BatchGetStaffMembersWithoutMaskRequest\x1a4.base.iam.v1.BatchGetStaffMembersWithoutMaskResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x8a\x01\n" +
 	"\x1aFindUniqueStaffWithoutMask\x12..base.iam.v1.FindUniqueStaffWithoutMaskRequest\x1a/.base.iam.v1.FindUniqueStaffWithoutMaskResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x87\x01\n" +
 	"\x19QueryStaffRowsWithoutMask\x12-.base.iam.v1.QueryStaffRowsWithoutMaskRequest\x1a..base.iam.v1.QueryStaffRowsWithoutMaskResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x8d\x01\n" +
-	"\x1bListStaffMembersWithoutMask\x12/.base.iam.v1.ListStaffMembersWithoutMaskRequest\x1a0.base.iam.v1.ListStaffMembersWithoutMaskResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12r\n" +
+	"\x1bListStaffMembersWithoutMask\x12/.base.iam.v1.ListStaffMembersWithoutMaskRequest\x1a0.base.iam.v1.ListStaffMembersWithoutMaskResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12x\n" +
+	"\x14ResolveStaffClosures\x12(.base.iam.v1.ResolveStaffClosuresRequest\x1a).base.iam.v1.ResolveStaffClosuresResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12r\n" +
 	"\x13ValidateActiveStaff\x12'.base.iam.v1.ValidateActiveStaffRequest\x1a(.base.iam.v1.ValidateActiveStaffResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12o\n" +
 	"\x12ResolveTenantRealm\x12&.base.iam.v1.ResolveTenantRealmRequest\x1a'.base.iam.v1.ResolveTenantRealmResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x93\x01\n" +
 	"\x1eBatchGetNotificationRecipients\x122.base.iam.v1.BatchGetNotificationRecipientsRequest\x1a3.base.iam.v1.BatchGetNotificationRecipientsResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12]\n" +
@@ -54,31 +55,33 @@ var file_base_iam_v1_service_internal_proto_goTypes = []any{
 	(*FindUniqueStaffWithoutMaskRequest)(nil),       // 4: base.iam.v1.FindUniqueStaffWithoutMaskRequest
 	(*QueryStaffRowsWithoutMaskRequest)(nil),        // 5: base.iam.v1.QueryStaffRowsWithoutMaskRequest
 	(*ListStaffMembersWithoutMaskRequest)(nil),      // 6: base.iam.v1.ListStaffMembersWithoutMaskRequest
-	(*ValidateActiveStaffRequest)(nil),              // 7: base.iam.v1.ValidateActiveStaffRequest
-	(*ResolveTenantRealmRequest)(nil),               // 8: base.iam.v1.ResolveTenantRealmRequest
-	(*BatchGetNotificationRecipientsRequest)(nil),   // 9: base.iam.v1.BatchGetNotificationRecipientsRequest
-	(*GetStaffInfoRequest)(nil),                     // 10: base.iam.v1.GetStaffInfoRequest
-	(*CheckStaffPermissionRequest)(nil),             // 11: base.iam.v1.CheckStaffPermissionRequest
-	(*QueryAccessibleStaffMembersRequest)(nil),      // 12: base.iam.v1.QueryAccessibleStaffMembersRequest
-	(*ListAccessibleStaffMembersRequest)(nil),       // 13: base.iam.v1.ListAccessibleStaffMembersRequest
-	(*GetStaffRolesRequest)(nil),                    // 14: base.iam.v1.GetStaffRolesRequest
-	(*GetRoleMembersRequest)(nil),                   // 15: base.iam.v1.GetRoleMembersRequest
-	(*GetStaffResponse)(nil),                        // 16: base.iam.v1.GetStaffResponse
-	(*QueryStaffRowsResponse)(nil),                  // 17: base.iam.v1.QueryStaffRowsResponse
-	(*GetStaffWithoutMaskResponse)(nil),             // 18: base.iam.v1.GetStaffWithoutMaskResponse
-	(*BatchGetStaffMembersWithoutMaskResponse)(nil), // 19: base.iam.v1.BatchGetStaffMembersWithoutMaskResponse
-	(*FindUniqueStaffWithoutMaskResponse)(nil),      // 20: base.iam.v1.FindUniqueStaffWithoutMaskResponse
-	(*QueryStaffRowsWithoutMaskResponse)(nil),       // 21: base.iam.v1.QueryStaffRowsWithoutMaskResponse
-	(*ListStaffMembersWithoutMaskResponse)(nil),     // 22: base.iam.v1.ListStaffMembersWithoutMaskResponse
-	(*ValidateActiveStaffResponse)(nil),             // 23: base.iam.v1.ValidateActiveStaffResponse
-	(*ResolveTenantRealmResponse)(nil),              // 24: base.iam.v1.ResolveTenantRealmResponse
-	(*BatchGetNotificationRecipientsResponse)(nil),  // 25: base.iam.v1.BatchGetNotificationRecipientsResponse
-	(*GetStaffInfoResponse)(nil),                    // 26: base.iam.v1.GetStaffInfoResponse
-	(*CheckStaffPermissionResponse)(nil),            // 27: base.iam.v1.CheckStaffPermissionResponse
-	(*QueryAccessibleStaffMembersResponse)(nil),     // 28: base.iam.v1.QueryAccessibleStaffMembersResponse
-	(*ListAccessibleStaffMembersResponse)(nil),      // 29: base.iam.v1.ListAccessibleStaffMembersResponse
-	(*GetStaffRolesResponse)(nil),                   // 30: base.iam.v1.GetStaffRolesResponse
-	(*GetRoleMembersResponse)(nil),                  // 31: base.iam.v1.GetRoleMembersResponse
+	(*ResolveStaffClosuresRequest)(nil),             // 7: base.iam.v1.ResolveStaffClosuresRequest
+	(*ValidateActiveStaffRequest)(nil),              // 8: base.iam.v1.ValidateActiveStaffRequest
+	(*ResolveTenantRealmRequest)(nil),               // 9: base.iam.v1.ResolveTenantRealmRequest
+	(*BatchGetNotificationRecipientsRequest)(nil),   // 10: base.iam.v1.BatchGetNotificationRecipientsRequest
+	(*GetStaffInfoRequest)(nil),                     // 11: base.iam.v1.GetStaffInfoRequest
+	(*CheckStaffPermissionRequest)(nil),             // 12: base.iam.v1.CheckStaffPermissionRequest
+	(*QueryAccessibleStaffMembersRequest)(nil),      // 13: base.iam.v1.QueryAccessibleStaffMembersRequest
+	(*ListAccessibleStaffMembersRequest)(nil),       // 14: base.iam.v1.ListAccessibleStaffMembersRequest
+	(*GetStaffRolesRequest)(nil),                    // 15: base.iam.v1.GetStaffRolesRequest
+	(*GetRoleMembersRequest)(nil),                   // 16: base.iam.v1.GetRoleMembersRequest
+	(*GetStaffResponse)(nil),                        // 17: base.iam.v1.GetStaffResponse
+	(*QueryStaffRowsResponse)(nil),                  // 18: base.iam.v1.QueryStaffRowsResponse
+	(*GetStaffWithoutMaskResponse)(nil),             // 19: base.iam.v1.GetStaffWithoutMaskResponse
+	(*BatchGetStaffMembersWithoutMaskResponse)(nil), // 20: base.iam.v1.BatchGetStaffMembersWithoutMaskResponse
+	(*FindUniqueStaffWithoutMaskResponse)(nil),      // 21: base.iam.v1.FindUniqueStaffWithoutMaskResponse
+	(*QueryStaffRowsWithoutMaskResponse)(nil),       // 22: base.iam.v1.QueryStaffRowsWithoutMaskResponse
+	(*ListStaffMembersWithoutMaskResponse)(nil),     // 23: base.iam.v1.ListStaffMembersWithoutMaskResponse
+	(*ResolveStaffClosuresResponse)(nil),            // 24: base.iam.v1.ResolveStaffClosuresResponse
+	(*ValidateActiveStaffResponse)(nil),             // 25: base.iam.v1.ValidateActiveStaffResponse
+	(*ResolveTenantRealmResponse)(nil),              // 26: base.iam.v1.ResolveTenantRealmResponse
+	(*BatchGetNotificationRecipientsResponse)(nil),  // 27: base.iam.v1.BatchGetNotificationRecipientsResponse
+	(*GetStaffInfoResponse)(nil),                    // 28: base.iam.v1.GetStaffInfoResponse
+	(*CheckStaffPermissionResponse)(nil),            // 29: base.iam.v1.CheckStaffPermissionResponse
+	(*QueryAccessibleStaffMembersResponse)(nil),     // 30: base.iam.v1.QueryAccessibleStaffMembersResponse
+	(*ListAccessibleStaffMembersResponse)(nil),      // 31: base.iam.v1.ListAccessibleStaffMembersResponse
+	(*GetStaffRolesResponse)(nil),                   // 32: base.iam.v1.GetStaffRolesResponse
+	(*GetRoleMembersResponse)(nil),                  // 33: base.iam.v1.GetRoleMembersResponse
 }
 var file_base_iam_v1_service_internal_proto_depIdxs = []int32{
 	0,  // 0: base.iam.v1.IamInternalService.GetStaff:input_type -> base.iam.v1.GetStaffRequest
@@ -88,33 +91,35 @@ var file_base_iam_v1_service_internal_proto_depIdxs = []int32{
 	4,  // 4: base.iam.v1.IamInternalService.FindUniqueStaffWithoutMask:input_type -> base.iam.v1.FindUniqueStaffWithoutMaskRequest
 	5,  // 5: base.iam.v1.IamInternalService.QueryStaffRowsWithoutMask:input_type -> base.iam.v1.QueryStaffRowsWithoutMaskRequest
 	6,  // 6: base.iam.v1.IamInternalService.ListStaffMembersWithoutMask:input_type -> base.iam.v1.ListStaffMembersWithoutMaskRequest
-	7,  // 7: base.iam.v1.IamInternalService.ValidateActiveStaff:input_type -> base.iam.v1.ValidateActiveStaffRequest
-	8,  // 8: base.iam.v1.IamInternalService.ResolveTenantRealm:input_type -> base.iam.v1.ResolveTenantRealmRequest
-	9,  // 9: base.iam.v1.IamInternalService.BatchGetNotificationRecipients:input_type -> base.iam.v1.BatchGetNotificationRecipientsRequest
-	10, // 10: base.iam.v1.IamInternalService.GetStaffInfo:input_type -> base.iam.v1.GetStaffInfoRequest
-	11, // 11: base.iam.v1.IamInternalService.CheckStaffPermission:input_type -> base.iam.v1.CheckStaffPermissionRequest
-	12, // 12: base.iam.v1.IamInternalService.QueryAccessibleStaffMembers:input_type -> base.iam.v1.QueryAccessibleStaffMembersRequest
-	13, // 13: base.iam.v1.IamInternalService.ListAccessibleStaffMembers:input_type -> base.iam.v1.ListAccessibleStaffMembersRequest
-	14, // 14: base.iam.v1.IamInternalService.GetStaffRoles:input_type -> base.iam.v1.GetStaffRolesRequest
-	15, // 15: base.iam.v1.IamInternalService.GetRoleMembers:input_type -> base.iam.v1.GetRoleMembersRequest
-	16, // 16: base.iam.v1.IamInternalService.GetStaff:output_type -> base.iam.v1.GetStaffResponse
-	17, // 17: base.iam.v1.IamInternalService.QueryStaffRows:output_type -> base.iam.v1.QueryStaffRowsResponse
-	18, // 18: base.iam.v1.IamInternalService.GetStaffWithoutMask:output_type -> base.iam.v1.GetStaffWithoutMaskResponse
-	19, // 19: base.iam.v1.IamInternalService.BatchGetStaffMembersWithoutMask:output_type -> base.iam.v1.BatchGetStaffMembersWithoutMaskResponse
-	20, // 20: base.iam.v1.IamInternalService.FindUniqueStaffWithoutMask:output_type -> base.iam.v1.FindUniqueStaffWithoutMaskResponse
-	21, // 21: base.iam.v1.IamInternalService.QueryStaffRowsWithoutMask:output_type -> base.iam.v1.QueryStaffRowsWithoutMaskResponse
-	22, // 22: base.iam.v1.IamInternalService.ListStaffMembersWithoutMask:output_type -> base.iam.v1.ListStaffMembersWithoutMaskResponse
-	23, // 23: base.iam.v1.IamInternalService.ValidateActiveStaff:output_type -> base.iam.v1.ValidateActiveStaffResponse
-	24, // 24: base.iam.v1.IamInternalService.ResolveTenantRealm:output_type -> base.iam.v1.ResolveTenantRealmResponse
-	25, // 25: base.iam.v1.IamInternalService.BatchGetNotificationRecipients:output_type -> base.iam.v1.BatchGetNotificationRecipientsResponse
-	26, // 26: base.iam.v1.IamInternalService.GetStaffInfo:output_type -> base.iam.v1.GetStaffInfoResponse
-	27, // 27: base.iam.v1.IamInternalService.CheckStaffPermission:output_type -> base.iam.v1.CheckStaffPermissionResponse
-	28, // 28: base.iam.v1.IamInternalService.QueryAccessibleStaffMembers:output_type -> base.iam.v1.QueryAccessibleStaffMembersResponse
-	29, // 29: base.iam.v1.IamInternalService.ListAccessibleStaffMembers:output_type -> base.iam.v1.ListAccessibleStaffMembersResponse
-	30, // 30: base.iam.v1.IamInternalService.GetStaffRoles:output_type -> base.iam.v1.GetStaffRolesResponse
-	31, // 31: base.iam.v1.IamInternalService.GetRoleMembers:output_type -> base.iam.v1.GetRoleMembersResponse
-	16, // [16:32] is the sub-list for method output_type
-	0,  // [0:16] is the sub-list for method input_type
+	7,  // 7: base.iam.v1.IamInternalService.ResolveStaffClosures:input_type -> base.iam.v1.ResolveStaffClosuresRequest
+	8,  // 8: base.iam.v1.IamInternalService.ValidateActiveStaff:input_type -> base.iam.v1.ValidateActiveStaffRequest
+	9,  // 9: base.iam.v1.IamInternalService.ResolveTenantRealm:input_type -> base.iam.v1.ResolveTenantRealmRequest
+	10, // 10: base.iam.v1.IamInternalService.BatchGetNotificationRecipients:input_type -> base.iam.v1.BatchGetNotificationRecipientsRequest
+	11, // 11: base.iam.v1.IamInternalService.GetStaffInfo:input_type -> base.iam.v1.GetStaffInfoRequest
+	12, // 12: base.iam.v1.IamInternalService.CheckStaffPermission:input_type -> base.iam.v1.CheckStaffPermissionRequest
+	13, // 13: base.iam.v1.IamInternalService.QueryAccessibleStaffMembers:input_type -> base.iam.v1.QueryAccessibleStaffMembersRequest
+	14, // 14: base.iam.v1.IamInternalService.ListAccessibleStaffMembers:input_type -> base.iam.v1.ListAccessibleStaffMembersRequest
+	15, // 15: base.iam.v1.IamInternalService.GetStaffRoles:input_type -> base.iam.v1.GetStaffRolesRequest
+	16, // 16: base.iam.v1.IamInternalService.GetRoleMembers:input_type -> base.iam.v1.GetRoleMembersRequest
+	17, // 17: base.iam.v1.IamInternalService.GetStaff:output_type -> base.iam.v1.GetStaffResponse
+	18, // 18: base.iam.v1.IamInternalService.QueryStaffRows:output_type -> base.iam.v1.QueryStaffRowsResponse
+	19, // 19: base.iam.v1.IamInternalService.GetStaffWithoutMask:output_type -> base.iam.v1.GetStaffWithoutMaskResponse
+	20, // 20: base.iam.v1.IamInternalService.BatchGetStaffMembersWithoutMask:output_type -> base.iam.v1.BatchGetStaffMembersWithoutMaskResponse
+	21, // 21: base.iam.v1.IamInternalService.FindUniqueStaffWithoutMask:output_type -> base.iam.v1.FindUniqueStaffWithoutMaskResponse
+	22, // 22: base.iam.v1.IamInternalService.QueryStaffRowsWithoutMask:output_type -> base.iam.v1.QueryStaffRowsWithoutMaskResponse
+	23, // 23: base.iam.v1.IamInternalService.ListStaffMembersWithoutMask:output_type -> base.iam.v1.ListStaffMembersWithoutMaskResponse
+	24, // 24: base.iam.v1.IamInternalService.ResolveStaffClosures:output_type -> base.iam.v1.ResolveStaffClosuresResponse
+	25, // 25: base.iam.v1.IamInternalService.ValidateActiveStaff:output_type -> base.iam.v1.ValidateActiveStaffResponse
+	26, // 26: base.iam.v1.IamInternalService.ResolveTenantRealm:output_type -> base.iam.v1.ResolveTenantRealmResponse
+	27, // 27: base.iam.v1.IamInternalService.BatchGetNotificationRecipients:output_type -> base.iam.v1.BatchGetNotificationRecipientsResponse
+	28, // 28: base.iam.v1.IamInternalService.GetStaffInfo:output_type -> base.iam.v1.GetStaffInfoResponse
+	29, // 29: base.iam.v1.IamInternalService.CheckStaffPermission:output_type -> base.iam.v1.CheckStaffPermissionResponse
+	30, // 30: base.iam.v1.IamInternalService.QueryAccessibleStaffMembers:output_type -> base.iam.v1.QueryAccessibleStaffMembersResponse
+	31, // 31: base.iam.v1.IamInternalService.ListAccessibleStaffMembers:output_type -> base.iam.v1.ListAccessibleStaffMembersResponse
+	32, // 32: base.iam.v1.IamInternalService.GetStaffRoles:output_type -> base.iam.v1.GetStaffRolesResponse
+	33, // 33: base.iam.v1.IamInternalService.GetRoleMembers:output_type -> base.iam.v1.GetRoleMembersResponse
+	17, // [17:34] is the sub-list for method output_type
+	0,  // [0:17] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

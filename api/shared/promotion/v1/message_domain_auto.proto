@@ -218,35 +218,6 @@ message OneCouponRequest {
 message MultiCouponRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
-message CouponRecoveryDetailReply {
-  // ID
-  string id = 1;
-  // 创建时间
-  google.protobuf.Timestamp create_time = 201;
-  // 边
-}
-message CouponRecoveryMultiReply {
-  repeated CouponRecoveryDetailReply data = 1;
-}
-message CouponRecoveryListReply {
-  // 数据
-  repeated CouponRecoveryDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 page_size = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 total_pages = 5;
-}
-message OneCouponRecoveryRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-message MultiCouponRecoveryRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
 message HandoverProofDetailReply {
   // ID
   string id = 1;
@@ -276,37 +247,6 @@ message OneHandoverProofRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 message MultiHandoverProofRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-message MemberGuardDetailReply {
-  // ID
-  string id = 1;
-  // 创建时间
-  google.protobuf.Timestamp create_time = 201;
-  // 更新时间
-  google.protobuf.Timestamp update_time = 202;
-  // 边
-}
-message MemberGuardMultiReply {
-  repeated MemberGuardDetailReply data = 1;
-}
-message MemberGuardListReply {
-  // 数据
-  repeated MemberGuardDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 page_size = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 total_pages = 5;
-}
-message OneMemberGuardRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-message MultiMemberGuardRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 message MovementDetailReply {
@@ -670,8 +610,6 @@ message CampaignPortalListReply {
 // 查询字段相同 使用 ListCommandReceiptRequest
 // 查询字段相同 使用 CouponQueryRequest
 // 查询字段相同 使用 ListCouponRequest
-// 查询字段相同 使用 CouponRecoveryQueryRequest
-// 查询字段相同 使用 ListCouponRecoveryRequest
 message HandoverProofPortalDetailReply {
   // ID
   string id = 1;
@@ -689,8 +627,6 @@ message HandoverProofPortalListReply {
   int64 count = 4;
   int32 total_pages = 5;
 }
-// 查询字段相同 使用 MemberGuardQueryRequest
-// 查询字段相同 使用 ListMemberGuardRequest
 // 查询字段相同 使用 MovementQueryRequest
 // 查询字段相同 使用 ListMovementRequest
 // 查询字段相同 使用 ParticipationQueryRequest

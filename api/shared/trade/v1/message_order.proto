@@ -985,7 +985,7 @@ message ReturnBinding {
 }
 message ReturnScope {
   ReturnScopeRequest source = 1;
-  int64 buyer_epoch = 2;
+  reserved 2;
   repeated ReturnBinding bindings = 3;
 }
 
@@ -1030,7 +1030,7 @@ message ReturnPreview {
   ServiceWork work = 6;
   repeated ReturnShare shares = 7;
   google.protobuf.Timestamp checked_at = 8 [(buf.validate.field).cel = { id: "trade.checked_at.seconds", message: "invalid whole second timestamp", expression: "this > timestamp(0) && this == timestamp(int(this))" }];
-  int64 buyer_epoch = 9;
+  reserved 9;
   repeated Redelivery redeliveries = 10;
   repeated ReturnBalance balances = 11;
 }
@@ -1223,7 +1223,7 @@ message InvoicePreview {
   string buyer_tenant_id = 5;
   string buyer_type = 6;
   string member_id = 7;
-  int64 member_epoch = 8;
+  reserved 8;
   bool subscription = 9;
   string currency = 10;
   google.protobuf.Timestamp confirmed_at = 11 [(buf.validate.field).cel = { id: "trade.confirmed_at.seconds", message: "invalid whole second timestamp", expression: "this > timestamp(0) && this == timestamp(int(this))" }];
@@ -1501,7 +1501,7 @@ message PreviewInvoiceResponse {
   string buyer_tenant_id = 5;
   string buyer_type = 6;
   string member_id = 7;
-  int64 member_epoch = 8;
+  reserved 8;
   bool subscription = 9;
   string currency = 10;
   google.protobuf.Timestamp confirmed_at = 11 [(buf.validate.field).cel = { id: "trade.confirmed_at.seconds", message: "invalid whole second timestamp", expression: "this > timestamp(0) && this == timestamp(int(this))" }];
@@ -1731,7 +1731,7 @@ message AcknowledgeInvoiceAdjustmentRequest {
 // 由 ReturnScope 派生，供 ResolveReturnScope 使用。
 message ResolveReturnScopeResponse {
   ReturnScopeRequest source = 1;
-  int64 buyer_epoch = 2;
+  reserved 2;
   repeated ReturnBinding bindings = 3;
 }
 
@@ -1900,7 +1900,7 @@ message PreviewReturnResponse {
   ServiceWork work = 6;
   repeated ReturnShare shares = 7;
   google.protobuf.Timestamp checked_at = 8 [(buf.validate.field).cel = { id: "trade.checked_at.seconds", message: "invalid whole second timestamp", expression: "this > timestamp(0) && this == timestamp(int(this))" }];
-  int64 buyer_epoch = 9;
+  reserved 9;
   repeated Redelivery redeliveries = 10;
   repeated ReturnBalance balances = 11;
 }

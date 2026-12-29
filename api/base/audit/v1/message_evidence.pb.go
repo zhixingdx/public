@@ -1893,196 +1893,6 @@ func (x *PayloadReply) GetPayloadSchemaVersion() int32 {
 	return 0
 }
 
-// ResolveAccountStateRequest 只在证书绑定的项目与当前资源租户内点查，不按操作人或 Realm 筛选删除事实。
-type ResolveAccountStateRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
-	AccountType   string                 `protobuf:"bytes,2,opt,name=account_type,json=accountType,proto3" json:"account_type,omitempty"`
-	AccountIds    []string               `protobuf:"bytes,3,rep,name=account_ids,json=accountIds,proto3" json:"account_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResolveAccountStateRequest) Reset() {
-	*x = ResolveAccountStateRequest{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResolveAccountStateRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResolveAccountStateRequest) ProtoMessage() {}
-
-func (x *ResolveAccountStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResolveAccountStateRequest.ProtoReflect.Descriptor instead.
-func (*ResolveAccountStateRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *ResolveAccountStateRequest) GetProject() string {
-	if x != nil {
-		return x.Project
-	}
-	return ""
-}
-
-func (x *ResolveAccountStateRequest) GetAccountType() string {
-	if x != nil {
-		return x.AccountType
-	}
-	return ""
-}
-
-func (x *ResolveAccountStateRequest) GetAccountIds() []string {
-	if x != nil {
-		return x.AccountIds
-	}
-	return nil
-}
-
-// 仅计已提交的删除，恢复不抵消次数。此结果不能用作账号存在、在职或准入证明。
-type AccountArchiveState struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	AccountId          string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	ConfirmedDeletions int64                  `protobuf:"varint,2,opt,name=confirmed_deletions,json=confirmedDeletions,proto3" json:"confirmed_deletions,omitempty"`
-	RestorePending     bool                   `protobuf:"varint,3,opt,name=restore_pending,json=restorePending,proto3" json:"restore_pending,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *AccountArchiveState) Reset() {
-	*x = AccountArchiveState{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AccountArchiveState) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AccountArchiveState) ProtoMessage() {}
-
-func (x *AccountArchiveState) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AccountArchiveState.ProtoReflect.Descriptor instead.
-func (*AccountArchiveState) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{22}
-}
-
-func (x *AccountArchiveState) GetAccountId() string {
-	if x != nil {
-		return x.AccountId
-	}
-	return ""
-}
-
-func (x *AccountArchiveState) GetConfirmedDeletions() int64 {
-	if x != nil {
-		return x.ConfirmedDeletions
-	}
-	return 0
-}
-
-func (x *AccountArchiveState) GetRestorePending() bool {
-	if x != nil {
-		return x.RestorePending
-	}
-	return false
-}
-
-type ResolveAccountStateResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
-	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	AccountType   string                 `protobuf:"bytes,3,opt,name=account_type,json=accountType,proto3" json:"account_type,omitempty"`
-	Items         []*AccountArchiveState `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResolveAccountStateResponse) Reset() {
-	*x = ResolveAccountStateResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResolveAccountStateResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResolveAccountStateResponse) ProtoMessage() {}
-
-func (x *ResolveAccountStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResolveAccountStateResponse.ProtoReflect.Descriptor instead.
-func (*ResolveAccountStateResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *ResolveAccountStateResponse) GetProject() string {
-	if x != nil {
-		return x.Project
-	}
-	return ""
-}
-
-func (x *ResolveAccountStateResponse) GetTenantId() string {
-	if x != nil {
-		return x.TenantId
-	}
-	return ""
-}
-
-func (x *ResolveAccountStateResponse) GetAccountType() string {
-	if x != nil {
-		return x.AccountType
-	}
-	return ""
-}
-
-func (x *ResolveAccountStateResponse) GetItems() []*AccountArchiveState {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
 // 由 RecordReceipts 派生，供 AppendRecords 使用。
 type AppendRecordsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2093,7 +1903,7 @@ type AppendRecordsResponse struct {
 
 func (x *AppendRecordsResponse) Reset() {
 	*x = AppendRecordsResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[24]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2105,7 +1915,7 @@ func (x *AppendRecordsResponse) String() string {
 func (*AppendRecordsResponse) ProtoMessage() {}
 
 func (x *AppendRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[24]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2118,7 +1928,7 @@ func (x *AppendRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendRecordsResponse.ProtoReflect.Descriptor instead.
 func (*AppendRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{24}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AppendRecordsResponse) GetData() []*RecordReceipt {
@@ -2138,7 +1948,7 @@ type AppendPlatformRecordsResponse struct {
 
 func (x *AppendPlatformRecordsResponse) Reset() {
 	*x = AppendPlatformRecordsResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[25]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2150,7 +1960,7 @@ func (x *AppendPlatformRecordsResponse) String() string {
 func (*AppendPlatformRecordsResponse) ProtoMessage() {}
 
 func (x *AppendPlatformRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[25]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2163,7 +1973,7 @@ func (x *AppendPlatformRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendPlatformRecordsResponse.ProtoReflect.Descriptor instead.
 func (*AppendPlatformRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{25}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AppendPlatformRecordsResponse) GetData() []*RecordReceipt {
@@ -2183,7 +1993,7 @@ type ConfirmSoftDeleteResponse struct {
 
 func (x *ConfirmSoftDeleteResponse) Reset() {
 	*x = ConfirmSoftDeleteResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[26]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2195,7 +2005,7 @@ func (x *ConfirmSoftDeleteResponse) String() string {
 func (*ConfirmSoftDeleteResponse) ProtoMessage() {}
 
 func (x *ConfirmSoftDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[26]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2208,7 +2018,7 @@ func (x *ConfirmSoftDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmSoftDeleteResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmSoftDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{26}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ConfirmSoftDeleteResponse) GetData() []*RecordReceipt {
@@ -2228,7 +2038,7 @@ type ConfirmPlatformSoftDeleteResponse struct {
 
 func (x *ConfirmPlatformSoftDeleteResponse) Reset() {
 	*x = ConfirmPlatformSoftDeleteResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[27]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2240,7 +2050,7 @@ func (x *ConfirmPlatformSoftDeleteResponse) String() string {
 func (*ConfirmPlatformSoftDeleteResponse) ProtoMessage() {}
 
 func (x *ConfirmPlatformSoftDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[27]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2253,7 +2063,7 @@ func (x *ConfirmPlatformSoftDeleteResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ConfirmPlatformSoftDeleteResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmPlatformSoftDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{27}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ConfirmPlatformSoftDeleteResponse) GetData() []*RecordReceipt {
@@ -2273,7 +2083,7 @@ type ConfirmArchiveRestoreResponse struct {
 
 func (x *ConfirmArchiveRestoreResponse) Reset() {
 	*x = ConfirmArchiveRestoreResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[28]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2285,7 +2095,7 @@ func (x *ConfirmArchiveRestoreResponse) String() string {
 func (*ConfirmArchiveRestoreResponse) ProtoMessage() {}
 
 func (x *ConfirmArchiveRestoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[28]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2298,7 +2108,7 @@ func (x *ConfirmArchiveRestoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmArchiveRestoreResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmArchiveRestoreResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{28}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ConfirmArchiveRestoreResponse) GetData() []*RecordReceipt {
@@ -2318,7 +2128,7 @@ type ConfirmPlatformArchiveRestoreResponse struct {
 
 func (x *ConfirmPlatformArchiveRestoreResponse) Reset() {
 	*x = ConfirmPlatformArchiveRestoreResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[29]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2330,7 +2140,7 @@ func (x *ConfirmPlatformArchiveRestoreResponse) String() string {
 func (*ConfirmPlatformArchiveRestoreResponse) ProtoMessage() {}
 
 func (x *ConfirmPlatformArchiveRestoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[29]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2343,7 +2153,7 @@ func (x *ConfirmPlatformArchiveRestoreResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ConfirmPlatformArchiveRestoreResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmPlatformArchiveRestoreResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{29}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ConfirmPlatformArchiveRestoreResponse) GetData() []*RecordReceipt {
@@ -2368,7 +2178,7 @@ type GetPayloadResponse struct {
 
 func (x *GetPayloadResponse) Reset() {
 	*x = GetPayloadResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[30]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2380,7 +2190,7 @@ func (x *GetPayloadResponse) String() string {
 func (*GetPayloadResponse) ProtoMessage() {}
 
 func (x *GetPayloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[30]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2393,7 +2203,7 @@ func (x *GetPayloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPayloadResponse.ProtoReflect.Descriptor instead.
 func (*GetPayloadResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{30}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetPayloadResponse) GetMetadata() *RecordSummary {
@@ -2453,7 +2263,7 @@ type GetPlatformPayloadResponse struct {
 
 func (x *GetPlatformPayloadResponse) Reset() {
 	*x = GetPlatformPayloadResponse{}
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[31]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2465,7 +2275,7 @@ func (x *GetPlatformPayloadResponse) String() string {
 func (*GetPlatformPayloadResponse) ProtoMessage() {}
 
 func (x *GetPlatformPayloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[31]
+	mi := &file_base_audit_v1_message_evidence_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2478,7 +2288,7 @@ func (x *GetPlatformPayloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlatformPayloadResponse.ProtoReflect.Descriptor instead.
 func (*GetPlatformPayloadResponse) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{31}
+	return file_base_audit_v1_message_evidence_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetPlatformPayloadResponse) GetMetadata() *RecordSummary {
@@ -2734,22 +2544,7 @@ const file_base_audit_v1_message_evidence_proto_rawDesc = "" +
 	"\achanges\x18\x03 \x03(\v2\x15.base.audit.v1.ChangeR\achanges\x12\x1a\n" +
 	"\bsnapshot\x18\x04 \x01(\tR\bsnapshot\x12%\n" +
 	"\x0eomitted_fields\x18\x05 \x03(\tR\romittedFields\x124\n" +
-	"\x16payload_schema_version\x18\x06 \x01(\x05R\x14payloadSchemaVersion\"\xc4\x01\n" +
-	"\x1aResolveAccountStateRequest\x12#\n" +
-	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aproject\x127\n" +
-	"\faccount_type\x18\x02 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\vaccountType\x12H\n" +
-	"\vaccount_ids\x18\x03 \x03(\tB'\xbaH$\x92\x01!\b\x01\x102\x18\x01\"\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\n" +
-	"accountIds\"\x8e\x01\n" +
-	"\x13AccountArchiveState\x12\x1d\n" +
-	"\n" +
-	"account_id\x18\x01 \x01(\tR\taccountId\x12/\n" +
-	"\x13confirmed_deletions\x18\x02 \x01(\x03R\x12confirmedDeletions\x12'\n" +
-	"\x0frestore_pending\x18\x03 \x01(\bR\x0erestorePending\"\xb1\x01\n" +
-	"\x1bResolveAccountStateResponse\x12\x18\n" +
-	"\aproject\x18\x01 \x01(\tR\aproject\x12\x1b\n" +
-	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12!\n" +
-	"\faccount_type\x18\x03 \x01(\tR\vaccountType\x128\n" +
-	"\x05items\x18\x04 \x03(\v2\".base.audit.v1.AccountArchiveStateR\x05items\"I\n" +
+	"\x16payload_schema_version\x18\x06 \x01(\x05R\x14payloadSchemaVersion\"I\n" +
 	"\x15AppendRecordsResponse\x120\n" +
 	"\x04data\x18\x01 \x03(\v2\x1c.base.audit.v1.RecordReceiptR\x04data\"Q\n" +
 	"\x1dAppendPlatformRecordsResponse\x120\n" +
@@ -2789,7 +2584,7 @@ func file_base_audit_v1_message_evidence_proto_rawDescGZIP() []byte {
 	return file_base_audit_v1_message_evidence_proto_rawDescData
 }
 
-var file_base_audit_v1_message_evidence_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_base_audit_v1_message_evidence_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_base_audit_v1_message_evidence_proto_goTypes = []any{
 	(*Change)(nil),                                // 0: base.audit.v1.Change
 	(*RecordEnvelope)(nil),                        // 1: base.audit.v1.RecordEnvelope
@@ -2812,57 +2607,53 @@ var file_base_audit_v1_message_evidence_proto_goTypes = []any{
 	(*PlatformPayloadAccess)(nil),                 // 18: base.audit.v1.PlatformPayloadAccess
 	(*TenantPayloadAccess)(nil),                   // 19: base.audit.v1.TenantPayloadAccess
 	(*PayloadReply)(nil),                          // 20: base.audit.v1.PayloadReply
-	(*ResolveAccountStateRequest)(nil),            // 21: base.audit.v1.ResolveAccountStateRequest
-	(*AccountArchiveState)(nil),                   // 22: base.audit.v1.AccountArchiveState
-	(*ResolveAccountStateResponse)(nil),           // 23: base.audit.v1.ResolveAccountStateResponse
-	(*AppendRecordsResponse)(nil),                 // 24: base.audit.v1.AppendRecordsResponse
-	(*AppendPlatformRecordsResponse)(nil),         // 25: base.audit.v1.AppendPlatformRecordsResponse
-	(*ConfirmSoftDeleteResponse)(nil),             // 26: base.audit.v1.ConfirmSoftDeleteResponse
-	(*ConfirmPlatformSoftDeleteResponse)(nil),     // 27: base.audit.v1.ConfirmPlatformSoftDeleteResponse
-	(*ConfirmArchiveRestoreResponse)(nil),         // 28: base.audit.v1.ConfirmArchiveRestoreResponse
-	(*ConfirmPlatformArchiveRestoreResponse)(nil), // 29: base.audit.v1.ConfirmPlatformArchiveRestoreResponse
-	(*GetPayloadResponse)(nil),                    // 30: base.audit.v1.GetPayloadResponse
-	(*GetPlatformPayloadResponse)(nil),            // 31: base.audit.v1.GetPlatformPayloadResponse
-	(*v1.BizCall)(nil),                            // 32: apicommon.v1.BizCall
-	(*timestamppb.Timestamp)(nil),                 // 33: google.protobuf.Timestamp
+	(*AppendRecordsResponse)(nil),                 // 21: base.audit.v1.AppendRecordsResponse
+	(*AppendPlatformRecordsResponse)(nil),         // 22: base.audit.v1.AppendPlatformRecordsResponse
+	(*ConfirmSoftDeleteResponse)(nil),             // 23: base.audit.v1.ConfirmSoftDeleteResponse
+	(*ConfirmPlatformSoftDeleteResponse)(nil),     // 24: base.audit.v1.ConfirmPlatformSoftDeleteResponse
+	(*ConfirmArchiveRestoreResponse)(nil),         // 25: base.audit.v1.ConfirmArchiveRestoreResponse
+	(*ConfirmPlatformArchiveRestoreResponse)(nil), // 26: base.audit.v1.ConfirmPlatformArchiveRestoreResponse
+	(*GetPayloadResponse)(nil),                    // 27: base.audit.v1.GetPayloadResponse
+	(*GetPlatformPayloadResponse)(nil),            // 28: base.audit.v1.GetPlatformPayloadResponse
+	(*v1.BizCall)(nil),                            // 29: apicommon.v1.BizCall
+	(*timestamppb.Timestamp)(nil),                 // 30: google.protobuf.Timestamp
 }
 var file_base_audit_v1_message_evidence_proto_depIdxs = []int32{
-	32, // 0: base.audit.v1.RecordEnvelope.biz_call:type_name -> apicommon.v1.BizCall
-	33, // 1: base.audit.v1.RecordEnvelope.occurred_at:type_name -> google.protobuf.Timestamp
+	29, // 0: base.audit.v1.RecordEnvelope.biz_call:type_name -> apicommon.v1.BizCall
+	30, // 1: base.audit.v1.RecordEnvelope.occurred_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: base.audit.v1.RecordEnvelope.changes:type_name -> base.audit.v1.Change
 	1,  // 3: base.audit.v1.AppendRecordsRequest.items:type_name -> base.audit.v1.RecordEnvelope
 	1,  // 4: base.audit.v1.AppendPlatformRecordsRequest.items:type_name -> base.audit.v1.RecordEnvelope
 	4,  // 5: base.audit.v1.RecordReceipts.data:type_name -> base.audit.v1.RecordReceipt
 	8,  // 6: base.audit.v1.ConfirmArchiveRestoreRequest.items:type_name -> base.audit.v1.ArchiveRestoreItem
 	8,  // 7: base.audit.v1.ConfirmPlatformArchiveRestoreRequest.items:type_name -> base.audit.v1.ArchiveRestoreItem
-	33, // 8: base.audit.v1.RecordFilter.occurred_at_gte:type_name -> google.protobuf.Timestamp
-	33, // 9: base.audit.v1.RecordFilter.occurred_at_lte:type_name -> google.protobuf.Timestamp
+	30, // 8: base.audit.v1.RecordFilter.occurred_at_gte:type_name -> google.protobuf.Timestamp
+	30, // 9: base.audit.v1.RecordFilter.occurred_at_lte:type_name -> google.protobuf.Timestamp
 	11, // 10: base.audit.v1.PlatformRecordFilter.filter:type_name -> base.audit.v1.RecordFilter
 	11, // 11: base.audit.v1.TenantRecordFilter.filter:type_name -> base.audit.v1.RecordFilter
-	32, // 12: base.audit.v1.RecordSummary.biz_call:type_name -> apicommon.v1.BizCall
-	33, // 13: base.audit.v1.RecordSummary.occurred_at:type_name -> google.protobuf.Timestamp
-	33, // 14: base.audit.v1.RecordSummary.stored_at:type_name -> google.protobuf.Timestamp
-	33, // 15: base.audit.v1.RecordSummary.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 16: base.audit.v1.RecordSummary.restored_at:type_name -> google.protobuf.Timestamp
+	29, // 12: base.audit.v1.RecordSummary.biz_call:type_name -> apicommon.v1.BizCall
+	30, // 13: base.audit.v1.RecordSummary.occurred_at:type_name -> google.protobuf.Timestamp
+	30, // 14: base.audit.v1.RecordSummary.stored_at:type_name -> google.protobuf.Timestamp
+	30, // 15: base.audit.v1.RecordSummary.expires_at:type_name -> google.protobuf.Timestamp
+	30, // 16: base.audit.v1.RecordSummary.restored_at:type_name -> google.protobuf.Timestamp
 	14, // 17: base.audit.v1.RecordPage.data:type_name -> base.audit.v1.RecordSummary
 	14, // 18: base.audit.v1.PayloadReply.metadata:type_name -> base.audit.v1.RecordSummary
 	0,  // 19: base.audit.v1.PayloadReply.changes:type_name -> base.audit.v1.Change
-	22, // 20: base.audit.v1.ResolveAccountStateResponse.items:type_name -> base.audit.v1.AccountArchiveState
-	4,  // 21: base.audit.v1.AppendRecordsResponse.data:type_name -> base.audit.v1.RecordReceipt
-	4,  // 22: base.audit.v1.AppendPlatformRecordsResponse.data:type_name -> base.audit.v1.RecordReceipt
-	4,  // 23: base.audit.v1.ConfirmSoftDeleteResponse.data:type_name -> base.audit.v1.RecordReceipt
-	4,  // 24: base.audit.v1.ConfirmPlatformSoftDeleteResponse.data:type_name -> base.audit.v1.RecordReceipt
-	4,  // 25: base.audit.v1.ConfirmArchiveRestoreResponse.data:type_name -> base.audit.v1.RecordReceipt
-	4,  // 26: base.audit.v1.ConfirmPlatformArchiveRestoreResponse.data:type_name -> base.audit.v1.RecordReceipt
-	14, // 27: base.audit.v1.GetPayloadResponse.metadata:type_name -> base.audit.v1.RecordSummary
-	0,  // 28: base.audit.v1.GetPayloadResponse.changes:type_name -> base.audit.v1.Change
-	14, // 29: base.audit.v1.GetPlatformPayloadResponse.metadata:type_name -> base.audit.v1.RecordSummary
-	0,  // 30: base.audit.v1.GetPlatformPayloadResponse.changes:type_name -> base.audit.v1.Change
-	31, // [31:31] is the sub-list for method output_type
-	31, // [31:31] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	4,  // 20: base.audit.v1.AppendRecordsResponse.data:type_name -> base.audit.v1.RecordReceipt
+	4,  // 21: base.audit.v1.AppendPlatformRecordsResponse.data:type_name -> base.audit.v1.RecordReceipt
+	4,  // 22: base.audit.v1.ConfirmSoftDeleteResponse.data:type_name -> base.audit.v1.RecordReceipt
+	4,  // 23: base.audit.v1.ConfirmPlatformSoftDeleteResponse.data:type_name -> base.audit.v1.RecordReceipt
+	4,  // 24: base.audit.v1.ConfirmArchiveRestoreResponse.data:type_name -> base.audit.v1.RecordReceipt
+	4,  // 25: base.audit.v1.ConfirmPlatformArchiveRestoreResponse.data:type_name -> base.audit.v1.RecordReceipt
+	14, // 26: base.audit.v1.GetPayloadResponse.metadata:type_name -> base.audit.v1.RecordSummary
+	0,  // 27: base.audit.v1.GetPayloadResponse.changes:type_name -> base.audit.v1.Change
+	14, // 28: base.audit.v1.GetPlatformPayloadResponse.metadata:type_name -> base.audit.v1.RecordSummary
+	0,  // 29: base.audit.v1.GetPlatformPayloadResponse.changes:type_name -> base.audit.v1.Change
+	30, // [30:30] is the sub-list for method output_type
+	30, // [30:30] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_base_audit_v1_message_evidence_proto_init() }
@@ -2880,7 +2671,7 @@ func file_base_audit_v1_message_evidence_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_audit_v1_message_evidence_proto_rawDesc), len(file_base_audit_v1_message_evidence_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   32,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

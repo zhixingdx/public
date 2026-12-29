@@ -27,7 +27,7 @@ var File_base_audit_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_base_audit_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"$base/audit/v1/service_internal.proto\x12\rbase.audit.v1\x1a\x19apicommon/v1/access.proto\x1a$base/audit/v1/message_evidence.proto2\xd9\b\n" +
+	"$base/audit/v1/service_internal.proto\x12\rbase.audit.v1\x1a\x19apicommon/v1/access.proto\x1a$base/audit/v1/message_evidence.proto2\xde\a\n" +
 	"\x14AuditInternalService\x12d\n" +
 	"\rAppendRecords\x12#.base.audit.v1.AppendRecordsRequest\x1a$.base.audit.v1.AppendRecordsResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12|\n" +
 	"\x15AppendPlatformRecords\x12+.base.audit.v1.AppendPlatformRecordsRequest\x1a,.base.audit.v1.AppendPlatformRecordsResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12p\n" +
@@ -37,8 +37,7 @@ const file_base_audit_v1_service_internal_proto_rawDesc = "" +
 	"\x1dConfirmPlatformArchiveRestore\x123.base.audit.v1.ConfirmPlatformArchiveRestoreRequest\x1a4.base.audit.v1.ConfirmPlatformArchiveRestoreResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12[\n" +
 	"\n" +
 	"GetPayload\x12 .base.audit.v1.GetPayloadRequest\x1a!.base.audit.v1.GetPayloadResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12s\n" +
-	"\x12GetPlatformPayload\x12(.base.audit.v1.GetPlatformPayloadRequest\x1a).base.audit.v1.GetPlatformPayloadResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12y\n" +
-	"\x13ResolveAccountState\x12).base.audit.v1.ResolveAccountStateRequest\x1a*.base.audit.v1.ResolveAccountStateResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03B7Z5github.com/zhixingdx/public/api/base/audit/v1;auditv1b\x06proto3"
+	"\x12GetPlatformPayload\x12(.base.audit.v1.GetPlatformPayloadRequest\x1a).base.audit.v1.GetPlatformPayloadResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03B7Z5github.com/zhixingdx/public/api/base/audit/v1;auditv1b\x06proto3"
 
 var file_base_audit_v1_service_internal_proto_goTypes = []any{
 	(*AppendRecordsRequest)(nil),                  // 0: base.audit.v1.AppendRecordsRequest
@@ -49,16 +48,14 @@ var file_base_audit_v1_service_internal_proto_goTypes = []any{
 	(*ConfirmPlatformArchiveRestoreRequest)(nil),  // 5: base.audit.v1.ConfirmPlatformArchiveRestoreRequest
 	(*GetPayloadRequest)(nil),                     // 6: base.audit.v1.GetPayloadRequest
 	(*GetPlatformPayloadRequest)(nil),             // 7: base.audit.v1.GetPlatformPayloadRequest
-	(*ResolveAccountStateRequest)(nil),            // 8: base.audit.v1.ResolveAccountStateRequest
-	(*AppendRecordsResponse)(nil),                 // 9: base.audit.v1.AppendRecordsResponse
-	(*AppendPlatformRecordsResponse)(nil),         // 10: base.audit.v1.AppendPlatformRecordsResponse
-	(*ConfirmSoftDeleteResponse)(nil),             // 11: base.audit.v1.ConfirmSoftDeleteResponse
-	(*ConfirmPlatformSoftDeleteResponse)(nil),     // 12: base.audit.v1.ConfirmPlatformSoftDeleteResponse
-	(*ConfirmArchiveRestoreResponse)(nil),         // 13: base.audit.v1.ConfirmArchiveRestoreResponse
-	(*ConfirmPlatformArchiveRestoreResponse)(nil), // 14: base.audit.v1.ConfirmPlatformArchiveRestoreResponse
-	(*GetPayloadResponse)(nil),                    // 15: base.audit.v1.GetPayloadResponse
-	(*GetPlatformPayloadResponse)(nil),            // 16: base.audit.v1.GetPlatformPayloadResponse
-	(*ResolveAccountStateResponse)(nil),           // 17: base.audit.v1.ResolveAccountStateResponse
+	(*AppendRecordsResponse)(nil),                 // 8: base.audit.v1.AppendRecordsResponse
+	(*AppendPlatformRecordsResponse)(nil),         // 9: base.audit.v1.AppendPlatformRecordsResponse
+	(*ConfirmSoftDeleteResponse)(nil),             // 10: base.audit.v1.ConfirmSoftDeleteResponse
+	(*ConfirmPlatformSoftDeleteResponse)(nil),     // 11: base.audit.v1.ConfirmPlatformSoftDeleteResponse
+	(*ConfirmArchiveRestoreResponse)(nil),         // 12: base.audit.v1.ConfirmArchiveRestoreResponse
+	(*ConfirmPlatformArchiveRestoreResponse)(nil), // 13: base.audit.v1.ConfirmPlatformArchiveRestoreResponse
+	(*GetPayloadResponse)(nil),                    // 14: base.audit.v1.GetPayloadResponse
+	(*GetPlatformPayloadResponse)(nil),            // 15: base.audit.v1.GetPlatformPayloadResponse
 }
 var file_base_audit_v1_service_internal_proto_depIdxs = []int32{
 	0,  // 0: base.audit.v1.AuditInternalService.AppendRecords:input_type -> base.audit.v1.AppendRecordsRequest
@@ -69,18 +66,16 @@ var file_base_audit_v1_service_internal_proto_depIdxs = []int32{
 	5,  // 5: base.audit.v1.AuditInternalService.ConfirmPlatformArchiveRestore:input_type -> base.audit.v1.ConfirmPlatformArchiveRestoreRequest
 	6,  // 6: base.audit.v1.AuditInternalService.GetPayload:input_type -> base.audit.v1.GetPayloadRequest
 	7,  // 7: base.audit.v1.AuditInternalService.GetPlatformPayload:input_type -> base.audit.v1.GetPlatformPayloadRequest
-	8,  // 8: base.audit.v1.AuditInternalService.ResolveAccountState:input_type -> base.audit.v1.ResolveAccountStateRequest
-	9,  // 9: base.audit.v1.AuditInternalService.AppendRecords:output_type -> base.audit.v1.AppendRecordsResponse
-	10, // 10: base.audit.v1.AuditInternalService.AppendPlatformRecords:output_type -> base.audit.v1.AppendPlatformRecordsResponse
-	11, // 11: base.audit.v1.AuditInternalService.ConfirmSoftDelete:output_type -> base.audit.v1.ConfirmSoftDeleteResponse
-	12, // 12: base.audit.v1.AuditInternalService.ConfirmPlatformSoftDelete:output_type -> base.audit.v1.ConfirmPlatformSoftDeleteResponse
-	13, // 13: base.audit.v1.AuditInternalService.ConfirmArchiveRestore:output_type -> base.audit.v1.ConfirmArchiveRestoreResponse
-	14, // 14: base.audit.v1.AuditInternalService.ConfirmPlatformArchiveRestore:output_type -> base.audit.v1.ConfirmPlatformArchiveRestoreResponse
-	15, // 15: base.audit.v1.AuditInternalService.GetPayload:output_type -> base.audit.v1.GetPayloadResponse
-	16, // 16: base.audit.v1.AuditInternalService.GetPlatformPayload:output_type -> base.audit.v1.GetPlatformPayloadResponse
-	17, // 17: base.audit.v1.AuditInternalService.ResolveAccountState:output_type -> base.audit.v1.ResolveAccountStateResponse
-	9,  // [9:18] is the sub-list for method output_type
-	0,  // [0:9] is the sub-list for method input_type
+	8,  // 8: base.audit.v1.AuditInternalService.AppendRecords:output_type -> base.audit.v1.AppendRecordsResponse
+	9,  // 9: base.audit.v1.AuditInternalService.AppendPlatformRecords:output_type -> base.audit.v1.AppendPlatformRecordsResponse
+	10, // 10: base.audit.v1.AuditInternalService.ConfirmSoftDelete:output_type -> base.audit.v1.ConfirmSoftDeleteResponse
+	11, // 11: base.audit.v1.AuditInternalService.ConfirmPlatformSoftDelete:output_type -> base.audit.v1.ConfirmPlatformSoftDeleteResponse
+	12, // 12: base.audit.v1.AuditInternalService.ConfirmArchiveRestore:output_type -> base.audit.v1.ConfirmArchiveRestoreResponse
+	13, // 13: base.audit.v1.AuditInternalService.ConfirmPlatformArchiveRestore:output_type -> base.audit.v1.ConfirmPlatformArchiveRestoreResponse
+	14, // 14: base.audit.v1.AuditInternalService.GetPayload:output_type -> base.audit.v1.GetPayloadResponse
+	15, // 15: base.audit.v1.AuditInternalService.GetPlatformPayload:output_type -> base.audit.v1.GetPlatformPayloadResponse
+	8,  // [8:16] is the sub-list for method output_type
+	0,  // [0:8] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

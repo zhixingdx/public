@@ -38,7 +38,6 @@ const (
 	PromotionTenantService_GetCampaignBudget_FullMethodName        = "/shared.promotion.v1.PromotionTenantService/GetCampaignBudget"
 	PromotionTenantService_AdjustBudget_FullMethodName             = "/shared.promotion.v1.PromotionTenantService/AdjustBudget"
 	PromotionTenantService_ListCampaignCoupons_FullMethodName      = "/shared.promotion.v1.PromotionTenantService/ListCampaignCoupons"
-	PromotionTenantService_RecoverCoupon_FullMethodName            = "/shared.promotion.v1.PromotionTenantService/RecoverCoupon"
 	PromotionTenantService_PreparePromotionHandover_FullMethodName = "/shared.promotion.v1.PromotionTenantService/PreparePromotionHandover"
 	PromotionTenantService_InspectPromotionHandover_FullMethodName = "/shared.promotion.v1.PromotionTenantService/InspectPromotionHandover"
 	PromotionTenantService_ConfirmPromotionHandover_FullMethodName = "/shared.promotion.v1.PromotionTenantService/ConfirmPromotionHandover"
@@ -101,9 +100,6 @@ type PromotionTenantServiceClient interface {
 	// 核实活动发行及原券保障。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListCampaignCoupons(ctx context.Context, in *PromotionTenantServiceListCampaignCouponsRequest, opts ...grpc.CallOption) (*PromotionTenantServiceListCampaignCouponsResponse, error)
-	// 核实本人后找回原有效券。
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RecoverCoupon(ctx context.Context, in *PromotionTenantServiceRecoverCouponRequest, opts ...grpc.CallOption) (*PromotionTenantServiceRecoverCouponResponse, error)
 	// 发起门店销方切换。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PreparePromotionHandover(ctx context.Context, in *PromotionTenantServicePreparePromotionHandoverRequest, opts ...grpc.CallOption) (*PromotionTenantServicePreparePromotionHandoverResponse, error)
@@ -299,16 +295,6 @@ func (c *promotionTenantServiceClient) ListCampaignCoupons(ctx context.Context, 
 	return out, nil
 }
 
-func (c *promotionTenantServiceClient) RecoverCoupon(ctx context.Context, in *PromotionTenantServiceRecoverCouponRequest, opts ...grpc.CallOption) (*PromotionTenantServiceRecoverCouponResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PromotionTenantServiceRecoverCouponResponse)
-	err := c.cc.Invoke(ctx, PromotionTenantService_RecoverCoupon_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *promotionTenantServiceClient) PreparePromotionHandover(ctx context.Context, in *PromotionTenantServicePreparePromotionHandoverRequest, opts ...grpc.CallOption) (*PromotionTenantServicePreparePromotionHandoverResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PromotionTenantServicePreparePromotionHandoverResponse)
@@ -414,9 +400,6 @@ type PromotionTenantServiceServer interface {
 	// 核实活动发行及原券保障。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListCampaignCoupons(context.Context, *PromotionTenantServiceListCampaignCouponsRequest) (*PromotionTenantServiceListCampaignCouponsResponse, error)
-	// 核实本人后找回原有效券。
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RecoverCoupon(context.Context, *PromotionTenantServiceRecoverCouponRequest) (*PromotionTenantServiceRecoverCouponResponse, error)
 	// 发起门店销方切换。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PreparePromotionHandover(context.Context, *PromotionTenantServicePreparePromotionHandoverRequest) (*PromotionTenantServicePreparePromotionHandoverResponse, error)
@@ -492,9 +475,6 @@ func (UnimplementedPromotionTenantServiceServer) AdjustBudget(context.Context, *
 }
 func (UnimplementedPromotionTenantServiceServer) ListCampaignCoupons(context.Context, *PromotionTenantServiceListCampaignCouponsRequest) (*PromotionTenantServiceListCampaignCouponsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCampaignCoupons not implemented")
-}
-func (UnimplementedPromotionTenantServiceServer) RecoverCoupon(context.Context, *PromotionTenantServiceRecoverCouponRequest) (*PromotionTenantServiceRecoverCouponResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RecoverCoupon not implemented")
 }
 func (UnimplementedPromotionTenantServiceServer) PreparePromotionHandover(context.Context, *PromotionTenantServicePreparePromotionHandoverRequest) (*PromotionTenantServicePreparePromotionHandoverResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreparePromotionHandover not implemented")
@@ -839,24 +819,6 @@ func _PromotionTenantService_ListCampaignCoupons_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _PromotionTenantService_RecoverCoupon_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PromotionTenantServiceRecoverCouponRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(PromotionTenantServiceServer).RecoverCoupon(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: PromotionTenantService_RecoverCoupon_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PromotionTenantServiceServer).RecoverCoupon(ctx, req.(*PromotionTenantServiceRecoverCouponRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _PromotionTenantService_PreparePromotionHandover_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(PromotionTenantServicePreparePromotionHandoverRequest)
 	if err := dec(in); err != nil {
@@ -1021,10 +983,6 @@ var PromotionTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListCampaignCoupons",
 			Handler:    _PromotionTenantService_ListCampaignCoupons_Handler,
-		},
-		{
-			MethodName: "RecoverCoupon",
-			Handler:    _PromotionTenantService_RecoverCoupon_Handler,
 		},
 		{
 			MethodName: "PreparePromotionHandover",

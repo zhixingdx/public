@@ -28,6 +28,7 @@ const (
 	IamInternalService_FindUniqueStaffWithoutMask_FullMethodName      = "/base.iam.v1.IamInternalService/FindUniqueStaffWithoutMask"
 	IamInternalService_QueryStaffRowsWithoutMask_FullMethodName       = "/base.iam.v1.IamInternalService/QueryStaffRowsWithoutMask"
 	IamInternalService_ListStaffMembersWithoutMask_FullMethodName     = "/base.iam.v1.IamInternalService/ListStaffMembersWithoutMask"
+	IamInternalService_ResolveStaffClosures_FullMethodName            = "/base.iam.v1.IamInternalService/ResolveStaffClosures"
 	IamInternalService_ValidateActiveStaff_FullMethodName             = "/base.iam.v1.IamInternalService/ValidateActiveStaff"
 	IamInternalService_ResolveTenantRealm_FullMethodName              = "/base.iam.v1.IamInternalService/ResolveTenantRealm"
 	IamInternalService_BatchGetNotificationRecipients_FullMethodName  = "/base.iam.v1.IamInternalService/BatchGetNotificationRecipients"
@@ -64,6 +65,9 @@ type IamInternalServiceClient interface {
 	// 人员目录读取。
 	// 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ListStaffMembersWithoutMask(ctx context.Context, in *ListStaffMembersWithoutMaskRequest, opts ...grpc.CallOption) (*ListStaffMembersWithoutMaskResponse, error)
+	// 仅限购物车按当前租户查询员工永久注销证明。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ResolveStaffClosures(ctx context.Context, in *ResolveStaffClosuresRequest, opts ...grpc.CallOption) (*ResolveStaffClosuresResponse, error)
 	// 批量核验同渠道内已明确指定的有效员工，只返回整批结果。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ValidateActiveStaff(ctx context.Context, in *ValidateActiveStaffRequest, opts ...grpc.CallOption) (*ValidateActiveStaffResponse, error)
@@ -165,6 +169,16 @@ func (c *iamInternalServiceClient) ListStaffMembersWithoutMask(ctx context.Conte
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListStaffMembersWithoutMaskResponse)
 	err := c.cc.Invoke(ctx, IamInternalService_ListStaffMembersWithoutMask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamInternalServiceClient) ResolveStaffClosures(ctx context.Context, in *ResolveStaffClosuresRequest, opts ...grpc.CallOption) (*ResolveStaffClosuresResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveStaffClosuresResponse)
+	err := c.cc.Invoke(ctx, IamInternalService_ResolveStaffClosures_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -286,6 +300,9 @@ type IamInternalServiceServer interface {
 	// 人员目录读取。
 	// 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ListStaffMembersWithoutMask(context.Context, *ListStaffMembersWithoutMaskRequest) (*ListStaffMembersWithoutMaskResponse, error)
+	// 仅限购物车按当前租户查询员工永久注销证明。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ResolveStaffClosures(context.Context, *ResolveStaffClosuresRequest) (*ResolveStaffClosuresResponse, error)
 	// 批量核验同渠道内已明确指定的有效员工，只返回整批结果。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ValidateActiveStaff(context.Context, *ValidateActiveStaffRequest) (*ValidateActiveStaffResponse, error)
@@ -343,6 +360,9 @@ func (UnimplementedIamInternalServiceServer) QueryStaffRowsWithoutMask(context.C
 }
 func (UnimplementedIamInternalServiceServer) ListStaffMembersWithoutMask(context.Context, *ListStaffMembersWithoutMaskRequest) (*ListStaffMembersWithoutMaskResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListStaffMembersWithoutMask not implemented")
+}
+func (UnimplementedIamInternalServiceServer) ResolveStaffClosures(context.Context, *ResolveStaffClosuresRequest) (*ResolveStaffClosuresResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveStaffClosures not implemented")
 }
 func (UnimplementedIamInternalServiceServer) ValidateActiveStaff(context.Context, *ValidateActiveStaffRequest) (*ValidateActiveStaffResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ValidateActiveStaff not implemented")
@@ -514,6 +534,24 @@ func _IamInternalService_ListStaffMembersWithoutMask_Handler(srv interface{}, ct
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IamInternalServiceServer).ListStaffMembersWithoutMask(ctx, req.(*ListStaffMembersWithoutMaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamInternalService_ResolveStaffClosures_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveStaffClosuresRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamInternalServiceServer).ResolveStaffClosures(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamInternalService_ResolveStaffClosures_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamInternalServiceServer).ResolveStaffClosures(ctx, req.(*ResolveStaffClosuresRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -714,6 +752,10 @@ var IamInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListStaffMembersWithoutMask",
 			Handler:    _IamInternalService_ListStaffMembersWithoutMask_Handler,
+		},
+		{
+			MethodName: "ResolveStaffClosures",
+			Handler:    _IamInternalService_ResolveStaffClosures_Handler,
 		},
 		{
 			MethodName: "ValidateActiveStaff",

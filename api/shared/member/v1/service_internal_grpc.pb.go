@@ -21,6 +21,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	MemberInternalService_ResolveMemberClosures_FullMethodName   = "/shared.member.v1.MemberInternalService/ResolveMemberClosures"
 	MemberInternalService_ReadUnmaskedMember_FullMethodName      = "/shared.member.v1.MemberInternalService/ReadUnmaskedMember"
 	MemberInternalService_VerifySession_FullMethodName           = "/shared.member.v1.MemberInternalService/VerifySession"
 	MemberInternalService_BatchGetIdentityDisplay_FullMethodName = "/shared.member.v1.MemberInternalService/BatchGetIdentityDisplay"
@@ -37,6 +38,9 @@ const (
 //
 // 工作负载按组访问成员目录，授予和停用身份须另行核验来源。
 type MemberInternalServiceClient interface {
+	// 仅限购物车按当前租户查询成员永久注销证明。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ResolveMemberClosures(ctx context.Context, in *ResolveMemberClosuresRequest, opts ...grpc.CallOption) (*ResolveMemberClosuresResponse, error)
 	// 经同步审计授权查看成员未脱敏联系方式
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ReadUnmaskedMember(ctx context.Context, in *ReadUnmaskedMemberRequest, opts ...grpc.CallOption) (*ReadUnmaskedMemberResponse, error)
@@ -69,6 +73,16 @@ type memberInternalServiceClient struct {
 
 func NewMemberInternalServiceClient(cc grpc.ClientConnInterface) MemberInternalServiceClient {
 	return &memberInternalServiceClient{cc}
+}
+
+func (c *memberInternalServiceClient) ResolveMemberClosures(ctx context.Context, in *ResolveMemberClosuresRequest, opts ...grpc.CallOption) (*ResolveMemberClosuresResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveMemberClosuresResponse)
+	err := c.cc.Invoke(ctx, MemberInternalService_ResolveMemberClosures_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *memberInternalServiceClient) ReadUnmaskedMember(ctx context.Context, in *ReadUnmaskedMemberRequest, opts ...grpc.CallOption) (*ReadUnmaskedMemberResponse, error) {
@@ -157,6 +171,9 @@ func (c *memberInternalServiceClient) FindUniqueMemberByKey(ctx context.Context,
 //
 // 工作负载按组访问成员目录，授予和停用身份须另行核验来源。
 type MemberInternalServiceServer interface {
+	// 仅限购物车按当前租户查询成员永久注销证明。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ResolveMemberClosures(context.Context, *ResolveMemberClosuresRequest) (*ResolveMemberClosuresResponse, error)
 	// 经同步审计授权查看成员未脱敏联系方式
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ReadUnmaskedMember(context.Context, *ReadUnmaskedMemberRequest) (*ReadUnmaskedMemberResponse, error)
@@ -191,6 +208,9 @@ type MemberInternalServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedMemberInternalServiceServer struct{}
 
+func (UnimplementedMemberInternalServiceServer) ResolveMemberClosures(context.Context, *ResolveMemberClosuresRequest) (*ResolveMemberClosuresResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveMemberClosures not implemented")
+}
 func (UnimplementedMemberInternalServiceServer) ReadUnmaskedMember(context.Context, *ReadUnmaskedMemberRequest) (*ReadUnmaskedMemberResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadUnmaskedMember not implemented")
 }
@@ -234,6 +254,24 @@ func RegisterMemberInternalServiceServer(s grpc.ServiceRegistrar, srv MemberInte
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&MemberInternalService_ServiceDesc, srv)
+}
+
+func _MemberInternalService_ResolveMemberClosures_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveMemberClosuresRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberInternalServiceServer).ResolveMemberClosures(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberInternalService_ResolveMemberClosures_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberInternalServiceServer).ResolveMemberClosures(ctx, req.(*ResolveMemberClosuresRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _MemberInternalService_ReadUnmaskedMember_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -387,6 +425,10 @@ var MemberInternalService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "shared.member.v1.MemberInternalService",
 	HandlerType: (*MemberInternalServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ResolveMemberClosures",
+			Handler:    _MemberInternalService_ResolveMemberClosures_Handler,
+		},
 		{
 			MethodName: "ReadUnmaskedMember",
 			Handler:    _MemberInternalService_ReadUnmaskedMember_Handler,

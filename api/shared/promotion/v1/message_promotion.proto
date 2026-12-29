@@ -326,8 +326,7 @@ message ListCampaignCouponsRequest {
   string coupon_id = 2;
   int32 page_size = 3;
   string cursor = 4;
-  // 仅可在查一张原券并有找回权限时提供，用于核对当前恢复的同号账号。
-  string original_member_id = 5;
+  reserved 5;
 }
 
 message CampaignCoupon {
@@ -340,25 +339,12 @@ message CampaignCoupon {
   int64 guarantee = 7;
   int64 retained = 8;
   int64 generation = 9;
-  // 绑定核验员工、原券及当次恢复的账号，不披露历史注销次数。
-  string recovery_ref = 10;
+  reserved 10;
 }
 
 message CampaignCoupons {
   repeated CampaignCoupon data = 1;
   string next_cursor = 2;
-}
-
-message RecoverCouponRequest {
-  string command_id = 1;
-  string campaign_id = 2;
-  string coupon_id = 3;
-  // 仅可核实同一成员账号，禁止指定新受让账号。
-  string original_member_id = 4;
-  string evidence_ref = 5;
-  int64 expected_generation = 6;
-  bool verified_same_owner = 7;
-  string recovery_ref = 8;
 }
 
 // 以下消息只在交易中心持有专属 mTLS 工作负载身份时使用。金额为人民币分，截止均不含该秒。

@@ -285,37 +285,6 @@ message OneIssueRequest {
 message MultiIssueRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
-message MemberGuardDetailReply {
-  // ID
-  string id = 1;
-  // 创建时间
-  google.protobuf.Timestamp create_time = 201;
-  // 更新时间
-  google.protobuf.Timestamp update_time = 202;
-  // 边
-}
-message MemberGuardMultiReply {
-  repeated MemberGuardDetailReply data = 1;
-}
-message MemberGuardListReply {
-  // 数据
-  repeated MemberGuardDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 page_size = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 total_pages = 5;
-}
-message OneMemberGuardRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-message MultiMemberGuardRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
 message OrderLineDetailReply {
   // ID
   string id = 1;
@@ -747,8 +716,6 @@ message AfterSalePortalListReply {
 // 查询字段相同 使用 ListInvoiceEntryRequest
 // 查询字段相同 使用 IssueQueryRequest
 // 查询字段相同 使用 ListIssueRequest
-// 查询字段相同 使用 MemberGuardQueryRequest
-// 查询字段相同 使用 ListMemberGuardRequest
 // 查询字段相同 使用 OrderLineQueryRequest
 // 查询字段相同 使用 ListOrderLineRequest
 message PaymentAttemptPortalDetailReply {

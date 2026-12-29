@@ -8373,7 +8373,6 @@ func (x *ReturnBinding) GetRevision() int64 {
 type ReturnScope struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Source        *ReturnScopeRequest    `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
-	BuyerEpoch    int64                  `protobuf:"varint,2,opt,name=buyer_epoch,json=buyerEpoch,proto3" json:"buyer_epoch,omitempty"`
 	Bindings      []*ReturnBinding       `protobuf:"bytes,3,rep,name=bindings,proto3" json:"bindings,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8414,13 +8413,6 @@ func (x *ReturnScope) GetSource() *ReturnScopeRequest {
 		return x.Source
 	}
 	return nil
-}
-
-func (x *ReturnScope) GetBuyerEpoch() int64 {
-	if x != nil {
-		return x.BuyerEpoch
-	}
-	return 0
 }
 
 func (x *ReturnScope) GetBindings() []*ReturnBinding {
@@ -8671,7 +8663,6 @@ type ReturnPreview struct {
 	Work          *ServiceWork           `protobuf:"bytes,6,opt,name=work,proto3" json:"work,omitempty"`
 	Shares        []*ReturnShare         `protobuf:"bytes,7,rep,name=shares,proto3" json:"shares,omitempty"`
 	CheckedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=checked_at,json=checkedAt,proto3" json:"checked_at,omitempty"`
-	BuyerEpoch    int64                  `protobuf:"varint,9,opt,name=buyer_epoch,json=buyerEpoch,proto3" json:"buyer_epoch,omitempty"`
 	Redeliveries  []*Redelivery          `protobuf:"bytes,10,rep,name=redeliveries,proto3" json:"redeliveries,omitempty"`
 	Balances      []*ReturnBalance       `protobuf:"bytes,11,rep,name=balances,proto3" json:"balances,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -8762,13 +8753,6 @@ func (x *ReturnPreview) GetCheckedAt() *timestamppb.Timestamp {
 		return x.CheckedAt
 	}
 	return nil
-}
-
-func (x *ReturnPreview) GetBuyerEpoch() int64 {
-	if x != nil {
-		return x.BuyerEpoch
-	}
-	return 0
 }
 
 func (x *ReturnPreview) GetRedeliveries() []*Redelivery {
@@ -10387,7 +10371,6 @@ type InvoicePreview struct {
 	BuyerTenantId  string                 `protobuf:"bytes,5,opt,name=buyer_tenant_id,json=buyerTenantId,proto3" json:"buyer_tenant_id,omitempty"`
 	BuyerType      string                 `protobuf:"bytes,6,opt,name=buyer_type,json=buyerType,proto3" json:"buyer_type,omitempty"`
 	MemberId       string                 `protobuf:"bytes,7,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
-	MemberEpoch    int64                  `protobuf:"varint,8,opt,name=member_epoch,json=memberEpoch,proto3" json:"member_epoch,omitempty"`
 	Subscription   bool                   `protobuf:"varint,9,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	Currency       string                 `protobuf:"bytes,10,opt,name=currency,proto3" json:"currency,omitempty"`
 	ConfirmedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=confirmed_at,json=confirmedAt,proto3" json:"confirmed_at,omitempty"`
@@ -10477,13 +10460,6 @@ func (x *InvoicePreview) GetMemberId() string {
 		return x.MemberId
 	}
 	return ""
-}
-
-func (x *InvoicePreview) GetMemberEpoch() int64 {
-	if x != nil {
-		return x.MemberEpoch
-	}
-	return 0
 }
 
 func (x *InvoicePreview) GetSubscription() bool {
@@ -12777,7 +12753,6 @@ type PreviewInvoiceResponse struct {
 	BuyerTenantId  string                 `protobuf:"bytes,5,opt,name=buyer_tenant_id,json=buyerTenantId,proto3" json:"buyer_tenant_id,omitempty"`
 	BuyerType      string                 `protobuf:"bytes,6,opt,name=buyer_type,json=buyerType,proto3" json:"buyer_type,omitempty"`
 	MemberId       string                 `protobuf:"bytes,7,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
-	MemberEpoch    int64                  `protobuf:"varint,8,opt,name=member_epoch,json=memberEpoch,proto3" json:"member_epoch,omitempty"`
 	Subscription   bool                   `protobuf:"varint,9,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	Currency       string                 `protobuf:"bytes,10,opt,name=currency,proto3" json:"currency,omitempty"`
 	ConfirmedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=confirmed_at,json=confirmedAt,proto3" json:"confirmed_at,omitempty"`
@@ -12867,13 +12842,6 @@ func (x *PreviewInvoiceResponse) GetMemberId() string {
 		return x.MemberId
 	}
 	return ""
-}
-
-func (x *PreviewInvoiceResponse) GetMemberEpoch() int64 {
-	if x != nil {
-		return x.MemberEpoch
-	}
-	return 0
 }
 
 func (x *PreviewInvoiceResponse) GetSubscription() bool {
@@ -14695,7 +14663,6 @@ func (x *AcknowledgeInvoiceAdjustmentRequest) GetSlices() []*InvoiceSlice {
 type ResolveReturnScopeResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Source        *ReturnScopeRequest    `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
-	BuyerEpoch    int64                  `protobuf:"varint,2,opt,name=buyer_epoch,json=buyerEpoch,proto3" json:"buyer_epoch,omitempty"`
 	Bindings      []*ReturnBinding       `protobuf:"bytes,3,rep,name=bindings,proto3" json:"bindings,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -14736,13 +14703,6 @@ func (x *ResolveReturnScopeResponse) GetSource() *ReturnScopeRequest {
 		return x.Source
 	}
 	return nil
-}
-
-func (x *ResolveReturnScopeResponse) GetBuyerEpoch() int64 {
-	if x != nil {
-		return x.BuyerEpoch
-	}
-	return 0
 }
 
 func (x *ResolveReturnScopeResponse) GetBindings() []*ReturnBinding {
@@ -16026,7 +15986,6 @@ type PreviewReturnResponse struct {
 	Work          *ServiceWork           `protobuf:"bytes,6,opt,name=work,proto3" json:"work,omitempty"`
 	Shares        []*ReturnShare         `protobuf:"bytes,7,rep,name=shares,proto3" json:"shares,omitempty"`
 	CheckedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=checked_at,json=checkedAt,proto3" json:"checked_at,omitempty"`
-	BuyerEpoch    int64                  `protobuf:"varint,9,opt,name=buyer_epoch,json=buyerEpoch,proto3" json:"buyer_epoch,omitempty"`
 	Redeliveries  []*Redelivery          `protobuf:"bytes,10,rep,name=redeliveries,proto3" json:"redeliveries,omitempty"`
 	Balances      []*ReturnBalance       `protobuf:"bytes,11,rep,name=balances,proto3" json:"balances,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -16117,13 +16076,6 @@ func (x *PreviewReturnResponse) GetCheckedAt() *timestamppb.Timestamp {
 		return x.CheckedAt
 	}
 	return nil
-}
-
-func (x *PreviewReturnResponse) GetBuyerEpoch() int64 {
-	if x != nil {
-		return x.BuyerEpoch
-	}
-	return 0
 }
 
 func (x *PreviewReturnResponse) GetRedeliveries() []*Redelivery {
@@ -17095,12 +17047,10 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\rReturnBinding\x12&\n" +
 	"\x0fseller_party_id\x18\x01 \x01(\tR\rsellerPartyId\x12*\n" +
 	"\x11seller_binding_id\x18\x02 \x01(\tR\x0fsellerBindingId\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\x03R\brevision\"\xa7\x01\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\x8c\x01\n" +
 	"\vReturnScope\x12;\n" +
-	"\x06source\x18\x01 \x01(\v2#.shared.trade.v1.ReturnScopeRequestR\x06source\x12\x1f\n" +
-	"\vbuyer_epoch\x18\x02 \x01(\x03R\n" +
-	"buyerEpoch\x12:\n" +
-	"\bbindings\x18\x03 \x03(\v2\x1e.shared.trade.v1.ReturnBindingR\bbindings\"\xaa\x05\n" +
+	"\x06source\x18\x01 \x01(\v2#.shared.trade.v1.ReturnScopeRequestR\x06source\x12:\n" +
+	"\bbindings\x18\x03 \x03(\v2\x1e.shared.trade.v1.ReturnBindingR\bbindingsJ\x04\b\x02\x10\x03\"\xaa\x05\n" +
 	"\fReturnOrigin\x12#\n" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x12\x1f\n" +
 	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x02(\x1fR\x05realm\x12=\n" +
@@ -17119,7 +17069,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\vReturnShare\x123\n" +
 	"\x05range\x18\x01 \x01(\v2\x1d.shared.trade.v1.ServiceRangeR\x05range\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
-	"\x06frozen\x18\x03 \x01(\bR\x06frozen\"\x98\x06\n" +
+	"\x06frozen\x18\x03 \x01(\bR\x06frozen\"\xfd\x05\n" +
 	"\rReturnPreview\x127\n" +
 	"\asummary\x18\x01 \x01(\v2\x1d.shared.trade.v1.OrderSummaryR\asummary\x12\x19\n" +
 	"\bbuyer_id\x18\x02 \x01(\tR\abuyerId\x124\n" +
@@ -17131,12 +17081,11 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\x06shares\x18\a \x03(\v2\x1c.shared.trade.v1.ReturnShareR\x06shares\x12\xb0\x01\n" +
 	"\n" +
 	"checked_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampBu\xbaHr\xba\x01o\n" +
-	"\x18trade.checked_at.seconds\x12\x1einvalid whole second timestamp\x1a3this > timestamp(0) && this == timestamp(int(this))R\tcheckedAt\x12\x1f\n" +
-	"\vbuyer_epoch\x18\t \x01(\x03R\n" +
-	"buyerEpoch\x12?\n" +
+	"\x18trade.checked_at.seconds\x12\x1einvalid whole second timestamp\x1a3this > timestamp(0) && this == timestamp(int(this))R\tcheckedAt\x12?\n" +
 	"\fredeliveries\x18\n" +
 	" \x03(\v2\x1b.shared.trade.v1.RedeliveryR\fredeliveries\x12:\n" +
-	"\bbalances\x18\v \x03(\v2\x1e.shared.trade.v1.ReturnBalanceR\bbalances\"~\n" +
+	"\bbalances\x18\v \x03(\v2\x1e.shared.trade.v1.ReturnBalanceR\bbalancesJ\x04\b\t\x10\n" +
+	"\"~\n" +
 	"\rReturnBalance\x123\n" +
 	"\x05units\x18\x01 \x01(\v2\x1d.shared.trade.v1.ServiceRangeR\x05units\x12\x1c\n" +
 	"\tremaining\x18\x02 \x01(\x03R\tremaining\x12\x1a\n" +
@@ -17305,7 +17254,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\finvoice_unit\x18\v \x01(\tR\vinvoiceUnit\x12!\n" +
 	"\ftax_category\x18\f \x01(\tR\vtaxCategory\x12\x1a\n" +
 	"\bquantity\x18\r \x01(\x05R\bquantity\x12;\n" +
-	"\bportions\x18\x0e \x03(\v2\x1f.shared.trade.v1.InvoicePortionR\bportions\"\xf8\x06\n" +
+	"\bportions\x18\x0e \x03(\v2\x1f.shared.trade.v1.InvoicePortionR\bportions\"\xdb\x06\n" +
 	"\x0eInvoicePreview\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12(\n" +
 	"\x10seller_tenant_id\x18\x02 \x01(\tR\x0esellerTenantId\x12\x17\n" +
@@ -17314,8 +17263,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\x0fbuyer_tenant_id\x18\x05 \x01(\tR\rbuyerTenantId\x12\x1d\n" +
 	"\n" +
 	"buyer_type\x18\x06 \x01(\tR\tbuyerType\x12\x1b\n" +
-	"\tmember_id\x18\a \x01(\tR\bmemberId\x12!\n" +
-	"\fmember_epoch\x18\b \x01(\x03R\vmemberEpoch\x12\"\n" +
+	"\tmember_id\x18\a \x01(\tR\bmemberId\x12\"\n" +
 	"\fsubscription\x18\t \x01(\bR\fsubscription\x12\x1a\n" +
 	"\bcurrency\x18\n" +
 	" \x01(\tR\bcurrency\x12\xb6\x01\n" +
@@ -17327,7 +17275,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\n" +
 	"checked_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampBu\xbaHr\xba\x01o\n" +
 	"\x18trade.checked_at.seconds\x12\x1einvalid whole second timestamp\x1a3this > timestamp(0) && this == timestamp(int(this))R\tcheckedAt\x12\x17\n" +
-	"\awork_id\x18\x10 \x01(\tR\x06workId\"\xd9\x01\n" +
+	"\awork_id\x18\x10 \x01(\tR\x06workIdJ\x04\b\b\x10\t\"\xd9\x01\n" +
 	"\fInvoiceSlice\x125\n" +
 	"\aline_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06lineId\x12 \n" +
 	"\x05first\x18\x02 \x01(\x05B\n" +
@@ -17581,7 +17529,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\bhas_more\x18\x04 \x01(\bR\ahasMore\x12M\n" +
 	"\x0econtrol_totals\x18\x05 \x03(\v2&.shared.trade.v1.FinancialControlTotalR\rcontrolTotals\x12\x1a\n" +
 	"\bcoverage\x18\x06 \x03(\tR\bcoverage\x12!\n" +
-	"\fchange_count\x18\a \x01(\x03R\vchangeCount\"\x80\a\n" +
+	"\fchange_count\x18\a \x01(\x03R\vchangeCount\"\xe3\x06\n" +
 	"\x16PreviewInvoiceResponse\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12(\n" +
 	"\x10seller_tenant_id\x18\x02 \x01(\tR\x0esellerTenantId\x12\x17\n" +
@@ -17590,8 +17538,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\x0fbuyer_tenant_id\x18\x05 \x01(\tR\rbuyerTenantId\x12\x1d\n" +
 	"\n" +
 	"buyer_type\x18\x06 \x01(\tR\tbuyerType\x12\x1b\n" +
-	"\tmember_id\x18\a \x01(\tR\bmemberId\x12!\n" +
-	"\fmember_epoch\x18\b \x01(\x03R\vmemberEpoch\x12\"\n" +
+	"\tmember_id\x18\a \x01(\tR\bmemberId\x12\"\n" +
 	"\fsubscription\x18\t \x01(\bR\fsubscription\x12\x1a\n" +
 	"\bcurrency\x18\n" +
 	" \x01(\tR\bcurrency\x12\xb6\x01\n" +
@@ -17603,7 +17550,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\n" +
 	"checked_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampBu\xbaHr\xba\x01o\n" +
 	"\x18trade.checked_at.seconds\x12\x1einvalid whole second timestamp\x1a3this > timestamp(0) && this == timestamp(int(this))R\tcheckedAt\x12\x17\n" +
-	"\awork_id\x18\x10 \x01(\tR\x06workId\"\x9d\x03\n" +
+	"\awork_id\x18\x10 \x01(\tR\x06workIdJ\x04\b\b\x10\t\"\x9d\x03\n" +
 	"\x13HoldInvoiceResponse\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12%\n" +
 	"\x0eapplication_id\x18\x02 \x01(\tR\rapplicationId\x12\x1a\n" +
@@ -17798,12 +17745,10 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\fdocument_ref\x18\v \x01(\tB\x18\xbaH\x15r\x132\x11^([a-f0-9]{64})?$R\vdocumentRef\x12;\n" +
 	"\foriginal_ref\x18\f \x01(\tB\x18\xbaH\x15r\x132\x11^([a-f0-9]{64})?$R\voriginalRef\x12A\n" +
 	"\radjustment_id\x18\r \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\fadjustmentId\x12@\n" +
-	"\x06slices\x18\x0e \x03(\v2\x1d.shared.trade.v1.InvoiceSliceB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x06slices\"\xb6\x01\n" +
+	"\x06slices\x18\x0e \x03(\v2\x1d.shared.trade.v1.InvoiceSliceB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x06slices\"\x9b\x01\n" +
 	"\x1aResolveReturnScopeResponse\x12;\n" +
-	"\x06source\x18\x01 \x01(\v2#.shared.trade.v1.ReturnScopeRequestR\x06source\x12\x1f\n" +
-	"\vbuyer_epoch\x18\x02 \x01(\x03R\n" +
-	"buyerEpoch\x12:\n" +
-	"\bbindings\x18\x03 \x03(\v2\x1e.shared.trade.v1.ReturnBindingR\bbindings\"\xb5\x02\n" +
+	"\x06source\x18\x01 \x01(\v2#.shared.trade.v1.ReturnScopeRequestR\x06source\x12:\n" +
+	"\bbindings\x18\x03 \x03(\v2\x1e.shared.trade.v1.ReturnBindingR\bbindingsJ\x04\b\x02\x10\x03\"\xb5\x02\n" +
 	"\x19ResolveReturnScopeRequest\x12#\n" +
 	"\aproject\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aproject\x12\x1f\n" +
 	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x02(\x1fR\x05realm\x12&\n" +
@@ -17927,7 +17872,7 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\ashop_id\x18\x04 \x01(\tR\x06shopId\x12&\n" +
 	"\x0fseller_party_id\x18\x05 \x01(\tR\rsellerPartyId\x12*\n" +
 	"\x11seller_binding_id\x18\x06 \x01(\tR\x0fsellerBindingId\x12\"\n" +
-	"\ffingerprints\x18\a \x03(\tR\ffingerprints\"\xa0\x06\n" +
+	"\ffingerprints\x18\a \x03(\tR\ffingerprints\"\x85\x06\n" +
 	"\x15PreviewReturnResponse\x127\n" +
 	"\asummary\x18\x01 \x01(\v2\x1d.shared.trade.v1.OrderSummaryR\asummary\x12\x19\n" +
 	"\bbuyer_id\x18\x02 \x01(\tR\abuyerId\x124\n" +
@@ -17939,12 +17884,11 @@ const file_shared_trade_v1_message_order_proto_rawDesc = "" +
 	"\x06shares\x18\a \x03(\v2\x1c.shared.trade.v1.ReturnShareR\x06shares\x12\xb0\x01\n" +
 	"\n" +
 	"checked_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampBu\xbaHr\xba\x01o\n" +
-	"\x18trade.checked_at.seconds\x12\x1einvalid whole second timestamp\x1a3this > timestamp(0) && this == timestamp(int(this))R\tcheckedAt\x12\x1f\n" +
-	"\vbuyer_epoch\x18\t \x01(\x03R\n" +
-	"buyerEpoch\x12?\n" +
+	"\x18trade.checked_at.seconds\x12\x1einvalid whole second timestamp\x1a3this > timestamp(0) && this == timestamp(int(this))R\tcheckedAt\x12?\n" +
 	"\fredeliveries\x18\n" +
 	" \x03(\v2\x1b.shared.trade.v1.RedeliveryR\fredeliveries\x12:\n" +
-	"\bbalances\x18\v \x03(\v2\x1e.shared.trade.v1.ReturnBalanceR\bbalancesB9Z7github.com/zhixingdx/public/api/shared/trade/v1;tradev1b\x06proto3"
+	"\bbalances\x18\v \x03(\v2\x1e.shared.trade.v1.ReturnBalanceR\bbalancesJ\x04\b\t\x10\n" +
+	"B9Z7github.com/zhixingdx/public/api/shared/trade/v1;tradev1b\x06proto3"
 
 var (
 	file_shared_trade_v1_message_order_proto_rawDescOnce sync.Once

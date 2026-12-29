@@ -28,7 +28,7 @@ var File_shared_promotion_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_shared_promotion_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	"(shared/promotion/v1/service_tenant.proto\x12\x13shared.promotion.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a&shared/promotion/v1/message_auto.proto\x1a.shared/promotion/v1/message_command_auto.proto2\xe6*\n" +
+	"(shared/promotion/v1/service_tenant.proto\x12\x13shared.promotion.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a&shared/promotion/v1/message_auto.proto\x1a.shared/promotion/v1/message_command_auto.proto2\x8d)\n" +
 	"\x16PromotionTenantService\x12\xea\x01\n" +
 	"\x06Health\x128.shared.promotion.v1.PromotionTenantServiceHealthRequest\x1a9.shared.promotion.v1.PromotionTenantServiceHealthResponse\"k\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02ZZ0B.\n" +
 	"\x04HEAD\x12&/api/tenant/v1/shared/promotion/health\x12&/api/tenant/v1/shared/promotion/health\x12\xec\x01\n" +
@@ -47,8 +47,7 @@ const file_shared_promotion_v1_service_tenant_proto_rawDesc = "" +
 	"\vEndCampaign\x12=.shared.promotion.v1.PromotionTenantServiceEndCampaignRequest\x1a>.shared.promotion.v1.PromotionTenantServiceEndCampaignResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/promotion/campaigns:end\x12\xf1\x01\n" +
 	"\x11GetCampaignBudget\x12C.shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetRequest\x1aD.shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetResponse\"Q\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02@\x12>/api/tenant/v1/shared/promotion/campaigns/{campaign_id}/budget\x12\xda\x01\n" +
 	"\fAdjustBudget\x12>.shared.promotion.v1.PromotionTenantServiceAdjustBudgetRequest\x1a?.shared.promotion.v1.PromotionTenantServiceAdjustBudgetResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/promotion/campaignBudgets:adjust\x12\xf0\x01\n" +
-	"\x13ListCampaignCoupons\x12E.shared.promotion.v1.PromotionTenantServiceListCampaignCouponsRequest\x1aF.shared.promotion.v1.PromotionTenantServiceListCampaignCouponsResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/promotion/campaignCoupons:list\x12\xd6\x01\n" +
-	"\rRecoverCoupon\x12?.shared.promotion.v1.PromotionTenantServiceRecoverCouponRequest\x1a@.shared.promotion.v1.PromotionTenantServiceRecoverCouponResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/promotion/coupons:recover\x12\x82\x02\n" +
+	"\x13ListCampaignCoupons\x12E.shared.promotion.v1.PromotionTenantServiceListCampaignCouponsRequest\x1aF.shared.promotion.v1.PromotionTenantServiceListCampaignCouponsResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/promotion/campaignCoupons:list\x12\x82\x02\n" +
 	"\x18PreparePromotionHandover\x12J.shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverRequest\x1aK.shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverResponse\"M\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02?:\x01*\":/api/tenant/v1/shared/promotion/promotionHandovers:prepare\x12\x85\x02\n" +
 	"\x18InspectPromotionHandover\x12J.shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverRequest\x1aK.shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverResponse\"P\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02?:\x01*\":/api/tenant/v1/shared/promotion/promotionHandovers:inspect\x12\x82\x02\n" +
 	"\x18ConfirmPromotionHandover\x12J.shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverRequest\x1aK.shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverResponse\"M\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02?:\x01*\":/api/tenant/v1/shared/promotion/promotionHandovers:confirm\x12\xfe\x01\n" +
@@ -73,35 +72,33 @@ var file_shared_promotion_v1_service_tenant_proto_goTypes = []any{
 	(*PromotionTenantServiceGetCampaignBudgetRequest)(nil),         // 14: shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetRequest
 	(*PromotionTenantServiceAdjustBudgetRequest)(nil),              // 15: shared.promotion.v1.PromotionTenantServiceAdjustBudgetRequest
 	(*PromotionTenantServiceListCampaignCouponsRequest)(nil),       // 16: shared.promotion.v1.PromotionTenantServiceListCampaignCouponsRequest
-	(*PromotionTenantServiceRecoverCouponRequest)(nil),             // 17: shared.promotion.v1.PromotionTenantServiceRecoverCouponRequest
-	(*PromotionTenantServicePreparePromotionHandoverRequest)(nil),  // 18: shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverRequest
-	(*PromotionTenantServiceInspectPromotionHandoverRequest)(nil),  // 19: shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverRequest
-	(*PromotionTenantServiceConfirmPromotionHandoverRequest)(nil),  // 20: shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverRequest
-	(*PromotionTenantServiceCancelPromotionHandoverRequest)(nil),   // 21: shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverRequest
-	(*PromotionTenantServiceListCampaignMovementsRequest)(nil),     // 22: shared.promotion.v1.PromotionTenantServiceListCampaignMovementsRequest
-	(*PromotionTenantServiceHealthResponse)(nil),                   // 23: shared.promotion.v1.PromotionTenantServiceHealthResponse
-	(*PromotionTenantServiceListPromotionShopsResponse)(nil),       // 24: shared.promotion.v1.PromotionTenantServiceListPromotionShopsResponse
-	(*PromotionTenantServiceEnableShopPromotionResponse)(nil),      // 25: shared.promotion.v1.PromotionTenantServiceEnableShopPromotionResponse
-	(*PromotionTenantServiceListPromotionChoicesResponse)(nil),     // 26: shared.promotion.v1.PromotionTenantServiceListPromotionChoicesResponse
-	(*PromotionTenantServiceListCampaignsResponse)(nil),            // 27: shared.promotion.v1.PromotionTenantServiceListCampaignsResponse
-	(*PromotionTenantServiceGetCampaignResponse)(nil),              // 28: shared.promotion.v1.PromotionTenantServiceGetCampaignResponse
-	(*PromotionTenantServiceGetSharedCampaignResponse)(nil),        // 29: shared.promotion.v1.PromotionTenantServiceGetSharedCampaignResponse
-	(*PromotionTenantServiceSaveCampaignDraftResponse)(nil),        // 30: shared.promotion.v1.PromotionTenantServiceSaveCampaignDraftResponse
-	(*PromotionTenantServiceSaveSharedCampaignDraftResponse)(nil),  // 31: shared.promotion.v1.PromotionTenantServiceSaveSharedCampaignDraftResponse
-	(*PromotionTenantServicePreviewCampaignResponse)(nil),          // 32: shared.promotion.v1.PromotionTenantServicePreviewCampaignResponse
-	(*PromotionTenantServicePublishCampaignResponse)(nil),          // 33: shared.promotion.v1.PromotionTenantServicePublishCampaignResponse
-	(*PromotionTenantServicePauseCampaignResponse)(nil),            // 34: shared.promotion.v1.PromotionTenantServicePauseCampaignResponse
-	(*PromotionTenantServiceResumeCampaignResponse)(nil),           // 35: shared.promotion.v1.PromotionTenantServiceResumeCampaignResponse
-	(*PromotionTenantServiceEndCampaignResponse)(nil),              // 36: shared.promotion.v1.PromotionTenantServiceEndCampaignResponse
-	(*PromotionTenantServiceGetCampaignBudgetResponse)(nil),        // 37: shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetResponse
-	(*PromotionTenantServiceAdjustBudgetResponse)(nil),             // 38: shared.promotion.v1.PromotionTenantServiceAdjustBudgetResponse
-	(*PromotionTenantServiceListCampaignCouponsResponse)(nil),      // 39: shared.promotion.v1.PromotionTenantServiceListCampaignCouponsResponse
-	(*PromotionTenantServiceRecoverCouponResponse)(nil),            // 40: shared.promotion.v1.PromotionTenantServiceRecoverCouponResponse
-	(*PromotionTenantServicePreparePromotionHandoverResponse)(nil), // 41: shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverResponse
-	(*PromotionTenantServiceInspectPromotionHandoverResponse)(nil), // 42: shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverResponse
-	(*PromotionTenantServiceConfirmPromotionHandoverResponse)(nil), // 43: shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverResponse
-	(*PromotionTenantServiceCancelPromotionHandoverResponse)(nil),  // 44: shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverResponse
-	(*PromotionTenantServiceListCampaignMovementsResponse)(nil),    // 45: shared.promotion.v1.PromotionTenantServiceListCampaignMovementsResponse
+	(*PromotionTenantServicePreparePromotionHandoverRequest)(nil),  // 17: shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverRequest
+	(*PromotionTenantServiceInspectPromotionHandoverRequest)(nil),  // 18: shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverRequest
+	(*PromotionTenantServiceConfirmPromotionHandoverRequest)(nil),  // 19: shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverRequest
+	(*PromotionTenantServiceCancelPromotionHandoverRequest)(nil),   // 20: shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverRequest
+	(*PromotionTenantServiceListCampaignMovementsRequest)(nil),     // 21: shared.promotion.v1.PromotionTenantServiceListCampaignMovementsRequest
+	(*PromotionTenantServiceHealthResponse)(nil),                   // 22: shared.promotion.v1.PromotionTenantServiceHealthResponse
+	(*PromotionTenantServiceListPromotionShopsResponse)(nil),       // 23: shared.promotion.v1.PromotionTenantServiceListPromotionShopsResponse
+	(*PromotionTenantServiceEnableShopPromotionResponse)(nil),      // 24: shared.promotion.v1.PromotionTenantServiceEnableShopPromotionResponse
+	(*PromotionTenantServiceListPromotionChoicesResponse)(nil),     // 25: shared.promotion.v1.PromotionTenantServiceListPromotionChoicesResponse
+	(*PromotionTenantServiceListCampaignsResponse)(nil),            // 26: shared.promotion.v1.PromotionTenantServiceListCampaignsResponse
+	(*PromotionTenantServiceGetCampaignResponse)(nil),              // 27: shared.promotion.v1.PromotionTenantServiceGetCampaignResponse
+	(*PromotionTenantServiceGetSharedCampaignResponse)(nil),        // 28: shared.promotion.v1.PromotionTenantServiceGetSharedCampaignResponse
+	(*PromotionTenantServiceSaveCampaignDraftResponse)(nil),        // 29: shared.promotion.v1.PromotionTenantServiceSaveCampaignDraftResponse
+	(*PromotionTenantServiceSaveSharedCampaignDraftResponse)(nil),  // 30: shared.promotion.v1.PromotionTenantServiceSaveSharedCampaignDraftResponse
+	(*PromotionTenantServicePreviewCampaignResponse)(nil),          // 31: shared.promotion.v1.PromotionTenantServicePreviewCampaignResponse
+	(*PromotionTenantServicePublishCampaignResponse)(nil),          // 32: shared.promotion.v1.PromotionTenantServicePublishCampaignResponse
+	(*PromotionTenantServicePauseCampaignResponse)(nil),            // 33: shared.promotion.v1.PromotionTenantServicePauseCampaignResponse
+	(*PromotionTenantServiceResumeCampaignResponse)(nil),           // 34: shared.promotion.v1.PromotionTenantServiceResumeCampaignResponse
+	(*PromotionTenantServiceEndCampaignResponse)(nil),              // 35: shared.promotion.v1.PromotionTenantServiceEndCampaignResponse
+	(*PromotionTenantServiceGetCampaignBudgetResponse)(nil),        // 36: shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetResponse
+	(*PromotionTenantServiceAdjustBudgetResponse)(nil),             // 37: shared.promotion.v1.PromotionTenantServiceAdjustBudgetResponse
+	(*PromotionTenantServiceListCampaignCouponsResponse)(nil),      // 38: shared.promotion.v1.PromotionTenantServiceListCampaignCouponsResponse
+	(*PromotionTenantServicePreparePromotionHandoverResponse)(nil), // 39: shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverResponse
+	(*PromotionTenantServiceInspectPromotionHandoverResponse)(nil), // 40: shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverResponse
+	(*PromotionTenantServiceConfirmPromotionHandoverResponse)(nil), // 41: shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverResponse
+	(*PromotionTenantServiceCancelPromotionHandoverResponse)(nil),  // 42: shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverResponse
+	(*PromotionTenantServiceListCampaignMovementsResponse)(nil),    // 43: shared.promotion.v1.PromotionTenantServiceListCampaignMovementsResponse
 }
 var file_shared_promotion_v1_service_tenant_proto_depIdxs = []int32{
 	0,  // 0: shared.promotion.v1.PromotionTenantService.Health:input_type -> shared.promotion.v1.PromotionTenantServiceHealthRequest
@@ -121,37 +118,35 @@ var file_shared_promotion_v1_service_tenant_proto_depIdxs = []int32{
 	14, // 14: shared.promotion.v1.PromotionTenantService.GetCampaignBudget:input_type -> shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetRequest
 	15, // 15: shared.promotion.v1.PromotionTenantService.AdjustBudget:input_type -> shared.promotion.v1.PromotionTenantServiceAdjustBudgetRequest
 	16, // 16: shared.promotion.v1.PromotionTenantService.ListCampaignCoupons:input_type -> shared.promotion.v1.PromotionTenantServiceListCampaignCouponsRequest
-	17, // 17: shared.promotion.v1.PromotionTenantService.RecoverCoupon:input_type -> shared.promotion.v1.PromotionTenantServiceRecoverCouponRequest
-	18, // 18: shared.promotion.v1.PromotionTenantService.PreparePromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverRequest
-	19, // 19: shared.promotion.v1.PromotionTenantService.InspectPromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverRequest
-	20, // 20: shared.promotion.v1.PromotionTenantService.ConfirmPromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverRequest
-	21, // 21: shared.promotion.v1.PromotionTenantService.CancelPromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverRequest
-	22, // 22: shared.promotion.v1.PromotionTenantService.ListCampaignMovements:input_type -> shared.promotion.v1.PromotionTenantServiceListCampaignMovementsRequest
-	23, // 23: shared.promotion.v1.PromotionTenantService.Health:output_type -> shared.promotion.v1.PromotionTenantServiceHealthResponse
-	24, // 24: shared.promotion.v1.PromotionTenantService.ListPromotionShops:output_type -> shared.promotion.v1.PromotionTenantServiceListPromotionShopsResponse
-	25, // 25: shared.promotion.v1.PromotionTenantService.EnableShopPromotion:output_type -> shared.promotion.v1.PromotionTenantServiceEnableShopPromotionResponse
-	26, // 26: shared.promotion.v1.PromotionTenantService.ListPromotionChoices:output_type -> shared.promotion.v1.PromotionTenantServiceListPromotionChoicesResponse
-	27, // 27: shared.promotion.v1.PromotionTenantService.ListCampaigns:output_type -> shared.promotion.v1.PromotionTenantServiceListCampaignsResponse
-	28, // 28: shared.promotion.v1.PromotionTenantService.GetCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceGetCampaignResponse
-	29, // 29: shared.promotion.v1.PromotionTenantService.GetSharedCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceGetSharedCampaignResponse
-	30, // 30: shared.promotion.v1.PromotionTenantService.SaveCampaignDraft:output_type -> shared.promotion.v1.PromotionTenantServiceSaveCampaignDraftResponse
-	31, // 31: shared.promotion.v1.PromotionTenantService.SaveSharedCampaignDraft:output_type -> shared.promotion.v1.PromotionTenantServiceSaveSharedCampaignDraftResponse
-	32, // 32: shared.promotion.v1.PromotionTenantService.PreviewCampaign:output_type -> shared.promotion.v1.PromotionTenantServicePreviewCampaignResponse
-	33, // 33: shared.promotion.v1.PromotionTenantService.PublishCampaign:output_type -> shared.promotion.v1.PromotionTenantServicePublishCampaignResponse
-	34, // 34: shared.promotion.v1.PromotionTenantService.PauseCampaign:output_type -> shared.promotion.v1.PromotionTenantServicePauseCampaignResponse
-	35, // 35: shared.promotion.v1.PromotionTenantService.ResumeCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceResumeCampaignResponse
-	36, // 36: shared.promotion.v1.PromotionTenantService.EndCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceEndCampaignResponse
-	37, // 37: shared.promotion.v1.PromotionTenantService.GetCampaignBudget:output_type -> shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetResponse
-	38, // 38: shared.promotion.v1.PromotionTenantService.AdjustBudget:output_type -> shared.promotion.v1.PromotionTenantServiceAdjustBudgetResponse
-	39, // 39: shared.promotion.v1.PromotionTenantService.ListCampaignCoupons:output_type -> shared.promotion.v1.PromotionTenantServiceListCampaignCouponsResponse
-	40, // 40: shared.promotion.v1.PromotionTenantService.RecoverCoupon:output_type -> shared.promotion.v1.PromotionTenantServiceRecoverCouponResponse
-	41, // 41: shared.promotion.v1.PromotionTenantService.PreparePromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverResponse
-	42, // 42: shared.promotion.v1.PromotionTenantService.InspectPromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverResponse
-	43, // 43: shared.promotion.v1.PromotionTenantService.ConfirmPromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverResponse
-	44, // 44: shared.promotion.v1.PromotionTenantService.CancelPromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverResponse
-	45, // 45: shared.promotion.v1.PromotionTenantService.ListCampaignMovements:output_type -> shared.promotion.v1.PromotionTenantServiceListCampaignMovementsResponse
-	23, // [23:46] is the sub-list for method output_type
-	0,  // [0:23] is the sub-list for method input_type
+	17, // 17: shared.promotion.v1.PromotionTenantService.PreparePromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverRequest
+	18, // 18: shared.promotion.v1.PromotionTenantService.InspectPromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverRequest
+	19, // 19: shared.promotion.v1.PromotionTenantService.ConfirmPromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverRequest
+	20, // 20: shared.promotion.v1.PromotionTenantService.CancelPromotionHandover:input_type -> shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverRequest
+	21, // 21: shared.promotion.v1.PromotionTenantService.ListCampaignMovements:input_type -> shared.promotion.v1.PromotionTenantServiceListCampaignMovementsRequest
+	22, // 22: shared.promotion.v1.PromotionTenantService.Health:output_type -> shared.promotion.v1.PromotionTenantServiceHealthResponse
+	23, // 23: shared.promotion.v1.PromotionTenantService.ListPromotionShops:output_type -> shared.promotion.v1.PromotionTenantServiceListPromotionShopsResponse
+	24, // 24: shared.promotion.v1.PromotionTenantService.EnableShopPromotion:output_type -> shared.promotion.v1.PromotionTenantServiceEnableShopPromotionResponse
+	25, // 25: shared.promotion.v1.PromotionTenantService.ListPromotionChoices:output_type -> shared.promotion.v1.PromotionTenantServiceListPromotionChoicesResponse
+	26, // 26: shared.promotion.v1.PromotionTenantService.ListCampaigns:output_type -> shared.promotion.v1.PromotionTenantServiceListCampaignsResponse
+	27, // 27: shared.promotion.v1.PromotionTenantService.GetCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceGetCampaignResponse
+	28, // 28: shared.promotion.v1.PromotionTenantService.GetSharedCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceGetSharedCampaignResponse
+	29, // 29: shared.promotion.v1.PromotionTenantService.SaveCampaignDraft:output_type -> shared.promotion.v1.PromotionTenantServiceSaveCampaignDraftResponse
+	30, // 30: shared.promotion.v1.PromotionTenantService.SaveSharedCampaignDraft:output_type -> shared.promotion.v1.PromotionTenantServiceSaveSharedCampaignDraftResponse
+	31, // 31: shared.promotion.v1.PromotionTenantService.PreviewCampaign:output_type -> shared.promotion.v1.PromotionTenantServicePreviewCampaignResponse
+	32, // 32: shared.promotion.v1.PromotionTenantService.PublishCampaign:output_type -> shared.promotion.v1.PromotionTenantServicePublishCampaignResponse
+	33, // 33: shared.promotion.v1.PromotionTenantService.PauseCampaign:output_type -> shared.promotion.v1.PromotionTenantServicePauseCampaignResponse
+	34, // 34: shared.promotion.v1.PromotionTenantService.ResumeCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceResumeCampaignResponse
+	35, // 35: shared.promotion.v1.PromotionTenantService.EndCampaign:output_type -> shared.promotion.v1.PromotionTenantServiceEndCampaignResponse
+	36, // 36: shared.promotion.v1.PromotionTenantService.GetCampaignBudget:output_type -> shared.promotion.v1.PromotionTenantServiceGetCampaignBudgetResponse
+	37, // 37: shared.promotion.v1.PromotionTenantService.AdjustBudget:output_type -> shared.promotion.v1.PromotionTenantServiceAdjustBudgetResponse
+	38, // 38: shared.promotion.v1.PromotionTenantService.ListCampaignCoupons:output_type -> shared.promotion.v1.PromotionTenantServiceListCampaignCouponsResponse
+	39, // 39: shared.promotion.v1.PromotionTenantService.PreparePromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServicePreparePromotionHandoverResponse
+	40, // 40: shared.promotion.v1.PromotionTenantService.InspectPromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServiceInspectPromotionHandoverResponse
+	41, // 41: shared.promotion.v1.PromotionTenantService.ConfirmPromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServiceConfirmPromotionHandoverResponse
+	42, // 42: shared.promotion.v1.PromotionTenantService.CancelPromotionHandover:output_type -> shared.promotion.v1.PromotionTenantServiceCancelPromotionHandoverResponse
+	43, // 43: shared.promotion.v1.PromotionTenantService.ListCampaignMovements:output_type -> shared.promotion.v1.PromotionTenantServiceListCampaignMovementsResponse
+	22, // [22:44] is the sub-list for method output_type
+	0,  // [0:22] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

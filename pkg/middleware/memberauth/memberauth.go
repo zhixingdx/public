@@ -128,7 +128,9 @@ func AuthMiddle(
 // VerifiedIdentityCode 仅从已核验成员会话提取当前身份，访客或不完整会话返回 false。
 func VerifiedIdentityCode(ctx context.Context) (string, bool) {
 	reply := verifiedReply(ctx)
-	if reply.GetMember().GetId() == "" || reply.GetCurrentIdentity().GetCode() == "" {
+	// 业务通常另取元数据中的成员 ID 作为资产所有者，派生上下文不能换人复用身份。
+	id, err := meta.GetRequiredMemberID(ctx)
+	if err != nil || reply.GetMember().GetId() != id || reply.GetCurrentIdentity().GetCode() == "" {
 		return "", false
 	}
 	return reply.CurrentIdentity.Code, true

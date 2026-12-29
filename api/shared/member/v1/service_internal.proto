@@ -8,6 +8,15 @@ import "shared/member/v1/message_member.proto";
 option go_package = "github.com/zhixingdx/public/api/shared/member/v1;memberv1";
 // 工作负载按组访问成员目录，授予和停用身份须另行核验来源。
 service MemberInternalService {
+  // 仅限购物车按当前租户查询成员永久注销证明。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ResolveMemberClosures(ResolveMemberClosuresRequest) returns (ResolveMemberClosuresResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 经同步审计授权查看成员未脱敏联系方式
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc ReadUnmaskedMember(ReadUnmaskedMemberRequest) returns (ReadUnmaskedMemberResponse) {

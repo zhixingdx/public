@@ -29,7 +29,6 @@ const (
 	AuditInternalService_ConfirmPlatformArchiveRestore_FullMethodName = "/base.audit.v1.AuditInternalService/ConfirmPlatformArchiveRestore"
 	AuditInternalService_GetPayload_FullMethodName                    = "/base.audit.v1.AuditInternalService/GetPayload"
 	AuditInternalService_GetPlatformPayload_FullMethodName            = "/base.audit.v1.AuditInternalService/GetPlatformPayload"
-	AuditInternalService_ResolveAccountState_FullMethodName           = "/base.audit.v1.AuditInternalService/ResolveAccountState"
 )
 
 // AuditInternalServiceClient is the client API for AuditInternalService service.
@@ -62,9 +61,6 @@ type AuditInternalServiceClient interface {
 	// 回读显式归属租户的归档正文并留痕。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	GetPlatformPayload(ctx context.Context, in *GetPlatformPayloadRequest, opts ...grpc.CallOption) (*GetPlatformPayloadResponse, error)
-	// 仅向持有专用证书权限的服务返回账号永久归档确认状态。
-	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
-	ResolveAccountState(ctx context.Context, in *ResolveAccountStateRequest, opts ...grpc.CallOption) (*ResolveAccountStateResponse, error)
 }
 
 type auditInternalServiceClient struct {
@@ -155,16 +151,6 @@ func (c *auditInternalServiceClient) GetPlatformPayload(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *auditInternalServiceClient) ResolveAccountState(ctx context.Context, in *ResolveAccountStateRequest, opts ...grpc.CallOption) (*ResolveAccountStateResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ResolveAccountStateResponse)
-	err := c.cc.Invoke(ctx, AuditInternalService_ResolveAccountState_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // AuditInternalServiceServer is the server API for AuditInternalService service.
 // All implementations must embed UnimplementedAuditInternalServiceServer
 // for forward compatibility.
@@ -195,9 +181,6 @@ type AuditInternalServiceServer interface {
 	// 回读显式归属租户的归档正文并留痕。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	GetPlatformPayload(context.Context, *GetPlatformPayloadRequest) (*GetPlatformPayloadResponse, error)
-	// 仅向持有专用证书权限的服务返回账号永久归档确认状态。
-	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
-	ResolveAccountState(context.Context, *ResolveAccountStateRequest) (*ResolveAccountStateResponse, error)
 	mustEmbedUnimplementedAuditInternalServiceServer()
 }
 
@@ -231,9 +214,6 @@ func (UnimplementedAuditInternalServiceServer) GetPayload(context.Context, *GetP
 }
 func (UnimplementedAuditInternalServiceServer) GetPlatformPayload(context.Context, *GetPlatformPayloadRequest) (*GetPlatformPayloadResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPlatformPayload not implemented")
-}
-func (UnimplementedAuditInternalServiceServer) ResolveAccountState(context.Context, *ResolveAccountStateRequest) (*ResolveAccountStateResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ResolveAccountState not implemented")
 }
 func (UnimplementedAuditInternalServiceServer) mustEmbedUnimplementedAuditInternalServiceServer() {}
 func (UnimplementedAuditInternalServiceServer) testEmbeddedByValue()                              {}
@@ -400,24 +380,6 @@ func _AuditInternalService_GetPlatformPayload_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AuditInternalService_ResolveAccountState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResolveAccountStateRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AuditInternalServiceServer).ResolveAccountState(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AuditInternalService_ResolveAccountState_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AuditInternalServiceServer).ResolveAccountState(ctx, req.(*ResolveAccountStateRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // AuditInternalService_ServiceDesc is the grpc.ServiceDesc for AuditInternalService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -456,10 +418,6 @@ var AuditInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPlatformPayload",
 			Handler:    _AuditInternalService_GetPlatformPayload_Handler,
-		},
-		{
-			MethodName: "ResolveAccountState",
-			Handler:    _AuditInternalService_ResolveAccountState_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

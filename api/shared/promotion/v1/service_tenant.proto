@@ -218,18 +218,6 @@ service PromotionTenantService {
       body: "*"
     };
   }
-  // 核实本人后找回原有效券。
-  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-  rpc RecoverCoupon(PromotionTenantServiceRecoverCouponRequest) returns (PromotionTenantServiceRecoverCouponResponse) {
-    option (apicommon.v1.access) = {
-      auth: AUTH_MODE_RBAC
-      tenant_scope: TENANT_SCOPE_SESSION
-    };
-    option (google.api.http) = {
-      post: "/api/tenant/v1/shared/promotion/coupons:recover"
-      body: "*"
-    };
-  }
   // 发起门店销方切换。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc PreparePromotionHandover(PromotionTenantServicePreparePromotionHandoverRequest) returns (PromotionTenantServicePreparePromotionHandoverResponse) {

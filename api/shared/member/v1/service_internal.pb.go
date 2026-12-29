@@ -27,8 +27,9 @@ var File_shared_member_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"'shared/member/v1/service_internal.proto\x12\x10shared.member.v1\x1a\x19apicommon/v1/access.proto\x1a%shared/member/v1/message_member.proto2\xfb\a\n" +
-	"\x15MemberInternalService\x12y\n" +
+	"'shared/member/v1/service_internal.proto\x12\x10shared.member.v1\x1a\x19apicommon/v1/access.proto\x1a%shared/member/v1/message_member.proto2\x83\t\n" +
+	"\x15MemberInternalService\x12\x85\x01\n" +
+	"\x15ResolveMemberClosures\x12..shared.member.v1.ResolveMemberClosuresRequest\x1a/.shared.member.v1.ResolveMemberClosuresResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12y\n" +
 	"\x12ReadUnmaskedMember\x12+.shared.member.v1.ReadUnmaskedMemberRequest\x1a,.shared.member.v1.ReadUnmaskedMemberResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12j\n" +
 	"\rVerifySession\x12&.shared.member.v1.VerifySessionRequest\x1a'.shared.member.v1.VerifySessionResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x8b\x01\n" +
 	"\x17BatchGetIdentityDisplay\x120.shared.member.v1.BatchGetIdentityDisplayRequest\x1a1.shared.member.v1.BatchGetIdentityDisplayResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x7f\n" +
@@ -39,42 +40,46 @@ const file_shared_member_v1_service_internal_proto_rawDesc = "" +
 	"\x15FindUniqueMemberByKey\x12..shared.member.v1.FindUniqueMemberByKeyRequest\x1a/.shared.member.v1.FindUniqueMemberByKeyResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03B;Z9github.com/zhixingdx/public/api/shared/member/v1;memberv1b\x06proto3"
 
 var file_shared_member_v1_service_internal_proto_goTypes = []any{
-	(*ReadUnmaskedMemberRequest)(nil),       // 0: shared.member.v1.ReadUnmaskedMemberRequest
-	(*VerifySessionRequest)(nil),            // 1: shared.member.v1.VerifySessionRequest
-	(*BatchGetIdentityDisplayRequest)(nil),  // 2: shared.member.v1.BatchGetIdentityDisplayRequest
-	(*ListActiveMemberIDsRequest)(nil),      // 3: shared.member.v1.ListActiveMemberIDsRequest
-	(*ValidateActiveMembersRequest)(nil),    // 4: shared.member.v1.ValidateActiveMembersRequest
-	(*GrantIdentityRequest)(nil),            // 5: shared.member.v1.GrantIdentityRequest
-	(*DisableIdentityRequest)(nil),          // 6: shared.member.v1.DisableIdentityRequest
-	(*FindUniqueMemberByKeyRequest)(nil),    // 7: shared.member.v1.FindUniqueMemberByKeyRequest
-	(*ReadUnmaskedMemberResponse)(nil),      // 8: shared.member.v1.ReadUnmaskedMemberResponse
-	(*VerifySessionResponse)(nil),           // 9: shared.member.v1.VerifySessionResponse
-	(*BatchGetIdentityDisplayResponse)(nil), // 10: shared.member.v1.BatchGetIdentityDisplayResponse
-	(*ListActiveMemberIDsResponse)(nil),     // 11: shared.member.v1.ListActiveMemberIDsResponse
-	(*ValidateActiveMembersResponse)(nil),   // 12: shared.member.v1.ValidateActiveMembersResponse
-	(*GrantIdentityResponse)(nil),           // 13: shared.member.v1.GrantIdentityResponse
-	(*DisableIdentityResponse)(nil),         // 14: shared.member.v1.DisableIdentityResponse
-	(*FindUniqueMemberByKeyResponse)(nil),   // 15: shared.member.v1.FindUniqueMemberByKeyResponse
+	(*ResolveMemberClosuresRequest)(nil),    // 0: shared.member.v1.ResolveMemberClosuresRequest
+	(*ReadUnmaskedMemberRequest)(nil),       // 1: shared.member.v1.ReadUnmaskedMemberRequest
+	(*VerifySessionRequest)(nil),            // 2: shared.member.v1.VerifySessionRequest
+	(*BatchGetIdentityDisplayRequest)(nil),  // 3: shared.member.v1.BatchGetIdentityDisplayRequest
+	(*ListActiveMemberIDsRequest)(nil),      // 4: shared.member.v1.ListActiveMemberIDsRequest
+	(*ValidateActiveMembersRequest)(nil),    // 5: shared.member.v1.ValidateActiveMembersRequest
+	(*GrantIdentityRequest)(nil),            // 6: shared.member.v1.GrantIdentityRequest
+	(*DisableIdentityRequest)(nil),          // 7: shared.member.v1.DisableIdentityRequest
+	(*FindUniqueMemberByKeyRequest)(nil),    // 8: shared.member.v1.FindUniqueMemberByKeyRequest
+	(*ResolveMemberClosuresResponse)(nil),   // 9: shared.member.v1.ResolveMemberClosuresResponse
+	(*ReadUnmaskedMemberResponse)(nil),      // 10: shared.member.v1.ReadUnmaskedMemberResponse
+	(*VerifySessionResponse)(nil),           // 11: shared.member.v1.VerifySessionResponse
+	(*BatchGetIdentityDisplayResponse)(nil), // 12: shared.member.v1.BatchGetIdentityDisplayResponse
+	(*ListActiveMemberIDsResponse)(nil),     // 13: shared.member.v1.ListActiveMemberIDsResponse
+	(*ValidateActiveMembersResponse)(nil),   // 14: shared.member.v1.ValidateActiveMembersResponse
+	(*GrantIdentityResponse)(nil),           // 15: shared.member.v1.GrantIdentityResponse
+	(*DisableIdentityResponse)(nil),         // 16: shared.member.v1.DisableIdentityResponse
+	(*FindUniqueMemberByKeyResponse)(nil),   // 17: shared.member.v1.FindUniqueMemberByKeyResponse
 }
 var file_shared_member_v1_service_internal_proto_depIdxs = []int32{
-	0,  // 0: shared.member.v1.MemberInternalService.ReadUnmaskedMember:input_type -> shared.member.v1.ReadUnmaskedMemberRequest
-	1,  // 1: shared.member.v1.MemberInternalService.VerifySession:input_type -> shared.member.v1.VerifySessionRequest
-	2,  // 2: shared.member.v1.MemberInternalService.BatchGetIdentityDisplay:input_type -> shared.member.v1.BatchGetIdentityDisplayRequest
-	3,  // 3: shared.member.v1.MemberInternalService.ListActiveMemberIDs:input_type -> shared.member.v1.ListActiveMemberIDsRequest
-	4,  // 4: shared.member.v1.MemberInternalService.ValidateActiveMembers:input_type -> shared.member.v1.ValidateActiveMembersRequest
-	5,  // 5: shared.member.v1.MemberInternalService.GrantIdentity:input_type -> shared.member.v1.GrantIdentityRequest
-	6,  // 6: shared.member.v1.MemberInternalService.DisableIdentity:input_type -> shared.member.v1.DisableIdentityRequest
-	7,  // 7: shared.member.v1.MemberInternalService.FindUniqueMemberByKey:input_type -> shared.member.v1.FindUniqueMemberByKeyRequest
-	8,  // 8: shared.member.v1.MemberInternalService.ReadUnmaskedMember:output_type -> shared.member.v1.ReadUnmaskedMemberResponse
-	9,  // 9: shared.member.v1.MemberInternalService.VerifySession:output_type -> shared.member.v1.VerifySessionResponse
-	10, // 10: shared.member.v1.MemberInternalService.BatchGetIdentityDisplay:output_type -> shared.member.v1.BatchGetIdentityDisplayResponse
-	11, // 11: shared.member.v1.MemberInternalService.ListActiveMemberIDs:output_type -> shared.member.v1.ListActiveMemberIDsResponse
-	12, // 12: shared.member.v1.MemberInternalService.ValidateActiveMembers:output_type -> shared.member.v1.ValidateActiveMembersResponse
-	13, // 13: shared.member.v1.MemberInternalService.GrantIdentity:output_type -> shared.member.v1.GrantIdentityResponse
-	14, // 14: shared.member.v1.MemberInternalService.DisableIdentity:output_type -> shared.member.v1.DisableIdentityResponse
-	15, // 15: shared.member.v1.MemberInternalService.FindUniqueMemberByKey:output_type -> shared.member.v1.FindUniqueMemberByKeyResponse
-	8,  // [8:16] is the sub-list for method output_type
-	0,  // [0:8] is the sub-list for method input_type
+	0,  // 0: shared.member.v1.MemberInternalService.ResolveMemberClosures:input_type -> shared.member.v1.ResolveMemberClosuresRequest
+	1,  // 1: shared.member.v1.MemberInternalService.ReadUnmaskedMember:input_type -> shared.member.v1.ReadUnmaskedMemberRequest
+	2,  // 2: shared.member.v1.MemberInternalService.VerifySession:input_type -> shared.member.v1.VerifySessionRequest
+	3,  // 3: shared.member.v1.MemberInternalService.BatchGetIdentityDisplay:input_type -> shared.member.v1.BatchGetIdentityDisplayRequest
+	4,  // 4: shared.member.v1.MemberInternalService.ListActiveMemberIDs:input_type -> shared.member.v1.ListActiveMemberIDsRequest
+	5,  // 5: shared.member.v1.MemberInternalService.ValidateActiveMembers:input_type -> shared.member.v1.ValidateActiveMembersRequest
+	6,  // 6: shared.member.v1.MemberInternalService.GrantIdentity:input_type -> shared.member.v1.GrantIdentityRequest
+	7,  // 7: shared.member.v1.MemberInternalService.DisableIdentity:input_type -> shared.member.v1.DisableIdentityRequest
+	8,  // 8: shared.member.v1.MemberInternalService.FindUniqueMemberByKey:input_type -> shared.member.v1.FindUniqueMemberByKeyRequest
+	9,  // 9: shared.member.v1.MemberInternalService.ResolveMemberClosures:output_type -> shared.member.v1.ResolveMemberClosuresResponse
+	10, // 10: shared.member.v1.MemberInternalService.ReadUnmaskedMember:output_type -> shared.member.v1.ReadUnmaskedMemberResponse
+	11, // 11: shared.member.v1.MemberInternalService.VerifySession:output_type -> shared.member.v1.VerifySessionResponse
+	12, // 12: shared.member.v1.MemberInternalService.BatchGetIdentityDisplay:output_type -> shared.member.v1.BatchGetIdentityDisplayResponse
+	13, // 13: shared.member.v1.MemberInternalService.ListActiveMemberIDs:output_type -> shared.member.v1.ListActiveMemberIDsResponse
+	14, // 14: shared.member.v1.MemberInternalService.ValidateActiveMembers:output_type -> shared.member.v1.ValidateActiveMembersResponse
+	15, // 15: shared.member.v1.MemberInternalService.GrantIdentity:output_type -> shared.member.v1.GrantIdentityResponse
+	16, // 16: shared.member.v1.MemberInternalService.DisableIdentity:output_type -> shared.member.v1.DisableIdentityResponse
+	17, // 17: shared.member.v1.MemberInternalService.FindUniqueMemberByKey:output_type -> shared.member.v1.FindUniqueMemberByKeyResponse
+	9,  // [9:18] is the sub-list for method output_type
+	0,  // [0:9] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

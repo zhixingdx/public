@@ -237,38 +237,11 @@ message PromotionTenantServiceListCampaignCouponsRequest {
   string coupon_id = 2;
   int32 page_size = 3;
   string cursor = 4;
-  // 仅可在查一张原券并有找回权限时提供，用于核对当前恢复的同号账号。
-  string original_member_id = 5;
+  reserved 5;
 }
 message PromotionTenantServiceListCampaignCouponsResponse {
   repeated CampaignCoupon data = 1;
   string next_cursor = 2;
-}
-message PromotionTenantServiceRecoverCouponRequest {
-  string command_id = 1;
-  string campaign_id = 2;
-  string coupon_id = 3;
-  // 仅可核实同一成员账号，禁止指定新受让账号。
-  string original_member_id = 4;
-  string evidence_ref = 5;
-  int64 expected_generation = 6;
-  bool verified_same_owner = 7;
-  string recovery_ref = 8;
-}
-message PromotionTenantServiceRecoverCouponResponse {
-  string coupon_id = 1;
-  string campaign_id = 2;
-  string version_id = 3;
-  google.protobuf.Timestamp claimed_at = 4 [(buf.validate.field).cel = {
-    id: "promotion.claimed_at.seconds"
-    message: "invalid whole second timestamp"
-    expression: "this > timestamp(0) && this == timestamp(int(this))"
-  }];
-  google.protobuf.Timestamp ends_at = 5 [(buf.validate.field).cel = {
-    id: "promotion.ends_at.seconds"
-    message: "invalid whole second timestamp"
-    expression: "this > timestamp(0) && this == timestamp(int(this))"
-  }];
 }
 message PromotionTenantServicePreparePromotionHandoverRequest {
   string shop_id = 1;

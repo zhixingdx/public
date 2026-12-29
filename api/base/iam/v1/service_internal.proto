@@ -73,6 +73,15 @@ service IamInternalService {
     };
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // 仅限购物车按当前租户查询员工永久注销证明。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ResolveStaffClosures(ResolveStaffClosuresRequest) returns (ResolveStaffClosuresResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 批量核验同渠道内已明确指定的有效员工，只返回整批结果。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc ValidateActiveStaff(ValidateActiveStaffRequest) returns (ValidateActiveStaffResponse) {

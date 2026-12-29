@@ -2893,15 +2893,13 @@ func (x *MyCoupons) GetNextCursor() string {
 
 // 员工查证仅取该活动原券和保障情况，不返回成员资料或凭据。
 type ListCampaignCouponsRequest struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	CampaignId string                 `protobuf:"bytes,1,opt,name=campaign_id,json=campaignId,proto3" json:"campaign_id,omitempty"`
-	CouponId   string                 `protobuf:"bytes,2,opt,name=coupon_id,json=couponId,proto3" json:"coupon_id,omitempty"`
-	PageSize   int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Cursor     string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	// 仅可在查一张原券并有找回权限时提供，用于核对当前恢复的同号账号。
-	OriginalMemberId string `protobuf:"bytes,5,opt,name=original_member_id,json=originalMemberId,proto3" json:"original_member_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CampaignId    string                 `protobuf:"bytes,1,opt,name=campaign_id,json=campaignId,proto3" json:"campaign_id,omitempty"`
+	CouponId      string                 `protobuf:"bytes,2,opt,name=coupon_id,json=couponId,proto3" json:"coupon_id,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Cursor        string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListCampaignCouponsRequest) Reset() {
@@ -2962,26 +2960,17 @@ func (x *ListCampaignCouponsRequest) GetCursor() string {
 	return ""
 }
 
-func (x *ListCampaignCouponsRequest) GetOriginalMemberId() string {
-	if x != nil {
-		return x.OriginalMemberId
-	}
-	return ""
-}
-
 type CampaignCoupon struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	CouponId   string                 `protobuf:"bytes,1,opt,name=coupon_id,json=couponId,proto3" json:"coupon_id,omitempty"`
-	VersionId  string                 `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	ShopId     string                 `protobuf:"bytes,3,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
-	ClaimedAt  *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=claimed_at,json=claimedAt,proto3" json:"claimed_at,omitempty"`
-	EndsAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=ends_at,json=endsAt,proto3" json:"ends_at,omitempty"`
-	State      string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
-	Guarantee  int64                  `protobuf:"varint,7,opt,name=guarantee,proto3" json:"guarantee,omitempty"`
-	Retained   int64                  `protobuf:"varint,8,opt,name=retained,proto3" json:"retained,omitempty"`
-	Generation int64                  `protobuf:"varint,9,opt,name=generation,proto3" json:"generation,omitempty"`
-	// 绑定核验员工、原券及当次恢复的账号，不披露历史注销次数。
-	RecoveryRef   string `protobuf:"bytes,10,opt,name=recovery_ref,json=recoveryRef,proto3" json:"recovery_ref,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CouponId      string                 `protobuf:"bytes,1,opt,name=coupon_id,json=couponId,proto3" json:"coupon_id,omitempty"`
+	VersionId     string                 `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	ShopId        string                 `protobuf:"bytes,3,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	ClaimedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=claimed_at,json=claimedAt,proto3" json:"claimed_at,omitempty"`
+	EndsAt        *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=ends_at,json=endsAt,proto3" json:"ends_at,omitempty"`
+	State         string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	Guarantee     int64                  `protobuf:"varint,7,opt,name=guarantee,proto3" json:"guarantee,omitempty"`
+	Retained      int64                  `protobuf:"varint,8,opt,name=retained,proto3" json:"retained,omitempty"`
+	Generation    int64                  `protobuf:"varint,9,opt,name=generation,proto3" json:"generation,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3079,13 +3068,6 @@ func (x *CampaignCoupon) GetGeneration() int64 {
 	return 0
 }
 
-func (x *CampaignCoupon) GetRecoveryRef() string {
-	if x != nil {
-		return x.RecoveryRef
-	}
-	return ""
-}
-
 type CampaignCoupons struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*CampaignCoupon      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -3138,107 +3120,6 @@ func (x *CampaignCoupons) GetNextCursor() string {
 	return ""
 }
 
-type RecoverCouponRequest struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	CommandId  string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	CampaignId string                 `protobuf:"bytes,2,opt,name=campaign_id,json=campaignId,proto3" json:"campaign_id,omitempty"`
-	CouponId   string                 `protobuf:"bytes,3,opt,name=coupon_id,json=couponId,proto3" json:"coupon_id,omitempty"`
-	// 仅可核实同一成员账号，禁止指定新受让账号。
-	OriginalMemberId   string `protobuf:"bytes,4,opt,name=original_member_id,json=originalMemberId,proto3" json:"original_member_id,omitempty"`
-	EvidenceRef        string `protobuf:"bytes,5,opt,name=evidence_ref,json=evidenceRef,proto3" json:"evidence_ref,omitempty"`
-	ExpectedGeneration int64  `protobuf:"varint,6,opt,name=expected_generation,json=expectedGeneration,proto3" json:"expected_generation,omitempty"`
-	VerifiedSameOwner  bool   `protobuf:"varint,7,opt,name=verified_same_owner,json=verifiedSameOwner,proto3" json:"verified_same_owner,omitempty"`
-	RecoveryRef        string `protobuf:"bytes,8,opt,name=recovery_ref,json=recoveryRef,proto3" json:"recovery_ref,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *RecoverCouponRequest) Reset() {
-	*x = RecoverCouponRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[37]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RecoverCouponRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RecoverCouponRequest) ProtoMessage() {}
-
-func (x *RecoverCouponRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[37]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RecoverCouponRequest.ProtoReflect.Descriptor instead.
-func (*RecoverCouponRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{37}
-}
-
-func (x *RecoverCouponRequest) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
-	}
-	return ""
-}
-
-func (x *RecoverCouponRequest) GetCampaignId() string {
-	if x != nil {
-		return x.CampaignId
-	}
-	return ""
-}
-
-func (x *RecoverCouponRequest) GetCouponId() string {
-	if x != nil {
-		return x.CouponId
-	}
-	return ""
-}
-
-func (x *RecoverCouponRequest) GetOriginalMemberId() string {
-	if x != nil {
-		return x.OriginalMemberId
-	}
-	return ""
-}
-
-func (x *RecoverCouponRequest) GetEvidenceRef() string {
-	if x != nil {
-		return x.EvidenceRef
-	}
-	return ""
-}
-
-func (x *RecoverCouponRequest) GetExpectedGeneration() int64 {
-	if x != nil {
-		return x.ExpectedGeneration
-	}
-	return 0
-}
-
-func (x *RecoverCouponRequest) GetVerifiedSameOwner() bool {
-	if x != nil {
-		return x.VerifiedSameOwner
-	}
-	return false
-}
-
-func (x *RecoverCouponRequest) GetRecoveryRef() string {
-	if x != nil {
-		return x.RecoveryRef
-	}
-	return ""
-}
-
 // 以下消息只在交易中心持有专属 mTLS 工作负载身份时使用。金额为人民币分，截止均不含该秒。
 type EvaluateRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
@@ -3274,7 +3155,7 @@ type EvaluateRequest struct {
 
 func (x *EvaluateRequest) Reset() {
 	*x = EvaluateRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[38]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3286,7 +3167,7 @@ func (x *EvaluateRequest) String() string {
 func (*EvaluateRequest) ProtoMessage() {}
 
 func (x *EvaluateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[38]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3299,7 +3180,7 @@ func (x *EvaluateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluateRequest.ProtoReflect.Descriptor instead.
 func (*EvaluateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{38}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *EvaluateRequest) GetProject() string {
@@ -3480,7 +3361,7 @@ type PricingLine struct {
 
 func (x *PricingLine) Reset() {
 	*x = PricingLine{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[39]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3492,7 +3373,7 @@ func (x *PricingLine) String() string {
 func (*PricingLine) ProtoMessage() {}
 
 func (x *PricingLine) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[39]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3505,7 +3386,7 @@ func (x *PricingLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PricingLine.ProtoReflect.Descriptor instead.
 func (*PricingLine) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{39}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *PricingLine) GetLineNo() int32 {
@@ -3575,7 +3456,7 @@ type EvaluatedLine struct {
 
 func (x *EvaluatedLine) Reset() {
 	*x = EvaluatedLine{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[40]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3587,7 +3468,7 @@ func (x *EvaluatedLine) String() string {
 func (*EvaluatedLine) ProtoMessage() {}
 
 func (x *EvaluatedLine) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[40]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3600,7 +3481,7 @@ func (x *EvaluatedLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluatedLine.ProtoReflect.Descriptor instead.
 func (*EvaluatedLine) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{40}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *EvaluatedLine) GetLineNo() int32 {
@@ -3650,7 +3531,7 @@ type EvaluatedAllowance struct {
 
 func (x *EvaluatedAllowance) Reset() {
 	*x = EvaluatedAllowance{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[41]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3662,7 +3543,7 @@ func (x *EvaluatedAllowance) String() string {
 func (*EvaluatedAllowance) ProtoMessage() {}
 
 func (x *EvaluatedAllowance) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[41]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3675,7 +3556,7 @@ func (x *EvaluatedAllowance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluatedAllowance.ProtoReflect.Descriptor instead.
 func (*EvaluatedAllowance) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{41}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *EvaluatedAllowance) GetTrigger() string {
@@ -3814,7 +3695,7 @@ type CouponOption struct {
 
 func (x *CouponOption) Reset() {
 	*x = CouponOption{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[42]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3826,7 +3707,7 @@ func (x *CouponOption) String() string {
 func (*CouponOption) ProtoMessage() {}
 
 func (x *CouponOption) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[42]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3839,7 +3720,7 @@ func (x *CouponOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CouponOption.ProtoReflect.Descriptor instead.
 func (*CouponOption) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{42}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CouponOption) GetCouponId() string {
@@ -3913,7 +3794,7 @@ type PromotionDecision struct {
 
 func (x *PromotionDecision) Reset() {
 	*x = PromotionDecision{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[43]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3925,7 +3806,7 @@ func (x *PromotionDecision) String() string {
 func (*PromotionDecision) ProtoMessage() {}
 
 func (x *PromotionDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[43]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3938,7 +3819,7 @@ func (x *PromotionDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionDecision.ProtoReflect.Descriptor instead.
 func (*PromotionDecision) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{43}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *PromotionDecision) GetAlgorithm() string {
@@ -4005,7 +3886,7 @@ type Evaluation struct {
 
 func (x *Evaluation) Reset() {
 	*x = Evaluation{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[44]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4017,7 +3898,7 @@ func (x *Evaluation) String() string {
 func (*Evaluation) ProtoMessage() {}
 
 func (x *Evaluation) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[44]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4030,7 +3911,7 @@ func (x *Evaluation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Evaluation.ProtoReflect.Descriptor instead.
 func (*Evaluation) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{44}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *Evaluation) GetDecision() *PromotionDecision {
@@ -4091,7 +3972,7 @@ type PromotionOrigin struct {
 
 func (x *PromotionOrigin) Reset() {
 	*x = PromotionOrigin{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[45]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4103,7 +3984,7 @@ func (x *PromotionOrigin) String() string {
 func (*PromotionOrigin) ProtoMessage() {}
 
 func (x *PromotionOrigin) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[45]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4116,7 +3997,7 @@ func (x *PromotionOrigin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionOrigin.ProtoReflect.Descriptor instead.
 func (*PromotionOrigin) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{45}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *PromotionOrigin) GetProject() string {
@@ -4182,7 +4063,7 @@ type ReserveRequest struct {
 
 func (x *ReserveRequest) Reset() {
 	*x = ReserveRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[46]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4194,7 +4075,7 @@ func (x *ReserveRequest) String() string {
 func (*ReserveRequest) ProtoMessage() {}
 
 func (x *ReserveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[46]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4207,7 +4088,7 @@ func (x *ReserveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveRequest.ProtoReflect.Descriptor instead.
 func (*ReserveRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{46}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ReserveRequest) GetOrigin() *PromotionOrigin {
@@ -4260,7 +4141,7 @@ type PromotionAcceptance struct {
 
 func (x *PromotionAcceptance) Reset() {
 	*x = PromotionAcceptance{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[47]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4272,7 +4153,7 @@ func (x *PromotionAcceptance) String() string {
 func (*PromotionAcceptance) ProtoMessage() {}
 
 func (x *PromotionAcceptance) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[47]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4285,7 +4166,7 @@ func (x *PromotionAcceptance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionAcceptance.ProtoReflect.Descriptor instead.
 func (*PromotionAcceptance) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{47}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *PromotionAcceptance) GetKind() string {
@@ -4343,7 +4224,7 @@ type CommitRequest struct {
 
 func (x *CommitRequest) Reset() {
 	*x = CommitRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[48]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4355,7 +4236,7 @@ func (x *CommitRequest) String() string {
 func (*CommitRequest) ProtoMessage() {}
 
 func (x *CommitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[48]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4368,7 +4249,7 @@ func (x *CommitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitRequest.ProtoReflect.Descriptor instead.
 func (*CommitRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{48}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *CommitRequest) GetOrigin() *PromotionOrigin {
@@ -4423,7 +4304,7 @@ type PromotionReversal struct {
 
 func (x *PromotionReversal) Reset() {
 	*x = PromotionReversal{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[49]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4435,7 +4316,7 @@ func (x *PromotionReversal) String() string {
 func (*PromotionReversal) ProtoMessage() {}
 
 func (x *PromotionReversal) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[49]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4448,7 +4329,7 @@ func (x *PromotionReversal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionReversal.ProtoReflect.Descriptor instead.
 func (*PromotionReversal) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{49}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PromotionReversal) GetReversalId() string {
@@ -4517,7 +4398,7 @@ type ReleaseRequest struct {
 
 func (x *ReleaseRequest) Reset() {
 	*x = ReleaseRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[50]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4529,7 +4410,7 @@ func (x *ReleaseRequest) String() string {
 func (*ReleaseRequest) ProtoMessage() {}
 
 func (x *ReleaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[50]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4542,7 +4423,7 @@ func (x *ReleaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{50}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ReleaseRequest) GetOrigin() *PromotionOrigin {
@@ -4616,7 +4497,7 @@ type RestoreRequest struct {
 
 func (x *RestoreRequest) Reset() {
 	*x = RestoreRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[51]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4628,7 +4509,7 @@ func (x *RestoreRequest) String() string {
 func (*RestoreRequest) ProtoMessage() {}
 
 func (x *RestoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[51]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4641,7 +4522,7 @@ func (x *RestoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreRequest.ProtoReflect.Descriptor instead.
 func (*RestoreRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{51}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *RestoreRequest) GetOrigin() *PromotionOrigin {
@@ -4716,7 +4597,7 @@ type PromotionReservation struct {
 
 func (x *PromotionReservation) Reset() {
 	*x = PromotionReservation{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[52]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4728,7 +4609,7 @@ func (x *PromotionReservation) String() string {
 func (*PromotionReservation) ProtoMessage() {}
 
 func (x *PromotionReservation) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[52]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4741,7 +4622,7 @@ func (x *PromotionReservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionReservation.ProtoReflect.Descriptor instead.
 func (*PromotionReservation) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{52}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *PromotionReservation) GetOrigin() *PromotionOrigin {
@@ -4860,7 +4741,7 @@ type ReservedAllowance struct {
 
 func (x *ReservedAllowance) Reset() {
 	*x = ReservedAllowance{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[53]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4872,7 +4753,7 @@ func (x *ReservedAllowance) String() string {
 func (*ReservedAllowance) ProtoMessage() {}
 
 func (x *ReservedAllowance) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[53]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4885,7 +4766,7 @@ func (x *ReservedAllowance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReservedAllowance.ProtoReflect.Descriptor instead.
 func (*ReservedAllowance) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{53}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ReservedAllowance) GetCampaignId() string {
@@ -4972,7 +4853,7 @@ type PromotionAction struct {
 
 func (x *PromotionAction) Reset() {
 	*x = PromotionAction{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[54]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4984,7 +4865,7 @@ func (x *PromotionAction) String() string {
 func (*PromotionAction) ProtoMessage() {}
 
 func (x *PromotionAction) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[54]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4997,7 +4878,7 @@ func (x *PromotionAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionAction.ProtoReflect.Descriptor instead.
 func (*PromotionAction) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{54}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PromotionAction) GetOperation() string {
@@ -5060,7 +4941,7 @@ type PreparePromotionHandoverRequest struct {
 
 func (x *PreparePromotionHandoverRequest) Reset() {
 	*x = PreparePromotionHandoverRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[55]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5072,7 +4953,7 @@ func (x *PreparePromotionHandoverRequest) String() string {
 func (*PreparePromotionHandoverRequest) ProtoMessage() {}
 
 func (x *PreparePromotionHandoverRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[55]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5085,7 +4966,7 @@ func (x *PreparePromotionHandoverRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreparePromotionHandoverRequest.ProtoReflect.Descriptor instead.
 func (*PreparePromotionHandoverRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{55}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *PreparePromotionHandoverRequest) GetShopId() string {
@@ -5168,7 +5049,7 @@ type InspectHandoverRequest struct {
 
 func (x *InspectHandoverRequest) Reset() {
 	*x = InspectHandoverRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[56]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5180,7 +5061,7 @@ func (x *InspectHandoverRequest) String() string {
 func (*InspectHandoverRequest) ProtoMessage() {}
 
 func (x *InspectHandoverRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[56]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5193,7 +5074,7 @@ func (x *InspectHandoverRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectHandoverRequest.ProtoReflect.Descriptor instead.
 func (*InspectHandoverRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{56}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *InspectHandoverRequest) GetShopId() string {
@@ -5225,7 +5106,7 @@ type CommitmentGroup struct {
 
 func (x *CommitmentGroup) Reset() {
 	*x = CommitmentGroup{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[57]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5237,7 +5118,7 @@ func (x *CommitmentGroup) String() string {
 func (*CommitmentGroup) ProtoMessage() {}
 
 func (x *CommitmentGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[57]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5250,7 +5131,7 @@ func (x *CommitmentGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitmentGroup.ProtoReflect.Descriptor instead.
 func (*CommitmentGroup) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{57}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *CommitmentGroup) GetCampaignId() string {
@@ -5326,7 +5207,7 @@ type PromotionHandover struct {
 
 func (x *PromotionHandover) Reset() {
 	*x = PromotionHandover{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[58]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5338,7 +5219,7 @@ func (x *PromotionHandover) String() string {
 func (*PromotionHandover) ProtoMessage() {}
 
 func (x *PromotionHandover) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[58]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5351,7 +5232,7 @@ func (x *PromotionHandover) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionHandover.ProtoReflect.Descriptor instead.
 func (*PromotionHandover) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{58}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *PromotionHandover) GetShopId() string {
@@ -5488,7 +5369,7 @@ type DecideHandoverRequest struct {
 
 func (x *DecideHandoverRequest) Reset() {
 	*x = DecideHandoverRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[59]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5500,7 +5381,7 @@ func (x *DecideHandoverRequest) String() string {
 func (*DecideHandoverRequest) ProtoMessage() {}
 
 func (x *DecideHandoverRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[59]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5513,7 +5394,7 @@ func (x *DecideHandoverRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecideHandoverRequest.ProtoReflect.Descriptor instead.
 func (*DecideHandoverRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{59}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *DecideHandoverRequest) GetShopId() string {
@@ -5618,7 +5499,7 @@ type ListCampaignMovementsRequest struct {
 
 func (x *ListCampaignMovementsRequest) Reset() {
 	*x = ListCampaignMovementsRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[60]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5630,7 +5511,7 @@ func (x *ListCampaignMovementsRequest) String() string {
 func (*ListCampaignMovementsRequest) ProtoMessage() {}
 
 func (x *ListCampaignMovementsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[60]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5643,7 +5524,7 @@ func (x *ListCampaignMovementsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCampaignMovementsRequest.ProtoReflect.Descriptor instead.
 func (*ListCampaignMovementsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{60}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ListCampaignMovementsRequest) GetCampaignId() string {
@@ -5689,7 +5570,7 @@ type CampaignMovement struct {
 
 func (x *CampaignMovement) Reset() {
 	*x = CampaignMovement{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[61]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5701,7 +5582,7 @@ func (x *CampaignMovement) String() string {
 func (*CampaignMovement) ProtoMessage() {}
 
 func (x *CampaignMovement) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[61]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5714,7 +5595,7 @@ func (x *CampaignMovement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CampaignMovement.ProtoReflect.Descriptor instead.
 func (*CampaignMovement) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{61}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CampaignMovement) GetAction() string {
@@ -5825,7 +5706,7 @@ type CampaignMovements struct {
 
 func (x *CampaignMovements) Reset() {
 	*x = CampaignMovements{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[62]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5837,7 +5718,7 @@ func (x *CampaignMovements) String() string {
 func (*CampaignMovements) ProtoMessage() {}
 
 func (x *CampaignMovements) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[62]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5850,7 +5731,7 @@ func (x *CampaignMovements) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CampaignMovements.ProtoReflect.Descriptor instead.
 func (*CampaignMovements) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{62}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CampaignMovements) GetData() []*CampaignMovement {
@@ -5883,7 +5764,7 @@ type EvaluateResponse struct {
 
 func (x *EvaluateResponse) Reset() {
 	*x = EvaluateResponse{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[63]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5895,7 +5776,7 @@ func (x *EvaluateResponse) String() string {
 func (*EvaluateResponse) ProtoMessage() {}
 
 func (x *EvaluateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[63]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5908,7 +5789,7 @@ func (x *EvaluateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluateResponse.ProtoReflect.Descriptor instead.
 func (*EvaluateResponse) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{63}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *EvaluateResponse) GetDecision() *PromotionDecision {
@@ -5977,7 +5858,7 @@ type ReserveResponse struct {
 
 func (x *ReserveResponse) Reset() {
 	*x = ReserveResponse{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[64]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5989,7 +5870,7 @@ func (x *ReserveResponse) String() string {
 func (*ReserveResponse) ProtoMessage() {}
 
 func (x *ReserveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[64]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6002,7 +5883,7 @@ func (x *ReserveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveResponse.ProtoReflect.Descriptor instead.
 func (*ReserveResponse) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{64}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ReserveResponse) GetOrigin() *PromotionOrigin {
@@ -6127,7 +6008,7 @@ type GetReservationResponse struct {
 
 func (x *GetReservationResponse) Reset() {
 	*x = GetReservationResponse{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[65]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6139,7 +6020,7 @@ func (x *GetReservationResponse) String() string {
 func (*GetReservationResponse) ProtoMessage() {}
 
 func (x *GetReservationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[65]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6152,7 +6033,7 @@ func (x *GetReservationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReservationResponse.ProtoReflect.Descriptor instead.
 func (*GetReservationResponse) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{65}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetReservationResponse) GetOrigin() *PromotionOrigin {
@@ -6269,7 +6150,7 @@ type GetReservationRequest struct {
 
 func (x *GetReservationRequest) Reset() {
 	*x = GetReservationRequest{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[66]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6281,7 +6162,7 @@ func (x *GetReservationRequest) String() string {
 func (*GetReservationRequest) ProtoMessage() {}
 
 func (x *GetReservationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[66]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6294,7 +6175,7 @@ func (x *GetReservationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReservationRequest.ProtoReflect.Descriptor instead.
 func (*GetReservationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{66}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetReservationRequest) GetProject() string {
@@ -6370,7 +6251,7 @@ type CommitResponse struct {
 
 func (x *CommitResponse) Reset() {
 	*x = CommitResponse{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[67]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6382,7 +6263,7 @@ func (x *CommitResponse) String() string {
 func (*CommitResponse) ProtoMessage() {}
 
 func (x *CommitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[67]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6395,7 +6276,7 @@ func (x *CommitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitResponse.ProtoReflect.Descriptor instead.
 func (*CommitResponse) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{67}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CommitResponse) GetOrigin() *PromotionOrigin {
@@ -6520,7 +6401,7 @@ type ReleaseResponse struct {
 
 func (x *ReleaseResponse) Reset() {
 	*x = ReleaseResponse{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[68]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6532,7 +6413,7 @@ func (x *ReleaseResponse) String() string {
 func (*ReleaseResponse) ProtoMessage() {}
 
 func (x *ReleaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[68]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6545,7 +6426,7 @@ func (x *ReleaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseResponse) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{68}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ReleaseResponse) GetOrigin() *PromotionOrigin {
@@ -6670,7 +6551,7 @@ type RestoreResponse struct {
 
 func (x *RestoreResponse) Reset() {
 	*x = RestoreResponse{}
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[69]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6682,7 +6563,7 @@ func (x *RestoreResponse) String() string {
 func (*RestoreResponse) ProtoMessage() {}
 
 func (x *RestoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[69]
+	mi := &file_shared_promotion_v1_message_promotion_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6695,7 +6576,7 @@ func (x *RestoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreResponse.ProtoReflect.Descriptor instead.
 func (*RestoreResponse) Descriptor() ([]byte, []int) {
-	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{69}
+	return file_shared_promotion_v1_message_promotion_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *RestoreResponse) GetOrigin() *PromotionOrigin {
@@ -7118,14 +6999,13 @@ const file_shared_promotion_v1_message_promotion_proto_rawDesc = "" +
 	"\tMyCoupons\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.shared.promotion.v1.MyCouponR\x04data\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xbd\x01\n" +
+	"nextCursor\"\x95\x01\n" +
 	"\x1aListCampaignCouponsRequest\x12\x1f\n" +
 	"\vcampaign_id\x18\x01 \x01(\tR\n" +
 	"campaignId\x12\x1b\n" +
 	"\tcoupon_id\x18\x02 \x01(\tR\bcouponId\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x16\n" +
-	"\x06cursor\x18\x04 \x01(\tR\x06cursor\x12,\n" +
-	"\x12original_member_id\x18\x05 \x01(\tR\x10originalMemberId\"\xdd\x04\n" +
+	"\x06cursor\x18\x04 \x01(\tR\x06cursorJ\x04\b\x05\x10\x06\"\xc0\x04\n" +
 	"\x0eCampaignCoupon\x12\x1b\n" +
 	"\tcoupon_id\x18\x01 \x01(\tR\bcouponId\x12\x1d\n" +
 	"\n" +
@@ -7141,24 +7021,12 @@ const file_shared_promotion_v1_message_promotion_proto_rawDesc = "" +
 	"\bretained\x18\b \x01(\x03R\bretained\x12\x1e\n" +
 	"\n" +
 	"generation\x18\t \x01(\x03R\n" +
-	"generation\x12!\n" +
-	"\frecovery_ref\x18\n" +
-	" \x01(\tR\vrecoveryRef\"k\n" +
+	"generationJ\x04\b\n" +
+	"\x10\v\"k\n" +
 	"\x0fCampaignCoupons\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.shared.promotion.v1.CampaignCouponR\x04data\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xc8\x02\n" +
-	"\x14RecoverCouponRequest\x12\x1d\n" +
-	"\n" +
-	"command_id\x18\x01 \x01(\tR\tcommandId\x12\x1f\n" +
-	"\vcampaign_id\x18\x02 \x01(\tR\n" +
-	"campaignId\x12\x1b\n" +
-	"\tcoupon_id\x18\x03 \x01(\tR\bcouponId\x12,\n" +
-	"\x12original_member_id\x18\x04 \x01(\tR\x10originalMemberId\x12!\n" +
-	"\fevidence_ref\x18\x05 \x01(\tR\vevidenceRef\x12/\n" +
-	"\x13expected_generation\x18\x06 \x01(\x03R\x12expectedGeneration\x12.\n" +
-	"\x13verified_same_owner\x18\a \x01(\bR\x11verifiedSameOwner\x12!\n" +
-	"\frecovery_ref\x18\b \x01(\tR\vrecoveryRef\"\xec\a\n" +
+	"nextCursor\"\xec\a\n" +
 	"\x0fEvaluateRequest\x12\x18\n" +
 	"\aproject\x18\x01 \x01(\tR\aproject\x12\x14\n" +
 	"\x05realm\x18\x02 \x01(\tR\x05realm\x12(\n" +
@@ -7627,7 +7495,7 @@ func file_shared_promotion_v1_message_promotion_proto_rawDescGZIP() []byte {
 	return file_shared_promotion_v1_message_promotion_proto_rawDescData
 }
 
-var file_shared_promotion_v1_message_promotion_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
+var file_shared_promotion_v1_message_promotion_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
 var file_shared_promotion_v1_message_promotion_proto_goTypes = []any{
 	(*ListPromotionShopsRequest)(nil),       // 0: shared.promotion.v1.ListPromotionShopsRequest
 	(*PromotionShop)(nil),                   // 1: shared.promotion.v1.PromotionShop
@@ -7666,143 +7534,142 @@ var file_shared_promotion_v1_message_promotion_proto_goTypes = []any{
 	(*ListCampaignCouponsRequest)(nil),      // 34: shared.promotion.v1.ListCampaignCouponsRequest
 	(*CampaignCoupon)(nil),                  // 35: shared.promotion.v1.CampaignCoupon
 	(*CampaignCoupons)(nil),                 // 36: shared.promotion.v1.CampaignCoupons
-	(*RecoverCouponRequest)(nil),            // 37: shared.promotion.v1.RecoverCouponRequest
-	(*EvaluateRequest)(nil),                 // 38: shared.promotion.v1.EvaluateRequest
-	(*PricingLine)(nil),                     // 39: shared.promotion.v1.PricingLine
-	(*EvaluatedLine)(nil),                   // 40: shared.promotion.v1.EvaluatedLine
-	(*EvaluatedAllowance)(nil),              // 41: shared.promotion.v1.EvaluatedAllowance
-	(*CouponOption)(nil),                    // 42: shared.promotion.v1.CouponOption
-	(*PromotionDecision)(nil),               // 43: shared.promotion.v1.PromotionDecision
-	(*Evaluation)(nil),                      // 44: shared.promotion.v1.Evaluation
-	(*PromotionOrigin)(nil),                 // 45: shared.promotion.v1.PromotionOrigin
-	(*ReserveRequest)(nil),                  // 46: shared.promotion.v1.ReserveRequest
-	(*PromotionAcceptance)(nil),             // 47: shared.promotion.v1.PromotionAcceptance
-	(*CommitRequest)(nil),                   // 48: shared.promotion.v1.CommitRequest
-	(*PromotionReversal)(nil),               // 49: shared.promotion.v1.PromotionReversal
-	(*ReleaseRequest)(nil),                  // 50: shared.promotion.v1.ReleaseRequest
-	(*RestoreRequest)(nil),                  // 51: shared.promotion.v1.RestoreRequest
-	(*PromotionReservation)(nil),            // 52: shared.promotion.v1.PromotionReservation
-	(*ReservedAllowance)(nil),               // 53: shared.promotion.v1.ReservedAllowance
-	(*PromotionAction)(nil),                 // 54: shared.promotion.v1.PromotionAction
-	(*PreparePromotionHandoverRequest)(nil), // 55: shared.promotion.v1.PreparePromotionHandoverRequest
-	(*InspectHandoverRequest)(nil),          // 56: shared.promotion.v1.InspectHandoverRequest
-	(*CommitmentGroup)(nil),                 // 57: shared.promotion.v1.CommitmentGroup
-	(*PromotionHandover)(nil),               // 58: shared.promotion.v1.PromotionHandover
-	(*DecideHandoverRequest)(nil),           // 59: shared.promotion.v1.DecideHandoverRequest
-	(*ListCampaignMovementsRequest)(nil),    // 60: shared.promotion.v1.ListCampaignMovementsRequest
-	(*CampaignMovement)(nil),                // 61: shared.promotion.v1.CampaignMovement
-	(*CampaignMovements)(nil),               // 62: shared.promotion.v1.CampaignMovements
-	(*EvaluateResponse)(nil),                // 63: shared.promotion.v1.EvaluateResponse
-	(*ReserveResponse)(nil),                 // 64: shared.promotion.v1.ReserveResponse
-	(*GetReservationResponse)(nil),          // 65: shared.promotion.v1.GetReservationResponse
-	(*GetReservationRequest)(nil),           // 66: shared.promotion.v1.GetReservationRequest
-	(*CommitResponse)(nil),                  // 67: shared.promotion.v1.CommitResponse
-	(*ReleaseResponse)(nil),                 // 68: shared.promotion.v1.ReleaseResponse
-	(*RestoreResponse)(nil),                 // 69: shared.promotion.v1.RestoreResponse
-	(*timestamppb.Timestamp)(nil),           // 70: google.protobuf.Timestamp
+	(*EvaluateRequest)(nil),                 // 37: shared.promotion.v1.EvaluateRequest
+	(*PricingLine)(nil),                     // 38: shared.promotion.v1.PricingLine
+	(*EvaluatedLine)(nil),                   // 39: shared.promotion.v1.EvaluatedLine
+	(*EvaluatedAllowance)(nil),              // 40: shared.promotion.v1.EvaluatedAllowance
+	(*CouponOption)(nil),                    // 41: shared.promotion.v1.CouponOption
+	(*PromotionDecision)(nil),               // 42: shared.promotion.v1.PromotionDecision
+	(*Evaluation)(nil),                      // 43: shared.promotion.v1.Evaluation
+	(*PromotionOrigin)(nil),                 // 44: shared.promotion.v1.PromotionOrigin
+	(*ReserveRequest)(nil),                  // 45: shared.promotion.v1.ReserveRequest
+	(*PromotionAcceptance)(nil),             // 46: shared.promotion.v1.PromotionAcceptance
+	(*CommitRequest)(nil),                   // 47: shared.promotion.v1.CommitRequest
+	(*PromotionReversal)(nil),               // 48: shared.promotion.v1.PromotionReversal
+	(*ReleaseRequest)(nil),                  // 49: shared.promotion.v1.ReleaseRequest
+	(*RestoreRequest)(nil),                  // 50: shared.promotion.v1.RestoreRequest
+	(*PromotionReservation)(nil),            // 51: shared.promotion.v1.PromotionReservation
+	(*ReservedAllowance)(nil),               // 52: shared.promotion.v1.ReservedAllowance
+	(*PromotionAction)(nil),                 // 53: shared.promotion.v1.PromotionAction
+	(*PreparePromotionHandoverRequest)(nil), // 54: shared.promotion.v1.PreparePromotionHandoverRequest
+	(*InspectHandoverRequest)(nil),          // 55: shared.promotion.v1.InspectHandoverRequest
+	(*CommitmentGroup)(nil),                 // 56: shared.promotion.v1.CommitmentGroup
+	(*PromotionHandover)(nil),               // 57: shared.promotion.v1.PromotionHandover
+	(*DecideHandoverRequest)(nil),           // 58: shared.promotion.v1.DecideHandoverRequest
+	(*ListCampaignMovementsRequest)(nil),    // 59: shared.promotion.v1.ListCampaignMovementsRequest
+	(*CampaignMovement)(nil),                // 60: shared.promotion.v1.CampaignMovement
+	(*CampaignMovements)(nil),               // 61: shared.promotion.v1.CampaignMovements
+	(*EvaluateResponse)(nil),                // 62: shared.promotion.v1.EvaluateResponse
+	(*ReserveResponse)(nil),                 // 63: shared.promotion.v1.ReserveResponse
+	(*GetReservationResponse)(nil),          // 64: shared.promotion.v1.GetReservationResponse
+	(*GetReservationRequest)(nil),           // 65: shared.promotion.v1.GetReservationRequest
+	(*CommitResponse)(nil),                  // 66: shared.promotion.v1.CommitResponse
+	(*ReleaseResponse)(nil),                 // 67: shared.promotion.v1.ReleaseResponse
+	(*RestoreResponse)(nil),                 // 68: shared.promotion.v1.RestoreResponse
+	(*timestamppb.Timestamp)(nil),           // 69: google.protobuf.Timestamp
 }
 var file_shared_promotion_v1_message_promotion_proto_depIdxs = []int32{
-	70,  // 0: shared.promotion.v1.PromotionShop.valid_until:type_name -> google.protobuf.Timestamp
+	69,  // 0: shared.promotion.v1.PromotionShop.valid_until:type_name -> google.protobuf.Timestamp
 	1,   // 1: shared.promotion.v1.PromotionShopPage.data:type_name -> shared.promotion.v1.PromotionShop
 	4,   // 2: shared.promotion.v1.PromotionChoices.listings:type_name -> shared.promotion.v1.ListingChoice
 	5,   // 3: shared.promotion.v1.PromotionChoices.locations:type_name -> shared.promotion.v1.LocationChoice
 	7,   // 4: shared.promotion.v1.CampaignRule.targets:type_name -> shared.promotion.v1.ShopTarget
-	70,  // 5: shared.promotion.v1.CampaignRule.starts_at:type_name -> google.protobuf.Timestamp
-	70,  // 6: shared.promotion.v1.CampaignRule.ends_at:type_name -> google.protobuf.Timestamp
-	70,  // 7: shared.promotion.v1.CampaignRule.claim_starts_at:type_name -> google.protobuf.Timestamp
-	70,  // 8: shared.promotion.v1.CampaignRule.claim_ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 5: shared.promotion.v1.CampaignRule.starts_at:type_name -> google.protobuf.Timestamp
+	69,  // 6: shared.promotion.v1.CampaignRule.ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 7: shared.promotion.v1.CampaignRule.claim_starts_at:type_name -> google.protobuf.Timestamp
+	69,  // 8: shared.promotion.v1.CampaignRule.claim_ends_at:type_name -> google.protobuf.Timestamp
 	8,   // 9: shared.promotion.v1.SaveCampaignRequest.rule:type_name -> shared.promotion.v1.CampaignRule
 	12,  // 10: shared.promotion.v1.CampaignPage.data:type_name -> shared.promotion.v1.CampaignSummary
 	12,  // 11: shared.promotion.v1.CampaignDetails.campaign:type_name -> shared.promotion.v1.CampaignSummary
 	8,   // 12: shared.promotion.v1.CampaignDetails.rule:type_name -> shared.promotion.v1.CampaignRule
-	70,  // 13: shared.promotion.v1.CampaignDetails.published_at:type_name -> google.protobuf.Timestamp
+	69,  // 13: shared.promotion.v1.CampaignDetails.published_at:type_name -> google.protobuf.Timestamp
 	14,  // 14: shared.promotion.v1.CampaignPreview.draft:type_name -> shared.promotion.v1.CampaignDetails
 	15,  // 15: shared.promotion.v1.CampaignPreview.budget:type_name -> shared.promotion.v1.CampaignBudget
 	1,   // 16: shared.promotion.v1.CampaignPreview.shops:type_name -> shared.promotion.v1.PromotionShop
-	70,  // 17: shared.promotion.v1.CampaignPreview.checked_at:type_name -> google.protobuf.Timestamp
+	69,  // 17: shared.promotion.v1.CampaignPreview.checked_at:type_name -> google.protobuf.Timestamp
 	17,  // 18: shared.promotion.v1.PublishCampaignRequest.consents:type_name -> shared.promotion.v1.SellerConsent
-	70,  // 19: shared.promotion.v1.CouponTerms.starts_at:type_name -> google.protobuf.Timestamp
-	70,  // 20: shared.promotion.v1.CouponTerms.ends_at:type_name -> google.protobuf.Timestamp
-	70,  // 21: shared.promotion.v1.CouponTerms.claim_ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 19: shared.promotion.v1.CouponTerms.starts_at:type_name -> google.protobuf.Timestamp
+	69,  // 20: shared.promotion.v1.CouponTerms.ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 21: shared.promotion.v1.CouponTerms.claim_ends_at:type_name -> google.protobuf.Timestamp
 	25,  // 22: shared.promotion.v1.CouponTerms.shops:type_name -> shared.promotion.v1.CouponShop
 	24,  // 23: shared.promotion.v1.ClaimableOffer.terms:type_name -> shared.promotion.v1.CouponTerms
 	27,  // 24: shared.promotion.v1.ClaimableCoupons.data:type_name -> shared.promotion.v1.ClaimableOffer
-	70,  // 25: shared.promotion.v1.CouponReceipt.claimed_at:type_name -> google.protobuf.Timestamp
-	70,  // 26: shared.promotion.v1.CouponReceipt.ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 25: shared.promotion.v1.CouponReceipt.claimed_at:type_name -> google.protobuf.Timestamp
+	69,  // 26: shared.promotion.v1.CouponReceipt.ends_at:type_name -> google.protobuf.Timestamp
 	24,  // 27: shared.promotion.v1.MyCoupon.terms:type_name -> shared.promotion.v1.CouponTerms
-	70,  // 28: shared.promotion.v1.MyCoupon.claimed_at:type_name -> google.protobuf.Timestamp
+	69,  // 28: shared.promotion.v1.MyCoupon.claimed_at:type_name -> google.protobuf.Timestamp
 	32,  // 29: shared.promotion.v1.MyCoupons.data:type_name -> shared.promotion.v1.MyCoupon
-	70,  // 30: shared.promotion.v1.CampaignCoupon.claimed_at:type_name -> google.protobuf.Timestamp
-	70,  // 31: shared.promotion.v1.CampaignCoupon.ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 30: shared.promotion.v1.CampaignCoupon.claimed_at:type_name -> google.protobuf.Timestamp
+	69,  // 31: shared.promotion.v1.CampaignCoupon.ends_at:type_name -> google.protobuf.Timestamp
 	35,  // 32: shared.promotion.v1.CampaignCoupons.data:type_name -> shared.promotion.v1.CampaignCoupon
-	39,  // 33: shared.promotion.v1.EvaluateRequest.lines:type_name -> shared.promotion.v1.PricingLine
-	70,  // 34: shared.promotion.v1.EvaluateRequest.quote_until:type_name -> google.protobuf.Timestamp
-	40,  // 35: shared.promotion.v1.EvaluatedAllowance.lines:type_name -> shared.promotion.v1.EvaluatedLine
-	70,  // 36: shared.promotion.v1.EvaluatedAllowance.ends_at:type_name -> google.protobuf.Timestamp
-	70,  // 37: shared.promotion.v1.CouponOption.ends_at:type_name -> google.protobuf.Timestamp
-	41,  // 38: shared.promotion.v1.PromotionDecision.allowances:type_name -> shared.promotion.v1.EvaluatedAllowance
-	70,  // 39: shared.promotion.v1.PromotionDecision.valid_until:type_name -> google.protobuf.Timestamp
-	43,  // 40: shared.promotion.v1.Evaluation.decision:type_name -> shared.promotion.v1.PromotionDecision
-	70,  // 41: shared.promotion.v1.Evaluation.evaluated_at:type_name -> google.protobuf.Timestamp
-	42,  // 42: shared.promotion.v1.Evaluation.options:type_name -> shared.promotion.v1.CouponOption
-	45,  // 43: shared.promotion.v1.ReserveRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	38,  // 44: shared.promotion.v1.ReserveRequest.pricing:type_name -> shared.promotion.v1.EvaluateRequest
-	70,  // 45: shared.promotion.v1.ReserveRequest.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 46: shared.promotion.v1.PromotionAcceptance.occurred_at:type_name -> google.protobuf.Timestamp
-	70,  // 47: shared.promotion.v1.PromotionAcceptance.payable_from:type_name -> google.protobuf.Timestamp
-	70,  // 48: shared.promotion.v1.PromotionAcceptance.pay_until:type_name -> google.protobuf.Timestamp
-	45,  // 49: shared.promotion.v1.CommitRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	47,  // 50: shared.promotion.v1.CommitRequest.acceptance:type_name -> shared.promotion.v1.PromotionAcceptance
-	70,  // 51: shared.promotion.v1.PromotionReversal.verified_at:type_name -> google.protobuf.Timestamp
-	45,  // 52: shared.promotion.v1.ReleaseRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	47,  // 53: shared.promotion.v1.ReleaseRequest.acceptance:type_name -> shared.promotion.v1.PromotionAcceptance
-	49,  // 54: shared.promotion.v1.ReleaseRequest.reversal:type_name -> shared.promotion.v1.PromotionReversal
-	45,  // 55: shared.promotion.v1.RestoreRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	47,  // 56: shared.promotion.v1.RestoreRequest.acceptance:type_name -> shared.promotion.v1.PromotionAcceptance
-	49,  // 57: shared.promotion.v1.RestoreRequest.reversal:type_name -> shared.promotion.v1.PromotionReversal
-	45,  // 58: shared.promotion.v1.PromotionReservation.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	70,  // 59: shared.promotion.v1.PromotionReservation.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 60: shared.promotion.v1.PromotionReservation.reserved_at:type_name -> google.protobuf.Timestamp
-	53,  // 61: shared.promotion.v1.PromotionReservation.items:type_name -> shared.promotion.v1.ReservedAllowance
-	54,  // 62: shared.promotion.v1.PromotionReservation.actions:type_name -> shared.promotion.v1.PromotionAction
-	41,  // 63: shared.promotion.v1.ReservedAllowance.allowance:type_name -> shared.promotion.v1.EvaluatedAllowance
-	70,  // 64: shared.promotion.v1.PromotionAction.at:type_name -> google.protobuf.Timestamp
-	70,  // 65: shared.promotion.v1.PreparePromotionHandoverRequest.not_before:type_name -> google.protobuf.Timestamp
-	70,  // 66: shared.promotion.v1.PreparePromotionHandoverRequest.valid_until:type_name -> google.protobuf.Timestamp
-	70,  // 67: shared.promotion.v1.CommitmentGroup.ends_at:type_name -> google.protobuf.Timestamp
-	70,  // 68: shared.promotion.v1.PromotionHandover.not_before:type_name -> google.protobuf.Timestamp
-	70,  // 69: shared.promotion.v1.PromotionHandover.valid_until:type_name -> google.protobuf.Timestamp
-	57,  // 70: shared.promotion.v1.PromotionHandover.commitments:type_name -> shared.promotion.v1.CommitmentGroup
-	70,  // 71: shared.promotion.v1.CampaignMovement.occurred_at:type_name -> google.protobuf.Timestamp
-	61,  // 72: shared.promotion.v1.CampaignMovements.data:type_name -> shared.promotion.v1.CampaignMovement
-	43,  // 73: shared.promotion.v1.EvaluateResponse.decision:type_name -> shared.promotion.v1.PromotionDecision
-	70,  // 74: shared.promotion.v1.EvaluateResponse.evaluated_at:type_name -> google.protobuf.Timestamp
-	42,  // 75: shared.promotion.v1.EvaluateResponse.options:type_name -> shared.promotion.v1.CouponOption
-	45,  // 76: shared.promotion.v1.ReserveResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	70,  // 77: shared.promotion.v1.ReserveResponse.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 78: shared.promotion.v1.ReserveResponse.reserved_at:type_name -> google.protobuf.Timestamp
-	53,  // 79: shared.promotion.v1.ReserveResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
-	54,  // 80: shared.promotion.v1.ReserveResponse.actions:type_name -> shared.promotion.v1.PromotionAction
-	45,  // 81: shared.promotion.v1.GetReservationResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	70,  // 82: shared.promotion.v1.GetReservationResponse.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 83: shared.promotion.v1.GetReservationResponse.reserved_at:type_name -> google.protobuf.Timestamp
-	53,  // 84: shared.promotion.v1.GetReservationResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
-	54,  // 85: shared.promotion.v1.GetReservationResponse.actions:type_name -> shared.promotion.v1.PromotionAction
-	45,  // 86: shared.promotion.v1.CommitResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	70,  // 87: shared.promotion.v1.CommitResponse.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 88: shared.promotion.v1.CommitResponse.reserved_at:type_name -> google.protobuf.Timestamp
-	53,  // 89: shared.promotion.v1.CommitResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
-	54,  // 90: shared.promotion.v1.CommitResponse.actions:type_name -> shared.promotion.v1.PromotionAction
-	45,  // 91: shared.promotion.v1.ReleaseResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	70,  // 92: shared.promotion.v1.ReleaseResponse.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 93: shared.promotion.v1.ReleaseResponse.reserved_at:type_name -> google.protobuf.Timestamp
-	53,  // 94: shared.promotion.v1.ReleaseResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
-	54,  // 95: shared.promotion.v1.ReleaseResponse.actions:type_name -> shared.promotion.v1.PromotionAction
-	45,  // 96: shared.promotion.v1.RestoreResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
-	70,  // 97: shared.promotion.v1.RestoreResponse.cover_until:type_name -> google.protobuf.Timestamp
-	70,  // 98: shared.promotion.v1.RestoreResponse.reserved_at:type_name -> google.protobuf.Timestamp
-	53,  // 99: shared.promotion.v1.RestoreResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
-	54,  // 100: shared.promotion.v1.RestoreResponse.actions:type_name -> shared.promotion.v1.PromotionAction
+	38,  // 33: shared.promotion.v1.EvaluateRequest.lines:type_name -> shared.promotion.v1.PricingLine
+	69,  // 34: shared.promotion.v1.EvaluateRequest.quote_until:type_name -> google.protobuf.Timestamp
+	39,  // 35: shared.promotion.v1.EvaluatedAllowance.lines:type_name -> shared.promotion.v1.EvaluatedLine
+	69,  // 36: shared.promotion.v1.EvaluatedAllowance.ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 37: shared.promotion.v1.CouponOption.ends_at:type_name -> google.protobuf.Timestamp
+	40,  // 38: shared.promotion.v1.PromotionDecision.allowances:type_name -> shared.promotion.v1.EvaluatedAllowance
+	69,  // 39: shared.promotion.v1.PromotionDecision.valid_until:type_name -> google.protobuf.Timestamp
+	42,  // 40: shared.promotion.v1.Evaluation.decision:type_name -> shared.promotion.v1.PromotionDecision
+	69,  // 41: shared.promotion.v1.Evaluation.evaluated_at:type_name -> google.protobuf.Timestamp
+	41,  // 42: shared.promotion.v1.Evaluation.options:type_name -> shared.promotion.v1.CouponOption
+	44,  // 43: shared.promotion.v1.ReserveRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	37,  // 44: shared.promotion.v1.ReserveRequest.pricing:type_name -> shared.promotion.v1.EvaluateRequest
+	69,  // 45: shared.promotion.v1.ReserveRequest.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 46: shared.promotion.v1.PromotionAcceptance.occurred_at:type_name -> google.protobuf.Timestamp
+	69,  // 47: shared.promotion.v1.PromotionAcceptance.payable_from:type_name -> google.protobuf.Timestamp
+	69,  // 48: shared.promotion.v1.PromotionAcceptance.pay_until:type_name -> google.protobuf.Timestamp
+	44,  // 49: shared.promotion.v1.CommitRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	46,  // 50: shared.promotion.v1.CommitRequest.acceptance:type_name -> shared.promotion.v1.PromotionAcceptance
+	69,  // 51: shared.promotion.v1.PromotionReversal.verified_at:type_name -> google.protobuf.Timestamp
+	44,  // 52: shared.promotion.v1.ReleaseRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	46,  // 53: shared.promotion.v1.ReleaseRequest.acceptance:type_name -> shared.promotion.v1.PromotionAcceptance
+	48,  // 54: shared.promotion.v1.ReleaseRequest.reversal:type_name -> shared.promotion.v1.PromotionReversal
+	44,  // 55: shared.promotion.v1.RestoreRequest.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	46,  // 56: shared.promotion.v1.RestoreRequest.acceptance:type_name -> shared.promotion.v1.PromotionAcceptance
+	48,  // 57: shared.promotion.v1.RestoreRequest.reversal:type_name -> shared.promotion.v1.PromotionReversal
+	44,  // 58: shared.promotion.v1.PromotionReservation.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	69,  // 59: shared.promotion.v1.PromotionReservation.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 60: shared.promotion.v1.PromotionReservation.reserved_at:type_name -> google.protobuf.Timestamp
+	52,  // 61: shared.promotion.v1.PromotionReservation.items:type_name -> shared.promotion.v1.ReservedAllowance
+	53,  // 62: shared.promotion.v1.PromotionReservation.actions:type_name -> shared.promotion.v1.PromotionAction
+	40,  // 63: shared.promotion.v1.ReservedAllowance.allowance:type_name -> shared.promotion.v1.EvaluatedAllowance
+	69,  // 64: shared.promotion.v1.PromotionAction.at:type_name -> google.protobuf.Timestamp
+	69,  // 65: shared.promotion.v1.PreparePromotionHandoverRequest.not_before:type_name -> google.protobuf.Timestamp
+	69,  // 66: shared.promotion.v1.PreparePromotionHandoverRequest.valid_until:type_name -> google.protobuf.Timestamp
+	69,  // 67: shared.promotion.v1.CommitmentGroup.ends_at:type_name -> google.protobuf.Timestamp
+	69,  // 68: shared.promotion.v1.PromotionHandover.not_before:type_name -> google.protobuf.Timestamp
+	69,  // 69: shared.promotion.v1.PromotionHandover.valid_until:type_name -> google.protobuf.Timestamp
+	56,  // 70: shared.promotion.v1.PromotionHandover.commitments:type_name -> shared.promotion.v1.CommitmentGroup
+	69,  // 71: shared.promotion.v1.CampaignMovement.occurred_at:type_name -> google.protobuf.Timestamp
+	60,  // 72: shared.promotion.v1.CampaignMovements.data:type_name -> shared.promotion.v1.CampaignMovement
+	42,  // 73: shared.promotion.v1.EvaluateResponse.decision:type_name -> shared.promotion.v1.PromotionDecision
+	69,  // 74: shared.promotion.v1.EvaluateResponse.evaluated_at:type_name -> google.protobuf.Timestamp
+	41,  // 75: shared.promotion.v1.EvaluateResponse.options:type_name -> shared.promotion.v1.CouponOption
+	44,  // 76: shared.promotion.v1.ReserveResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	69,  // 77: shared.promotion.v1.ReserveResponse.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 78: shared.promotion.v1.ReserveResponse.reserved_at:type_name -> google.protobuf.Timestamp
+	52,  // 79: shared.promotion.v1.ReserveResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
+	53,  // 80: shared.promotion.v1.ReserveResponse.actions:type_name -> shared.promotion.v1.PromotionAction
+	44,  // 81: shared.promotion.v1.GetReservationResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	69,  // 82: shared.promotion.v1.GetReservationResponse.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 83: shared.promotion.v1.GetReservationResponse.reserved_at:type_name -> google.protobuf.Timestamp
+	52,  // 84: shared.promotion.v1.GetReservationResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
+	53,  // 85: shared.promotion.v1.GetReservationResponse.actions:type_name -> shared.promotion.v1.PromotionAction
+	44,  // 86: shared.promotion.v1.CommitResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	69,  // 87: shared.promotion.v1.CommitResponse.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 88: shared.promotion.v1.CommitResponse.reserved_at:type_name -> google.protobuf.Timestamp
+	52,  // 89: shared.promotion.v1.CommitResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
+	53,  // 90: shared.promotion.v1.CommitResponse.actions:type_name -> shared.promotion.v1.PromotionAction
+	44,  // 91: shared.promotion.v1.ReleaseResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	69,  // 92: shared.promotion.v1.ReleaseResponse.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 93: shared.promotion.v1.ReleaseResponse.reserved_at:type_name -> google.protobuf.Timestamp
+	52,  // 94: shared.promotion.v1.ReleaseResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
+	53,  // 95: shared.promotion.v1.ReleaseResponse.actions:type_name -> shared.promotion.v1.PromotionAction
+	44,  // 96: shared.promotion.v1.RestoreResponse.origin:type_name -> shared.promotion.v1.PromotionOrigin
+	69,  // 97: shared.promotion.v1.RestoreResponse.cover_until:type_name -> google.protobuf.Timestamp
+	69,  // 98: shared.promotion.v1.RestoreResponse.reserved_at:type_name -> google.protobuf.Timestamp
+	52,  // 99: shared.promotion.v1.RestoreResponse.items:type_name -> shared.promotion.v1.ReservedAllowance
+	53,  // 100: shared.promotion.v1.RestoreResponse.actions:type_name -> shared.promotion.v1.PromotionAction
 	101, // [101:101] is the sub-list for method output_type
 	101, // [101:101] is the sub-list for method input_type
 	101, // [101:101] is the sub-list for extension type_name
@@ -7821,7 +7688,7 @@ func file_shared_promotion_v1_message_promotion_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_promotion_v1_message_promotion_proto_rawDesc), len(file_shared_promotion_v1_message_promotion_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   70,
+			NumMessages:   69,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
