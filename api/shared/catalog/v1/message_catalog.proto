@@ -1323,6 +1323,8 @@ message InspectPromotionTargetsRequest {
   string choices = 9 [(buf.validate.field).string = {in: ["", "locations", "listings"]}];
   int32 page_size = 10 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   string cursor = 11 [(buf.validate.field).string = {max_bytes: 512}];
+  // 员工单店预检整店销方绑定和营销权限，可附交接号。实际命令仍须锁内复核。
+  bool require_seller_binding = 12;
 }
 
 message InspectPromotionTargetsReply {

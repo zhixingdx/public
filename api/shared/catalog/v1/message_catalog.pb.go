@@ -11366,11 +11366,13 @@ type InspectPromotionTargetsRequest struct {
 	ProductIds     []string `protobuf:"bytes,7,rep,name=product_ids,json=productIds,proto3" json:"product_ids,omitempty"`
 	SkuIds         []string `protobuf:"bytes,8,rep,name=sku_ids,json=skuIds,proto3" json:"sku_ids,omitempty"`
 	// 选品界面按店读取候选。locations 只列获准的自提点，listings 只列指定方式的在售规格。
-	Choices       string `protobuf:"bytes,9,opt,name=choices,proto3" json:"choices,omitempty"`
-	PageSize      int32  `protobuf:"varint,10,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Cursor        string `protobuf:"bytes,11,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Choices  string `protobuf:"bytes,9,opt,name=choices,proto3" json:"choices,omitempty"`
+	PageSize int32  `protobuf:"varint,10,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Cursor   string `protobuf:"bytes,11,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	// 员工单店预检整店销方绑定和营销权限，可附交接号。实际命令仍须锁内复核。
+	RequireSellerBinding bool `protobuf:"varint,12,opt,name=require_seller_binding,json=requireSellerBinding,proto3" json:"require_seller_binding,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *InspectPromotionTargetsRequest) Reset() {
@@ -11478,6 +11480,13 @@ func (x *InspectPromotionTargetsRequest) GetCursor() string {
 		return x.Cursor
 	}
 	return ""
+}
+
+func (x *InspectPromotionTargetsRequest) GetRequireSellerBinding() bool {
+	if x != nil {
+		return x.RequireSellerBinding
+	}
+	return false
 }
 
 type InspectPromotionTargetsReply struct {
@@ -15083,7 +15092,7 @@ const file_shared_catalog_v1_message_catalog_proto_rawDesc = "" +
 	"\n" +
 	"pending_id\x18\f \x01(\tR\tpendingId\x12B\n" +
 	"\vlast_seller\x18\r \x01(\v2!.shared.catalog.v1.ShopSellerViewR\n" +
-	"lastSeller\"\x83\x05\n" +
+	"lastSeller\"\xb9\x05\n" +
 	"\x1eInspectPromotionTargetsRequest\x123\n" +
 	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x127\n" +
 	"\bstaff_id\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{0,15}$R\astaffId\x12B\n" +
@@ -15099,7 +15108,8 @@ const file_shared_catalog_v1_message_catalog_proto_rawDesc = "" +
 	"\achoices\x18\t \x01(\tB\x1c\xbaH\x19r\x17R\x00R\tlocationsR\blistingsR\achoices\x12&\n" +
 	"\tpage_size\x18\n" +
 	" \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12 \n" +
-	"\x06cursor\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\"\xe5\x04\n" +
+	"\x06cursor\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\x124\n" +
+	"\x16require_seller_binding\x18\f \x01(\bR\x14requireSellerBinding\"\xe5\x04\n" +
 	"\x1cInspectPromotionTargetsReply\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x14\n" +
 	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\xb2\x01\n" +
