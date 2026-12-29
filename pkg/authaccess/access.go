@@ -34,7 +34,7 @@ var (
 type Session struct {
 	SubjectID, AccountID, TenantID, FamilyID string
 	Directory, Domain, AuthenticationMethod  string
-	Generation, SubjectVersion               uint64
+	SubjectVersion                           uint64
 	AuthenticatedAt, ExpiresAt               time.Time
 }
 
@@ -44,11 +44,11 @@ type Claims struct {
 	SubjectID, AccountID, TenantID, FamilyID               string
 	Directory, Domain, AuthenticationMethod                string
 	AMR                                                    []string
-	Generation, SubjectVersion                             uint64
+	SubjectVersion                                         uint64
 	AuthenticatedAt, IssuedAt, ExpiresAt, SessionExpiresAt time.Time
 }
 
-// 代次和主体版本使用十进制字符串，以免使用 JSON 数字的客户端损失高位精度。
+// 主体版本使用十进制字符串，以免使用 JSON 数字的客户端损失高位精度。
 type payload struct {
 	Issuer           string   `json:"iss"`
 	Audience         string   `json:"aud"`
@@ -59,7 +59,6 @@ type payload struct {
 	SubjectID        string   `json:"sub"`
 	AccountID        string   `json:"account_id"`
 	TenantID         *string  `json:"tenant_id"`
-	Generation       uint64   `json:"generation,string"`
 	SubjectVersion   uint64   `json:"subject_version,string"`
 	FamilyID         string   `json:"sid"`
 	TokenID          string   `json:"jti"`
@@ -115,7 +114,7 @@ func (p policy) check(x payload, now time.Time) error {
 	if x.Issuer != p.Issuer || x.Audience != p.Audience || x.Project != p.Project ||
 		x.Purpose != purpose || x.Directory != p.Directory || x.Domain != p.domain ||
 		!identity.ValidID(x.SubjectID) || !identity.ValidID(x.AccountID) ||
-		x.TenantID == nil || x.Generation == 0 || x.SubjectVersion == 0 ||
+		x.TenantID == nil || x.SubjectVersion == 0 ||
 		!validUUID(x.FamilyID) || !validUUID(x.TokenID) || x.method() == "" {
 		return ErrInvalid
 	}
@@ -151,7 +150,7 @@ func (s *Signer) Sign(in Session, deviceID string, now time.Time) (string, time.
 	p := s.policy
 	x := payload{
 		Issuer: p.Issuer, Audience: p.Audience, Purpose: purpose, Project: p.Project, Directory: in.Directory, Domain: in.Domain,
-		SubjectID: in.SubjectID, AccountID: in.AccountID, TenantID: &in.TenantID, Generation: in.Generation, SubjectVersion: in.SubjectVersion,
+		SubjectID: in.SubjectID, AccountID: in.AccountID, TenantID: &in.TenantID, SubjectVersion: in.SubjectVersion,
 		FamilyID: in.FamilyID, TokenID: id.String(), DeviceHash: digest(deviceID), AMR: methods[in.AuthenticationMethod],
 		AuthenticatedAt: in.AuthenticatedAt.Unix(), IssuedAt: now.Unix(), SessionExpiresAt: in.ExpiresAt.Unix(),
 		ExpiresAt: min(now.Add(p.TTL).Unix(), in.ExpiresAt.Unix()),
@@ -205,7 +204,7 @@ func (v *Verifier) Verify(token, deviceID string, now time.Time) (Claims, error)
 	}
 	return Claims{
 		Issuer: x.Issuer, Audience: x.Audience, Project: x.Project, Directory: x.Directory, Domain: x.Domain,
-		SubjectID: x.SubjectID, AccountID: x.AccountID, TenantID: *x.TenantID, Generation: x.Generation, SubjectVersion: x.SubjectVersion,
+		SubjectID: x.SubjectID, AccountID: x.AccountID, TenantID: *x.TenantID, SubjectVersion: x.SubjectVersion,
 		FamilyID: x.FamilyID, TokenID: x.TokenID, AuthenticationMethod: x.method(), AMR: x.AMR,
 		AuthenticatedAt: time.Unix(x.AuthenticatedAt, 0).UTC(), IssuedAt: time.Unix(x.IssuedAt, 0).UTC(),
 		ExpiresAt: time.Unix(x.ExpiresAt, 0).UTC(), SessionExpiresAt: time.Unix(x.SessionExpiresAt, 0).UTC(),

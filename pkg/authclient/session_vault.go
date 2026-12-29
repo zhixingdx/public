@@ -21,7 +21,7 @@ var (
 	ErrSessionStorage = errors.New("会话存储暂不可用")
 )
 
-// SessionVault 由业务目录独占。浏览器仅持有受保护的随机定位符及代次，不能获取内部轮换引用。
+// SessionVault 由业务目录独占。浏览器仅持有受保护的随机定位符及会话轮换序号，不能获取内部轮换引用。
 // 项目、工作负载和逻辑目录由部署固定。每个入口使用独立保护密钥及受限 Redis 账号。
 type SessionVault struct {
 	db                          redis.UniversalClient
@@ -60,7 +60,6 @@ type Grant struct {
 	Reference       string `json:"-"`
 	FamilyID        string
 	AccountID       string
-	Generation      uint64
 	SubjectVersion  uint64
 	AuthenticatedAt int64
 	ExpiresAt       int64
@@ -76,7 +75,7 @@ func (Grant) GoString() string { return "[内部会话]" }
 func (g Grant) valid() bool {
 	id, err := uuid.Parse(g.FamilyID)
 	return (g.Source == (LoginSource{}) || g.Source.valid()) && err == nil && id != uuid.Nil && id.String() == g.FamilyID && identity.ValidID(g.AccountID) &&
-		g.Generation > 0 && g.SubjectVersion > 0 && len(g.Reference) > 0 && len(g.Reference) <= 4096 &&
+		g.SubjectVersion > 0 && len(g.Reference) > 0 && len(g.Reference) <= 4096 &&
 		g.AuthenticatedAt > 0 && g.AuthenticatedAt <= time.Now().Unix() && g.ExpiresAt > time.Now().Unix() && g.ExpiresAt <= time.Now().Add(31*24*time.Hour).Unix()
 }
 

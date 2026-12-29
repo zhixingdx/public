@@ -69,16 +69,16 @@ type AuthInternalServiceClient interface {
 	// 项目级内网健康检查，须提供授权工作负载。
 	// 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	Health(ctx context.Context, in *AuthInternalServiceHealthRequest, opts ...grpc.CallOption) (*AuthInternalServiceHealthResponse, error)
-	// 按账号代次首次设置口令，不覆盖已有主体。
+	// 按账号首次设置口令，不覆盖已有主体。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	ProvisionPassword(ctx context.Context, in *ProvisionPasswordRequest, opts ...grpc.CallOption) (*ProvisionPasswordResponse, error)
-	// 核对指定账号代次及当前版本。
+	// 核对指定账号及当前版本。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	GetSubjectState(ctx context.Context, in *GetSubjectStateRequest, opts ...grpc.CallOption) (*GetSubjectStateResponse, error)
 	// 按预期版本启停，并使先前会话失效。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	SetSubjectDisabled(ctx context.Context, in *SetSubjectDisabledRequest, opts ...grpc.CallOption) (*SetSubjectDisabledResponse, error)
-	// 按预期版本统一撤销该账号代次的会话。
+	// 按预期版本统一撤销该账号的会话。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	RevokeSubject(ctx context.Context, in *RevokeSubjectRequest, opts ...grpc.CallOption) (*RevokeSubjectResponse, error)
 	// 业务目录完成登录准入后核验口令并建立会话。
@@ -566,16 +566,16 @@ type AuthInternalServiceServer interface {
 	// 项目级内网健康检查，须提供授权工作负载。
 	// 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	Health(context.Context, *AuthInternalServiceHealthRequest) (*AuthInternalServiceHealthResponse, error)
-	// 按账号代次首次设置口令，不覆盖已有主体。
+	// 按账号首次设置口令，不覆盖已有主体。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	ProvisionPassword(context.Context, *ProvisionPasswordRequest) (*ProvisionPasswordResponse, error)
-	// 核对指定账号代次及当前版本。
+	// 核对指定账号及当前版本。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	GetSubjectState(context.Context, *GetSubjectStateRequest) (*GetSubjectStateResponse, error)
 	// 按预期版本启停，并使先前会话失效。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	SetSubjectDisabled(context.Context, *SetSubjectDisabledRequest) (*SetSubjectDisabledResponse, error)
-	// 按预期版本统一撤销该账号代次的会话。
+	// 按预期版本统一撤销该账号的会话。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
 	RevokeSubject(context.Context, *RevokeSubjectRequest) (*RevokeSubjectResponse, error)
 	// 业务目录完成登录准入后核验口令并建立会话。

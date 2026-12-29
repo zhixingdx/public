@@ -5,7 +5,6 @@ import (
 	"encoding/hex"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/zhixingdx/public/pkg/dict"
@@ -31,7 +30,7 @@ var (
 
 // valid 确认本人范围完整，拒绝无主记录、伪租户及无有效身份的成员。
 func (o Owner) valid() bool {
-	if !identifier.MatchString(o.Realm) || !identifier.MatchString(o.AppKey) || o.AccountGeneration == 0 || !accountID(o.ActorID) {
+	if !identifier.MatchString(o.Realm) || !identifier.MatchString(o.AppKey) || !accountID(o.ActorID) {
 		return false
 	}
 	switch o.Kind {
@@ -87,7 +86,7 @@ func resolve(o Owner, channel, kind, name string) (Key, error) {
 func (r Record) CacheKey() string {
 	o, k := r.Owner, r.Key
 	parts := []string{string(o.Kind), o.Directory, o.Realm, o.AppKey, o.TenantID, o.ActorID,
-		strconv.FormatUint(o.AccountGeneration, 10), k.ScopeKind, k.ScopeKey, k.ChannelScope, k.Kind, k.PreferenceKey}
+		k.ScopeKind, k.ScopeKey, k.ChannelScope, k.Kind, k.PreferenceKey}
 	sum := sha256.Sum256([]byte(strings.Join(parts, "\x00")))
 	return "preference:v1:" + hex.EncodeToString(sum[:])
 }

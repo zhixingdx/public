@@ -63,17 +63,17 @@ func sessionError(err error) error {
 	}
 }
 
-// matches 核对访问声明与本地授权的主体和代次。
+// matches 核对访问声明与本地授权的账号、主体版本和会话族。
 func matches(c authaccess.Claims, b SessionBinding, r SessionReply) bool {
 	a := r.GetAccount()
-	return a.GetTenantId() == b.TenantID && c.TenantID == b.TenantID && a.GetAccountId() == c.AccountID && a.GetGeneration() == c.Generation &&
+	return a.GetTenantId() == b.TenantID && c.TenantID == b.TenantID && a.GetAccountId() == c.AccountID &&
 		r.GetFamilyId() == c.FamilyID && r.GetSubjectVersion() == c.SubjectVersion && r.GetAuthenticationMethod() == c.AuthenticationMethod &&
 		sameInstant(r.GetAuthenticatedAt(), c.AuthenticatedAt) && sameInstant(r.GetExpiresAt(), c.SessionExpiresAt)
 }
 
 // issuedGrant 从签发响应构造内部授权记录。
 func issuedGrant(c authaccess.Claims, ref string) Grant {
-	return Grant{Reference: ref, FamilyID: c.FamilyID, AccountID: c.AccountID, Generation: c.Generation, SubjectVersion: c.SubjectVersion, AuthenticatedAt: c.AuthenticatedAt.Unix(), ExpiresAt: c.SessionExpiresAt.Unix()}
+	return Grant{Reference: ref, FamilyID: c.FamilyID, AccountID: c.AccountID, SubjectVersion: c.SubjectVersion, AuthenticatedAt: c.AuthenticatedAt.Unix(), ExpiresAt: c.SessionExpiresAt.Unix()}
 }
 
 // issued 校验远端签发结果与当前设备及目录的一致性。
@@ -139,7 +139,7 @@ func (s *Sessions) AcceptWithSource(ctx context.Context, b SessionBinding, r Ses
 }
 
 // Resolve 先在目录本地验签并检查设备及租户，再由 Auth 复核族和当前版本。
-// 网络中断时拒绝放行，调用者仍须检查当前账号代次、启停、身份和业务授权。
+// 网络中断时拒绝放行，调用者仍须检查当前账号归属、启停、身份和业务授权。
 func (s *Sessions) Resolve(ctx context.Context, b SessionBinding, access string) (authaccess.Claims, Grant, error) {
 	c, g, err := s.lookup(ctx, b, access, false)
 	if err != nil {

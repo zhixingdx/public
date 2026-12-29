@@ -296,7 +296,6 @@ func (x *DirectoryGrantLookup) GetAccessToken() string {
 type DirectoryGrant struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	Generation    uint64                 `protobuf:"varint,2,opt,name=generation,proto3" json:"generation,omitempty"`
 	ClientId      string                 `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -337,13 +336,6 @@ func (x *DirectoryGrant) GetAccountId() string {
 		return x.AccountId
 	}
 	return ""
-}
-
-func (x *DirectoryGrant) GetGeneration() uint64 {
-	if x != nil {
-		return x.Generation
-	}
-	return 0
 }
 
 func (x *DirectoryGrant) GetClientId() string {
@@ -649,7 +641,6 @@ func (x *ApplyOAuthClientRequest) GetSecret() []byte {
 type ResolveOAuthGrantResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	Generation    uint64                 `protobuf:"varint,2,opt,name=generation,proto3" json:"generation,omitempty"`
 	ClientId      string                 `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -690,13 +681,6 @@ func (x *ResolveOAuthGrantResponse) GetAccountId() string {
 		return x.AccountId
 	}
 	return ""
-}
-
-func (x *ResolveOAuthGrantResponse) GetGeneration() uint64 {
-	if x != nil {
-		return x.Generation
-	}
-	return 0
 }
 
 func (x *ResolveOAuthGrantResponse) GetClientId() string {
@@ -774,14 +758,12 @@ const file_base_auth_v1_message_oauth_client_proto_rawDesc = "" +
 	"\aenabled\x18\x03 \x01(\bR\aenabled\x12\x18\n" +
 	"\adeleted\x18\x04 \x01(\bR\adeleted\"F\n" +
 	"\x14DirectoryGrantLookup\x12.\n" +
-	"\faccess_token\x18\x01 \x01(\tB\v\xbaH\br\x06 \x01(\x80\x80\x01R\vaccessToken\"l\n" +
+	"\faccess_token\x18\x01 \x01(\tB\v\xbaH\br\x06 \x01(\x80\x80\x01R\vaccessToken\"^\n" +
 	"\x0eDirectoryGrant\x12\x1d\n" +
 	"\n" +
-	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1e\n" +
-	"\n" +
-	"generation\x18\x02 \x01(\x04R\n" +
-	"generation\x12\x1b\n" +
-	"\tclient_id\x18\x03 \x01(\tR\bclientId\"\x8b\x01\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\tclient_id\x18\x03 \x01(\tR\bclientIdJ\x04\b\x02\x10\x03R\n" +
+	"generation\"\x8b\x01\n" +
 	"\x16GetOAuthClientResponse\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x04R\brevision\x12!\n" +
 	"\foperation_id\x18\x02 \x01(\tR\voperationId\x12\x18\n" +
@@ -803,14 +785,12 @@ const file_base_auth_v1_message_oauth_client_proto_rawDesc = "" +
 	"\x06device\x18\x06 \x01(\bR\x06device\x12\x18\n" +
 	"\aenabled\x18\a \x01(\bR\aenabled\x12\x18\n" +
 	"\adeleted\x18\b \x01(\bR\adeleted\x12\x1f\n" +
-	"\x06secret\x18\t \x01(\fB\a\xbaH\x04z\x02\x18HR\x06secret\"w\n" +
+	"\x06secret\x18\t \x01(\fB\a\xbaH\x04z\x02\x18HR\x06secret\"i\n" +
 	"\x19ResolveOAuthGrantResponse\x12\x1d\n" +
 	"\n" +
-	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1e\n" +
-	"\n" +
-	"generation\x18\x02 \x01(\x04R\n" +
-	"generation\x12\x1b\n" +
-	"\tclient_id\x18\x03 \x01(\tR\bclientId\"J\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\tclient_id\x18\x03 \x01(\tR\bclientIdJ\x04\b\x02\x10\x03R\n" +
+	"generation\"J\n" +
 	"\x18ResolveOAuthGrantRequest\x12.\n" +
 	"\faccess_token\x18\x01 \x01(\tB\v\xbaH\br\x06 \x01(\x80\x80\x01R\vaccessTokenB5Z3github.com/zhixingdx/public/api/base/auth/v1;authv1b\x06proto3"
 

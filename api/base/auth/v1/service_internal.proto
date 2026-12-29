@@ -22,7 +22,7 @@ service AuthInternalService {
     };
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // 按账号代次首次设置口令，不覆盖已有主体。
+  // 按账号首次设置口令，不覆盖已有主体。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
   rpc ProvisionPassword(ProvisionPasswordRequest) returns (ProvisionPasswordResponse) {
     option (apicommon.v1.access) = {
@@ -30,7 +30,7 @@ service AuthInternalService {
       tenant_scope: TENANT_SCOPE_NONE
     };
   }
-  // 核对指定账号代次及当前版本。
+  // 核对指定账号及当前版本。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
   rpc GetSubjectState(GetSubjectStateRequest) returns (GetSubjectStateResponse) {
     option (apicommon.v1.access) = {
@@ -46,7 +46,7 @@ service AuthInternalService {
       tenant_scope: TENANT_SCOPE_NONE
     };
   }
-  // 按预期版本统一撤销该账号代次的会话。
+  // 按预期版本统一撤销该账号的会话。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。操作项目级数据，无需指定目标租户。
   rpc RevokeSubject(RevokeSubjectRequest) returns (RevokeSubjectResponse) {
     option (apicommon.v1.access) = {

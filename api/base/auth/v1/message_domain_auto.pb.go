@@ -1370,13 +1370,11 @@ type SubjectDetailReply struct {
 	SubjectTenantId string `protobuf:"bytes,4,opt,name=subject_tenant_id,json=subjectTenantId,proto3" json:"subject_tenant_id,omitempty"`
 	// 目录账号 ID
 	AccountId string `protobuf:"bytes,5,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	// 账号创建代次
-	Generation uint64 `protobuf:"varint,6,opt,name=generation,proto3" json:"generation,omitempty"`
 	// 主体已停用
 	Disabled bool `protobuf:"varint,7,opt,name=disabled,proto3" json:"disabled,omitempty"`
 	// 统一吊销版本
 	Version uint64 `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
-	// 账号代次内不可变的开通操作号
+	// 不可变的开通操作号
 	OperationId string `protobuf:"bytes,9,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
 	// 等待目录确认开通
 	Pending bool `protobuf:"varint,10,opt,name=pending,proto3" json:"pending,omitempty"`
@@ -1451,13 +1449,6 @@ func (x *SubjectDetailReply) GetAccountId() string {
 		return x.AccountId
 	}
 	return ""
-}
-
-func (x *SubjectDetailReply) GetGeneration() uint64 {
-	if x != nil {
-		return x.Generation
-	}
-	return 0
 }
 
 func (x *SubjectDetailReply) GetDisabled() bool {
@@ -2139,17 +2130,14 @@ const file_base_auth_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x17OneRefreshFamilyRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiRefreshFamilyRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb4\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x94\x03\n" +
 	"\x12SubjectDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tdirectory\x18\x02 \x01(\tR\tdirectory\x12\x16\n" +
 	"\x06domain\x18\x03 \x01(\tR\x06domain\x12*\n" +
 	"\x11subject_tenant_id\x18\x04 \x01(\tR\x0fsubjectTenantId\x12\x1d\n" +
 	"\n" +
-	"account_id\x18\x05 \x01(\tR\taccountId\x12\x1e\n" +
-	"\n" +
-	"generation\x18\x06 \x01(\x04R\n" +
-	"generation\x12\x1a\n" +
+	"account_id\x18\x05 \x01(\tR\taccountId\x12\x1a\n" +
 	"\bdisabled\x18\a \x01(\bR\bdisabled\x12\x18\n" +
 	"\aversion\x18\b \x01(\x04R\aversion\x12!\n" +
 	"\foperation_id\x18\t \x01(\tR\voperationId\x12\x18\n" +

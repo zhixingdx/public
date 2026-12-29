@@ -29,7 +29,7 @@ func (d *Directory) Factors(ctx context.Context, b SessionBinding, access string
 
 // Account 从已验证会话提取当前账号引用。
 func (f *Factors) Account() *auth.AccountRef {
-	return &auth.AccountRef{TenantId: f.binding.TenantID, AccountId: f.grant.AccountID, Generation: f.grant.Generation}
+	return &auth.AccountRef{TenantId: f.binding.TenantID, AccountId: f.grant.AccountID}
 }
 
 // ref 为本人安全设置操作构造认证会话引用。

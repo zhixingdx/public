@@ -35,8 +35,6 @@ type Owner struct {
 	TenantID string
 	// ActorID 是当前账号记录标识。
 	ActorID string
-	// AccountGeneration 是账号开通代次，不能由会话版本代替。
-	AccountGeneration uint64
 	// IdentityID 是已验证的当前成员身份记录标识，账号级数据不按它分区。
 	IdentityID string
 }
@@ -57,7 +55,7 @@ type Key struct {
 
 // Record 是可信仓储与协调层交换的完整记录。空缺不造行，重置保留版本。
 type Record struct {
-	// Owner 必须以持久化主体和账号代次复核请求归属。
+	// Owner 必须以持久化账号及其当前准入状态复核请求归属。
 	Owner Owner
 	// Key 必须取自实际记录，不能把其他对象的内容挂到请求键上。
 	Key Key

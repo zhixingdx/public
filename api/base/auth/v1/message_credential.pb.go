@@ -31,7 +31,6 @@ type AccountRef struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	AccountId     string                 `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	Generation    uint64                 `protobuf:"varint,3,opt,name=generation,proto3" json:"generation,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -78,13 +77,6 @@ func (x *AccountRef) GetAccountId() string {
 		return x.AccountId
 	}
 	return ""
-}
-
-func (x *AccountRef) GetGeneration() uint64 {
-	if x != nil {
-		return x.Generation
-	}
-	return 0
 }
 
 type AccountLookup struct {
@@ -387,6 +379,8 @@ type PasswordChange struct {
 	CurrentPassword []byte                 `protobuf:"bytes,2,opt,name=current_password,json=currentPassword,proto3" json:"current_password,omitempty"`
 	NextPassword    []byte                 `protobuf:"bytes,3,opt,name=next_password,json=nextPassword,proto3" json:"next_password,omitempty"`
 	SecondFactor    string                 `protobuf:"bytes,4,opt,name=second_factor,json=secondFactor,proto3" json:"second_factor,omitempty"`
+	// 取自原访问会话。目录不得用请求期间重新读取的主体版本替代。
+	ExpectedVersion uint64 `protobuf:"varint,5,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -447,6 +441,13 @@ func (x *PasswordChange) GetSecondFactor() string {
 		return x.SecondFactor
 	}
 	return ""
+}
+
+func (x *PasswordChange) GetExpectedVersion() uint64 {
+	if x != nil {
+		return x.ExpectedVersion
+	}
+	return 0
 }
 
 type SubjectSwitch struct {
@@ -1761,6 +1762,8 @@ type ChangePasswordRequest struct {
 	CurrentPassword []byte                 `protobuf:"bytes,2,opt,name=current_password,json=currentPassword,proto3" json:"current_password,omitempty"`
 	NextPassword    []byte                 `protobuf:"bytes,3,opt,name=next_password,json=nextPassword,proto3" json:"next_password,omitempty"`
 	SecondFactor    string                 `protobuf:"bytes,4,opt,name=second_factor,json=secondFactor,proto3" json:"second_factor,omitempty"`
+	// 取自原访问会话。目录不得用请求期间重新读取的主体版本替代。
+	ExpectedVersion uint64 `protobuf:"varint,5,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1821,6 +1824,13 @@ func (x *ChangePasswordRequest) GetSecondFactor() string {
 		return x.SecondFactor
 	}
 	return ""
+}
+
+func (x *ChangePasswordRequest) GetExpectedVersion() uint64 {
+	if x != nil {
+		return x.ExpectedVersion
+	}
+	return 0
 }
 
 // 由 SessionResult 派生，供 InspectSession 使用。
@@ -3450,14 +3460,12 @@ var File_base_auth_v1_message_credential_proto protoreflect.FileDescriptor
 
 const file_base_auth_v1_message_credential_proto_rawDesc = "" +
 	"\n" +
-	"%base/auth/v1/message_credential.proto\x12\fbase.auth.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\"\x85\x01\n" +
+	"%base/auth/v1/message_credential.proto\x12\fbase.auth.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\"n\n" +
 	"\n" +
 	"AccountRef\x12$\n" +
 	"\ttenant_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantId\x12(\n" +
 	"\n" +
-	"account_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\taccountId\x12'\n" +
-	"\n" +
-	"generation\x18\x03 \x01(\x04B\a\xbaH\x042\x02 \x00R\n" +
+	"account_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\taccountIdJ\x04\b\x03\x10\x04R\n" +
 	"generation\"K\n" +
 	"\rAccountLookup\x12:\n" +
 	"\aaccount\x18\x01 \x01(\v2\x18.base.auth.v1.AccountRefB\x06\xbaH\x03\xc8\x01\x01R\aaccount\"x\n" +
@@ -3480,14 +3488,15 @@ const file_base_auth_v1_message_credential_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\fB\n" +
 	"\xbaH\az\x05\x10\x01\x18\x80\bR\bpassword\x12<\n" +
 	"\tdevice_id\x18\x03 \x01(\tB\x1f\xbaH\x1cr\x1a2\x18^[A-Za-z0-9._~-]{1,128}$R\bdeviceId\x12-\n" +
-	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"\xe3\x01\n" +
+	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"\x97\x02\n" +
 	"\x0ePasswordChange\x12:\n" +
 	"\aaccount\x18\x01 \x01(\v2\x18.base.auth.v1.AccountRefB\x06\xbaH\x03\xc8\x01\x01R\aaccount\x125\n" +
 	"\x10current_password\x18\x02 \x01(\fB\n" +
 	"\xbaH\az\x05\x10\x01\x18\x80\bR\x0fcurrentPassword\x12/\n" +
 	"\rnext_password\x18\x03 \x01(\fB\n" +
 	"\xbaH\az\x05\x10\x01\x18\x80\bR\fnextPassword\x12-\n" +
-	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"\xb5\x01\n" +
+	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\x122\n" +
+	"\x10expected_version\x18\x05 \x01(\x04B\a\xbaH\x042\x02 \x00R\x0fexpectedVersion\"\xb5\x01\n" +
 	"\rSubjectSwitch\x12:\n" +
 	"\aaccount\x18\x01 \x01(\v2\x18.base.auth.v1.AccountRefB\x06\xbaH\x03\xc8\x01\x01R\aaccount\x122\n" +
 	"\x10expected_version\x18\x02 \x01(\x04B\a\xbaH\x042\x02 \x00R\x0fexpectedVersion\x12'\n" +
@@ -3590,14 +3599,15 @@ const file_base_auth_v1_message_credential_proto_rawDesc = "" +
 	"\aversion\x18\x01 \x01(\x04R\aversion\x12\x1a\n" +
 	"\bdisabled\x18\x02 \x01(\bR\bdisabled\x12\x18\n" +
 	"\apending\x18\x03 \x01(\bR\apending\x12!\n" +
-	"\fhas_password\x18\x04 \x01(\bR\vhasPassword\"\xea\x01\n" +
+	"\fhas_password\x18\x04 \x01(\bR\vhasPassword\"\x9e\x02\n" +
 	"\x15ChangePasswordRequest\x12:\n" +
 	"\aaccount\x18\x01 \x01(\v2\x18.base.auth.v1.AccountRefB\x06\xbaH\x03\xc8\x01\x01R\aaccount\x125\n" +
 	"\x10current_password\x18\x02 \x01(\fB\n" +
 	"\xbaH\az\x05\x10\x01\x18\x80\bR\x0fcurrentPassword\x12/\n" +
 	"\rnext_password\x18\x03 \x01(\fB\n" +
 	"\xbaH\az\x05\x10\x01\x18\x80\bR\fnextPassword\x12-\n" +
-	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"\xca\x03\n" +
+	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\x122\n" +
+	"\x10expected_version\x18\x05 \x01(\x04B\a\xbaH\x042\x02 \x00R\x0fexpectedVersion\"\xca\x03\n" +
 	"\x16InspectSessionResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x122\n" +
 	"\aaccount\x18\x02 \x01(\v2\x18.base.auth.v1.AccountRefR\aaccount\x12'\n" +

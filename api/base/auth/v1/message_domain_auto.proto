@@ -191,13 +191,11 @@ message SubjectDetailReply {
   string subject_tenant_id = 4;
   // 目录账号 ID
   string account_id = 5;
-  // 账号创建代次
-  uint64 generation = 6;
   // 主体已停用
   bool disabled = 7;
   // 统一吊销版本
   uint64 version = 8;
-  // 账号代次内不可变的开通操作号
+  // 不可变的开通操作号
   string operation_id = 9;
   // 等待目录确认开通
   bool pending = 10;
