@@ -136,17 +136,17 @@ func ErrorNotAcceptable(format string, args ...interface{}) *errors.Error {
 }
 
 // 与401响应类似，只不过客户端必须在代理服务器上进行身份验证。
-func IsProxyAuthenticationEquired(err error) bool {
+func IsProxyAuthenticationRequired(err error) bool {
 	if err == nil {
 		return false
 	}
 	e := errors.FromError(err)
-	return e.Reason == ErrorReason_PROXY_AUTHENTICATION_EQUIRED.String() && e.Code == 407
+	return e.Reason == ErrorReason_PROXY_AUTHENTICATION_REQUIRED.String() && e.Code == 407
 }
 
 // 与401响应类似，只不过客户端必须在代理服务器上进行身份验证。
-func ErrorProxyAuthenticationEquired(format string, args ...interface{}) *errors.Error {
-	return errors.New(407, ErrorReason_PROXY_AUTHENTICATION_EQUIRED.String(), fmt.Sprintf(format, args...))
+func ErrorProxyAuthenticationRequired(format string, args ...interface{}) *errors.Error {
+	return errors.New(407, ErrorReason_PROXY_AUTHENTICATION_REQUIRED.String(), fmt.Sprintf(format, args...))
 }
 
 // 请求超时。客户端没有在服务器预备等待的时间内完成一个请求的发送。客户端可以随时再次提交这一请求而无需进行任何更改。

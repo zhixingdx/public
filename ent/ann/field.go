@@ -26,12 +26,11 @@ const (
 type Field struct {
 	// PB 的序号
 	PbIndex int
+	// ReservedPbIndexes 随该字段在请求和响应中封存已退役的字段号，不得与表内字段复用。
+	ReservedPbIndexes []int
 
 	// 表示单字段唯一索引（可忽略 sass 字段，减少 key 长度，并支持某些场景与 sass 字段无关的查询，例如通过域名/appid 反查配置）
 	OnlyUnique bool
-
-	// 当传入 zero 值如 “”或 0 时，清除数据库的值为 null (这在唯一索引时是必须的) 处理 字符串 数字 和 时间
-	SetNullOnZero bool
 
 	// 特殊字段定义 之所以放在字段里定义是为了可以直接使用字段的 mixin
 	// 是否是操作字段 一张表只能有一个操作字段 当 false 默认为 ID
@@ -88,9 +87,6 @@ type Field struct {
 	DefaultFn *FieldFunc
 	// 更新值 用于 生成更新值的方法 ent 默认值不带 ctx，无法获取用户相关的数据
 	UpdateFn *FieldFunc
-
-	// 当有值时 pb 使用 int64 并根据值是 秒还是毫秒在 service 层转换 time.Time
-	PBTimeToType PBTimeType
 
 	// 表示该字段存储需要加密, 仅在 data 层使用
 	Encrypt bool
@@ -218,16 +214,6 @@ const (
 	FnPortalTypeOnly FnPortalType = "only"
 	// FnPortalTypeNot 不在 Portal 层执行
 	FnPortalTypeNot FnPortalType = "not"
-)
-
-// PBTimeType pb 的时间类型
-type PBTimeType string
-
-const (
-	// PBTimeTypeSecond 秒
-	PBTimeTypeSecond PBTimeType = "second"
-	// PBTimeTypeMillisecond 毫秒
-	PBTimeTypeMillisecond PBTimeType = "milli"
 )
 
 // JSONArrQueryType JSON 数组查询类型
@@ -431,6 +417,12 @@ func GetFieldsConfig(node *gen.Type) map[string]*Field {
 			log.Fatalf("字段 %s 的 pbIndex 重复", field.Name)
 		}
 		indexMap[config.PbIndex] = true
+		for _, retired := range config.ReservedPbIndexes {
+			if !isValidProtoFieldNumber(retired) || indexMap[retired] {
+				log.Fatalf("字段 %s 的保留字段号 %d 非法、重复或与其他字段冲突", field.Name, retired)
+			}
+			indexMap[retired] = true
+		}
 		if config.OnlyUnique {
 			_, iB := lo.Find(node.Indexes, func(item *gen.Index) bool {
 				return len(item.Columns) == 1 && strings.EqualFold(item.Columns[0], field.Name)

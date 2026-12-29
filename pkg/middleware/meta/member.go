@@ -23,7 +23,7 @@ func SetMemberID(ctx context.Context, memberID string) context.Context {
 func GetRequiredMemberID(ctx context.Context) (string, error) {
 	md, _ := metadata.FromServerContext(ctx)
 	values := md.Values(MemberIDHeader)
-	if len(values) != 1 || !ValidTenantID(values[0]) {
+	if len(values) != 1 || !ValidMetadataID(values[0]) {
 		return "", fault.ErrorUnauthorized("expected one valid member identity")
 	}
 	return values[0], nil

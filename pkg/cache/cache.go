@@ -8,7 +8,13 @@ import (
 
 // Cache 利用 go 接口的特性，将所有的缓存操作都抽象到这里 实现与存储无关的缓存操作
 type Cache interface {
-	// IsEmpty 判断缓存是否为空
+	// ReadTable 对未命中键登记短期回源标记，refresh 显式刷新已有键。
+	ReadTable(ctx context.Context, keys []string, refresh bool) (map[string]TableEntry, error)
+	// FillTable 仅当原标记仍存在时写入，返回被失效或已过期的行数。
+	FillTable(ctx context.Context, entries map[string]TableEntry) (int, error)
+	// DeleteTable 在与 ReadTable 和 FillTable 相同的命名空间失效。
+	DeleteTable(ctx context.Context, keys ...string) error
+	// IsEmpty 判断是否命中负缓存，合法空串是普通数据
 	IsEmpty(value string) bool
 	// Get 获取缓存
 	Get(ctx context.Context, key string) (string, error)

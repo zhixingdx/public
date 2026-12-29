@@ -12,7 +12,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/pkg/safehttp"
 )
 
@@ -34,7 +34,7 @@ type httpDriver struct {
 	client *http.Client
 }
 
-// NewModelClient 为非流式推理预留整个请求预算来等待响应头，沿用统一的目标校验。
+// NewModelClient 构造通用出站 HTTP 客户端，统一校验目标并为响应头预留完整请求时限。
 func NewModelClient(privateTargets map[string][]string) (*http.Client, error) {
 	return safehttp.NewPublicClientWithHeaderTimeout(config.DefaultAITimeout, config.DefaultAITimeout, privateTargets)
 }
@@ -162,10 +162,8 @@ func (r *httpDriver) requestWithHeaders(ctx context.Context, connection *Connect
 }
 
 // decodeJSON 拒绝超限或厂商错误信封，不把错误原文拼入任何返回值。
-func (r *httpDriver) decodeJSON(ctx context.Context, response *http.Response, result any) error {
-	// 读取与协议错误已经决定运行结果，关闭传输的错误不能覆盖原有业务状态。
-	defer func() { _ = response.Body.Close() }()
-	body, err := io.ReadAll(io.LimitReader(response.Body, externalAgentBodyLimit+1))
+func (r *httpDriver) decodeJSON(ctx context.Context, source io.Reader, result any) error {
+	body, err := io.ReadAll(io.LimitReader(source, externalAgentBodyLimit+1))
 	if err != nil || len(body) > externalAgentBodyLimit || externalAgentEnvelopeFailed(body) || json.Unmarshal(body, result) != nil {
 		return r.providerError(ctx)
 	}
@@ -188,9 +186,8 @@ func externalAgentEnvelopeFailed(body []byte) bool {
 }
 
 // consumeSSE 有界读取 SSE 帧，不消费推理或工具原文；没有协议终态的断流不能被误判为成功。
-func (r *httpDriver) consumeSSE(ctx context.Context, response *http.Response, onEvent func(string, []byte) (bool, error)) error {
-	defer func() { _ = response.Body.Close() }()
-	limited := &io.LimitedReader{R: response.Body, N: externalAgentStreamLimit + 1}
+func (r *httpDriver) consumeSSE(ctx context.Context, source io.Reader, onEvent func(string, []byte) (bool, error)) error {
+	limited := &io.LimitedReader{R: source, N: externalAgentStreamLimit + 1}
 	scanner := bufio.NewScanner(limited)
 	scanner.Buffer(make([]byte, 4096), externalAgentFrameLimit)
 	var event string

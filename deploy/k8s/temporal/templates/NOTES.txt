@@ -1,1 +1,0 @@
-集群内 Temporal gRPC 入口为 {{ include "temporal.frontendAddress" (index .Subcharts "temporal") }}。

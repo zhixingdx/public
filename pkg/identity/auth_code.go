@@ -8,6 +8,7 @@ import (
 
 	km "github.com/go-kratos/kratos/v3/metadata"
 	"github.com/zhixingdx/public/api/apicommon/v1"
+	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"google.golang.org/grpc/metadata"
 )
 
@@ -17,7 +18,7 @@ type AuthCodeTokens map[string]string
 func (tokens AuthCodeTokens) Validate() error {
 	seen := map[string]bool{}
 	for service, token := range tokens {
-		if (service != "base-user" && service != "base-iam" && service != "shared-member" && service != "base-safe") || len(token) < 32 || strings.IndexFunc(token, func(r rune) bool { return r <= 32 || r >= 127 }) >= 0 || seen[token] {
+		if !meta.ValidWorkloadName(service) || len(token) < 32 || strings.IndexFunc(token, func(r rune) bool { return r <= 32 || r >= 127 }) >= 0 || seen[token] {
 			return errors.New("authCodeTokens 需要按认证服务设置独立的至少 32 字节可打印凭据")
 		}
 		seen[token] = true
@@ -26,13 +27,18 @@ func (tokens AuthCodeTokens) Validate() error {
 }
 
 // CodeActor 优先使用可信人员上下文。仅签发和核验登录前验证码时可使用调用服务凭据。
-// safe 按业务来源验证认证服务；notify 只接受 safe 代为投递，并保存原认证服务身份。
-func (tokens AuthCodeTokens) CodeActor(ctx context.Context, call *apicommon.BizCall, caller string) (Actor, error) {
+// 调用方必须另行核对工作负载证书与业务来源一致。
+func (tokens AuthCodeTokens) CodeActor(ctx context.Context, call *apicommon.BizCall) (Actor, error) {
+	return tokens.RelayCodeActor(ctx, call, call.GetService())
+}
+
+// RelayCodeActor 按已验证中转服务的独立凭据认证，投递记录保留原始业务来源。
+func (tokens AuthCodeTokens) RelayCodeActor(ctx context.Context, call *apicommon.BizCall, caller string) (Actor, error) {
 	md, _ := km.FromServerContext(ctx)
 	if len(md.Values("x-md-global-user-id"))+len(md.Values("x-md-global-member-id"))+len(md.Values("x-md-global-staff-id")) > 0 {
 		return FromContext(ctx)
 	}
-	if call.GetService() != "base-user" && call.GetService() != "base-iam" && call.GetService() != "shared-member" {
+	if !meta.ValidWorkloadName(call.GetService()) || !meta.ValidWorkloadName(caller) {
 		return Actor{}, ErrPersonRequired
 	}
 	switch call.GetAction() {

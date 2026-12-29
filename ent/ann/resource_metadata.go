@@ -1,4 +1,4 @@
-// Package ann 提供 Yimoka 使用的 Ent Schema 注解合同。
+// Package ann 提供生成器使用的 Ent Schema 注解。
 package ann
 
 const (

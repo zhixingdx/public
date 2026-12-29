@@ -1,5 +1,0 @@
-scoped:
-  GET:
-  - read
-  - regions/children
-  - regions/lookup

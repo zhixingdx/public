@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -141,7 +141,7 @@ func ExpandConfig(c *config.Config) error {
 			}
 		}
 		if d.ObjectStore != nil {
-			if err := expandField("data.objectStore.secretID", &d.ObjectStore.SecretID); err != nil {
+			if err := expandField("data.objectStore.secretId", &d.ObjectStore.SecretId); err != nil {
 				return err
 			}
 			if err := expandField("data.objectStore.secretKey", &d.ObjectStore.SecretKey); err != nil {
@@ -150,7 +150,7 @@ func ExpandConfig(c *config.Config) error {
 		}
 	}
 	if u := c.Upload; u != nil {
-		if err := expandField("upload.secretID", &u.SecretID); err != nil {
+		if err := expandField("upload.secretId", &u.SecretId); err != nil {
 			return err
 		}
 		if err := expandField("upload.secretKey", &u.SecretKey); err != nil {

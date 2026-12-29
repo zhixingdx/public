@@ -23,7 +23,7 @@ import (
 
 const Header = "X-Tenant-Validity"
 
-type issuer func(context.Context, string) (*pb.IssueTenantValidityReply, error)
+type issuer func(context.Context, string) (*pb.IssueTenantValidityResponse, error)
 type gate struct {
 	afterExpiry []string
 	common      *lang.CommonLang
@@ -44,13 +44,11 @@ type result struct {
 }
 type resultKey struct{}
 
-func validUnit(id string) bool { return len(id) <= 15 && id != "0" && !strings.HasPrefix(id, "r:") }
-
 // resourceScope 只使用业务中间件核实后的资源身份。通用 metadata 允许系统域和较长的角色标识，
 // 订阅凭证只接受租户服务可登记的单位，渠道也必须无歧义。
 func resourceScope(ctx context.Context) (scope, bool) {
 	id, err := meta.GetTenantID(ctx)
-	if err != nil || !validUnit(id) {
+	if err != nil || !meta.ValidUnitID(id) {
 		return scope{}, false
 	}
 	md, _ := metadata.FromServerContext(ctx)

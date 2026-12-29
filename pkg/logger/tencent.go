@@ -6,7 +6,7 @@ import (
 	"time"
 
 	cls "github.com/tencentcloud/tencentcloud-cls-sdk-go"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
 	"google.golang.org/protobuf/proto"
 )
@@ -63,7 +63,7 @@ func (log *tencentLog) Log(level log.Level, keyValues ...interface{}) error {
 	}
 
 	// 发送到腾讯云日志
-	err := log.producer.SendLog(log.opts.TopicID, logInst, nil)
+	err := log.producer.SendLog(log.opts.TopicId, logInst, nil)
 
 	// 如果配置了同时输出到标准输出
 	if log.stdLogger != nil {

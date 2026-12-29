@@ -7,7 +7,7 @@ import (
 
 	"github.com/go-kratos/kratos/v3/middleware"
 	iam "github.com/zhixingdx/public/api/base/iam/v1"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/lang"
 	"google.golang.org/grpc"
@@ -38,7 +38,7 @@ func (g *SharedIAM) Conn(endpoint string) (*grpc.ClientConn, error) {
 		return nil, fmt.Errorf("base-iam 地址不能为空")
 	}
 	if g == nil {
-		return rpcclient.ConnectWithConfig(addr, nil, "base-iam")
+		return nil, fmt.Errorf("base-iam 连接组未初始化")
 	}
 	g.mu.Lock()
 	defer g.mu.Unlock()
@@ -68,8 +68,8 @@ func (g *SharedIAM) Middleware(c *config.Auth, list *ListConf, l *lang.CommonLan
 	return NewAuthMiddlewareWithConn(c, conn, list, l)
 }
 
-// PortalPlusClient 复用共享连接创建 BaseIamPortalPlusClient（地址为空时返回 nil）。
-func (g *SharedIAM) PortalPlusClient(endpoint string) (iam.BaseIamPortalPlusClient, error) {
+// InternalClient 复用共享连接创建 IamInternalServiceClient（地址为空时返回 nil）。
+func (g *SharedIAM) InternalClient(endpoint string) (iam.IamInternalServiceClient, error) {
 	addr := strings.TrimSpace(endpoint)
 	if addr == "" {
 		return nil, nil
@@ -78,20 +78,7 @@ func (g *SharedIAM) PortalPlusClient(endpoint string) (iam.BaseIamPortalPlusClie
 	if err != nil {
 		return nil, err
 	}
-	return iam.NewBaseIamPortalPlusClient(conn), nil
-}
-
-// ManagePlusClient 复用共享连接创建 BaseIamManagePlusClient（地址为空时返回 nil）。
-func (g *SharedIAM) ManagePlusClient(endpoint string) (iam.BaseIamManagePlusClient, error) {
-	addr := strings.TrimSpace(endpoint)
-	if addr == "" {
-		return nil, nil
-	}
-	conn, err := g.Conn(addr)
-	if err != nil {
-		return nil, err
-	}
-	return iam.NewBaseIamManagePlusClient(conn), nil
+	return iam.NewIamInternalServiceClient(conn), nil
 }
 
 // Close 幂等关闭全部已打开的共享 base-iam 连接。

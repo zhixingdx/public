@@ -95,7 +95,8 @@ func validPrivateTargetHost(host string) bool {
 			return false
 		}
 		for _, ch := range label {
-			if !(ch >= 'a' && ch <= 'z' || ch >= '0' && ch <= '9' || ch == '-') {
+			allowed := ch >= 'a' && ch <= 'z' || ch >= '0' && ch <= '9' || ch == '-'
+			if !allowed {
 				return false
 			}
 		}

@@ -27,7 +27,7 @@ func (Attachment) Fields() []ent.Field {
 				S3Presign: true,
 				Query:     ann.FieldQuery{Disabled: true},
 				PB: ann.FieldPB{
-					Package: "api.apicommon",
+					Package: "apicommon.v1",
 					Import:  "apicommon/v1/file.proto",
 				},
 			}),
@@ -54,7 +54,7 @@ func (m AttachmentI18n) Fields() []ent.Field {
 				PortalI18NEditablePbIndex: portalAttachmentI18NPbIndex,
 				Query:                     ann.FieldQuery{Disabled: true},
 				PB: ann.FieldPB{
-					Package: "api.apicommon",
+					Package: "apicommon.v1",
 					Import:  "apicommon/v1/file.proto",
 				},
 			}),
@@ -78,7 +78,7 @@ func (AttachmentNotQueryReply) Fields() []ent.Field {
 				NotQueryReply: true,
 				Query:         ann.FieldQuery{Disabled: true},
 				PB: ann.FieldPB{
-					Package: "api.apicommon",
+					Package: "apicommon.v1",
 					Import:  "apicommon/v1/file.proto",
 				},
 			}),
@@ -106,7 +106,7 @@ func (m AttachmentI18nNotQueryReply) Fields() []ent.Field {
 				NotQueryReply:             true,
 				Query:                     ann.FieldQuery{Disabled: true},
 				PB: ann.FieldPB{
-					Package: "api.apicommon",
+					Package: "apicommon.v1",
 					Import:  "apicommon/v1/file.proto",
 				},
 			}),

@@ -1,3 +1,0 @@
-server:
-  httpManage: {addr: "0.0.0.0:11002", timeout: 15s}
-  httpPortal: {addr: "0.0.0.0:12002", timeout: 15s}

@@ -5,17 +5,16 @@ import (
 	"errors"
 	"strings"
 	"sync"
-	"sync/atomic"
 	"time"
 
 	"github.com/zhixingdx/public/api/apicommon/v1"
 	pb "github.com/zhixingdx/public/api/base/audit/v1"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
+	"go.opentelemetry.io/otel"
 	"google.golang.org/protobuf/encoding/protojson"
-	"google.golang.org/protobuf/proto"
 )
 
 // ErrUnavailable 表示可靠存档依赖不可用，出站原始错误不进入用户消息。
@@ -59,33 +58,28 @@ type PreparedRestore struct {
 	ManagePlane        bool
 }
 
-// Runtime 统一同步存档和有界尽力发送，由接入服务的生命周期管理。
+// Runtime 统一同步存档与源库事务发件箱，由接入服务的生命周期管理。
 type Runtime struct {
+	metrics       runtimeMetrics
 	archiveStore  RecoveryStore
 	producer      *ProducerClient
 	logger        *log.Helper
 	mu            sync.Mutex
-	queue         chan TenantRecord
-	bytes         int
+	outbox        RecoveryStore
+	wake          chan struct{}
 	closed        bool
 	wg            sync.WaitGroup
 	stop          context.CancelFunc
 	sourceService string
-	dropped       atomic.Uint64
 }
 
-// NewRuntime 仅在显式接入服务创建发送 worker，缺少稳定来源时拒绝启动。
+// NewRuntime 校验稳定来源，普通投递在绑定本地发件箱后启动。
 func NewRuntime(c *config.Config, service string, logger *log.Helper) (*Runtime, error) {
 	producer, err := NewProducerClient(c, service)
 	if err != nil {
 		return nil, err
 	}
-	ctx, cancel := context.WithCancel(context.Background())
-	r := &Runtime{producer: producer, sourceService: service, logger: logger, queue: make(chan TenantRecord, 1000), stop: cancel}
-	for i := 0; i < 2; i++ {
-		r.wg.Add(1)
-		go r.sendLoop(ctx)
-	}
+	r := &Runtime{metrics: newRuntimeMetrics(otel.Meter("github.com/zhixingdx/public/pkg/audit")), producer: producer, sourceService: service, logger: logger}
 	return r, nil
 }
 
@@ -114,29 +108,36 @@ func (r *Runtime) ResolveTenant(ctx context.Context, resourceTenantID string) st
 			ctxTenant = strings.TrimSpace(tenantID)
 		}
 	}
-	if meta.ValidTenantID(ctxTenant) && (r.producer == nil || r.producer.routeManage(ctxTenant) != nil) {
+	if meta.ValidTenantID(ctxTenant) && (r.producer == nil || r.producer.route(ctxTenant) != nil) {
 		return ctxTenant
 	}
 	return r.UnscopedTenant()
 }
 
-// ReadOwnPayload 通过生产者既有的连接回读审计正文，按管理面或门户面路由并由 base-audit 校验来源和记录访问。
-func (r *Runtime) ReadOwnPayload(ctx context.Context, tenantID, service, recordID, purpose string) (*pb.PayloadReply, error) {
-	if r.producer.useManage(tenantID, IsManagePlane(ctx)) {
-		client, callCtx, err := r.producer.manageClient(ctx, tenantID)
-		if err != nil {
-			return nil, err
-		}
-		return client.GetPayload(callCtx, &pb.ManageGetPayloadRequest{
-			TenantID: tenantID, RecordID: recordID, Purpose: purpose, SourceService: service, SourceDeploymentID: r.producer.SourceDeploymentID,
-		})
-	}
-	client, callCtx, err := r.producer.tenantClient(ctx, tenantID)
+// Payload 提供两种归属模式共有的审计正文投影。
+type Payload interface {
+	GetMetadata() *pb.RecordSummary
+	GetKind() string
+	GetChanges() []*pb.Change
+	GetSnapshot() string
+	GetOmittedFields() []string
+	GetPayloadSchemaVersion() int32
+}
+
+// ReadOwnPayload 按冻结的资源租户选取生产者连接，来源和回读权限由审计服务核验。
+func (r *Runtime) ReadOwnPayload(ctx context.Context, tenantID, service, recordID, purpose string) (Payload, error) {
+	platform := r.producer.useManage(tenantID, IsManagePlane(ctx))
+	client, callCtx, err := r.producer.client(ctx, tenantID, platform)
 	if err != nil {
 		return nil, err
 	}
+	if platform {
+		return client.GetPlatformPayload(callCtx, &pb.GetPlatformPayloadRequest{
+			TenantId: tenantID, RecordId: recordID, Purpose: purpose, SourceService: service, SourceDeploymentId: r.producer.SourceDeploymentID,
+		})
+	}
 	return client.GetPayload(callCtx, &pb.GetPayloadRequest{
-		RecordID: recordID, Purpose: purpose, SourceService: service, SourceDeploymentID: r.producer.SourceDeploymentID,
+		RecordId: recordID, Purpose: purpose, SourceService: service, SourceDeploymentId: r.producer.SourceDeploymentID,
 	})
 }
 
@@ -175,7 +176,7 @@ func (r *Runtime) Record(ctx context.Context, policy DataPolicy, id, operation s
 		record.CaptureMode = "change_set"
 	}
 	record.Outcome = "success"
-	record.ActorID, record.ActorType = ResolveActor(ctx, policy.Service)
+	record.ActorId, record.ActorType = ResolveActor(ctx, policy.Service)
 	SetSourceMetadata(record, r.producer.SourceEnvironment, r.producer.ServiceVersion)
 	return record
 }
@@ -204,8 +205,10 @@ func ResolveActor(ctx context.Context, fallbackService string) (string, string) 
 func (r *Runtime) NewPreparedRestore(ctx context.Context, tenantID, service, recordID, restoredBizID string) PreparedRestore {
 	actorID, actorType := ResolveActor(ctx, service)
 	deployment := service + "/default"
+	manage := IsManagePlane(ctx)
 	if r != nil && r.producer != nil && r.producer.SourceDeploymentID != "" {
 		deployment = r.producer.SourceDeploymentID
+		manage = r.producer.useManage(tenantID, manage)
 	}
 	return PreparedRestore{
 		TenantID:           tenantID,
@@ -215,7 +218,7 @@ func (r *Runtime) NewPreparedRestore(ctx context.Context, tenantID, service, rec
 		RestoredBizID:      restoredBizID,
 		ActorID:            actorID,
 		ActorType:          actorType,
-		ManagePlane:        IsManagePlane(ctx),
+		ManagePlane:        manage,
 	}
 }
 
@@ -236,91 +239,23 @@ func RecordBytes(record *Record) (int, error) {
 	return len(raw), nil
 }
 
-// TryAppend 复制不可变事件且不等待队列空位，容量或编码失败只作安全诊断。
-func (r *Runtime) TryAppend(event TenantRecord) {
-	if r == nil {
-		return
-	}
-	size, err := RecordBytes(event.Record)
-	if err != nil || event.TenantID == "" {
-		r.Diagnose("projection")
-		return
-	}
-	if !event.ManagePlane && isMarkedManageEvent(event.Record.EventID) {
-		event.ManagePlane = true
-	}
-	event.Record = proto.Clone(event.Record).(*Record)
-	stage := ""
-	r.mu.Lock()
-	switch {
-	case r.closed:
-		stage = "closed"
-	case r.bytes+size > 16*1024*1024:
-		stage = "queue_bytes"
-	default:
-		select {
-		case r.queue <- event:
-			r.bytes += size
-		default:
-			stage = "queue_full"
-		}
-	}
-	r.mu.Unlock()
-	// 日志沿用统一安全诊断，放在队列锁外，避免日志写入拖住 worker 或 Close。
-	if stage != "" {
-		r.Diagnose(stage)
-	}
-}
-
-// Diagnose 仅输出安全阶段分类，避免正文和底层 SQL/RPC 错误进入诊断。
+// Diagnose 按固定阶段统计失败，禁止输出正文和底层 SQL 或 RPC 错误。
 func (r *Runtime) Diagnose(stage string) {
 	if r == nil {
 		return
 	}
-	r.dropped.Add(1)
+	r.metrics.failure(stage)
 	r.logDiagnostic(stage)
 }
 
+// logDiagnostic 仅记录固定阶段名。
 func (r *Runtime) logDiagnostic(stage string) {
 	if r.logger != nil {
 		r.logger.Warnw("audit_stage", stage)
 	}
 }
 
-// Dropped 返回本进程普通事件丢弃及发送失败计数。
-func (r *Runtime) Dropped() uint64 {
-	if r == nil {
-		return 0
-	}
-	return r.dropped.Load()
-}
-
-// sendLoop 在固定 worker 内发送事件，网络等待不会阻塞业务调用。
-func (r *Runtime) sendLoop(parent context.Context) {
-	defer r.wg.Done()
-	for {
-		select {
-		case <-parent.Done():
-			return
-		case event, ok := <-r.queue:
-			if !ok {
-				return
-			}
-			size, _ := RecordBytes(event.Record)
-			r.mu.Lock()
-			r.bytes -= size
-			r.mu.Unlock()
-			ctx, cancel := context.WithTimeout(parent, 4*time.Second)
-			_, err := r.producer.BatchAppendWithScope(ctx, event.TenantID, event.ManagePlane, []*Record{event.Record})
-			cancel()
-			if err != nil {
-				r.Diagnose("append")
-			}
-		}
-	}
-}
-
-// Close 最多等待五秒排空，之后取消发送，且不会向已关闭通道入队。
+// Close 停止领取并取消本副本在途发送，未确认的源库记录留给下一轮补投。
 func (r *Runtime) Close() {
 	if r == nil {
 		return
@@ -331,17 +266,12 @@ func (r *Runtime) Close() {
 		return
 	}
 	r.closed = true
-	close(r.queue)
-	r.mu.Unlock()
-	done := make(chan struct{})
-	go func() { r.wg.Wait(); close(done) }()
-	select {
-	case <-done:
-	case <-time.After(5 * time.Second):
+	if r.stop != nil {
+		r.stop()
 	}
-	r.stop()
-	r.producer.Close()
+	r.mu.Unlock()
 	r.wg.Wait()
+	r.producer.Close()
 }
 
 // PrepareSoftDelete 在整个远端阶段共享四秒预算，只接受匹配的数据库持久化回执。
@@ -369,7 +299,7 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 	bodies := map[*Record]string{}
 	order := []groupKey{}
 	for _, event := range events {
-		if event.TenantID == "" || event.Record == nil || event.Record.CaptureMode != "resource_snapshot" || event.Record.DeleteMode != "soft" {
+		if !confirmableTenant(ctx, event.TenantID) || event.Record == nil || event.Record.CaptureMode != "resource_snapshot" || event.Record.DeleteMode != "soft" {
 			return nil, ErrProjection
 		}
 		envelope, body, err := archiveEnvelope(event.Record)
@@ -380,15 +310,11 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 			bodies[envelope] = body
 			event.Record = envelope
 		}
-		manage := parentManage || event.ManagePlane || isMarkedManageEvent(event.Record.EventID)
-		if r.producer.useManage(event.TenantID, manage) {
-			if r.producer.routeManage(event.TenantID) == nil {
-				return nil, ErrUnavailable
-			}
-		} else if r.producer.route(event.TenantID) == nil {
+		// 冻结本次归档实际使用的平面，补投不能随副本配置或请求上下文改变。
+		manage := r.producer.useManage(event.TenantID, parentManage || event.ManagePlane)
+		if r.producer.route(event.TenantID) == nil {
 			return nil, ErrUnavailable
 		}
-		event.ManagePlane = manage
 		key := groupKey{event.TenantID, event.Record.BizCall.GetAction(), manage}
 		if _, ok := groups[key]; !ok {
 			order = append(order, key)
@@ -411,16 +337,16 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 			}
 			byEvent := map[string]*Record{}
 			for _, record := range records {
-				byEvent[record.EventID] = record
+				byEvent[record.EventId] = record
 			}
 			for _, receipt := range receipts {
-				if receipt.StorageTarget != "database" || receipt.RecordID == "" {
+				if receipt.StorageTarget != "database" || receipt.RecordId == "" {
 					return nil, ErrInvalidReceipt
 				}
-				record := byEvent[receipt.EventID]
+				record := byEvent[receipt.EventId]
 				prepared = append(prepared, PreparedRecord{
 					TenantID: batch[0].TenantID, SourceService: record.BizCall.Service,
-					SourceDeploymentID: record.SourceDeploymentID, RecordID: receipt.RecordID,
+					SourceDeploymentID: record.SourceDeploymentId, RecordID: receipt.RecordId,
 					ManagePlane: key.manage, archiveBody: bodies[record],
 				})
 			}

@@ -128,6 +128,7 @@ func SyncEntities[T any](ctx context.Context, opts EntitySyncOptions[T]) (*SyncS
 	return stats, nil
 }
 
+// forEachBatch 按批次依次处理初始化记录，出错时停止后续写入。
 func forEachBatch[T any](items []*T, size int, fn func(batch []*T) error) error {
 	for i := 0; i < len(items); i += size {
 		end := i + size
@@ -141,6 +142,7 @@ func forEachBatch[T any](items []*T, size int, fn func(batch []*T) error) error 
 	return nil
 }
 
+// forEachBatchPairs 按批次保持关联项一一对应并执行同步。
 func forEachBatchPairs[T any](locals, remotes []*T, size int, fn func(locals, remotes []*T) error) error {
 	if len(locals) != len(remotes) {
 		return fmt.Errorf("批量更新本地与远端条目数不一致")

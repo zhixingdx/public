@@ -7,7 +7,6 @@ import (
 	"github.com/go-kratos/kratos/v3/middleware"
 	"github.com/go-kratos/kratos/v3/transport"
 	"github.com/samber/lo"
-	"github.com/zhixingdx/public/api/apicommon/v1"
 	iam "github.com/zhixingdx/public/api/base/iam/v1"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/pkg/lang"
@@ -20,6 +19,27 @@ type permissionAliasKey struct{}
 type permissionAlias struct {
 	operation string
 	target    string
+}
+
+type permissionObserverKey struct{}
+
+type permissionObserver struct {
+	operation string
+	observe   func(context.Context, any, error) context.Context
+}
+
+// ObserveStaffPermission 在员工认证中间件之前注册指定操作的权限结果处理器。
+// 仅对直接核验该操作的请求通知一次。处理器可在业务上下文中绑定本次授权，不能改变拒绝结果。
+func ObserveStaffPermission(operation string, observe func(context.Context, any, error) context.Context) middleware.Middleware {
+	observer := &permissionObserver{operation: operation, observe: observe}
+	return func(next middleware.Handler) middleware.Handler {
+		return func(ctx context.Context, req any) (any, error) {
+			if tr, ok := transport.FromServerContext(ctx); ok && tr.Operation() == operation {
+				ctx = context.WithValue(ctx, permissionObserverKey{}, observer)
+			}
+			return next(ctx, req)
+		}
+	}
 }
 
 // WithPermissionAlias 仅为指定入口复用一条已声明的 IAM 操作权限。
@@ -39,9 +59,9 @@ func permissionPath(ctx context.Context, operation string) string {
 
 func AuthMiddle(
 	// 获取用户信息
-	getInfo func(ctx context.Context, req *iam.StaffInfoRequest, opts ...grpc.CallOption) (*iam.AuthReply, error),
+	getInfo func(ctx context.Context, req *iam.GetStaffInfoRequest, opts ...grpc.CallOption) (*iam.GetStaffInfoResponse, error),
 	// 检查权限
-	checkStaffPermission func(ctx context.Context, in *iam.CheckStaffPermissionRequest, opts ...grpc.CallOption) (*apicommon.Bool, error),
+	checkStaffPermission func(ctx context.Context, in *iam.CheckStaffPermissionRequest, opts ...grpc.CallOption) (*iam.CheckStaffPermissionResponse, error),
 	whiteList []string,
 	grayList []string,
 	permissionWhiteList []string,
@@ -55,8 +75,8 @@ func AuthMiddle(
 // 当 restrictedTenantID 为空时（门户端），要求请求上下文携带唯一合法租户并校验与员工所属租户一致。
 func AuthMiddleWithTenant(
 	restrictedTenantID string,
-	getInfo func(ctx context.Context, req *iam.StaffInfoRequest, opts ...grpc.CallOption) (*iam.AuthReply, error),
-	checkStaffPermission func(ctx context.Context, in *iam.CheckStaffPermissionRequest, opts ...grpc.CallOption) (*apicommon.Bool, error),
+	getInfo func(ctx context.Context, req *iam.GetStaffInfoRequest, opts ...grpc.CallOption) (*iam.GetStaffInfoResponse, error),
+	checkStaffPermission func(ctx context.Context, in *iam.CheckStaffPermissionRequest, opts ...grpc.CallOption) (*iam.CheckStaffPermissionResponse, error),
 	whiteList []string,
 	grayList []string,
 	permissionWhiteList []string,
@@ -97,7 +117,7 @@ func AuthMiddleWithTenant(
 			hasReqTenant := false
 			if restrictedTenantID != "" {
 				authCtx = meta.ForceInjectTenantID(ctx, restrictedTenantID)
-			} else if !isManageOperation(operation) {
+			} else if !IsPlatformOperation(operation) {
 				reqTenant, err = meta.GetTenantID(ctx)
 				if err != nil {
 					if isGray {
@@ -111,7 +131,7 @@ func AuthMiddleWithTenant(
 				hasReqTenant = true
 			}
 
-			auth, err := getInfo(authCtx, &iam.StaffInfoRequest{Token: token, UserAgent: meta.GetUserAgent(ctx)})
+			auth, err := getInfo(authCtx, &iam.GetStaffInfoRequest{Token: token, UserAgent: meta.GetUserAgent(ctx)})
 			if err != nil {
 				if !isGray {
 					return nil, err
@@ -127,7 +147,7 @@ func AuthMiddleWithTenant(
 			}
 
 			staff := auth.Staff
-			staffTenant := strings.TrimSpace(staff.GetTenantID())
+			staffTenant := strings.TrimSpace(staff.GetTenantId())
 			if restrictedTenantID != "" {
 				if staffTenant != restrictedTenantID {
 					return nil, fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
@@ -144,7 +164,7 @@ func AuthMiddleWithTenant(
 			if !staff.Switch {
 				return nil, fault.ErrorForbidden("%s", commonLang.GetAccountDisabledMsg(ctx))
 			}
-			if staff.GetIsChangePassword() && operation != "/api.base.iam.BaseIamPortalPlus/ChangePassword" {
+			if staff.GetIsChangePassword() && operation != "/base.iam.v1.IamTenantService/ChangeMyPassword" {
 				fErr := fault.ErrorForbidden("%s", commonLang.GetPleaseChangePasswordMsg(ctx))
 				fErr.Metadata = map[string]string{"isChangePassword": "true"}
 				return auth, fErr
@@ -159,12 +179,16 @@ func AuthMiddleWithTenant(
 				return handler(ctx, req)
 			}
 			if !someList(operation, permissionWhiteList) {
-				has, err := checkStaffPermission(authCtx, &iam.CheckStaffPermissionRequest{Path: permissionPath(ctx, operation), StaffID: staff.Id})
+				path := permissionPath(ctx, operation)
+				has, err := checkStaffPermission(authCtx, &iam.CheckStaffPermissionRequest{Path: path, StaffId: staff.Id})
+				if err == nil && !has.GetValue() {
+					err = fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
+				}
+				if observer, ok := ctx.Value(permissionObserverKey{}).(*permissionObserver); ok && path == operation && observer.operation == operation {
+					ctx = observer.observe(ctx, req, err)
+				}
 				if err != nil {
 					return nil, err
-				}
-				if !has.GetValue() {
-					return nil, fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
 				}
 			}
 			return handler(ctx, req)
@@ -173,13 +197,13 @@ func AuthMiddleWithTenant(
 }
 
 // GetAuth 获取认证信息
-func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*iam.AuthReply, error) {
+func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*iam.GetStaffInfoResponse, error) {
 	// 先尝试服务内取
 	val := ctx.Value(staffAuthKey{})
 	if val == nil {
 		return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 	}
-	auth, ok := val.(*iam.AuthReply)
+	auth, ok := val.(*iam.GetStaffInfoResponse)
 	if !ok {
 		return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 	}
@@ -214,13 +238,13 @@ func StaffTenantID(ctx context.Context) string {
 	if restricted := strings.TrimSpace(RestrictedTenantID(ctx)); restricted != "" {
 		return restricted
 	}
-	if reply, ok := ctx.Value(staffAuthKey{}).(*iam.AuthReply); ok && reply != nil && reply.Staff != nil {
-		return strings.TrimSpace(reply.Staff.GetTenantID())
+	if reply, ok := ctx.Value(staffAuthKey{}).(*iam.GetStaffInfoResponse); ok && reply != nil && reply.Staff != nil {
+		return strings.TrimSpace(reply.Staff.GetTenantId())
 	}
 	return ""
 }
 
-func setAuth(ctx context.Context, auth *iam.AuthReply) context.Context {
+func setAuth(ctx context.Context, auth *iam.GetStaffInfoResponse) context.Context {
 	return context.WithValue(ctx, staffAuthKey{}, auth)
 }
 
@@ -231,10 +255,10 @@ func setRestrictedTenant(ctx context.Context, tenantID string) context.Context {
 type staffAuthKey struct{}
 type restrictedTenantKey struct{}
 
-// isManageOperation 判断 Kratos 操作名是否属于 Manage / ManagePlus 服务面。
-func isManageOperation(operation string) bool {
-	serviceName, _, ok := strings.Cut(strings.TrimPrefix(operation, "/"), "/")
-	return ok && (strings.HasSuffix(serviceName, "Manage") || strings.HasSuffix(serviceName, "ManagePlus"))
+// IsPlatformOperation 按 Kratos 完整方法名识别平台入口，未切换服务沿用 Manage 和 ManagePlus。
+func IsPlatformOperation(operation string) bool {
+	serviceName, method, ok := strings.Cut(strings.TrimPrefix(operation, "/"), "/")
+	return ok && method != "" && !strings.Contains(method, "/") && (strings.HasSuffix(serviceName, "PlatformService") || strings.HasSuffix(serviceName, "Manage") || strings.HasSuffix(serviceName, "ManagePlus"))
 }
 
 func someList(operation string, list []string) bool {
@@ -253,7 +277,7 @@ func someList(operation string, list []string) bool {
 }
 
 // SetAuthForTest 注入已认证上下文供跨包测试使用，不应在生产代码调用。
-func SetAuthForTest(ctx context.Context, auth *iam.AuthReply) context.Context {
+func SetAuthForTest(ctx context.Context, auth *iam.GetStaffInfoResponse) context.Context {
 	return setAuth(ctx, auth)
 }
 

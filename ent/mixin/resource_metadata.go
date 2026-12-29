@@ -98,7 +98,7 @@ func (config ResourceMetadata) Indexes() []ent.Index {
 	}
 }
 
-// Annotations 保存 owner/scope 单一事实源，供 Yimoka 在生成前校验表关系。
+// Annotations 保存 owner/scope 单一事实源，供生成器校验表关系。
 func (config ResourceMetadata) Annotations() []schema.Annotation {
 	return []schema.Annotation{
 		ann.ResourceMetadataStorage{

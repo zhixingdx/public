@@ -9,7 +9,7 @@ import (
 
 	kh "github.com/go-kratos/kratos/v3/transport/http"
 	pb "github.com/zhixingdx/public/api/base/subscription/v1"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/lang"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
@@ -77,13 +77,6 @@ func newGate(c *config.Config, listener string, common *lang.CommonLang) (*gate,
 	if ttl > tenanttoken.Lifetime {
 		return nil, nil, fmt.Errorf("tenantValidity.ttlSeconds 最大为 %d 秒", tenanttoken.Lifetime)
 	}
-	switch strings.ToLower(strings.TrimSpace(c.GetServer().GetEnv())) {
-	// Helm 使用完整命名空间作为 server.env，保留原标识供审计使用。
-	case "prod", "production", "prod-base", "production-base", "prod-shared", "production-shared":
-		if c.GetGrpcClientTLS() == nil {
-			return nil, nil, errors.New("生产环境启用 tenantValidity 需要 grpcClientTLS")
-		}
-	}
 	addr := strings.TrimSpace(c.GetServices()["base-subscription"])
 	project := c.GetProject()
 	if addr == "" || project == "" || strings.TrimSpace(project) != project {
@@ -107,7 +100,7 @@ func newGate(c *config.Config, listener string, common *lang.CommonLang) (*gate,
 	if err != nil {
 		return nil, nil, err
 	}
-	client := pb.NewBaseSubscriptionPortalPlusClient(conn)
+	client := pb.NewSubscriptionInternalServiceClient(conn)
 	if common == nil {
 		common = lang.NewCommonLang(c.GetCommonLangs(), log.DefaultLogger)
 	}
@@ -116,8 +109,8 @@ func newGate(c *config.Config, listener string, common *lang.CommonLang) (*gate,
 		metrics: newMetrics(listener, cfg.GetObserveOnly()),
 		project: project, observe: cfg.GetObserveOnly(), keys: keys, ttlSeconds: int64(ttl),
 		device: listener == "device",
-		issue: func(ctx context.Context, realm string) (*pb.IssueTenantValidityReply, error) {
-			return client.IssueTenantValidity(ctx, &pb.IssueTenantValidityRequest{Realm: realm, Project: project, TokenTTLSeconds: tokenTTL})
+		issue: func(ctx context.Context, realm string) (*pb.IssueTenantValidityResponse, error) {
+			return client.IssueTenantValidity(ctx, &pb.IssueTenantValidityRequest{Realm: realm, Project: project, TokenTtlSeconds: tokenTTL})
 		},
 	}
 	if g.observe {

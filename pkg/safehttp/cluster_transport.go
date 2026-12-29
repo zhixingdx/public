@@ -88,7 +88,7 @@ func WithConnectionPool(maxIdle, maxIdlePerHost, maxConnsPerHost int) TransportO
 	}
 }
 
-// NewClusterTransport 创建适用于平台配置的下游端点（模型推理、MinIO/S3、Hydra、内网网关）的安全 HTTP Transport：
+// NewClusterTransport 创建适用于平台配置的下游端点（模型推理、MinIO/S3、内网网关）的安全 HTTP Transport：
 // 默认禁用环境变量代理（Proxy: nil），在拨号层固定解析出的 IP，并无条件拦截全云厂商元数据（169.254.0.0/16、fe80::/10、
 // fd00:ec2::/32、100.100.100.200、metadata.google.internal 及子域）与未指定/多播/广播地址。
 func NewClusterTransport(opts ...TransportOption) *http.Transport {

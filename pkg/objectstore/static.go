@@ -15,7 +15,7 @@ import (
 	"github.com/go-kratos/kratos/v3/transport"
 	"github.com/samber/lo"
 	static "github.com/zhixingdx/public/api/base/static/v1"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
@@ -29,15 +29,7 @@ func WithManageTenant(ctx context.Context, tenantID string) context.Context {
 	return context.WithValue(ctx, manageTenantKey{}, strings.TrimSpace(tenantID))
 }
 
-func isManageOperation(operation string) bool {
-	idx := strings.LastIndex(operation, "/")
-	if idx <= 0 {
-		return false
-	}
-	svc := operation[:idx]
-	return strings.HasSuffix(svc, "Manage") || strings.HasSuffix(svc, "ManagePlus")
-}
-
+// withoutTenantMetadata 清除传入的租户元数据，避免污染平台文件请求。
 func withoutTenantMetadata(ctx context.Context) context.Context {
 	if md, ok := kratosmetadata.FromServerContext(ctx); ok {
 		cloned := md.Clone()
@@ -52,6 +44,7 @@ func withoutTenantMetadata(ctx context.Context) context.Context {
 	return ctx
 }
 
+// optionalTenantPtr 区分未指定租户和明确目标租户。
 func optionalTenantPtr(tenantID string) *string {
 	if tenantID == "" {
 		return nil
@@ -60,14 +53,14 @@ func optionalTenantPtr(tenantID string) *string {
 }
 
 // staticCallScope 区分门户与管理端对象存储调用：
-// 门户上下文走 PortalPlus；管理端上下文或无门户租户时走 ManagePlus 并显式传参。
+// 租户调用使用资源上下文，平台调用剥离会话租户并显式传参。
 func staticCallScope(ctx context.Context, requireWriteTenant bool) (useManage bool, tenantID string, callCtx context.Context) {
 	if explicit, ok := ctx.Value(manageTenantKey{}).(string); ok {
 		return true, explicit, withoutTenantMetadata(ctx)
 	}
 	isManage := auth.RestrictedTenantID(ctx) != ""
 	if !isManage {
-		if tr, ok := transport.FromServerContext(ctx); ok && isManageOperation(tr.Operation()) {
+		if tr, ok := transport.FromServerContext(ctx); ok && auth.IsPlatformOperation(tr.Operation()) {
 			isManage = true
 		}
 	}
@@ -86,14 +79,13 @@ func staticCallScope(ctx context.Context, requireWriteTenant bool) (useManage bo
 // StaticStore 通过 base-static 服务实现的 ObjectStore
 // 上传/下载通过预签名 URL + HTTP 直达 S3，gRPC 只交换凭证
 type StaticStore struct {
-	conn         *grpc.ClientConn
-	ownsConn     bool
-	manageClient static.BaseStaticManagePlusClient
-	plusClient   static.BaseStaticPortalPlusClient
-	httpClient   *http.Client
-	host         string
-	service      string
-	bucket       string
+	conn       *grpc.ClientConn
+	ownsConn   bool
+	client     static.StaticInternalServiceClient
+	httpClient *http.Client
+	host       string
+	service    string
+	bucket     string
 }
 
 // StaticConfig StaticStore 配置
@@ -108,7 +100,7 @@ type StaticConfig struct {
 	Host string
 }
 
-// NewStaticStoreWithConfig 基于全局配置创建连接至 base-static 的对象存储，自动启用 grpcClientTLS、注入服务身份并返回连接关闭函数。
+// NewStaticStoreWithConfig 基于全局配置创建连接至 base-static 的对象存储，自动启用 grpcClientTls、注入服务身份并返回连接关闭函数。
 func NewStaticStoreWithConfig(cfg *StaticConfig, rootConf *config.Config) (*StaticStore, func(), error) {
 	if cfg == nil || strings.TrimSpace(cfg.Endpoint) == "" {
 		return nil, nil, fmt.Errorf("StaticStore 配置缺少 staticEndpoint")
@@ -146,14 +138,13 @@ func NewStaticStoreWithConn(cfg *StaticConfig, conn *grpc.ClientConn) (*StaticSt
 	host = strings.TrimSuffix(host, "/")
 
 	return &StaticStore{
-		conn:         conn,
-		ownsConn:     false,
-		manageClient: static.NewBaseStaticManagePlusClient(conn),
-		plusClient:   static.NewBaseStaticPortalPlusClient(conn),
-		httpClient:   &http.Client{Timeout: 5 * time.Minute, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }},
-		host:         host,
-		service:      cfg.Service,
-		bucket:       cfg.Bucket,
+		conn:       conn,
+		ownsConn:   false,
+		client:     static.NewStaticInternalServiceClient(conn),
+		httpClient: &http.Client{Timeout: 5 * time.Minute, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }},
+		host:       host,
+		service:    cfg.Service,
+		bucket:     cfg.Bucket,
 	}, nil
 }
 
@@ -179,16 +170,16 @@ func (s *StaticStore) ConfirmTemporaryUploads(ctx context.Context, urls []string
 			Service: s.service, Bucket: s.bucket, Urls: batch, Scope: UploadScopeFromContext(ctx),
 		}
 		var (
-			reply *static.ConfirmTemporaryUploadsReply
+			reply interface{ GetUrls() map[string]string }
 			err   error
 		)
 		if useManage {
-			reply, err = s.manageClient.ConfirmTemporaryUploads(callCtx, &static.ManageConfirmTemporaryUploadsRequest{
-				TenantID: tenantID,
+			reply, err = s.client.ConfirmPlatformTemporaryUploads(callCtx, &static.ConfirmPlatformTemporaryUploadsRequest{
+				TenantId: tenantID,
 				Request:  inner,
 			})
 		} else {
-			reply, err = s.plusClient.ConfirmTemporaryUploads(callCtx, inner)
+			reply, err = s.client.ConfirmTemporaryUploads(callCtx, inner)
 		}
 		if err != nil {
 			return nil, NormalizeUploadError(err)
@@ -203,15 +194,15 @@ func (s *StaticStore) ConfirmTemporaryUploads(ctx context.Context, urls []string
 // UploadReader 使用 base-static 签发的私有 URL 直接流式上传已知长度内容。
 func (s *StaticStore) UploadReader(ctx context.Context, key string, reader io.Reader, size int64, contentType string) (string, error) {
 	dir, filename := splitKeyToDirAndFilename(key)
-	scope := &static.UploadScope{ActorType: "service", ActorID: s.service, Purpose: "SERVICE_FILE"}
+	scope := &static.UploadScope{ActorType: "service", ActorId: s.service, Purpose: "SERVICE_FILE"}
 	reply, err := s.IssueTemporaryUpload(ctx, &static.GetUploadCredentialRequest{Dir: dir, Type: contentType, Filename: filename, Private: lo.ToPtr(true), SizeBytes: size, Scope: scope})
 	if err != nil {
 		return "", fmt.Errorf("获取上传凭证失败: %w", err)
 	}
-	if reply.GetUploadURL() == "" || reply.GetAccessURL() == "" {
+	if reply.GetUploadUrl() == "" || reply.GetAccessUrl() == "" {
 		return "", fmt.Errorf("未收到完整的临时上传凭证")
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPut, reply.UploadURL, reader)
+	req, err := http.NewRequestWithContext(ctx, http.MethodPut, reply.UploadUrl, reader)
 	if err != nil {
 		return "", fmt.Errorf("创建上传请求失败: %w", err)
 	}
@@ -225,15 +216,15 @@ func (s *StaticStore) UploadReader(ctx context.Context, key string, reader io.Re
 	if err != nil {
 		return "", fmt.Errorf("上传到 S3 失败")
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return "", fmt.Errorf("上传到 S3 返回 %d", resp.StatusCode)
 	}
-	confirmed, err := s.ConfirmTemporaryUploads(WithUploadScope(ctx, scope), []string{reply.AccessURL})
+	confirmed, err := s.ConfirmTemporaryUploads(WithUploadScope(ctx, scope), []string{reply.AccessUrl})
 	if err != nil {
 		return "", fmt.Errorf("确认上传失败: %w", err)
 	}
-	dst := confirmed[reply.AccessURL]
+	dst := confirmed[reply.AccessUrl]
 	if dst == "" || IsTemporaryUploadURL(dst) {
 		return "", fmt.Errorf("未收到正式文件地址")
 	}
@@ -263,17 +254,18 @@ func applySignedHeadersFromPresignedURL(req *http.Request) {
 	}
 }
 
+// Download 向文件服务取得读取资格后获取内容。
 func (s *StaticStore) Download(ctx context.Context, rawURL string) ([]byte, error) {
 	reply, err := s.privateFileAccess(ctx, &static.GetPrivateFileAccessRequest{
 		Bucket: s.bucket, InternalDownload: true,
 		Service:    s.service,
-		KeysOrURLs: []string{rawURL},
+		KeysOrUrls: []string{rawURL},
 	})
 	if err != nil {
 		return nil, fmt.Errorf("获取下载凭证失败: %w", err)
 	}
 
-	presignedURL, ok := reply.Urls[rawURL]
+	presignedURL, ok := reply.GetUrls()[rawURL]
 	if !ok || presignedURL == "" {
 		return nil, fmt.Errorf("未获取到预签名 URL: %s", rawURL)
 	}
@@ -287,7 +279,7 @@ func (s *StaticStore) Download(ctx context.Context, rawURL string) ([]byte, erro
 	if err != nil {
 		return nil, fmt.Errorf("从 S3 下载失败: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		body, _ := io.ReadAll(resp.Body)
@@ -297,21 +289,22 @@ func (s *StaticStore) Download(ctx context.Context, rawURL string) ([]byte, erro
 	return io.ReadAll(resp.Body)
 }
 
+// Delete 按平台或租户范围提交对象删除请求。
 func (s *StaticStore) Delete(ctx context.Context, rawURL string) error {
 	useManage, tenantID, callCtx := staticCallScope(ctx, false)
 	inner := &static.DeleteObjectsRequest{
 		Bucket:     s.bucket,
 		Service:    s.service,
-		KeysOrURLs: []string{rawURL},
+		KeysOrUrls: []string{rawURL},
 	}
 	var err error
 	if useManage {
-		_, err = s.manageClient.DeleteObjects(callCtx, &static.ManageDeleteObjectsRequest{
-			TenantID: optionalTenantPtr(tenantID),
+		_, err = s.client.DeletePlatformObjects(callCtx, &static.DeletePlatformObjectsRequest{
+			TenantId: optionalTenantPtr(tenantID),
 			Request:  inner,
 		})
 	} else {
-		_, err = s.plusClient.DeleteObjects(callCtx, inner)
+		_, err = s.client.DeleteObjects(callCtx, inner)
 	}
 	if err != nil {
 		return fmt.Errorf("删除对象失败: %w", err)
@@ -319,6 +312,7 @@ func (s *StaticStore) Delete(ctx context.Context, rawURL string) error {
 	return nil
 }
 
+// PresignGet 从批量授权结果提取单个文件的访问地址。
 func (s *StaticStore) PresignGet(ctx context.Context, rawURL string, expiry time.Duration) (string, error) {
 	m, err := s.PresignGetMany(ctx, []string{rawURL}, expiry)
 	if err != nil {
@@ -341,7 +335,7 @@ func (s *StaticStore) PresignGetMany(ctx context.Context, urls []string, expiry 
 		reply, err := s.privateFileAccess(ctx, &static.GetPrivateFileAccessRequest{
 			Bucket:     s.bucket,
 			Service:    s.service,
-			KeysOrURLs: batch,
+			KeysOrUrls: batch,
 			Expires:    lo.ToPtr(int32(expiry.Seconds())),
 		})
 		if err != nil {
@@ -357,42 +351,55 @@ func (s *StaticStore) PresignGetMany(ctx context.Context, urls []string, expiry 
 	return merged, nil
 }
 
-func (s *StaticStore) privateFileAccess(ctx context.Context, inner *static.GetPrivateFileAccessRequest) (*static.GetPrivateFileAccessReply, error) {
+// 平台和租户签名操作使用独立响应，仅复用读取签名结果所需的字段。
+type fileAccess interface {
+	GetUrls() map[string]string
+	GetStatus() string
+	GetTotal() int32
+	GetSucceeded() int32
+	GetFailed() int32
+	GetErrors() map[string]string
+}
+
+// privateFileAccess 按调用范围选择平台或租户的私有文件授权接口。
+func (s *StaticStore) privateFileAccess(ctx context.Context, inner *static.GetPrivateFileAccessRequest) (fileAccess, error) {
 	useManage, tenantID, callCtx := staticCallScope(ctx, false)
 	if useManage {
-		return s.manageClient.GetPrivateFileAccess(callCtx, &static.ManageGetPrivateFileAccessRequest{
-			TenantID: optionalTenantPtr(tenantID),
+		return s.client.GetPlatformPrivateFileAccess(callCtx, &static.GetPlatformPrivateFileAccessRequest{
+			TenantId: optionalTenantPtr(tenantID),
 			Request:  inner,
 		})
 	}
-	return s.plusClient.GetPrivateFileAccess(callCtx, inner)
+	return s.client.GetPrivateFileAccess(callCtx, inner)
 }
 
+// GetSize 通过受众对应的元数据接口读取文件大小。
 func (s *StaticStore) GetSize(ctx context.Context, rawURL string) (int64, error) {
 	useManage, tenantID, callCtx := staticCallScope(ctx, false)
 	inner := &static.GetFileMetadataRequest{
 		Bucket:   s.bucket,
 		Service:  s.service,
-		KeyOrURL: rawURL,
+		KeyOrUrl: rawURL,
 	}
 	var (
-		reply *static.GetFileMetadataReply
+		reply interface{ GetSize() int64 }
 		err   error
 	)
 	if useManage {
-		reply, err = s.manageClient.GetFileMetadata(callCtx, &static.ManageGetFileMetadataRequest{
-			TenantID: optionalTenantPtr(tenantID),
+		reply, err = s.client.GetPlatformFileMetadata(callCtx, &static.GetPlatformFileMetadataRequest{
+			TenantId: optionalTenantPtr(tenantID),
 			Request:  inner,
 		})
 	} else {
-		reply, err = s.plusClient.GetFileMetadata(callCtx, inner)
+		reply, err = s.client.GetFileMetadata(callCtx, inner)
 	}
 	if err != nil {
 		return 0, fmt.Errorf("获取文件大小失败: %w", err)
 	}
-	return reply.Size, nil
+	return reply.GetSize(), nil
 }
 
+// Host 返回文件服务配置的公开主机名。
 func (s *StaticStore) Host() string {
 	return s.host
 }

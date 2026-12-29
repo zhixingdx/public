@@ -62,8 +62,9 @@ func (r *httpDriver) chatAgentArts(ctx context.Context, request *ChatRequest, se
 	if err != nil {
 		return nil, err
 	}
+	defer func() { _ = response.Body.Close() }()
 	state := &externalAgentArtsStream{result: &Result{ConversationID: request.ConversationID}}
-	err = r.consumeSSE(ctx, response, func(_ string, body []byte) (bool, error) {
+	err = r.consumeSSE(ctx, response.Body, func(_ string, body []byte) (bool, error) {
 		return r.agentArtsStreamEvent(ctx, state, body, emit)
 	})
 	// 已提交但断流不能重发；仍返回本次已知身份与正文，供上层记录未知执行结果。

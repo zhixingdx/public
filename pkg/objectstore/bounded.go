@@ -16,6 +16,7 @@ import (
 	kratosmetadata "github.com/go-kratos/kratos/v3/metadata"
 	static "github.com/zhixingdx/public/api/base/static/v1"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
+	"github.com/zhixingdx/public/pkg/s3url"
 	"google.golang.org/grpc/metadata"
 )
 
@@ -60,7 +61,7 @@ var (
 func NewDownloadBudget(limits DownloadLimits) (*DownloadBudget, error) {
 	u, err := url.Parse(limits.Origin)
 	if err != nil || u.Hostname() == "" || u.User != nil || (u.Scheme != "https" && u.Scheme != "http") ||
-		limits.Origin != u.Scheme+"://"+u.Host || !meta.ValidTenantID(limits.TenantID) ||
+		limits.Origin != u.Scheme+"://"+u.Host || !meta.ValidTenantID(limits.TenantID) || !meta.ValidWorkloadName(limits.Service) ||
 		strings.Contains(limits.TenantID+limits.Service, "/") ||
 		limits.MaxObjects < 1 || limits.MaxInflight < 1 || limits.MaxBytes < 1 {
 		return nil, errDownloadScope
@@ -93,16 +94,16 @@ func (b *DownloadBudget) objectPath(raw string) (string, error) {
 	if !ok {
 		return "", errDownloadScope
 	}
-	module := strings.TrimPrefix(strings.TrimPrefix(l.Service, "base-"), "shared-")
-	if !strings.HasSuffix(path.Dir(root), "/"+l.TenantID+"/private/module/"+module) || strings.Count(root, "/private/module/") != 1 {
+	if !strings.HasSuffix(path.Dir(root), "/"+l.TenantID+"/private/module/"+l.Service) || strings.Count(root, "/private/module/") != 1 {
 		return "", errDownloadScope
 	}
-	if _, err := time.Parse("200601", path.Base(root)); err != nil {
+	if !s3url.MatchPrefix(raw, []string{"static://managed/" + l.Service}) {
 		return "", errDownloadScope
 	}
 	return u.Path, nil
 }
 
+// begin 为单个对象登记操作并检查请求预算。
 func (b *DownloadBudget) begin(key string) error {
 	b.mu.Lock()
 	defer b.mu.Unlock()
@@ -117,6 +118,7 @@ func (b *DownloadBudget) begin(key string) error {
 	return nil
 }
 
+// before 在请求签名或下载前核对取消状态与剩余额度。
 func (b *DownloadBudget) before(ctx context.Context, signature bool) error {
 	if err := ctx.Err(); err != nil {
 		return err
@@ -211,13 +213,13 @@ func (s *StaticStore) DownloadBounded(ctx context.Context, rawURL string, b *Dow
 	signCtx = kratosmetadata.NewClientContext(signCtx, kratosmetadata.Metadata{})
 	signCtx = kratosmetadata.NewServerContext(signCtx, kratosmetadata.Metadata{meta.TenantIDHeader: {tenant}})
 	reply, err := s.privateFileAccess(signCtx, &static.GetPrivateFileAccessRequest{
-		Service: s.service, Bucket: s.bucket, InternalDownload: true, KeysOrURLs: []string{rawURL}, Expires: &ttl,
+		Service: s.service, Bucket: s.bucket, InternalDownload: true, KeysOrUrls: []string{rawURL}, Expires: &ttl,
 	})
-	if err != nil || reply.GetStatus() != "allSuccess" || reply.Total != 1 || reply.Succeeded != 1 ||
-		reply.Failed != 0 || len(reply.Errors) != 0 || len(reply.Urls) != 1 {
+	if err != nil || reply.GetStatus() != "allSuccess" || reply.GetTotal() != 1 || reply.GetSucceeded() != 1 ||
+		reply.GetFailed() != 0 || len(reply.GetErrors()) != 0 || len(reply.GetUrls()) != 1 {
 		return nil, errDownloadFailed
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reply.Urls[rawURL], nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reply.GetUrls()[rawURL], nil)
 	if err != nil || req.URL.User != nil || req.URL.Scheme+"://"+req.URL.Host != b.limits.Origin ||
 		req.URL.EscapedPath() != key || req.URL.Fragment != "" || req.URL.Query().Get("X-Amz-Signature") == "" {
 		return nil, errDownloadScope
@@ -229,7 +231,7 @@ func (s *StaticStore) DownloadBounded(ctx context.Context, rawURL string, b *Dow
 	if err != nil {
 		return nil, errDownloadFailed
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK || resp.Uncompressed || len(resp.TransferEncoding) > 0 ||
 		len(resp.Header.Values("Content-Encoding")) > 0 || len(resp.Header.Values("Content-Range")) > 0 {
 		return nil, errDownloadFailed

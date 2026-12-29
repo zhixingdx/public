@@ -64,12 +64,15 @@ func Load(path string) (*Keys, error) {
 	}
 	return out, nil
 }
+
+// Public 只向调用方提供当前可用的口令加密公钥。
 func (k *Keys) Public() (kid, x, y string) {
 	key := k.keys[k.active]
 	enc := base64.RawURLEncoding
 	return k.active, enc.EncodeToString(key.X.FillBytes(make([]byte, 32))), enc.EncodeToString(key.Y.FillBytes(make([]byte, 32)))
 }
 
+// Open 按密钥标识和挑战约束打开口令信封。
 func (k *Keys) Open(compact string) (Payload, error) {
 	if len(compact) > 12288 {
 		return Payload{}, ErrInvalid

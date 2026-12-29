@@ -21,3 +21,11 @@ type DeletionMode string
 
 // DeletionModeArchive 可独立使用。永久快照成功后才物理删除，事务提交后确认，恢复由来源业务负责。
 const DeletionModeArchive DeletionMode = "archive"
+
+// ArchiveChild 指定随主表一起归档和恢复的一对一从表。
+// OwnerField 是从表中指向主表 ID 的不可变唯一字段，Key 是父快照中的独立键。
+type ArchiveChild struct {
+	Entity     string `json:"entity"`
+	OwnerField string `json:"ownerField"`
+	Key        string `json:"key"`
+}

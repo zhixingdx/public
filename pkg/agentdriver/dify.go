@@ -27,10 +27,11 @@ func (r *httpDriver) validateDifyApp(ctx context.Context, connection *Connection
 	if err != nil {
 		return err
 	}
+	defer func() { _ = response.Body.Close() }()
 	var reply struct {
 		Mode string `json:"mode"`
 	}
-	if err := r.decodeJSON(ctx, response, &reply); err != nil {
+	if err := r.decodeJSON(ctx, response.Body, &reply); err != nil {
 		return err
 	}
 	if reply.Mode != connection.Config["mode"] {
@@ -53,9 +54,10 @@ func (r *httpDriver) chatDify(ctx context.Context, request *ChatRequest, secret 
 	if err != nil {
 		return nil, err
 	}
+	defer func() { _ = response.Body.Close() }()
 	result := &Result{ConversationID: request.ConversationID}
 	var answer strings.Builder
-	err = r.consumeSSE(ctx, response, func(_ string, body []byte) (bool, error) {
+	err = r.consumeSSE(ctx, response.Body, func(_ string, body []byte) (bool, error) {
 		return r.difyStreamEvent(ctx, result, &answer, body, emit)
 	})
 	// 未知提交结果不得重发；失败仍返回已知身份与部分正文，让会话和取消保持原任务绑定。
@@ -135,10 +137,11 @@ func (r *httpDriver) cancelDify(ctx context.Context, request *CancelRequest, sec
 	if err != nil {
 		return err
 	}
+	defer func() { _ = response.Body.Close() }()
 	var reply struct {
 		Result string `json:"result"`
 	}
-	if err := r.decodeJSON(ctx, response, &reply); err != nil {
+	if err := r.decodeJSON(ctx, response.Body, &reply); err != nil {
 		return err
 	}
 	if reply.Result != "success" {

@@ -2,9 +2,11 @@ package metrics
 
 import (
 	"context"
+	"sync/atomic"
 	"time"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
+	"github.com/zhixingdx/public/pkg/internal/otlp"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc"
@@ -12,27 +14,34 @@ import (
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
 	semconv "go.opentelemetry.io/otel/semconv/v1.4.0"
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/keepalive"
 )
 
-var (
-	MeterProviderName = ""
-)
+var meterName atomic.Pointer[string]
 
 // SetMeterProvider 设置全局 MeterProvider
 func SetMeterProvider(conf *config.Metrics) error {
+	_, err := Open(conf)
+	return err
+}
+
+// Open 注册全局指标并返回本次创建的 Provider 的关闭函数。
+func Open(conf *config.Metrics) (func(context.Context) error, error) {
 	mp, err := NewMeterProvider(conf)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	MeterProviderName = conf.Service
+	name := conf.Service
+	meterName.Store(&name)
 	otel.SetMeterProvider(mp)
-	return nil
+	return mp.Shutdown, nil
 }
 
 // NewMeterProvider 创建新的 MeterProvider
 func NewMeterProvider(conf *config.Metrics) (*sdkmetric.MeterProvider, error) {
+	transport, err := otlp.Parse(conf.GetEndpoint(), conf.GetInsecure(), conf.GetHeaders(), otlp.Auth{})
+	if err != nil {
+		return nil, err
+	}
 	timeout := conf.Timeout
 	if timeout == 0 {
 		timeout = 6
@@ -41,24 +50,14 @@ func NewMeterProvider(conf *config.Metrics) (*sdkmetric.MeterProvider, error) {
 	if interval == 0 {
 		interval = 20
 	}
-	opts := []otlpmetricgrpc.Option{
-		otlpmetricgrpc.WithEndpoint(conf.Endpoint),
+	otlpOptions := []otlpmetricgrpc.Option{
+		otlpmetricgrpc.WithEndpoint(transport.Endpoint),
+		otlpmetricgrpc.WithDialOption(transport.DialOptions()...),
+		otlpmetricgrpc.WithHeaders(transport.Headers),
 		otlpmetricgrpc.WithTimeout(time.Duration(timeout) * time.Second),
-		otlpmetricgrpc.WithDialOption(grpc.WithKeepaliveParams(keepalive.ClientParameters{
-			Time:                10 * time.Minute,
-			Timeout:             20 * time.Second,
-			PermitWithoutStream: false,
-		})),
 	}
-	if conf.Insecure == nil || !*conf.Insecure {
-		opts = append(opts, otlpmetricgrpc.WithInsecure())
-	}
-	if len(conf.Headers) > 0 {
-		opts = append(opts, otlpmetricgrpc.WithHeaders(conf.Headers))
-	}
-
 	// 创建 OTLP gRPC metrics exporter
-	metricsExporter, err := otlpmetricgrpc.New(context.Background(), opts...)
+	metricsExporter, err := otlpmetricgrpc.New(context.Background(), otlpOptions...)
 	if err != nil {
 		return nil, err
 	}
@@ -95,22 +94,11 @@ func NewMeterProvider(conf *config.Metrics) (*sdkmetric.MeterProvider, error) {
 	return provider, nil
 }
 
-// GetMeter 获取 Meter 实例
+// GetMeter 按当前 Provider 创建表计。未启用指标时 SDK 提供空实现。
 func GetMeter(conf *config.Metrics) metric.Meter {
-	provider := otel.GetMeterProvider()
-	if provider != nil {
-		name := MeterProviderName
-		if conf != nil && conf.Service != "" {
-			name = conf.Service
-		}
-		return provider.Meter(name)
+	name := conf.GetService()
+	if fallback := meterName.Load(); name == "" && fallback != nil {
+		name = *fallback
 	}
-	if conf == nil || conf.Endpoint == "" {
-		panic("conf is nil or endpoint is empty")
-	}
-	provider, err := NewMeterProvider(conf)
-	if err != nil {
-		panic(err)
-	}
-	return provider.Meter(conf.Service)
+	return otel.GetMeterProvider().Meter(name)
 }

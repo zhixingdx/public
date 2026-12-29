@@ -102,8 +102,9 @@ func (r *httpDriver) chatADP(ctx context.Context, request *ChatRequest, secret s
 	if err != nil {
 		return nil, err
 	}
+	defer func() { _ = response.Body.Close() }()
 	state := &externalADPStream{result: &Result{ConversationID: request.ConversationID}, messages: map[string]*externalADPMessageState{}}
-	err = r.consumeSSE(ctx, response, func(event string, body []byte) (bool, error) {
+	err = r.consumeSSE(ctx, response.Body, func(event string, body []byte) (bool, error) {
 		return r.adpStreamEvent(ctx, state, event, body, emit)
 	})
 	state.result.Text = state.answer.String()

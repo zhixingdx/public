@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/go-kratos/kratos/v3/transport"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/contrib/opentelemetry"
@@ -92,7 +92,8 @@ type WorkerServer struct {
 	taskQueue   string
 	beforeStart []func(context.Context) error
 	afterStop   []func()
-	stopOnce    sync.Once
+	shutdown    shutdown
+	monitor     workerMonitor
 
 	mu        sync.Mutex
 	stopping  bool
@@ -128,11 +129,13 @@ func NewWorkerServer(
 	register func(worker.Worker),
 	opts ...WorkerServerOption,
 ) *WorkerServer {
+	srv := &WorkerServer{client: temporalClient, taskQueue: taskQueue}
+	srv.monitor.install(&workerOpts)
 	w := worker.New(temporalClient, taskQueue, workerOpts)
 	if register != nil {
 		register(w)
 	}
-	srv := &WorkerServer{worker: w, client: temporalClient, taskQueue: taskQueue}
+	srv.worker = w
 	for _, opt := range opts {
 		if opt != nil {
 			opt(srv)
@@ -167,8 +170,27 @@ func (s *WorkerServer) Start(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	<-run.Done()
-	return nil
+	select {
+	case err := <-s.monitor.fatal:
+		return fmt.Errorf("任务队列 %s 的 Temporal Worker 运行中停止: %w", s.taskQueue, err)
+	case <-run.Done():
+		s.mu.Lock()
+		s.stopping = true
+		s.mu.Unlock()
+		return nil
+	}
+}
+
+// WorkerReady 仅在前置任务和 Worker.Start 均成功，且尚未失效或排空时允许当前实例接流。
+func (s *WorkerServer) WorkerReady() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	select {
+	case <-s.startDone:
+		return s.started && !s.stopping && !s.monitor.stopStarted.Load()
+	default:
+		return false
+	}
 }
 
 func (s *WorkerServer) startWorker(ctx context.Context) error {
@@ -186,31 +208,53 @@ func (s *WorkerServer) startWorker(ctx context.Context) error {
 	return s.worker.Start()
 }
 
-// Stop 幂等停止 Temporal Worker，并在排水完成后执行后置资源回收。
-func (s *WorkerServer) Stop(_ context.Context) error {
+// shutdown 将一次性排空和每位调用方各自的等待期限分开。SDK Stop 本身不接收 context。
+type shutdown struct {
+	once sync.Once
+	done chan struct{}
+}
+
+func (s *shutdown) wait(ctx context.Context, drain func(), after []func()) error {
+	s.once.Do(func() {
+		s.done = make(chan struct{})
+		go func() {
+			defer close(s.done)
+			drain()
+			for _, fn := range after {
+				if fn != nil {
+					fn()
+				}
+			}
+		}()
+	})
+	select {
+	case <-s.done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// Stop 先阻止启动并取消前置钩子，等待超时后仍由同一个排空任务回收资源。
+func (s *WorkerServer) Stop(ctx context.Context) error {
 	if s == nil {
 		return nil
 	}
-	s.stopOnce.Do(func() {
-		s.mu.Lock()
-		s.stopping = true
-		cancel, ready := s.cancel, s.startDone
-		s.mu.Unlock()
-		if cancel != nil {
-			cancel()
-			// 等启动钩子退出或 SDK 完成启动，避免并发启停及提前关闭客户端。
+	s.mu.Lock()
+	s.stopping = true
+	cancel, ready := s.cancel, s.startDone
+	s.mu.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+	return s.shutdown.wait(ctx, func() {
+		if ready != nil {
 			<-ready
 			if s.started {
-				s.worker.Stop()
+				s.monitor.stop(s.worker)
 			}
 		}
-		for _, fn := range s.afterStop {
-			if fn != nil {
-				fn()
-			}
-		}
-	})
-	return nil
+	}, s.afterStop)
 }
 
 // BackgroundServer 将任意遵循 Context 退出的常驻后台协程封装为原生 Kratos transport.Server。
@@ -220,7 +264,8 @@ type BackgroundServer struct {
 	cancel    context.CancelFunc
 	done      chan struct{}
 	mu        sync.Mutex
-	stopOnce  sync.Once
+	stopping  bool
+	shutdown  shutdown
 }
 
 // NewBackgroundServer 创建由 Kratos App 托管生命周期的后台协程服务。
@@ -237,10 +282,19 @@ func (b *BackgroundServer) Start(ctx context.Context) error {
 	if b == nil || b.run == nil {
 		return nil
 	}
-	runCtx, cancel := context.WithCancel(ctx)
 	b.mu.Lock()
+	if b.stopping {
+		b.mu.Unlock()
+		return nil
+	}
+	if b.cancel != nil {
+		b.mu.Unlock()
+		return fmt.Errorf("同一个后台服务不能重复启动")
+	}
+	runCtx, cancel := context.WithCancel(ctx)
 	b.cancel = cancel
 	b.mu.Unlock()
+	defer cancel()
 	defer close(b.done)
 	return b.run(runCtx)
 }
@@ -250,22 +304,16 @@ func (b *BackgroundServer) Stop(ctx context.Context) error {
 	if b == nil {
 		return nil
 	}
-	b.stopOnce.Do(func() {
-		b.mu.Lock()
-		cancel := b.cancel
-		b.mu.Unlock()
+	b.mu.Lock()
+	b.stopping = true
+	cancel := b.cancel
+	b.mu.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+	return b.shutdown.wait(ctx, func() {
 		if cancel != nil {
-			cancel()
-			select {
-			case <-b.done:
-			case <-ctx.Done():
-			}
+			<-b.done
 		}
-		for _, fn := range b.afterStop {
-			if fn != nil {
-				fn()
-			}
-		}
-	})
-	return nil
+	}, b.afterStop)
 }

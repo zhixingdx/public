@@ -142,10 +142,10 @@ func normalizePredicate(predicate *apicommon.ResourceMetadataPredicate, limits L
 		return normalizedExpression{}, fmt.Errorf("%w: Predicate 不能为空", ErrInvalidExpression)
 	}
 	if err := validateSpace(predicate.Space); err != nil {
-		return normalizedExpression{}, fmt.Errorf("%w: %v", ErrInvalidExpression, err)
+		return normalizedExpression{}, fmt.Errorf("%w: %w", ErrInvalidExpression, err)
 	}
 	if err := validateName(predicate.Name); err != nil {
-		return normalizedExpression{}, fmt.Errorf("%w: %v", ErrInvalidExpression, err)
+		return normalizedExpression{}, fmt.Errorf("%w: %w", ErrInvalidExpression, err)
 	}
 	if len(predicate.Values) > limits.MaxValuesPerPredicate {
 		return normalizedExpression{}, fmt.Errorf("%w: 单叶 values 超过 %d", ErrLimitExceeded, limits.MaxValuesPerPredicate)
@@ -154,7 +154,7 @@ func normalizePredicate(predicate *apicommon.ResourceMetadataPredicate, limits L
 	values := append([]string{}, predicate.Values...)
 	for _, value := range values {
 		if err := validateValue(value); err != nil {
-			return normalizedExpression{}, fmt.Errorf("%w: %v", ErrInvalidExpression, err)
+			return normalizedExpression{}, fmt.Errorf("%w: %w", ErrInvalidExpression, err)
 		}
 	}
 	slices.Sort(values)
@@ -183,7 +183,7 @@ func normalizePredicate(predicate *apicommon.ResourceMetadataPredicate, limits L
 	}
 	canonical, err := json.Marshal([]any{"p", normalizedPredicate.Space, normalizedPredicate.Name, normalizedPredicate.Operator, normalizedPredicate.Values})
 	if err != nil {
-		return normalizedExpression{}, fmt.Errorf("%w: 编码 predicate 失败: %v", ErrInvalidExpression, err)
+		return normalizedExpression{}, fmt.Errorf("%w: 编码 predicate 失败: %w", ErrInvalidExpression, err)
 	}
 	return normalizedExpression{
 		expression: &apicommon.ResourceMetadataExpression{
@@ -234,7 +234,7 @@ func normalizeExpressionGroup(tag string, group *apicommon.ResourceMetadataExpre
 	}
 	canonical, err := json.Marshal([]any{tag, canonicalChildren})
 	if err != nil {
-		return normalizedExpression{}, fmt.Errorf("%w: 编码表达式组失败: %v", ErrInvalidExpression, err)
+		return normalizedExpression{}, fmt.Errorf("%w: 编码表达式组失败: %w", ErrInvalidExpression, err)
 	}
 	normalizedGroup := &apicommon.ResourceMetadataExpressionGroup{Expressions: normalizedExpressions}
 	normalized := &apicommon.ResourceMetadataExpression{}

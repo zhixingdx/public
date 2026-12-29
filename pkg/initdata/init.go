@@ -11,19 +11,20 @@ import (
 
 // EntityInitOptions 初始化实体的选项
 type EntityInitOptions[T any] struct {
-	Config        *InitData                                    // 数据配置（可选，如果提供了 DefaultData 则不需要）
-	EntityName    string                                       // 实体名称（用于日志和错误提示）
-	ExtractKey    func(*T) string                              // 从数据中提取唯一键
-	Validate      func(*T) bool                                // 验证数据有效性（可选）
+	Config        *InitData                                                  // 数据配置（可选，如果提供了 DefaultData 则不需要）
+	EntityName    string                                                     // 实体名称（用于日志和错误提示）
+	ExtractKey    func(*T) string                                            // 从数据中提取唯一键
+	Validate      func(*T) bool                                              // 验证数据有效性（可选）
 	QueryExisting func(ctx context.Context, keys []string) ([]string, error) // 查询已存在的实体
-	BatchInsert   func(ctx context.Context, data []*T) error    // 批量插入实体
-	DefaultData   []*T                                         // 默认数据（可选，如果提供则直接使用，不通过 Config 加载）
+	BatchInsert   func(ctx context.Context, data []*T) error                 // 批量插入实体
+	DefaultData   []*T                                                       // 默认数据（可选，如果提供则直接使用，不通过 Config 加载）
 }
 
 // InitEntities 初始化实体（通用函数）
 // 参数:
 //   - ctx: 上下文信息
 //   - opts: 初始化选项
+//
 // 返回:
 //   - error: 错误信息
 func InitEntities[T any](ctx context.Context, opts EntityInitOptions[T]) error {

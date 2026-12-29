@@ -3,14 +3,22 @@ package meta
 
 import (
 	"context"
+	"regexp"
+	"strings"
 
 	"github.com/go-kratos/kratos/v3/metadata"
 	"github.com/zhixingdx/public/api/fault"
 )
 
-// ValidTenantID 校验 1 到 63 字节的可打印 ASCII 标识，并拒绝首尾空格。
-func ValidTenantID(id string) bool {
-	if len(id) == 0 || len(id) > 63 || id[0] == ' ' || id[len(id)-1] == ' ' {
+// 元数据可承载系统租户、行业标识及角色范围。登记单位的主键与 Tenant 表一致。
+const (
+	MaxMetadataIDBytes = 63
+	MaxUnitIDBytes     = 15
+)
+
+// ValidMetadataID 校验可打印 ASCII 标识，拒绝空串、控制字符和首尾空格。
+func ValidMetadataID(id string) bool {
+	if len(id) == 0 || len(id) > MaxMetadataIDBytes || id[0] == ' ' || id[len(id)-1] == ' ' {
 		return false
 	}
 	for i := 0; i < len(id); i++ {
@@ -19,6 +27,34 @@ func ValidTenantID(id string) bool {
 		}
 	}
 	return true
+}
+
+// ValidTenantID 校验资源租户在跨服务元数据中的语法，保留系统域和外部租户。
+func ValidTenantID(id string) bool { return ValidMetadataID(id) }
+
+var (
+	unitName      = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
+	workloadName  = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
+	callerProfile = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9_.@-]*$`)
+)
+
+// ValidWorkloadName 只接受部署工作负载主名，不能用配置子域代替授权主体。
+func ValidWorkloadName(name string) bool {
+	return len(name) <= MaxMetadataIDBytes && workloadName.MatchString(name)
+}
+
+// ValidCallerID 校验逐跳服务名及最多一个配置子域。语法校验不证明调用方身份。
+func ValidCallerID(id string) bool {
+	if len(id) > MaxMetadataIDBytes {
+		return false
+	}
+	name, profile, scoped := strings.Cut(id, ":")
+	return ValidWorkloadName(name) && (!scoped || callerProfile.MatchString(profile))
+}
+
+// ValidUnitID 只接受可在单位表登记的租户。格式合规不代表已获准访问该单位。
+func ValidUnitID(id string) bool {
+	return len(id) <= MaxUnitIDBytes && id != "0" && unitName.MatchString(id)
 }
 
 // GetTenantID 读取跨服务传播的唯一资源租户，拒绝重复或空的 metadata。
@@ -35,7 +71,7 @@ func GetTenantID(ctx context.Context) (string, error) {
 func GetServiceID(ctx context.Context) (string, error) {
 	md, _ := metadata.FromServerContext(ctx)
 	values := md.Values(ServiceIDHeader)
-	if len(values) != 1 || !ValidTenantID(values[0]) {
+	if len(values) != 1 || !ValidCallerID(values[0]) {
 		return "", fault.ErrorForbidden("expected one valid caller service")
 	}
 	return values[0], nil
@@ -45,7 +81,7 @@ func GetServiceID(ctx context.Context) (string, error) {
 func GetRequiredStaffID(ctx context.Context) (string, error) {
 	md, _ := metadata.FromServerContext(ctx)
 	values := md.Values(globalPrefix + staffIDKey)
-	if len(values) != 1 || !ValidTenantID(values[0]) {
+	if len(values) != 1 || !ValidMetadataID(values[0]) {
 		return "", fault.ErrorUnauthorized("expected one valid staff identity")
 	}
 	return values[0], nil

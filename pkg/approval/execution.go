@@ -30,9 +30,9 @@ type DecisionFields[T any] interface {
 }
 
 func SaveSubmission[T SubmissionFields[T]](u T, r Ref) T {
-	u.SetProcessID(r.Binding.GetProcessID())
-	u.SetProcessVersionID(r.Binding.GetProcessVersionID())
-	u.SetSchemaVersionID(r.Binding.GetSchemaVersionID())
+	u.SetProcessID(r.Binding.GetProcessId())
+	u.SetProcessVersionID(r.Binding.GetProcessVersionId())
+	u.SetSchemaVersionID(r.Binding.GetSchemaVersionId())
 	u.SetBindingHash(r.Binding.GetBindingHash())
 	u.SetMaterialDigest(r.MaterialDigest)
 	u.SetBusinessDigest(r.RequestDigest)
@@ -56,13 +56,13 @@ func SaveDecision[T DecisionFields[T]](u T, s Source, r Ref, rec *pb.ApprovalRec
 		return nil
 	}
 	u.SetApprovalState(rec.State)
-	u.SetDecisionID(rec.DecisionID)
+	u.SetDecisionID(rec.DecisionId)
 	u.SetExecutionState(rec.ExecutionState)
 	u.SetExecutionRevision(rec.ExecutionRevision)
 	if rec.State != "approved" || state != "applied" && state != "invalid" {
 		return nil
 	}
-	r.InstanceID, r.Round, r.Sequence, r.DecisionID = rec.InstanceID, rec.Round, rec.Sequence, rec.DecisionID
+	r.InstanceID, r.Round, r.Sequence, r.DecisionID = rec.InstanceId, rec.Round, rec.Sequence, rec.DecisionId
 	reason := ""
 	if state == "invalid" {
 		reason = "conditions_changed"
@@ -82,24 +82,34 @@ type DeliveryJob[T any] struct {
 	Claim    func(context.Context, *T, int64) (bool, error)
 	Deliver  func(context.Context, *T) error
 	Finish   func(context.Context, *T, int64, int64) error
+	Next     func(context.Context) (int64, error)
 	Attempts func(*T) int64
 	Report   func(error)
 }
 
 func (j DeliveryJob[T]) Tick(ctx context.Context) {
+	if _, err := j.Advance(ctx); err != nil {
+		j.Report(err)
+	}
+}
+
+func (j DeliveryJob[T]) Advance(ctx context.Context) (time.Time, error) {
 	rows, err := j.Scan(ctx, time.Now().UnixMilli(), BatchSize)
 	if err != nil {
-		j.Report(err)
-		return
+		return time.Time{}, err
 	}
 	for _, p := range rows {
 		if ctx.Err() != nil {
-			return
+			return time.Time{}, ctx.Err()
 		}
-		call, cancel := context.WithTimeout(ctx, 30*time.Second)
+		call, cancel := context.WithTimeout(ctx, 5*time.Second)
 		until := time.Now().Add(45 * time.Second).UnixMilli()
 		ok, e := j.Claim(call, p, until)
-		if e == nil && ok {
+		if e != nil {
+			cancel()
+			return time.Time{}, e
+		}
+		if ok {
 			e = j.Deliver(call, p)
 			now := time.Now()
 			confirmed, next := now.UnixMilli(), int64(0)
@@ -111,7 +121,7 @@ func (j DeliveryJob[T]) Tick(ctx context.Context) {
 				}
 				confirmed, next = 0, now.Add(delay).UnixMilli()
 			}
-			if saveErr := j.Finish(call, p, confirmed, next); saveErr != nil {
+			if saveErr := j.Finish(ctx, p, confirmed, next); saveErr != nil {
 				j.Report(saveErr)
 			}
 		}
@@ -120,17 +130,5 @@ func (j DeliveryJob[T]) Tick(ctx context.Context) {
 			j.Report(e)
 		}
 	}
-}
-
-func (j DeliveryJob[T]) Run(ctx context.Context) {
-	ticker := time.NewTicker(3 * time.Second)
-	defer ticker.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-			j.Tick(ctx)
-		}
-	}
+	return nextDue(ctx, j.Next)
 }

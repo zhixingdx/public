@@ -15,7 +15,7 @@ func toString(v interface{}) string {
 		return key
 	}
 	// error/Stringer接口可能承载nil指针；日志不应掩盖原业务错误或使成功请求panic。
-	if value := reflect.ValueOf(v); value.Kind() == reflect.Ptr && value.IsNil() {
+	if value := reflect.ValueOf(v); value.Kind() == reflect.Pointer && value.IsNil() {
 		return ""
 	}
 	switch v := v.(type) {

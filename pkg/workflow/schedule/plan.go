@@ -1,4 +1,4 @@
-// Package schedule 提供 Yimoka 读取的服务级计划声明。生成时只解析 Go 语法，不执行服务方法。
+// Package schedule 提供 pivot 读取的服务级计划声明。生成时只解析 Go 语法，不执行服务方法。
 package schedule
 
 import "time"

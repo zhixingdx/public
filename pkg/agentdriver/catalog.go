@@ -88,7 +88,7 @@ func (r *httpDriver) huaweiCatalog(ctx context.Context, q CatalogQuery) (Catalog
 	if err != nil {
 		return CatalogPage{}, ErrUpstream
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	var reply struct {
 		Total int
 		Items []struct{ ID, Name string }
@@ -122,7 +122,7 @@ func (t tencentTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 		return nil, ErrUpstream
 	}
 	if response.StatusCode/100 != 2 {
-		response.Body.Close()
+		_ = response.Body.Close()
 		return nil, ErrUpstream
 	}
 	response.Body = struct {

@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"entgo.io/ent/dialect"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/ent/driver/my"
 	"github.com/zhixingdx/public/ent/driver/pg"
 )

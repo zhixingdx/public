@@ -1,4 +1,0 @@
-scoped:
-  POST:
-  - plus/record/query
-  - plus/record/readPayload

@@ -101,11 +101,10 @@ func versionedResourceVersionFields() []ent.Field {
 			Comment("发布时间").
 			SchemaType(map[string]string{"mysql": "datetime"}).
 			Annotations(ann.Field{
-				PbIndex:      VersionedResourcePublishedTimePBIndex,
-				AutoCreate:   true,
-				AutoUpdate:   true,
-				PBTimeToType: ann.PBTimeTypeSecond,
-				Query:        ann.FieldQuery{Range: true},
+				PbIndex:    VersionedResourcePublishedTimePBIndex,
+				AutoCreate: true,
+				AutoUpdate: true,
+				Query:      ann.FieldQuery{Range: true},
 			}),
 	}
 }

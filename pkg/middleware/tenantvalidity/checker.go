@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/pkg/lang"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 )
@@ -52,7 +52,7 @@ func (c *Checker) CheckResolved(ctx context.Context, tenantID string, resolve fu
 }
 
 func (c *Checker) check(ctx context.Context, id string, resolve func(context.Context) (string, error)) string {
-	if !meta.ValidTenantID(id) || !validUnit(id) {
+	if !meta.ValidUnitID(id) {
 		return "TENANT_CONTEXT_INVALID"
 	}
 	if ctx.Err() != nil || resolve == nil {

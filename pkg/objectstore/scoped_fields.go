@@ -29,7 +29,7 @@ func ConfirmAvatar(ctx context.Context, store ObjectStore, kind, id string, avat
 	if id == "" || !IsTemporaryUploadURL(*avatar) {
 		return fault.ErrorForbidden("%s", l.GetNoPermissionMsg(ctx))
 	}
-	scope := &static.UploadScope{ActorType: kind, ActorID: id, Purpose: "AVATAR"}
+	scope := &static.UploadScope{ActorType: kind, ActorId: id, Purpose: "AVATAR"}
 	clean, err := PrepareS3URLs(WithUploadScope(ctx, scope), store, *avatar, nil)
 	if err != nil {
 		return err
@@ -41,12 +41,30 @@ func ConfirmAvatar(ctx context.Context, store ObjectStore, kind, id string, avat
 	return nil
 }
 
+// UploadField 描述正式对象的展示方式和媒体约束。默认私有图片，平台展示资源沿用公开策略。
+type UploadField struct {
+	Public bool
+	Media  UploadMedia
+	// StaffAvatar 只在员工代设头像时登记已转正的原值。
+	StaffAvatar bool
+}
+
+type UploadMedia uint8
+
+const (
+	ImageOnly UploadMedia = iota
+	VideoOnly
+	ImageOrVideo
+	Attachment
+)
+
 // UploadResource 将签发入口与当前服务允许的操作、字段和用途统一登记。
 // AddDraft 的 id 指向资源，Edit 的 id 指向待改记录或草稿。批量操作按行独立确认。
 type UploadResource struct {
 	Kind                                     string
 	Add, AddDraft, Edit, BatchAdd, BatchEdit string
 	Fields                                   map[string]string
+	Options                                  map[string]UploadField
 	// SignedFields 是能读取签名、但不能独立申请新上传的字段，如目录简介。
 	SignedFields []string
 	// Self 表示不接受资源 ID 的签发入口只允许修改本人所属单位。
@@ -69,14 +87,25 @@ type UploadRules struct {
 
 type uploadTarget struct {
 	operation, purpose, resourceID string
+	options                        UploadField
 }
 
-func (rules UploadRules) resolve(q *static.ScopedUploadCredentialRequest) (uploadTarget, bool) {
-	if q == nil || q.Purpose == "" || q.ResourceID != strings.TrimSpace(q.ResourceID) || len(q.ResourceID) > 191 {
+// 各服务的签发请求独立生成，鉴权只依赖决定业务操作的四个字段。
+// 其余字段和请求类型原样交给后续校验和签发逻辑。
+type uploadScope interface {
+	GetPurpose() string
+	GetResourceId() string
+	GetKind() string
+	GetAction() string
+}
+
+// resolve 在已登记资源中解析操作对应的上传目标。
+func (rules UploadRules) resolve(q uploadScope) (uploadTarget, bool) {
+	if q == nil || q.GetPurpose() == "" || q.GetResourceId() != strings.TrimSpace(q.GetResourceId()) || len(q.GetResourceId()) > 191 {
 		return uploadTarget{}, false
 	}
 	for _, r := range rules.Resources {
-		if q.Kind != r.Kind {
+		if q.GetKind() != r.Kind {
 			continue
 		}
 		for field, purpose := range r.Fields {
@@ -85,17 +114,17 @@ func (rules UploadRules) resolve(q *static.ScopedUploadCredentialRequest) (uploa
 				// 内容按类型与字段选择用途。其他入口直接接受登记过的用途代码。
 				name = strings.TrimPrefix(field, "draft.")
 			}
-			if name != q.Purpose {
+			if name != q.GetPurpose() {
 				continue
 			}
-			t := uploadTarget{operation: r.Add, purpose: purpose}
+			t := uploadTarget{operation: r.Add, purpose: purpose, options: r.Options[field]}
 			switch {
-			case q.Action == "addDraft" && q.ResourceID != "":
-				t.operation, t.resourceID = r.AddDraft, "draft:"+q.ResourceID
-			case q.Action != "":
+			case q.GetAction() == "addDraft" && q.GetResourceId() != "":
+				t.operation, t.resourceID = r.AddDraft, "draft:"+q.GetResourceId()
+			case q.GetAction() != "":
 				return uploadTarget{}, false
-			case q.ResourceID != "":
-				t.operation, t.resourceID = r.Edit, "edit:"+q.ResourceID
+			case q.GetResourceId() != "":
+				t.operation, t.resourceID = r.Edit, "edit:"+q.GetResourceId()
 			}
 			return t, t.operation != ""
 		}
@@ -107,7 +136,7 @@ func (rules UploadRules) resolve(q *static.ScopedUploadCredentialRequest) (uploa
 func (rules UploadRules) Permission(next middleware.Handler) middleware.Handler {
 	return func(ctx context.Context, req any) (any, error) {
 		if tr, ok := transport.FromServerContext(ctx); ok && tr.Operation() == rules.Issue {
-			q, _ := req.(*static.ScopedUploadCredentialRequest)
+			q, _ := req.(uploadScope)
 			if target, ok := rules.resolve(q); ok {
 				ctx = auth.WithPermissionAlias(ctx, rules.Issue, target.operation)
 			}
@@ -133,21 +162,24 @@ func ValidImageUpload(filename, contentType string, size int64) bool {
 }
 
 // 视频字段及富文本只接收编辑器允许的媒体，通用文件走独立的附件用途。
-func validFieldFile(q *static.ScopedUploadCredentialRequest) bool {
-	switch q.Purpose {
-	case "attachments":
+func validFieldFile(media UploadMedia, q *static.ScopedUploadCredentialRequest) bool {
+	switch media {
+	case Attachment:
 		return true
-	case "content", "summary":
+	case ImageOrVideo:
 		if ValidImageUpload(q.Filename, q.Type, q.SizeBytes) {
 			return true
 		}
 		fallthrough
-	case "videos":
+	case VideoOnly:
 		return strings.HasPrefix(q.Type, "video/") && len(q.Type) > len("video/")
+	case ImageOnly:
+		return ValidImageUpload(q.Filename, q.Type, q.SizeBytes)
 	}
-	return ValidImageUpload(q.Filename, q.Type, q.SizeBytes)
+	return false
 }
 
+// staff 按当前员工所属范围确定上传主体。
 func (rules UploadRules) staff(ctx context.Context, l *lang.CommonLang) (context.Context, string, error) {
 	id, err := auth.GetID(ctx, l)
 	if err != nil {
@@ -167,7 +199,7 @@ func (rules UploadRules) staff(ctx context.Context, l *lang.CommonLang) (context
 }
 
 // IssueForStaff 只从认证上下文构造员工身份。storage 的服务名、桶和目录不能由 HTTP 请求指定。
-func (rules UploadRules) IssueForStaff(ctx context.Context, store ObjectStore, l *lang.CommonLang, q *static.ScopedUploadCredentialRequest) (*static.GetUploadCredentialReply, error) {
+func (rules UploadRules) IssueForStaff(ctx context.Context, store ObjectStore, l *lang.CommonLang, q *static.ScopedUploadCredentialRequest) (*static.GetUploadCredentialResponse, error) {
 	ctx, id, err := rules.staff(ctx, l)
 	if err != nil {
 		return nil, err
@@ -177,22 +209,23 @@ func (rules UploadRules) IssueForStaff(ctx context.Context, store ObjectStore, l
 		q.Filename == "." || q.Filename == ".." || strings.ContainsAny(q.Filename, "/\\\r\n\x00") {
 		return nil, fault.ErrorBadRequest("%s", l.GetParameterErrorMsg(ctx))
 	}
-	if rules.CheckTarget != nil && q.ResourceID != "" {
-		if err := rules.CheckTarget(ctx, q.Kind, q.ResourceID, q.Action == "addDraft"); err != nil {
+	if rules.CheckTarget != nil && q.ResourceId != "" {
+		if err := rules.CheckTarget(ctx, q.Kind, q.ResourceId, q.Action == "addDraft"); err != nil {
 			return nil, err
 		}
 	}
-	if !validFieldFile(q) {
+	if !validFieldFile(target.options.Media, q) {
 		return nil, fault.ErrorBadRequest("%s", l.GetParameterErrorMsg(ctx))
 	}
 	// 平台展示资源和站点标识需要匿名访问；临时对象仍私有。
-	private := !rules.Platform && target.purpose != "LOGO" && target.purpose != "AGENT_COVER"
+	private := !rules.Platform && !target.options.Public
 	return IssueTemporaryUpload(ctx, store, &static.GetUploadCredentialRequest{
 		Dir: strings.ToLower(target.purpose), Private: &private, Type: q.Type, Filename: q.Filename, SizeBytes: q.SizeBytes,
-		Scope: &static.UploadScope{ActorType: "staff", ActorID: id, Purpose: target.purpose, ResourceID: target.resourceID},
+		Scope: &static.UploadScope{ActorType: "staff", ActorId: id, Purpose: target.purpose, ResourceId: target.resourceID},
 	})
 }
 
+// forWrite 按写入方法查找关联资源声明。
 func (rules UploadRules) forWrite(op string) (UploadResource, bool) {
 	if op != "" {
 		for _, r := range rules.Resources {
@@ -233,7 +266,7 @@ func (rules UploadRules) ConfirmFields(store ObjectStore, l *lang.CommonLang) mi
 				return nil, err
 			}
 			var approved staffAvatars
-			if r.Fields["avatar"] == "STAFF_AVATAR" {
+			if r.Options["avatar"].StaffAvatar {
 				approved = make(staffAvatars)
 				scoped = context.WithValue(scoped, staffAvatarKey{}, approved)
 				ctx = context.WithValue(ctx, staffAvatarKey{}, approved)
@@ -270,6 +303,7 @@ func containsUpload(msg protoreflect.Message, private bool) bool {
 	return found
 }
 
+// valueHasUpload 依字段类型检查标量及嵌套消息中的文件引用。
 func valueHasUpload(kind protoreflect.Kind, value protoreflect.Value, private bool) bool {
 	switch kind {
 	case protoreflect.StringKind:
@@ -280,6 +314,7 @@ func valueHasUpload(kind protoreflect.Kind, value protoreflect.Value, private bo
 	return false
 }
 
+// hasUpload 区分要确认的临时地址与受限文件地址。
 func hasUpload(text string, private bool) bool {
 	if private {
 		return HasRestrictedReference(text)
@@ -287,6 +322,7 @@ func hasUpload(text string, private bool) bool {
 	return hasTemporary(text)
 }
 
+// hasTemporary 检查文本中是否出现待确认的临时引用。
 func hasTemporary(text string) bool {
 	if strings.Contains(text, "/"+TemporaryUploadMarker+"/") {
 		return true
@@ -306,6 +342,7 @@ func hasTemporary(text string) bool {
 	return false
 }
 
+// prepare 为本次业务写入准备并确认受支持的对象字段。
 func (rules UploadRules) prepare(ctx context.Context, store ObjectStore, l *lang.CommonLang, r UploadResource, op, id string, msg proto.Message, raw []byte) (proto.Message, error) {
 	invalid := func() error { return fault.ErrorBadRequest("%s", l.GetParameterErrorMsg(ctx)) }
 	var body map[string]any
@@ -364,11 +401,11 @@ func (rules UploadRules) prepare(ctx context.Context, store ObjectStore, l *lang
 		row, rid, key := entry.row, entry.id, entry.scope
 		for field, purpose := range r.Fields {
 			before, _ := row[field].(string)
-			scope := &static.UploadScope{ActorType: "staff", ActorID: id, Purpose: purpose, ResourceID: key}
+			scope := &static.UploadScope{ActorType: "staff", ActorId: id, Purpose: purpose, ResourceId: key}
 			if err := prepareField(WithUploadScope(ctx, scope), store, row, strings.Split(field, ".")); err != nil {
 				return nil, err
 			}
-			if field == "avatar" && purpose == "STAFF_AVATAR" && IsTemporaryUploadURL(before) {
+			if field == "avatar" && r.Options[field].StaffAvatar && IsTemporaryUploadURL(before) {
 				urls := s3url.ExtractURLs(before)
 				after, _ := row[field].(string)
 				approved, _ := ctx.Value(staffAvatarKey{}).(staffAvatars)
@@ -390,6 +427,7 @@ func (rules UploadRules) prepare(ctx context.Context, store ObjectStore, l *lang
 	return out, nil
 }
 
+// prepareField 沿已登记的字段路径确认临时引用。
 func prepareField(ctx context.Context, store ObjectStore, value any, parts []string) error {
 	return visitUploadField(value, parts, func(parent map[string]any, key, raw string) error {
 		if !hasTemporary(raw) {

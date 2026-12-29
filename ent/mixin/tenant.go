@@ -13,9 +13,11 @@ import (
 	"github.com/zhixingdx/public/ent/ann"
 	"github.com/zhixingdx/public/ent/fieldrule"
 	"github.com/zhixingdx/public/pkg/dict"
+	"github.com/zhixingdx/public/pkg/middleware/meta"
 )
 
-// TenantID 声明按精确值匹配的租户归属字段。
+// TenantID 声明精确匹配的资源租户，允许系统域和行业侧标识。
+// 外键明确关联 Tenant 单位表时使用 fieldrule.UnitID，不能将全部资源缩短到单位主键长度。
 type TenantID struct {
 	mixin.Schema
 	// Collation 可显式指定列排序规则，优先于 InheritCollation。
@@ -32,11 +34,11 @@ func (m TenantID) Fields() []ent.Field {
 }
 
 func (m TenantID) tenantField(onlyPortal bool) ent.Field {
-	f := field.String("tenantID").MaxLen(63).Comment("租户 ID").Immutable()
+	f := field.String("tenantID").MaxLen(meta.MaxMetadataIDBytes).Comment("租户 ID").Immutable()
 	rule := tenantIDPB
 	if m.OpaqueKey {
 		f.NotEmpty()
-		rule = "{min_bytes:1,max_bytes:63}"
+		rule = "{min_bytes:1,max_bytes:" + strconv.Itoa(meta.MaxMetadataIDBytes) + "}"
 	} else {
 		f.Match(tenantIDRegexp)
 	}
@@ -63,7 +65,7 @@ const TenantIDPattern = "^[!-~]([ -~]*[!-~])?$"
 
 var (
 	tenantIDRegexp = regexp.MustCompile(TenantIDPattern)
-	tenantIDPB     = "{min_bytes:1,max_bytes:63,pattern:" + strconv.Quote(TenantIDPattern) + "}"
+	tenantIDPB     = "{min_bytes:1,max_bytes:" + strconv.Itoa(meta.MaxMetadataIDBytes) + ",pattern:" + strconv.Quote(TenantIDPattern) + "}"
 )
 
 // TenantIDOnlyPortal 仅在 Portal 侧自动隔离租户，列排序规则与 TenantID 相同。
@@ -107,7 +109,7 @@ func (m StaffSVisibilityScope) Fields() []ent.Field {
 	}
 	return []ent.Field{
 		scope,
-		stringList("visibleTenants", "可见租户", fieldrule.StringRule{Proto: tenantIDPB, Valid: func(s string) bool { return len(s) <= 63 && tenantIDRegexp.MatchString(s) }}, ann.Field{PbIndex: 232, IndexJSONArrItemLen: 63}),
+		stringList("visibleTenants", "可见租户", fieldrule.StringRule{Proto: tenantIDPB, Valid: meta.ValidTenantID}, ann.Field{PbIndex: 232, IndexJSONArrItemLen: 63}),
 		field.String("realm").
 			MinLen(2).
 			MaxLen(31).

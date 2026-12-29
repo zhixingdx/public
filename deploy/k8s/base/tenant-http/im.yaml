@@ -1,5 +1,0 @@
-scoped:
-  GET:
-  - my/getIMToken
-  POST:
-  - imUser/multi

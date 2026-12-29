@@ -4,7 +4,7 @@ package data
 import (
 	"github.com/redis/go-redis/extra/redisotel/v9"
 	"github.com/redis/go-redis/v9"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 )
 
 // GetRedisClient returns a Redis client based on the provided configuration.
@@ -30,23 +30,16 @@ func GetRedisClient(config *config.Redis) redis.UniversalClient {
 	return rdb
 }
 
-// GetRedisClient returns a Redis client based on the provided configuration.
 func getRedisClusterClient(config *config.Redis) *redis.ClusterClient {
 	addrs := config.Addrs
 	if len(addrs) == 0 && config.Addr != "" {
 		addrs = []string{config.Addr}
 	}
-	rdb := redis.NewClusterClient(&redis.ClusterOptions{
+	return redis.NewClusterClient(&redis.ClusterOptions{
 		Addrs:        addrs,
 		Password:     config.Password,
 		DialTimeout:  config.DialTimeout.AsDuration(),
 		WriteTimeout: config.WriteTimeout.AsDuration(),
 		ReadTimeout:  config.ReadTimeout.AsDuration(),
 	})
-	if config.IsTrace {
-		if err := redisotel.InstrumentTracing(rdb); err != nil {
-			panic(err)
-		}
-	}
-	return rdb
 }

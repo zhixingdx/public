@@ -67,7 +67,7 @@ func ExtractFaultDetail(err error) (MsgKey, map[string]any, bool) {
 	if !errors.As(err, &classified) {
 		return "", nil, false
 	}
-	detail, ok := classified.Unwrap().(faultDetail)
+	detail, ok := errors.AsType[faultDetail](classified.Unwrap())
 	if !ok {
 		return "", nil, false
 	}
@@ -87,7 +87,7 @@ func LocalizeOrSanitizeError(
 	var classified *kerrors.Error
 	if errors.As(err, &classified) {
 		if localizeKey != nil {
-			if detail, ok := classified.Unwrap().(faultDetail); ok {
+			if detail, ok := errors.AsType[faultDetail](classified.Unwrap()); ok {
 				cloned := kerrors.Clone(classified)
 				cloned.Message = localizeKey(ctx, detail.key, detail.params)
 				return cloned

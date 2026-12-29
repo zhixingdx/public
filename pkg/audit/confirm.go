@@ -38,18 +38,7 @@ func (r *Runtime) confirmSoftDelete(ctx context.Context, prepared []PreparedReco
 	for _, key := range order {
 		items := groups[key]
 		for _, batch := range confirmBatches(items) {
-			useManage := r.producer.useManage(batch[0].TenantID, key.manage)
-			var (
-				manageRPC public.BaseAuditManagePlusClient
-				portalRPC public.BaseAuditPortalPlusClient
-				callCtx   context.Context
-				err       error
-			)
-			if useManage {
-				manageRPC, callCtx, err = r.producer.manageClient(ctx, batch[0].TenantID)
-			} else {
-				portalRPC, callCtx, err = r.producer.tenantClient(ctx, batch[0].TenantID)
-			}
+			rpc, callCtx, err := r.producer.client(ctx, batch[0].TenantID, key.manage)
 			if err != nil {
 				r.logDiagnostic("confirm")
 				continue
@@ -57,14 +46,14 @@ func (r *Runtime) confirmSoftDelete(ctx context.Context, prepared []PreparedReco
 			request := confirmRequest(batch)
 			confirmed := false
 			for attempt := 0; attempt < 2 && ctx.Err() == nil; attempt++ {
-				var reply *public.AppendRecordsReply
-				if useManage {
-					reply, err = manageRPC.ConfirmSoftDelete(callCtx, &public.ManageConfirmSoftDeleteRequest{
-						TenantID: batch[0].TenantID, SourceService: request.SourceService,
-						SourceDeploymentID: request.SourceDeploymentID, RecordIDs: request.RecordIDs,
+				var reply recordReceipts
+				if key.manage {
+					reply, err = rpc.ConfirmPlatformSoftDelete(callCtx, &public.ConfirmPlatformSoftDeleteRequest{
+						TenantId: batch[0].TenantID, SourceService: request.SourceService,
+						SourceDeploymentId: request.SourceDeploymentId, RecordIds: request.RecordIds,
 					})
 				} else {
-					reply, err = portalRPC.ConfirmSoftDelete(callCtx, request)
+					reply, err = rpc.ConfirmSoftDelete(callCtx, request)
 				}
 				if err == nil && validConfirmReceipts(batch, reply.GetData()) {
 					confirmed = true
@@ -112,7 +101,7 @@ func confirmRequest(items []PreparedRecord) *public.ConfirmSoftDeleteRequest {
 	for i, item := range items {
 		ids[i] = item.RecordID
 	}
-	return &public.ConfirmSoftDeleteRequest{SourceService: items[0].SourceService, SourceDeploymentID: items[0].SourceDeploymentID, RecordIDs: ids}
+	return &public.ConfirmSoftDeleteRequest{SourceService: items[0].SourceService, SourceDeploymentId: items[0].SourceDeploymentID, RecordIds: ids}
 }
 
 // validConfirmReceipts 按中央确定性确认身份逐项核对，不把无关成功回执当确认。
@@ -126,10 +115,10 @@ func validConfirmReceipts(prepared []PreparedRecord, receipts []*Receipt) bool {
 		pending[fmt.Sprintf("soft-delete-confirm:%x", digest)] = item.SourceDeploymentID
 	}
 	for _, receipt := range receipts {
-		if receipt == nil || pending[receipt.EventID] != receipt.SourceDeploymentID || receipt.StorageTarget != "database" || receipt.RecordID == "" || (receipt.Status != "stored" && receipt.Status != "duplicate") {
+		if receipt == nil || pending[receipt.EventId] != receipt.SourceDeploymentId || receipt.StorageTarget != "database" || receipt.RecordId == "" || (receipt.Status != "stored" && receipt.Status != "duplicate") {
 			return false
 		}
-		delete(pending, receipt.EventID)
+		delete(pending, receipt.EventId)
 	}
 	return len(pending) == 0
 }
@@ -151,18 +140,7 @@ func (r *Runtime) confirmArchiveRestore(ctx context.Context, prepared []Prepared
 	for _, key := range order {
 		items := groups[key]
 		for _, batch := range confirmRestoreBatches(items) {
-			useManage := r.producer.useManage(batch[0].TenantID, key.manage)
-			var (
-				manageRPC public.BaseAuditManagePlusClient
-				portalRPC public.BaseAuditPortalPlusClient
-				callCtx   context.Context
-				err       error
-			)
-			if useManage {
-				manageRPC, callCtx, err = r.producer.manageClient(ctx, batch[0].TenantID)
-			} else {
-				portalRPC, callCtx, err = r.producer.tenantClient(ctx, batch[0].TenantID)
-			}
+			rpc, callCtx, err := r.producer.client(ctx, batch[0].TenantID, key.manage)
 			if err != nil {
 				r.logDiagnostic("confirm_restore")
 				continue
@@ -170,14 +148,14 @@ func (r *Runtime) confirmArchiveRestore(ctx context.Context, prepared []Prepared
 			request := confirmRestoreRequest(batch)
 			confirmed := false
 			for attempt := 0; attempt < 2 && ctx.Err() == nil; attempt++ {
-				var reply *public.AppendRecordsReply
-				if useManage {
-					reply, err = manageRPC.ConfirmArchiveRestore(callCtx, &public.ManageConfirmArchiveRestoreRequest{
-						TenantID: batch[0].TenantID, SourceService: request.SourceService,
-						SourceDeploymentID: request.SourceDeploymentID, Items: request.Items,
+				var reply recordReceipts
+				if key.manage {
+					reply, err = rpc.ConfirmPlatformArchiveRestore(callCtx, &public.ConfirmPlatformArchiveRestoreRequest{
+						TenantId: batch[0].TenantID, SourceService: request.SourceService,
+						SourceDeploymentId: request.SourceDeploymentId, Items: request.Items,
 					})
 				} else {
-					reply, err = portalRPC.ConfirmArchiveRestore(callCtx, request)
+					reply, err = rpc.ConfirmArchiveRestore(callCtx, request)
 				}
 				if err == nil && validRestoreReceipts(batch, reply.GetData()) {
 					confirmed = true
@@ -218,15 +196,15 @@ func confirmRestoreRequest(items []PreparedRestore) *public.ConfirmArchiveRestor
 	protoItems := make([]*public.ArchiveRestoreItem, len(items))
 	for i, item := range items {
 		protoItems[i] = &public.ArchiveRestoreItem{
-			RecordID:      item.RecordID,
-			RestoredBizID: item.RestoredBizID,
-			ActorID:       item.ActorID,
+			RecordId:      item.RecordID,
+			RestoredBizId: item.RestoredBizID,
+			ActorId:       item.ActorID,
 			ActorType:     item.ActorType,
 		}
 	}
 	return &public.ConfirmArchiveRestoreRequest{
 		SourceService:      items[0].SourceService,
-		SourceDeploymentID: items[0].SourceDeploymentID,
+		SourceDeploymentId: items[0].SourceDeploymentID,
 		Items:              protoItems,
 	}
 }
@@ -241,10 +219,10 @@ func validRestoreReceipts(prepared []PreparedRestore, receipts []*Receipt) bool 
 		pending[fmt.Sprintf("soft-delete-restore:%x", digest)] = item.SourceDeploymentID
 	}
 	for _, receipt := range receipts {
-		if receipt == nil || pending[receipt.EventID] != receipt.SourceDeploymentID || receipt.StorageTarget != "database" || receipt.RecordID == "" || (receipt.Status != "stored" && receipt.Status != "duplicate") {
+		if receipt == nil || pending[receipt.EventId] != receipt.SourceDeploymentId || receipt.StorageTarget != "database" || receipt.RecordId == "" || (receipt.Status != "stored" && receipt.Status != "duplicate") {
 			return false
 		}
-		delete(pending, receipt.EventID)
+		delete(pending, receipt.EventId)
 	}
 	return len(pending) == 0
 }

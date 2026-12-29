@@ -30,6 +30,7 @@ type decision struct {
 	until  time.Time
 }
 
+// usable 判定现有期限结果能否继续用于当前请求。
 func (d decision) usable(now time.Time) bool {
 	return now.Before(d.until) && (d.reason != "" || (d.claims.IssuedAt <= now.Unix() && now.Unix() < d.claims.ExpiresAt))
 }
@@ -50,9 +51,12 @@ type issueShard struct {
 	allowed, rejected map[scope]decision
 }
 
+// newIssueGroup 初始化同范围签发合并所需的分片状态。
 func newIssueGroup() *issueGroup {
 	return &issueGroup{seed: maphash.MakeSeed()}
 }
+
+// shard 按请求键选取并发合并分片。
 func (c *issueGroup) shard(k scope) *issueShard {
 	return &c.shards[maphash.Comparable(c.seed, k)%uint64(len(c.shards))]
 }
@@ -113,6 +117,7 @@ func (g *gate) refresh(ctx context.Context, s scope) (result, string) {
 	}
 }
 
+// fetch 从订阅端获取当前租户的有效期结果。
 func (g *gate) fetch(part *issueShard, s scope, f *flight) {
 	start := time.Now()
 	r, reason := g.issueOnce(s)
@@ -158,6 +163,7 @@ func (g *gate) fetch(part *issueShard, s scope, f *flight) {
 	}
 }
 
+// issueOnce 合并同一范围尚未完成的签发请求。
 func (g *gate) issueOnce(s scope) (result, string) {
 	// 等待者独立取消，共享任务使用全新上下文，不继承浏览器身份和调用方信息。
 	call, cancel := context.WithTimeout(context.Background(), lookupTimeout)
@@ -174,21 +180,34 @@ func (g *gate) issueOnce(s scope) (result, string) {
 	return g.validate(s, v, time.Now().Unix())
 }
 
-func (g *gate) validate(s scope, v *pb.IssueTenantValidityReply, now int64) (result, string) {
-	if v.Project != g.project || v.Realm != s.realm || v.TenantID != s.id || v.Revision < 0 {
+// validate 核对订阅响应的状态、期限和调用范围。
+func (g *gate) validate(s scope, v *pb.IssueTenantValidityResponse, now int64) (result, string) {
+	if v.Project != g.project || v.Realm != s.realm || v.TenantId != s.id || v.Revision < 0 {
 		return result{}, unavailable
 	}
+	// TTL 和签发协议采用整秒。拒绝越界或带额外精度的时间，不能经截断延长授权。
+	if !v.CheckedAt.IsValid() || v.CheckedAt.Nanos != 0 {
+		return result{}, unavailable
+	}
+	checked := v.CheckedAt.Seconds
+	var end int64
+	if v.EndExclusive != nil {
+		if !v.EndExclusive.IsValid() || v.EndExclusive.Nanos != 0 || v.EndExclusive.Seconds <= 0 {
+			return result{}, unavailable
+		}
+		end = v.EndExclusive.Seconds
+	}
 	// 只接受本轮核实的结果。核实方也会合并在途请求，起点可能早于本机调用。
-	if v.CheckedAt <= 0 || v.CheckedAt > now || now-v.CheckedAt > int64(lookupTimeout/time.Second)+1 {
+	if checked <= 0 || checked > now || now-checked > int64(lookupTimeout/time.Second)+1 {
 		return result{}, unavailable
 	}
 	switch v.State {
 	case "ACTIVE":
-		if v.EndExclusive <= now {
+		if end <= now {
 			return result{}, unavailable
 		}
 	case "EXEMPT":
-		if v.EndExclusive != 0 {
+		if end != 0 {
 			return result{}, unavailable
 		}
 	case "REQUIRED", "TERMINATED", "EXPIRED", "NOT_STARTED", "DENIED":
@@ -201,7 +220,7 @@ func (g *gate) validate(s scope, v *pb.IssueTenantValidityReply, now int64) (res
 	}
 	if g.keys != nil {
 		c, err := g.keys.Verify(v.Token, g.project, s.realm, s.id, now)
-		if err != nil || c.IssuedAt != v.CheckedAt || c.ExpiresAt-c.IssuedAt > g.ttl() || c.Revision != uint64(v.Revision) || (v.EndExclusive != 0 && c.ExpiresAt > v.EndExclusive) {
+		if err != nil || c.IssuedAt != checked || c.ExpiresAt-c.IssuedAt > g.ttl() || c.Revision != uint64(v.Revision) || (end != 0 && c.ExpiresAt > end) {
 			return result{}, unavailable
 		}
 		return result{c, v.Token}, ""
@@ -216,18 +235,19 @@ func (g *gate) validate(s scope, v *pb.IssueTenantValidityReply, now int64) (res
 		jitter := ttl / 10
 		seconds = ttl - jitter + rand.Int64N(2*jitter+1)
 	}
-	until := v.CheckedAt + seconds
-	if v.EndExclusive != 0 {
-		until = min(until, v.EndExclusive)
+	until := checked + seconds
+	if end != 0 {
+		until = min(until, end)
 	}
 	if until <= now {
 		return result{}, unavailable
 	}
-	return result{claims: tenanttoken.Claims{IssuedAt: v.CheckedAt, ExpiresAt: until, Revision: uint64(v.Revision)}}, ""
+	return result{claims: tenanttoken.Claims{IssuedAt: checked, ExpiresAt: until, Revision: uint64(v.Revision)}}, ""
 }
 
 var observationLog = rate.NewLimiter(1, 5)
 
+// recordObservation 将诊断原因记入受限的观测指标。
 func (g *gate) recordObservation(reason string) {
 	g.metrics.count("observed_rejection")
 	if observationLog.Allow() {

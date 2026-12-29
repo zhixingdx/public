@@ -29,6 +29,7 @@ func (k *Keys) Challenge(ctx context.Context, remote Challenges, purpose string)
 	return &user.PasswordKeyReply{Kid: kid, X: x, Y: y, Challenge: ticket.Envelope}, nil
 }
 
+// Consume 核对设备与用途并消费本次口令挑战。
 func (k *Keys) Consume(ctx context.Context, remote Challenges, purpose, envelope string) (string, error) {
 	binding, err := binding(ctx)
 	if err != nil {
@@ -45,6 +46,7 @@ func (k *Keys) Consume(ctx context.Context, remote Challenges, purpose, envelope
 	return payload.Value, nil
 }
 
+// binding 从请求上下文取得挑战所需的客户端绑定。
 func binding(ctx context.Context) (*safe.ClientBinding, error) {
 	id, err := meta.GetClientID(ctx)
 	if err != nil {

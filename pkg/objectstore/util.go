@@ -35,7 +35,7 @@ func Decompress(data []byte) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("创建 gzip reader 失败: %w", err)
 	}
-	defer r.Close()
+	defer func() { _ = r.Close() }()
 	result, err := io.ReadAll(r)
 	if err != nil {
 		return nil, fmt.Errorf("gzip 读取失败: %w", err)

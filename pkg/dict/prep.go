@@ -103,16 +103,16 @@ func (l PrepPackageDefaultLanguage) Values() []string {
 type PrepPackageFileKind string
 
 const (
-	PrepPackageFileKindTeachingDesign   PrepPackageFileKind = "teachingDesign"
-	PrepPackageFileKindCourseware       PrepPackageFileKind = "courseware"
-	PrepPackageFileKindTranscript       PrepPackageFileKind = "transcript"
-	PrepPackageFileKindStudentTaskSheet PrepPackageFileKind = "studentTaskSheet"
-	PrepPackageFileKindTieredHomework   PrepPackageFileKind = "tieredHomework"
-	PrepPackageFileKindRubric           PrepPackageFileKind = "rubric"
-	PrepPackageFileKindLessonPlan       PrepPackageFileKind = "lessonPlan"
-	PrepPackageFileKindLectureScript    PrepPackageFileKind = "lectureScript"
+	PrepPackageFileKindTeachingDesign     PrepPackageFileKind = "teachingDesign"
+	PrepPackageFileKindCourseware         PrepPackageFileKind = "courseware"
+	PrepPackageFileKindTranscript         PrepPackageFileKind = "transcript"
+	PrepPackageFileKindStudentTaskSheet   PrepPackageFileKind = "studentTaskSheet"
+	PrepPackageFileKindTieredHomework     PrepPackageFileKind = "tieredHomework"
+	PrepPackageFileKindRubric             PrepPackageFileKind = "rubric"
+	PrepPackageFileKindLessonPlan         PrepPackageFileKind = "lessonPlan"
+	PrepPackageFileKindLectureScript      PrepPackageFileKind = "lectureScript"
 	PrepPackageFileKindTeachingReflection PrepPackageFileKind = "teachingReflection"
-	PrepPackageFileKindOther            PrepPackageFileKind = "other"
+	PrepPackageFileKindOther              PrepPackageFileKind = "other"
 )
 
 // PrepPackageFileKindValues 返回备课包文件类型枚举值
@@ -135,15 +135,15 @@ func PrepPackageFileKindValues() []string {
 func PrepPackageFileKindLabels() map[string]string {
 	return map[string]string{
 		"teachingDesign":     "教学设计",
-		"courseware":           "课件",
-		"transcript":           "逐字稿",
-		"studentTaskSheet":     "学生任务单",
-		"tieredHomework":       "分层作业",
-		"rubric":               "评价量规",
-		"lessonPlan":           "教案",
-		"lectureScript":        "说课稿",
-		"teachingReflection":   "教学反思",
-		"other":                "其他",
+		"courseware":         "课件",
+		"transcript":         "逐字稿",
+		"studentTaskSheet":   "学生任务单",
+		"tieredHomework":     "分层作业",
+		"rubric":             "评价量规",
+		"lessonPlan":         "教案",
+		"lectureScript":      "说课稿",
+		"teachingReflection": "教学反思",
+		"other":              "其他",
 	}
 }
 
