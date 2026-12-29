@@ -30,6 +30,7 @@ const OperationUserPlatformServiceBatchGetWechats = "/base.user.v1.UserPlatformS
 const OperationUserPlatformServiceBatchRefreshAppCaches = "/base.user.v1.UserPlatformService/BatchRefreshAppCaches"
 const OperationUserPlatformServiceBatchRefreshAppCachesByDomain = "/base.user.v1.UserPlatformService/BatchRefreshAppCachesByDomain"
 const OperationUserPlatformServiceBatchUpdateUsers = "/base.user.v1.UserPlatformService/BatchUpdateUsers"
+const OperationUserPlatformServiceCloseUser = "/base.user.v1.UserPlatformService/CloseUser"
 const OperationUserPlatformServiceCountApps = "/base.user.v1.UserPlatformService/CountApps"
 const OperationUserPlatformServiceCountThirdAccounts = "/base.user.v1.UserPlatformService/CountThirdAccounts"
 const OperationUserPlatformServiceCountThirdAuthProviders = "/base.user.v1.UserPlatformService/CountThirdAuthProviders"
@@ -77,6 +78,7 @@ const OperationUserPlatformServiceListUsers = "/base.user.v1.UserPlatformService
 const OperationUserPlatformServiceListWechats = "/base.user.v1.UserPlatformService/ListWechats"
 const OperationUserPlatformServiceProcessThirdAccountSync = "/base.user.v1.UserPlatformService/ProcessThirdAccountSync"
 const OperationUserPlatformServiceQueryAppRows = "/base.user.v1.UserPlatformService/QueryAppRows"
+const OperationUserPlatformServiceQueryRecycledUsers = "/base.user.v1.UserPlatformService/QueryRecycledUsers"
 const OperationUserPlatformServiceQueryThirdAccountRows = "/base.user.v1.UserPlatformService/QueryThirdAccountRows"
 const OperationUserPlatformServiceQueryThirdAuthProviderRows = "/base.user.v1.UserPlatformService/QueryThirdAuthProviderRows"
 const OperationUserPlatformServiceQueryUserRows = "/base.user.v1.UserPlatformService/QueryUserRows"
@@ -130,6 +132,9 @@ type UserPlatformServiceHTTPServer interface {
 	// BatchUpdateUsers 批量更新用户
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	BatchUpdateUsers(context.Context, *UserPlatformServiceBatchUpdateUsersRequest) (*UserPlatformServiceBatchUpdateUsersResponse, error)
+	// CloseUser 正式注销已回收的通行证，注销后不再允许恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CloseUser(context.Context, *UserPlatformServiceCloseUserRequest) (*UserPlatformServiceCloseUserResponse, error)
 	// CountApps 查询应用数量
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CountApps(context.Context, *UserPlatformServiceCountAppsRequest) (*UserPlatformServiceCountAppsResponse, error)
@@ -271,6 +276,9 @@ type UserPlatformServiceHTTPServer interface {
 	// QueryAppRows 查询应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	QueryAppRows(context.Context, *UserPlatformServiceQueryAppRowsRequest) (*UserPlatformServiceQueryAppRowsResponse, error)
+	// QueryRecycledUsers 查询指定账号的当前回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	QueryRecycledUsers(context.Context, *UserPlatformServiceQueryRecycledUsersRequest) (*UserPlatformServiceQueryRecycledUsersResponse, error)
 	// QueryThirdAccountRows 查询第三方 OAuth 账号绑定
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	QueryThirdAccountRows(context.Context, *UserPlatformServiceQueryThirdAccountRowsRequest) (*UserPlatformServiceQueryThirdAccountRowsResponse, error)
@@ -295,7 +303,7 @@ type UserPlatformServiceHTTPServer interface {
 	// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreApp(context.Context, *UserPlatformServiceRestoreAppRequest) (*UserPlatformServiceRestoreAppResponse, error)
-	// RestoreUser 根据已确认归档重建停用用户，返回新的用户 ID。
+	// RestoreUser 原地恢复误删的通行证，保持停用等待复核。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreUser(context.Context, *UserPlatformServiceRestoreUserRequest) (*UserPlatformServiceRestoreUserResponse, error)
 	// StartProfileBackfill 启动单渠道用户资料补全，复用 平台 IAM；只补空值，不创建用户或绑定。
@@ -389,7 +397,9 @@ func RegisterUserPlatformServiceHTTPServer(s *http.Server, srv UserPlatformServi
 	r.Handle("GET", "/api/platform/v1/base/user/auth/cache", _UserPlatformService_GetAuthCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/auth/cache:refresh", _UserPlatformService_RefreshAuthCache0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/api/platform/v1/base/user/auth/cache", _UserPlatformService_DeleteAuthCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/platform/v1/base/user/users:restore", _UserPlatformService_RestoreUser0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/users:queryRecycled", _UserPlatformService_QueryRecycledUsers0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/users/{account_id}:restore", _UserPlatformService_RestoreUser0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/users/{account_id}:close", _UserPlatformService_CloseUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/apps:restore", _UserPlatformService_RestoreApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/thirdAccountSyncs:delete", _UserPlatformService_DeleteThirdAccountSync0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/thirdAccountSyncs:process", _UserPlatformService_ProcessThirdAccountSync0_HTTP_Handler(srv))
@@ -1735,10 +1745,32 @@ func _UserPlatformService_DeleteAuthCache0_HTTP_Handler(srv UserPlatformServiceH
 	}
 }
 
+func _UserPlatformService_QueryRecycledUsers0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceQueryRecycledUsersRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceQueryRecycledUsers)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryRecycledUsers(ctx, req.(*UserPlatformServiceQueryRecycledUsersRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceQueryRecycledUsersResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _UserPlatformService_RestoreUser0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in UserPlatformServiceRestoreUserRequest
 		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationUserPlatformServiceRestoreUser)
@@ -1750,6 +1782,28 @@ func _UserPlatformService_RestoreUser0_HTTP_Handler(srv UserPlatformServiceHTTPS
 			return err
 		}
 		reply := out.(*UserPlatformServiceRestoreUserResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserPlatformService_CloseUser0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceCloseUserRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceCloseUser)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CloseUser(ctx, req.(*UserPlatformServiceCloseUserRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceCloseUserResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1886,6 +1940,9 @@ type UserPlatformServiceHTTPClient interface {
 	// BatchUpdateUsers 批量更新用户
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	BatchUpdateUsers(ctx context.Context, req *UserPlatformServiceBatchUpdateUsersRequest, opts ...http.CallOption) (rsp *UserPlatformServiceBatchUpdateUsersResponse, err error)
+	// CloseUser 正式注销已回收的通行证，注销后不再允许恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CloseUser(ctx context.Context, req *UserPlatformServiceCloseUserRequest, opts ...http.CallOption) (rsp *UserPlatformServiceCloseUserResponse, err error)
 	// CountApps 查询应用数量
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CountApps(ctx context.Context, req *UserPlatformServiceCountAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceCountAppsResponse, err error)
@@ -2027,6 +2084,9 @@ type UserPlatformServiceHTTPClient interface {
 	// QueryAppRows 查询应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	QueryAppRows(ctx context.Context, req *UserPlatformServiceQueryAppRowsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceQueryAppRowsResponse, err error)
+	// QueryRecycledUsers 查询指定账号的当前回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	QueryRecycledUsers(ctx context.Context, req *UserPlatformServiceQueryRecycledUsersRequest, opts ...http.CallOption) (rsp *UserPlatformServiceQueryRecycledUsersResponse, err error)
 	// QueryThirdAccountRows 查询第三方 OAuth 账号绑定
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	QueryThirdAccountRows(ctx context.Context, req *UserPlatformServiceQueryThirdAccountRowsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceQueryThirdAccountRowsResponse, err error)
@@ -2051,7 +2111,7 @@ type UserPlatformServiceHTTPClient interface {
 	// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreApp(ctx context.Context, req *UserPlatformServiceRestoreAppRequest, opts ...http.CallOption) (rsp *UserPlatformServiceRestoreAppResponse, err error)
-	// RestoreUser 根据已确认归档重建停用用户，返回新的用户 ID。
+	// RestoreUser 原地恢复误删的通行证，保持停用等待复核。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreUser(ctx context.Context, req *UserPlatformServiceRestoreUserRequest, opts ...http.CallOption) (rsp *UserPlatformServiceRestoreUserResponse, err error)
 	// StartProfileBackfill 启动单渠道用户资料补全，复用 平台 IAM；只补空值，不创建用户或绑定。
@@ -2295,6 +2355,25 @@ func (c *UserPlatformServiceHTTPClientImpl) BatchUpdateUsers(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationUserPlatformServiceBatchUpdateUsers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CloseUser 正式注销已回收的通行证，注销后不再允许恢复。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) CloseUser(ctx context.Context, in *UserPlatformServiceCloseUserRequest, opts ...http.CallOption) (*UserPlatformServiceCloseUserResponse, error) {
+	var out UserPlatformServiceCloseUserResponse
+	pattern := "/api/platform/v1/base/user/users/{account_id}:close"
+	path := "/api/platform/v1/base/user/users/" + url.PathEscape(in.GetAccountId()) + ":close"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceCloseUser),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3185,6 +3264,25 @@ func (c *UserPlatformServiceHTTPClientImpl) QueryAppRows(ctx context.Context, in
 	return &out, nil
 }
 
+// QueryRecycledUsers 查询指定账号的当前回收记录。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) QueryRecycledUsers(ctx context.Context, in *UserPlatformServiceQueryRecycledUsersRequest, opts ...http.CallOption) (*UserPlatformServiceQueryRecycledUsersResponse, error) {
+	var out UserPlatformServiceQueryRecycledUsersResponse
+	pattern := "/api/platform/v1/base/user/users:queryRecycled"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceQueryRecycledUsers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // QueryThirdAccountRows 查询第三方 OAuth 账号绑定
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *UserPlatformServiceHTTPClientImpl) QueryThirdAccountRows(ctx context.Context, in *UserPlatformServiceQueryThirdAccountRowsRequest, opts ...http.CallOption) (*UserPlatformServiceQueryThirdAccountRowsResponse, error) {
@@ -3337,12 +3435,12 @@ func (c *UserPlatformServiceHTTPClientImpl) RestoreApp(ctx context.Context, in *
 	return &out, nil
 }
 
-// RestoreUser 根据已确认归档重建停用用户，返回新的用户 ID。
+// RestoreUser 原地恢复误删的通行证，保持停用等待复核。
 // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *UserPlatformServiceHTTPClientImpl) RestoreUser(ctx context.Context, in *UserPlatformServiceRestoreUserRequest, opts ...http.CallOption) (*UserPlatformServiceRestoreUserResponse, error) {
 	var out UserPlatformServiceRestoreUserResponse
-	pattern := "/api/platform/v1/base/user/users:restore"
-	path := http.BuildPath(pattern, in)
+	pattern := "/api/platform/v1/base/user/users/{account_id}:restore"
+	path := "/api/platform/v1/base/user/users/" + url.PathEscape(in.GetAccountId()) + ":restore"
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),

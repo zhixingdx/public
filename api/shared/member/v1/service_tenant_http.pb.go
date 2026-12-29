@@ -24,6 +24,7 @@ const OperationMemberTenantServiceBatchGetMembers = "/shared.member.v1.MemberTen
 const OperationMemberTenantServiceBatchGetThirdAccounts = "/shared.member.v1.MemberTenantService/BatchGetThirdAccounts"
 const OperationMemberTenantServiceBatchGetThirdAuthProviders = "/shared.member.v1.MemberTenantService/BatchGetThirdAuthProviders"
 const OperationMemberTenantServiceBatchUpdateMembers = "/shared.member.v1.MemberTenantService/BatchUpdateMembers"
+const OperationMemberTenantServiceCloseMember = "/shared.member.v1.MemberTenantService/CloseMember"
 const OperationMemberTenantServiceCountIdentities = "/shared.member.v1.MemberTenantService/CountIdentities"
 const OperationMemberTenantServiceCountMembers = "/shared.member.v1.MemberTenantService/CountMembers"
 const OperationMemberTenantServiceCountThirdAccounts = "/shared.member.v1.MemberTenantService/CountThirdAccounts"
@@ -58,6 +59,7 @@ const OperationMemberTenantServiceListThirdAccounts = "/shared.member.v1.MemberT
 const OperationMemberTenantServiceListThirdAuthProviders = "/shared.member.v1.MemberTenantService/ListThirdAuthProviders"
 const OperationMemberTenantServiceQueryIdentityRows = "/shared.member.v1.MemberTenantService/QueryIdentityRows"
 const OperationMemberTenantServiceQueryMemberRows = "/shared.member.v1.MemberTenantService/QueryMemberRows"
+const OperationMemberTenantServiceQueryRecycledMembers = "/shared.member.v1.MemberTenantService/QueryRecycledMembers"
 const OperationMemberTenantServiceQueryThirdAccountRows = "/shared.member.v1.MemberTenantService/QueryThirdAccountRows"
 const OperationMemberTenantServiceQueryThirdAuthProviderRows = "/shared.member.v1.MemberTenantService/QueryThirdAuthProviderRows"
 const OperationMemberTenantServiceReadUnmaskedMember = "/shared.member.v1.MemberTenantService/ReadUnmaskedMember"
@@ -87,6 +89,9 @@ type MemberTenantServiceHTTPServer interface {
 	// BatchUpdateMembers 批量更新成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchUpdateMembers(context.Context, *MemberTenantServiceBatchUpdateMembersRequest) (*MemberTenantServiceBatchUpdateMembersResponse, error)
+	// CloseMember 确认正式注销回收中的成员，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseMember(context.Context, *MemberTenantServiceCloseMemberRequest) (*MemberTenantServiceCloseMemberResponse, error)
 	// CountIdentities 查询成员身份数量
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CountIdentities(context.Context, *MemberTenantServiceCountIdentitiesRequest) (*MemberTenantServiceCountIdentitiesResponse, error)
@@ -189,6 +194,9 @@ type MemberTenantServiceHTTPServer interface {
 	// QueryMemberRows 查询成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryMemberRows(context.Context, *MemberTenantServiceQueryMemberRowsRequest) (*MemberTenantServiceQueryMemberRowsResponse, error)
+	// QueryRecycledMembers 查询当前租户已回收成员的操作号。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledMembers(context.Context, *MemberTenantServiceQueryRecycledMembersRequest) (*MemberTenantServiceQueryRecycledMembersResponse, error)
 	// QueryThirdAccountRows 查询第三方账号绑定
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryThirdAccountRows(context.Context, *MemberTenantServiceQueryThirdAccountRowsRequest) (*MemberTenantServiceQueryThirdAccountRowsResponse, error)
@@ -204,8 +212,8 @@ type MemberTenantServiceHTTPServer interface {
 	// ResetMemberPassword 重置指定租户成员登录口令并吊销旧会话
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResetMemberPassword(context.Context, *MemberTenantServiceResetMemberPasswordRequest) (*MemberTenantServiceResetMemberPasswordResponse, error)
-	// RestoreMember 恢复成员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	// RestoreMember 撤销指定回收，保留原身份，恢复后仍需明确启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreMember(context.Context, *MemberTenantServiceRestoreMemberRequest) (*MemberTenantServiceRestoreMemberResponse, error)
 	// UpdateIdentity 更新成员身份
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -233,7 +241,6 @@ func RegisterMemberTenantServiceHTTPServer(s *http.Server, srv MemberTenantServi
 	r.Handle("POST", "/api/tenant/v1/shared/member/identities:list", _MemberTenantService_ListIdentities0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/identities:enable", _MemberTenantService_EnableIdentities0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/identities:disable", _MemberTenantService_DisableIdentities0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/tenant/v1/shared/member/members:restore", _MemberTenantService_RestoreMember0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/members", _MemberTenantService_CreateMember0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/members:batchCreate", _MemberTenantService_BatchCreateMembers0_HTTP_Handler(srv))
 	r.Handle("PATCH", "/api/tenant/v1/shared/member/members/{id}", _MemberTenantService_UpdateMember0_HTTP_Handler(srv))
@@ -270,6 +277,9 @@ func RegisterMemberTenantServiceHTTPServer(s *http.Server, srv MemberTenantServi
 	r.Handle("POST", "/api/tenant/v1/shared/member/passwordKeys", _MemberTenantService_CreatePasswordKey1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/members/{id}:resetPassword", _MemberTenantService_ResetMemberPassword0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/members/{id}:readUnmasked", _MemberTenantService_ReadUnmaskedMember0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/members:queryRecycled", _MemberTenantService_QueryRecycledMembers0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/members/{account_id}:restore", _MemberTenantService_RestoreMember0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/members/{account_id}:close", _MemberTenantService_CloseMember0_HTTP_Handler(srv))
 }
 
 func _MemberTenantService_Health2_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
@@ -521,25 +531,6 @@ func _MemberTenantService_DisableIdentities0_HTTP_Handler(srv MemberTenantServic
 			return err
 		}
 		reply := out.(*MemberTenantServiceDisableIdentitiesResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _MemberTenantService_RestoreMember0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MemberTenantServiceRestoreMemberRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationMemberTenantServiceRestoreMember)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreMember(ctx, req.(*MemberTenantServiceRestoreMemberRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MemberTenantServiceRestoreMemberResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1249,6 +1240,69 @@ func _MemberTenantService_ReadUnmaskedMember0_HTTP_Handler(srv MemberTenantServi
 	}
 }
 
+func _MemberTenantService_QueryRecycledMembers0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceQueryRecycledMembersRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceQueryRecycledMembers)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryRecycledMembers(ctx, req.(*MemberTenantServiceQueryRecycledMembersRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceQueryRecycledMembersResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberTenantService_RestoreMember0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceRestoreMemberRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceRestoreMember)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreMember(ctx, req.(*MemberTenantServiceRestoreMemberRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceRestoreMemberResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberTenantService_CloseMember0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceCloseMemberRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceCloseMember)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CloseMember(ctx, req.(*MemberTenantServiceCloseMemberRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceCloseMemberResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type MemberTenantServiceHTTPClient interface {
 	// BatchCreateMembers 批量创建成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1268,6 +1322,9 @@ type MemberTenantServiceHTTPClient interface {
 	// BatchUpdateMembers 批量更新成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchUpdateMembers(ctx context.Context, req *MemberTenantServiceBatchUpdateMembersRequest, opts ...http.CallOption) (rsp *MemberTenantServiceBatchUpdateMembersResponse, err error)
+	// CloseMember 确认正式注销回收中的成员，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseMember(ctx context.Context, req *MemberTenantServiceCloseMemberRequest, opts ...http.CallOption) (rsp *MemberTenantServiceCloseMemberResponse, err error)
 	// CountIdentities 查询成员身份数量
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CountIdentities(ctx context.Context, req *MemberTenantServiceCountIdentitiesRequest, opts ...http.CallOption) (rsp *MemberTenantServiceCountIdentitiesResponse, err error)
@@ -1370,6 +1427,9 @@ type MemberTenantServiceHTTPClient interface {
 	// QueryMemberRows 查询成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryMemberRows(ctx context.Context, req *MemberTenantServiceQueryMemberRowsRequest, opts ...http.CallOption) (rsp *MemberTenantServiceQueryMemberRowsResponse, err error)
+	// QueryRecycledMembers 查询当前租户已回收成员的操作号。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledMembers(ctx context.Context, req *MemberTenantServiceQueryRecycledMembersRequest, opts ...http.CallOption) (rsp *MemberTenantServiceQueryRecycledMembersResponse, err error)
 	// QueryThirdAccountRows 查询第三方账号绑定
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryThirdAccountRows(ctx context.Context, req *MemberTenantServiceQueryThirdAccountRowsRequest, opts ...http.CallOption) (rsp *MemberTenantServiceQueryThirdAccountRowsResponse, err error)
@@ -1385,8 +1445,8 @@ type MemberTenantServiceHTTPClient interface {
 	// ResetMemberPassword 重置指定租户成员登录口令并吊销旧会话
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResetMemberPassword(ctx context.Context, req *MemberTenantServiceResetMemberPasswordRequest, opts ...http.CallOption) (rsp *MemberTenantServiceResetMemberPasswordResponse, err error)
-	// RestoreMember 恢复成员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	// RestoreMember 撤销指定回收，保留原身份，恢复后仍需明确启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreMember(ctx context.Context, req *MemberTenantServiceRestoreMemberRequest, opts ...http.CallOption) (rsp *MemberTenantServiceRestoreMemberResponse, err error)
 	// UpdateIdentity 更新成员身份
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1508,6 +1568,25 @@ func (c *MemberTenantServiceHTTPClientImpl) BatchUpdateMembers(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationMemberTenantServiceBatchUpdateMembers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CloseMember 确认正式注销回收中的成员，完成后不可恢复。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *MemberTenantServiceHTTPClientImpl) CloseMember(ctx context.Context, in *MemberTenantServiceCloseMemberRequest, opts ...http.CallOption) (*MemberTenantServiceCloseMemberResponse, error) {
+	var out MemberTenantServiceCloseMemberResponse
+	pattern := "/api/tenant/v1/shared/member/members/{account_id}:close"
+	path := "/api/tenant/v1/shared/member/members/" + url.PathEscape(in.GetAccountId()) + ":close"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberTenantServiceCloseMember),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2157,6 +2236,25 @@ func (c *MemberTenantServiceHTTPClientImpl) QueryMemberRows(ctx context.Context,
 	return &out, nil
 }
 
+// QueryRecycledMembers 查询当前租户已回收成员的操作号。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *MemberTenantServiceHTTPClientImpl) QueryRecycledMembers(ctx context.Context, in *MemberTenantServiceQueryRecycledMembersRequest, opts ...http.CallOption) (*MemberTenantServiceQueryRecycledMembersResponse, error) {
+	var out MemberTenantServiceQueryRecycledMembersResponse
+	pattern := "/api/tenant/v1/shared/member/members:queryRecycled"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberTenantServiceQueryRecycledMembers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // QueryThirdAccountRows 查询第三方账号绑定
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *MemberTenantServiceHTTPClientImpl) QueryThirdAccountRows(ctx context.Context, in *MemberTenantServiceQueryThirdAccountRowsRequest, opts ...http.CallOption) (*MemberTenantServiceQueryThirdAccountRowsResponse, error) {
@@ -2252,12 +2350,12 @@ func (c *MemberTenantServiceHTTPClientImpl) ResetMemberPassword(ctx context.Cont
 	return &out, nil
 }
 
-// RestoreMember 恢复成员归档
-// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+// RestoreMember 撤销指定回收，保留原身份，恢复后仍需明确启用。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *MemberTenantServiceHTTPClientImpl) RestoreMember(ctx context.Context, in *MemberTenantServiceRestoreMemberRequest, opts ...http.CallOption) (*MemberTenantServiceRestoreMemberResponse, error) {
 	var out MemberTenantServiceRestoreMemberResponse
-	pattern := "/api/tenant/v1/shared/member/members:restore"
-	path := http.BuildPath(pattern, in)
+	pattern := "/api/tenant/v1/shared/member/members/{account_id}:restore"
+	path := "/api/tenant/v1/shared/member/members/" + url.PathEscape(in.GetAccountId()) + ":restore"
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),

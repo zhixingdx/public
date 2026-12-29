@@ -89,7 +89,9 @@ const (
 	UserPlatformService_GetAuthCache_FullMethodName                     = "/base.user.v1.UserPlatformService/GetAuthCache"
 	UserPlatformService_RefreshAuthCache_FullMethodName                 = "/base.user.v1.UserPlatformService/RefreshAuthCache"
 	UserPlatformService_DeleteAuthCache_FullMethodName                  = "/base.user.v1.UserPlatformService/DeleteAuthCache"
+	UserPlatformService_QueryRecycledUsers_FullMethodName               = "/base.user.v1.UserPlatformService/QueryRecycledUsers"
 	UserPlatformService_RestoreUser_FullMethodName                      = "/base.user.v1.UserPlatformService/RestoreUser"
+	UserPlatformService_CloseUser_FullMethodName                        = "/base.user.v1.UserPlatformService/CloseUser"
 	UserPlatformService_RestoreApp_FullMethodName                       = "/base.user.v1.UserPlatformService/RestoreApp"
 	UserPlatformService_DeleteThirdAccountSync_FullMethodName           = "/base.user.v1.UserPlatformService/DeleteThirdAccountSync"
 	UserPlatformService_ProcessThirdAccountSync_FullMethodName          = "/base.user.v1.UserPlatformService/ProcessThirdAccountSync"
@@ -307,9 +309,15 @@ type UserPlatformServiceClient interface {
 	// 删除全局认证配置缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteAuthCache(ctx context.Context, in *UserPlatformServiceDeleteAuthCacheRequest, opts ...grpc.CallOption) (*UserPlatformServiceDeleteAuthCacheResponse, error)
-	// 根据已确认归档重建停用用户，返回新的用户 ID。
+	// 查询指定账号的当前回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	QueryRecycledUsers(ctx context.Context, in *UserPlatformServiceQueryRecycledUsersRequest, opts ...grpc.CallOption) (*UserPlatformServiceQueryRecycledUsersResponse, error)
+	// 原地恢复误删的通行证，保持停用等待复核。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreUser(ctx context.Context, in *UserPlatformServiceRestoreUserRequest, opts ...grpc.CallOption) (*UserPlatformServiceRestoreUserResponse, error)
+	// 正式注销已回收的通行证，注销后不再允许恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CloseUser(ctx context.Context, in *UserPlatformServiceCloseUserRequest, opts ...grpc.CallOption) (*UserPlatformServiceCloseUserResponse, error)
 	// 根据已确认归档重建停用应用，返回新的应用 ID。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreApp(ctx context.Context, in *UserPlatformServiceRestoreAppRequest, opts ...grpc.CallOption) (*UserPlatformServiceRestoreAppResponse, error)
@@ -1015,10 +1023,30 @@ func (c *userPlatformServiceClient) DeleteAuthCache(ctx context.Context, in *Use
 	return out, nil
 }
 
+func (c *userPlatformServiceClient) QueryRecycledUsers(ctx context.Context, in *UserPlatformServiceQueryRecycledUsersRequest, opts ...grpc.CallOption) (*UserPlatformServiceQueryRecycledUsersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceQueryRecycledUsersResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_QueryRecycledUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *userPlatformServiceClient) RestoreUser(ctx context.Context, in *UserPlatformServiceRestoreUserRequest, opts ...grpc.CallOption) (*UserPlatformServiceRestoreUserResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserPlatformServiceRestoreUserResponse)
 	err := c.cc.Invoke(ctx, UserPlatformService_RestoreUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userPlatformServiceClient) CloseUser(ctx context.Context, in *UserPlatformServiceCloseUserRequest, opts ...grpc.CallOption) (*UserPlatformServiceCloseUserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceCloseUserResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_CloseUser_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1285,9 +1313,15 @@ type UserPlatformServiceServer interface {
 	// 删除全局认证配置缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteAuthCache(context.Context, *UserPlatformServiceDeleteAuthCacheRequest) (*UserPlatformServiceDeleteAuthCacheResponse, error)
-	// 根据已确认归档重建停用用户，返回新的用户 ID。
+	// 查询指定账号的当前回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	QueryRecycledUsers(context.Context, *UserPlatformServiceQueryRecycledUsersRequest) (*UserPlatformServiceQueryRecycledUsersResponse, error)
+	// 原地恢复误删的通行证，保持停用等待复核。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreUser(context.Context, *UserPlatformServiceRestoreUserRequest) (*UserPlatformServiceRestoreUserResponse, error)
+	// 正式注销已回收的通行证，注销后不再允许恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CloseUser(context.Context, *UserPlatformServiceCloseUserRequest) (*UserPlatformServiceCloseUserResponse, error)
 	// 根据已确认归档重建停用应用，返回新的应用 ID。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreApp(context.Context, *UserPlatformServiceRestoreAppRequest) (*UserPlatformServiceRestoreAppResponse, error)
@@ -1517,8 +1551,14 @@ func (UnimplementedUserPlatformServiceServer) RefreshAuthCache(context.Context, 
 func (UnimplementedUserPlatformServiceServer) DeleteAuthCache(context.Context, *UserPlatformServiceDeleteAuthCacheRequest) (*UserPlatformServiceDeleteAuthCacheResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteAuthCache not implemented")
 }
+func (UnimplementedUserPlatformServiceServer) QueryRecycledUsers(context.Context, *UserPlatformServiceQueryRecycledUsersRequest) (*UserPlatformServiceQueryRecycledUsersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryRecycledUsers not implemented")
+}
 func (UnimplementedUserPlatformServiceServer) RestoreUser(context.Context, *UserPlatformServiceRestoreUserRequest) (*UserPlatformServiceRestoreUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreUser not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) CloseUser(context.Context, *UserPlatformServiceCloseUserRequest) (*UserPlatformServiceCloseUserResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseUser not implemented")
 }
 func (UnimplementedUserPlatformServiceServer) RestoreApp(context.Context, *UserPlatformServiceRestoreAppRequest) (*UserPlatformServiceRestoreAppResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreApp not implemented")
@@ -2780,6 +2820,24 @@ func _UserPlatformService_DeleteAuthCache_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserPlatformService_QueryRecycledUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceQueryRecycledUsersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).QueryRecycledUsers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_QueryRecycledUsers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).QueryRecycledUsers(ctx, req.(*UserPlatformServiceQueryRecycledUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _UserPlatformService_RestoreUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserPlatformServiceRestoreUserRequest)
 	if err := dec(in); err != nil {
@@ -2794,6 +2852,24 @@ func _UserPlatformService_RestoreUser_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(UserPlatformServiceServer).RestoreUser(ctx, req.(*UserPlatformServiceRestoreUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserPlatformService_CloseUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceCloseUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).CloseUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_CloseUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).CloseUser(ctx, req.(*UserPlatformServiceCloseUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3168,8 +3244,16 @@ var UserPlatformService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _UserPlatformService_DeleteAuthCache_Handler,
 		},
 		{
+			MethodName: "QueryRecycledUsers",
+			Handler:    _UserPlatformService_QueryRecycledUsers_Handler,
+		},
+		{
 			MethodName: "RestoreUser",
 			Handler:    _UserPlatformService_RestoreUser_Handler,
+		},
+		{
+			MethodName: "CloseUser",
+			Handler:    _UserPlatformService_CloseUser_Handler,
 		},
 		{
 			MethodName: "RestoreApp",

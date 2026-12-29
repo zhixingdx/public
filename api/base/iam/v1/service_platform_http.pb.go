@@ -36,6 +36,7 @@ const OperationIamPlatformServiceBatchRefreshRoleCaches = "/base.iam.v1.IamPlatf
 const OperationIamPlatformServiceBatchUpdateOperations = "/base.iam.v1.IamPlatformService/BatchUpdateOperations"
 const OperationIamPlatformServiceBatchUpdateRoles = "/base.iam.v1.IamPlatformService/BatchUpdateRoles"
 const OperationIamPlatformServiceBatchUpsertOperationsByName = "/base.iam.v1.IamPlatformService/BatchUpsertOperationsByName"
+const OperationIamPlatformServiceCloseStaff = "/base.iam.v1.IamPlatformService/CloseStaff"
 const OperationIamPlatformServiceCountDepartments = "/base.iam.v1.IamPlatformService/CountDepartments"
 const OperationIamPlatformServiceCountGroupMembers = "/base.iam.v1.IamPlatformService/CountGroupMembers"
 const OperationIamPlatformServiceCountGroups = "/base.iam.v1.IamPlatformService/CountGroups"
@@ -128,6 +129,7 @@ const OperationIamPlatformServiceQueryOperationRows = "/base.iam.v1.IamPlatformS
 const OperationIamPlatformServiceQueryPolicyRows = "/base.iam.v1.IamPlatformService/QueryPolicyRows"
 const OperationIamPlatformServiceQueryPrivateRoleRows = "/base.iam.v1.IamPlatformService/QueryPrivateRoleRows"
 const OperationIamPlatformServiceQueryPublicDepartmentRows = "/base.iam.v1.IamPlatformService/QueryPublicDepartmentRows"
+const OperationIamPlatformServiceQueryRecycledStaffMembers = "/base.iam.v1.IamPlatformService/QueryRecycledStaffMembers"
 const OperationIamPlatformServiceQueryRoleRows = "/base.iam.v1.IamPlatformService/QueryRoleRows"
 const OperationIamPlatformServiceQueryStaffRows = "/base.iam.v1.IamPlatformService/QueryStaffRows"
 const OperationIamPlatformServiceQueryThirdAccountRows = "/base.iam.v1.IamPlatformService/QueryThirdAccountRows"
@@ -212,6 +214,9 @@ type IamPlatformServiceHTTPServer interface {
 	// BatchUpsertOperationsByName 按 name 批量 upsert 操作项（无相同 name 则新增，有则更新）
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	BatchUpsertOperationsByName(context.Context, *IamPlatformServiceBatchUpsertOperationsByNameRequest) (*IamPlatformServiceBatchUpsertOperationsByNameResponse, error)
+	// CloseStaff 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CloseStaff(context.Context, *IamPlatformServiceCloseStaffRequest) (*IamPlatformServiceCloseStaffResponse, error)
 	// CountDepartments 查询部门数量
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CountDepartments(context.Context, *IamPlatformServiceCountDepartmentsRequest) (*IamPlatformServiceCountDepartmentsResponse, error)
@@ -488,6 +493,9 @@ type IamPlatformServiceHTTPServer interface {
 	// QueryPublicDepartmentRows 查询部门公开
 	// 仅需登录，免 IAM 权限校验。须指定目标租户。
 	QueryPublicDepartmentRows(context.Context, *IamPlatformServiceQueryPublicDepartmentRowsRequest) (*IamPlatformServiceQueryPublicDepartmentRowsResponse, error)
+	// QueryRecycledStaffMembers 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	QueryRecycledStaffMembers(context.Context, *IamPlatformServiceQueryRecycledStaffMembersRequest) (*IamPlatformServiceQueryRecycledStaffMembersResponse, error)
 	// QueryRoleRows 查询系统角色
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	QueryRoleRows(context.Context, *IamPlatformServiceQueryRoleRowsRequest) (*IamPlatformServiceQueryRoleRowsResponse, error)
@@ -530,8 +538,8 @@ type IamPlatformServiceHTTPServer interface {
 	// RestoreGroup 恢复员工组归档
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RestoreGroup(context.Context, *IamPlatformServiceRestoreGroupRequest) (*IamPlatformServiceRestoreGroupResponse, error)
-	// RestoreStaff 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。须指定目标租户。
+	// RestoreStaff 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RestoreStaff(context.Context, *IamPlatformServiceRestoreStaffRequest) (*IamPlatformServiceRestoreStaffResponse, error)
 	// RevokePolicyOperations 删除策略操作项
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
@@ -673,7 +681,6 @@ func RegisterIamPlatformServiceHTTPServer(s *http.Server, srv IamPlatformService
 	r.Handle("GET", "/api/platform/v1/base/iam/roleCaches:batchGet", _IamPlatformService_BatchGetRoleCaches0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/roleCaches:batchRefresh", _IamPlatformService_BatchRefreshRoleCaches0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/roleCaches:delete", _IamPlatformService_DeleteRoleCaches0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/platform/v1/base/iam/staffMembers:restore", _IamPlatformService_RestoreStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/staffMembers", _IamPlatformService_CreateStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/staffMembers:batchCreate", _IamPlatformService_BatchCreateStaffMembers0_HTTP_Handler(srv))
 	r.Handle("PATCH", "/api/platform/v1/base/iam/staffMembers/{id}", _IamPlatformService_UpdateStaff0_HTTP_Handler(srv))
@@ -692,6 +699,9 @@ func RegisterIamPlatformServiceHTTPServer(s *http.Server, srv IamPlatformService
 	r.Handle("POST", "/api/platform/v1/base/iam/thirdAccounts:queryRows", _IamPlatformService_QueryThirdAccountRows0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/thirdAccounts:count", _IamPlatformService_CountThirdAccounts0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/thirdAccounts:list", _IamPlatformService_ListThirdAccounts0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/iam/staffMembers:queryRecycled", _IamPlatformService_QueryRecycledStaffMembers0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/iam/staffMembers/{account_id}:restore", _IamPlatformService_RestoreStaff0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/iam/staffMembers/{account_id}:close", _IamPlatformService_CloseStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/uploadCredentials", _IamPlatformService_CreateUploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/iam/tenantAdmins:assign", _IamPlatformService_AssignTenantAdmin0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/platform/v1/base/iam/policyOperations", _IamPlatformService_GetPolicyOperations0_HTTP_Handler(srv))
@@ -2602,25 +2612,6 @@ func _IamPlatformService_DeleteRoleCaches0_HTTP_Handler(srv IamPlatformServiceHT
 	}
 }
 
-func _IamPlatformService_RestoreStaff0_HTTP_Handler(srv IamPlatformServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in IamPlatformServiceRestoreStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationIamPlatformServiceRestoreStaff)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreStaff(ctx, req.(*IamPlatformServiceRestoreStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*IamPlatformServiceRestoreStaffResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _IamPlatformService_CreateStaff0_HTTP_Handler(srv IamPlatformServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in IamPlatformServiceCreateStaffRequest
@@ -2971,6 +2962,69 @@ func _IamPlatformService_ListThirdAccounts0_HTTP_Handler(srv IamPlatformServiceH
 			return err
 		}
 		reply := out.(*IamPlatformServiceListThirdAccountsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamPlatformService_QueryRecycledStaffMembers0_HTTP_Handler(srv IamPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamPlatformServiceQueryRecycledStaffMembersRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamPlatformServiceQueryRecycledStaffMembers)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryRecycledStaffMembers(ctx, req.(*IamPlatformServiceQueryRecycledStaffMembersRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamPlatformServiceQueryRecycledStaffMembersResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamPlatformService_RestoreStaff0_HTTP_Handler(srv IamPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamPlatformServiceRestoreStaffRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamPlatformServiceRestoreStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreStaff(ctx, req.(*IamPlatformServiceRestoreStaffRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamPlatformServiceRestoreStaffResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamPlatformService_CloseStaff0_HTTP_Handler(srv IamPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamPlatformServiceCloseStaffRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamPlatformServiceCloseStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CloseStaff(ctx, req.(*IamPlatformServiceCloseStaffRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamPlatformServiceCloseStaffResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -3467,6 +3521,9 @@ type IamPlatformServiceHTTPClient interface {
 	// BatchUpsertOperationsByName 按 name 批量 upsert 操作项（无相同 name 则新增，有则更新）
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	BatchUpsertOperationsByName(ctx context.Context, req *IamPlatformServiceBatchUpsertOperationsByNameRequest, opts ...http.CallOption) (rsp *IamPlatformServiceBatchUpsertOperationsByNameResponse, err error)
+	// CloseStaff 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CloseStaff(ctx context.Context, req *IamPlatformServiceCloseStaffRequest, opts ...http.CallOption) (rsp *IamPlatformServiceCloseStaffResponse, err error)
 	// CountDepartments 查询部门数量
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CountDepartments(ctx context.Context, req *IamPlatformServiceCountDepartmentsRequest, opts ...http.CallOption) (rsp *IamPlatformServiceCountDepartmentsResponse, err error)
@@ -3743,6 +3800,9 @@ type IamPlatformServiceHTTPClient interface {
 	// QueryPublicDepartmentRows 查询部门公开
 	// 仅需登录，免 IAM 权限校验。须指定目标租户。
 	QueryPublicDepartmentRows(ctx context.Context, req *IamPlatformServiceQueryPublicDepartmentRowsRequest, opts ...http.CallOption) (rsp *IamPlatformServiceQueryPublicDepartmentRowsResponse, err error)
+	// QueryRecycledStaffMembers 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	QueryRecycledStaffMembers(ctx context.Context, req *IamPlatformServiceQueryRecycledStaffMembersRequest, opts ...http.CallOption) (rsp *IamPlatformServiceQueryRecycledStaffMembersResponse, err error)
 	// QueryRoleRows 查询系统角色
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	QueryRoleRows(ctx context.Context, req *IamPlatformServiceQueryRoleRowsRequest, opts ...http.CallOption) (rsp *IamPlatformServiceQueryRoleRowsResponse, err error)
@@ -3785,8 +3845,8 @@ type IamPlatformServiceHTTPClient interface {
 	// RestoreGroup 恢复员工组归档
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RestoreGroup(ctx context.Context, req *IamPlatformServiceRestoreGroupRequest, opts ...http.CallOption) (rsp *IamPlatformServiceRestoreGroupResponse, err error)
-	// RestoreStaff 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。须指定目标租户。
+	// RestoreStaff 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RestoreStaff(ctx context.Context, req *IamPlatformServiceRestoreStaffRequest, opts ...http.CallOption) (rsp *IamPlatformServiceRestoreStaffResponse, err error)
 	// RevokePolicyOperations 删除策略操作项
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
@@ -4160,6 +4220,25 @@ func (c *IamPlatformServiceHTTPClientImpl) BatchUpsertOperationsByName(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationIamPlatformServiceBatchUpsertOperationsByName),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CloseStaff 永久注销当前回收单内的员工，完成后不可恢复。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *IamPlatformServiceHTTPClientImpl) CloseStaff(ctx context.Context, in *IamPlatformServiceCloseStaffRequest, opts ...http.CallOption) (*IamPlatformServiceCloseStaffResponse, error) {
+	var out IamPlatformServiceCloseStaffResponse
+	pattern := "/api/platform/v1/base/iam/staffMembers/{account_id}:close"
+	path := "/api/platform/v1/base/iam/staffMembers/" + url.PathEscape(in.GetAccountId()) + ":close"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamPlatformServiceCloseStaff),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5889,6 +5968,25 @@ func (c *IamPlatformServiceHTTPClientImpl) QueryPublicDepartmentRows(ctx context
 	return &out, nil
 }
 
+// QueryRecycledStaffMembers 核对指定员工当前的回收记录。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *IamPlatformServiceHTTPClientImpl) QueryRecycledStaffMembers(ctx context.Context, in *IamPlatformServiceQueryRecycledStaffMembersRequest, opts ...http.CallOption) (*IamPlatformServiceQueryRecycledStaffMembersResponse, error) {
+	var out IamPlatformServiceQueryRecycledStaffMembersResponse
+	pattern := "/api/platform/v1/base/iam/staffMembers:queryRecycled"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamPlatformServiceQueryRecycledStaffMembers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // QueryRoleRows 查询系统角色
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *IamPlatformServiceHTTPClientImpl) QueryRoleRows(ctx context.Context, in *IamPlatformServiceQueryRoleRowsRequest, opts ...http.CallOption) (*IamPlatformServiceQueryRoleRowsResponse, error) {
@@ -6155,12 +6253,12 @@ func (c *IamPlatformServiceHTTPClientImpl) RestoreGroup(ctx context.Context, in 
 	return &out, nil
 }
 
-// RestoreStaff 恢复人员归档
-// 需登录并具备对应的 IAM 权限。须指定目标租户。
+// RestoreStaff 恢复原员工，保持停用，重新复核后另行启用。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 func (c *IamPlatformServiceHTTPClientImpl) RestoreStaff(ctx context.Context, in *IamPlatformServiceRestoreStaffRequest, opts ...http.CallOption) (*IamPlatformServiceRestoreStaffResponse, error) {
 	var out IamPlatformServiceRestoreStaffResponse
-	pattern := "/api/platform/v1/base/iam/staffMembers:restore"
-	path := http.BuildPath(pattern, in)
+	pattern := "/api/platform/v1/base/iam/staffMembers/{account_id}:restore"
+	path := "/api/platform/v1/base/iam/staffMembers/" + url.PathEscape(in.GetAccountId()) + ":restore"
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),

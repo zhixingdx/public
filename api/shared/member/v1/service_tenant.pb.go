@@ -28,7 +28,7 @@ var File_shared_member_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	"%shared/member/v1/service_tenant.proto\x12\x10shared.member.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a#shared/member/v1/message_auto.proto\x1a+shared/member/v1/message_command_auto.proto2\xbfT\n" +
+	"%shared/member/v1/service_tenant.proto\x12\x10shared.member.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a#shared/member/v1/message_auto.proto\x1a+shared/member/v1/message_command_auto.proto2\x83X\n" +
 	"\x13MemberTenantService\x12\xd8\x01\n" +
 	"\x06Health\x122.shared.member.v1.MemberTenantServiceHealthRequest\x1a3.shared.member.v1.MemberTenantServiceHealthResponse\"e\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02TZ-B+\n" +
 	"\x04HEAD\x12#/api/tenant/v1/shared/member/health\x12#/api/tenant/v1/shared/member/health\x12\xc5\x01\n" +
@@ -42,8 +42,7 @@ const file_shared_member_v1_service_tenant_proto_rawDesc = "" +
 	"\x0fCountIdentities\x12;.shared.member.v1.MemberTenantServiceCountIdentitiesRequest\x1a<.shared.member.v1.MemberTenantServiceCountIdentitiesResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/member/identities:count\x12\xcd\x01\n" +
 	"\x0eListIdentities\x12:.shared.member.v1.MemberTenantServiceListIdentitiesRequest\x1a;.shared.member.v1.MemberTenantServiceListIdentitiesResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/shared/member/identities:list\x12\xd2\x01\n" +
 	"\x10EnableIdentities\x12<.shared.member.v1.MemberTenantServiceEnableIdentitiesRequest\x1a=.shared.member.v1.MemberTenantServiceEnableIdentitiesResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/member/identities:enable\x12\xd6\x01\n" +
-	"\x11DisableIdentities\x12=.shared.member.v1.MemberTenantServiceDisableIdentitiesRequest\x1a>.shared.member.v1.MemberTenantServiceDisableIdentitiesResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/member/identities:disable\x12\xc7\x01\n" +
-	"\rRestoreMember\x129.shared.member.v1.MemberTenantServiceRestoreMemberRequest\x1a:.shared.member.v1.MemberTenantServiceRestoreMemberResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/shared/member/members:restore\x12\xbc\x01\n" +
+	"\x11DisableIdentities\x12=.shared.member.v1.MemberTenantServiceDisableIdentitiesRequest\x1a>.shared.member.v1.MemberTenantServiceDisableIdentitiesResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/member/identities:disable\x12\xbc\x01\n" +
 	"\fCreateMember\x128.shared.member.v1.MemberTenantServiceCreateMemberRequest\x1a9.shared.member.v1.MemberTenantServiceCreateMemberResponse\"7\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02):\x01*\"$/api/tenant/v1/shared/member/members\x12\xda\x01\n" +
 	"\x12BatchCreateMembers\x12>.shared.member.v1.MemberTenantServiceBatchCreateMembersRequest\x1a?.shared.member.v1.MemberTenantServiceBatchCreateMembersResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/member/members:batchCreate\x12\xc1\x01\n" +
 	"\fUpdateMember\x128.shared.member.v1.MemberTenantServiceUpdateMemberRequest\x1a9.shared.member.v1.MemberTenantServiceUpdateMemberResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*2)/api/tenant/v1/shared/member/members/{id}\x12\xda\x01\n" +
@@ -79,7 +78,10 @@ const file_shared_member_v1_service_tenant_proto_rawDesc = "" +
 	"\x13ReplaceAuthSettings\x12?.shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest\x1a@.shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\x1a)/api/tenant/v1/shared/member/authSettings\x12\xd0\x01\n" +
 	"\x11CreatePasswordKey\x12=.shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest\x1a>.shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse\"<\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\")/api/tenant/v1/shared/member/passwordKeys\x12\xe4\x01\n" +
 	"\x13ResetMemberPassword\x12?.shared.member.v1.MemberTenantServiceResetMemberPasswordRequest\x1a@.shared.member.v1.MemberTenantServiceResetMemberPasswordResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02<:\x01*\"7/api/tenant/v1/shared/member/members/{id}:resetPassword\x12\xe0\x01\n" +
-	"\x12ReadUnmaskedMember\x12>.shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest\x1a?.shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/member/members/{id}:readUnmaskedB;Z9github.com/zhixingdx/public/api/shared/member/v1;memberv1b\x06proto3"
+	"\x12ReadUnmaskedMember\x12>.shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest\x1a?.shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/member/members/{id}:readUnmasked\x12\xe5\x01\n" +
+	"\x14QueryRecycledMembers\x12@.shared.member.v1.MemberTenantServiceQueryRecycledMembersRequest\x1aA.shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/tenant/v1/shared/member/members:queryRecycled\x12\xd4\x01\n" +
+	"\rRestoreMember\x129.shared.member.v1.MemberTenantServiceRestoreMemberRequest\x1a:.shared.member.v1.MemberTenantServiceRestoreMemberResponse\"L\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02>:\x01*\"9/api/tenant/v1/shared/member/members/{account_id}:restore\x12\xcc\x01\n" +
+	"\vCloseMember\x127.shared.member.v1.MemberTenantServiceCloseMemberRequest\x1a8.shared.member.v1.MemberTenantServiceCloseMemberResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02<:\x01*\"7/api/tenant/v1/shared/member/members/{account_id}:closeB;Z9github.com/zhixingdx/public/api/shared/member/v1;memberv1b\x06proto3"
 
 var file_shared_member_v1_service_tenant_proto_goTypes = []any{
 	(*MemberTenantServiceHealthRequest)(nil),                       // 0: shared.member.v1.MemberTenantServiceHealthRequest
@@ -94,197 +96,205 @@ var file_shared_member_v1_service_tenant_proto_goTypes = []any{
 	(*MemberTenantServiceListIdentitiesRequest)(nil),               // 9: shared.member.v1.MemberTenantServiceListIdentitiesRequest
 	(*MemberTenantServiceEnableIdentitiesRequest)(nil),             // 10: shared.member.v1.MemberTenantServiceEnableIdentitiesRequest
 	(*MemberTenantServiceDisableIdentitiesRequest)(nil),            // 11: shared.member.v1.MemberTenantServiceDisableIdentitiesRequest
-	(*MemberTenantServiceRestoreMemberRequest)(nil),                // 12: shared.member.v1.MemberTenantServiceRestoreMemberRequest
-	(*MemberTenantServiceCreateMemberRequest)(nil),                 // 13: shared.member.v1.MemberTenantServiceCreateMemberRequest
-	(*MemberTenantServiceBatchCreateMembersRequest)(nil),           // 14: shared.member.v1.MemberTenantServiceBatchCreateMembersRequest
-	(*MemberTenantServiceUpdateMemberRequest)(nil),                 // 15: shared.member.v1.MemberTenantServiceUpdateMemberRequest
-	(*MemberTenantServiceBatchUpdateMembersRequest)(nil),           // 16: shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest
-	(*MemberTenantServiceGetMemberRequest)(nil),                    // 17: shared.member.v1.MemberTenantServiceGetMemberRequest
-	(*MemberTenantServiceBatchGetMembersRequest)(nil),              // 18: shared.member.v1.MemberTenantServiceBatchGetMembersRequest
-	(*MemberTenantServiceDeleteMembersRequest)(nil),                // 19: shared.member.v1.MemberTenantServiceDeleteMembersRequest
-	(*MemberTenantServiceFindUniqueMemberRequest)(nil),             // 20: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest
-	(*MemberTenantServiceQueryMemberRowsRequest)(nil),              // 21: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest
-	(*MemberTenantServiceCountMembersRequest)(nil),                 // 22: shared.member.v1.MemberTenantServiceCountMembersRequest
-	(*MemberTenantServiceListMembersRequest)(nil),                  // 23: shared.member.v1.MemberTenantServiceListMembersRequest
-	(*MemberTenantServiceEnableMembersRequest)(nil),                // 24: shared.member.v1.MemberTenantServiceEnableMembersRequest
-	(*MemberTenantServiceDisableMembersRequest)(nil),               // 25: shared.member.v1.MemberTenantServiceDisableMembersRequest
-	(*MemberTenantServiceGetThirdAccountRequest)(nil),              // 26: shared.member.v1.MemberTenantServiceGetThirdAccountRequest
-	(*MemberTenantServiceBatchGetThirdAccountsRequest)(nil),        // 27: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsRequest
-	(*MemberTenantServiceDeleteThirdAccountsRequest)(nil),          // 28: shared.member.v1.MemberTenantServiceDeleteThirdAccountsRequest
-	(*MemberTenantServiceFindUniqueThirdAccountRequest)(nil),       // 29: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest
-	(*MemberTenantServiceQueryThirdAccountRowsRequest)(nil),        // 30: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest
-	(*MemberTenantServiceCountThirdAccountsRequest)(nil),           // 31: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest
-	(*MemberTenantServiceListThirdAccountsRequest)(nil),            // 32: shared.member.v1.MemberTenantServiceListThirdAccountsRequest
-	(*MemberTenantServiceCreateThirdAuthProviderRequest)(nil),      // 33: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest
-	(*MemberTenantServiceUpdateThirdAuthProviderRequest)(nil),      // 34: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest
-	(*MemberTenantServiceGetThirdAuthProviderRequest)(nil),         // 35: shared.member.v1.MemberTenantServiceGetThirdAuthProviderRequest
-	(*MemberTenantServiceBatchGetThirdAuthProvidersRequest)(nil),   // 36: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersRequest
-	(*MemberTenantServiceDeleteThirdAuthProvidersRequest)(nil),     // 37: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersRequest
-	(*MemberTenantServiceFindUniqueThirdAuthProviderRequest)(nil),  // 38: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest
-	(*MemberTenantServiceQueryThirdAuthProviderRowsRequest)(nil),   // 39: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest
-	(*MemberTenantServiceCountThirdAuthProvidersRequest)(nil),      // 40: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest
-	(*MemberTenantServiceListThirdAuthProvidersRequest)(nil),       // 41: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest
-	(*MemberTenantServiceEnableThirdAuthProvidersRequest)(nil),     // 42: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersRequest
-	(*MemberTenantServiceDisableThirdAuthProvidersRequest)(nil),    // 43: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersRequest
-	(*MemberTenantServiceGetAuthSettingsRequest)(nil),              // 44: shared.member.v1.MemberTenantServiceGetAuthSettingsRequest
-	(*MemberTenantServiceReplaceAuthSettingsRequest)(nil),          // 45: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest
-	(*MemberTenantServiceCreatePasswordKeyRequest)(nil),            // 46: shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest
-	(*MemberTenantServiceResetMemberPasswordRequest)(nil),          // 47: shared.member.v1.MemberTenantServiceResetMemberPasswordRequest
-	(*MemberTenantServiceReadUnmaskedMemberRequest)(nil),           // 48: shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest
-	(*MemberTenantServiceHealthResponse)(nil),                      // 49: shared.member.v1.MemberTenantServiceHealthResponse
-	(*MemberTenantServiceCreateIdentityResponse)(nil),              // 50: shared.member.v1.MemberTenantServiceCreateIdentityResponse
-	(*MemberTenantServiceUpdateIdentityResponse)(nil),              // 51: shared.member.v1.MemberTenantServiceUpdateIdentityResponse
-	(*MemberTenantServiceGetIdentityResponse)(nil),                 // 52: shared.member.v1.MemberTenantServiceGetIdentityResponse
-	(*MemberTenantServiceBatchGetIdentitiesResponse)(nil),          // 53: shared.member.v1.MemberTenantServiceBatchGetIdentitiesResponse
-	(*MemberTenantServiceDeleteIdentitiesResponse)(nil),            // 54: shared.member.v1.MemberTenantServiceDeleteIdentitiesResponse
-	(*MemberTenantServiceFindUniqueIdentityResponse)(nil),          // 55: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse
-	(*MemberTenantServiceQueryIdentityRowsResponse)(nil),           // 56: shared.member.v1.MemberTenantServiceQueryIdentityRowsResponse
-	(*MemberTenantServiceCountIdentitiesResponse)(nil),             // 57: shared.member.v1.MemberTenantServiceCountIdentitiesResponse
-	(*MemberTenantServiceListIdentitiesResponse)(nil),              // 58: shared.member.v1.MemberTenantServiceListIdentitiesResponse
-	(*MemberTenantServiceEnableIdentitiesResponse)(nil),            // 59: shared.member.v1.MemberTenantServiceEnableIdentitiesResponse
-	(*MemberTenantServiceDisableIdentitiesResponse)(nil),           // 60: shared.member.v1.MemberTenantServiceDisableIdentitiesResponse
-	(*MemberTenantServiceRestoreMemberResponse)(nil),               // 61: shared.member.v1.MemberTenantServiceRestoreMemberResponse
-	(*MemberTenantServiceCreateMemberResponse)(nil),                // 62: shared.member.v1.MemberTenantServiceCreateMemberResponse
-	(*MemberTenantServiceBatchCreateMembersResponse)(nil),          // 63: shared.member.v1.MemberTenantServiceBatchCreateMembersResponse
-	(*MemberTenantServiceUpdateMemberResponse)(nil),                // 64: shared.member.v1.MemberTenantServiceUpdateMemberResponse
-	(*MemberTenantServiceBatchUpdateMembersResponse)(nil),          // 65: shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse
-	(*MemberTenantServiceGetMemberResponse)(nil),                   // 66: shared.member.v1.MemberTenantServiceGetMemberResponse
-	(*MemberTenantServiceBatchGetMembersResponse)(nil),             // 67: shared.member.v1.MemberTenantServiceBatchGetMembersResponse
-	(*MemberTenantServiceDeleteMembersResponse)(nil),               // 68: shared.member.v1.MemberTenantServiceDeleteMembersResponse
-	(*MemberTenantServiceFindUniqueMemberResponse)(nil),            // 69: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse
-	(*MemberTenantServiceQueryMemberRowsResponse)(nil),             // 70: shared.member.v1.MemberTenantServiceQueryMemberRowsResponse
-	(*MemberTenantServiceCountMembersResponse)(nil),                // 71: shared.member.v1.MemberTenantServiceCountMembersResponse
-	(*MemberTenantServiceListMembersResponse)(nil),                 // 72: shared.member.v1.MemberTenantServiceListMembersResponse
-	(*MemberTenantServiceEnableMembersResponse)(nil),               // 73: shared.member.v1.MemberTenantServiceEnableMembersResponse
-	(*MemberTenantServiceDisableMembersResponse)(nil),              // 74: shared.member.v1.MemberTenantServiceDisableMembersResponse
-	(*MemberTenantServiceGetThirdAccountResponse)(nil),             // 75: shared.member.v1.MemberTenantServiceGetThirdAccountResponse
-	(*MemberTenantServiceBatchGetThirdAccountsResponse)(nil),       // 76: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse
-	(*MemberTenantServiceDeleteThirdAccountsResponse)(nil),         // 77: shared.member.v1.MemberTenantServiceDeleteThirdAccountsResponse
-	(*MemberTenantServiceFindUniqueThirdAccountResponse)(nil),      // 78: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse
-	(*MemberTenantServiceQueryThirdAccountRowsResponse)(nil),       // 79: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse
-	(*MemberTenantServiceCountThirdAccountsResponse)(nil),          // 80: shared.member.v1.MemberTenantServiceCountThirdAccountsResponse
-	(*MemberTenantServiceListThirdAccountsResponse)(nil),           // 81: shared.member.v1.MemberTenantServiceListThirdAccountsResponse
-	(*MemberTenantServiceCreateThirdAuthProviderResponse)(nil),     // 82: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse
-	(*MemberTenantServiceUpdateThirdAuthProviderResponse)(nil),     // 83: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse
-	(*MemberTenantServiceGetThirdAuthProviderResponse)(nil),        // 84: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse
-	(*MemberTenantServiceBatchGetThirdAuthProvidersResponse)(nil),  // 85: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse
-	(*MemberTenantServiceDeleteThirdAuthProvidersResponse)(nil),    // 86: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersResponse
-	(*MemberTenantServiceFindUniqueThirdAuthProviderResponse)(nil), // 87: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse
-	(*MemberTenantServiceQueryThirdAuthProviderRowsResponse)(nil),  // 88: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse
-	(*MemberTenantServiceCountThirdAuthProvidersResponse)(nil),     // 89: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersResponse
-	(*MemberTenantServiceListThirdAuthProvidersResponse)(nil),      // 90: shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse
-	(*MemberTenantServiceEnableThirdAuthProvidersResponse)(nil),    // 91: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersResponse
-	(*MemberTenantServiceDisableThirdAuthProvidersResponse)(nil),   // 92: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersResponse
-	(*MemberTenantServiceGetAuthSettingsResponse)(nil),             // 93: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse
-	(*MemberTenantServiceReplaceAuthSettingsResponse)(nil),         // 94: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse
-	(*MemberTenantServiceCreatePasswordKeyResponse)(nil),           // 95: shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse
-	(*MemberTenantServiceResetMemberPasswordResponse)(nil),         // 96: shared.member.v1.MemberTenantServiceResetMemberPasswordResponse
-	(*MemberTenantServiceReadUnmaskedMemberResponse)(nil),          // 97: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse
+	(*MemberTenantServiceCreateMemberRequest)(nil),                 // 12: shared.member.v1.MemberTenantServiceCreateMemberRequest
+	(*MemberTenantServiceBatchCreateMembersRequest)(nil),           // 13: shared.member.v1.MemberTenantServiceBatchCreateMembersRequest
+	(*MemberTenantServiceUpdateMemberRequest)(nil),                 // 14: shared.member.v1.MemberTenantServiceUpdateMemberRequest
+	(*MemberTenantServiceBatchUpdateMembersRequest)(nil),           // 15: shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest
+	(*MemberTenantServiceGetMemberRequest)(nil),                    // 16: shared.member.v1.MemberTenantServiceGetMemberRequest
+	(*MemberTenantServiceBatchGetMembersRequest)(nil),              // 17: shared.member.v1.MemberTenantServiceBatchGetMembersRequest
+	(*MemberTenantServiceDeleteMembersRequest)(nil),                // 18: shared.member.v1.MemberTenantServiceDeleteMembersRequest
+	(*MemberTenantServiceFindUniqueMemberRequest)(nil),             // 19: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest
+	(*MemberTenantServiceQueryMemberRowsRequest)(nil),              // 20: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest
+	(*MemberTenantServiceCountMembersRequest)(nil),                 // 21: shared.member.v1.MemberTenantServiceCountMembersRequest
+	(*MemberTenantServiceListMembersRequest)(nil),                  // 22: shared.member.v1.MemberTenantServiceListMembersRequest
+	(*MemberTenantServiceEnableMembersRequest)(nil),                // 23: shared.member.v1.MemberTenantServiceEnableMembersRequest
+	(*MemberTenantServiceDisableMembersRequest)(nil),               // 24: shared.member.v1.MemberTenantServiceDisableMembersRequest
+	(*MemberTenantServiceGetThirdAccountRequest)(nil),              // 25: shared.member.v1.MemberTenantServiceGetThirdAccountRequest
+	(*MemberTenantServiceBatchGetThirdAccountsRequest)(nil),        // 26: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsRequest
+	(*MemberTenantServiceDeleteThirdAccountsRequest)(nil),          // 27: shared.member.v1.MemberTenantServiceDeleteThirdAccountsRequest
+	(*MemberTenantServiceFindUniqueThirdAccountRequest)(nil),       // 28: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest
+	(*MemberTenantServiceQueryThirdAccountRowsRequest)(nil),        // 29: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest
+	(*MemberTenantServiceCountThirdAccountsRequest)(nil),           // 30: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest
+	(*MemberTenantServiceListThirdAccountsRequest)(nil),            // 31: shared.member.v1.MemberTenantServiceListThirdAccountsRequest
+	(*MemberTenantServiceCreateThirdAuthProviderRequest)(nil),      // 32: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest
+	(*MemberTenantServiceUpdateThirdAuthProviderRequest)(nil),      // 33: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest
+	(*MemberTenantServiceGetThirdAuthProviderRequest)(nil),         // 34: shared.member.v1.MemberTenantServiceGetThirdAuthProviderRequest
+	(*MemberTenantServiceBatchGetThirdAuthProvidersRequest)(nil),   // 35: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersRequest
+	(*MemberTenantServiceDeleteThirdAuthProvidersRequest)(nil),     // 36: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersRequest
+	(*MemberTenantServiceFindUniqueThirdAuthProviderRequest)(nil),  // 37: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest
+	(*MemberTenantServiceQueryThirdAuthProviderRowsRequest)(nil),   // 38: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest
+	(*MemberTenantServiceCountThirdAuthProvidersRequest)(nil),      // 39: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest
+	(*MemberTenantServiceListThirdAuthProvidersRequest)(nil),       // 40: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest
+	(*MemberTenantServiceEnableThirdAuthProvidersRequest)(nil),     // 41: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersRequest
+	(*MemberTenantServiceDisableThirdAuthProvidersRequest)(nil),    // 42: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersRequest
+	(*MemberTenantServiceGetAuthSettingsRequest)(nil),              // 43: shared.member.v1.MemberTenantServiceGetAuthSettingsRequest
+	(*MemberTenantServiceReplaceAuthSettingsRequest)(nil),          // 44: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest
+	(*MemberTenantServiceCreatePasswordKeyRequest)(nil),            // 45: shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest
+	(*MemberTenantServiceResetMemberPasswordRequest)(nil),          // 46: shared.member.v1.MemberTenantServiceResetMemberPasswordRequest
+	(*MemberTenantServiceReadUnmaskedMemberRequest)(nil),           // 47: shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest
+	(*MemberTenantServiceQueryRecycledMembersRequest)(nil),         // 48: shared.member.v1.MemberTenantServiceQueryRecycledMembersRequest
+	(*MemberTenantServiceRestoreMemberRequest)(nil),                // 49: shared.member.v1.MemberTenantServiceRestoreMemberRequest
+	(*MemberTenantServiceCloseMemberRequest)(nil),                  // 50: shared.member.v1.MemberTenantServiceCloseMemberRequest
+	(*MemberTenantServiceHealthResponse)(nil),                      // 51: shared.member.v1.MemberTenantServiceHealthResponse
+	(*MemberTenantServiceCreateIdentityResponse)(nil),              // 52: shared.member.v1.MemberTenantServiceCreateIdentityResponse
+	(*MemberTenantServiceUpdateIdentityResponse)(nil),              // 53: shared.member.v1.MemberTenantServiceUpdateIdentityResponse
+	(*MemberTenantServiceGetIdentityResponse)(nil),                 // 54: shared.member.v1.MemberTenantServiceGetIdentityResponse
+	(*MemberTenantServiceBatchGetIdentitiesResponse)(nil),          // 55: shared.member.v1.MemberTenantServiceBatchGetIdentitiesResponse
+	(*MemberTenantServiceDeleteIdentitiesResponse)(nil),            // 56: shared.member.v1.MemberTenantServiceDeleteIdentitiesResponse
+	(*MemberTenantServiceFindUniqueIdentityResponse)(nil),          // 57: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse
+	(*MemberTenantServiceQueryIdentityRowsResponse)(nil),           // 58: shared.member.v1.MemberTenantServiceQueryIdentityRowsResponse
+	(*MemberTenantServiceCountIdentitiesResponse)(nil),             // 59: shared.member.v1.MemberTenantServiceCountIdentitiesResponse
+	(*MemberTenantServiceListIdentitiesResponse)(nil),              // 60: shared.member.v1.MemberTenantServiceListIdentitiesResponse
+	(*MemberTenantServiceEnableIdentitiesResponse)(nil),            // 61: shared.member.v1.MemberTenantServiceEnableIdentitiesResponse
+	(*MemberTenantServiceDisableIdentitiesResponse)(nil),           // 62: shared.member.v1.MemberTenantServiceDisableIdentitiesResponse
+	(*MemberTenantServiceCreateMemberResponse)(nil),                // 63: shared.member.v1.MemberTenantServiceCreateMemberResponse
+	(*MemberTenantServiceBatchCreateMembersResponse)(nil),          // 64: shared.member.v1.MemberTenantServiceBatchCreateMembersResponse
+	(*MemberTenantServiceUpdateMemberResponse)(nil),                // 65: shared.member.v1.MemberTenantServiceUpdateMemberResponse
+	(*MemberTenantServiceBatchUpdateMembersResponse)(nil),          // 66: shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse
+	(*MemberTenantServiceGetMemberResponse)(nil),                   // 67: shared.member.v1.MemberTenantServiceGetMemberResponse
+	(*MemberTenantServiceBatchGetMembersResponse)(nil),             // 68: shared.member.v1.MemberTenantServiceBatchGetMembersResponse
+	(*MemberTenantServiceDeleteMembersResponse)(nil),               // 69: shared.member.v1.MemberTenantServiceDeleteMembersResponse
+	(*MemberTenantServiceFindUniqueMemberResponse)(nil),            // 70: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse
+	(*MemberTenantServiceQueryMemberRowsResponse)(nil),             // 71: shared.member.v1.MemberTenantServiceQueryMemberRowsResponse
+	(*MemberTenantServiceCountMembersResponse)(nil),                // 72: shared.member.v1.MemberTenantServiceCountMembersResponse
+	(*MemberTenantServiceListMembersResponse)(nil),                 // 73: shared.member.v1.MemberTenantServiceListMembersResponse
+	(*MemberTenantServiceEnableMembersResponse)(nil),               // 74: shared.member.v1.MemberTenantServiceEnableMembersResponse
+	(*MemberTenantServiceDisableMembersResponse)(nil),              // 75: shared.member.v1.MemberTenantServiceDisableMembersResponse
+	(*MemberTenantServiceGetThirdAccountResponse)(nil),             // 76: shared.member.v1.MemberTenantServiceGetThirdAccountResponse
+	(*MemberTenantServiceBatchGetThirdAccountsResponse)(nil),       // 77: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse
+	(*MemberTenantServiceDeleteThirdAccountsResponse)(nil),         // 78: shared.member.v1.MemberTenantServiceDeleteThirdAccountsResponse
+	(*MemberTenantServiceFindUniqueThirdAccountResponse)(nil),      // 79: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse
+	(*MemberTenantServiceQueryThirdAccountRowsResponse)(nil),       // 80: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse
+	(*MemberTenantServiceCountThirdAccountsResponse)(nil),          // 81: shared.member.v1.MemberTenantServiceCountThirdAccountsResponse
+	(*MemberTenantServiceListThirdAccountsResponse)(nil),           // 82: shared.member.v1.MemberTenantServiceListThirdAccountsResponse
+	(*MemberTenantServiceCreateThirdAuthProviderResponse)(nil),     // 83: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse
+	(*MemberTenantServiceUpdateThirdAuthProviderResponse)(nil),     // 84: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse
+	(*MemberTenantServiceGetThirdAuthProviderResponse)(nil),        // 85: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse
+	(*MemberTenantServiceBatchGetThirdAuthProvidersResponse)(nil),  // 86: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse
+	(*MemberTenantServiceDeleteThirdAuthProvidersResponse)(nil),    // 87: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersResponse
+	(*MemberTenantServiceFindUniqueThirdAuthProviderResponse)(nil), // 88: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse
+	(*MemberTenantServiceQueryThirdAuthProviderRowsResponse)(nil),  // 89: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse
+	(*MemberTenantServiceCountThirdAuthProvidersResponse)(nil),     // 90: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersResponse
+	(*MemberTenantServiceListThirdAuthProvidersResponse)(nil),      // 91: shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse
+	(*MemberTenantServiceEnableThirdAuthProvidersResponse)(nil),    // 92: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersResponse
+	(*MemberTenantServiceDisableThirdAuthProvidersResponse)(nil),   // 93: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersResponse
+	(*MemberTenantServiceGetAuthSettingsResponse)(nil),             // 94: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse
+	(*MemberTenantServiceReplaceAuthSettingsResponse)(nil),         // 95: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse
+	(*MemberTenantServiceCreatePasswordKeyResponse)(nil),           // 96: shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse
+	(*MemberTenantServiceResetMemberPasswordResponse)(nil),         // 97: shared.member.v1.MemberTenantServiceResetMemberPasswordResponse
+	(*MemberTenantServiceReadUnmaskedMemberResponse)(nil),          // 98: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse
+	(*MemberTenantServiceQueryRecycledMembersResponse)(nil),        // 99: shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse
+	(*MemberTenantServiceRestoreMemberResponse)(nil),               // 100: shared.member.v1.MemberTenantServiceRestoreMemberResponse
+	(*MemberTenantServiceCloseMemberResponse)(nil),                 // 101: shared.member.v1.MemberTenantServiceCloseMemberResponse
 }
 var file_shared_member_v1_service_tenant_proto_depIdxs = []int32{
-	0,  // 0: shared.member.v1.MemberTenantService.Health:input_type -> shared.member.v1.MemberTenantServiceHealthRequest
-	1,  // 1: shared.member.v1.MemberTenantService.CreateIdentity:input_type -> shared.member.v1.MemberTenantServiceCreateIdentityRequest
-	2,  // 2: shared.member.v1.MemberTenantService.UpdateIdentity:input_type -> shared.member.v1.MemberTenantServiceUpdateIdentityRequest
-	3,  // 3: shared.member.v1.MemberTenantService.GetIdentity:input_type -> shared.member.v1.MemberTenantServiceGetIdentityRequest
-	4,  // 4: shared.member.v1.MemberTenantService.BatchGetIdentities:input_type -> shared.member.v1.MemberTenantServiceBatchGetIdentitiesRequest
-	5,  // 5: shared.member.v1.MemberTenantService.DeleteIdentities:input_type -> shared.member.v1.MemberTenantServiceDeleteIdentitiesRequest
-	6,  // 6: shared.member.v1.MemberTenantService.FindUniqueIdentity:input_type -> shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest
-	7,  // 7: shared.member.v1.MemberTenantService.QueryIdentityRows:input_type -> shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest
-	8,  // 8: shared.member.v1.MemberTenantService.CountIdentities:input_type -> shared.member.v1.MemberTenantServiceCountIdentitiesRequest
-	9,  // 9: shared.member.v1.MemberTenantService.ListIdentities:input_type -> shared.member.v1.MemberTenantServiceListIdentitiesRequest
-	10, // 10: shared.member.v1.MemberTenantService.EnableIdentities:input_type -> shared.member.v1.MemberTenantServiceEnableIdentitiesRequest
-	11, // 11: shared.member.v1.MemberTenantService.DisableIdentities:input_type -> shared.member.v1.MemberTenantServiceDisableIdentitiesRequest
-	12, // 12: shared.member.v1.MemberTenantService.RestoreMember:input_type -> shared.member.v1.MemberTenantServiceRestoreMemberRequest
-	13, // 13: shared.member.v1.MemberTenantService.CreateMember:input_type -> shared.member.v1.MemberTenantServiceCreateMemberRequest
-	14, // 14: shared.member.v1.MemberTenantService.BatchCreateMembers:input_type -> shared.member.v1.MemberTenantServiceBatchCreateMembersRequest
-	15, // 15: shared.member.v1.MemberTenantService.UpdateMember:input_type -> shared.member.v1.MemberTenantServiceUpdateMemberRequest
-	16, // 16: shared.member.v1.MemberTenantService.BatchUpdateMembers:input_type -> shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest
-	17, // 17: shared.member.v1.MemberTenantService.GetMember:input_type -> shared.member.v1.MemberTenantServiceGetMemberRequest
-	18, // 18: shared.member.v1.MemberTenantService.BatchGetMembers:input_type -> shared.member.v1.MemberTenantServiceBatchGetMembersRequest
-	19, // 19: shared.member.v1.MemberTenantService.DeleteMembers:input_type -> shared.member.v1.MemberTenantServiceDeleteMembersRequest
-	20, // 20: shared.member.v1.MemberTenantService.FindUniqueMember:input_type -> shared.member.v1.MemberTenantServiceFindUniqueMemberRequest
-	21, // 21: shared.member.v1.MemberTenantService.QueryMemberRows:input_type -> shared.member.v1.MemberTenantServiceQueryMemberRowsRequest
-	22, // 22: shared.member.v1.MemberTenantService.CountMembers:input_type -> shared.member.v1.MemberTenantServiceCountMembersRequest
-	23, // 23: shared.member.v1.MemberTenantService.ListMembers:input_type -> shared.member.v1.MemberTenantServiceListMembersRequest
-	24, // 24: shared.member.v1.MemberTenantService.EnableMembers:input_type -> shared.member.v1.MemberTenantServiceEnableMembersRequest
-	25, // 25: shared.member.v1.MemberTenantService.DisableMembers:input_type -> shared.member.v1.MemberTenantServiceDisableMembersRequest
-	26, // 26: shared.member.v1.MemberTenantService.GetThirdAccount:input_type -> shared.member.v1.MemberTenantServiceGetThirdAccountRequest
-	27, // 27: shared.member.v1.MemberTenantService.BatchGetThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAccountsRequest
-	28, // 28: shared.member.v1.MemberTenantService.DeleteThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceDeleteThirdAccountsRequest
-	29, // 29: shared.member.v1.MemberTenantService.FindUniqueThirdAccount:input_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest
-	30, // 30: shared.member.v1.MemberTenantService.QueryThirdAccountRows:input_type -> shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest
-	31, // 31: shared.member.v1.MemberTenantService.CountThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceCountThirdAccountsRequest
-	32, // 32: shared.member.v1.MemberTenantService.ListThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceListThirdAccountsRequest
-	33, // 33: shared.member.v1.MemberTenantService.CreateThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest
-	34, // 34: shared.member.v1.MemberTenantService.UpdateThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest
-	35, // 35: shared.member.v1.MemberTenantService.GetThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceGetThirdAuthProviderRequest
-	36, // 36: shared.member.v1.MemberTenantService.BatchGetThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersRequest
-	37, // 37: shared.member.v1.MemberTenantService.DeleteThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersRequest
-	38, // 38: shared.member.v1.MemberTenantService.FindUniqueThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest
-	39, // 39: shared.member.v1.MemberTenantService.QueryThirdAuthProviderRows:input_type -> shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest
-	40, // 40: shared.member.v1.MemberTenantService.CountThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest
-	41, // 41: shared.member.v1.MemberTenantService.ListThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest
-	42, // 42: shared.member.v1.MemberTenantService.EnableThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersRequest
-	43, // 43: shared.member.v1.MemberTenantService.DisableThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersRequest
-	44, // 44: shared.member.v1.MemberTenantService.GetAuthSettings:input_type -> shared.member.v1.MemberTenantServiceGetAuthSettingsRequest
-	45, // 45: shared.member.v1.MemberTenantService.ReplaceAuthSettings:input_type -> shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest
-	46, // 46: shared.member.v1.MemberTenantService.CreatePasswordKey:input_type -> shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest
-	47, // 47: shared.member.v1.MemberTenantService.ResetMemberPassword:input_type -> shared.member.v1.MemberTenantServiceResetMemberPasswordRequest
-	48, // 48: shared.member.v1.MemberTenantService.ReadUnmaskedMember:input_type -> shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest
-	49, // 49: shared.member.v1.MemberTenantService.Health:output_type -> shared.member.v1.MemberTenantServiceHealthResponse
-	50, // 50: shared.member.v1.MemberTenantService.CreateIdentity:output_type -> shared.member.v1.MemberTenantServiceCreateIdentityResponse
-	51, // 51: shared.member.v1.MemberTenantService.UpdateIdentity:output_type -> shared.member.v1.MemberTenantServiceUpdateIdentityResponse
-	52, // 52: shared.member.v1.MemberTenantService.GetIdentity:output_type -> shared.member.v1.MemberTenantServiceGetIdentityResponse
-	53, // 53: shared.member.v1.MemberTenantService.BatchGetIdentities:output_type -> shared.member.v1.MemberTenantServiceBatchGetIdentitiesResponse
-	54, // 54: shared.member.v1.MemberTenantService.DeleteIdentities:output_type -> shared.member.v1.MemberTenantServiceDeleteIdentitiesResponse
-	55, // 55: shared.member.v1.MemberTenantService.FindUniqueIdentity:output_type -> shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse
-	56, // 56: shared.member.v1.MemberTenantService.QueryIdentityRows:output_type -> shared.member.v1.MemberTenantServiceQueryIdentityRowsResponse
-	57, // 57: shared.member.v1.MemberTenantService.CountIdentities:output_type -> shared.member.v1.MemberTenantServiceCountIdentitiesResponse
-	58, // 58: shared.member.v1.MemberTenantService.ListIdentities:output_type -> shared.member.v1.MemberTenantServiceListIdentitiesResponse
-	59, // 59: shared.member.v1.MemberTenantService.EnableIdentities:output_type -> shared.member.v1.MemberTenantServiceEnableIdentitiesResponse
-	60, // 60: shared.member.v1.MemberTenantService.DisableIdentities:output_type -> shared.member.v1.MemberTenantServiceDisableIdentitiesResponse
-	61, // 61: shared.member.v1.MemberTenantService.RestoreMember:output_type -> shared.member.v1.MemberTenantServiceRestoreMemberResponse
-	62, // 62: shared.member.v1.MemberTenantService.CreateMember:output_type -> shared.member.v1.MemberTenantServiceCreateMemberResponse
-	63, // 63: shared.member.v1.MemberTenantService.BatchCreateMembers:output_type -> shared.member.v1.MemberTenantServiceBatchCreateMembersResponse
-	64, // 64: shared.member.v1.MemberTenantService.UpdateMember:output_type -> shared.member.v1.MemberTenantServiceUpdateMemberResponse
-	65, // 65: shared.member.v1.MemberTenantService.BatchUpdateMembers:output_type -> shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse
-	66, // 66: shared.member.v1.MemberTenantService.GetMember:output_type -> shared.member.v1.MemberTenantServiceGetMemberResponse
-	67, // 67: shared.member.v1.MemberTenantService.BatchGetMembers:output_type -> shared.member.v1.MemberTenantServiceBatchGetMembersResponse
-	68, // 68: shared.member.v1.MemberTenantService.DeleteMembers:output_type -> shared.member.v1.MemberTenantServiceDeleteMembersResponse
-	69, // 69: shared.member.v1.MemberTenantService.FindUniqueMember:output_type -> shared.member.v1.MemberTenantServiceFindUniqueMemberResponse
-	70, // 70: shared.member.v1.MemberTenantService.QueryMemberRows:output_type -> shared.member.v1.MemberTenantServiceQueryMemberRowsResponse
-	71, // 71: shared.member.v1.MemberTenantService.CountMembers:output_type -> shared.member.v1.MemberTenantServiceCountMembersResponse
-	72, // 72: shared.member.v1.MemberTenantService.ListMembers:output_type -> shared.member.v1.MemberTenantServiceListMembersResponse
-	73, // 73: shared.member.v1.MemberTenantService.EnableMembers:output_type -> shared.member.v1.MemberTenantServiceEnableMembersResponse
-	74, // 74: shared.member.v1.MemberTenantService.DisableMembers:output_type -> shared.member.v1.MemberTenantServiceDisableMembersResponse
-	75, // 75: shared.member.v1.MemberTenantService.GetThirdAccount:output_type -> shared.member.v1.MemberTenantServiceGetThirdAccountResponse
-	76, // 76: shared.member.v1.MemberTenantService.BatchGetThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse
-	77, // 77: shared.member.v1.MemberTenantService.DeleteThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceDeleteThirdAccountsResponse
-	78, // 78: shared.member.v1.MemberTenantService.FindUniqueThirdAccount:output_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse
-	79, // 79: shared.member.v1.MemberTenantService.QueryThirdAccountRows:output_type -> shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse
-	80, // 80: shared.member.v1.MemberTenantService.CountThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceCountThirdAccountsResponse
-	81, // 81: shared.member.v1.MemberTenantService.ListThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceListThirdAccountsResponse
-	82, // 82: shared.member.v1.MemberTenantService.CreateThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse
-	83, // 83: shared.member.v1.MemberTenantService.UpdateThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse
-	84, // 84: shared.member.v1.MemberTenantService.GetThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse
-	85, // 85: shared.member.v1.MemberTenantService.BatchGetThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse
-	86, // 86: shared.member.v1.MemberTenantService.DeleteThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersResponse
-	87, // 87: shared.member.v1.MemberTenantService.FindUniqueThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse
-	88, // 88: shared.member.v1.MemberTenantService.QueryThirdAuthProviderRows:output_type -> shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse
-	89, // 89: shared.member.v1.MemberTenantService.CountThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceCountThirdAuthProvidersResponse
-	90, // 90: shared.member.v1.MemberTenantService.ListThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse
-	91, // 91: shared.member.v1.MemberTenantService.EnableThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersResponse
-	92, // 92: shared.member.v1.MemberTenantService.DisableThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersResponse
-	93, // 93: shared.member.v1.MemberTenantService.GetAuthSettings:output_type -> shared.member.v1.MemberTenantServiceGetAuthSettingsResponse
-	94, // 94: shared.member.v1.MemberTenantService.ReplaceAuthSettings:output_type -> shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse
-	95, // 95: shared.member.v1.MemberTenantService.CreatePasswordKey:output_type -> shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse
-	96, // 96: shared.member.v1.MemberTenantService.ResetMemberPassword:output_type -> shared.member.v1.MemberTenantServiceResetMemberPasswordResponse
-	97, // 97: shared.member.v1.MemberTenantService.ReadUnmaskedMember:output_type -> shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse
-	49, // [49:98] is the sub-list for method output_type
-	0,  // [0:49] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	0,   // 0: shared.member.v1.MemberTenantService.Health:input_type -> shared.member.v1.MemberTenantServiceHealthRequest
+	1,   // 1: shared.member.v1.MemberTenantService.CreateIdentity:input_type -> shared.member.v1.MemberTenantServiceCreateIdentityRequest
+	2,   // 2: shared.member.v1.MemberTenantService.UpdateIdentity:input_type -> shared.member.v1.MemberTenantServiceUpdateIdentityRequest
+	3,   // 3: shared.member.v1.MemberTenantService.GetIdentity:input_type -> shared.member.v1.MemberTenantServiceGetIdentityRequest
+	4,   // 4: shared.member.v1.MemberTenantService.BatchGetIdentities:input_type -> shared.member.v1.MemberTenantServiceBatchGetIdentitiesRequest
+	5,   // 5: shared.member.v1.MemberTenantService.DeleteIdentities:input_type -> shared.member.v1.MemberTenantServiceDeleteIdentitiesRequest
+	6,   // 6: shared.member.v1.MemberTenantService.FindUniqueIdentity:input_type -> shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest
+	7,   // 7: shared.member.v1.MemberTenantService.QueryIdentityRows:input_type -> shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest
+	8,   // 8: shared.member.v1.MemberTenantService.CountIdentities:input_type -> shared.member.v1.MemberTenantServiceCountIdentitiesRequest
+	9,   // 9: shared.member.v1.MemberTenantService.ListIdentities:input_type -> shared.member.v1.MemberTenantServiceListIdentitiesRequest
+	10,  // 10: shared.member.v1.MemberTenantService.EnableIdentities:input_type -> shared.member.v1.MemberTenantServiceEnableIdentitiesRequest
+	11,  // 11: shared.member.v1.MemberTenantService.DisableIdentities:input_type -> shared.member.v1.MemberTenantServiceDisableIdentitiesRequest
+	12,  // 12: shared.member.v1.MemberTenantService.CreateMember:input_type -> shared.member.v1.MemberTenantServiceCreateMemberRequest
+	13,  // 13: shared.member.v1.MemberTenantService.BatchCreateMembers:input_type -> shared.member.v1.MemberTenantServiceBatchCreateMembersRequest
+	14,  // 14: shared.member.v1.MemberTenantService.UpdateMember:input_type -> shared.member.v1.MemberTenantServiceUpdateMemberRequest
+	15,  // 15: shared.member.v1.MemberTenantService.BatchUpdateMembers:input_type -> shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest
+	16,  // 16: shared.member.v1.MemberTenantService.GetMember:input_type -> shared.member.v1.MemberTenantServiceGetMemberRequest
+	17,  // 17: shared.member.v1.MemberTenantService.BatchGetMembers:input_type -> shared.member.v1.MemberTenantServiceBatchGetMembersRequest
+	18,  // 18: shared.member.v1.MemberTenantService.DeleteMembers:input_type -> shared.member.v1.MemberTenantServiceDeleteMembersRequest
+	19,  // 19: shared.member.v1.MemberTenantService.FindUniqueMember:input_type -> shared.member.v1.MemberTenantServiceFindUniqueMemberRequest
+	20,  // 20: shared.member.v1.MemberTenantService.QueryMemberRows:input_type -> shared.member.v1.MemberTenantServiceQueryMemberRowsRequest
+	21,  // 21: shared.member.v1.MemberTenantService.CountMembers:input_type -> shared.member.v1.MemberTenantServiceCountMembersRequest
+	22,  // 22: shared.member.v1.MemberTenantService.ListMembers:input_type -> shared.member.v1.MemberTenantServiceListMembersRequest
+	23,  // 23: shared.member.v1.MemberTenantService.EnableMembers:input_type -> shared.member.v1.MemberTenantServiceEnableMembersRequest
+	24,  // 24: shared.member.v1.MemberTenantService.DisableMembers:input_type -> shared.member.v1.MemberTenantServiceDisableMembersRequest
+	25,  // 25: shared.member.v1.MemberTenantService.GetThirdAccount:input_type -> shared.member.v1.MemberTenantServiceGetThirdAccountRequest
+	26,  // 26: shared.member.v1.MemberTenantService.BatchGetThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAccountsRequest
+	27,  // 27: shared.member.v1.MemberTenantService.DeleteThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceDeleteThirdAccountsRequest
+	28,  // 28: shared.member.v1.MemberTenantService.FindUniqueThirdAccount:input_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest
+	29,  // 29: shared.member.v1.MemberTenantService.QueryThirdAccountRows:input_type -> shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest
+	30,  // 30: shared.member.v1.MemberTenantService.CountThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceCountThirdAccountsRequest
+	31,  // 31: shared.member.v1.MemberTenantService.ListThirdAccounts:input_type -> shared.member.v1.MemberTenantServiceListThirdAccountsRequest
+	32,  // 32: shared.member.v1.MemberTenantService.CreateThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest
+	33,  // 33: shared.member.v1.MemberTenantService.UpdateThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest
+	34,  // 34: shared.member.v1.MemberTenantService.GetThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceGetThirdAuthProviderRequest
+	35,  // 35: shared.member.v1.MemberTenantService.BatchGetThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersRequest
+	36,  // 36: shared.member.v1.MemberTenantService.DeleteThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersRequest
+	37,  // 37: shared.member.v1.MemberTenantService.FindUniqueThirdAuthProvider:input_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest
+	38,  // 38: shared.member.v1.MemberTenantService.QueryThirdAuthProviderRows:input_type -> shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest
+	39,  // 39: shared.member.v1.MemberTenantService.CountThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest
+	40,  // 40: shared.member.v1.MemberTenantService.ListThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest
+	41,  // 41: shared.member.v1.MemberTenantService.EnableThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersRequest
+	42,  // 42: shared.member.v1.MemberTenantService.DisableThirdAuthProviders:input_type -> shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersRequest
+	43,  // 43: shared.member.v1.MemberTenantService.GetAuthSettings:input_type -> shared.member.v1.MemberTenantServiceGetAuthSettingsRequest
+	44,  // 44: shared.member.v1.MemberTenantService.ReplaceAuthSettings:input_type -> shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest
+	45,  // 45: shared.member.v1.MemberTenantService.CreatePasswordKey:input_type -> shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest
+	46,  // 46: shared.member.v1.MemberTenantService.ResetMemberPassword:input_type -> shared.member.v1.MemberTenantServiceResetMemberPasswordRequest
+	47,  // 47: shared.member.v1.MemberTenantService.ReadUnmaskedMember:input_type -> shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest
+	48,  // 48: shared.member.v1.MemberTenantService.QueryRecycledMembers:input_type -> shared.member.v1.MemberTenantServiceQueryRecycledMembersRequest
+	49,  // 49: shared.member.v1.MemberTenantService.RestoreMember:input_type -> shared.member.v1.MemberTenantServiceRestoreMemberRequest
+	50,  // 50: shared.member.v1.MemberTenantService.CloseMember:input_type -> shared.member.v1.MemberTenantServiceCloseMemberRequest
+	51,  // 51: shared.member.v1.MemberTenantService.Health:output_type -> shared.member.v1.MemberTenantServiceHealthResponse
+	52,  // 52: shared.member.v1.MemberTenantService.CreateIdentity:output_type -> shared.member.v1.MemberTenantServiceCreateIdentityResponse
+	53,  // 53: shared.member.v1.MemberTenantService.UpdateIdentity:output_type -> shared.member.v1.MemberTenantServiceUpdateIdentityResponse
+	54,  // 54: shared.member.v1.MemberTenantService.GetIdentity:output_type -> shared.member.v1.MemberTenantServiceGetIdentityResponse
+	55,  // 55: shared.member.v1.MemberTenantService.BatchGetIdentities:output_type -> shared.member.v1.MemberTenantServiceBatchGetIdentitiesResponse
+	56,  // 56: shared.member.v1.MemberTenantService.DeleteIdentities:output_type -> shared.member.v1.MemberTenantServiceDeleteIdentitiesResponse
+	57,  // 57: shared.member.v1.MemberTenantService.FindUniqueIdentity:output_type -> shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse
+	58,  // 58: shared.member.v1.MemberTenantService.QueryIdentityRows:output_type -> shared.member.v1.MemberTenantServiceQueryIdentityRowsResponse
+	59,  // 59: shared.member.v1.MemberTenantService.CountIdentities:output_type -> shared.member.v1.MemberTenantServiceCountIdentitiesResponse
+	60,  // 60: shared.member.v1.MemberTenantService.ListIdentities:output_type -> shared.member.v1.MemberTenantServiceListIdentitiesResponse
+	61,  // 61: shared.member.v1.MemberTenantService.EnableIdentities:output_type -> shared.member.v1.MemberTenantServiceEnableIdentitiesResponse
+	62,  // 62: shared.member.v1.MemberTenantService.DisableIdentities:output_type -> shared.member.v1.MemberTenantServiceDisableIdentitiesResponse
+	63,  // 63: shared.member.v1.MemberTenantService.CreateMember:output_type -> shared.member.v1.MemberTenantServiceCreateMemberResponse
+	64,  // 64: shared.member.v1.MemberTenantService.BatchCreateMembers:output_type -> shared.member.v1.MemberTenantServiceBatchCreateMembersResponse
+	65,  // 65: shared.member.v1.MemberTenantService.UpdateMember:output_type -> shared.member.v1.MemberTenantServiceUpdateMemberResponse
+	66,  // 66: shared.member.v1.MemberTenantService.BatchUpdateMembers:output_type -> shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse
+	67,  // 67: shared.member.v1.MemberTenantService.GetMember:output_type -> shared.member.v1.MemberTenantServiceGetMemberResponse
+	68,  // 68: shared.member.v1.MemberTenantService.BatchGetMembers:output_type -> shared.member.v1.MemberTenantServiceBatchGetMembersResponse
+	69,  // 69: shared.member.v1.MemberTenantService.DeleteMembers:output_type -> shared.member.v1.MemberTenantServiceDeleteMembersResponse
+	70,  // 70: shared.member.v1.MemberTenantService.FindUniqueMember:output_type -> shared.member.v1.MemberTenantServiceFindUniqueMemberResponse
+	71,  // 71: shared.member.v1.MemberTenantService.QueryMemberRows:output_type -> shared.member.v1.MemberTenantServiceQueryMemberRowsResponse
+	72,  // 72: shared.member.v1.MemberTenantService.CountMembers:output_type -> shared.member.v1.MemberTenantServiceCountMembersResponse
+	73,  // 73: shared.member.v1.MemberTenantService.ListMembers:output_type -> shared.member.v1.MemberTenantServiceListMembersResponse
+	74,  // 74: shared.member.v1.MemberTenantService.EnableMembers:output_type -> shared.member.v1.MemberTenantServiceEnableMembersResponse
+	75,  // 75: shared.member.v1.MemberTenantService.DisableMembers:output_type -> shared.member.v1.MemberTenantServiceDisableMembersResponse
+	76,  // 76: shared.member.v1.MemberTenantService.GetThirdAccount:output_type -> shared.member.v1.MemberTenantServiceGetThirdAccountResponse
+	77,  // 77: shared.member.v1.MemberTenantService.BatchGetThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse
+	78,  // 78: shared.member.v1.MemberTenantService.DeleteThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceDeleteThirdAccountsResponse
+	79,  // 79: shared.member.v1.MemberTenantService.FindUniqueThirdAccount:output_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse
+	80,  // 80: shared.member.v1.MemberTenantService.QueryThirdAccountRows:output_type -> shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse
+	81,  // 81: shared.member.v1.MemberTenantService.CountThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceCountThirdAccountsResponse
+	82,  // 82: shared.member.v1.MemberTenantService.ListThirdAccounts:output_type -> shared.member.v1.MemberTenantServiceListThirdAccountsResponse
+	83,  // 83: shared.member.v1.MemberTenantService.CreateThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse
+	84,  // 84: shared.member.v1.MemberTenantService.UpdateThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse
+	85,  // 85: shared.member.v1.MemberTenantService.GetThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse
+	86,  // 86: shared.member.v1.MemberTenantService.BatchGetThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse
+	87,  // 87: shared.member.v1.MemberTenantService.DeleteThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersResponse
+	88,  // 88: shared.member.v1.MemberTenantService.FindUniqueThirdAuthProvider:output_type -> shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse
+	89,  // 89: shared.member.v1.MemberTenantService.QueryThirdAuthProviderRows:output_type -> shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse
+	90,  // 90: shared.member.v1.MemberTenantService.CountThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceCountThirdAuthProvidersResponse
+	91,  // 91: shared.member.v1.MemberTenantService.ListThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse
+	92,  // 92: shared.member.v1.MemberTenantService.EnableThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersResponse
+	93,  // 93: shared.member.v1.MemberTenantService.DisableThirdAuthProviders:output_type -> shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersResponse
+	94,  // 94: shared.member.v1.MemberTenantService.GetAuthSettings:output_type -> shared.member.v1.MemberTenantServiceGetAuthSettingsResponse
+	95,  // 95: shared.member.v1.MemberTenantService.ReplaceAuthSettings:output_type -> shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse
+	96,  // 96: shared.member.v1.MemberTenantService.CreatePasswordKey:output_type -> shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse
+	97,  // 97: shared.member.v1.MemberTenantService.ResetMemberPassword:output_type -> shared.member.v1.MemberTenantServiceResetMemberPasswordResponse
+	98,  // 98: shared.member.v1.MemberTenantService.ReadUnmaskedMember:output_type -> shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse
+	99,  // 99: shared.member.v1.MemberTenantService.QueryRecycledMembers:output_type -> shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse
+	100, // 100: shared.member.v1.MemberTenantService.RestoreMember:output_type -> shared.member.v1.MemberTenantServiceRestoreMemberResponse
+	101, // 101: shared.member.v1.MemberTenantService.CloseMember:output_type -> shared.member.v1.MemberTenantServiceCloseMemberResponse
+	51,  // [51:102] is the sub-list for method output_type
+	0,   // [0:51] is the sub-list for method input_type
+	0,   // [0:0] is the sub-list for extension type_name
+	0,   // [0:0] is the sub-list for extension extendee
+	0,   // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_member_v1_service_tenant_proto_init() }

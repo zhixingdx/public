@@ -287,19 +287,6 @@ message ListIdentityRequest {
   // 排序
   repeated apicommon.v1.SortOrder sort_order = 105;
 }
-// 恢复成员归档请求
-message RestoreMemberRequest {
-  // 审计归档记录 ID
-  string record_id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-}
 message MemberDetailReply {
   // ID
   string id = 1;

@@ -29,6 +29,326 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type IamPlatformServiceQueryRecycledStaffMembersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	AccountIds    []string               `protobuf:"bytes,2,rep,name=account_ids,json=accountIds,proto3" json:"account_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersRequest) Reset() {
+	*x = IamPlatformServiceQueryRecycledStaffMembersRequest{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamPlatformServiceQueryRecycledStaffMembersRequest) ProtoMessage() {}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamPlatformServiceQueryRecycledStaffMembersRequest.ProtoReflect.Descriptor instead.
+func (*IamPlatformServiceQueryRecycledStaffMembersRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersRequest) GetAccountIds() []string {
+	if x != nil {
+		return x.AccountIds
+	}
+	return nil
+}
+
+type IamPlatformServiceQueryRecycledStaffMembersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*RecycledStaff       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersResponse) Reset() {
+	*x = IamPlatformServiceQueryRecycledStaffMembersResponse{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamPlatformServiceQueryRecycledStaffMembersResponse) ProtoMessage() {}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamPlatformServiceQueryRecycledStaffMembersResponse.ProtoReflect.Descriptor instead.
+func (*IamPlatformServiceQueryRecycledStaffMembersResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *IamPlatformServiceQueryRecycledStaffMembersResponse) GetItems() []*RecycledStaff {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type IamPlatformServiceRestoreStaffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	AccountId     string                 `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	RecycleId     string                 `protobuf:"bytes,3,opt,name=recycle_id,json=recycleId,proto3" json:"recycle_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamPlatformServiceRestoreStaffRequest) Reset() {
+	*x = IamPlatformServiceRestoreStaffRequest{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamPlatformServiceRestoreStaffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamPlatformServiceRestoreStaffRequest) ProtoMessage() {}
+
+func (x *IamPlatformServiceRestoreStaffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamPlatformServiceRestoreStaffRequest.ProtoReflect.Descriptor instead.
+func (*IamPlatformServiceRestoreStaffRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *IamPlatformServiceRestoreStaffRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceRestoreStaffRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceRestoreStaffRequest) GetRecycleId() string {
+	if x != nil {
+		return x.RecycleId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceRestoreStaffRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+type IamPlatformServiceRestoreStaffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         bool                   `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamPlatformServiceRestoreStaffResponse) Reset() {
+	*x = IamPlatformServiceRestoreStaffResponse{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamPlatformServiceRestoreStaffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamPlatformServiceRestoreStaffResponse) ProtoMessage() {}
+
+func (x *IamPlatformServiceRestoreStaffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamPlatformServiceRestoreStaffResponse.ProtoReflect.Descriptor instead.
+func (*IamPlatformServiceRestoreStaffResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *IamPlatformServiceRestoreStaffResponse) GetValue() bool {
+	if x != nil {
+		return x.Value
+	}
+	return false
+}
+
+type IamPlatformServiceCloseStaffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	AccountId     string                 `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	RecycleId     string                 `protobuf:"bytes,3,opt,name=recycle_id,json=recycleId,proto3" json:"recycle_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamPlatformServiceCloseStaffRequest) Reset() {
+	*x = IamPlatformServiceCloseStaffRequest{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamPlatformServiceCloseStaffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamPlatformServiceCloseStaffRequest) ProtoMessage() {}
+
+func (x *IamPlatformServiceCloseStaffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamPlatformServiceCloseStaffRequest.ProtoReflect.Descriptor instead.
+func (*IamPlatformServiceCloseStaffRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *IamPlatformServiceCloseStaffRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceCloseStaffRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceCloseStaffRequest) GetRecycleId() string {
+	if x != nil {
+		return x.RecycleId
+	}
+	return ""
+}
+
+func (x *IamPlatformServiceCloseStaffRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+type IamPlatformServiceCloseStaffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         bool                   `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamPlatformServiceCloseStaffResponse) Reset() {
+	*x = IamPlatformServiceCloseStaffResponse{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamPlatformServiceCloseStaffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamPlatformServiceCloseStaffResponse) ProtoMessage() {}
+
+func (x *IamPlatformServiceCloseStaffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamPlatformServiceCloseStaffResponse.ProtoReflect.Descriptor instead.
+func (*IamPlatformServiceCloseStaffResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *IamPlatformServiceCloseStaffResponse) GetValue() bool {
+	if x != nil {
+		return x.Value
+	}
+	return false
+}
+
 type IamPlatformServiceCreateUploadCredentialRequest struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	Type       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -45,7 +365,7 @@ type IamPlatformServiceCreateUploadCredentialRequest struct {
 
 func (x *IamPlatformServiceCreateUploadCredentialRequest) Reset() {
 	*x = IamPlatformServiceCreateUploadCredentialRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -57,7 +377,7 @@ func (x *IamPlatformServiceCreateUploadCredentialRequest) String() string {
 func (*IamPlatformServiceCreateUploadCredentialRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceCreateUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -70,7 +390,7 @@ func (x *IamPlatformServiceCreateUploadCredentialRequest) ProtoReflect() protore
 
 // Deprecated: Use IamPlatformServiceCreateUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceCreateUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *IamPlatformServiceCreateUploadCredentialRequest) GetType() string {
@@ -133,7 +453,7 @@ type IamPlatformServiceCreateUploadCredentialResponse struct {
 
 func (x *IamPlatformServiceCreateUploadCredentialResponse) Reset() {
 	*x = IamPlatformServiceCreateUploadCredentialResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -145,7 +465,7 @@ func (x *IamPlatformServiceCreateUploadCredentialResponse) String() string {
 func (*IamPlatformServiceCreateUploadCredentialResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceCreateUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -158,7 +478,7 @@ func (x *IamPlatformServiceCreateUploadCredentialResponse) ProtoReflect() protor
 
 // Deprecated: Use IamPlatformServiceCreateUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceCreateUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *IamPlatformServiceCreateUploadCredentialResponse) GetUploadUrl() string {
@@ -186,7 +506,7 @@ type IamPlatformServiceAssignTenantAdminRequest struct {
 
 func (x *IamPlatformServiceAssignTenantAdminRequest) Reset() {
 	*x = IamPlatformServiceAssignTenantAdminRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -198,7 +518,7 @@ func (x *IamPlatformServiceAssignTenantAdminRequest) String() string {
 func (*IamPlatformServiceAssignTenantAdminRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceAssignTenantAdminRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -211,7 +531,7 @@ func (x *IamPlatformServiceAssignTenantAdminRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamPlatformServiceAssignTenantAdminRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceAssignTenantAdminRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *IamPlatformServiceAssignTenantAdminRequest) GetTenantId() string {
@@ -245,7 +565,7 @@ type IamPlatformServiceAssignTenantAdminResponse struct {
 
 func (x *IamPlatformServiceAssignTenantAdminResponse) Reset() {
 	*x = IamPlatformServiceAssignTenantAdminResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -257,7 +577,7 @@ func (x *IamPlatformServiceAssignTenantAdminResponse) String() string {
 func (*IamPlatformServiceAssignTenantAdminResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceAssignTenantAdminResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -270,7 +590,7 @@ func (x *IamPlatformServiceAssignTenantAdminResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamPlatformServiceAssignTenantAdminResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceAssignTenantAdminResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *IamPlatformServiceAssignTenantAdminResponse) GetStaffId() string {
@@ -296,7 +616,7 @@ type IamPlatformServiceGetPolicyOperationsRequest struct {
 
 func (x *IamPlatformServiceGetPolicyOperationsRequest) Reset() {
 	*x = IamPlatformServiceGetPolicyOperationsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -308,7 +628,7 @@ func (x *IamPlatformServiceGetPolicyOperationsRequest) String() string {
 func (*IamPlatformServiceGetPolicyOperationsRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetPolicyOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -321,7 +641,7 @@ func (x *IamPlatformServiceGetPolicyOperationsRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamPlatformServiceGetPolicyOperationsRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetPolicyOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *IamPlatformServiceGetPolicyOperationsRequest) GetValue() string {
@@ -340,7 +660,7 @@ type IamPlatformServiceGetPolicyOperationsResponse struct {
 
 func (x *IamPlatformServiceGetPolicyOperationsResponse) Reset() {
 	*x = IamPlatformServiceGetPolicyOperationsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -352,7 +672,7 @@ func (x *IamPlatformServiceGetPolicyOperationsResponse) String() string {
 func (*IamPlatformServiceGetPolicyOperationsResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetPolicyOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -365,7 +685,7 @@ func (x *IamPlatformServiceGetPolicyOperationsResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamPlatformServiceGetPolicyOperationsResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetPolicyOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *IamPlatformServiceGetPolicyOperationsResponse) GetValue() []string {
@@ -385,7 +705,7 @@ type IamPlatformServiceGrantPolicyOperationsRequest struct {
 
 func (x *IamPlatformServiceGrantPolicyOperationsRequest) Reset() {
 	*x = IamPlatformServiceGrantPolicyOperationsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -397,7 +717,7 @@ func (x *IamPlatformServiceGrantPolicyOperationsRequest) String() string {
 func (*IamPlatformServiceGrantPolicyOperationsRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGrantPolicyOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -410,7 +730,7 @@ func (x *IamPlatformServiceGrantPolicyOperationsRequest) ProtoReflect() protoref
 
 // Deprecated: Use IamPlatformServiceGrantPolicyOperationsRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGrantPolicyOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *IamPlatformServiceGrantPolicyOperationsRequest) GetName() string {
@@ -436,7 +756,7 @@ type IamPlatformServiceGrantPolicyOperationsResponse struct {
 
 func (x *IamPlatformServiceGrantPolicyOperationsResponse) Reset() {
 	*x = IamPlatformServiceGrantPolicyOperationsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -448,7 +768,7 @@ func (x *IamPlatformServiceGrantPolicyOperationsResponse) String() string {
 func (*IamPlatformServiceGrantPolicyOperationsResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGrantPolicyOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -461,7 +781,7 @@ func (x *IamPlatformServiceGrantPolicyOperationsResponse) ProtoReflect() protore
 
 // Deprecated: Use IamPlatformServiceGrantPolicyOperationsResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGrantPolicyOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *IamPlatformServiceGrantPolicyOperationsResponse) GetValue() bool {
@@ -481,7 +801,7 @@ type IamPlatformServiceRevokePolicyOperationsRequest struct {
 
 func (x *IamPlatformServiceRevokePolicyOperationsRequest) Reset() {
 	*x = IamPlatformServiceRevokePolicyOperationsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -493,7 +813,7 @@ func (x *IamPlatformServiceRevokePolicyOperationsRequest) String() string {
 func (*IamPlatformServiceRevokePolicyOperationsRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceRevokePolicyOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -506,7 +826,7 @@ func (x *IamPlatformServiceRevokePolicyOperationsRequest) ProtoReflect() protore
 
 // Deprecated: Use IamPlatformServiceRevokePolicyOperationsRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceRevokePolicyOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *IamPlatformServiceRevokePolicyOperationsRequest) GetName() string {
@@ -532,7 +852,7 @@ type IamPlatformServiceRevokePolicyOperationsResponse struct {
 
 func (x *IamPlatformServiceRevokePolicyOperationsResponse) Reset() {
 	*x = IamPlatformServiceRevokePolicyOperationsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -544,7 +864,7 @@ func (x *IamPlatformServiceRevokePolicyOperationsResponse) String() string {
 func (*IamPlatformServiceRevokePolicyOperationsResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceRevokePolicyOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -557,7 +877,7 @@ func (x *IamPlatformServiceRevokePolicyOperationsResponse) ProtoReflect() protor
 
 // Deprecated: Use IamPlatformServiceRevokePolicyOperationsResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceRevokePolicyOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *IamPlatformServiceRevokePolicyOperationsResponse) GetValue() bool {
@@ -576,7 +896,7 @@ type IamPlatformServiceGetRolePoliciesRequest struct {
 
 func (x *IamPlatformServiceGetRolePoliciesRequest) Reset() {
 	*x = IamPlatformServiceGetRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -588,7 +908,7 @@ func (x *IamPlatformServiceGetRolePoliciesRequest) String() string {
 func (*IamPlatformServiceGetRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -601,7 +921,7 @@ func (x *IamPlatformServiceGetRolePoliciesRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamPlatformServiceGetRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *IamPlatformServiceGetRolePoliciesRequest) GetValue() string {
@@ -620,7 +940,7 @@ type IamPlatformServiceGetRolePoliciesResponse struct {
 
 func (x *IamPlatformServiceGetRolePoliciesResponse) Reset() {
 	*x = IamPlatformServiceGetRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -632,7 +952,7 @@ func (x *IamPlatformServiceGetRolePoliciesResponse) String() string {
 func (*IamPlatformServiceGetRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -645,7 +965,7 @@ func (x *IamPlatformServiceGetRolePoliciesResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamPlatformServiceGetRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *IamPlatformServiceGetRolePoliciesResponse) GetValue() []string {
@@ -665,7 +985,7 @@ type IamPlatformServiceGrantRolePoliciesRequest struct {
 
 func (x *IamPlatformServiceGrantRolePoliciesRequest) Reset() {
 	*x = IamPlatformServiceGrantRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -677,7 +997,7 @@ func (x *IamPlatformServiceGrantRolePoliciesRequest) String() string {
 func (*IamPlatformServiceGrantRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGrantRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -690,7 +1010,7 @@ func (x *IamPlatformServiceGrantRolePoliciesRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamPlatformServiceGrantRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGrantRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *IamPlatformServiceGrantRolePoliciesRequest) GetName() string {
@@ -716,7 +1036,7 @@ type IamPlatformServiceGrantRolePoliciesResponse struct {
 
 func (x *IamPlatformServiceGrantRolePoliciesResponse) Reset() {
 	*x = IamPlatformServiceGrantRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -728,7 +1048,7 @@ func (x *IamPlatformServiceGrantRolePoliciesResponse) String() string {
 func (*IamPlatformServiceGrantRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGrantRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -741,7 +1061,7 @@ func (x *IamPlatformServiceGrantRolePoliciesResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamPlatformServiceGrantRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGrantRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *IamPlatformServiceGrantRolePoliciesResponse) GetValue() bool {
@@ -761,7 +1081,7 @@ type IamPlatformServiceRevokeRolePoliciesRequest struct {
 
 func (x *IamPlatformServiceRevokeRolePoliciesRequest) Reset() {
 	*x = IamPlatformServiceRevokeRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -773,7 +1093,7 @@ func (x *IamPlatformServiceRevokeRolePoliciesRequest) String() string {
 func (*IamPlatformServiceRevokeRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceRevokeRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -786,7 +1106,7 @@ func (x *IamPlatformServiceRevokeRolePoliciesRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use IamPlatformServiceRevokeRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceRevokeRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *IamPlatformServiceRevokeRolePoliciesRequest) GetName() string {
@@ -812,7 +1132,7 @@ type IamPlatformServiceRevokeRolePoliciesResponse struct {
 
 func (x *IamPlatformServiceRevokeRolePoliciesResponse) Reset() {
 	*x = IamPlatformServiceRevokeRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -824,7 +1144,7 @@ func (x *IamPlatformServiceRevokeRolePoliciesResponse) String() string {
 func (*IamPlatformServiceRevokeRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceRevokeRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -837,7 +1157,7 @@ func (x *IamPlatformServiceRevokeRolePoliciesResponse) ProtoReflect() protorefle
 
 // Deprecated: Use IamPlatformServiceRevokeRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceRevokeRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *IamPlatformServiceRevokeRolePoliciesResponse) GetValue() bool {
@@ -856,7 +1176,7 @@ type IamPlatformServiceGetRoleOperationsRequest struct {
 
 func (x *IamPlatformServiceGetRoleOperationsRequest) Reset() {
 	*x = IamPlatformServiceGetRoleOperationsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -868,7 +1188,7 @@ func (x *IamPlatformServiceGetRoleOperationsRequest) String() string {
 func (*IamPlatformServiceGetRoleOperationsRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetRoleOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -881,7 +1201,7 @@ func (x *IamPlatformServiceGetRoleOperationsRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamPlatformServiceGetRoleOperationsRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetRoleOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *IamPlatformServiceGetRoleOperationsRequest) GetValue() string {
@@ -900,7 +1220,7 @@ type IamPlatformServiceGetRoleOperationsResponse struct {
 
 func (x *IamPlatformServiceGetRoleOperationsResponse) Reset() {
 	*x = IamPlatformServiceGetRoleOperationsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -912,7 +1232,7 @@ func (x *IamPlatformServiceGetRoleOperationsResponse) String() string {
 func (*IamPlatformServiceGetRoleOperationsResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetRoleOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -925,7 +1245,7 @@ func (x *IamPlatformServiceGetRoleOperationsResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamPlatformServiceGetRoleOperationsResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetRoleOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *IamPlatformServiceGetRoleOperationsResponse) GetValue() []string {
@@ -944,7 +1264,7 @@ type IamPlatformServiceGetTenantRoleTreeRequest struct {
 
 func (x *IamPlatformServiceGetTenantRoleTreeRequest) Reset() {
 	*x = IamPlatformServiceGetTenantRoleTreeRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -956,7 +1276,7 @@ func (x *IamPlatformServiceGetTenantRoleTreeRequest) String() string {
 func (*IamPlatformServiceGetTenantRoleTreeRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantRoleTreeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -969,7 +1289,7 @@ func (x *IamPlatformServiceGetTenantRoleTreeRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamPlatformServiceGetTenantRoleTreeRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantRoleTreeRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *IamPlatformServiceGetTenantRoleTreeRequest) GetTenantId() string {
@@ -989,7 +1309,7 @@ type IamPlatformServiceGetTenantRoleTreeResponse struct {
 
 func (x *IamPlatformServiceGetTenantRoleTreeResponse) Reset() {
 	*x = IamPlatformServiceGetTenantRoleTreeResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1001,7 +1321,7 @@ func (x *IamPlatformServiceGetTenantRoleTreeResponse) String() string {
 func (*IamPlatformServiceGetTenantRoleTreeResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantRoleTreeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1014,7 +1334,7 @@ func (x *IamPlatformServiceGetTenantRoleTreeResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamPlatformServiceGetTenantRoleTreeResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantRoleTreeResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *IamPlatformServiceGetTenantRoleTreeResponse) GetData() []*RolePortalTreeItem {
@@ -1034,7 +1354,7 @@ type IamPlatformServiceGetTenantStaffRolesRequest struct {
 
 func (x *IamPlatformServiceGetTenantStaffRolesRequest) Reset() {
 	*x = IamPlatformServiceGetTenantStaffRolesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1046,7 +1366,7 @@ func (x *IamPlatformServiceGetTenantStaffRolesRequest) String() string {
 func (*IamPlatformServiceGetTenantStaffRolesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantStaffRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1059,7 +1379,7 @@ func (x *IamPlatformServiceGetTenantStaffRolesRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamPlatformServiceGetTenantStaffRolesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantStaffRolesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *IamPlatformServiceGetTenantStaffRolesRequest) GetStaffId() string {
@@ -1085,7 +1405,7 @@ type IamPlatformServiceGetTenantStaffRolesResponse struct {
 
 func (x *IamPlatformServiceGetTenantStaffRolesResponse) Reset() {
 	*x = IamPlatformServiceGetTenantStaffRolesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1097,7 +1417,7 @@ func (x *IamPlatformServiceGetTenantStaffRolesResponse) String() string {
 func (*IamPlatformServiceGetTenantStaffRolesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantStaffRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1110,7 +1430,7 @@ func (x *IamPlatformServiceGetTenantStaffRolesResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamPlatformServiceGetTenantStaffRolesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantStaffRolesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *IamPlatformServiceGetTenantStaffRolesResponse) GetRoles() []string {
@@ -1131,7 +1451,7 @@ type IamPlatformServiceReplaceTenantStaffRolesRequest struct {
 
 func (x *IamPlatformServiceReplaceTenantStaffRolesRequest) Reset() {
 	*x = IamPlatformServiceReplaceTenantStaffRolesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1143,7 +1463,7 @@ func (x *IamPlatformServiceReplaceTenantStaffRolesRequest) String() string {
 func (*IamPlatformServiceReplaceTenantStaffRolesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceReplaceTenantStaffRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1156,7 +1476,7 @@ func (x *IamPlatformServiceReplaceTenantStaffRolesRequest) ProtoReflect() protor
 
 // Deprecated: Use IamPlatformServiceReplaceTenantStaffRolesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceReplaceTenantStaffRolesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *IamPlatformServiceReplaceTenantStaffRolesRequest) GetStaffId() string {
@@ -1189,7 +1509,7 @@ type IamPlatformServiceReplaceTenantStaffRolesResponse struct {
 
 func (x *IamPlatformServiceReplaceTenantStaffRolesResponse) Reset() {
 	*x = IamPlatformServiceReplaceTenantStaffRolesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1201,7 +1521,7 @@ func (x *IamPlatformServiceReplaceTenantStaffRolesResponse) String() string {
 func (*IamPlatformServiceReplaceTenantStaffRolesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceReplaceTenantStaffRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1214,7 +1534,7 @@ func (x *IamPlatformServiceReplaceTenantStaffRolesResponse) ProtoReflect() proto
 
 // Deprecated: Use IamPlatformServiceReplaceTenantStaffRolesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceReplaceTenantStaffRolesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *IamPlatformServiceReplaceTenantStaffRolesResponse) GetValue() bool {
@@ -1234,7 +1554,7 @@ type IamPlatformServiceGetTenantRoleMembersRequest struct {
 
 func (x *IamPlatformServiceGetTenantRoleMembersRequest) Reset() {
 	*x = IamPlatformServiceGetTenantRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1246,7 +1566,7 @@ func (x *IamPlatformServiceGetTenantRoleMembersRequest) String() string {
 func (*IamPlatformServiceGetTenantRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1259,7 +1579,7 @@ func (x *IamPlatformServiceGetTenantRoleMembersRequest) ProtoReflect() protorefl
 
 // Deprecated: Use IamPlatformServiceGetTenantRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *IamPlatformServiceGetTenantRoleMembersRequest) GetRole() string {
@@ -1285,7 +1605,7 @@ type IamPlatformServiceGetTenantRoleMembersResponse struct {
 
 func (x *IamPlatformServiceGetTenantRoleMembersResponse) Reset() {
 	*x = IamPlatformServiceGetTenantRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1297,7 +1617,7 @@ func (x *IamPlatformServiceGetTenantRoleMembersResponse) String() string {
 func (*IamPlatformServiceGetTenantRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1310,7 +1630,7 @@ func (x *IamPlatformServiceGetTenantRoleMembersResponse) ProtoReflect() protoref
 
 // Deprecated: Use IamPlatformServiceGetTenantRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *IamPlatformServiceGetTenantRoleMembersResponse) GetData() []*StaffPortalDetailReply {
@@ -1331,7 +1651,7 @@ type IamPlatformServiceReplaceTenantRoleMembersRequest struct {
 
 func (x *IamPlatformServiceReplaceTenantRoleMembersRequest) Reset() {
 	*x = IamPlatformServiceReplaceTenantRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1343,7 +1663,7 @@ func (x *IamPlatformServiceReplaceTenantRoleMembersRequest) String() string {
 func (*IamPlatformServiceReplaceTenantRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceReplaceTenantRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1356,7 +1676,7 @@ func (x *IamPlatformServiceReplaceTenantRoleMembersRequest) ProtoReflect() proto
 
 // Deprecated: Use IamPlatformServiceReplaceTenantRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceReplaceTenantRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *IamPlatformServiceReplaceTenantRoleMembersRequest) GetRole() string {
@@ -1389,7 +1709,7 @@ type IamPlatformServiceReplaceTenantRoleMembersResponse struct {
 
 func (x *IamPlatformServiceReplaceTenantRoleMembersResponse) Reset() {
 	*x = IamPlatformServiceReplaceTenantRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1401,7 +1721,7 @@ func (x *IamPlatformServiceReplaceTenantRoleMembersResponse) String() string {
 func (*IamPlatformServiceReplaceTenantRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceReplaceTenantRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1414,7 +1734,7 @@ func (x *IamPlatformServiceReplaceTenantRoleMembersResponse) ProtoReflect() prot
 
 // Deprecated: Use IamPlatformServiceReplaceTenantRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceReplaceTenantRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *IamPlatformServiceReplaceTenantRoleMembersResponse) GetValue() bool {
@@ -1435,7 +1755,7 @@ type IamPlatformServiceRemoveTenantRoleMembersRequest struct {
 
 func (x *IamPlatformServiceRemoveTenantRoleMembersRequest) Reset() {
 	*x = IamPlatformServiceRemoveTenantRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1447,7 +1767,7 @@ func (x *IamPlatformServiceRemoveTenantRoleMembersRequest) String() string {
 func (*IamPlatformServiceRemoveTenantRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceRemoveTenantRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1460,7 +1780,7 @@ func (x *IamPlatformServiceRemoveTenantRoleMembersRequest) ProtoReflect() protor
 
 // Deprecated: Use IamPlatformServiceRemoveTenantRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceRemoveTenantRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *IamPlatformServiceRemoveTenantRoleMembersRequest) GetRole() string {
@@ -1493,7 +1813,7 @@ type IamPlatformServiceRemoveTenantRoleMembersResponse struct {
 
 func (x *IamPlatformServiceRemoveTenantRoleMembersResponse) Reset() {
 	*x = IamPlatformServiceRemoveTenantRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1505,7 +1825,7 @@ func (x *IamPlatformServiceRemoveTenantRoleMembersResponse) String() string {
 func (*IamPlatformServiceRemoveTenantRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceRemoveTenantRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1518,7 +1838,7 @@ func (x *IamPlatformServiceRemoveTenantRoleMembersResponse) ProtoReflect() proto
 
 // Deprecated: Use IamPlatformServiceRemoveTenantRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceRemoveTenantRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *IamPlatformServiceRemoveTenantRoleMembersResponse) GetValue() bool {
@@ -1539,7 +1859,7 @@ type IamPlatformServiceAssignTenantRoleMembersRequest struct {
 
 func (x *IamPlatformServiceAssignTenantRoleMembersRequest) Reset() {
 	*x = IamPlatformServiceAssignTenantRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1551,7 +1871,7 @@ func (x *IamPlatformServiceAssignTenantRoleMembersRequest) String() string {
 func (*IamPlatformServiceAssignTenantRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceAssignTenantRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1564,7 +1884,7 @@ func (x *IamPlatformServiceAssignTenantRoleMembersRequest) ProtoReflect() protor
 
 // Deprecated: Use IamPlatformServiceAssignTenantRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceAssignTenantRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *IamPlatformServiceAssignTenantRoleMembersRequest) GetRole() string {
@@ -1597,7 +1917,7 @@ type IamPlatformServiceAssignTenantRoleMembersResponse struct {
 
 func (x *IamPlatformServiceAssignTenantRoleMembersResponse) Reset() {
 	*x = IamPlatformServiceAssignTenantRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1609,7 +1929,7 @@ func (x *IamPlatformServiceAssignTenantRoleMembersResponse) String() string {
 func (*IamPlatformServiceAssignTenantRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceAssignTenantRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1622,7 +1942,7 @@ func (x *IamPlatformServiceAssignTenantRoleMembersResponse) ProtoReflect() proto
 
 // Deprecated: Use IamPlatformServiceAssignTenantRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceAssignTenantRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *IamPlatformServiceAssignTenantRoleMembersResponse) GetValue() bool {
@@ -1642,7 +1962,7 @@ type IamPlatformServiceListModulesRequest struct {
 
 func (x *IamPlatformServiceListModulesRequest) Reset() {
 	*x = IamPlatformServiceListModulesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1974,7 @@ func (x *IamPlatformServiceListModulesRequest) String() string {
 func (*IamPlatformServiceListModulesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceListModulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1667,7 +1987,7 @@ func (x *IamPlatformServiceListModulesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IamPlatformServiceListModulesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceListModulesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *IamPlatformServiceListModulesRequest) GetPage() int32 {
@@ -1697,7 +2017,7 @@ type IamPlatformServiceListModulesResponse struct {
 
 func (x *IamPlatformServiceListModulesResponse) Reset() {
 	*x = IamPlatformServiceListModulesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1709,7 +2029,7 @@ func (x *IamPlatformServiceListModulesResponse) String() string {
 func (*IamPlatformServiceListModulesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceListModulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1722,7 +2042,7 @@ func (x *IamPlatformServiceListModulesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamPlatformServiceListModulesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceListModulesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *IamPlatformServiceListModulesResponse) GetData() []*RoleDetailReply {
@@ -1770,7 +2090,7 @@ type IamPlatformServiceGetTenantModulesRequest struct {
 
 func (x *IamPlatformServiceGetTenantModulesRequest) Reset() {
 	*x = IamPlatformServiceGetTenantModulesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1782,7 +2102,7 @@ func (x *IamPlatformServiceGetTenantModulesRequest) String() string {
 func (*IamPlatformServiceGetTenantModulesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantModulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1795,7 +2115,7 @@ func (x *IamPlatformServiceGetTenantModulesRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamPlatformServiceGetTenantModulesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantModulesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *IamPlatformServiceGetTenantModulesRequest) GetId() string {
@@ -1814,7 +2134,7 @@ type IamPlatformServiceGetTenantModulesResponse struct {
 
 func (x *IamPlatformServiceGetTenantModulesResponse) Reset() {
 	*x = IamPlatformServiceGetTenantModulesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1826,7 +2146,7 @@ func (x *IamPlatformServiceGetTenantModulesResponse) String() string {
 func (*IamPlatformServiceGetTenantModulesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetTenantModulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1839,7 +2159,7 @@ func (x *IamPlatformServiceGetTenantModulesResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamPlatformServiceGetTenantModulesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetTenantModulesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *IamPlatformServiceGetTenantModulesResponse) GetValue() []string {
@@ -1859,7 +2179,7 @@ type IamPlatformServiceReplaceTenantModulesRequest struct {
 
 func (x *IamPlatformServiceReplaceTenantModulesRequest) Reset() {
 	*x = IamPlatformServiceReplaceTenantModulesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1871,7 +2191,7 @@ func (x *IamPlatformServiceReplaceTenantModulesRequest) String() string {
 func (*IamPlatformServiceReplaceTenantModulesRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceReplaceTenantModulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1884,7 +2204,7 @@ func (x *IamPlatformServiceReplaceTenantModulesRequest) ProtoReflect() protorefl
 
 // Deprecated: Use IamPlatformServiceReplaceTenantModulesRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceReplaceTenantModulesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *IamPlatformServiceReplaceTenantModulesRequest) GetTenantId() string {
@@ -1910,7 +2230,7 @@ type IamPlatformServiceReplaceTenantModulesResponse struct {
 
 func (x *IamPlatformServiceReplaceTenantModulesResponse) Reset() {
 	*x = IamPlatformServiceReplaceTenantModulesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1922,7 +2242,7 @@ func (x *IamPlatformServiceReplaceTenantModulesResponse) String() string {
 func (*IamPlatformServiceReplaceTenantModulesResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceReplaceTenantModulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1935,7 +2255,7 @@ func (x *IamPlatformServiceReplaceTenantModulesResponse) ProtoReflect() protoref
 
 // Deprecated: Use IamPlatformServiceReplaceTenantModulesResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceReplaceTenantModulesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *IamPlatformServiceReplaceTenantModulesResponse) GetValue() bool {
@@ -1954,7 +2274,7 @@ type IamPlatformServiceBatchUpsertOperationsByNameRequest struct {
 
 func (x *IamPlatformServiceBatchUpsertOperationsByNameRequest) Reset() {
 	*x = IamPlatformServiceBatchUpsertOperationsByNameRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1966,7 +2286,7 @@ func (x *IamPlatformServiceBatchUpsertOperationsByNameRequest) String() string {
 func (*IamPlatformServiceBatchUpsertOperationsByNameRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceBatchUpsertOperationsByNameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1979,7 +2299,7 @@ func (x *IamPlatformServiceBatchUpsertOperationsByNameRequest) ProtoReflect() pr
 
 // Deprecated: Use IamPlatformServiceBatchUpsertOperationsByNameRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceBatchUpsertOperationsByNameRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *IamPlatformServiceBatchUpsertOperationsByNameRequest) GetData() []*UpsertOperationByNameItem {
@@ -1998,7 +2318,7 @@ type IamPlatformServiceBatchUpsertOperationsByNameResponse struct {
 
 func (x *IamPlatformServiceBatchUpsertOperationsByNameResponse) Reset() {
 	*x = IamPlatformServiceBatchUpsertOperationsByNameResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2010,7 +2330,7 @@ func (x *IamPlatformServiceBatchUpsertOperationsByNameResponse) String() string 
 func (*IamPlatformServiceBatchUpsertOperationsByNameResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceBatchUpsertOperationsByNameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2023,7 +2343,7 @@ func (x *IamPlatformServiceBatchUpsertOperationsByNameResponse) ProtoReflect() p
 
 // Deprecated: Use IamPlatformServiceBatchUpsertOperationsByNameResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceBatchUpsertOperationsByNameResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *IamPlatformServiceBatchUpsertOperationsByNameResponse) GetData() []*OperationDetailReply {
@@ -2041,7 +2361,7 @@ type IamPlatformServiceSyncRBACFromCloudRequest struct {
 
 func (x *IamPlatformServiceSyncRBACFromCloudRequest) Reset() {
 	*x = IamPlatformServiceSyncRBACFromCloudRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2053,7 +2373,7 @@ func (x *IamPlatformServiceSyncRBACFromCloudRequest) String() string {
 func (*IamPlatformServiceSyncRBACFromCloudRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceSyncRBACFromCloudRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2066,7 +2386,7 @@ func (x *IamPlatformServiceSyncRBACFromCloudRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamPlatformServiceSyncRBACFromCloudRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceSyncRBACFromCloudRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
 }
 
 type IamPlatformServiceSyncRBACFromCloudResponse struct {
@@ -2080,7 +2400,7 @@ type IamPlatformServiceSyncRBACFromCloudResponse struct {
 
 func (x *IamPlatformServiceSyncRBACFromCloudResponse) Reset() {
 	*x = IamPlatformServiceSyncRBACFromCloudResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2092,7 +2412,7 @@ func (x *IamPlatformServiceSyncRBACFromCloudResponse) String() string {
 func (*IamPlatformServiceSyncRBACFromCloudResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceSyncRBACFromCloudResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2105,7 +2425,7 @@ func (x *IamPlatformServiceSyncRBACFromCloudResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamPlatformServiceSyncRBACFromCloudResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceSyncRBACFromCloudResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *IamPlatformServiceSyncRBACFromCloudResponse) GetOperations() *SyncEntityStats {
@@ -2142,7 +2462,7 @@ type IamPlatformServiceStartStaffProfileBackfillRequest struct {
 
 func (x *IamPlatformServiceStartStaffProfileBackfillRequest) Reset() {
 	*x = IamPlatformServiceStartStaffProfileBackfillRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2154,7 +2474,7 @@ func (x *IamPlatformServiceStartStaffProfileBackfillRequest) String() string {
 func (*IamPlatformServiceStartStaffProfileBackfillRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceStartStaffProfileBackfillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2167,7 +2487,7 @@ func (x *IamPlatformServiceStartStaffProfileBackfillRequest) ProtoReflect() prot
 
 // Deprecated: Use IamPlatformServiceStartStaffProfileBackfillRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceStartStaffProfileBackfillRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *IamPlatformServiceStartStaffProfileBackfillRequest) GetFields() []string {
@@ -2215,7 +2535,7 @@ type IamPlatformServiceStartStaffProfileBackfillResponse struct {
 
 func (x *IamPlatformServiceStartStaffProfileBackfillResponse) Reset() {
 	*x = IamPlatformServiceStartStaffProfileBackfillResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2227,7 +2547,7 @@ func (x *IamPlatformServiceStartStaffProfileBackfillResponse) String() string {
 func (*IamPlatformServiceStartStaffProfileBackfillResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceStartStaffProfileBackfillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2240,7 +2560,7 @@ func (x *IamPlatformServiceStartStaffProfileBackfillResponse) ProtoReflect() pro
 
 // Deprecated: Use IamPlatformServiceStartStaffProfileBackfillResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceStartStaffProfileBackfillResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *IamPlatformServiceStartStaffProfileBackfillResponse) GetFields() []string {
@@ -2363,7 +2683,7 @@ type IamPlatformServiceGetStaffProfileBackfillRequest struct {
 
 func (x *IamPlatformServiceGetStaffProfileBackfillRequest) Reset() {
 	*x = IamPlatformServiceGetStaffProfileBackfillRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2375,7 +2695,7 @@ func (x *IamPlatformServiceGetStaffProfileBackfillRequest) String() string {
 func (*IamPlatformServiceGetStaffProfileBackfillRequest) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetStaffProfileBackfillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2388,7 +2708,7 @@ func (x *IamPlatformServiceGetStaffProfileBackfillRequest) ProtoReflect() protor
 
 // Deprecated: Use IamPlatformServiceGetStaffProfileBackfillRequest.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetStaffProfileBackfillRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
 }
 
 type IamPlatformServiceGetStaffProfileBackfillResponse struct {
@@ -2415,7 +2735,7 @@ type IamPlatformServiceGetStaffProfileBackfillResponse struct {
 
 func (x *IamPlatformServiceGetStaffProfileBackfillResponse) Reset() {
 	*x = IamPlatformServiceGetStaffProfileBackfillResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2427,7 +2747,7 @@ func (x *IamPlatformServiceGetStaffProfileBackfillResponse) String() string {
 func (*IamPlatformServiceGetStaffProfileBackfillResponse) ProtoMessage() {}
 
 func (x *IamPlatformServiceGetStaffProfileBackfillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2440,7 +2760,7 @@ func (x *IamPlatformServiceGetStaffProfileBackfillResponse) ProtoReflect() proto
 
 // Deprecated: Use IamPlatformServiceGetStaffProfileBackfillResponse.ProtoReflect.Descriptor instead.
 func (*IamPlatformServiceGetStaffProfileBackfillResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *IamPlatformServiceGetStaffProfileBackfillResponse) GetFields() []string {
@@ -2555,6 +2875,302 @@ func (x *IamPlatformServiceGetStaffProfileBackfillResponse) GetProblemReasons() 
 	return nil
 }
 
+type IamTenantServiceQueryRecycledStaffMembersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountIds    []string               `protobuf:"bytes,1,rep,name=account_ids,json=accountIds,proto3" json:"account_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersRequest) Reset() {
+	*x = IamTenantServiceQueryRecycledStaffMembersRequest{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamTenantServiceQueryRecycledStaffMembersRequest) ProtoMessage() {}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamTenantServiceQueryRecycledStaffMembersRequest.ProtoReflect.Descriptor instead.
+func (*IamTenantServiceQueryRecycledStaffMembersRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersRequest) GetAccountIds() []string {
+	if x != nil {
+		return x.AccountIds
+	}
+	return nil
+}
+
+type IamTenantServiceQueryRecycledStaffMembersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*RecycledStaff       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersResponse) Reset() {
+	*x = IamTenantServiceQueryRecycledStaffMembersResponse{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamTenantServiceQueryRecycledStaffMembersResponse) ProtoMessage() {}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamTenantServiceQueryRecycledStaffMembersResponse.ProtoReflect.Descriptor instead.
+func (*IamTenantServiceQueryRecycledStaffMembersResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *IamTenantServiceQueryRecycledStaffMembersResponse) GetItems() []*RecycledStaff {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type IamTenantServiceRestoreStaffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	RecycleId     string                 `protobuf:"bytes,2,opt,name=recycle_id,json=recycleId,proto3" json:"recycle_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,3,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamTenantServiceRestoreStaffRequest) Reset() {
+	*x = IamTenantServiceRestoreStaffRequest{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamTenantServiceRestoreStaffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamTenantServiceRestoreStaffRequest) ProtoMessage() {}
+
+func (x *IamTenantServiceRestoreStaffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamTenantServiceRestoreStaffRequest.ProtoReflect.Descriptor instead.
+func (*IamTenantServiceRestoreStaffRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *IamTenantServiceRestoreStaffRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *IamTenantServiceRestoreStaffRequest) GetRecycleId() string {
+	if x != nil {
+		return x.RecycleId
+	}
+	return ""
+}
+
+func (x *IamTenantServiceRestoreStaffRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+type IamTenantServiceRestoreStaffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         bool                   `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamTenantServiceRestoreStaffResponse) Reset() {
+	*x = IamTenantServiceRestoreStaffResponse{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamTenantServiceRestoreStaffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamTenantServiceRestoreStaffResponse) ProtoMessage() {}
+
+func (x *IamTenantServiceRestoreStaffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamTenantServiceRestoreStaffResponse.ProtoReflect.Descriptor instead.
+func (*IamTenantServiceRestoreStaffResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *IamTenantServiceRestoreStaffResponse) GetValue() bool {
+	if x != nil {
+		return x.Value
+	}
+	return false
+}
+
+type IamTenantServiceCloseStaffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	RecycleId     string                 `protobuf:"bytes,2,opt,name=recycle_id,json=recycleId,proto3" json:"recycle_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,3,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamTenantServiceCloseStaffRequest) Reset() {
+	*x = IamTenantServiceCloseStaffRequest{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamTenantServiceCloseStaffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamTenantServiceCloseStaffRequest) ProtoMessage() {}
+
+func (x *IamTenantServiceCloseStaffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamTenantServiceCloseStaffRequest.ProtoReflect.Descriptor instead.
+func (*IamTenantServiceCloseStaffRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *IamTenantServiceCloseStaffRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *IamTenantServiceCloseStaffRequest) GetRecycleId() string {
+	if x != nil {
+		return x.RecycleId
+	}
+	return ""
+}
+
+func (x *IamTenantServiceCloseStaffRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+type IamTenantServiceCloseStaffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         bool                   `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IamTenantServiceCloseStaffResponse) Reset() {
+	*x = IamTenantServiceCloseStaffResponse{}
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IamTenantServiceCloseStaffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IamTenantServiceCloseStaffResponse) ProtoMessage() {}
+
+func (x *IamTenantServiceCloseStaffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IamTenantServiceCloseStaffResponse.ProtoReflect.Descriptor instead.
+func (*IamTenantServiceCloseStaffResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *IamTenantServiceCloseStaffResponse) GetValue() bool {
+	if x != nil {
+		return x.Value
+	}
+	return false
+}
+
 type IamTenantServiceBatchGetMyPreferencesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*MyPreferenceQuery   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -2564,7 +3180,7 @@ type IamTenantServiceBatchGetMyPreferencesRequest struct {
 
 func (x *IamTenantServiceBatchGetMyPreferencesRequest) Reset() {
 	*x = IamTenantServiceBatchGetMyPreferencesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2576,7 +3192,7 @@ func (x *IamTenantServiceBatchGetMyPreferencesRequest) String() string {
 func (*IamTenantServiceBatchGetMyPreferencesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceBatchGetMyPreferencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2589,7 +3205,7 @@ func (x *IamTenantServiceBatchGetMyPreferencesRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceBatchGetMyPreferencesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBatchGetMyPreferencesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *IamTenantServiceBatchGetMyPreferencesRequest) GetItems() []*MyPreferenceQuery {
@@ -2608,7 +3224,7 @@ type IamTenantServiceBatchGetMyPreferencesResponse struct {
 
 func (x *IamTenantServiceBatchGetMyPreferencesResponse) Reset() {
 	*x = IamTenantServiceBatchGetMyPreferencesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2620,7 +3236,7 @@ func (x *IamTenantServiceBatchGetMyPreferencesResponse) String() string {
 func (*IamTenantServiceBatchGetMyPreferencesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceBatchGetMyPreferencesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2633,7 +3249,7 @@ func (x *IamTenantServiceBatchGetMyPreferencesResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceBatchGetMyPreferencesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBatchGetMyPreferencesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *IamTenantServiceBatchGetMyPreferencesResponse) GetItems() []*MyPreferenceSnapshot {
@@ -2656,7 +3272,7 @@ type IamTenantServiceSaveMyPreferenceRequest struct {
 
 func (x *IamTenantServiceSaveMyPreferenceRequest) Reset() {
 	*x = IamTenantServiceSaveMyPreferenceRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2668,7 +3284,7 @@ func (x *IamTenantServiceSaveMyPreferenceRequest) String() string {
 func (*IamTenantServiceSaveMyPreferenceRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceSaveMyPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2681,7 +3297,7 @@ func (x *IamTenantServiceSaveMyPreferenceRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceSaveMyPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceSaveMyPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *IamTenantServiceSaveMyPreferenceRequest) GetKind() string {
@@ -2734,7 +3350,7 @@ type IamTenantServiceSaveMyPreferenceResponse struct {
 
 func (x *IamTenantServiceSaveMyPreferenceResponse) Reset() {
 	*x = IamTenantServiceSaveMyPreferenceResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2746,7 +3362,7 @@ func (x *IamTenantServiceSaveMyPreferenceResponse) String() string {
 func (*IamTenantServiceSaveMyPreferenceResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceSaveMyPreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2759,7 +3375,7 @@ func (x *IamTenantServiceSaveMyPreferenceResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceSaveMyPreferenceResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceSaveMyPreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *IamTenantServiceSaveMyPreferenceResponse) GetKind() string {
@@ -2822,7 +3438,7 @@ type IamTenantServiceResetMyPreferenceRequest struct {
 
 func (x *IamTenantServiceResetMyPreferenceRequest) Reset() {
 	*x = IamTenantServiceResetMyPreferenceRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2834,7 +3450,7 @@ func (x *IamTenantServiceResetMyPreferenceRequest) String() string {
 func (*IamTenantServiceResetMyPreferenceRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceResetMyPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2847,7 +3463,7 @@ func (x *IamTenantServiceResetMyPreferenceRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceResetMyPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResetMyPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *IamTenantServiceResetMyPreferenceRequest) GetKind() string {
@@ -2886,7 +3502,7 @@ type IamTenantServiceResetMyPreferenceResponse struct {
 
 func (x *IamTenantServiceResetMyPreferenceResponse) Reset() {
 	*x = IamTenantServiceResetMyPreferenceResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2898,7 +3514,7 @@ func (x *IamTenantServiceResetMyPreferenceResponse) String() string {
 func (*IamTenantServiceResetMyPreferenceResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceResetMyPreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2911,7 +3527,7 @@ func (x *IamTenantServiceResetMyPreferenceResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceResetMyPreferenceResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResetMyPreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *IamTenantServiceResetMyPreferenceResponse) GetKind() string {
@@ -2974,7 +3590,7 @@ type IamTenantServiceCreateThirdAuthURLRequest struct {
 
 func (x *IamTenantServiceCreateThirdAuthURLRequest) Reset() {
 	*x = IamTenantServiceCreateThirdAuthURLRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2986,7 +3602,7 @@ func (x *IamTenantServiceCreateThirdAuthURLRequest) String() string {
 func (*IamTenantServiceCreateThirdAuthURLRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateThirdAuthURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2999,7 +3615,7 @@ func (x *IamTenantServiceCreateThirdAuthURLRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceCreateThirdAuthURLRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateThirdAuthURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *IamTenantServiceCreateThirdAuthURLRequest) GetProvider() string {
@@ -3033,7 +3649,7 @@ type IamTenantServiceCreateThirdAuthURLResponse struct {
 
 func (x *IamTenantServiceCreateThirdAuthURLResponse) Reset() {
 	*x = IamTenantServiceCreateThirdAuthURLResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3045,7 +3661,7 @@ func (x *IamTenantServiceCreateThirdAuthURLResponse) String() string {
 func (*IamTenantServiceCreateThirdAuthURLResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateThirdAuthURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3058,7 +3674,7 @@ func (x *IamTenantServiceCreateThirdAuthURLResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceCreateThirdAuthURLResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateThirdAuthURLResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *IamTenantServiceCreateThirdAuthURLResponse) GetAuthorizeUrl() string {
@@ -3084,7 +3700,7 @@ type IamTenantServiceCreatePasswordKeyRequest struct {
 
 func (x *IamTenantServiceCreatePasswordKeyRequest) Reset() {
 	*x = IamTenantServiceCreatePasswordKeyRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3096,7 +3712,7 @@ func (x *IamTenantServiceCreatePasswordKeyRequest) String() string {
 func (*IamTenantServiceCreatePasswordKeyRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCreatePasswordKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3109,7 +3725,7 @@ func (x *IamTenantServiceCreatePasswordKeyRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceCreatePasswordKeyRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreatePasswordKeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *IamTenantServiceCreatePasswordKeyRequest) GetAction() string {
@@ -3131,7 +3747,7 @@ type IamTenantServiceCreatePasswordKeyResponse struct {
 
 func (x *IamTenantServiceCreatePasswordKeyResponse) Reset() {
 	*x = IamTenantServiceCreatePasswordKeyResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3143,7 +3759,7 @@ func (x *IamTenantServiceCreatePasswordKeyResponse) String() string {
 func (*IamTenantServiceCreatePasswordKeyResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCreatePasswordKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3156,7 +3772,7 @@ func (x *IamTenantServiceCreatePasswordKeyResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceCreatePasswordKeyResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreatePasswordKeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *IamTenantServiceCreatePasswordKeyResponse) GetKid() string {
@@ -3195,7 +3811,7 @@ type IamTenantServiceResolveMyStaffBindingsRequest struct {
 
 func (x *IamTenantServiceResolveMyStaffBindingsRequest) Reset() {
 	*x = IamTenantServiceResolveMyStaffBindingsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3207,7 +3823,7 @@ func (x *IamTenantServiceResolveMyStaffBindingsRequest) String() string {
 func (*IamTenantServiceResolveMyStaffBindingsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceResolveMyStaffBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3220,7 +3836,7 @@ func (x *IamTenantServiceResolveMyStaffBindingsRequest) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceResolveMyStaffBindingsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResolveMyStaffBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
 }
 
 type IamTenantServiceResolveMyStaffBindingsResponse struct {
@@ -3232,7 +3848,7 @@ type IamTenantServiceResolveMyStaffBindingsResponse struct {
 
 func (x *IamTenantServiceResolveMyStaffBindingsResponse) Reset() {
 	*x = IamTenantServiceResolveMyStaffBindingsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3244,7 +3860,7 @@ func (x *IamTenantServiceResolveMyStaffBindingsResponse) String() string {
 func (*IamTenantServiceResolveMyStaffBindingsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceResolveMyStaffBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3257,7 +3873,7 @@ func (x *IamTenantServiceResolveMyStaffBindingsResponse) ProtoReflect() protoref
 
 // Deprecated: Use IamTenantServiceResolveMyStaffBindingsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResolveMyStaffBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *IamTenantServiceResolveMyStaffBindingsResponse) GetData() []*StaffRowsItem {
@@ -3281,7 +3897,7 @@ type IamTenantServiceProvisionMyStaffRequest struct {
 
 func (x *IamTenantServiceProvisionMyStaffRequest) Reset() {
 	*x = IamTenantServiceProvisionMyStaffRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3293,7 +3909,7 @@ func (x *IamTenantServiceProvisionMyStaffRequest) String() string {
 func (*IamTenantServiceProvisionMyStaffRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceProvisionMyStaffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3306,7 +3922,7 @@ func (x *IamTenantServiceProvisionMyStaffRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceProvisionMyStaffRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceProvisionMyStaffRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *IamTenantServiceProvisionMyStaffRequest) GetProvider() string {
@@ -3339,7 +3955,7 @@ type IamTenantServiceProvisionMyStaffResponse struct {
 
 func (x *IamTenantServiceProvisionMyStaffResponse) Reset() {
 	*x = IamTenantServiceProvisionMyStaffResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3351,7 +3967,7 @@ func (x *IamTenantServiceProvisionMyStaffResponse) String() string {
 func (*IamTenantServiceProvisionMyStaffResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceProvisionMyStaffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3364,7 +3980,7 @@ func (x *IamTenantServiceProvisionMyStaffResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceProvisionMyStaffResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceProvisionMyStaffResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *IamTenantServiceProvisionMyStaffResponse) GetData() []*StaffRowsItem {
@@ -3386,7 +4002,7 @@ type IamTenantServiceLoginByUserRequest struct {
 
 func (x *IamTenantServiceLoginByUserRequest) Reset() {
 	*x = IamTenantServiceLoginByUserRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3398,7 +4014,7 @@ func (x *IamTenantServiceLoginByUserRequest) String() string {
 func (*IamTenantServiceLoginByUserRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginByUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3411,7 +4027,7 @@ func (x *IamTenantServiceLoginByUserRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use IamTenantServiceLoginByUserRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginByUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *IamTenantServiceLoginByUserRequest) GetStaffId() string {
@@ -3452,7 +4068,7 @@ type IamTenantServiceLoginByUserResponse struct {
 
 func (x *IamTenantServiceLoginByUserResponse) Reset() {
 	*x = IamTenantServiceLoginByUserResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3464,7 +4080,7 @@ func (x *IamTenantServiceLoginByUserResponse) String() string {
 func (*IamTenantServiceLoginByUserResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginByUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3477,7 +4093,7 @@ func (x *IamTenantServiceLoginByUserResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use IamTenantServiceLoginByUserResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginByUserResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *IamTenantServiceLoginByUserResponse) GetStaff() *StaffDetailReply {
@@ -3537,7 +4153,7 @@ type IamTenantServiceCreateImageCaptchaRequest struct {
 
 func (x *IamTenantServiceCreateImageCaptchaRequest) Reset() {
 	*x = IamTenantServiceCreateImageCaptchaRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3549,7 +4165,7 @@ func (x *IamTenantServiceCreateImageCaptchaRequest) String() string {
 func (*IamTenantServiceCreateImageCaptchaRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateImageCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3562,7 +4178,7 @@ func (x *IamTenantServiceCreateImageCaptchaRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceCreateImageCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateImageCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
 }
 
 type IamTenantServiceCreateImageCaptchaResponse struct {
@@ -3576,7 +4192,7 @@ type IamTenantServiceCreateImageCaptchaResponse struct {
 
 func (x *IamTenantServiceCreateImageCaptchaResponse) Reset() {
 	*x = IamTenantServiceCreateImageCaptchaResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3588,7 +4204,7 @@ func (x *IamTenantServiceCreateImageCaptchaResponse) String() string {
 func (*IamTenantServiceCreateImageCaptchaResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateImageCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3601,7 +4217,7 @@ func (x *IamTenantServiceCreateImageCaptchaResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceCreateImageCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateImageCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *IamTenantServiceCreateImageCaptchaResponse) GetImage() string {
@@ -3636,7 +4252,7 @@ type IamTenantServiceLoginRequest struct {
 
 func (x *IamTenantServiceLoginRequest) Reset() {
 	*x = IamTenantServiceLoginRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3648,7 +4264,7 @@ func (x *IamTenantServiceLoginRequest) String() string {
 func (*IamTenantServiceLoginRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3661,7 +4277,7 @@ func (x *IamTenantServiceLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceLoginRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *IamTenantServiceLoginRequest) GetPhone() string {
@@ -3737,7 +4353,7 @@ type IamTenantServiceLoginResponse struct {
 
 func (x *IamTenantServiceLoginResponse) Reset() {
 	*x = IamTenantServiceLoginResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3749,7 +4365,7 @@ func (x *IamTenantServiceLoginResponse) String() string {
 func (*IamTenantServiceLoginResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3762,7 +4378,7 @@ func (x *IamTenantServiceLoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceLoginResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *IamTenantServiceLoginResponse) GetStaff() *StaffDetailReply {
@@ -3822,7 +4438,7 @@ type IamTenantServiceRefreshSessionRequest struct {
 
 func (x *IamTenantServiceRefreshSessionRequest) Reset() {
 	*x = IamTenantServiceRefreshSessionRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3834,7 +4450,7 @@ func (x *IamTenantServiceRefreshSessionRequest) String() string {
 func (*IamTenantServiceRefreshSessionRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceRefreshSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3847,7 +4463,7 @@ func (x *IamTenantServiceRefreshSessionRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceRefreshSessionRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRefreshSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
 }
 
 type IamTenantServiceRefreshSessionResponse struct {
@@ -3867,7 +4483,7 @@ type IamTenantServiceRefreshSessionResponse struct {
 
 func (x *IamTenantServiceRefreshSessionResponse) Reset() {
 	*x = IamTenantServiceRefreshSessionResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3879,7 +4495,7 @@ func (x *IamTenantServiceRefreshSessionResponse) String() string {
 func (*IamTenantServiceRefreshSessionResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceRefreshSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3892,7 +4508,7 @@ func (x *IamTenantServiceRefreshSessionResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IamTenantServiceRefreshSessionResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRefreshSessionResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *IamTenantServiceRefreshSessionResponse) GetStaff() *StaffDetailReply {
@@ -3953,7 +4569,7 @@ type IamTenantServiceResolveDeviceAuthorizationRequest struct {
 
 func (x *IamTenantServiceResolveDeviceAuthorizationRequest) Reset() {
 	*x = IamTenantServiceResolveDeviceAuthorizationRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3965,7 +4581,7 @@ func (x *IamTenantServiceResolveDeviceAuthorizationRequest) String() string {
 func (*IamTenantServiceResolveDeviceAuthorizationRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceResolveDeviceAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3978,7 +4594,7 @@ func (x *IamTenantServiceResolveDeviceAuthorizationRequest) ProtoReflect() proto
 
 // Deprecated: Use IamTenantServiceResolveDeviceAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResolveDeviceAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *IamTenantServiceResolveDeviceAuthorizationRequest) GetUserCode() string {
@@ -3997,7 +4613,7 @@ type IamTenantServiceResolveDeviceAuthorizationResponse struct {
 
 func (x *IamTenantServiceResolveDeviceAuthorizationResponse) Reset() {
 	*x = IamTenantServiceResolveDeviceAuthorizationResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4009,7 +4625,7 @@ func (x *IamTenantServiceResolveDeviceAuthorizationResponse) String() string {
 func (*IamTenantServiceResolveDeviceAuthorizationResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceResolveDeviceAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4022,7 +4638,7 @@ func (x *IamTenantServiceResolveDeviceAuthorizationResponse) ProtoReflect() prot
 
 // Deprecated: Use IamTenantServiceResolveDeviceAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResolveDeviceAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *IamTenantServiceResolveDeviceAuthorizationResponse) GetChallenge() string {
@@ -4041,7 +4657,7 @@ type IamTenantServiceDescribeAuthorizationRequest struct {
 
 func (x *IamTenantServiceDescribeAuthorizationRequest) Reset() {
 	*x = IamTenantServiceDescribeAuthorizationRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4053,7 +4669,7 @@ func (x *IamTenantServiceDescribeAuthorizationRequest) String() string {
 func (*IamTenantServiceDescribeAuthorizationRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceDescribeAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4066,7 +4682,7 @@ func (x *IamTenantServiceDescribeAuthorizationRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceDescribeAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceDescribeAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *IamTenantServiceDescribeAuthorizationRequest) GetChallenge() string {
@@ -4094,7 +4710,7 @@ type IamTenantServiceDescribeAuthorizationResponse struct {
 
 func (x *IamTenantServiceDescribeAuthorizationResponse) Reset() {
 	*x = IamTenantServiceDescribeAuthorizationResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4106,7 +4722,7 @@ func (x *IamTenantServiceDescribeAuthorizationResponse) String() string {
 func (*IamTenantServiceDescribeAuthorizationResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceDescribeAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4119,7 +4735,7 @@ func (x *IamTenantServiceDescribeAuthorizationResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceDescribeAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceDescribeAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *IamTenantServiceDescribeAuthorizationResponse) GetIssuer() string {
@@ -4203,7 +4819,7 @@ type IamTenantServiceDecideAuthorizationRequest struct {
 
 func (x *IamTenantServiceDecideAuthorizationRequest) Reset() {
 	*x = IamTenantServiceDecideAuthorizationRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4215,7 +4831,7 @@ func (x *IamTenantServiceDecideAuthorizationRequest) String() string {
 func (*IamTenantServiceDecideAuthorizationRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceDecideAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4228,7 +4844,7 @@ func (x *IamTenantServiceDecideAuthorizationRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceDecideAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceDecideAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *IamTenantServiceDecideAuthorizationRequest) GetChallenge() string {
@@ -4262,7 +4878,7 @@ type IamTenantServiceDecideAuthorizationResponse struct {
 
 func (x *IamTenantServiceDecideAuthorizationResponse) Reset() {
 	*x = IamTenantServiceDecideAuthorizationResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4274,7 +4890,7 @@ func (x *IamTenantServiceDecideAuthorizationResponse) String() string {
 func (*IamTenantServiceDecideAuthorizationResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceDecideAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4287,7 +4903,7 @@ func (x *IamTenantServiceDecideAuthorizationResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamTenantServiceDecideAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceDecideAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *IamTenantServiceDecideAuthorizationResponse) GetRedirectUri() string {
@@ -4312,7 +4928,7 @@ type IamTenantServiceGetSecuritySummaryRequest struct {
 
 func (x *IamTenantServiceGetSecuritySummaryRequest) Reset() {
 	*x = IamTenantServiceGetSecuritySummaryRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4324,7 +4940,7 @@ func (x *IamTenantServiceGetSecuritySummaryRequest) String() string {
 func (*IamTenantServiceGetSecuritySummaryRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetSecuritySummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4337,7 +4953,7 @@ func (x *IamTenantServiceGetSecuritySummaryRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceGetSecuritySummaryRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetSecuritySummaryRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
 }
 
 type IamTenantServiceGetSecuritySummaryResponse struct {
@@ -4354,7 +4970,7 @@ type IamTenantServiceGetSecuritySummaryResponse struct {
 
 func (x *IamTenantServiceGetSecuritySummaryResponse) Reset() {
 	*x = IamTenantServiceGetSecuritySummaryResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4366,7 +4982,7 @@ func (x *IamTenantServiceGetSecuritySummaryResponse) String() string {
 func (*IamTenantServiceGetSecuritySummaryResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetSecuritySummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4379,7 +4995,7 @@ func (x *IamTenantServiceGetSecuritySummaryResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceGetSecuritySummaryResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetSecuritySummaryResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *IamTenantServiceGetSecuritySummaryResponse) GetSubjectVersion() uint64 {
@@ -4432,7 +5048,7 @@ type IamTenantServiceBeginTotpEnrollmentRequest struct {
 
 func (x *IamTenantServiceBeginTotpEnrollmentRequest) Reset() {
 	*x = IamTenantServiceBeginTotpEnrollmentRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4444,7 +5060,7 @@ func (x *IamTenantServiceBeginTotpEnrollmentRequest) String() string {
 func (*IamTenantServiceBeginTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceBeginTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4457,7 +5073,7 @@ func (x *IamTenantServiceBeginTotpEnrollmentRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceBeginTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBeginTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
 }
 
 type IamTenantServiceBeginTotpEnrollmentResponse struct {
@@ -4471,7 +5087,7 @@ type IamTenantServiceBeginTotpEnrollmentResponse struct {
 
 func (x *IamTenantServiceBeginTotpEnrollmentResponse) Reset() {
 	*x = IamTenantServiceBeginTotpEnrollmentResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4483,7 +5099,7 @@ func (x *IamTenantServiceBeginTotpEnrollmentResponse) String() string {
 func (*IamTenantServiceBeginTotpEnrollmentResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceBeginTotpEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4496,7 +5112,7 @@ func (x *IamTenantServiceBeginTotpEnrollmentResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamTenantServiceBeginTotpEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBeginTotpEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *IamTenantServiceBeginTotpEnrollmentResponse) GetChallenge() string {
@@ -4530,7 +5146,7 @@ type IamTenantServiceConfirmTotpEnrollmentRequest struct {
 
 func (x *IamTenantServiceConfirmTotpEnrollmentRequest) Reset() {
 	*x = IamTenantServiceConfirmTotpEnrollmentRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4542,7 +5158,7 @@ func (x *IamTenantServiceConfirmTotpEnrollmentRequest) String() string {
 func (*IamTenantServiceConfirmTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceConfirmTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4555,7 +5171,7 @@ func (x *IamTenantServiceConfirmTotpEnrollmentRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceConfirmTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceConfirmTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *IamTenantServiceConfirmTotpEnrollmentRequest) GetChallenge() string {
@@ -4582,7 +5198,7 @@ type IamTenantServiceConfirmTotpEnrollmentResponse struct {
 
 func (x *IamTenantServiceConfirmTotpEnrollmentResponse) Reset() {
 	*x = IamTenantServiceConfirmTotpEnrollmentResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4594,7 +5210,7 @@ func (x *IamTenantServiceConfirmTotpEnrollmentResponse) String() string {
 func (*IamTenantServiceConfirmTotpEnrollmentResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceConfirmTotpEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4607,7 +5223,7 @@ func (x *IamTenantServiceConfirmTotpEnrollmentResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceConfirmTotpEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceConfirmTotpEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *IamTenantServiceConfirmTotpEnrollmentResponse) GetCodes() []string {
@@ -4633,7 +5249,7 @@ type IamTenantServiceDisableTotpRequest struct {
 
 func (x *IamTenantServiceDisableTotpRequest) Reset() {
 	*x = IamTenantServiceDisableTotpRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4645,7 +5261,7 @@ func (x *IamTenantServiceDisableTotpRequest) String() string {
 func (*IamTenantServiceDisableTotpRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceDisableTotpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4658,7 +5274,7 @@ func (x *IamTenantServiceDisableTotpRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use IamTenantServiceDisableTotpRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceDisableTotpRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *IamTenantServiceDisableTotpRequest) GetSecondFactor() string {
@@ -4677,7 +5293,7 @@ type IamTenantServiceDisableTotpResponse struct {
 
 func (x *IamTenantServiceDisableTotpResponse) Reset() {
 	*x = IamTenantServiceDisableTotpResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4689,7 +5305,7 @@ func (x *IamTenantServiceDisableTotpResponse) String() string {
 func (*IamTenantServiceDisableTotpResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceDisableTotpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4702,7 +5318,7 @@ func (x *IamTenantServiceDisableTotpResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use IamTenantServiceDisableTotpResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceDisableTotpResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *IamTenantServiceDisableTotpResponse) GetVersion() uint64 {
@@ -4720,7 +5336,7 @@ type IamTenantServiceBeginPasskeyEnrollmentRequest struct {
 
 func (x *IamTenantServiceBeginPasskeyEnrollmentRequest) Reset() {
 	*x = IamTenantServiceBeginPasskeyEnrollmentRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4732,7 +5348,7 @@ func (x *IamTenantServiceBeginPasskeyEnrollmentRequest) String() string {
 func (*IamTenantServiceBeginPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceBeginPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4745,7 +5361,7 @@ func (x *IamTenantServiceBeginPasskeyEnrollmentRequest) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceBeginPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBeginPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
 }
 
 type IamTenantServiceBeginPasskeyEnrollmentResponse struct {
@@ -4759,7 +5375,7 @@ type IamTenantServiceBeginPasskeyEnrollmentResponse struct {
 
 func (x *IamTenantServiceBeginPasskeyEnrollmentResponse) Reset() {
 	*x = IamTenantServiceBeginPasskeyEnrollmentResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4771,7 +5387,7 @@ func (x *IamTenantServiceBeginPasskeyEnrollmentResponse) String() string {
 func (*IamTenantServiceBeginPasskeyEnrollmentResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceBeginPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4784,7 +5400,7 @@ func (x *IamTenantServiceBeginPasskeyEnrollmentResponse) ProtoReflect() protoref
 
 // Deprecated: Use IamTenantServiceBeginPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBeginPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *IamTenantServiceBeginPasskeyEnrollmentResponse) GetChallenge() string {
@@ -4818,7 +5434,7 @@ type IamTenantServiceConfirmPasskeyEnrollmentRequest struct {
 
 func (x *IamTenantServiceConfirmPasskeyEnrollmentRequest) Reset() {
 	*x = IamTenantServiceConfirmPasskeyEnrollmentRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4830,7 +5446,7 @@ func (x *IamTenantServiceConfirmPasskeyEnrollmentRequest) String() string {
 func (*IamTenantServiceConfirmPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceConfirmPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4843,7 +5459,7 @@ func (x *IamTenantServiceConfirmPasskeyEnrollmentRequest) ProtoReflect() protore
 
 // Deprecated: Use IamTenantServiceConfirmPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceConfirmPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *IamTenantServiceConfirmPasskeyEnrollmentRequest) GetChallenge() string {
@@ -4870,7 +5486,7 @@ type IamTenantServiceConfirmPasskeyEnrollmentResponse struct {
 
 func (x *IamTenantServiceConfirmPasskeyEnrollmentResponse) Reset() {
 	*x = IamTenantServiceConfirmPasskeyEnrollmentResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4882,7 +5498,7 @@ func (x *IamTenantServiceConfirmPasskeyEnrollmentResponse) String() string {
 func (*IamTenantServiceConfirmPasskeyEnrollmentResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceConfirmPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4895,7 +5511,7 @@ func (x *IamTenantServiceConfirmPasskeyEnrollmentResponse) ProtoReflect() protor
 
 // Deprecated: Use IamTenantServiceConfirmPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceConfirmPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *IamTenantServiceConfirmPasskeyEnrollmentResponse) GetCredentialId() string {
@@ -4921,7 +5537,7 @@ type IamTenantServiceRemovePasskeyRequest struct {
 
 func (x *IamTenantServiceRemovePasskeyRequest) Reset() {
 	*x = IamTenantServiceRemovePasskeyRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4933,7 +5549,7 @@ func (x *IamTenantServiceRemovePasskeyRequest) String() string {
 func (*IamTenantServiceRemovePasskeyRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceRemovePasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4946,7 +5562,7 @@ func (x *IamTenantServiceRemovePasskeyRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IamTenantServiceRemovePasskeyRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRemovePasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *IamTenantServiceRemovePasskeyRequest) GetCredentialId() string {
@@ -4965,7 +5581,7 @@ type IamTenantServiceRemovePasskeyResponse struct {
 
 func (x *IamTenantServiceRemovePasskeyResponse) Reset() {
 	*x = IamTenantServiceRemovePasskeyResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4977,7 +5593,7 @@ func (x *IamTenantServiceRemovePasskeyResponse) String() string {
 func (*IamTenantServiceRemovePasskeyResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceRemovePasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4990,7 +5606,7 @@ func (x *IamTenantServiceRemovePasskeyResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceRemovePasskeyResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRemovePasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *IamTenantServiceRemovePasskeyResponse) GetVersion() uint64 {
@@ -5008,7 +5624,7 @@ type IamTenantServiceRememberDeviceRequest struct {
 
 func (x *IamTenantServiceRememberDeviceRequest) Reset() {
 	*x = IamTenantServiceRememberDeviceRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5020,7 +5636,7 @@ func (x *IamTenantServiceRememberDeviceRequest) String() string {
 func (*IamTenantServiceRememberDeviceRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceRememberDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5033,7 +5649,7 @@ func (x *IamTenantServiceRememberDeviceRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceRememberDeviceRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRememberDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
 }
 
 type IamTenantServiceRememberDeviceResponse struct {
@@ -5045,7 +5661,7 @@ type IamTenantServiceRememberDeviceResponse struct {
 
 func (x *IamTenantServiceRememberDeviceResponse) Reset() {
 	*x = IamTenantServiceRememberDeviceResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5057,7 +5673,7 @@ func (x *IamTenantServiceRememberDeviceResponse) String() string {
 func (*IamTenantServiceRememberDeviceResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceRememberDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5070,7 +5686,7 @@ func (x *IamTenantServiceRememberDeviceResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IamTenantServiceRememberDeviceResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRememberDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *IamTenantServiceRememberDeviceResponse) GetTrusted() bool {
@@ -5089,7 +5705,7 @@ type IamTenantServiceForgetDeviceRequest struct {
 
 func (x *IamTenantServiceForgetDeviceRequest) Reset() {
 	*x = IamTenantServiceForgetDeviceRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5101,7 +5717,7 @@ func (x *IamTenantServiceForgetDeviceRequest) String() string {
 func (*IamTenantServiceForgetDeviceRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceForgetDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5114,7 +5730,7 @@ func (x *IamTenantServiceForgetDeviceRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use IamTenantServiceForgetDeviceRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceForgetDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *IamTenantServiceForgetDeviceRequest) GetId() string {
@@ -5133,7 +5749,7 @@ type IamTenantServiceForgetDeviceResponse struct {
 
 func (x *IamTenantServiceForgetDeviceResponse) Reset() {
 	*x = IamTenantServiceForgetDeviceResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5145,7 +5761,7 @@ func (x *IamTenantServiceForgetDeviceResponse) String() string {
 func (*IamTenantServiceForgetDeviceResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceForgetDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5158,7 +5774,7 @@ func (x *IamTenantServiceForgetDeviceResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IamTenantServiceForgetDeviceResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceForgetDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *IamTenantServiceForgetDeviceResponse) GetTrusted() bool {
@@ -5180,7 +5796,7 @@ type IamTenantServiceBeginPasskeyLoginRequest struct {
 
 func (x *IamTenantServiceBeginPasskeyLoginRequest) Reset() {
 	*x = IamTenantServiceBeginPasskeyLoginRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5192,7 +5808,7 @@ func (x *IamTenantServiceBeginPasskeyLoginRequest) String() string {
 func (*IamTenantServiceBeginPasskeyLoginRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceBeginPasskeyLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5205,7 +5821,7 @@ func (x *IamTenantServiceBeginPasskeyLoginRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceBeginPasskeyLoginRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBeginPasskeyLoginRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *IamTenantServiceBeginPasskeyLoginRequest) GetName() string {
@@ -5247,7 +5863,7 @@ type IamTenantServiceBeginPasskeyLoginResponse struct {
 
 func (x *IamTenantServiceBeginPasskeyLoginResponse) Reset() {
 	*x = IamTenantServiceBeginPasskeyLoginResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5259,7 +5875,7 @@ func (x *IamTenantServiceBeginPasskeyLoginResponse) String() string {
 func (*IamTenantServiceBeginPasskeyLoginResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceBeginPasskeyLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5272,7 +5888,7 @@ func (x *IamTenantServiceBeginPasskeyLoginResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceBeginPasskeyLoginResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceBeginPasskeyLoginResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *IamTenantServiceBeginPasskeyLoginResponse) GetChallenge() string {
@@ -5308,7 +5924,7 @@ type IamTenantServiceLoginByPasskeyRequest struct {
 
 func (x *IamTenantServiceLoginByPasskeyRequest) Reset() {
 	*x = IamTenantServiceLoginByPasskeyRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5320,7 +5936,7 @@ func (x *IamTenantServiceLoginByPasskeyRequest) String() string {
 func (*IamTenantServiceLoginByPasskeyRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginByPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5333,7 +5949,7 @@ func (x *IamTenantServiceLoginByPasskeyRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceLoginByPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginByPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *IamTenantServiceLoginByPasskeyRequest) GetName() string {
@@ -5381,7 +5997,7 @@ type IamTenantServiceLoginByPasskeyResponse struct {
 
 func (x *IamTenantServiceLoginByPasskeyResponse) Reset() {
 	*x = IamTenantServiceLoginByPasskeyResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5393,7 +6009,7 @@ func (x *IamTenantServiceLoginByPasskeyResponse) String() string {
 func (*IamTenantServiceLoginByPasskeyResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginByPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5406,7 +6022,7 @@ func (x *IamTenantServiceLoginByPasskeyResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IamTenantServiceLoginByPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginByPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *IamTenantServiceLoginByPasskeyResponse) GetStaff() *StaffDetailReply {
@@ -5466,7 +6082,7 @@ type IamTenantServiceLogoutRequest struct {
 
 func (x *IamTenantServiceLogoutRequest) Reset() {
 	*x = IamTenantServiceLogoutRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5478,7 +6094,7 @@ func (x *IamTenantServiceLogoutRequest) String() string {
 func (*IamTenantServiceLogoutRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceLogoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5491,7 +6107,7 @@ func (x *IamTenantServiceLogoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceLogoutRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLogoutRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
 }
 
 type IamTenantServiceLogoutResponse struct {
@@ -5503,7 +6119,7 @@ type IamTenantServiceLogoutResponse struct {
 
 func (x *IamTenantServiceLogoutResponse) Reset() {
 	*x = IamTenantServiceLogoutResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5515,7 +6131,7 @@ func (x *IamTenantServiceLogoutResponse) String() string {
 func (*IamTenantServiceLogoutResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceLogoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5528,7 +6144,7 @@ func (x *IamTenantServiceLogoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceLogoutResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLogoutResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *IamTenantServiceLogoutResponse) GetValue() bool {
@@ -5550,7 +6166,7 @@ type IamTenantServiceChangeMyPasswordRequest struct {
 
 func (x *IamTenantServiceChangeMyPasswordRequest) Reset() {
 	*x = IamTenantServiceChangeMyPasswordRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5562,7 +6178,7 @@ func (x *IamTenantServiceChangeMyPasswordRequest) String() string {
 func (*IamTenantServiceChangeMyPasswordRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceChangeMyPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5575,7 +6191,7 @@ func (x *IamTenantServiceChangeMyPasswordRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceChangeMyPasswordRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceChangeMyPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *IamTenantServiceChangeMyPasswordRequest) GetOldPassword() string {
@@ -5608,7 +6224,7 @@ type IamTenantServiceChangeMyPasswordResponse struct {
 
 func (x *IamTenantServiceChangeMyPasswordResponse) Reset() {
 	*x = IamTenantServiceChangeMyPasswordResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5620,7 +6236,7 @@ func (x *IamTenantServiceChangeMyPasswordResponse) String() string {
 func (*IamTenantServiceChangeMyPasswordResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceChangeMyPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5633,7 +6249,7 @@ func (x *IamTenantServiceChangeMyPasswordResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceChangeMyPasswordResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceChangeMyPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *IamTenantServiceChangeMyPasswordResponse) GetValue() bool {
@@ -5655,7 +6271,7 @@ type IamTenantServiceResetStaffPasswordRequest struct {
 
 func (x *IamTenantServiceResetStaffPasswordRequest) Reset() {
 	*x = IamTenantServiceResetStaffPasswordRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5667,7 +6283,7 @@ func (x *IamTenantServiceResetStaffPasswordRequest) String() string {
 func (*IamTenantServiceResetStaffPasswordRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceResetStaffPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5680,7 +6296,7 @@ func (x *IamTenantServiceResetStaffPasswordRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceResetStaffPasswordRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResetStaffPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *IamTenantServiceResetStaffPasswordRequest) GetStaffId() string {
@@ -5713,7 +6329,7 @@ type IamTenantServiceResetStaffPasswordResponse struct {
 
 func (x *IamTenantServiceResetStaffPasswordResponse) Reset() {
 	*x = IamTenantServiceResetStaffPasswordResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5725,7 +6341,7 @@ func (x *IamTenantServiceResetStaffPasswordResponse) String() string {
 func (*IamTenantServiceResetStaffPasswordResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceResetStaffPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5738,7 +6354,7 @@ func (x *IamTenantServiceResetStaffPasswordResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceResetStaffPasswordResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceResetStaffPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *IamTenantServiceResetStaffPasswordResponse) GetValue() bool {
@@ -5760,7 +6376,7 @@ type IamTenantServiceGetMyStaffInfoRequest struct {
 
 func (x *IamTenantServiceGetMyStaffInfoRequest) Reset() {
 	*x = IamTenantServiceGetMyStaffInfoRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5772,7 +6388,7 @@ func (x *IamTenantServiceGetMyStaffInfoRequest) String() string {
 func (*IamTenantServiceGetMyStaffInfoRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetMyStaffInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5785,7 +6401,7 @@ func (x *IamTenantServiceGetMyStaffInfoRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceGetMyStaffInfoRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetMyStaffInfoRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *IamTenantServiceGetMyStaffInfoRequest) GetToken() string {
@@ -5819,7 +6435,7 @@ type IamTenantServiceGetMyStaffInfoResponse struct {
 
 func (x *IamTenantServiceGetMyStaffInfoResponse) Reset() {
 	*x = IamTenantServiceGetMyStaffInfoResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5831,7 +6447,7 @@ func (x *IamTenantServiceGetMyStaffInfoResponse) String() string {
 func (*IamTenantServiceGetMyStaffInfoResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetMyStaffInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5844,7 +6460,7 @@ func (x *IamTenantServiceGetMyStaffInfoResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IamTenantServiceGetMyStaffInfoResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetMyStaffInfoResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *IamTenantServiceGetMyStaffInfoResponse) GetStaff() *StaffDetailReply {
@@ -5904,7 +6520,7 @@ type IamTenantServiceGetTimestampRequest struct {
 
 func (x *IamTenantServiceGetTimestampRequest) Reset() {
 	*x = IamTenantServiceGetTimestampRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5916,7 +6532,7 @@ func (x *IamTenantServiceGetTimestampRequest) String() string {
 func (*IamTenantServiceGetTimestampRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetTimestampRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5929,7 +6545,7 @@ func (x *IamTenantServiceGetTimestampRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use IamTenantServiceGetTimestampRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetTimestampRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
 }
 
 type IamTenantServiceGetTimestampResponse struct {
@@ -5941,7 +6557,7 @@ type IamTenantServiceGetTimestampResponse struct {
 
 func (x *IamTenantServiceGetTimestampResponse) Reset() {
 	*x = IamTenantServiceGetTimestampResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5953,7 +6569,7 @@ func (x *IamTenantServiceGetTimestampResponse) String() string {
 func (*IamTenantServiceGetTimestampResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetTimestampResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5966,7 +6582,7 @@ func (x *IamTenantServiceGetTimestampResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IamTenantServiceGetTimestampResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetTimestampResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *IamTenantServiceGetTimestampResponse) GetValue() *timestamppb.Timestamp {
@@ -5984,7 +6600,7 @@ type IamTenantServiceCreateIDRequest struct {
 
 func (x *IamTenantServiceCreateIDRequest) Reset() {
 	*x = IamTenantServiceCreateIDRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[106]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5996,7 +6612,7 @@ func (x *IamTenantServiceCreateIDRequest) String() string {
 func (*IamTenantServiceCreateIDRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[106]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6009,7 +6625,7 @@ func (x *IamTenantServiceCreateIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceCreateIDRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
 }
 
 type IamTenantServiceCreateIDResponse struct {
@@ -6021,7 +6637,7 @@ type IamTenantServiceCreateIDResponse struct {
 
 func (x *IamTenantServiceCreateIDResponse) Reset() {
 	*x = IamTenantServiceCreateIDResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[107]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6033,7 +6649,7 @@ func (x *IamTenantServiceCreateIDResponse) String() string {
 func (*IamTenantServiceCreateIDResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[107]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6046,7 +6662,7 @@ func (x *IamTenantServiceCreateIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceCreateIDResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateIDResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *IamTenantServiceCreateIDResponse) GetValue() string {
@@ -6064,7 +6680,7 @@ type IamTenantServiceGetMyMenuRequest struct {
 
 func (x *IamTenantServiceGetMyMenuRequest) Reset() {
 	*x = IamTenantServiceGetMyMenuRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6076,7 +6692,7 @@ func (x *IamTenantServiceGetMyMenuRequest) String() string {
 func (*IamTenantServiceGetMyMenuRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetMyMenuRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6089,7 +6705,7 @@ func (x *IamTenantServiceGetMyMenuRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IamTenantServiceGetMyMenuRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetMyMenuRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
 }
 
 type IamTenantServiceGetMyMenuResponse struct {
@@ -6101,7 +6717,7 @@ type IamTenantServiceGetMyMenuResponse struct {
 
 func (x *IamTenantServiceGetMyMenuResponse) Reset() {
 	*x = IamTenantServiceGetMyMenuResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6113,7 +6729,7 @@ func (x *IamTenantServiceGetMyMenuResponse) String() string {
 func (*IamTenantServiceGetMyMenuResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetMyMenuResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6126,7 +6742,7 @@ func (x *IamTenantServiceGetMyMenuResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use IamTenantServiceGetMyMenuResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetMyMenuResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *IamTenantServiceGetMyMenuResponse) GetData() []*MenuItem {
@@ -6146,7 +6762,7 @@ type IamTenantServiceCheckStaffPermissionRequest struct {
 
 func (x *IamTenantServiceCheckStaffPermissionRequest) Reset() {
 	*x = IamTenantServiceCheckStaffPermissionRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6158,7 +6774,7 @@ func (x *IamTenantServiceCheckStaffPermissionRequest) String() string {
 func (*IamTenantServiceCheckStaffPermissionRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCheckStaffPermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6171,7 +6787,7 @@ func (x *IamTenantServiceCheckStaffPermissionRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use IamTenantServiceCheckStaffPermissionRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCheckStaffPermissionRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *IamTenantServiceCheckStaffPermissionRequest) GetStaffId() string {
@@ -6197,7 +6813,7 @@ type IamTenantServiceCheckStaffPermissionResponse struct {
 
 func (x *IamTenantServiceCheckStaffPermissionResponse) Reset() {
 	*x = IamTenantServiceCheckStaffPermissionResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6209,7 +6825,7 @@ func (x *IamTenantServiceCheckStaffPermissionResponse) String() string {
 func (*IamTenantServiceCheckStaffPermissionResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCheckStaffPermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6222,7 +6838,7 @@ func (x *IamTenantServiceCheckStaffPermissionResponse) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceCheckStaffPermissionResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCheckStaffPermissionResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *IamTenantServiceCheckStaffPermissionResponse) GetValue() bool {
@@ -6243,7 +6859,7 @@ type IamTenantServiceGetStaffRolesRequest struct {
 
 func (x *IamTenantServiceGetStaffRolesRequest) Reset() {
 	*x = IamTenantServiceGetStaffRolesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6255,7 +6871,7 @@ func (x *IamTenantServiceGetStaffRolesRequest) String() string {
 func (*IamTenantServiceGetStaffRolesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetStaffRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6268,7 +6884,7 @@ func (x *IamTenantServiceGetStaffRolesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IamTenantServiceGetStaffRolesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetStaffRolesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *IamTenantServiceGetStaffRolesRequest) GetStaffId() string {
@@ -6294,7 +6910,7 @@ type IamTenantServiceGetStaffRolesResponse struct {
 
 func (x *IamTenantServiceGetStaffRolesResponse) Reset() {
 	*x = IamTenantServiceGetStaffRolesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6306,7 +6922,7 @@ func (x *IamTenantServiceGetStaffRolesResponse) String() string {
 func (*IamTenantServiceGetStaffRolesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetStaffRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6319,7 +6935,7 @@ func (x *IamTenantServiceGetStaffRolesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceGetStaffRolesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetStaffRolesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *IamTenantServiceGetStaffRolesResponse) GetRoles() []string {
@@ -6340,7 +6956,7 @@ type IamTenantServiceGetStaffPoliciesRequest struct {
 
 func (x *IamTenantServiceGetStaffPoliciesRequest) Reset() {
 	*x = IamTenantServiceGetStaffPoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6352,7 +6968,7 @@ func (x *IamTenantServiceGetStaffPoliciesRequest) String() string {
 func (*IamTenantServiceGetStaffPoliciesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetStaffPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6365,7 +6981,7 @@ func (x *IamTenantServiceGetStaffPoliciesRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceGetStaffPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetStaffPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *IamTenantServiceGetStaffPoliciesRequest) GetValue() string {
@@ -6391,7 +7007,7 @@ type IamTenantServiceGetStaffPoliciesResponse struct {
 
 func (x *IamTenantServiceGetStaffPoliciesResponse) Reset() {
 	*x = IamTenantServiceGetStaffPoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6403,7 +7019,7 @@ func (x *IamTenantServiceGetStaffPoliciesResponse) String() string {
 func (*IamTenantServiceGetStaffPoliciesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetStaffPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6416,7 +7032,7 @@ func (x *IamTenantServiceGetStaffPoliciesResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceGetStaffPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetStaffPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *IamTenantServiceGetStaffPoliciesResponse) GetValue() []string {
@@ -6435,7 +7051,7 @@ type IamTenantServiceGetStaffOperationsRequest struct {
 
 func (x *IamTenantServiceGetStaffOperationsRequest) Reset() {
 	*x = IamTenantServiceGetStaffOperationsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6447,7 +7063,7 @@ func (x *IamTenantServiceGetStaffOperationsRequest) String() string {
 func (*IamTenantServiceGetStaffOperationsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetStaffOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6460,7 +7076,7 @@ func (x *IamTenantServiceGetStaffOperationsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceGetStaffOperationsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetStaffOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *IamTenantServiceGetStaffOperationsRequest) GetValue() string {
@@ -6479,7 +7095,7 @@ type IamTenantServiceGetStaffOperationsResponse struct {
 
 func (x *IamTenantServiceGetStaffOperationsResponse) Reset() {
 	*x = IamTenantServiceGetStaffOperationsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6491,7 +7107,7 @@ func (x *IamTenantServiceGetStaffOperationsResponse) String() string {
 func (*IamTenantServiceGetStaffOperationsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetStaffOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6504,7 +7120,7 @@ func (x *IamTenantServiceGetStaffOperationsResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceGetStaffOperationsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetStaffOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *IamTenantServiceGetStaffOperationsResponse) GetValue() []string {
@@ -6522,7 +7138,7 @@ type IamTenantServiceGetTenantPoliciesRequest struct {
 
 func (x *IamTenantServiceGetTenantPoliciesRequest) Reset() {
 	*x = IamTenantServiceGetTenantPoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6534,7 +7150,7 @@ func (x *IamTenantServiceGetTenantPoliciesRequest) String() string {
 func (*IamTenantServiceGetTenantPoliciesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetTenantPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6547,7 +7163,7 @@ func (x *IamTenantServiceGetTenantPoliciesRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceGetTenantPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetTenantPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
 }
 
 type IamTenantServiceGetTenantPoliciesResponse struct {
@@ -6559,7 +7175,7 @@ type IamTenantServiceGetTenantPoliciesResponse struct {
 
 func (x *IamTenantServiceGetTenantPoliciesResponse) Reset() {
 	*x = IamTenantServiceGetTenantPoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6571,7 +7187,7 @@ func (x *IamTenantServiceGetTenantPoliciesResponse) String() string {
 func (*IamTenantServiceGetTenantPoliciesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetTenantPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6584,7 +7200,7 @@ func (x *IamTenantServiceGetTenantPoliciesResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceGetTenantPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetTenantPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *IamTenantServiceGetTenantPoliciesResponse) GetData() []*PoliciesDetailReply {
@@ -6603,7 +7219,7 @@ type IamTenantServiceGetTenantPolicyTreeRequest struct {
 
 func (x *IamTenantServiceGetTenantPolicyTreeRequest) Reset() {
 	*x = IamTenantServiceGetTenantPolicyTreeRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6615,7 +7231,7 @@ func (x *IamTenantServiceGetTenantPolicyTreeRequest) String() string {
 func (*IamTenantServiceGetTenantPolicyTreeRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetTenantPolicyTreeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6628,7 +7244,7 @@ func (x *IamTenantServiceGetTenantPolicyTreeRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceGetTenantPolicyTreeRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetTenantPolicyTreeRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *IamTenantServiceGetTenantPolicyTreeRequest) GetChildTenantId() string {
@@ -6648,7 +7264,7 @@ type IamTenantServiceGetTenantPolicyTreeResponse struct {
 
 func (x *IamTenantServiceGetTenantPolicyTreeResponse) Reset() {
 	*x = IamTenantServiceGetTenantPolicyTreeResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6660,7 +7276,7 @@ func (x *IamTenantServiceGetTenantPolicyTreeResponse) String() string {
 func (*IamTenantServiceGetTenantPolicyTreeResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetTenantPolicyTreeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6673,7 +7289,7 @@ func (x *IamTenantServiceGetTenantPolicyTreeResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use IamTenantServiceGetTenantPolicyTreeResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetTenantPolicyTreeResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *IamTenantServiceGetTenantPolicyTreeResponse) GetData() []*PoliciesTreeItem {
@@ -6692,7 +7308,7 @@ type IamTenantServiceGetMergedRoleTreeRequest struct {
 
 func (x *IamTenantServiceGetMergedRoleTreeRequest) Reset() {
 	*x = IamTenantServiceGetMergedRoleTreeRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6704,7 +7320,7 @@ func (x *IamTenantServiceGetMergedRoleTreeRequest) String() string {
 func (*IamTenantServiceGetMergedRoleTreeRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetMergedRoleTreeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6717,7 +7333,7 @@ func (x *IamTenantServiceGetMergedRoleTreeRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceGetMergedRoleTreeRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetMergedRoleTreeRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *IamTenantServiceGetMergedRoleTreeRequest) GetChildTenantId() string {
@@ -6737,7 +7353,7 @@ type IamTenantServiceGetMergedRoleTreeResponse struct {
 
 func (x *IamTenantServiceGetMergedRoleTreeResponse) Reset() {
 	*x = IamTenantServiceGetMergedRoleTreeResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6749,7 +7365,7 @@ func (x *IamTenantServiceGetMergedRoleTreeResponse) String() string {
 func (*IamTenantServiceGetMergedRoleTreeResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetMergedRoleTreeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6762,7 +7378,7 @@ func (x *IamTenantServiceGetMergedRoleTreeResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceGetMergedRoleTreeResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetMergedRoleTreeResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *IamTenantServiceGetMergedRoleTreeResponse) GetData() []*RolePortalTreeItem {
@@ -6781,7 +7397,7 @@ type IamTenantServiceGetRolePoliciesRequest struct {
 
 func (x *IamTenantServiceGetRolePoliciesRequest) Reset() {
 	*x = IamTenantServiceGetRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6793,7 +7409,7 @@ func (x *IamTenantServiceGetRolePoliciesRequest) String() string {
 func (*IamTenantServiceGetRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6806,7 +7422,7 @@ func (x *IamTenantServiceGetRolePoliciesRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IamTenantServiceGetRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *IamTenantServiceGetRolePoliciesRequest) GetValue() string {
@@ -6825,7 +7441,7 @@ type IamTenantServiceGetRolePoliciesResponse struct {
 
 func (x *IamTenantServiceGetRolePoliciesResponse) Reset() {
 	*x = IamTenantServiceGetRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6837,7 +7453,7 @@ func (x *IamTenantServiceGetRolePoliciesResponse) String() string {
 func (*IamTenantServiceGetRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6850,7 +7466,7 @@ func (x *IamTenantServiceGetRolePoliciesResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceGetRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *IamTenantServiceGetRolePoliciesResponse) GetValue() []string {
@@ -6869,7 +7485,7 @@ type IamTenantServiceGetPrivateRolePoliciesRequest struct {
 
 func (x *IamTenantServiceGetPrivateRolePoliciesRequest) Reset() {
 	*x = IamTenantServiceGetPrivateRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6881,7 +7497,7 @@ func (x *IamTenantServiceGetPrivateRolePoliciesRequest) String() string {
 func (*IamTenantServiceGetPrivateRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetPrivateRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6894,7 +7510,7 @@ func (x *IamTenantServiceGetPrivateRolePoliciesRequest) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceGetPrivateRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetPrivateRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *IamTenantServiceGetPrivateRolePoliciesRequest) GetValue() string {
@@ -6913,7 +7529,7 @@ type IamTenantServiceGetPrivateRolePoliciesResponse struct {
 
 func (x *IamTenantServiceGetPrivateRolePoliciesResponse) Reset() {
 	*x = IamTenantServiceGetPrivateRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6925,7 +7541,7 @@ func (x *IamTenantServiceGetPrivateRolePoliciesResponse) String() string {
 func (*IamTenantServiceGetPrivateRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetPrivateRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6938,7 +7554,7 @@ func (x *IamTenantServiceGetPrivateRolePoliciesResponse) ProtoReflect() protoref
 
 // Deprecated: Use IamTenantServiceGetPrivateRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetPrivateRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *IamTenantServiceGetPrivateRolePoliciesResponse) GetValue() []string {
@@ -6958,7 +7574,7 @@ type IamTenantServiceGrantPrivateRolePoliciesRequest struct {
 
 func (x *IamTenantServiceGrantPrivateRolePoliciesRequest) Reset() {
 	*x = IamTenantServiceGrantPrivateRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[128]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6970,7 +7586,7 @@ func (x *IamTenantServiceGrantPrivateRolePoliciesRequest) String() string {
 func (*IamTenantServiceGrantPrivateRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGrantPrivateRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[128]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6983,7 +7599,7 @@ func (x *IamTenantServiceGrantPrivateRolePoliciesRequest) ProtoReflect() protore
 
 // Deprecated: Use IamTenantServiceGrantPrivateRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGrantPrivateRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *IamTenantServiceGrantPrivateRolePoliciesRequest) GetName() string {
@@ -7009,7 +7625,7 @@ type IamTenantServiceGrantPrivateRolePoliciesResponse struct {
 
 func (x *IamTenantServiceGrantPrivateRolePoliciesResponse) Reset() {
 	*x = IamTenantServiceGrantPrivateRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[129]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7021,7 +7637,7 @@ func (x *IamTenantServiceGrantPrivateRolePoliciesResponse) String() string {
 func (*IamTenantServiceGrantPrivateRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGrantPrivateRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[129]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7034,7 +7650,7 @@ func (x *IamTenantServiceGrantPrivateRolePoliciesResponse) ProtoReflect() protor
 
 // Deprecated: Use IamTenantServiceGrantPrivateRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGrantPrivateRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *IamTenantServiceGrantPrivateRolePoliciesResponse) GetValue() bool {
@@ -7054,7 +7670,7 @@ type IamTenantServiceRevokePrivateRolePoliciesRequest struct {
 
 func (x *IamTenantServiceRevokePrivateRolePoliciesRequest) Reset() {
 	*x = IamTenantServiceRevokePrivateRolePoliciesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[130]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7066,7 +7682,7 @@ func (x *IamTenantServiceRevokePrivateRolePoliciesRequest) String() string {
 func (*IamTenantServiceRevokePrivateRolePoliciesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceRevokePrivateRolePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[130]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7079,7 +7695,7 @@ func (x *IamTenantServiceRevokePrivateRolePoliciesRequest) ProtoReflect() protor
 
 // Deprecated: Use IamTenantServiceRevokePrivateRolePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRevokePrivateRolePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *IamTenantServiceRevokePrivateRolePoliciesRequest) GetName() string {
@@ -7105,7 +7721,7 @@ type IamTenantServiceRevokePrivateRolePoliciesResponse struct {
 
 func (x *IamTenantServiceRevokePrivateRolePoliciesResponse) Reset() {
 	*x = IamTenantServiceRevokePrivateRolePoliciesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[131]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7117,7 +7733,7 @@ func (x *IamTenantServiceRevokePrivateRolePoliciesResponse) String() string {
 func (*IamTenantServiceRevokePrivateRolePoliciesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceRevokePrivateRolePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[131]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7130,7 +7746,7 @@ func (x *IamTenantServiceRevokePrivateRolePoliciesResponse) ProtoReflect() proto
 
 // Deprecated: Use IamTenantServiceRevokePrivateRolePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRevokePrivateRolePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *IamTenantServiceRevokePrivateRolePoliciesResponse) GetValue() bool {
@@ -7149,7 +7765,7 @@ type IamTenantServiceGetPrivateRoleOperationsRequest struct {
 
 func (x *IamTenantServiceGetPrivateRoleOperationsRequest) Reset() {
 	*x = IamTenantServiceGetPrivateRoleOperationsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[132]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7161,7 +7777,7 @@ func (x *IamTenantServiceGetPrivateRoleOperationsRequest) String() string {
 func (*IamTenantServiceGetPrivateRoleOperationsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetPrivateRoleOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[132]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7174,7 +7790,7 @@ func (x *IamTenantServiceGetPrivateRoleOperationsRequest) ProtoReflect() protore
 
 // Deprecated: Use IamTenantServiceGetPrivateRoleOperationsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetPrivateRoleOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{132}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *IamTenantServiceGetPrivateRoleOperationsRequest) GetValue() string {
@@ -7193,7 +7809,7 @@ type IamTenantServiceGetPrivateRoleOperationsResponse struct {
 
 func (x *IamTenantServiceGetPrivateRoleOperationsResponse) Reset() {
 	*x = IamTenantServiceGetPrivateRoleOperationsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[133]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7205,7 +7821,7 @@ func (x *IamTenantServiceGetPrivateRoleOperationsResponse) String() string {
 func (*IamTenantServiceGetPrivateRoleOperationsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetPrivateRoleOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[133]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7218,7 +7834,7 @@ func (x *IamTenantServiceGetPrivateRoleOperationsResponse) ProtoReflect() protor
 
 // Deprecated: Use IamTenantServiceGetPrivateRoleOperationsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetPrivateRoleOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{133}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *IamTenantServiceGetPrivateRoleOperationsResponse) GetValue() []string {
@@ -7239,7 +7855,7 @@ type IamTenantServiceReplaceStaffRolesRequest struct {
 
 func (x *IamTenantServiceReplaceStaffRolesRequest) Reset() {
 	*x = IamTenantServiceReplaceStaffRolesRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[134]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7251,7 +7867,7 @@ func (x *IamTenantServiceReplaceStaffRolesRequest) String() string {
 func (*IamTenantServiceReplaceStaffRolesRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceReplaceStaffRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[134]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7264,7 +7880,7 @@ func (x *IamTenantServiceReplaceStaffRolesRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceReplaceStaffRolesRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceReplaceStaffRolesRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{134}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *IamTenantServiceReplaceStaffRolesRequest) GetStaffId() string {
@@ -7297,7 +7913,7 @@ type IamTenantServiceReplaceStaffRolesResponse struct {
 
 func (x *IamTenantServiceReplaceStaffRolesResponse) Reset() {
 	*x = IamTenantServiceReplaceStaffRolesResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[135]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7309,7 +7925,7 @@ func (x *IamTenantServiceReplaceStaffRolesResponse) String() string {
 func (*IamTenantServiceReplaceStaffRolesResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceReplaceStaffRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[135]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7322,7 +7938,7 @@ func (x *IamTenantServiceReplaceStaffRolesResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceReplaceStaffRolesResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceReplaceStaffRolesResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{135}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *IamTenantServiceReplaceStaffRolesResponse) GetValue() bool {
@@ -7341,7 +7957,7 @@ type IamTenantServiceGetRoleMembersRequest struct {
 
 func (x *IamTenantServiceGetRoleMembersRequest) Reset() {
 	*x = IamTenantServiceGetRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[136]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7353,7 +7969,7 @@ func (x *IamTenantServiceGetRoleMembersRequest) String() string {
 func (*IamTenantServiceGetRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[136]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7366,7 +7982,7 @@ func (x *IamTenantServiceGetRoleMembersRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IamTenantServiceGetRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{136}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *IamTenantServiceGetRoleMembersRequest) GetRole() string {
@@ -7385,7 +8001,7 @@ type IamTenantServiceGetRoleMembersResponse struct {
 
 func (x *IamTenantServiceGetRoleMembersResponse) Reset() {
 	*x = IamTenantServiceGetRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[137]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7397,7 +8013,7 @@ func (x *IamTenantServiceGetRoleMembersResponse) String() string {
 func (*IamTenantServiceGetRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[137]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7410,7 +8026,7 @@ func (x *IamTenantServiceGetRoleMembersResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IamTenantServiceGetRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{137}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *IamTenantServiceGetRoleMembersResponse) GetData() []*StaffPortalDetailReply {
@@ -7430,7 +8046,7 @@ type IamTenantServiceReplaceRoleMembersRequest struct {
 
 func (x *IamTenantServiceReplaceRoleMembersRequest) Reset() {
 	*x = IamTenantServiceReplaceRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[138]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7442,7 +8058,7 @@ func (x *IamTenantServiceReplaceRoleMembersRequest) String() string {
 func (*IamTenantServiceReplaceRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceReplaceRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[138]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7455,7 +8071,7 @@ func (x *IamTenantServiceReplaceRoleMembersRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceReplaceRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceReplaceRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{138}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *IamTenantServiceReplaceRoleMembersRequest) GetRole() string {
@@ -7481,7 +8097,7 @@ type IamTenantServiceReplaceRoleMembersResponse struct {
 
 func (x *IamTenantServiceReplaceRoleMembersResponse) Reset() {
 	*x = IamTenantServiceReplaceRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[139]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7493,7 +8109,7 @@ func (x *IamTenantServiceReplaceRoleMembersResponse) String() string {
 func (*IamTenantServiceReplaceRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceReplaceRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[139]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7506,7 +8122,7 @@ func (x *IamTenantServiceReplaceRoleMembersResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceReplaceRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceReplaceRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{139}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *IamTenantServiceReplaceRoleMembersResponse) GetValue() bool {
@@ -7526,7 +8142,7 @@ type IamTenantServiceRemoveRoleMembersRequest struct {
 
 func (x *IamTenantServiceRemoveRoleMembersRequest) Reset() {
 	*x = IamTenantServiceRemoveRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[140]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7538,7 +8154,7 @@ func (x *IamTenantServiceRemoveRoleMembersRequest) String() string {
 func (*IamTenantServiceRemoveRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceRemoveRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[140]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7551,7 +8167,7 @@ func (x *IamTenantServiceRemoveRoleMembersRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceRemoveRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRemoveRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{140}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *IamTenantServiceRemoveRoleMembersRequest) GetRole() string {
@@ -7577,7 +8193,7 @@ type IamTenantServiceRemoveRoleMembersResponse struct {
 
 func (x *IamTenantServiceRemoveRoleMembersResponse) Reset() {
 	*x = IamTenantServiceRemoveRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[141]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7589,7 +8205,7 @@ func (x *IamTenantServiceRemoveRoleMembersResponse) String() string {
 func (*IamTenantServiceRemoveRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceRemoveRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[141]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7602,7 +8218,7 @@ func (x *IamTenantServiceRemoveRoleMembersResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceRemoveRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRemoveRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{141}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *IamTenantServiceRemoveRoleMembersResponse) GetValue() bool {
@@ -7622,7 +8238,7 @@ type IamTenantServiceAssignRoleMembersRequest struct {
 
 func (x *IamTenantServiceAssignRoleMembersRequest) Reset() {
 	*x = IamTenantServiceAssignRoleMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[142]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7634,7 +8250,7 @@ func (x *IamTenantServiceAssignRoleMembersRequest) String() string {
 func (*IamTenantServiceAssignRoleMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceAssignRoleMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[142]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7647,7 +8263,7 @@ func (x *IamTenantServiceAssignRoleMembersRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceAssignRoleMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceAssignRoleMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{142}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *IamTenantServiceAssignRoleMembersRequest) GetRole() string {
@@ -7673,7 +8289,7 @@ type IamTenantServiceAssignRoleMembersResponse struct {
 
 func (x *IamTenantServiceAssignRoleMembersResponse) Reset() {
 	*x = IamTenantServiceAssignRoleMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[143]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7685,7 +8301,7 @@ func (x *IamTenantServiceAssignRoleMembersResponse) String() string {
 func (*IamTenantServiceAssignRoleMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceAssignRoleMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[143]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7698,7 +8314,7 @@ func (x *IamTenantServiceAssignRoleMembersResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceAssignRoleMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceAssignRoleMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{143}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *IamTenantServiceAssignRoleMembersResponse) GetValue() bool {
@@ -7720,7 +8336,7 @@ type IamTenantServiceCreateMyUploadCredentialRequest struct {
 
 func (x *IamTenantServiceCreateMyUploadCredentialRequest) Reset() {
 	*x = IamTenantServiceCreateMyUploadCredentialRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[144]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7732,7 +8348,7 @@ func (x *IamTenantServiceCreateMyUploadCredentialRequest) String() string {
 func (*IamTenantServiceCreateMyUploadCredentialRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateMyUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[144]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7745,7 +8361,7 @@ func (x *IamTenantServiceCreateMyUploadCredentialRequest) ProtoReflect() protore
 
 // Deprecated: Use IamTenantServiceCreateMyUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateMyUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{144}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *IamTenantServiceCreateMyUploadCredentialRequest) GetType() string {
@@ -7787,7 +8403,7 @@ type IamTenantServiceCreateMyUploadCredentialResponse struct {
 
 func (x *IamTenantServiceCreateMyUploadCredentialResponse) Reset() {
 	*x = IamTenantServiceCreateMyUploadCredentialResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[145]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7799,7 +8415,7 @@ func (x *IamTenantServiceCreateMyUploadCredentialResponse) String() string {
 func (*IamTenantServiceCreateMyUploadCredentialResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateMyUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[145]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7812,7 +8428,7 @@ func (x *IamTenantServiceCreateMyUploadCredentialResponse) ProtoReflect() protor
 
 // Deprecated: Use IamTenantServiceCreateMyUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateMyUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{145}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *IamTenantServiceCreateMyUploadCredentialResponse) GetUploadUrl() string {
@@ -7839,7 +8455,7 @@ type IamTenantServiceGetDepartmentMembersRequest struct {
 
 func (x *IamTenantServiceGetDepartmentMembersRequest) Reset() {
 	*x = IamTenantServiceGetDepartmentMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[146]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7851,7 +8467,7 @@ func (x *IamTenantServiceGetDepartmentMembersRequest) String() string {
 func (*IamTenantServiceGetDepartmentMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetDepartmentMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[146]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7864,7 +8480,7 @@ func (x *IamTenantServiceGetDepartmentMembersRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use IamTenantServiceGetDepartmentMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetDepartmentMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{146}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *IamTenantServiceGetDepartmentMembersRequest) GetDepartmentId() string {
@@ -7890,7 +8506,7 @@ type IamTenantServiceGetDepartmentMembersResponse struct {
 
 func (x *IamTenantServiceGetDepartmentMembersResponse) Reset() {
 	*x = IamTenantServiceGetDepartmentMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[147]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7902,7 +8518,7 @@ func (x *IamTenantServiceGetDepartmentMembersResponse) String() string {
 func (*IamTenantServiceGetDepartmentMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetDepartmentMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[147]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7915,7 +8531,7 @@ func (x *IamTenantServiceGetDepartmentMembersResponse) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceGetDepartmentMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetDepartmentMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{147}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *IamTenantServiceGetDepartmentMembersResponse) GetData() []*StaffPortalRowsItem {
@@ -7936,7 +8552,7 @@ type IamTenantServiceCreateInviteLinkRequest struct {
 
 func (x *IamTenantServiceCreateInviteLinkRequest) Reset() {
 	*x = IamTenantServiceCreateInviteLinkRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[148]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7948,7 +8564,7 @@ func (x *IamTenantServiceCreateInviteLinkRequest) String() string {
 func (*IamTenantServiceCreateInviteLinkRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateInviteLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[148]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7961,7 +8577,7 @@ func (x *IamTenantServiceCreateInviteLinkRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceCreateInviteLinkRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateInviteLinkRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{148}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *IamTenantServiceCreateInviteLinkRequest) GetStaffId() string {
@@ -7987,7 +8603,7 @@ type IamTenantServiceCreateInviteLinkResponse struct {
 
 func (x *IamTenantServiceCreateInviteLinkResponse) Reset() {
 	*x = IamTenantServiceCreateInviteLinkResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[149]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7999,7 +8615,7 @@ func (x *IamTenantServiceCreateInviteLinkResponse) String() string {
 func (*IamTenantServiceCreateInviteLinkResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceCreateInviteLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[149]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8012,7 +8628,7 @@ func (x *IamTenantServiceCreateInviteLinkResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceCreateInviteLinkResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceCreateInviteLinkResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{149}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *IamTenantServiceCreateInviteLinkResponse) GetValue() string {
@@ -8034,7 +8650,7 @@ type IamTenantServiceVerifyInviteLinkRequest struct {
 
 func (x *IamTenantServiceVerifyInviteLinkRequest) Reset() {
 	*x = IamTenantServiceVerifyInviteLinkRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[150]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8046,7 +8662,7 @@ func (x *IamTenantServiceVerifyInviteLinkRequest) String() string {
 func (*IamTenantServiceVerifyInviteLinkRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceVerifyInviteLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[150]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8059,7 +8675,7 @@ func (x *IamTenantServiceVerifyInviteLinkRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceVerifyInviteLinkRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceVerifyInviteLinkRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{150}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *IamTenantServiceVerifyInviteLinkRequest) GetToken() string {
@@ -8099,7 +8715,7 @@ type IamTenantServiceVerifyInviteLinkResponse struct {
 
 func (x *IamTenantServiceVerifyInviteLinkResponse) Reset() {
 	*x = IamTenantServiceVerifyInviteLinkResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[151]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8111,7 +8727,7 @@ func (x *IamTenantServiceVerifyInviteLinkResponse) String() string {
 func (*IamTenantServiceVerifyInviteLinkResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceVerifyInviteLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[151]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8124,7 +8740,7 @@ func (x *IamTenantServiceVerifyInviteLinkResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceVerifyInviteLinkResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceVerifyInviteLinkResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{151}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *IamTenantServiceVerifyInviteLinkResponse) GetValue() bool {
@@ -8144,7 +8760,7 @@ type IamTenantServiceListGroupStaffMembersRequest struct {
 
 func (x *IamTenantServiceListGroupStaffMembersRequest) Reset() {
 	*x = IamTenantServiceListGroupStaffMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[152]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8156,7 +8772,7 @@ func (x *IamTenantServiceListGroupStaffMembersRequest) String() string {
 func (*IamTenantServiceListGroupStaffMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceListGroupStaffMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[152]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8169,7 +8785,7 @@ func (x *IamTenantServiceListGroupStaffMembersRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceListGroupStaffMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListGroupStaffMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{152}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *IamTenantServiceListGroupStaffMembersRequest) GetGroupId() string {
@@ -8199,7 +8815,7 @@ type IamTenantServiceListGroupStaffMembersResponse struct {
 
 func (x *IamTenantServiceListGroupStaffMembersResponse) Reset() {
 	*x = IamTenantServiceListGroupStaffMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[153]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8211,7 +8827,7 @@ func (x *IamTenantServiceListGroupStaffMembersResponse) String() string {
 func (*IamTenantServiceListGroupStaffMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceListGroupStaffMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[153]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8224,7 +8840,7 @@ func (x *IamTenantServiceListGroupStaffMembersResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceListGroupStaffMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListGroupStaffMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{153}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *IamTenantServiceListGroupStaffMembersResponse) GetData() []*StaffPortalRowsItem {
@@ -8272,7 +8888,7 @@ type IamTenantServiceRemoveGroupStaffMembersRequest struct {
 
 func (x *IamTenantServiceRemoveGroupStaffMembersRequest) Reset() {
 	*x = IamTenantServiceRemoveGroupStaffMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[154]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8284,7 +8900,7 @@ func (x *IamTenantServiceRemoveGroupStaffMembersRequest) String() string {
 func (*IamTenantServiceRemoveGroupStaffMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceRemoveGroupStaffMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[154]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8297,7 +8913,7 @@ func (x *IamTenantServiceRemoveGroupStaffMembersRequest) ProtoReflect() protoref
 
 // Deprecated: Use IamTenantServiceRemoveGroupStaffMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRemoveGroupStaffMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{154}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *IamTenantServiceRemoveGroupStaffMembersRequest) GetGroupId() string {
@@ -8323,7 +8939,7 @@ type IamTenantServiceRemoveGroupStaffMembersResponse struct {
 
 func (x *IamTenantServiceRemoveGroupStaffMembersResponse) Reset() {
 	*x = IamTenantServiceRemoveGroupStaffMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[155]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8335,7 +8951,7 @@ func (x *IamTenantServiceRemoveGroupStaffMembersResponse) String() string {
 func (*IamTenantServiceRemoveGroupStaffMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceRemoveGroupStaffMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[155]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8348,7 +8964,7 @@ func (x *IamTenantServiceRemoveGroupStaffMembersResponse) ProtoReflect() protore
 
 // Deprecated: Use IamTenantServiceRemoveGroupStaffMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceRemoveGroupStaffMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{155}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *IamTenantServiceRemoveGroupStaffMembersResponse) GetValue() bool {
@@ -8415,7 +9031,7 @@ type IamTenantServiceQueryAccessibleDepartmentsRequest struct {
 
 func (x *IamTenantServiceQueryAccessibleDepartmentsRequest) Reset() {
 	*x = IamTenantServiceQueryAccessibleDepartmentsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[156]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8427,7 +9043,7 @@ func (x *IamTenantServiceQueryAccessibleDepartmentsRequest) String() string {
 func (*IamTenantServiceQueryAccessibleDepartmentsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceQueryAccessibleDepartmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[156]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8440,7 +9056,7 @@ func (x *IamTenantServiceQueryAccessibleDepartmentsRequest) ProtoReflect() proto
 
 // Deprecated: Use IamTenantServiceQueryAccessibleDepartmentsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceQueryAccessibleDepartmentsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{156}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *IamTenantServiceQueryAccessibleDepartmentsRequest) GetTenantIds() []string {
@@ -8627,7 +9243,7 @@ type IamTenantServiceQueryAccessibleDepartmentsResponse struct {
 
 func (x *IamTenantServiceQueryAccessibleDepartmentsResponse) Reset() {
 	*x = IamTenantServiceQueryAccessibleDepartmentsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[157]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8639,7 +9255,7 @@ func (x *IamTenantServiceQueryAccessibleDepartmentsResponse) String() string {
 func (*IamTenantServiceQueryAccessibleDepartmentsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceQueryAccessibleDepartmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[157]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8652,7 +9268,7 @@ func (x *IamTenantServiceQueryAccessibleDepartmentsResponse) ProtoReflect() prot
 
 // Deprecated: Use IamTenantServiceQueryAccessibleDepartmentsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceQueryAccessibleDepartmentsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{157}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *IamTenantServiceQueryAccessibleDepartmentsResponse) GetData() []*DepartmentPublicDetailReply {
@@ -8765,7 +9381,7 @@ type IamTenantServiceQueryAccessibleStaffMembersRequest struct {
 
 func (x *IamTenantServiceQueryAccessibleStaffMembersRequest) Reset() {
 	*x = IamTenantServiceQueryAccessibleStaffMembersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[158]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8777,7 +9393,7 @@ func (x *IamTenantServiceQueryAccessibleStaffMembersRequest) String() string {
 func (*IamTenantServiceQueryAccessibleStaffMembersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceQueryAccessibleStaffMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[158]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8790,7 +9406,7 @@ func (x *IamTenantServiceQueryAccessibleStaffMembersRequest) ProtoReflect() prot
 
 // Deprecated: Use IamTenantServiceQueryAccessibleStaffMembersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceQueryAccessibleStaffMembersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{158}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *IamTenantServiceQueryAccessibleStaffMembersRequest) GetTenantIds() []string {
@@ -9138,7 +9754,7 @@ type IamTenantServiceQueryAccessibleStaffMembersResponse struct {
 
 func (x *IamTenantServiceQueryAccessibleStaffMembersResponse) Reset() {
 	*x = IamTenantServiceQueryAccessibleStaffMembersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[159]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9150,7 +9766,7 @@ func (x *IamTenantServiceQueryAccessibleStaffMembersResponse) String() string {
 func (*IamTenantServiceQueryAccessibleStaffMembersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceQueryAccessibleStaffMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[159]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9163,7 +9779,7 @@ func (x *IamTenantServiceQueryAccessibleStaffMembersResponse) ProtoReflect() pro
 
 // Deprecated: Use IamTenantServiceQueryAccessibleStaffMembersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceQueryAccessibleStaffMembersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{159}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *IamTenantServiceQueryAccessibleStaffMembersResponse) GetData() []*StaffPublicDetailReply {
@@ -9278,7 +9894,7 @@ type IamTenantServiceListStaffRecordsRequest struct {
 
 func (x *IamTenantServiceListStaffRecordsRequest) Reset() {
 	*x = IamTenantServiceListStaffRecordsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[160]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9290,7 +9906,7 @@ func (x *IamTenantServiceListStaffRecordsRequest) String() string {
 func (*IamTenantServiceListStaffRecordsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceListStaffRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[160]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9303,7 +9919,7 @@ func (x *IamTenantServiceListStaffRecordsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use IamTenantServiceListStaffRecordsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListStaffRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{160}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *IamTenantServiceListStaffRecordsRequest) GetTenantIds() []string {
@@ -9662,7 +10278,7 @@ type IamTenantServiceListStaffRecordsResponse struct {
 
 func (x *IamTenantServiceListStaffRecordsResponse) Reset() {
 	*x = IamTenantServiceListStaffRecordsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[161]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9674,7 +10290,7 @@ func (x *IamTenantServiceListStaffRecordsResponse) String() string {
 func (*IamTenantServiceListStaffRecordsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceListStaffRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[161]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9687,7 +10303,7 @@ func (x *IamTenantServiceListStaffRecordsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use IamTenantServiceListStaffRecordsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListStaffRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{161}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *IamTenantServiceListStaffRecordsResponse) GetData() []*ListStaffRecordsItem {
@@ -9739,7 +10355,7 @@ type IamTenantServiceListMyOAuthTenantsRequest struct {
 
 func (x *IamTenantServiceListMyOAuthTenantsRequest) Reset() {
 	*x = IamTenantServiceListMyOAuthTenantsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[162]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9751,7 +10367,7 @@ func (x *IamTenantServiceListMyOAuthTenantsRequest) String() string {
 func (*IamTenantServiceListMyOAuthTenantsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceListMyOAuthTenantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[162]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9764,7 +10380,7 @@ func (x *IamTenantServiceListMyOAuthTenantsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IamTenantServiceListMyOAuthTenantsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListMyOAuthTenantsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{162}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *IamTenantServiceListMyOAuthTenantsRequest) GetAccessToken() string {
@@ -9808,7 +10424,7 @@ type IamTenantServiceListMyOAuthTenantsResponse struct {
 
 func (x *IamTenantServiceListMyOAuthTenantsResponse) Reset() {
 	*x = IamTenantServiceListMyOAuthTenantsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[163]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9820,7 +10436,7 @@ func (x *IamTenantServiceListMyOAuthTenantsResponse) String() string {
 func (*IamTenantServiceListMyOAuthTenantsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceListMyOAuthTenantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[163]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9833,7 +10449,7 @@ func (x *IamTenantServiceListMyOAuthTenantsResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use IamTenantServiceListMyOAuthTenantsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListMyOAuthTenantsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{163}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *IamTenantServiceListMyOAuthTenantsResponse) GetData() []*OAuthGetUserTenant {
@@ -9879,7 +10495,7 @@ type IamTenantServiceGetThirdAuthProviderSettingsRequest struct {
 
 func (x *IamTenantServiceGetThirdAuthProviderSettingsRequest) Reset() {
 	*x = IamTenantServiceGetThirdAuthProviderSettingsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[164]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9891,7 +10507,7 @@ func (x *IamTenantServiceGetThirdAuthProviderSettingsRequest) String() string {
 func (*IamTenantServiceGetThirdAuthProviderSettingsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceGetThirdAuthProviderSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[164]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9904,7 +10520,7 @@ func (x *IamTenantServiceGetThirdAuthProviderSettingsRequest) ProtoReflect() pro
 
 // Deprecated: Use IamTenantServiceGetThirdAuthProviderSettingsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetThirdAuthProviderSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{164}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{176}
 }
 
 type IamTenantServiceGetThirdAuthProviderSettingsResponse struct {
@@ -9916,7 +10532,7 @@ type IamTenantServiceGetThirdAuthProviderSettingsResponse struct {
 
 func (x *IamTenantServiceGetThirdAuthProviderSettingsResponse) Reset() {
 	*x = IamTenantServiceGetThirdAuthProviderSettingsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[165]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9928,7 +10544,7 @@ func (x *IamTenantServiceGetThirdAuthProviderSettingsResponse) String() string {
 func (*IamTenantServiceGetThirdAuthProviderSettingsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceGetThirdAuthProviderSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[165]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9941,7 +10557,7 @@ func (x *IamTenantServiceGetThirdAuthProviderSettingsResponse) ProtoReflect() pr
 
 // Deprecated: Use IamTenantServiceGetThirdAuthProviderSettingsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceGetThirdAuthProviderSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{165}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *IamTenantServiceGetThirdAuthProviderSettingsResponse) GetData() []*ThirdAuthProviderSettings {
@@ -9970,7 +10586,7 @@ type IamTenantServiceUpdateThirdAuthProviderSettingsRequest struct {
 
 func (x *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) Reset() {
 	*x = IamTenantServiceUpdateThirdAuthProviderSettingsRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[166]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9982,7 +10598,7 @@ func (x *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) String() string
 func (*IamTenantServiceUpdateThirdAuthProviderSettingsRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[166]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9995,7 +10611,7 @@ func (x *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) ProtoReflect() 
 
 // Deprecated: Use IamTenantServiceUpdateThirdAuthProviderSettingsRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceUpdateThirdAuthProviderSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{166}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) GetProvider() string {
@@ -10083,7 +10699,7 @@ type IamTenantServiceUpdateThirdAuthProviderSettingsResponse struct {
 
 func (x *IamTenantServiceUpdateThirdAuthProviderSettingsResponse) Reset() {
 	*x = IamTenantServiceUpdateThirdAuthProviderSettingsResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[167]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10095,7 +10711,7 @@ func (x *IamTenantServiceUpdateThirdAuthProviderSettingsResponse) String() strin
 func (*IamTenantServiceUpdateThirdAuthProviderSettingsResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceUpdateThirdAuthProviderSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[167]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10108,7 +10724,7 @@ func (x *IamTenantServiceUpdateThirdAuthProviderSettingsResponse) ProtoReflect()
 
 // Deprecated: Use IamTenantServiceUpdateThirdAuthProviderSettingsResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceUpdateThirdAuthProviderSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{167}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{179}
 }
 
 type IamTenantServiceListThirdOAuthProvidersRequest struct {
@@ -10121,7 +10737,7 @@ type IamTenantServiceListThirdOAuthProvidersRequest struct {
 
 func (x *IamTenantServiceListThirdOAuthProvidersRequest) Reset() {
 	*x = IamTenantServiceListThirdOAuthProvidersRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[168]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10133,7 +10749,7 @@ func (x *IamTenantServiceListThirdOAuthProvidersRequest) String() string {
 func (*IamTenantServiceListThirdOAuthProvidersRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceListThirdOAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[168]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10146,7 +10762,7 @@ func (x *IamTenantServiceListThirdOAuthProvidersRequest) ProtoReflect() protoref
 
 // Deprecated: Use IamTenantServiceListThirdOAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListThirdOAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{168}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *IamTenantServiceListThirdOAuthProvidersRequest) GetPage() int32 {
@@ -10176,7 +10792,7 @@ type IamTenantServiceListThirdOAuthProvidersResponse struct {
 
 func (x *IamTenantServiceListThirdOAuthProvidersResponse) Reset() {
 	*x = IamTenantServiceListThirdOAuthProvidersResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[169]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10188,7 +10804,7 @@ func (x *IamTenantServiceListThirdOAuthProvidersResponse) String() string {
 func (*IamTenantServiceListThirdOAuthProvidersResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceListThirdOAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[169]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10201,7 +10817,7 @@ func (x *IamTenantServiceListThirdOAuthProvidersResponse) ProtoReflect() protore
 
 // Deprecated: Use IamTenantServiceListThirdOAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceListThirdOAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{169}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *IamTenantServiceListThirdOAuthProvidersResponse) GetData() []*ThirdOAuthProviderItem {
@@ -10258,7 +10874,7 @@ type IamTenantServiceLoginByThirdOAuthCodeRequest struct {
 
 func (x *IamTenantServiceLoginByThirdOAuthCodeRequest) Reset() {
 	*x = IamTenantServiceLoginByThirdOAuthCodeRequest{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[170]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10270,7 +10886,7 @@ func (x *IamTenantServiceLoginByThirdOAuthCodeRequest) String() string {
 func (*IamTenantServiceLoginByThirdOAuthCodeRequest) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginByThirdOAuthCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[170]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10283,7 +10899,7 @@ func (x *IamTenantServiceLoginByThirdOAuthCodeRequest) ProtoReflect() protorefle
 
 // Deprecated: Use IamTenantServiceLoginByThirdOAuthCodeRequest.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginByThirdOAuthCodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{170}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *IamTenantServiceLoginByThirdOAuthCodeRequest) GetProvider() string {
@@ -10345,7 +10961,7 @@ type IamTenantServiceLoginByThirdOAuthCodeResponse struct {
 
 func (x *IamTenantServiceLoginByThirdOAuthCodeResponse) Reset() {
 	*x = IamTenantServiceLoginByThirdOAuthCodeResponse{}
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[171]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10357,7 +10973,7 @@ func (x *IamTenantServiceLoginByThirdOAuthCodeResponse) String() string {
 func (*IamTenantServiceLoginByThirdOAuthCodeResponse) ProtoMessage() {}
 
 func (x *IamTenantServiceLoginByThirdOAuthCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[171]
+	mi := &file_base_iam_v1_message_command_auto_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10370,7 +10986,7 @@ func (x *IamTenantServiceLoginByThirdOAuthCodeResponse) ProtoReflect() protorefl
 
 // Deprecated: Use IamTenantServiceLoginByThirdOAuthCodeResponse.ProtoReflect.Descriptor instead.
 func (*IamTenantServiceLoginByThirdOAuthCodeResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{171}
+	return file_base_iam_v1_message_command_auto_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *IamTenantServiceLoginByThirdOAuthCodeResponse) GetStaff() *StaffDetailReply {
@@ -10426,7 +11042,33 @@ var File_base_iam_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"&base/iam/v1/message_command_auto.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/common.proto\x1a!base/auth/v1/message_factor.proto\x1a base/iam/v1/message_access.proto\x1a%base/iam/v1/message_domain_auto.proto\x1a$base/iam/v1/message_preference.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb8\x02\n" +
+	"&base/iam/v1/message_command_auto.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/common.proto\x1a!base/auth/v1/message_factor.proto\x1a base/iam/v1/message_access.proto\x1a%base/iam/v1/message_domain_auto.proto\x1a$base/iam/v1/message_preference.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x93\x01\n" +
+	"2IamPlatformServiceQueryRecycledStaffMembersRequest\x12&\n" +
+	"\ttenant_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x125\n" +
+	"\vaccount_ids\x18\x02 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\n" +
+	"accountIds\"g\n" +
+	"3IamPlatformServiceQueryRecycledStaffMembersResponse\x120\n" +
+	"\x05items\x18\x01 \x03(\v2\x1a.base.iam.v1.RecycledStaffR\x05items\"\xc9\x01\n" +
+	"%IamPlatformServiceRestoreStaffRequest\x12&\n" +
+	"\ttenant_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12(\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\taccountId\x12(\n" +
+	"\n" +
+	"recycle_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\trecycleId\x12$\n" +
+	"\apurpose\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\apurpose\">\n" +
+	"&IamPlatformServiceRestoreStaffResponse\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"\xc7\x01\n" +
+	"#IamPlatformServiceCloseStaffRequest\x12&\n" +
+	"\ttenant_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12(\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\taccountId\x12(\n" +
+	"\n" +
+	"recycle_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\trecycleId\x12$\n" +
+	"\apurpose\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\apurpose\"<\n" +
+	"$IamPlatformServiceCloseStaffResponse\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"\xb8\x02\n" +
 	"/IamPlatformServiceCreateUploadCredentialRequest\x12\x1d\n" +
 	"\x04type\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12&\n" +
 	"\bfilename\x18\x02 \x01(\tB\n" +
@@ -10612,7 +11254,30 @@ const file_base_iam_v1_message_command_auto_proto_rawDesc = "" +
 	"\x0fproblem_reasons\x18\x10 \x03(\v2R.base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntryR\x0eproblemReasons\x1aA\n" +
 	"\x13ProblemReasonsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"p\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"i\n" +
+	"0IamTenantServiceQueryRecycledStaffMembersRequest\x125\n" +
+	"\vaccount_ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\n" +
+	"accountIds\"e\n" +
+	"1IamTenantServiceQueryRecycledStaffMembersResponse\x120\n" +
+	"\x05items\x18\x01 \x03(\v2\x1a.base.iam.v1.RecycledStaffR\x05items\"\x9f\x01\n" +
+	"#IamTenantServiceRestoreStaffRequest\x12(\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\taccountId\x12(\n" +
+	"\n" +
+	"recycle_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\trecycleId\x12$\n" +
+	"\apurpose\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\apurpose\"<\n" +
+	"$IamTenantServiceRestoreStaffResponse\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"\x9d\x01\n" +
+	"!IamTenantServiceCloseStaffRequest\x12(\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\taccountId\x12(\n" +
+	"\n" +
+	"recycle_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\trecycleId\x12$\n" +
+	"\apurpose\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\apurpose\":\n" +
+	"\"IamTenantServiceCloseStaffResponse\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"p\n" +
 	",IamTenantServiceBatchGetMyPreferencesRequest\x12@\n" +
 	"\x05items\x18\x01 \x03(\v2\x1e.base.iam.v1.MyPreferenceQueryB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x10\x10R\x05items\"h\n" +
@@ -11332,310 +11997,325 @@ func file_base_iam_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_iam_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_iam_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 174)
+var file_base_iam_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 186)
 var file_base_iam_v1_message_command_auto_proto_goTypes = []any{
-	(*IamPlatformServiceCreateUploadCredentialRequest)(nil),         // 0: base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest
-	(*IamPlatformServiceCreateUploadCredentialResponse)(nil),        // 1: base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse
-	(*IamPlatformServiceAssignTenantAdminRequest)(nil),              // 2: base.iam.v1.IamPlatformServiceAssignTenantAdminRequest
-	(*IamPlatformServiceAssignTenantAdminResponse)(nil),             // 3: base.iam.v1.IamPlatformServiceAssignTenantAdminResponse
-	(*IamPlatformServiceGetPolicyOperationsRequest)(nil),            // 4: base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest
-	(*IamPlatformServiceGetPolicyOperationsResponse)(nil),           // 5: base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse
-	(*IamPlatformServiceGrantPolicyOperationsRequest)(nil),          // 6: base.iam.v1.IamPlatformServiceGrantPolicyOperationsRequest
-	(*IamPlatformServiceGrantPolicyOperationsResponse)(nil),         // 7: base.iam.v1.IamPlatformServiceGrantPolicyOperationsResponse
-	(*IamPlatformServiceRevokePolicyOperationsRequest)(nil),         // 8: base.iam.v1.IamPlatformServiceRevokePolicyOperationsRequest
-	(*IamPlatformServiceRevokePolicyOperationsResponse)(nil),        // 9: base.iam.v1.IamPlatformServiceRevokePolicyOperationsResponse
-	(*IamPlatformServiceGetRolePoliciesRequest)(nil),                // 10: base.iam.v1.IamPlatformServiceGetRolePoliciesRequest
-	(*IamPlatformServiceGetRolePoliciesResponse)(nil),               // 11: base.iam.v1.IamPlatformServiceGetRolePoliciesResponse
-	(*IamPlatformServiceGrantRolePoliciesRequest)(nil),              // 12: base.iam.v1.IamPlatformServiceGrantRolePoliciesRequest
-	(*IamPlatformServiceGrantRolePoliciesResponse)(nil),             // 13: base.iam.v1.IamPlatformServiceGrantRolePoliciesResponse
-	(*IamPlatformServiceRevokeRolePoliciesRequest)(nil),             // 14: base.iam.v1.IamPlatformServiceRevokeRolePoliciesRequest
-	(*IamPlatformServiceRevokeRolePoliciesResponse)(nil),            // 15: base.iam.v1.IamPlatformServiceRevokeRolePoliciesResponse
-	(*IamPlatformServiceGetRoleOperationsRequest)(nil),              // 16: base.iam.v1.IamPlatformServiceGetRoleOperationsRequest
-	(*IamPlatformServiceGetRoleOperationsResponse)(nil),             // 17: base.iam.v1.IamPlatformServiceGetRoleOperationsResponse
-	(*IamPlatformServiceGetTenantRoleTreeRequest)(nil),              // 18: base.iam.v1.IamPlatformServiceGetTenantRoleTreeRequest
-	(*IamPlatformServiceGetTenantRoleTreeResponse)(nil),             // 19: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse
-	(*IamPlatformServiceGetTenantStaffRolesRequest)(nil),            // 20: base.iam.v1.IamPlatformServiceGetTenantStaffRolesRequest
-	(*IamPlatformServiceGetTenantStaffRolesResponse)(nil),           // 21: base.iam.v1.IamPlatformServiceGetTenantStaffRolesResponse
-	(*IamPlatformServiceReplaceTenantStaffRolesRequest)(nil),        // 22: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesRequest
-	(*IamPlatformServiceReplaceTenantStaffRolesResponse)(nil),       // 23: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesResponse
-	(*IamPlatformServiceGetTenantRoleMembersRequest)(nil),           // 24: base.iam.v1.IamPlatformServiceGetTenantRoleMembersRequest
-	(*IamPlatformServiceGetTenantRoleMembersResponse)(nil),          // 25: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse
-	(*IamPlatformServiceReplaceTenantRoleMembersRequest)(nil),       // 26: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersRequest
-	(*IamPlatformServiceReplaceTenantRoleMembersResponse)(nil),      // 27: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersResponse
-	(*IamPlatformServiceRemoveTenantRoleMembersRequest)(nil),        // 28: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersRequest
-	(*IamPlatformServiceRemoveTenantRoleMembersResponse)(nil),       // 29: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersResponse
-	(*IamPlatformServiceAssignTenantRoleMembersRequest)(nil),        // 30: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersRequest
-	(*IamPlatformServiceAssignTenantRoleMembersResponse)(nil),       // 31: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersResponse
-	(*IamPlatformServiceListModulesRequest)(nil),                    // 32: base.iam.v1.IamPlatformServiceListModulesRequest
-	(*IamPlatformServiceListModulesResponse)(nil),                   // 33: base.iam.v1.IamPlatformServiceListModulesResponse
-	(*IamPlatformServiceGetTenantModulesRequest)(nil),               // 34: base.iam.v1.IamPlatformServiceGetTenantModulesRequest
-	(*IamPlatformServiceGetTenantModulesResponse)(nil),              // 35: base.iam.v1.IamPlatformServiceGetTenantModulesResponse
-	(*IamPlatformServiceReplaceTenantModulesRequest)(nil),           // 36: base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest
-	(*IamPlatformServiceReplaceTenantModulesResponse)(nil),          // 37: base.iam.v1.IamPlatformServiceReplaceTenantModulesResponse
-	(*IamPlatformServiceBatchUpsertOperationsByNameRequest)(nil),    // 38: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest
-	(*IamPlatformServiceBatchUpsertOperationsByNameResponse)(nil),   // 39: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse
-	(*IamPlatformServiceSyncRBACFromCloudRequest)(nil),              // 40: base.iam.v1.IamPlatformServiceSyncRBACFromCloudRequest
-	(*IamPlatformServiceSyncRBACFromCloudResponse)(nil),             // 41: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse
-	(*IamPlatformServiceStartStaffProfileBackfillRequest)(nil),      // 42: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillRequest
-	(*IamPlatformServiceStartStaffProfileBackfillResponse)(nil),     // 43: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse
-	(*IamPlatformServiceGetStaffProfileBackfillRequest)(nil),        // 44: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillRequest
-	(*IamPlatformServiceGetStaffProfileBackfillResponse)(nil),       // 45: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse
-	(*IamTenantServiceBatchGetMyPreferencesRequest)(nil),            // 46: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest
-	(*IamTenantServiceBatchGetMyPreferencesResponse)(nil),           // 47: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse
-	(*IamTenantServiceSaveMyPreferenceRequest)(nil),                 // 48: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest
-	(*IamTenantServiceSaveMyPreferenceResponse)(nil),                // 49: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse
-	(*IamTenantServiceResetMyPreferenceRequest)(nil),                // 50: base.iam.v1.IamTenantServiceResetMyPreferenceRequest
-	(*IamTenantServiceResetMyPreferenceResponse)(nil),               // 51: base.iam.v1.IamTenantServiceResetMyPreferenceResponse
-	(*IamTenantServiceCreateThirdAuthURLRequest)(nil),               // 52: base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest
-	(*IamTenantServiceCreateThirdAuthURLResponse)(nil),              // 53: base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse
-	(*IamTenantServiceCreatePasswordKeyRequest)(nil),                // 54: base.iam.v1.IamTenantServiceCreatePasswordKeyRequest
-	(*IamTenantServiceCreatePasswordKeyResponse)(nil),               // 55: base.iam.v1.IamTenantServiceCreatePasswordKeyResponse
-	(*IamTenantServiceResolveMyStaffBindingsRequest)(nil),           // 56: base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest
-	(*IamTenantServiceResolveMyStaffBindingsResponse)(nil),          // 57: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse
-	(*IamTenantServiceProvisionMyStaffRequest)(nil),                 // 58: base.iam.v1.IamTenantServiceProvisionMyStaffRequest
-	(*IamTenantServiceProvisionMyStaffResponse)(nil),                // 59: base.iam.v1.IamTenantServiceProvisionMyStaffResponse
-	(*IamTenantServiceLoginByUserRequest)(nil),                      // 60: base.iam.v1.IamTenantServiceLoginByUserRequest
-	(*IamTenantServiceLoginByUserResponse)(nil),                     // 61: base.iam.v1.IamTenantServiceLoginByUserResponse
-	(*IamTenantServiceCreateImageCaptchaRequest)(nil),               // 62: base.iam.v1.IamTenantServiceCreateImageCaptchaRequest
-	(*IamTenantServiceCreateImageCaptchaResponse)(nil),              // 63: base.iam.v1.IamTenantServiceCreateImageCaptchaResponse
-	(*IamTenantServiceLoginRequest)(nil),                            // 64: base.iam.v1.IamTenantServiceLoginRequest
-	(*IamTenantServiceLoginResponse)(nil),                           // 65: base.iam.v1.IamTenantServiceLoginResponse
-	(*IamTenantServiceRefreshSessionRequest)(nil),                   // 66: base.iam.v1.IamTenantServiceRefreshSessionRequest
-	(*IamTenantServiceRefreshSessionResponse)(nil),                  // 67: base.iam.v1.IamTenantServiceRefreshSessionResponse
-	(*IamTenantServiceResolveDeviceAuthorizationRequest)(nil),       // 68: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationRequest
-	(*IamTenantServiceResolveDeviceAuthorizationResponse)(nil),      // 69: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationResponse
-	(*IamTenantServiceDescribeAuthorizationRequest)(nil),            // 70: base.iam.v1.IamTenantServiceDescribeAuthorizationRequest
-	(*IamTenantServiceDescribeAuthorizationResponse)(nil),           // 71: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse
-	(*IamTenantServiceDecideAuthorizationRequest)(nil),              // 72: base.iam.v1.IamTenantServiceDecideAuthorizationRequest
-	(*IamTenantServiceDecideAuthorizationResponse)(nil),             // 73: base.iam.v1.IamTenantServiceDecideAuthorizationResponse
-	(*IamTenantServiceGetSecuritySummaryRequest)(nil),               // 74: base.iam.v1.IamTenantServiceGetSecuritySummaryRequest
-	(*IamTenantServiceGetSecuritySummaryResponse)(nil),              // 75: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse
-	(*IamTenantServiceBeginTotpEnrollmentRequest)(nil),              // 76: base.iam.v1.IamTenantServiceBeginTotpEnrollmentRequest
-	(*IamTenantServiceBeginTotpEnrollmentResponse)(nil),             // 77: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse
-	(*IamTenantServiceConfirmTotpEnrollmentRequest)(nil),            // 78: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentRequest
-	(*IamTenantServiceConfirmTotpEnrollmentResponse)(nil),           // 79: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentResponse
-	(*IamTenantServiceDisableTotpRequest)(nil),                      // 80: base.iam.v1.IamTenantServiceDisableTotpRequest
-	(*IamTenantServiceDisableTotpResponse)(nil),                     // 81: base.iam.v1.IamTenantServiceDisableTotpResponse
-	(*IamTenantServiceBeginPasskeyEnrollmentRequest)(nil),           // 82: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentRequest
-	(*IamTenantServiceBeginPasskeyEnrollmentResponse)(nil),          // 83: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse
-	(*IamTenantServiceConfirmPasskeyEnrollmentRequest)(nil),         // 84: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentRequest
-	(*IamTenantServiceConfirmPasskeyEnrollmentResponse)(nil),        // 85: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentResponse
-	(*IamTenantServiceRemovePasskeyRequest)(nil),                    // 86: base.iam.v1.IamTenantServiceRemovePasskeyRequest
-	(*IamTenantServiceRemovePasskeyResponse)(nil),                   // 87: base.iam.v1.IamTenantServiceRemovePasskeyResponse
-	(*IamTenantServiceRememberDeviceRequest)(nil),                   // 88: base.iam.v1.IamTenantServiceRememberDeviceRequest
-	(*IamTenantServiceRememberDeviceResponse)(nil),                  // 89: base.iam.v1.IamTenantServiceRememberDeviceResponse
-	(*IamTenantServiceForgetDeviceRequest)(nil),                     // 90: base.iam.v1.IamTenantServiceForgetDeviceRequest
-	(*IamTenantServiceForgetDeviceResponse)(nil),                    // 91: base.iam.v1.IamTenantServiceForgetDeviceResponse
-	(*IamTenantServiceBeginPasskeyLoginRequest)(nil),                // 92: base.iam.v1.IamTenantServiceBeginPasskeyLoginRequest
-	(*IamTenantServiceBeginPasskeyLoginResponse)(nil),               // 93: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse
-	(*IamTenantServiceLoginByPasskeyRequest)(nil),                   // 94: base.iam.v1.IamTenantServiceLoginByPasskeyRequest
-	(*IamTenantServiceLoginByPasskeyResponse)(nil),                  // 95: base.iam.v1.IamTenantServiceLoginByPasskeyResponse
-	(*IamTenantServiceLogoutRequest)(nil),                           // 96: base.iam.v1.IamTenantServiceLogoutRequest
-	(*IamTenantServiceLogoutResponse)(nil),                          // 97: base.iam.v1.IamTenantServiceLogoutResponse
-	(*IamTenantServiceChangeMyPasswordRequest)(nil),                 // 98: base.iam.v1.IamTenantServiceChangeMyPasswordRequest
-	(*IamTenantServiceChangeMyPasswordResponse)(nil),                // 99: base.iam.v1.IamTenantServiceChangeMyPasswordResponse
-	(*IamTenantServiceResetStaffPasswordRequest)(nil),               // 100: base.iam.v1.IamTenantServiceResetStaffPasswordRequest
-	(*IamTenantServiceResetStaffPasswordResponse)(nil),              // 101: base.iam.v1.IamTenantServiceResetStaffPasswordResponse
-	(*IamTenantServiceGetMyStaffInfoRequest)(nil),                   // 102: base.iam.v1.IamTenantServiceGetMyStaffInfoRequest
-	(*IamTenantServiceGetMyStaffInfoResponse)(nil),                  // 103: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse
-	(*IamTenantServiceGetTimestampRequest)(nil),                     // 104: base.iam.v1.IamTenantServiceGetTimestampRequest
-	(*IamTenantServiceGetTimestampResponse)(nil),                    // 105: base.iam.v1.IamTenantServiceGetTimestampResponse
-	(*IamTenantServiceCreateIDRequest)(nil),                         // 106: base.iam.v1.IamTenantServiceCreateIDRequest
-	(*IamTenantServiceCreateIDResponse)(nil),                        // 107: base.iam.v1.IamTenantServiceCreateIDResponse
-	(*IamTenantServiceGetMyMenuRequest)(nil),                        // 108: base.iam.v1.IamTenantServiceGetMyMenuRequest
-	(*IamTenantServiceGetMyMenuResponse)(nil),                       // 109: base.iam.v1.IamTenantServiceGetMyMenuResponse
-	(*IamTenantServiceCheckStaffPermissionRequest)(nil),             // 110: base.iam.v1.IamTenantServiceCheckStaffPermissionRequest
-	(*IamTenantServiceCheckStaffPermissionResponse)(nil),            // 111: base.iam.v1.IamTenantServiceCheckStaffPermissionResponse
-	(*IamTenantServiceGetStaffRolesRequest)(nil),                    // 112: base.iam.v1.IamTenantServiceGetStaffRolesRequest
-	(*IamTenantServiceGetStaffRolesResponse)(nil),                   // 113: base.iam.v1.IamTenantServiceGetStaffRolesResponse
-	(*IamTenantServiceGetStaffPoliciesRequest)(nil),                 // 114: base.iam.v1.IamTenantServiceGetStaffPoliciesRequest
-	(*IamTenantServiceGetStaffPoliciesResponse)(nil),                // 115: base.iam.v1.IamTenantServiceGetStaffPoliciesResponse
-	(*IamTenantServiceGetStaffOperationsRequest)(nil),               // 116: base.iam.v1.IamTenantServiceGetStaffOperationsRequest
-	(*IamTenantServiceGetStaffOperationsResponse)(nil),              // 117: base.iam.v1.IamTenantServiceGetStaffOperationsResponse
-	(*IamTenantServiceGetTenantPoliciesRequest)(nil),                // 118: base.iam.v1.IamTenantServiceGetTenantPoliciesRequest
-	(*IamTenantServiceGetTenantPoliciesResponse)(nil),               // 119: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse
-	(*IamTenantServiceGetTenantPolicyTreeRequest)(nil),              // 120: base.iam.v1.IamTenantServiceGetTenantPolicyTreeRequest
-	(*IamTenantServiceGetTenantPolicyTreeResponse)(nil),             // 121: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse
-	(*IamTenantServiceGetMergedRoleTreeRequest)(nil),                // 122: base.iam.v1.IamTenantServiceGetMergedRoleTreeRequest
-	(*IamTenantServiceGetMergedRoleTreeResponse)(nil),               // 123: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse
-	(*IamTenantServiceGetRolePoliciesRequest)(nil),                  // 124: base.iam.v1.IamTenantServiceGetRolePoliciesRequest
-	(*IamTenantServiceGetRolePoliciesResponse)(nil),                 // 125: base.iam.v1.IamTenantServiceGetRolePoliciesResponse
-	(*IamTenantServiceGetPrivateRolePoliciesRequest)(nil),           // 126: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesRequest
-	(*IamTenantServiceGetPrivateRolePoliciesResponse)(nil),          // 127: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesResponse
-	(*IamTenantServiceGrantPrivateRolePoliciesRequest)(nil),         // 128: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesRequest
-	(*IamTenantServiceGrantPrivateRolePoliciesResponse)(nil),        // 129: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesResponse
-	(*IamTenantServiceRevokePrivateRolePoliciesRequest)(nil),        // 130: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesRequest
-	(*IamTenantServiceRevokePrivateRolePoliciesResponse)(nil),       // 131: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesResponse
-	(*IamTenantServiceGetPrivateRoleOperationsRequest)(nil),         // 132: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsRequest
-	(*IamTenantServiceGetPrivateRoleOperationsResponse)(nil),        // 133: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsResponse
-	(*IamTenantServiceReplaceStaffRolesRequest)(nil),                // 134: base.iam.v1.IamTenantServiceReplaceStaffRolesRequest
-	(*IamTenantServiceReplaceStaffRolesResponse)(nil),               // 135: base.iam.v1.IamTenantServiceReplaceStaffRolesResponse
-	(*IamTenantServiceGetRoleMembersRequest)(nil),                   // 136: base.iam.v1.IamTenantServiceGetRoleMembersRequest
-	(*IamTenantServiceGetRoleMembersResponse)(nil),                  // 137: base.iam.v1.IamTenantServiceGetRoleMembersResponse
-	(*IamTenantServiceReplaceRoleMembersRequest)(nil),               // 138: base.iam.v1.IamTenantServiceReplaceRoleMembersRequest
-	(*IamTenantServiceReplaceRoleMembersResponse)(nil),              // 139: base.iam.v1.IamTenantServiceReplaceRoleMembersResponse
-	(*IamTenantServiceRemoveRoleMembersRequest)(nil),                // 140: base.iam.v1.IamTenantServiceRemoveRoleMembersRequest
-	(*IamTenantServiceRemoveRoleMembersResponse)(nil),               // 141: base.iam.v1.IamTenantServiceRemoveRoleMembersResponse
-	(*IamTenantServiceAssignRoleMembersRequest)(nil),                // 142: base.iam.v1.IamTenantServiceAssignRoleMembersRequest
-	(*IamTenantServiceAssignRoleMembersResponse)(nil),               // 143: base.iam.v1.IamTenantServiceAssignRoleMembersResponse
-	(*IamTenantServiceCreateMyUploadCredentialRequest)(nil),         // 144: base.iam.v1.IamTenantServiceCreateMyUploadCredentialRequest
-	(*IamTenantServiceCreateMyUploadCredentialResponse)(nil),        // 145: base.iam.v1.IamTenantServiceCreateMyUploadCredentialResponse
-	(*IamTenantServiceGetDepartmentMembersRequest)(nil),             // 146: base.iam.v1.IamTenantServiceGetDepartmentMembersRequest
-	(*IamTenantServiceGetDepartmentMembersResponse)(nil),            // 147: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse
-	(*IamTenantServiceCreateInviteLinkRequest)(nil),                 // 148: base.iam.v1.IamTenantServiceCreateInviteLinkRequest
-	(*IamTenantServiceCreateInviteLinkResponse)(nil),                // 149: base.iam.v1.IamTenantServiceCreateInviteLinkResponse
-	(*IamTenantServiceVerifyInviteLinkRequest)(nil),                 // 150: base.iam.v1.IamTenantServiceVerifyInviteLinkRequest
-	(*IamTenantServiceVerifyInviteLinkResponse)(nil),                // 151: base.iam.v1.IamTenantServiceVerifyInviteLinkResponse
-	(*IamTenantServiceListGroupStaffMembersRequest)(nil),            // 152: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest
-	(*IamTenantServiceListGroupStaffMembersResponse)(nil),           // 153: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse
-	(*IamTenantServiceRemoveGroupStaffMembersRequest)(nil),          // 154: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersRequest
-	(*IamTenantServiceRemoveGroupStaffMembersResponse)(nil),         // 155: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersResponse
-	(*IamTenantServiceQueryAccessibleDepartmentsRequest)(nil),       // 156: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest
-	(*IamTenantServiceQueryAccessibleDepartmentsResponse)(nil),      // 157: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse
-	(*IamTenantServiceQueryAccessibleStaffMembersRequest)(nil),      // 158: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest
-	(*IamTenantServiceQueryAccessibleStaffMembersResponse)(nil),     // 159: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse
-	(*IamTenantServiceListStaffRecordsRequest)(nil),                 // 160: base.iam.v1.IamTenantServiceListStaffRecordsRequest
-	(*IamTenantServiceListStaffRecordsResponse)(nil),                // 161: base.iam.v1.IamTenantServiceListStaffRecordsResponse
-	(*IamTenantServiceListMyOAuthTenantsRequest)(nil),               // 162: base.iam.v1.IamTenantServiceListMyOAuthTenantsRequest
-	(*IamTenantServiceListMyOAuthTenantsResponse)(nil),              // 163: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse
-	(*IamTenantServiceGetThirdAuthProviderSettingsRequest)(nil),     // 164: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsRequest
-	(*IamTenantServiceGetThirdAuthProviderSettingsResponse)(nil),    // 165: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse
-	(*IamTenantServiceUpdateThirdAuthProviderSettingsRequest)(nil),  // 166: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest
-	(*IamTenantServiceUpdateThirdAuthProviderSettingsResponse)(nil), // 167: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsResponse
-	(*IamTenantServiceListThirdOAuthProvidersRequest)(nil),          // 168: base.iam.v1.IamTenantServiceListThirdOAuthProvidersRequest
-	(*IamTenantServiceListThirdOAuthProvidersResponse)(nil),         // 169: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse
-	(*IamTenantServiceLoginByThirdOAuthCodeRequest)(nil),            // 170: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeRequest
-	(*IamTenantServiceLoginByThirdOAuthCodeResponse)(nil),           // 171: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse
-	nil,                                  // 172: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.ProblemReasonsEntry
-	nil,                                  // 173: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntry
-	(*RolePortalTreeItem)(nil),           // 174: base.iam.v1.RolePortalTreeItem
-	(*StaffPortalDetailReply)(nil),       // 175: base.iam.v1.StaffPortalDetailReply
-	(*RoleDetailReply)(nil),              // 176: base.iam.v1.RoleDetailReply
-	(*UpsertOperationByNameItem)(nil),    // 177: base.iam.v1.UpsertOperationByNameItem
-	(*OperationDetailReply)(nil),         // 178: base.iam.v1.OperationDetailReply
-	(*SyncEntityStats)(nil),              // 179: base.iam.v1.SyncEntityStats
-	(*timestamppb.Timestamp)(nil),        // 180: google.protobuf.Timestamp
-	(*MyPreferenceQuery)(nil),            // 181: base.iam.v1.MyPreferenceQuery
-	(*MyPreferenceSnapshot)(nil),         // 182: base.iam.v1.MyPreferenceSnapshot
-	(*structpb.Struct)(nil),              // 183: google.protobuf.Struct
-	(*StaffRowsItem)(nil),                // 184: base.iam.v1.StaffRowsItem
-	(*StaffDetailReply)(nil),             // 185: base.iam.v1.StaffDetailReply
-	(*v1.PasskeyRegistration)(nil),       // 186: base.auth.v1.PasskeyRegistration
-	(*v1.TrustedDeviceRegistration)(nil), // 187: base.auth.v1.TrustedDeviceRegistration
-	(*MenuItem)(nil),                     // 188: base.iam.v1.MenuItem
-	(*PoliciesDetailReply)(nil),          // 189: base.iam.v1.PoliciesDetailReply
-	(*PoliciesTreeItem)(nil),             // 190: base.iam.v1.PoliciesTreeItem
-	(*StaffPortalRowsItem)(nil),          // 191: base.iam.v1.StaffPortalRowsItem
-	(*ListStaffPortalRequest)(nil),       // 192: base.iam.v1.ListStaffPortalRequest
-	(*v11.SortOrder)(nil),                // 193: apicommon.v1.SortOrder
-	(*DepartmentPublicDetailReply)(nil),  // 194: base.iam.v1.DepartmentPublicDetailReply
-	(*StaffPublicDetailReply)(nil),       // 195: base.iam.v1.StaffPublicDetailReply
-	(*ListStaffRecordsItem)(nil),         // 196: base.iam.v1.ListStaffRecordsItem
-	(*OAuthGetUserTenant)(nil),           // 197: base.iam.v1.OAuthGetUserTenant
-	(*ThirdAuthProviderSettings)(nil),    // 198: base.iam.v1.ThirdAuthProviderSettings
-	(*ThirdAuthProviderOptions)(nil),     // 199: base.iam.v1.ThirdAuthProviderOptions
-	(*ThirdOAuthProviderItem)(nil),       // 200: base.iam.v1.ThirdOAuthProviderItem
+	(*IamPlatformServiceQueryRecycledStaffMembersRequest)(nil),      // 0: base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersRequest
+	(*IamPlatformServiceQueryRecycledStaffMembersResponse)(nil),     // 1: base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersResponse
+	(*IamPlatformServiceRestoreStaffRequest)(nil),                   // 2: base.iam.v1.IamPlatformServiceRestoreStaffRequest
+	(*IamPlatformServiceRestoreStaffResponse)(nil),                  // 3: base.iam.v1.IamPlatformServiceRestoreStaffResponse
+	(*IamPlatformServiceCloseStaffRequest)(nil),                     // 4: base.iam.v1.IamPlatformServiceCloseStaffRequest
+	(*IamPlatformServiceCloseStaffResponse)(nil),                    // 5: base.iam.v1.IamPlatformServiceCloseStaffResponse
+	(*IamPlatformServiceCreateUploadCredentialRequest)(nil),         // 6: base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest
+	(*IamPlatformServiceCreateUploadCredentialResponse)(nil),        // 7: base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse
+	(*IamPlatformServiceAssignTenantAdminRequest)(nil),              // 8: base.iam.v1.IamPlatformServiceAssignTenantAdminRequest
+	(*IamPlatformServiceAssignTenantAdminResponse)(nil),             // 9: base.iam.v1.IamPlatformServiceAssignTenantAdminResponse
+	(*IamPlatformServiceGetPolicyOperationsRequest)(nil),            // 10: base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest
+	(*IamPlatformServiceGetPolicyOperationsResponse)(nil),           // 11: base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse
+	(*IamPlatformServiceGrantPolicyOperationsRequest)(nil),          // 12: base.iam.v1.IamPlatformServiceGrantPolicyOperationsRequest
+	(*IamPlatformServiceGrantPolicyOperationsResponse)(nil),         // 13: base.iam.v1.IamPlatformServiceGrantPolicyOperationsResponse
+	(*IamPlatformServiceRevokePolicyOperationsRequest)(nil),         // 14: base.iam.v1.IamPlatformServiceRevokePolicyOperationsRequest
+	(*IamPlatformServiceRevokePolicyOperationsResponse)(nil),        // 15: base.iam.v1.IamPlatformServiceRevokePolicyOperationsResponse
+	(*IamPlatformServiceGetRolePoliciesRequest)(nil),                // 16: base.iam.v1.IamPlatformServiceGetRolePoliciesRequest
+	(*IamPlatformServiceGetRolePoliciesResponse)(nil),               // 17: base.iam.v1.IamPlatformServiceGetRolePoliciesResponse
+	(*IamPlatformServiceGrantRolePoliciesRequest)(nil),              // 18: base.iam.v1.IamPlatformServiceGrantRolePoliciesRequest
+	(*IamPlatformServiceGrantRolePoliciesResponse)(nil),             // 19: base.iam.v1.IamPlatformServiceGrantRolePoliciesResponse
+	(*IamPlatformServiceRevokeRolePoliciesRequest)(nil),             // 20: base.iam.v1.IamPlatformServiceRevokeRolePoliciesRequest
+	(*IamPlatformServiceRevokeRolePoliciesResponse)(nil),            // 21: base.iam.v1.IamPlatformServiceRevokeRolePoliciesResponse
+	(*IamPlatformServiceGetRoleOperationsRequest)(nil),              // 22: base.iam.v1.IamPlatformServiceGetRoleOperationsRequest
+	(*IamPlatformServiceGetRoleOperationsResponse)(nil),             // 23: base.iam.v1.IamPlatformServiceGetRoleOperationsResponse
+	(*IamPlatformServiceGetTenantRoleTreeRequest)(nil),              // 24: base.iam.v1.IamPlatformServiceGetTenantRoleTreeRequest
+	(*IamPlatformServiceGetTenantRoleTreeResponse)(nil),             // 25: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse
+	(*IamPlatformServiceGetTenantStaffRolesRequest)(nil),            // 26: base.iam.v1.IamPlatformServiceGetTenantStaffRolesRequest
+	(*IamPlatformServiceGetTenantStaffRolesResponse)(nil),           // 27: base.iam.v1.IamPlatformServiceGetTenantStaffRolesResponse
+	(*IamPlatformServiceReplaceTenantStaffRolesRequest)(nil),        // 28: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesRequest
+	(*IamPlatformServiceReplaceTenantStaffRolesResponse)(nil),       // 29: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesResponse
+	(*IamPlatformServiceGetTenantRoleMembersRequest)(nil),           // 30: base.iam.v1.IamPlatformServiceGetTenantRoleMembersRequest
+	(*IamPlatformServiceGetTenantRoleMembersResponse)(nil),          // 31: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse
+	(*IamPlatformServiceReplaceTenantRoleMembersRequest)(nil),       // 32: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersRequest
+	(*IamPlatformServiceReplaceTenantRoleMembersResponse)(nil),      // 33: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersResponse
+	(*IamPlatformServiceRemoveTenantRoleMembersRequest)(nil),        // 34: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersRequest
+	(*IamPlatformServiceRemoveTenantRoleMembersResponse)(nil),       // 35: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersResponse
+	(*IamPlatformServiceAssignTenantRoleMembersRequest)(nil),        // 36: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersRequest
+	(*IamPlatformServiceAssignTenantRoleMembersResponse)(nil),       // 37: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersResponse
+	(*IamPlatformServiceListModulesRequest)(nil),                    // 38: base.iam.v1.IamPlatformServiceListModulesRequest
+	(*IamPlatformServiceListModulesResponse)(nil),                   // 39: base.iam.v1.IamPlatformServiceListModulesResponse
+	(*IamPlatformServiceGetTenantModulesRequest)(nil),               // 40: base.iam.v1.IamPlatformServiceGetTenantModulesRequest
+	(*IamPlatformServiceGetTenantModulesResponse)(nil),              // 41: base.iam.v1.IamPlatformServiceGetTenantModulesResponse
+	(*IamPlatformServiceReplaceTenantModulesRequest)(nil),           // 42: base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest
+	(*IamPlatformServiceReplaceTenantModulesResponse)(nil),          // 43: base.iam.v1.IamPlatformServiceReplaceTenantModulesResponse
+	(*IamPlatformServiceBatchUpsertOperationsByNameRequest)(nil),    // 44: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest
+	(*IamPlatformServiceBatchUpsertOperationsByNameResponse)(nil),   // 45: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse
+	(*IamPlatformServiceSyncRBACFromCloudRequest)(nil),              // 46: base.iam.v1.IamPlatformServiceSyncRBACFromCloudRequest
+	(*IamPlatformServiceSyncRBACFromCloudResponse)(nil),             // 47: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse
+	(*IamPlatformServiceStartStaffProfileBackfillRequest)(nil),      // 48: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillRequest
+	(*IamPlatformServiceStartStaffProfileBackfillResponse)(nil),     // 49: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse
+	(*IamPlatformServiceGetStaffProfileBackfillRequest)(nil),        // 50: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillRequest
+	(*IamPlatformServiceGetStaffProfileBackfillResponse)(nil),       // 51: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse
+	(*IamTenantServiceQueryRecycledStaffMembersRequest)(nil),        // 52: base.iam.v1.IamTenantServiceQueryRecycledStaffMembersRequest
+	(*IamTenantServiceQueryRecycledStaffMembersResponse)(nil),       // 53: base.iam.v1.IamTenantServiceQueryRecycledStaffMembersResponse
+	(*IamTenantServiceRestoreStaffRequest)(nil),                     // 54: base.iam.v1.IamTenantServiceRestoreStaffRequest
+	(*IamTenantServiceRestoreStaffResponse)(nil),                    // 55: base.iam.v1.IamTenantServiceRestoreStaffResponse
+	(*IamTenantServiceCloseStaffRequest)(nil),                       // 56: base.iam.v1.IamTenantServiceCloseStaffRequest
+	(*IamTenantServiceCloseStaffResponse)(nil),                      // 57: base.iam.v1.IamTenantServiceCloseStaffResponse
+	(*IamTenantServiceBatchGetMyPreferencesRequest)(nil),            // 58: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest
+	(*IamTenantServiceBatchGetMyPreferencesResponse)(nil),           // 59: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse
+	(*IamTenantServiceSaveMyPreferenceRequest)(nil),                 // 60: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest
+	(*IamTenantServiceSaveMyPreferenceResponse)(nil),                // 61: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse
+	(*IamTenantServiceResetMyPreferenceRequest)(nil),                // 62: base.iam.v1.IamTenantServiceResetMyPreferenceRequest
+	(*IamTenantServiceResetMyPreferenceResponse)(nil),               // 63: base.iam.v1.IamTenantServiceResetMyPreferenceResponse
+	(*IamTenantServiceCreateThirdAuthURLRequest)(nil),               // 64: base.iam.v1.IamTenantServiceCreateThirdAuthURLRequest
+	(*IamTenantServiceCreateThirdAuthURLResponse)(nil),              // 65: base.iam.v1.IamTenantServiceCreateThirdAuthURLResponse
+	(*IamTenantServiceCreatePasswordKeyRequest)(nil),                // 66: base.iam.v1.IamTenantServiceCreatePasswordKeyRequest
+	(*IamTenantServiceCreatePasswordKeyResponse)(nil),               // 67: base.iam.v1.IamTenantServiceCreatePasswordKeyResponse
+	(*IamTenantServiceResolveMyStaffBindingsRequest)(nil),           // 68: base.iam.v1.IamTenantServiceResolveMyStaffBindingsRequest
+	(*IamTenantServiceResolveMyStaffBindingsResponse)(nil),          // 69: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse
+	(*IamTenantServiceProvisionMyStaffRequest)(nil),                 // 70: base.iam.v1.IamTenantServiceProvisionMyStaffRequest
+	(*IamTenantServiceProvisionMyStaffResponse)(nil),                // 71: base.iam.v1.IamTenantServiceProvisionMyStaffResponse
+	(*IamTenantServiceLoginByUserRequest)(nil),                      // 72: base.iam.v1.IamTenantServiceLoginByUserRequest
+	(*IamTenantServiceLoginByUserResponse)(nil),                     // 73: base.iam.v1.IamTenantServiceLoginByUserResponse
+	(*IamTenantServiceCreateImageCaptchaRequest)(nil),               // 74: base.iam.v1.IamTenantServiceCreateImageCaptchaRequest
+	(*IamTenantServiceCreateImageCaptchaResponse)(nil),              // 75: base.iam.v1.IamTenantServiceCreateImageCaptchaResponse
+	(*IamTenantServiceLoginRequest)(nil),                            // 76: base.iam.v1.IamTenantServiceLoginRequest
+	(*IamTenantServiceLoginResponse)(nil),                           // 77: base.iam.v1.IamTenantServiceLoginResponse
+	(*IamTenantServiceRefreshSessionRequest)(nil),                   // 78: base.iam.v1.IamTenantServiceRefreshSessionRequest
+	(*IamTenantServiceRefreshSessionResponse)(nil),                  // 79: base.iam.v1.IamTenantServiceRefreshSessionResponse
+	(*IamTenantServiceResolveDeviceAuthorizationRequest)(nil),       // 80: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationRequest
+	(*IamTenantServiceResolveDeviceAuthorizationResponse)(nil),      // 81: base.iam.v1.IamTenantServiceResolveDeviceAuthorizationResponse
+	(*IamTenantServiceDescribeAuthorizationRequest)(nil),            // 82: base.iam.v1.IamTenantServiceDescribeAuthorizationRequest
+	(*IamTenantServiceDescribeAuthorizationResponse)(nil),           // 83: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse
+	(*IamTenantServiceDecideAuthorizationRequest)(nil),              // 84: base.iam.v1.IamTenantServiceDecideAuthorizationRequest
+	(*IamTenantServiceDecideAuthorizationResponse)(nil),             // 85: base.iam.v1.IamTenantServiceDecideAuthorizationResponse
+	(*IamTenantServiceGetSecuritySummaryRequest)(nil),               // 86: base.iam.v1.IamTenantServiceGetSecuritySummaryRequest
+	(*IamTenantServiceGetSecuritySummaryResponse)(nil),              // 87: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse
+	(*IamTenantServiceBeginTotpEnrollmentRequest)(nil),              // 88: base.iam.v1.IamTenantServiceBeginTotpEnrollmentRequest
+	(*IamTenantServiceBeginTotpEnrollmentResponse)(nil),             // 89: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse
+	(*IamTenantServiceConfirmTotpEnrollmentRequest)(nil),            // 90: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentRequest
+	(*IamTenantServiceConfirmTotpEnrollmentResponse)(nil),           // 91: base.iam.v1.IamTenantServiceConfirmTotpEnrollmentResponse
+	(*IamTenantServiceDisableTotpRequest)(nil),                      // 92: base.iam.v1.IamTenantServiceDisableTotpRequest
+	(*IamTenantServiceDisableTotpResponse)(nil),                     // 93: base.iam.v1.IamTenantServiceDisableTotpResponse
+	(*IamTenantServiceBeginPasskeyEnrollmentRequest)(nil),           // 94: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentRequest
+	(*IamTenantServiceBeginPasskeyEnrollmentResponse)(nil),          // 95: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse
+	(*IamTenantServiceConfirmPasskeyEnrollmentRequest)(nil),         // 96: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentRequest
+	(*IamTenantServiceConfirmPasskeyEnrollmentResponse)(nil),        // 97: base.iam.v1.IamTenantServiceConfirmPasskeyEnrollmentResponse
+	(*IamTenantServiceRemovePasskeyRequest)(nil),                    // 98: base.iam.v1.IamTenantServiceRemovePasskeyRequest
+	(*IamTenantServiceRemovePasskeyResponse)(nil),                   // 99: base.iam.v1.IamTenantServiceRemovePasskeyResponse
+	(*IamTenantServiceRememberDeviceRequest)(nil),                   // 100: base.iam.v1.IamTenantServiceRememberDeviceRequest
+	(*IamTenantServiceRememberDeviceResponse)(nil),                  // 101: base.iam.v1.IamTenantServiceRememberDeviceResponse
+	(*IamTenantServiceForgetDeviceRequest)(nil),                     // 102: base.iam.v1.IamTenantServiceForgetDeviceRequest
+	(*IamTenantServiceForgetDeviceResponse)(nil),                    // 103: base.iam.v1.IamTenantServiceForgetDeviceResponse
+	(*IamTenantServiceBeginPasskeyLoginRequest)(nil),                // 104: base.iam.v1.IamTenantServiceBeginPasskeyLoginRequest
+	(*IamTenantServiceBeginPasskeyLoginResponse)(nil),               // 105: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse
+	(*IamTenantServiceLoginByPasskeyRequest)(nil),                   // 106: base.iam.v1.IamTenantServiceLoginByPasskeyRequest
+	(*IamTenantServiceLoginByPasskeyResponse)(nil),                  // 107: base.iam.v1.IamTenantServiceLoginByPasskeyResponse
+	(*IamTenantServiceLogoutRequest)(nil),                           // 108: base.iam.v1.IamTenantServiceLogoutRequest
+	(*IamTenantServiceLogoutResponse)(nil),                          // 109: base.iam.v1.IamTenantServiceLogoutResponse
+	(*IamTenantServiceChangeMyPasswordRequest)(nil),                 // 110: base.iam.v1.IamTenantServiceChangeMyPasswordRequest
+	(*IamTenantServiceChangeMyPasswordResponse)(nil),                // 111: base.iam.v1.IamTenantServiceChangeMyPasswordResponse
+	(*IamTenantServiceResetStaffPasswordRequest)(nil),               // 112: base.iam.v1.IamTenantServiceResetStaffPasswordRequest
+	(*IamTenantServiceResetStaffPasswordResponse)(nil),              // 113: base.iam.v1.IamTenantServiceResetStaffPasswordResponse
+	(*IamTenantServiceGetMyStaffInfoRequest)(nil),                   // 114: base.iam.v1.IamTenantServiceGetMyStaffInfoRequest
+	(*IamTenantServiceGetMyStaffInfoResponse)(nil),                  // 115: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse
+	(*IamTenantServiceGetTimestampRequest)(nil),                     // 116: base.iam.v1.IamTenantServiceGetTimestampRequest
+	(*IamTenantServiceGetTimestampResponse)(nil),                    // 117: base.iam.v1.IamTenantServiceGetTimestampResponse
+	(*IamTenantServiceCreateIDRequest)(nil),                         // 118: base.iam.v1.IamTenantServiceCreateIDRequest
+	(*IamTenantServiceCreateIDResponse)(nil),                        // 119: base.iam.v1.IamTenantServiceCreateIDResponse
+	(*IamTenantServiceGetMyMenuRequest)(nil),                        // 120: base.iam.v1.IamTenantServiceGetMyMenuRequest
+	(*IamTenantServiceGetMyMenuResponse)(nil),                       // 121: base.iam.v1.IamTenantServiceGetMyMenuResponse
+	(*IamTenantServiceCheckStaffPermissionRequest)(nil),             // 122: base.iam.v1.IamTenantServiceCheckStaffPermissionRequest
+	(*IamTenantServiceCheckStaffPermissionResponse)(nil),            // 123: base.iam.v1.IamTenantServiceCheckStaffPermissionResponse
+	(*IamTenantServiceGetStaffRolesRequest)(nil),                    // 124: base.iam.v1.IamTenantServiceGetStaffRolesRequest
+	(*IamTenantServiceGetStaffRolesResponse)(nil),                   // 125: base.iam.v1.IamTenantServiceGetStaffRolesResponse
+	(*IamTenantServiceGetStaffPoliciesRequest)(nil),                 // 126: base.iam.v1.IamTenantServiceGetStaffPoliciesRequest
+	(*IamTenantServiceGetStaffPoliciesResponse)(nil),                // 127: base.iam.v1.IamTenantServiceGetStaffPoliciesResponse
+	(*IamTenantServiceGetStaffOperationsRequest)(nil),               // 128: base.iam.v1.IamTenantServiceGetStaffOperationsRequest
+	(*IamTenantServiceGetStaffOperationsResponse)(nil),              // 129: base.iam.v1.IamTenantServiceGetStaffOperationsResponse
+	(*IamTenantServiceGetTenantPoliciesRequest)(nil),                // 130: base.iam.v1.IamTenantServiceGetTenantPoliciesRequest
+	(*IamTenantServiceGetTenantPoliciesResponse)(nil),               // 131: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse
+	(*IamTenantServiceGetTenantPolicyTreeRequest)(nil),              // 132: base.iam.v1.IamTenantServiceGetTenantPolicyTreeRequest
+	(*IamTenantServiceGetTenantPolicyTreeResponse)(nil),             // 133: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse
+	(*IamTenantServiceGetMergedRoleTreeRequest)(nil),                // 134: base.iam.v1.IamTenantServiceGetMergedRoleTreeRequest
+	(*IamTenantServiceGetMergedRoleTreeResponse)(nil),               // 135: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse
+	(*IamTenantServiceGetRolePoliciesRequest)(nil),                  // 136: base.iam.v1.IamTenantServiceGetRolePoliciesRequest
+	(*IamTenantServiceGetRolePoliciesResponse)(nil),                 // 137: base.iam.v1.IamTenantServiceGetRolePoliciesResponse
+	(*IamTenantServiceGetPrivateRolePoliciesRequest)(nil),           // 138: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesRequest
+	(*IamTenantServiceGetPrivateRolePoliciesResponse)(nil),          // 139: base.iam.v1.IamTenantServiceGetPrivateRolePoliciesResponse
+	(*IamTenantServiceGrantPrivateRolePoliciesRequest)(nil),         // 140: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesRequest
+	(*IamTenantServiceGrantPrivateRolePoliciesResponse)(nil),        // 141: base.iam.v1.IamTenantServiceGrantPrivateRolePoliciesResponse
+	(*IamTenantServiceRevokePrivateRolePoliciesRequest)(nil),        // 142: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesRequest
+	(*IamTenantServiceRevokePrivateRolePoliciesResponse)(nil),       // 143: base.iam.v1.IamTenantServiceRevokePrivateRolePoliciesResponse
+	(*IamTenantServiceGetPrivateRoleOperationsRequest)(nil),         // 144: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsRequest
+	(*IamTenantServiceGetPrivateRoleOperationsResponse)(nil),        // 145: base.iam.v1.IamTenantServiceGetPrivateRoleOperationsResponse
+	(*IamTenantServiceReplaceStaffRolesRequest)(nil),                // 146: base.iam.v1.IamTenantServiceReplaceStaffRolesRequest
+	(*IamTenantServiceReplaceStaffRolesResponse)(nil),               // 147: base.iam.v1.IamTenantServiceReplaceStaffRolesResponse
+	(*IamTenantServiceGetRoleMembersRequest)(nil),                   // 148: base.iam.v1.IamTenantServiceGetRoleMembersRequest
+	(*IamTenantServiceGetRoleMembersResponse)(nil),                  // 149: base.iam.v1.IamTenantServiceGetRoleMembersResponse
+	(*IamTenantServiceReplaceRoleMembersRequest)(nil),               // 150: base.iam.v1.IamTenantServiceReplaceRoleMembersRequest
+	(*IamTenantServiceReplaceRoleMembersResponse)(nil),              // 151: base.iam.v1.IamTenantServiceReplaceRoleMembersResponse
+	(*IamTenantServiceRemoveRoleMembersRequest)(nil),                // 152: base.iam.v1.IamTenantServiceRemoveRoleMembersRequest
+	(*IamTenantServiceRemoveRoleMembersResponse)(nil),               // 153: base.iam.v1.IamTenantServiceRemoveRoleMembersResponse
+	(*IamTenantServiceAssignRoleMembersRequest)(nil),                // 154: base.iam.v1.IamTenantServiceAssignRoleMembersRequest
+	(*IamTenantServiceAssignRoleMembersResponse)(nil),               // 155: base.iam.v1.IamTenantServiceAssignRoleMembersResponse
+	(*IamTenantServiceCreateMyUploadCredentialRequest)(nil),         // 156: base.iam.v1.IamTenantServiceCreateMyUploadCredentialRequest
+	(*IamTenantServiceCreateMyUploadCredentialResponse)(nil),        // 157: base.iam.v1.IamTenantServiceCreateMyUploadCredentialResponse
+	(*IamTenantServiceGetDepartmentMembersRequest)(nil),             // 158: base.iam.v1.IamTenantServiceGetDepartmentMembersRequest
+	(*IamTenantServiceGetDepartmentMembersResponse)(nil),            // 159: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse
+	(*IamTenantServiceCreateInviteLinkRequest)(nil),                 // 160: base.iam.v1.IamTenantServiceCreateInviteLinkRequest
+	(*IamTenantServiceCreateInviteLinkResponse)(nil),                // 161: base.iam.v1.IamTenantServiceCreateInviteLinkResponse
+	(*IamTenantServiceVerifyInviteLinkRequest)(nil),                 // 162: base.iam.v1.IamTenantServiceVerifyInviteLinkRequest
+	(*IamTenantServiceVerifyInviteLinkResponse)(nil),                // 163: base.iam.v1.IamTenantServiceVerifyInviteLinkResponse
+	(*IamTenantServiceListGroupStaffMembersRequest)(nil),            // 164: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest
+	(*IamTenantServiceListGroupStaffMembersResponse)(nil),           // 165: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse
+	(*IamTenantServiceRemoveGroupStaffMembersRequest)(nil),          // 166: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersRequest
+	(*IamTenantServiceRemoveGroupStaffMembersResponse)(nil),         // 167: base.iam.v1.IamTenantServiceRemoveGroupStaffMembersResponse
+	(*IamTenantServiceQueryAccessibleDepartmentsRequest)(nil),       // 168: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest
+	(*IamTenantServiceQueryAccessibleDepartmentsResponse)(nil),      // 169: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse
+	(*IamTenantServiceQueryAccessibleStaffMembersRequest)(nil),      // 170: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest
+	(*IamTenantServiceQueryAccessibleStaffMembersResponse)(nil),     // 171: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse
+	(*IamTenantServiceListStaffRecordsRequest)(nil),                 // 172: base.iam.v1.IamTenantServiceListStaffRecordsRequest
+	(*IamTenantServiceListStaffRecordsResponse)(nil),                // 173: base.iam.v1.IamTenantServiceListStaffRecordsResponse
+	(*IamTenantServiceListMyOAuthTenantsRequest)(nil),               // 174: base.iam.v1.IamTenantServiceListMyOAuthTenantsRequest
+	(*IamTenantServiceListMyOAuthTenantsResponse)(nil),              // 175: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse
+	(*IamTenantServiceGetThirdAuthProviderSettingsRequest)(nil),     // 176: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsRequest
+	(*IamTenantServiceGetThirdAuthProviderSettingsResponse)(nil),    // 177: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse
+	(*IamTenantServiceUpdateThirdAuthProviderSettingsRequest)(nil),  // 178: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest
+	(*IamTenantServiceUpdateThirdAuthProviderSettingsResponse)(nil), // 179: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsResponse
+	(*IamTenantServiceListThirdOAuthProvidersRequest)(nil),          // 180: base.iam.v1.IamTenantServiceListThirdOAuthProvidersRequest
+	(*IamTenantServiceListThirdOAuthProvidersResponse)(nil),         // 181: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse
+	(*IamTenantServiceLoginByThirdOAuthCodeRequest)(nil),            // 182: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeRequest
+	(*IamTenantServiceLoginByThirdOAuthCodeResponse)(nil),           // 183: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse
+	nil,                                  // 184: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.ProblemReasonsEntry
+	nil,                                  // 185: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntry
+	(*RecycledStaff)(nil),                // 186: base.iam.v1.RecycledStaff
+	(*RolePortalTreeItem)(nil),           // 187: base.iam.v1.RolePortalTreeItem
+	(*StaffPortalDetailReply)(nil),       // 188: base.iam.v1.StaffPortalDetailReply
+	(*RoleDetailReply)(nil),              // 189: base.iam.v1.RoleDetailReply
+	(*UpsertOperationByNameItem)(nil),    // 190: base.iam.v1.UpsertOperationByNameItem
+	(*OperationDetailReply)(nil),         // 191: base.iam.v1.OperationDetailReply
+	(*SyncEntityStats)(nil),              // 192: base.iam.v1.SyncEntityStats
+	(*timestamppb.Timestamp)(nil),        // 193: google.protobuf.Timestamp
+	(*MyPreferenceQuery)(nil),            // 194: base.iam.v1.MyPreferenceQuery
+	(*MyPreferenceSnapshot)(nil),         // 195: base.iam.v1.MyPreferenceSnapshot
+	(*structpb.Struct)(nil),              // 196: google.protobuf.Struct
+	(*StaffRowsItem)(nil),                // 197: base.iam.v1.StaffRowsItem
+	(*StaffDetailReply)(nil),             // 198: base.iam.v1.StaffDetailReply
+	(*v1.PasskeyRegistration)(nil),       // 199: base.auth.v1.PasskeyRegistration
+	(*v1.TrustedDeviceRegistration)(nil), // 200: base.auth.v1.TrustedDeviceRegistration
+	(*MenuItem)(nil),                     // 201: base.iam.v1.MenuItem
+	(*PoliciesDetailReply)(nil),          // 202: base.iam.v1.PoliciesDetailReply
+	(*PoliciesTreeItem)(nil),             // 203: base.iam.v1.PoliciesTreeItem
+	(*StaffPortalRowsItem)(nil),          // 204: base.iam.v1.StaffPortalRowsItem
+	(*ListStaffPortalRequest)(nil),       // 205: base.iam.v1.ListStaffPortalRequest
+	(*v11.SortOrder)(nil),                // 206: apicommon.v1.SortOrder
+	(*DepartmentPublicDetailReply)(nil),  // 207: base.iam.v1.DepartmentPublicDetailReply
+	(*StaffPublicDetailReply)(nil),       // 208: base.iam.v1.StaffPublicDetailReply
+	(*ListStaffRecordsItem)(nil),         // 209: base.iam.v1.ListStaffRecordsItem
+	(*OAuthGetUserTenant)(nil),           // 210: base.iam.v1.OAuthGetUserTenant
+	(*ThirdAuthProviderSettings)(nil),    // 211: base.iam.v1.ThirdAuthProviderSettings
+	(*ThirdAuthProviderOptions)(nil),     // 212: base.iam.v1.ThirdAuthProviderOptions
+	(*ThirdOAuthProviderItem)(nil),       // 213: base.iam.v1.ThirdOAuthProviderItem
 }
 var file_base_iam_v1_message_command_auto_proto_depIdxs = []int32{
-	174, // 0: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
-	175, // 1: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
-	176, // 2: base.iam.v1.IamPlatformServiceListModulesResponse.data:type_name -> base.iam.v1.RoleDetailReply
-	177, // 3: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest.data:type_name -> base.iam.v1.UpsertOperationByNameItem
-	178, // 4: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse.data:type_name -> base.iam.v1.OperationDetailReply
-	179, // 5: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.operations:type_name -> base.iam.v1.SyncEntityStats
-	179, // 6: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.policies:type_name -> base.iam.v1.SyncEntityStats
-	179, // 7: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.casbin_policies:type_name -> base.iam.v1.SyncEntityStats
-	180, // 8: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
-	180, // 9: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	172, // 10: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.ProblemReasonsEntry
-	180, // 11: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
-	180, // 12: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	173, // 13: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntry
-	181, // 14: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest.items:type_name -> base.iam.v1.MyPreferenceQuery
-	182, // 15: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse.items:type_name -> base.iam.v1.MyPreferenceSnapshot
-	183, // 16: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
-	183, // 17: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	183, // 18: base.iam.v1.IamTenantServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	184, // 19: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse.data:type_name -> base.iam.v1.StaffRowsItem
-	184, // 20: base.iam.v1.IamTenantServiceProvisionMyStaffResponse.data:type_name -> base.iam.v1.StaffRowsItem
-	185, // 21: base.iam.v1.IamTenantServiceLoginByUserResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	180, // 22: base.iam.v1.IamTenantServiceLoginByUserResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	180, // 23: base.iam.v1.IamTenantServiceLoginByUserResponse.expires_at:type_name -> google.protobuf.Timestamp
-	185, // 24: base.iam.v1.IamTenantServiceLoginResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	180, // 25: base.iam.v1.IamTenantServiceLoginResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	180, // 26: base.iam.v1.IamTenantServiceLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	185, // 27: base.iam.v1.IamTenantServiceRefreshSessionResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	180, // 28: base.iam.v1.IamTenantServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	180, // 29: base.iam.v1.IamTenantServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	180, // 30: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
-	186, // 31: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
-	187, // 32: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
-	180, // 33: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	180, // 34: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	180, // 35: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	185, // 36: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	180, // 37: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	180, // 38: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	185, // 39: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	180, // 40: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	180, // 41: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
-	180, // 42: base.iam.v1.IamTenantServiceGetTimestampResponse.value:type_name -> google.protobuf.Timestamp
-	188, // 43: base.iam.v1.IamTenantServiceGetMyMenuResponse.data:type_name -> base.iam.v1.MenuItem
-	189, // 44: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse.data:type_name -> base.iam.v1.PoliciesDetailReply
-	190, // 45: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse.data:type_name -> base.iam.v1.PoliciesTreeItem
-	174, // 46: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
-	175, // 47: base.iam.v1.IamTenantServiceGetRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
-	191, // 48: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
-	192, // 49: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest.staffs:type_name -> base.iam.v1.ListStaffPortalRequest
-	191, // 50: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
-	180, // 51: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time:type_name -> google.protobuf.Timestamp
-	180, // 52: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time:type_name -> google.protobuf.Timestamp
-	180, // 53: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	180, // 54: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	180, // 55: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	180, // 56: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	180, // 57: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	180, // 58: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	180, // 59: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	180, // 60: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	193, // 61: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	194, // 62: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse.data:type_name -> base.iam.v1.DepartmentPublicDetailReply
-	180, // 63: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time:type_name -> google.protobuf.Timestamp
-	180, // 64: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time:type_name -> google.protobuf.Timestamp
-	180, // 65: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	180, // 66: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	180, // 67: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	180, // 68: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	180, // 69: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	180, // 70: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	180, // 71: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	180, // 72: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	193, // 73: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	195, // 74: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse.data:type_name -> base.iam.v1.StaffPublicDetailReply
-	180, // 75: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time:type_name -> google.protobuf.Timestamp
-	180, // 76: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time:type_name -> google.protobuf.Timestamp
-	180, // 77: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	180, // 78: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	180, // 79: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	180, // 80: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	180, // 81: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	180, // 82: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	180, // 83: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	180, // 84: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	193, // 85: base.iam.v1.IamTenantServiceListStaffRecordsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	196, // 86: base.iam.v1.IamTenantServiceListStaffRecordsResponse.data:type_name -> base.iam.v1.ListStaffRecordsItem
-	197, // 87: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse.data:type_name -> base.iam.v1.OAuthGetUserTenant
-	198, // 88: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse.data:type_name -> base.iam.v1.ThirdAuthProviderSettings
-	199, // 89: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest.options:type_name -> base.iam.v1.ThirdAuthProviderOptions
-	200, // 90: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse.data:type_name -> base.iam.v1.ThirdOAuthProviderItem
-	185, // 91: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	180, // 92: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	180, // 93: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
-	94,  // [94:94] is the sub-list for method output_type
-	94,  // [94:94] is the sub-list for method input_type
-	94,  // [94:94] is the sub-list for extension type_name
-	94,  // [94:94] is the sub-list for extension extendee
-	0,   // [0:94] is the sub-list for field type_name
+	186, // 0: base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersResponse.items:type_name -> base.iam.v1.RecycledStaff
+	187, // 1: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
+	188, // 2: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
+	189, // 3: base.iam.v1.IamPlatformServiceListModulesResponse.data:type_name -> base.iam.v1.RoleDetailReply
+	190, // 4: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest.data:type_name -> base.iam.v1.UpsertOperationByNameItem
+	191, // 5: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse.data:type_name -> base.iam.v1.OperationDetailReply
+	192, // 6: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.operations:type_name -> base.iam.v1.SyncEntityStats
+	192, // 7: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.policies:type_name -> base.iam.v1.SyncEntityStats
+	192, // 8: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.casbin_policies:type_name -> base.iam.v1.SyncEntityStats
+	193, // 9: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
+	193, // 10: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	184, // 11: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.ProblemReasonsEntry
+	193, // 12: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
+	193, // 13: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	185, // 14: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntry
+	186, // 15: base.iam.v1.IamTenantServiceQueryRecycledStaffMembersResponse.items:type_name -> base.iam.v1.RecycledStaff
+	194, // 16: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest.items:type_name -> base.iam.v1.MyPreferenceQuery
+	195, // 17: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse.items:type_name -> base.iam.v1.MyPreferenceSnapshot
+	196, // 18: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
+	196, // 19: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	196, // 20: base.iam.v1.IamTenantServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	197, // 21: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse.data:type_name -> base.iam.v1.StaffRowsItem
+	197, // 22: base.iam.v1.IamTenantServiceProvisionMyStaffResponse.data:type_name -> base.iam.v1.StaffRowsItem
+	198, // 23: base.iam.v1.IamTenantServiceLoginByUserResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	193, // 24: base.iam.v1.IamTenantServiceLoginByUserResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	193, // 25: base.iam.v1.IamTenantServiceLoginByUserResponse.expires_at:type_name -> google.protobuf.Timestamp
+	198, // 26: base.iam.v1.IamTenantServiceLoginResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	193, // 27: base.iam.v1.IamTenantServiceLoginResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	193, // 28: base.iam.v1.IamTenantServiceLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	198, // 29: base.iam.v1.IamTenantServiceRefreshSessionResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	193, // 30: base.iam.v1.IamTenantServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	193, // 31: base.iam.v1.IamTenantServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	193, // 32: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	199, // 33: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
+	200, // 34: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
+	193, // 35: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	193, // 36: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	193, // 37: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	198, // 38: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	193, // 39: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	193, // 40: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	198, // 41: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	193, // 42: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	193, // 43: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
+	193, // 44: base.iam.v1.IamTenantServiceGetTimestampResponse.value:type_name -> google.protobuf.Timestamp
+	201, // 45: base.iam.v1.IamTenantServiceGetMyMenuResponse.data:type_name -> base.iam.v1.MenuItem
+	202, // 46: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse.data:type_name -> base.iam.v1.PoliciesDetailReply
+	203, // 47: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse.data:type_name -> base.iam.v1.PoliciesTreeItem
+	187, // 48: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
+	188, // 49: base.iam.v1.IamTenantServiceGetRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
+	204, // 50: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
+	205, // 51: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest.staffs:type_name -> base.iam.v1.ListStaffPortalRequest
+	204, // 52: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
+	193, // 53: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time:type_name -> google.protobuf.Timestamp
+	193, // 54: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time:type_name -> google.protobuf.Timestamp
+	193, // 55: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	193, // 56: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	193, // 57: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	193, // 58: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	193, // 59: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	193, // 60: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	193, // 61: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	193, // 62: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	206, // 63: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	207, // 64: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse.data:type_name -> base.iam.v1.DepartmentPublicDetailReply
+	193, // 65: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time:type_name -> google.protobuf.Timestamp
+	193, // 66: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time:type_name -> google.protobuf.Timestamp
+	193, // 67: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	193, // 68: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	193, // 69: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	193, // 70: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	193, // 71: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	193, // 72: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	193, // 73: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	193, // 74: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	206, // 75: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	208, // 76: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse.data:type_name -> base.iam.v1.StaffPublicDetailReply
+	193, // 77: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time:type_name -> google.protobuf.Timestamp
+	193, // 78: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time:type_name -> google.protobuf.Timestamp
+	193, // 79: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	193, // 80: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	193, // 81: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	193, // 82: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	193, // 83: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	193, // 84: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	193, // 85: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	193, // 86: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	206, // 87: base.iam.v1.IamTenantServiceListStaffRecordsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	209, // 88: base.iam.v1.IamTenantServiceListStaffRecordsResponse.data:type_name -> base.iam.v1.ListStaffRecordsItem
+	210, // 89: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse.data:type_name -> base.iam.v1.OAuthGetUserTenant
+	211, // 90: base.iam.v1.IamTenantServiceGetThirdAuthProviderSettingsResponse.data:type_name -> base.iam.v1.ThirdAuthProviderSettings
+	212, // 91: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest.options:type_name -> base.iam.v1.ThirdAuthProviderOptions
+	213, // 92: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse.data:type_name -> base.iam.v1.ThirdOAuthProviderItem
+	198, // 93: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	193, // 94: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	193, // 95: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // [96:96] is the sub-list for method output_type
+	96,  // [96:96] is the sub-list for method input_type
+	96,  // [96:96] is the sub-list for extension type_name
+	96,  // [96:96] is the sub-list for extension extendee
+	0,   // [0:96] is the sub-list for field type_name
 }
 
 func init() { file_base_iam_v1_message_command_auto_proto_init() }
@@ -11646,37 +12326,37 @@ func file_base_iam_v1_message_command_auto_proto_init() {
 	file_base_iam_v1_message_access_proto_init()
 	file_base_iam_v1_message_domain_auto_proto_init()
 	file_base_iam_v1_message_preference_proto_init()
-	file_base_iam_v1_message_command_auto_proto_msgTypes[32].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[42].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[38].OneofWrappers = []any{}
 	file_base_iam_v1_message_command_auto_proto_msgTypes[48].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[50].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[61].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[64].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[65].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[67].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[95].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[100].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[103].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[60].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[62].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[73].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[76].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[77].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[79].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[107].OneofWrappers = []any{}
 	file_base_iam_v1_message_command_auto_proto_msgTypes[112].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[114].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[120].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[122].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[115].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[124].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[126].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[132].OneofWrappers = []any{}
 	file_base_iam_v1_message_command_auto_proto_msgTypes[134].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[148].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[156].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[158].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[146].OneofWrappers = []any{}
 	file_base_iam_v1_message_command_auto_proto_msgTypes[160].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[162].OneofWrappers = []any{}
 	file_base_iam_v1_message_command_auto_proto_msgTypes[168].OneofWrappers = []any{}
 	file_base_iam_v1_message_command_auto_proto_msgTypes[170].OneofWrappers = []any{}
-	file_base_iam_v1_message_command_auto_proto_msgTypes[171].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[172].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[174].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[180].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[182].OneofWrappers = []any{}
+	file_base_iam_v1_message_command_auto_proto_msgTypes[183].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_iam_v1_message_command_auto_proto_rawDesc), len(file_base_iam_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   174,
+			NumMessages:   186,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

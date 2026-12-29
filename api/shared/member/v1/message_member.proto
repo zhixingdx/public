@@ -513,6 +513,34 @@ message ValidateActiveMembersRequest {
 // 供服务内共享状态结果，公开内网方法分别投影为独立的响应。
 message Confirmation { bool value = 1; }
 
+// QueryRecycledMembersRequest 按管理端选定的账号核实本租户回收状态。
+message QueryRecycledMembersRequest {
+  repeated string account_ids = 1 [(buf.validate.field).repeated = {
+    unique: true,
+    min_items: 1,
+    max_items: 100,
+    items: {string: {min_bytes: 1, max_bytes: 15}}
+  }];
+}
+
+// RecycledMember 仅返回本次回收所需的双标识，禁止携带联系方式和登录凭据。
+message RecycledMember {
+  string account_id = 1;
+  string recycle_id = 2;
+}
+
+// QueryRecycledMembersResponse 只包含仍可处理的本次回收。
+message QueryRecycledMembersResponse {
+  repeated RecycledMember items = 1;
+}
+
+// RecycledMemberCommand 要求操作者明确指定账号和当前回收记录，旧命令不能命中下一次回收。
+message RecycledMemberCommand {
+  string account_id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string recycle_id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string purpose = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+}
+
 // 由 MemberView 派生，供 ReadUnmaskedMember 使用。
 message ReadUnmaskedMemberResponse {
   reserved 8;

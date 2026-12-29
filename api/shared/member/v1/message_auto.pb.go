@@ -2626,186 +2626,6 @@ func (x *MemberTenantServiceDisableIdentitiesResponse) GetValue() int64 {
 	return 0
 }
 
-type MemberTenantServiceRestoreMemberRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 审计归档记录 ID
-	RecordId string `protobuf:"bytes,1,opt,name=record_id,json=recordId,proto3" json:"record_id,omitempty"`
-	// 恢复原因与用途说明
-	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MemberTenantServiceRestoreMemberRequest) Reset() {
-	*x = MemberTenantServiceRestoreMemberRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MemberTenantServiceRestoreMemberRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MemberTenantServiceRestoreMemberRequest) ProtoMessage() {}
-
-func (x *MemberTenantServiceRestoreMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MemberTenantServiceRestoreMemberRequest.ProtoReflect.Descriptor instead.
-func (*MemberTenantServiceRestoreMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *MemberTenantServiceRestoreMemberRequest) GetRecordId() string {
-	if x != nil {
-		return x.RecordId
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberRequest) GetPurpose() string {
-	if x != nil {
-		return x.Purpose
-	}
-	return ""
-}
-
-type MemberTenantServiceRestoreMemberResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 登录名
-	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	// 关联平台用户 ID
-	UserId *string `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3,oneof" json:"user_id,omitempty"`
-	// 已核验
-	Verified bool `protobuf:"varint,5,opt,name=verified,proto3" json:"verified,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 区号
-	PhonePrefix *string `protobuf:"bytes,207,opt,name=phone_prefix,json=phonePrefix,proto3,oneof" json:"phone_prefix,omitempty"`
-	// 手机号码
-	Phone *string `protobuf:"bytes,208,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
-	// 邮箱
-	Mail *string `protobuf:"bytes,209,opt,name=mail,proto3,oneof" json:"mail,omitempty"`
-	// 开关
-	Switch        bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) Reset() {
-	*x = MemberTenantServiceRestoreMemberResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MemberTenantServiceRestoreMemberResponse) ProtoMessage() {}
-
-func (x *MemberTenantServiceRestoreMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MemberTenantServiceRestoreMemberResponse.ProtoReflect.Descriptor instead.
-func (*MemberTenantServiceRestoreMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetUserId() string {
-	if x != nil && x.UserId != nil {
-		return *x.UserId
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetVerified() bool {
-	if x != nil {
-		return x.Verified
-	}
-	return false
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetPhonePrefix() string {
-	if x != nil && x.PhonePrefix != nil {
-		return *x.PhonePrefix
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetPhone() string {
-	if x != nil && x.Phone != nil {
-		return *x.Phone
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetMail() string {
-	if x != nil && x.Mail != nil {
-		return *x.Mail
-	}
-	return ""
-}
-
-func (x *MemberTenantServiceRestoreMemberResponse) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
 type MemberTenantServiceCreateMemberRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 登录名
@@ -2828,7 +2648,7 @@ type MemberTenantServiceCreateMemberRequest struct {
 
 func (x *MemberTenantServiceCreateMemberRequest) Reset() {
 	*x = MemberTenantServiceCreateMemberRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[28]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2840,7 +2660,7 @@ func (x *MemberTenantServiceCreateMemberRequest) String() string {
 func (*MemberTenantServiceCreateMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCreateMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[28]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2853,7 +2673,7 @@ func (x *MemberTenantServiceCreateMemberRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberTenantServiceCreateMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCreateMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{28}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MemberTenantServiceCreateMemberRequest) GetName() string {
@@ -2933,7 +2753,7 @@ type MemberTenantServiceCreateMemberResponse struct {
 
 func (x *MemberTenantServiceCreateMemberResponse) Reset() {
 	*x = MemberTenantServiceCreateMemberResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[29]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2945,7 +2765,7 @@ func (x *MemberTenantServiceCreateMemberResponse) String() string {
 func (*MemberTenantServiceCreateMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCreateMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[29]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2958,7 +2778,7 @@ func (x *MemberTenantServiceCreateMemberResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberTenantServiceCreateMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCreateMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{29}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *MemberTenantServiceCreateMemberResponse) GetId() string {
@@ -3040,7 +2860,7 @@ type MemberTenantServiceBatchCreateMembersRequest struct {
 
 func (x *MemberTenantServiceBatchCreateMembersRequest) Reset() {
 	*x = MemberTenantServiceBatchCreateMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[30]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3052,7 +2872,7 @@ func (x *MemberTenantServiceBatchCreateMembersRequest) String() string {
 func (*MemberTenantServiceBatchCreateMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchCreateMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[30]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3065,7 +2885,7 @@ func (x *MemberTenantServiceBatchCreateMembersRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberTenantServiceBatchCreateMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchCreateMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{30}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *MemberTenantServiceBatchCreateMembersRequest) GetData() []*MemberTenantServiceCreateMemberRequest {
@@ -3084,7 +2904,7 @@ type MemberTenantServiceBatchCreateMembersResponse struct {
 
 func (x *MemberTenantServiceBatchCreateMembersResponse) Reset() {
 	*x = MemberTenantServiceBatchCreateMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[31]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3096,7 +2916,7 @@ func (x *MemberTenantServiceBatchCreateMembersResponse) String() string {
 func (*MemberTenantServiceBatchCreateMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchCreateMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[31]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3109,7 +2929,7 @@ func (x *MemberTenantServiceBatchCreateMembersResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceBatchCreateMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchCreateMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{31}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MemberTenantServiceBatchCreateMembersResponse) GetData() []*MemberDetailReply {
@@ -3143,7 +2963,7 @@ type MemberTenantServiceUpdateMemberRequest struct {
 
 func (x *MemberTenantServiceUpdateMemberRequest) Reset() {
 	*x = MemberTenantServiceUpdateMemberRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[32]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3155,7 +2975,7 @@ func (x *MemberTenantServiceUpdateMemberRequest) String() string {
 func (*MemberTenantServiceUpdateMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceUpdateMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[32]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3168,7 +2988,7 @@ func (x *MemberTenantServiceUpdateMemberRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberTenantServiceUpdateMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceUpdateMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{32}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *MemberTenantServiceUpdateMemberRequest) GetId() string {
@@ -3255,7 +3075,7 @@ type MemberTenantServiceUpdateMemberResponse struct {
 
 func (x *MemberTenantServiceUpdateMemberResponse) Reset() {
 	*x = MemberTenantServiceUpdateMemberResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[33]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3267,7 +3087,7 @@ func (x *MemberTenantServiceUpdateMemberResponse) String() string {
 func (*MemberTenantServiceUpdateMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceUpdateMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[33]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3280,7 +3100,7 @@ func (x *MemberTenantServiceUpdateMemberResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberTenantServiceUpdateMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceUpdateMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{33}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *MemberTenantServiceUpdateMemberResponse) GetId() string {
@@ -3362,7 +3182,7 @@ type MemberTenantServiceBatchUpdateMembersRequest struct {
 
 func (x *MemberTenantServiceBatchUpdateMembersRequest) Reset() {
 	*x = MemberTenantServiceBatchUpdateMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[34]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3374,7 +3194,7 @@ func (x *MemberTenantServiceBatchUpdateMembersRequest) String() string {
 func (*MemberTenantServiceBatchUpdateMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchUpdateMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[34]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3387,7 +3207,7 @@ func (x *MemberTenantServiceBatchUpdateMembersRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberTenantServiceBatchUpdateMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchUpdateMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{34}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *MemberTenantServiceBatchUpdateMembersRequest) GetData() []*MemberTenantServiceUpdateMemberRequest {
@@ -3406,7 +3226,7 @@ type MemberTenantServiceBatchUpdateMembersResponse struct {
 
 func (x *MemberTenantServiceBatchUpdateMembersResponse) Reset() {
 	*x = MemberTenantServiceBatchUpdateMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[35]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3418,7 +3238,7 @@ func (x *MemberTenantServiceBatchUpdateMembersResponse) String() string {
 func (*MemberTenantServiceBatchUpdateMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchUpdateMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[35]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3431,7 +3251,7 @@ func (x *MemberTenantServiceBatchUpdateMembersResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceBatchUpdateMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchUpdateMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{35}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *MemberTenantServiceBatchUpdateMembersResponse) GetData() []*MemberDetailReply {
@@ -3451,7 +3271,7 @@ type MemberTenantServiceGetMemberRequest struct {
 
 func (x *MemberTenantServiceGetMemberRequest) Reset() {
 	*x = MemberTenantServiceGetMemberRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[36]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3463,7 +3283,7 @@ func (x *MemberTenantServiceGetMemberRequest) String() string {
 func (*MemberTenantServiceGetMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[36]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3476,7 +3296,7 @@ func (x *MemberTenantServiceGetMemberRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MemberTenantServiceGetMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{36}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MemberTenantServiceGetMemberRequest) GetId() string {
@@ -3514,7 +3334,7 @@ type MemberTenantServiceGetMemberResponse struct {
 
 func (x *MemberTenantServiceGetMemberResponse) Reset() {
 	*x = MemberTenantServiceGetMemberResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[37]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3526,7 +3346,7 @@ func (x *MemberTenantServiceGetMemberResponse) String() string {
 func (*MemberTenantServiceGetMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[37]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3539,7 +3359,7 @@ func (x *MemberTenantServiceGetMemberResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MemberTenantServiceGetMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{37}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MemberTenantServiceGetMemberResponse) GetId() string {
@@ -3621,7 +3441,7 @@ type MemberTenantServiceBatchGetMembersRequest struct {
 
 func (x *MemberTenantServiceBatchGetMembersRequest) Reset() {
 	*x = MemberTenantServiceBatchGetMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[38]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3633,7 +3453,7 @@ func (x *MemberTenantServiceBatchGetMembersRequest) String() string {
 func (*MemberTenantServiceBatchGetMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchGetMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[38]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3646,7 +3466,7 @@ func (x *MemberTenantServiceBatchGetMembersRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberTenantServiceBatchGetMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchGetMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{38}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MemberTenantServiceBatchGetMembersRequest) GetIds() []string {
@@ -3665,7 +3485,7 @@ type MemberTenantServiceBatchGetMembersResponse struct {
 
 func (x *MemberTenantServiceBatchGetMembersResponse) Reset() {
 	*x = MemberTenantServiceBatchGetMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[39]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3677,7 +3497,7 @@ func (x *MemberTenantServiceBatchGetMembersResponse) String() string {
 func (*MemberTenantServiceBatchGetMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchGetMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[39]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3690,7 +3510,7 @@ func (x *MemberTenantServiceBatchGetMembersResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberTenantServiceBatchGetMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchGetMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{39}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *MemberTenantServiceBatchGetMembersResponse) GetData() []*MemberDetailReply {
@@ -3709,7 +3529,7 @@ type MemberTenantServiceDeleteMembersRequest struct {
 
 func (x *MemberTenantServiceDeleteMembersRequest) Reset() {
 	*x = MemberTenantServiceDeleteMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[40]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3721,7 +3541,7 @@ func (x *MemberTenantServiceDeleteMembersRequest) String() string {
 func (*MemberTenantServiceDeleteMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceDeleteMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[40]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3734,7 +3554,7 @@ func (x *MemberTenantServiceDeleteMembersRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberTenantServiceDeleteMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDeleteMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{40}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *MemberTenantServiceDeleteMembersRequest) GetIds() []string {
@@ -3753,7 +3573,7 @@ type MemberTenantServiceDeleteMembersResponse struct {
 
 func (x *MemberTenantServiceDeleteMembersResponse) Reset() {
 	*x = MemberTenantServiceDeleteMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[41]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3765,7 +3585,7 @@ func (x *MemberTenantServiceDeleteMembersResponse) String() string {
 func (*MemberTenantServiceDeleteMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceDeleteMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[41]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3778,7 +3598,7 @@ func (x *MemberTenantServiceDeleteMembersResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberTenantServiceDeleteMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDeleteMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{41}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MemberTenantServiceDeleteMembersResponse) GetValue() int64 {
@@ -3866,7 +3686,7 @@ type MemberTenantServiceFindUniqueMemberRequest struct {
 
 func (x *MemberTenantServiceFindUniqueMemberRequest) Reset() {
 	*x = MemberTenantServiceFindUniqueMemberRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[42]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3878,7 +3698,7 @@ func (x *MemberTenantServiceFindUniqueMemberRequest) String() string {
 func (*MemberTenantServiceFindUniqueMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceFindUniqueMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[42]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3891,7 +3711,7 @@ func (x *MemberTenantServiceFindUniqueMemberRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberTenantServiceFindUniqueMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceFindUniqueMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{42}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *MemberTenantServiceFindUniqueMemberRequest) GetId() string {
@@ -4167,7 +3987,7 @@ type MemberTenantServiceFindUniqueMemberResponse struct {
 
 func (x *MemberTenantServiceFindUniqueMemberResponse) Reset() {
 	*x = MemberTenantServiceFindUniqueMemberResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[43]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4179,7 +3999,7 @@ func (x *MemberTenantServiceFindUniqueMemberResponse) String() string {
 func (*MemberTenantServiceFindUniqueMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceFindUniqueMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[43]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4192,7 +4012,7 @@ func (x *MemberTenantServiceFindUniqueMemberResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberTenantServiceFindUniqueMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceFindUniqueMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{43}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *MemberTenantServiceFindUniqueMemberResponse) GetId() string {
@@ -4343,7 +4163,7 @@ type MemberTenantServiceQueryMemberRowsRequest struct {
 
 func (x *MemberTenantServiceQueryMemberRowsRequest) Reset() {
 	*x = MemberTenantServiceQueryMemberRowsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[44]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4355,7 +4175,7 @@ func (x *MemberTenantServiceQueryMemberRowsRequest) String() string {
 func (*MemberTenantServiceQueryMemberRowsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryMemberRowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[44]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4368,7 +4188,7 @@ func (x *MemberTenantServiceQueryMemberRowsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberTenantServiceQueryMemberRowsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryMemberRowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{44}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MemberTenantServiceQueryMemberRowsRequest) GetId() string {
@@ -4625,7 +4445,7 @@ type MemberTenantServiceQueryMemberRowsResponse struct {
 
 func (x *MemberTenantServiceQueryMemberRowsResponse) Reset() {
 	*x = MemberTenantServiceQueryMemberRowsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[45]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4637,7 +4457,7 @@ func (x *MemberTenantServiceQueryMemberRowsResponse) String() string {
 func (*MemberTenantServiceQueryMemberRowsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryMemberRowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[45]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4650,7 +4470,7 @@ func (x *MemberTenantServiceQueryMemberRowsResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberTenantServiceQueryMemberRowsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryMemberRowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{45}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *MemberTenantServiceQueryMemberRowsResponse) GetData() []*MemberDetailReply {
@@ -4738,7 +4558,7 @@ type MemberTenantServiceCountMembersRequest struct {
 
 func (x *MemberTenantServiceCountMembersRequest) Reset() {
 	*x = MemberTenantServiceCountMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[46]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4750,7 +4570,7 @@ func (x *MemberTenantServiceCountMembersRequest) String() string {
 func (*MemberTenantServiceCountMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCountMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[46]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4763,7 +4583,7 @@ func (x *MemberTenantServiceCountMembersRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberTenantServiceCountMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCountMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{46}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MemberTenantServiceCountMembersRequest) GetId() string {
@@ -5020,7 +4840,7 @@ type MemberTenantServiceCountMembersResponse struct {
 
 func (x *MemberTenantServiceCountMembersResponse) Reset() {
 	*x = MemberTenantServiceCountMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[47]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5032,7 +4852,7 @@ func (x *MemberTenantServiceCountMembersResponse) String() string {
 func (*MemberTenantServiceCountMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCountMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[47]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5045,7 +4865,7 @@ func (x *MemberTenantServiceCountMembersResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberTenantServiceCountMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCountMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{47}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *MemberTenantServiceCountMembersResponse) GetValue() int64 {
@@ -5135,7 +4955,7 @@ type MemberTenantServiceListMembersRequest struct {
 
 func (x *MemberTenantServiceListMembersRequest) Reset() {
 	*x = MemberTenantServiceListMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[48]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5147,7 +4967,7 @@ func (x *MemberTenantServiceListMembersRequest) String() string {
 func (*MemberTenantServiceListMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceListMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[48]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5160,7 +4980,7 @@ func (x *MemberTenantServiceListMembersRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use MemberTenantServiceListMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceListMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{48}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MemberTenantServiceListMembersRequest) GetId() string {
@@ -5433,7 +5253,7 @@ type MemberTenantServiceListMembersResponse struct {
 
 func (x *MemberTenantServiceListMembersResponse) Reset() {
 	*x = MemberTenantServiceListMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[49]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5445,7 +5265,7 @@ func (x *MemberTenantServiceListMembersResponse) String() string {
 func (*MemberTenantServiceListMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceListMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[49]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5458,7 +5278,7 @@ func (x *MemberTenantServiceListMembersResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberTenantServiceListMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceListMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{49}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *MemberTenantServiceListMembersResponse) GetData() []*MemberDetailReply {
@@ -5505,7 +5325,7 @@ type MemberTenantServiceEnableMembersRequest struct {
 
 func (x *MemberTenantServiceEnableMembersRequest) Reset() {
 	*x = MemberTenantServiceEnableMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[50]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5517,7 +5337,7 @@ func (x *MemberTenantServiceEnableMembersRequest) String() string {
 func (*MemberTenantServiceEnableMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceEnableMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[50]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5530,7 +5350,7 @@ func (x *MemberTenantServiceEnableMembersRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberTenantServiceEnableMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceEnableMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{50}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *MemberTenantServiceEnableMembersRequest) GetIds() []string {
@@ -5549,7 +5369,7 @@ type MemberTenantServiceEnableMembersResponse struct {
 
 func (x *MemberTenantServiceEnableMembersResponse) Reset() {
 	*x = MemberTenantServiceEnableMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[51]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5561,7 +5381,7 @@ func (x *MemberTenantServiceEnableMembersResponse) String() string {
 func (*MemberTenantServiceEnableMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceEnableMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[51]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5574,7 +5394,7 @@ func (x *MemberTenantServiceEnableMembersResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberTenantServiceEnableMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceEnableMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{51}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *MemberTenantServiceEnableMembersResponse) GetValue() int64 {
@@ -5593,7 +5413,7 @@ type MemberTenantServiceDisableMembersRequest struct {
 
 func (x *MemberTenantServiceDisableMembersRequest) Reset() {
 	*x = MemberTenantServiceDisableMembersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[52]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5605,7 +5425,7 @@ func (x *MemberTenantServiceDisableMembersRequest) String() string {
 func (*MemberTenantServiceDisableMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceDisableMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[52]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5618,7 +5438,7 @@ func (x *MemberTenantServiceDisableMembersRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberTenantServiceDisableMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDisableMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{52}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MemberTenantServiceDisableMembersRequest) GetIds() []string {
@@ -5637,7 +5457,7 @@ type MemberTenantServiceDisableMembersResponse struct {
 
 func (x *MemberTenantServiceDisableMembersResponse) Reset() {
 	*x = MemberTenantServiceDisableMembersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5649,7 +5469,7 @@ func (x *MemberTenantServiceDisableMembersResponse) String() string {
 func (*MemberTenantServiceDisableMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceDisableMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5662,7 +5482,7 @@ func (x *MemberTenantServiceDisableMembersResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberTenantServiceDisableMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDisableMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{53}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *MemberTenantServiceDisableMembersResponse) GetValue() int64 {
@@ -5682,7 +5502,7 @@ type MemberTenantServiceGetThirdAccountRequest struct {
 
 func (x *MemberTenantServiceGetThirdAccountRequest) Reset() {
 	*x = MemberTenantServiceGetThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5694,7 +5514,7 @@ func (x *MemberTenantServiceGetThirdAccountRequest) String() string {
 func (*MemberTenantServiceGetThirdAccountRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5707,7 +5527,7 @@ func (x *MemberTenantServiceGetThirdAccountRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberTenantServiceGetThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{54}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *MemberTenantServiceGetThirdAccountRequest) GetId() string {
@@ -5751,7 +5571,7 @@ type MemberTenantServiceGetThirdAccountResponse struct {
 
 func (x *MemberTenantServiceGetThirdAccountResponse) Reset() {
 	*x = MemberTenantServiceGetThirdAccountResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5763,7 +5583,7 @@ func (x *MemberTenantServiceGetThirdAccountResponse) String() string {
 func (*MemberTenantServiceGetThirdAccountResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetThirdAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5776,7 +5596,7 @@ func (x *MemberTenantServiceGetThirdAccountResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberTenantServiceGetThirdAccountResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetThirdAccountResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{55}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *MemberTenantServiceGetThirdAccountResponse) GetId() string {
@@ -5879,7 +5699,7 @@ type MemberTenantServiceBatchGetThirdAccountsRequest struct {
 
 func (x *MemberTenantServiceBatchGetThirdAccountsRequest) Reset() {
 	*x = MemberTenantServiceBatchGetThirdAccountsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5891,7 +5711,7 @@ func (x *MemberTenantServiceBatchGetThirdAccountsRequest) String() string {
 func (*MemberTenantServiceBatchGetThirdAccountsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchGetThirdAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5904,7 +5724,7 @@ func (x *MemberTenantServiceBatchGetThirdAccountsRequest) ProtoReflect() protore
 
 // Deprecated: Use MemberTenantServiceBatchGetThirdAccountsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchGetThirdAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{56}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MemberTenantServiceBatchGetThirdAccountsRequest) GetIds() []string {
@@ -5923,7 +5743,7 @@ type MemberTenantServiceBatchGetThirdAccountsResponse struct {
 
 func (x *MemberTenantServiceBatchGetThirdAccountsResponse) Reset() {
 	*x = MemberTenantServiceBatchGetThirdAccountsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5935,7 +5755,7 @@ func (x *MemberTenantServiceBatchGetThirdAccountsResponse) String() string {
 func (*MemberTenantServiceBatchGetThirdAccountsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchGetThirdAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5948,7 +5768,7 @@ func (x *MemberTenantServiceBatchGetThirdAccountsResponse) ProtoReflect() protor
 
 // Deprecated: Use MemberTenantServiceBatchGetThirdAccountsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchGetThirdAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{57}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *MemberTenantServiceBatchGetThirdAccountsResponse) GetData() []*ThirdAccountDetailReply {
@@ -5967,7 +5787,7 @@ type MemberTenantServiceDeleteThirdAccountsRequest struct {
 
 func (x *MemberTenantServiceDeleteThirdAccountsRequest) Reset() {
 	*x = MemberTenantServiceDeleteThirdAccountsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5979,7 +5799,7 @@ func (x *MemberTenantServiceDeleteThirdAccountsRequest) String() string {
 func (*MemberTenantServiceDeleteThirdAccountsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceDeleteThirdAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5992,7 +5812,7 @@ func (x *MemberTenantServiceDeleteThirdAccountsRequest) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceDeleteThirdAccountsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDeleteThirdAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{58}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *MemberTenantServiceDeleteThirdAccountsRequest) GetIds() []string {
@@ -6011,7 +5831,7 @@ type MemberTenantServiceDeleteThirdAccountsResponse struct {
 
 func (x *MemberTenantServiceDeleteThirdAccountsResponse) Reset() {
 	*x = MemberTenantServiceDeleteThirdAccountsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6023,7 +5843,7 @@ func (x *MemberTenantServiceDeleteThirdAccountsResponse) String() string {
 func (*MemberTenantServiceDeleteThirdAccountsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceDeleteThirdAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6036,7 +5856,7 @@ func (x *MemberTenantServiceDeleteThirdAccountsResponse) ProtoReflect() protoref
 
 // Deprecated: Use MemberTenantServiceDeleteThirdAccountsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDeleteThirdAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{59}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *MemberTenantServiceDeleteThirdAccountsResponse) GetValue() int64 {
@@ -6126,7 +5946,7 @@ type MemberTenantServiceFindUniqueThirdAccountRequest struct {
 
 func (x *MemberTenantServiceFindUniqueThirdAccountRequest) Reset() {
 	*x = MemberTenantServiceFindUniqueThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6138,7 +5958,7 @@ func (x *MemberTenantServiceFindUniqueThirdAccountRequest) String() string {
 func (*MemberTenantServiceFindUniqueThirdAccountRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceFindUniqueThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6151,7 +5971,7 @@ func (x *MemberTenantServiceFindUniqueThirdAccountRequest) ProtoReflect() protor
 
 // Deprecated: Use MemberTenantServiceFindUniqueThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceFindUniqueThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{60}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *MemberTenantServiceFindUniqueThirdAccountRequest) GetId() string {
@@ -6440,7 +6260,7 @@ type MemberTenantServiceFindUniqueThirdAccountResponse struct {
 
 func (x *MemberTenantServiceFindUniqueThirdAccountResponse) Reset() {
 	*x = MemberTenantServiceFindUniqueThirdAccountResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6452,7 +6272,7 @@ func (x *MemberTenantServiceFindUniqueThirdAccountResponse) String() string {
 func (*MemberTenantServiceFindUniqueThirdAccountResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceFindUniqueThirdAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6465,7 +6285,7 @@ func (x *MemberTenantServiceFindUniqueThirdAccountResponse) ProtoReflect() proto
 
 // Deprecated: Use MemberTenantServiceFindUniqueThirdAccountResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceFindUniqueThirdAccountResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{61}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MemberTenantServiceFindUniqueThirdAccountResponse) GetId() string {
@@ -6639,7 +6459,7 @@ type MemberTenantServiceQueryThirdAccountRowsRequest struct {
 
 func (x *MemberTenantServiceQueryThirdAccountRowsRequest) Reset() {
 	*x = MemberTenantServiceQueryThirdAccountRowsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6651,7 +6471,7 @@ func (x *MemberTenantServiceQueryThirdAccountRowsRequest) String() string {
 func (*MemberTenantServiceQueryThirdAccountRowsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryThirdAccountRowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6664,7 +6484,7 @@ func (x *MemberTenantServiceQueryThirdAccountRowsRequest) ProtoReflect() protore
 
 // Deprecated: Use MemberTenantServiceQueryThirdAccountRowsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryThirdAccountRowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{62}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *MemberTenantServiceQueryThirdAccountRowsRequest) GetId() string {
@@ -6928,7 +6748,7 @@ type MemberTenantServiceQueryThirdAccountRowsResponse struct {
 
 func (x *MemberTenantServiceQueryThirdAccountRowsResponse) Reset() {
 	*x = MemberTenantServiceQueryThirdAccountRowsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[63]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6940,7 +6760,7 @@ func (x *MemberTenantServiceQueryThirdAccountRowsResponse) String() string {
 func (*MemberTenantServiceQueryThirdAccountRowsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryThirdAccountRowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[63]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6953,7 +6773,7 @@ func (x *MemberTenantServiceQueryThirdAccountRowsResponse) ProtoReflect() protor
 
 // Deprecated: Use MemberTenantServiceQueryThirdAccountRowsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryThirdAccountRowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{63}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *MemberTenantServiceQueryThirdAccountRowsResponse) GetData() []*ThirdAccountDetailReply {
@@ -7043,7 +6863,7 @@ type MemberTenantServiceCountThirdAccountsRequest struct {
 
 func (x *MemberTenantServiceCountThirdAccountsRequest) Reset() {
 	*x = MemberTenantServiceCountThirdAccountsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[64]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7055,7 +6875,7 @@ func (x *MemberTenantServiceCountThirdAccountsRequest) String() string {
 func (*MemberTenantServiceCountThirdAccountsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCountThirdAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[64]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7068,7 +6888,7 @@ func (x *MemberTenantServiceCountThirdAccountsRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberTenantServiceCountThirdAccountsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCountThirdAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{64}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *MemberTenantServiceCountThirdAccountsRequest) GetId() string {
@@ -7332,7 +7152,7 @@ type MemberTenantServiceCountThirdAccountsResponse struct {
 
 func (x *MemberTenantServiceCountThirdAccountsResponse) Reset() {
 	*x = MemberTenantServiceCountThirdAccountsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[65]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7344,7 +7164,7 @@ func (x *MemberTenantServiceCountThirdAccountsResponse) String() string {
 func (*MemberTenantServiceCountThirdAccountsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCountThirdAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[65]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7357,7 +7177,7 @@ func (x *MemberTenantServiceCountThirdAccountsResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceCountThirdAccountsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCountThirdAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{65}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *MemberTenantServiceCountThirdAccountsResponse) GetValue() int64 {
@@ -7449,7 +7269,7 @@ type MemberTenantServiceListThirdAccountsRequest struct {
 
 func (x *MemberTenantServiceListThirdAccountsRequest) Reset() {
 	*x = MemberTenantServiceListThirdAccountsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[66]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7461,7 +7281,7 @@ func (x *MemberTenantServiceListThirdAccountsRequest) String() string {
 func (*MemberTenantServiceListThirdAccountsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceListThirdAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[66]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7474,7 +7294,7 @@ func (x *MemberTenantServiceListThirdAccountsRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberTenantServiceListThirdAccountsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceListThirdAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{66}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MemberTenantServiceListThirdAccountsRequest) GetId() string {
@@ -7754,7 +7574,7 @@ type MemberTenantServiceListThirdAccountsResponse struct {
 
 func (x *MemberTenantServiceListThirdAccountsResponse) Reset() {
 	*x = MemberTenantServiceListThirdAccountsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[67]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7766,7 +7586,7 @@ func (x *MemberTenantServiceListThirdAccountsResponse) String() string {
 func (*MemberTenantServiceListThirdAccountsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceListThirdAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[67]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7779,7 +7599,7 @@ func (x *MemberTenantServiceListThirdAccountsResponse) ProtoReflect() protorefle
 
 // Deprecated: Use MemberTenantServiceListThirdAccountsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceListThirdAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{67}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *MemberTenantServiceListThirdAccountsResponse) GetData() []*ThirdAccountDetailReply {
@@ -7851,7 +7671,7 @@ type MemberTenantServiceCreateThirdAuthProviderRequest struct {
 
 func (x *MemberTenantServiceCreateThirdAuthProviderRequest) Reset() {
 	*x = MemberTenantServiceCreateThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[68]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7863,7 +7683,7 @@ func (x *MemberTenantServiceCreateThirdAuthProviderRequest) String() string {
 func (*MemberTenantServiceCreateThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCreateThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[68]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7876,7 +7696,7 @@ func (x *MemberTenantServiceCreateThirdAuthProviderRequest) ProtoReflect() proto
 
 // Deprecated: Use MemberTenantServiceCreateThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCreateThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{68}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *MemberTenantServiceCreateThirdAuthProviderRequest) GetProvider() string {
@@ -8008,7 +7828,7 @@ type MemberTenantServiceCreateThirdAuthProviderResponse struct {
 
 func (x *MemberTenantServiceCreateThirdAuthProviderResponse) Reset() {
 	*x = MemberTenantServiceCreateThirdAuthProviderResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[69]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8020,7 +7840,7 @@ func (x *MemberTenantServiceCreateThirdAuthProviderResponse) String() string {
 func (*MemberTenantServiceCreateThirdAuthProviderResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCreateThirdAuthProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[69]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8033,7 +7853,7 @@ func (x *MemberTenantServiceCreateThirdAuthProviderResponse) ProtoReflect() prot
 
 // Deprecated: Use MemberTenantServiceCreateThirdAuthProviderResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCreateThirdAuthProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{69}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *MemberTenantServiceCreateThirdAuthProviderResponse) GetId() string {
@@ -8177,7 +7997,7 @@ type MemberTenantServiceUpdateThirdAuthProviderRequest struct {
 
 func (x *MemberTenantServiceUpdateThirdAuthProviderRequest) Reset() {
 	*x = MemberTenantServiceUpdateThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[70]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8189,7 +8009,7 @@ func (x *MemberTenantServiceUpdateThirdAuthProviderRequest) String() string {
 func (*MemberTenantServiceUpdateThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceUpdateThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[70]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8202,7 +8022,7 @@ func (x *MemberTenantServiceUpdateThirdAuthProviderRequest) ProtoReflect() proto
 
 // Deprecated: Use MemberTenantServiceUpdateThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceUpdateThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{70}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *MemberTenantServiceUpdateThirdAuthProviderRequest) GetId() string {
@@ -8341,7 +8161,7 @@ type MemberTenantServiceUpdateThirdAuthProviderResponse struct {
 
 func (x *MemberTenantServiceUpdateThirdAuthProviderResponse) Reset() {
 	*x = MemberTenantServiceUpdateThirdAuthProviderResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[71]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8353,7 +8173,7 @@ func (x *MemberTenantServiceUpdateThirdAuthProviderResponse) String() string {
 func (*MemberTenantServiceUpdateThirdAuthProviderResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceUpdateThirdAuthProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[71]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8366,7 +8186,7 @@ func (x *MemberTenantServiceUpdateThirdAuthProviderResponse) ProtoReflect() prot
 
 // Deprecated: Use MemberTenantServiceUpdateThirdAuthProviderResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceUpdateThirdAuthProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{71}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *MemberTenantServiceUpdateThirdAuthProviderResponse) GetId() string {
@@ -8484,7 +8304,7 @@ type MemberTenantServiceGetThirdAuthProviderRequest struct {
 
 func (x *MemberTenantServiceGetThirdAuthProviderRequest) Reset() {
 	*x = MemberTenantServiceGetThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[72]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8496,7 +8316,7 @@ func (x *MemberTenantServiceGetThirdAuthProviderRequest) String() string {
 func (*MemberTenantServiceGetThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[72]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8509,7 +8329,7 @@ func (x *MemberTenantServiceGetThirdAuthProviderRequest) ProtoReflect() protoref
 
 // Deprecated: Use MemberTenantServiceGetThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{72}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *MemberTenantServiceGetThirdAuthProviderRequest) GetId() string {
@@ -8557,7 +8377,7 @@ type MemberTenantServiceGetThirdAuthProviderResponse struct {
 
 func (x *MemberTenantServiceGetThirdAuthProviderResponse) Reset() {
 	*x = MemberTenantServiceGetThirdAuthProviderResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[73]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8569,7 +8389,7 @@ func (x *MemberTenantServiceGetThirdAuthProviderResponse) String() string {
 func (*MemberTenantServiceGetThirdAuthProviderResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetThirdAuthProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[73]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8582,7 +8402,7 @@ func (x *MemberTenantServiceGetThirdAuthProviderResponse) ProtoReflect() protore
 
 // Deprecated: Use MemberTenantServiceGetThirdAuthProviderResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetThirdAuthProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{73}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *MemberTenantServiceGetThirdAuthProviderResponse) GetId() string {
@@ -8699,7 +8519,7 @@ type MemberTenantServiceBatchGetThirdAuthProvidersRequest struct {
 
 func (x *MemberTenantServiceBatchGetThirdAuthProvidersRequest) Reset() {
 	*x = MemberTenantServiceBatchGetThirdAuthProvidersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[74]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8711,7 +8531,7 @@ func (x *MemberTenantServiceBatchGetThirdAuthProvidersRequest) String() string {
 func (*MemberTenantServiceBatchGetThirdAuthProvidersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchGetThirdAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[74]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8724,7 +8544,7 @@ func (x *MemberTenantServiceBatchGetThirdAuthProvidersRequest) ProtoReflect() pr
 
 // Deprecated: Use MemberTenantServiceBatchGetThirdAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchGetThirdAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{74}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *MemberTenantServiceBatchGetThirdAuthProvidersRequest) GetIds() []string {
@@ -8743,7 +8563,7 @@ type MemberTenantServiceBatchGetThirdAuthProvidersResponse struct {
 
 func (x *MemberTenantServiceBatchGetThirdAuthProvidersResponse) Reset() {
 	*x = MemberTenantServiceBatchGetThirdAuthProvidersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[75]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8755,7 +8575,7 @@ func (x *MemberTenantServiceBatchGetThirdAuthProvidersResponse) String() string 
 func (*MemberTenantServiceBatchGetThirdAuthProvidersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceBatchGetThirdAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[75]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8768,7 +8588,7 @@ func (x *MemberTenantServiceBatchGetThirdAuthProvidersResponse) ProtoReflect() p
 
 // Deprecated: Use MemberTenantServiceBatchGetThirdAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceBatchGetThirdAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{75}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *MemberTenantServiceBatchGetThirdAuthProvidersResponse) GetData() []*ThirdAuthProviderDetailReply {
@@ -8787,7 +8607,7 @@ type MemberTenantServiceDeleteThirdAuthProvidersRequest struct {
 
 func (x *MemberTenantServiceDeleteThirdAuthProvidersRequest) Reset() {
 	*x = MemberTenantServiceDeleteThirdAuthProvidersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[76]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8799,7 +8619,7 @@ func (x *MemberTenantServiceDeleteThirdAuthProvidersRequest) String() string {
 func (*MemberTenantServiceDeleteThirdAuthProvidersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceDeleteThirdAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[76]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8812,7 +8632,7 @@ func (x *MemberTenantServiceDeleteThirdAuthProvidersRequest) ProtoReflect() prot
 
 // Deprecated: Use MemberTenantServiceDeleteThirdAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDeleteThirdAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{76}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *MemberTenantServiceDeleteThirdAuthProvidersRequest) GetIds() []string {
@@ -8831,7 +8651,7 @@ type MemberTenantServiceDeleteThirdAuthProvidersResponse struct {
 
 func (x *MemberTenantServiceDeleteThirdAuthProvidersResponse) Reset() {
 	*x = MemberTenantServiceDeleteThirdAuthProvidersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[77]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8843,7 +8663,7 @@ func (x *MemberTenantServiceDeleteThirdAuthProvidersResponse) String() string {
 func (*MemberTenantServiceDeleteThirdAuthProvidersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceDeleteThirdAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[77]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8856,7 +8676,7 @@ func (x *MemberTenantServiceDeleteThirdAuthProvidersResponse) ProtoReflect() pro
 
 // Deprecated: Use MemberTenantServiceDeleteThirdAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDeleteThirdAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{77}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *MemberTenantServiceDeleteThirdAuthProvidersResponse) GetValue() int64 {
@@ -8932,7 +8752,7 @@ type MemberTenantServiceFindUniqueThirdAuthProviderRequest struct {
 
 func (x *MemberTenantServiceFindUniqueThirdAuthProviderRequest) Reset() {
 	*x = MemberTenantServiceFindUniqueThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[78]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8944,7 +8764,7 @@ func (x *MemberTenantServiceFindUniqueThirdAuthProviderRequest) String() string 
 func (*MemberTenantServiceFindUniqueThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceFindUniqueThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[78]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8957,7 +8777,7 @@ func (x *MemberTenantServiceFindUniqueThirdAuthProviderRequest) ProtoReflect() p
 
 // Deprecated: Use MemberTenantServiceFindUniqueThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceFindUniqueThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{78}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MemberTenantServiceFindUniqueThirdAuthProviderRequest) GetId() string {
@@ -9201,7 +9021,7 @@ type MemberTenantServiceFindUniqueThirdAuthProviderResponse struct {
 
 func (x *MemberTenantServiceFindUniqueThirdAuthProviderResponse) Reset() {
 	*x = MemberTenantServiceFindUniqueThirdAuthProviderResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[79]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9213,7 +9033,7 @@ func (x *MemberTenantServiceFindUniqueThirdAuthProviderResponse) String() string
 func (*MemberTenantServiceFindUniqueThirdAuthProviderResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceFindUniqueThirdAuthProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[79]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9226,7 +9046,7 @@ func (x *MemberTenantServiceFindUniqueThirdAuthProviderResponse) ProtoReflect() 
 
 // Deprecated: Use MemberTenantServiceFindUniqueThirdAuthProviderResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceFindUniqueThirdAuthProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{79}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *MemberTenantServiceFindUniqueThirdAuthProviderResponse) GetId() string {
@@ -9400,7 +9220,7 @@ type MemberTenantServiceQueryThirdAuthProviderRowsRequest struct {
 
 func (x *MemberTenantServiceQueryThirdAuthProviderRowsRequest) Reset() {
 	*x = MemberTenantServiceQueryThirdAuthProviderRowsRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[80]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9412,7 +9232,7 @@ func (x *MemberTenantServiceQueryThirdAuthProviderRowsRequest) String() string {
 func (*MemberTenantServiceQueryThirdAuthProviderRowsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryThirdAuthProviderRowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[80]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9425,7 +9245,7 @@ func (x *MemberTenantServiceQueryThirdAuthProviderRowsRequest) ProtoReflect() pr
 
 // Deprecated: Use MemberTenantServiceQueryThirdAuthProviderRowsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryThirdAuthProviderRowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{80}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *MemberTenantServiceQueryThirdAuthProviderRowsRequest) GetId() string {
@@ -9640,7 +9460,7 @@ type MemberTenantServiceQueryThirdAuthProviderRowsResponse struct {
 
 func (x *MemberTenantServiceQueryThirdAuthProviderRowsResponse) Reset() {
 	*x = MemberTenantServiceQueryThirdAuthProviderRowsResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[81]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9652,7 +9472,7 @@ func (x *MemberTenantServiceQueryThirdAuthProviderRowsResponse) String() string 
 func (*MemberTenantServiceQueryThirdAuthProviderRowsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryThirdAuthProviderRowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[81]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9665,7 +9485,7 @@ func (x *MemberTenantServiceQueryThirdAuthProviderRowsResponse) ProtoReflect() p
 
 // Deprecated: Use MemberTenantServiceQueryThirdAuthProviderRowsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryThirdAuthProviderRowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{81}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *MemberTenantServiceQueryThirdAuthProviderRowsResponse) GetData() []*ThirdAuthProviderRowsItem {
@@ -9741,7 +9561,7 @@ type MemberTenantServiceCountThirdAuthProvidersRequest struct {
 
 func (x *MemberTenantServiceCountThirdAuthProvidersRequest) Reset() {
 	*x = MemberTenantServiceCountThirdAuthProvidersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[82]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9753,7 +9573,7 @@ func (x *MemberTenantServiceCountThirdAuthProvidersRequest) String() string {
 func (*MemberTenantServiceCountThirdAuthProvidersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCountThirdAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[82]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9766,7 +9586,7 @@ func (x *MemberTenantServiceCountThirdAuthProvidersRequest) ProtoReflect() proto
 
 // Deprecated: Use MemberTenantServiceCountThirdAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCountThirdAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{82}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *MemberTenantServiceCountThirdAuthProvidersRequest) GetId() string {
@@ -9981,7 +9801,7 @@ type MemberTenantServiceCountThirdAuthProvidersResponse struct {
 
 func (x *MemberTenantServiceCountThirdAuthProvidersResponse) Reset() {
 	*x = MemberTenantServiceCountThirdAuthProvidersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[83]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9993,7 +9813,7 @@ func (x *MemberTenantServiceCountThirdAuthProvidersResponse) String() string {
 func (*MemberTenantServiceCountThirdAuthProvidersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCountThirdAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[83]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10006,7 +9826,7 @@ func (x *MemberTenantServiceCountThirdAuthProvidersResponse) ProtoReflect() prot
 
 // Deprecated: Use MemberTenantServiceCountThirdAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCountThirdAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{83}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *MemberTenantServiceCountThirdAuthProvidersResponse) GetValue() int64 {
@@ -10084,7 +9904,7 @@ type MemberTenantServiceListThirdAuthProvidersRequest struct {
 
 func (x *MemberTenantServiceListThirdAuthProvidersRequest) Reset() {
 	*x = MemberTenantServiceListThirdAuthProvidersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[84]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10096,7 +9916,7 @@ func (x *MemberTenantServiceListThirdAuthProvidersRequest) String() string {
 func (*MemberTenantServiceListThirdAuthProvidersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceListThirdAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[84]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10109,7 +9929,7 @@ func (x *MemberTenantServiceListThirdAuthProvidersRequest) ProtoReflect() protor
 
 // Deprecated: Use MemberTenantServiceListThirdAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceListThirdAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{84}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *MemberTenantServiceListThirdAuthProvidersRequest) GetId() string {
@@ -10340,7 +10160,7 @@ type MemberTenantServiceListThirdAuthProvidersResponse struct {
 
 func (x *MemberTenantServiceListThirdAuthProvidersResponse) Reset() {
 	*x = MemberTenantServiceListThirdAuthProvidersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[85]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10352,7 +10172,7 @@ func (x *MemberTenantServiceListThirdAuthProvidersResponse) String() string {
 func (*MemberTenantServiceListThirdAuthProvidersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceListThirdAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[85]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10365,7 +10185,7 @@ func (x *MemberTenantServiceListThirdAuthProvidersResponse) ProtoReflect() proto
 
 // Deprecated: Use MemberTenantServiceListThirdAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceListThirdAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{85}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *MemberTenantServiceListThirdAuthProvidersResponse) GetData() []*ThirdAuthProviderRowsItem {
@@ -10412,7 +10232,7 @@ type MemberTenantServiceEnableThirdAuthProvidersRequest struct {
 
 func (x *MemberTenantServiceEnableThirdAuthProvidersRequest) Reset() {
 	*x = MemberTenantServiceEnableThirdAuthProvidersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[86]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10424,7 +10244,7 @@ func (x *MemberTenantServiceEnableThirdAuthProvidersRequest) String() string {
 func (*MemberTenantServiceEnableThirdAuthProvidersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceEnableThirdAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[86]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10437,7 +10257,7 @@ func (x *MemberTenantServiceEnableThirdAuthProvidersRequest) ProtoReflect() prot
 
 // Deprecated: Use MemberTenantServiceEnableThirdAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceEnableThirdAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{86}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *MemberTenantServiceEnableThirdAuthProvidersRequest) GetIds() []string {
@@ -10456,7 +10276,7 @@ type MemberTenantServiceEnableThirdAuthProvidersResponse struct {
 
 func (x *MemberTenantServiceEnableThirdAuthProvidersResponse) Reset() {
 	*x = MemberTenantServiceEnableThirdAuthProvidersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[87]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10468,7 +10288,7 @@ func (x *MemberTenantServiceEnableThirdAuthProvidersResponse) String() string {
 func (*MemberTenantServiceEnableThirdAuthProvidersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceEnableThirdAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[87]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10481,7 +10301,7 @@ func (x *MemberTenantServiceEnableThirdAuthProvidersResponse) ProtoReflect() pro
 
 // Deprecated: Use MemberTenantServiceEnableThirdAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceEnableThirdAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{87}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *MemberTenantServiceEnableThirdAuthProvidersResponse) GetValue() int64 {
@@ -10500,7 +10320,7 @@ type MemberTenantServiceDisableThirdAuthProvidersRequest struct {
 
 func (x *MemberTenantServiceDisableThirdAuthProvidersRequest) Reset() {
 	*x = MemberTenantServiceDisableThirdAuthProvidersRequest{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[88]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10512,7 +10332,7 @@ func (x *MemberTenantServiceDisableThirdAuthProvidersRequest) String() string {
 func (*MemberTenantServiceDisableThirdAuthProvidersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceDisableThirdAuthProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[88]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10525,7 +10345,7 @@ func (x *MemberTenantServiceDisableThirdAuthProvidersRequest) ProtoReflect() pro
 
 // Deprecated: Use MemberTenantServiceDisableThirdAuthProvidersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDisableThirdAuthProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{88}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *MemberTenantServiceDisableThirdAuthProvidersRequest) GetIds() []string {
@@ -10544,7 +10364,7 @@ type MemberTenantServiceDisableThirdAuthProvidersResponse struct {
 
 func (x *MemberTenantServiceDisableThirdAuthProvidersResponse) Reset() {
 	*x = MemberTenantServiceDisableThirdAuthProvidersResponse{}
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[89]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10556,7 +10376,7 @@ func (x *MemberTenantServiceDisableThirdAuthProvidersResponse) String() string {
 func (*MemberTenantServiceDisableThirdAuthProvidersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceDisableThirdAuthProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_auto_proto_msgTypes[89]
+	mi := &file_shared_member_v1_message_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10569,7 +10389,7 @@ func (x *MemberTenantServiceDisableThirdAuthProvidersResponse) ProtoReflect() pr
 
 // Deprecated: Use MemberTenantServiceDisableThirdAuthProvidersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceDisableThirdAuthProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{89}
+	return file_shared_member_v1_message_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *MemberTenantServiceDisableThirdAuthProvidersResponse) GetValue() int64 {
@@ -10910,31 +10730,7 @@ const file_shared_member_v1_message_auto_proto_rawDesc = "" +
 	"+MemberTenantServiceDisableIdentitiesRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"D\n" +
 	",MemberTenantServiceDisableIdentitiesResponse\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\x03R\x05value\"x\n" +
-	"'MemberTenantServiceRestoreMemberRequest\x12'\n" +
-	"\trecord_id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordId\x12$\n" +
-	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xba\x03\n" +
-	"(MemberTenantServiceRestoreMemberResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
-	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x1c\n" +
-	"\auser_id\x18\x03 \x01(\tH\x01R\x06userId\x88\x01\x01\x12\x1a\n" +
-	"\bverified\x18\x05 \x01(\bR\bverified\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12'\n" +
-	"\fphone_prefix\x18\xcf\x01 \x01(\tH\x02R\vphonePrefix\x88\x01\x01\x12\x1a\n" +
-	"\x05phone\x18\xd0\x01 \x01(\tH\x03R\x05phone\x88\x01\x01\x12\x18\n" +
-	"\x04mail\x18\xd1\x01 \x01(\tH\x04R\x04mail\x88\x01\x01\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switchB\a\n" +
-	"\x05_nameB\n" +
-	"\n" +
-	"\b_user_idB\x0f\n" +
-	"\r_phone_prefixB\b\n" +
-	"\x06_phoneB\a\n" +
-	"\x05_mail\"\xed\x02\n" +
+	"\x05value\x18\x01 \x01(\x03R\x05value\"\xed\x02\n" +
 	"&MemberTenantServiceCreateMemberRequest\x122\n" +
 	"\x04name\x18\x02 \x01(\tB\x19\xbaH\x16r\x14\x18?2\x10(?s)^(.{4,63})?$H\x00R\x04name\x88\x01\x01\x12%\n" +
 	"\auser_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?H\x01R\x06userId\x88\x01\x01\x12\x1a\n" +
@@ -12054,7 +11850,7 @@ func file_shared_member_v1_message_auto_proto_rawDescGZIP() []byte {
 	return file_shared_member_v1_message_auto_proto_rawDescData
 }
 
-var file_shared_member_v1_message_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 90)
+var file_shared_member_v1_message_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 88)
 var file_shared_member_v1_message_auto_proto_goTypes = []any{
 	(*MemberTenantServiceHealthRequest)(nil),                       // 0: shared.member.v1.MemberTenantServiceHealthRequest
 	(*MemberTenantServiceHealthResponse)(nil),                      // 1: shared.member.v1.MemberTenantServiceHealthResponse
@@ -12082,348 +11878,344 @@ var file_shared_member_v1_message_auto_proto_goTypes = []any{
 	(*MemberTenantServiceEnableIdentitiesResponse)(nil),            // 23: shared.member.v1.MemberTenantServiceEnableIdentitiesResponse
 	(*MemberTenantServiceDisableIdentitiesRequest)(nil),            // 24: shared.member.v1.MemberTenantServiceDisableIdentitiesRequest
 	(*MemberTenantServiceDisableIdentitiesResponse)(nil),           // 25: shared.member.v1.MemberTenantServiceDisableIdentitiesResponse
-	(*MemberTenantServiceRestoreMemberRequest)(nil),                // 26: shared.member.v1.MemberTenantServiceRestoreMemberRequest
-	(*MemberTenantServiceRestoreMemberResponse)(nil),               // 27: shared.member.v1.MemberTenantServiceRestoreMemberResponse
-	(*MemberTenantServiceCreateMemberRequest)(nil),                 // 28: shared.member.v1.MemberTenantServiceCreateMemberRequest
-	(*MemberTenantServiceCreateMemberResponse)(nil),                // 29: shared.member.v1.MemberTenantServiceCreateMemberResponse
-	(*MemberTenantServiceBatchCreateMembersRequest)(nil),           // 30: shared.member.v1.MemberTenantServiceBatchCreateMembersRequest
-	(*MemberTenantServiceBatchCreateMembersResponse)(nil),          // 31: shared.member.v1.MemberTenantServiceBatchCreateMembersResponse
-	(*MemberTenantServiceUpdateMemberRequest)(nil),                 // 32: shared.member.v1.MemberTenantServiceUpdateMemberRequest
-	(*MemberTenantServiceUpdateMemberResponse)(nil),                // 33: shared.member.v1.MemberTenantServiceUpdateMemberResponse
-	(*MemberTenantServiceBatchUpdateMembersRequest)(nil),           // 34: shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest
-	(*MemberTenantServiceBatchUpdateMembersResponse)(nil),          // 35: shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse
-	(*MemberTenantServiceGetMemberRequest)(nil),                    // 36: shared.member.v1.MemberTenantServiceGetMemberRequest
-	(*MemberTenantServiceGetMemberResponse)(nil),                   // 37: shared.member.v1.MemberTenantServiceGetMemberResponse
-	(*MemberTenantServiceBatchGetMembersRequest)(nil),              // 38: shared.member.v1.MemberTenantServiceBatchGetMembersRequest
-	(*MemberTenantServiceBatchGetMembersResponse)(nil),             // 39: shared.member.v1.MemberTenantServiceBatchGetMembersResponse
-	(*MemberTenantServiceDeleteMembersRequest)(nil),                // 40: shared.member.v1.MemberTenantServiceDeleteMembersRequest
-	(*MemberTenantServiceDeleteMembersResponse)(nil),               // 41: shared.member.v1.MemberTenantServiceDeleteMembersResponse
-	(*MemberTenantServiceFindUniqueMemberRequest)(nil),             // 42: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest
-	(*MemberTenantServiceFindUniqueMemberResponse)(nil),            // 43: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse
-	(*MemberTenantServiceQueryMemberRowsRequest)(nil),              // 44: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest
-	(*MemberTenantServiceQueryMemberRowsResponse)(nil),             // 45: shared.member.v1.MemberTenantServiceQueryMemberRowsResponse
-	(*MemberTenantServiceCountMembersRequest)(nil),                 // 46: shared.member.v1.MemberTenantServiceCountMembersRequest
-	(*MemberTenantServiceCountMembersResponse)(nil),                // 47: shared.member.v1.MemberTenantServiceCountMembersResponse
-	(*MemberTenantServiceListMembersRequest)(nil),                  // 48: shared.member.v1.MemberTenantServiceListMembersRequest
-	(*MemberTenantServiceListMembersResponse)(nil),                 // 49: shared.member.v1.MemberTenantServiceListMembersResponse
-	(*MemberTenantServiceEnableMembersRequest)(nil),                // 50: shared.member.v1.MemberTenantServiceEnableMembersRequest
-	(*MemberTenantServiceEnableMembersResponse)(nil),               // 51: shared.member.v1.MemberTenantServiceEnableMembersResponse
-	(*MemberTenantServiceDisableMembersRequest)(nil),               // 52: shared.member.v1.MemberTenantServiceDisableMembersRequest
-	(*MemberTenantServiceDisableMembersResponse)(nil),              // 53: shared.member.v1.MemberTenantServiceDisableMembersResponse
-	(*MemberTenantServiceGetThirdAccountRequest)(nil),              // 54: shared.member.v1.MemberTenantServiceGetThirdAccountRequest
-	(*MemberTenantServiceGetThirdAccountResponse)(nil),             // 55: shared.member.v1.MemberTenantServiceGetThirdAccountResponse
-	(*MemberTenantServiceBatchGetThirdAccountsRequest)(nil),        // 56: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsRequest
-	(*MemberTenantServiceBatchGetThirdAccountsResponse)(nil),       // 57: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse
-	(*MemberTenantServiceDeleteThirdAccountsRequest)(nil),          // 58: shared.member.v1.MemberTenantServiceDeleteThirdAccountsRequest
-	(*MemberTenantServiceDeleteThirdAccountsResponse)(nil),         // 59: shared.member.v1.MemberTenantServiceDeleteThirdAccountsResponse
-	(*MemberTenantServiceFindUniqueThirdAccountRequest)(nil),       // 60: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest
-	(*MemberTenantServiceFindUniqueThirdAccountResponse)(nil),      // 61: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse
-	(*MemberTenantServiceQueryThirdAccountRowsRequest)(nil),        // 62: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest
-	(*MemberTenantServiceQueryThirdAccountRowsResponse)(nil),       // 63: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse
-	(*MemberTenantServiceCountThirdAccountsRequest)(nil),           // 64: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest
-	(*MemberTenantServiceCountThirdAccountsResponse)(nil),          // 65: shared.member.v1.MemberTenantServiceCountThirdAccountsResponse
-	(*MemberTenantServiceListThirdAccountsRequest)(nil),            // 66: shared.member.v1.MemberTenantServiceListThirdAccountsRequest
-	(*MemberTenantServiceListThirdAccountsResponse)(nil),           // 67: shared.member.v1.MemberTenantServiceListThirdAccountsResponse
-	(*MemberTenantServiceCreateThirdAuthProviderRequest)(nil),      // 68: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest
-	(*MemberTenantServiceCreateThirdAuthProviderResponse)(nil),     // 69: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse
-	(*MemberTenantServiceUpdateThirdAuthProviderRequest)(nil),      // 70: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest
-	(*MemberTenantServiceUpdateThirdAuthProviderResponse)(nil),     // 71: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse
-	(*MemberTenantServiceGetThirdAuthProviderRequest)(nil),         // 72: shared.member.v1.MemberTenantServiceGetThirdAuthProviderRequest
-	(*MemberTenantServiceGetThirdAuthProviderResponse)(nil),        // 73: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse
-	(*MemberTenantServiceBatchGetThirdAuthProvidersRequest)(nil),   // 74: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersRequest
-	(*MemberTenantServiceBatchGetThirdAuthProvidersResponse)(nil),  // 75: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse
-	(*MemberTenantServiceDeleteThirdAuthProvidersRequest)(nil),     // 76: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersRequest
-	(*MemberTenantServiceDeleteThirdAuthProvidersResponse)(nil),    // 77: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersResponse
-	(*MemberTenantServiceFindUniqueThirdAuthProviderRequest)(nil),  // 78: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest
-	(*MemberTenantServiceFindUniqueThirdAuthProviderResponse)(nil), // 79: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse
-	(*MemberTenantServiceQueryThirdAuthProviderRowsRequest)(nil),   // 80: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest
-	(*MemberTenantServiceQueryThirdAuthProviderRowsResponse)(nil),  // 81: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse
-	(*MemberTenantServiceCountThirdAuthProvidersRequest)(nil),      // 82: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest
-	(*MemberTenantServiceCountThirdAuthProvidersResponse)(nil),     // 83: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersResponse
-	(*MemberTenantServiceListThirdAuthProvidersRequest)(nil),       // 84: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest
-	(*MemberTenantServiceListThirdAuthProvidersResponse)(nil),      // 85: shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse
-	(*MemberTenantServiceEnableThirdAuthProvidersRequest)(nil),     // 86: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersRequest
-	(*MemberTenantServiceEnableThirdAuthProvidersResponse)(nil),    // 87: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersResponse
-	(*MemberTenantServiceDisableThirdAuthProvidersRequest)(nil),    // 88: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersRequest
-	(*MemberTenantServiceDisableThirdAuthProvidersResponse)(nil),   // 89: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersResponse
-	(*structpb.Struct)(nil),                                        // 90: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),                                  // 91: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),                                  // 92: google.protobuf.FieldMask
-	(*IdentityDetailReply)(nil),                                    // 93: shared.member.v1.IdentityDetailReply
-	(*v1.SortOrder)(nil),                                           // 94: apicommon.v1.SortOrder
-	(*MemberDetailReply)(nil),                                      // 95: shared.member.v1.MemberDetailReply
-	(*ThirdAccountDetailReply)(nil),                                // 96: shared.member.v1.ThirdAccountDetailReply
-	(*OAuthConfig)(nil),                                            // 97: shared.member.v1.OAuthConfig
-	(*ThirdAuthProviderDetailReply)(nil),                           // 98: shared.member.v1.ThirdAuthProviderDetailReply
-	(*ThirdAuthProviderRowsItem)(nil),                              // 99: shared.member.v1.ThirdAuthProviderRowsItem
+	(*MemberTenantServiceCreateMemberRequest)(nil),                 // 26: shared.member.v1.MemberTenantServiceCreateMemberRequest
+	(*MemberTenantServiceCreateMemberResponse)(nil),                // 27: shared.member.v1.MemberTenantServiceCreateMemberResponse
+	(*MemberTenantServiceBatchCreateMembersRequest)(nil),           // 28: shared.member.v1.MemberTenantServiceBatchCreateMembersRequest
+	(*MemberTenantServiceBatchCreateMembersResponse)(nil),          // 29: shared.member.v1.MemberTenantServiceBatchCreateMembersResponse
+	(*MemberTenantServiceUpdateMemberRequest)(nil),                 // 30: shared.member.v1.MemberTenantServiceUpdateMemberRequest
+	(*MemberTenantServiceUpdateMemberResponse)(nil),                // 31: shared.member.v1.MemberTenantServiceUpdateMemberResponse
+	(*MemberTenantServiceBatchUpdateMembersRequest)(nil),           // 32: shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest
+	(*MemberTenantServiceBatchUpdateMembersResponse)(nil),          // 33: shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse
+	(*MemberTenantServiceGetMemberRequest)(nil),                    // 34: shared.member.v1.MemberTenantServiceGetMemberRequest
+	(*MemberTenantServiceGetMemberResponse)(nil),                   // 35: shared.member.v1.MemberTenantServiceGetMemberResponse
+	(*MemberTenantServiceBatchGetMembersRequest)(nil),              // 36: shared.member.v1.MemberTenantServiceBatchGetMembersRequest
+	(*MemberTenantServiceBatchGetMembersResponse)(nil),             // 37: shared.member.v1.MemberTenantServiceBatchGetMembersResponse
+	(*MemberTenantServiceDeleteMembersRequest)(nil),                // 38: shared.member.v1.MemberTenantServiceDeleteMembersRequest
+	(*MemberTenantServiceDeleteMembersResponse)(nil),               // 39: shared.member.v1.MemberTenantServiceDeleteMembersResponse
+	(*MemberTenantServiceFindUniqueMemberRequest)(nil),             // 40: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest
+	(*MemberTenantServiceFindUniqueMemberResponse)(nil),            // 41: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse
+	(*MemberTenantServiceQueryMemberRowsRequest)(nil),              // 42: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest
+	(*MemberTenantServiceQueryMemberRowsResponse)(nil),             // 43: shared.member.v1.MemberTenantServiceQueryMemberRowsResponse
+	(*MemberTenantServiceCountMembersRequest)(nil),                 // 44: shared.member.v1.MemberTenantServiceCountMembersRequest
+	(*MemberTenantServiceCountMembersResponse)(nil),                // 45: shared.member.v1.MemberTenantServiceCountMembersResponse
+	(*MemberTenantServiceListMembersRequest)(nil),                  // 46: shared.member.v1.MemberTenantServiceListMembersRequest
+	(*MemberTenantServiceListMembersResponse)(nil),                 // 47: shared.member.v1.MemberTenantServiceListMembersResponse
+	(*MemberTenantServiceEnableMembersRequest)(nil),                // 48: shared.member.v1.MemberTenantServiceEnableMembersRequest
+	(*MemberTenantServiceEnableMembersResponse)(nil),               // 49: shared.member.v1.MemberTenantServiceEnableMembersResponse
+	(*MemberTenantServiceDisableMembersRequest)(nil),               // 50: shared.member.v1.MemberTenantServiceDisableMembersRequest
+	(*MemberTenantServiceDisableMembersResponse)(nil),              // 51: shared.member.v1.MemberTenantServiceDisableMembersResponse
+	(*MemberTenantServiceGetThirdAccountRequest)(nil),              // 52: shared.member.v1.MemberTenantServiceGetThirdAccountRequest
+	(*MemberTenantServiceGetThirdAccountResponse)(nil),             // 53: shared.member.v1.MemberTenantServiceGetThirdAccountResponse
+	(*MemberTenantServiceBatchGetThirdAccountsRequest)(nil),        // 54: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsRequest
+	(*MemberTenantServiceBatchGetThirdAccountsResponse)(nil),       // 55: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse
+	(*MemberTenantServiceDeleteThirdAccountsRequest)(nil),          // 56: shared.member.v1.MemberTenantServiceDeleteThirdAccountsRequest
+	(*MemberTenantServiceDeleteThirdAccountsResponse)(nil),         // 57: shared.member.v1.MemberTenantServiceDeleteThirdAccountsResponse
+	(*MemberTenantServiceFindUniqueThirdAccountRequest)(nil),       // 58: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest
+	(*MemberTenantServiceFindUniqueThirdAccountResponse)(nil),      // 59: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse
+	(*MemberTenantServiceQueryThirdAccountRowsRequest)(nil),        // 60: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest
+	(*MemberTenantServiceQueryThirdAccountRowsResponse)(nil),       // 61: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse
+	(*MemberTenantServiceCountThirdAccountsRequest)(nil),           // 62: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest
+	(*MemberTenantServiceCountThirdAccountsResponse)(nil),          // 63: shared.member.v1.MemberTenantServiceCountThirdAccountsResponse
+	(*MemberTenantServiceListThirdAccountsRequest)(nil),            // 64: shared.member.v1.MemberTenantServiceListThirdAccountsRequest
+	(*MemberTenantServiceListThirdAccountsResponse)(nil),           // 65: shared.member.v1.MemberTenantServiceListThirdAccountsResponse
+	(*MemberTenantServiceCreateThirdAuthProviderRequest)(nil),      // 66: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest
+	(*MemberTenantServiceCreateThirdAuthProviderResponse)(nil),     // 67: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse
+	(*MemberTenantServiceUpdateThirdAuthProviderRequest)(nil),      // 68: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest
+	(*MemberTenantServiceUpdateThirdAuthProviderResponse)(nil),     // 69: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse
+	(*MemberTenantServiceGetThirdAuthProviderRequest)(nil),         // 70: shared.member.v1.MemberTenantServiceGetThirdAuthProviderRequest
+	(*MemberTenantServiceGetThirdAuthProviderResponse)(nil),        // 71: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse
+	(*MemberTenantServiceBatchGetThirdAuthProvidersRequest)(nil),   // 72: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersRequest
+	(*MemberTenantServiceBatchGetThirdAuthProvidersResponse)(nil),  // 73: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse
+	(*MemberTenantServiceDeleteThirdAuthProvidersRequest)(nil),     // 74: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersRequest
+	(*MemberTenantServiceDeleteThirdAuthProvidersResponse)(nil),    // 75: shared.member.v1.MemberTenantServiceDeleteThirdAuthProvidersResponse
+	(*MemberTenantServiceFindUniqueThirdAuthProviderRequest)(nil),  // 76: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest
+	(*MemberTenantServiceFindUniqueThirdAuthProviderResponse)(nil), // 77: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse
+	(*MemberTenantServiceQueryThirdAuthProviderRowsRequest)(nil),   // 78: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest
+	(*MemberTenantServiceQueryThirdAuthProviderRowsResponse)(nil),  // 79: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse
+	(*MemberTenantServiceCountThirdAuthProvidersRequest)(nil),      // 80: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest
+	(*MemberTenantServiceCountThirdAuthProvidersResponse)(nil),     // 81: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersResponse
+	(*MemberTenantServiceListThirdAuthProvidersRequest)(nil),       // 82: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest
+	(*MemberTenantServiceListThirdAuthProvidersResponse)(nil),      // 83: shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse
+	(*MemberTenantServiceEnableThirdAuthProvidersRequest)(nil),     // 84: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersRequest
+	(*MemberTenantServiceEnableThirdAuthProvidersResponse)(nil),    // 85: shared.member.v1.MemberTenantServiceEnableThirdAuthProvidersResponse
+	(*MemberTenantServiceDisableThirdAuthProvidersRequest)(nil),    // 86: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersRequest
+	(*MemberTenantServiceDisableThirdAuthProvidersResponse)(nil),   // 87: shared.member.v1.MemberTenantServiceDisableThirdAuthProvidersResponse
+	(*structpb.Struct)(nil),                                        // 88: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),                                  // 89: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),                                  // 90: google.protobuf.FieldMask
+	(*IdentityDetailReply)(nil),                                    // 91: shared.member.v1.IdentityDetailReply
+	(*v1.SortOrder)(nil),                                           // 92: apicommon.v1.SortOrder
+	(*MemberDetailReply)(nil),                                      // 93: shared.member.v1.MemberDetailReply
+	(*ThirdAccountDetailReply)(nil),                                // 94: shared.member.v1.ThirdAccountDetailReply
+	(*OAuthConfig)(nil),                                            // 95: shared.member.v1.OAuthConfig
+	(*ThirdAuthProviderDetailReply)(nil),                           // 96: shared.member.v1.ThirdAuthProviderDetailReply
+	(*ThirdAuthProviderRowsItem)(nil),                              // 97: shared.member.v1.ThirdAuthProviderRowsItem
 }
 var file_shared_member_v1_message_auto_proto_depIdxs = []int32{
-	90,  // 0: shared.member.v1.MemberTenantServiceCreateIdentityRequest.extra:type_name -> google.protobuf.Struct
-	91,  // 1: shared.member.v1.MemberTenantServiceCreateIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 2: shared.member.v1.MemberTenantServiceCreateIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 3: shared.member.v1.MemberTenantServiceCreateIdentityResponse.extra:type_name -> google.protobuf.Struct
-	90,  // 4: shared.member.v1.MemberTenantServiceUpdateIdentityRequest.extra:type_name -> google.protobuf.Struct
-	92,  // 5: shared.member.v1.MemberTenantServiceUpdateIdentityRequest.update_mask:type_name -> google.protobuf.FieldMask
-	91,  // 6: shared.member.v1.MemberTenantServiceUpdateIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 7: shared.member.v1.MemberTenantServiceUpdateIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 8: shared.member.v1.MemberTenantServiceUpdateIdentityResponse.extra:type_name -> google.protobuf.Struct
-	91,  // 9: shared.member.v1.MemberTenantServiceGetIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 10: shared.member.v1.MemberTenantServiceGetIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 11: shared.member.v1.MemberTenantServiceGetIdentityResponse.extra:type_name -> google.protobuf.Struct
-	93,  // 12: shared.member.v1.MemberTenantServiceBatchGetIdentitiesResponse.data:type_name -> shared.member.v1.IdentityDetailReply
-	91,  // 13: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 14: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 15: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 16: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 17: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 18: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 19: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 20: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 21: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 22: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 23: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 24: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 25: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 26: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse.extra:type_name -> google.protobuf.Struct
-	91,  // 27: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 28: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 29: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 30: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 31: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 32: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 33: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 34: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 35: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 36: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 37: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	93,  // 38: shared.member.v1.MemberTenantServiceQueryIdentityRowsResponse.data:type_name -> shared.member.v1.IdentityDetailReply
-	91,  // 39: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 40: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 41: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 42: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 43: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 44: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 45: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 46: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 47: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 48: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 49: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 50: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 51: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 52: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 53: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 54: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 55: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 56: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 57: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 58: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 59: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 60: shared.member.v1.MemberTenantServiceListIdentitiesRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	93,  // 61: shared.member.v1.MemberTenantServiceListIdentitiesResponse.data:type_name -> shared.member.v1.IdentityDetailReply
-	91,  // 62: shared.member.v1.MemberTenantServiceRestoreMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 63: shared.member.v1.MemberTenantServiceRestoreMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 64: shared.member.v1.MemberTenantServiceCreateMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 65: shared.member.v1.MemberTenantServiceCreateMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	28,  // 66: shared.member.v1.MemberTenantServiceBatchCreateMembersRequest.data:type_name -> shared.member.v1.MemberTenantServiceCreateMemberRequest
-	95,  // 67: shared.member.v1.MemberTenantServiceBatchCreateMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
-	92,  // 68: shared.member.v1.MemberTenantServiceUpdateMemberRequest.update_mask:type_name -> google.protobuf.FieldMask
-	91,  // 69: shared.member.v1.MemberTenantServiceUpdateMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 70: shared.member.v1.MemberTenantServiceUpdateMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	32,  // 71: shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest.data:type_name -> shared.member.v1.MemberTenantServiceUpdateMemberRequest
-	95,  // 72: shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
-	91,  // 73: shared.member.v1.MemberTenantServiceGetMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 74: shared.member.v1.MemberTenantServiceGetMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	95,  // 75: shared.member.v1.MemberTenantServiceBatchGetMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
-	91,  // 76: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 77: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 78: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 79: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 80: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 81: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 82: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 83: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 84: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 85: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 86: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 87: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 88: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 89: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 90: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 91: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 92: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 93: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 94: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 95: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 96: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 97: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 98: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 99: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	95,  // 100: shared.member.v1.MemberTenantServiceQueryMemberRowsResponse.data:type_name -> shared.member.v1.MemberDetailReply
-	91,  // 101: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 102: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 103: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 104: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 105: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 106: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 107: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 108: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 109: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 110: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 111: shared.member.v1.MemberTenantServiceCountMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 112: shared.member.v1.MemberTenantServiceListMembersRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 113: shared.member.v1.MemberTenantServiceListMembersRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 114: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 115: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 116: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 117: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 118: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 119: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 120: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 121: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 122: shared.member.v1.MemberTenantServiceListMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	95,  // 123: shared.member.v1.MemberTenantServiceListMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
-	91,  // 124: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.last_login_time:type_name -> google.protobuf.Timestamp
-	91,  // 125: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 126: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 127: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.extra:type_name -> google.protobuf.Struct
-	96,  // 128: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse.data:type_name -> shared.member.v1.ThirdAccountDetailReply
-	91,  // 129: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time:type_name -> google.protobuf.Timestamp
-	91,  // 130: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 131: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 132: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 133: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 134: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 135: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 136: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 137: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 138: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 139: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 140: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 141: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 142: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 143: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 144: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 145: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.last_login_time:type_name -> google.protobuf.Timestamp
-	91,  // 146: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 147: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 148: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.extra:type_name -> google.protobuf.Struct
-	91,  // 149: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time:type_name -> google.protobuf.Timestamp
-	91,  // 150: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 151: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 152: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 153: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 154: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 155: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 156: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 157: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 158: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 159: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 160: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 161: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 162: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 163: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 164: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	96,  // 165: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse.data:type_name -> shared.member.v1.ThirdAccountDetailReply
-	91,  // 166: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time:type_name -> google.protobuf.Timestamp
-	91,  // 167: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 168: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 169: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 170: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 171: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 172: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 173: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 174: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 175: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 176: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 177: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 178: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 179: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 180: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 181: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 182: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time:type_name -> google.protobuf.Timestamp
-	91,  // 183: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 184: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 185: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 186: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 187: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 188: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 189: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 190: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 191: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 192: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 193: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 194: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 195: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 196: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 197: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	96,  // 198: shared.member.v1.MemberTenantServiceListThirdAccountsResponse.data:type_name -> shared.member.v1.ThirdAccountDetailReply
-	97,  // 199: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	97,  // 200: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	91,  // 201: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 202: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	97,  // 203: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	92,  // 204: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest.update_mask:type_name -> google.protobuf.FieldMask
-	97,  // 205: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	91,  // 206: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 207: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	97,  // 208: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	91,  // 209: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 210: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 211: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse.data:type_name -> shared.member.v1.ThirdAuthProviderDetailReply
-	91,  // 212: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 213: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 214: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 215: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 216: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 217: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 218: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 219: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 220: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 221: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 222: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	97,  // 223: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	91,  // 224: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 225: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 226: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 227: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 228: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 229: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 230: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 231: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 232: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 233: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 234: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 235: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 236: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	99,  // 237: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
-	91,  // 238: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 239: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 240: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 241: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 242: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 243: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 244: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 245: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 246: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 247: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 248: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	91,  // 249: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time:type_name -> google.protobuf.Timestamp
-	91,  // 250: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 251: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 252: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 253: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 254: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	91,  // 255: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	91,  // 256: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	91,  // 257: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	91,  // 258: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	94,  // 259: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	99,  // 260: shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
-	261, // [261:261] is the sub-list for method output_type
-	261, // [261:261] is the sub-list for method input_type
-	261, // [261:261] is the sub-list for extension type_name
-	261, // [261:261] is the sub-list for extension extendee
-	0,   // [0:261] is the sub-list for field type_name
+	88,  // 0: shared.member.v1.MemberTenantServiceCreateIdentityRequest.extra:type_name -> google.protobuf.Struct
+	89,  // 1: shared.member.v1.MemberTenantServiceCreateIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 2: shared.member.v1.MemberTenantServiceCreateIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
+	88,  // 3: shared.member.v1.MemberTenantServiceCreateIdentityResponse.extra:type_name -> google.protobuf.Struct
+	88,  // 4: shared.member.v1.MemberTenantServiceUpdateIdentityRequest.extra:type_name -> google.protobuf.Struct
+	90,  // 5: shared.member.v1.MemberTenantServiceUpdateIdentityRequest.update_mask:type_name -> google.protobuf.FieldMask
+	89,  // 6: shared.member.v1.MemberTenantServiceUpdateIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 7: shared.member.v1.MemberTenantServiceUpdateIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
+	88,  // 8: shared.member.v1.MemberTenantServiceUpdateIdentityResponse.extra:type_name -> google.protobuf.Struct
+	89,  // 9: shared.member.v1.MemberTenantServiceGetIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 10: shared.member.v1.MemberTenantServiceGetIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
+	88,  // 11: shared.member.v1.MemberTenantServiceGetIdentityResponse.extra:type_name -> google.protobuf.Struct
+	91,  // 12: shared.member.v1.MemberTenantServiceBatchGetIdentitiesResponse.data:type_name -> shared.member.v1.IdentityDetailReply
+	89,  // 13: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 14: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 15: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 16: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 17: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 18: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 19: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 20: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 21: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 22: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 23: shared.member.v1.MemberTenantServiceFindUniqueIdentityRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 24: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 25: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse.update_time:type_name -> google.protobuf.Timestamp
+	88,  // 26: shared.member.v1.MemberTenantServiceFindUniqueIdentityResponse.extra:type_name -> google.protobuf.Struct
+	89,  // 27: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 28: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 29: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 30: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 31: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 32: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 33: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 34: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 35: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 36: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 37: shared.member.v1.MemberTenantServiceQueryIdentityRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	91,  // 38: shared.member.v1.MemberTenantServiceQueryIdentityRowsResponse.data:type_name -> shared.member.v1.IdentityDetailReply
+	89,  // 39: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 40: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 41: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 42: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 43: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 44: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 45: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 46: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 47: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 48: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 49: shared.member.v1.MemberTenantServiceCountIdentitiesRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 50: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 51: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 52: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 53: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 54: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 55: shared.member.v1.MemberTenantServiceListIdentitiesRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 56: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 57: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 58: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 59: shared.member.v1.MemberTenantServiceListIdentitiesRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 60: shared.member.v1.MemberTenantServiceListIdentitiesRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	91,  // 61: shared.member.v1.MemberTenantServiceListIdentitiesResponse.data:type_name -> shared.member.v1.IdentityDetailReply
+	89,  // 62: shared.member.v1.MemberTenantServiceCreateMemberResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 63: shared.member.v1.MemberTenantServiceCreateMemberResponse.update_time:type_name -> google.protobuf.Timestamp
+	26,  // 64: shared.member.v1.MemberTenantServiceBatchCreateMembersRequest.data:type_name -> shared.member.v1.MemberTenantServiceCreateMemberRequest
+	93,  // 65: shared.member.v1.MemberTenantServiceBatchCreateMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
+	90,  // 66: shared.member.v1.MemberTenantServiceUpdateMemberRequest.update_mask:type_name -> google.protobuf.FieldMask
+	89,  // 67: shared.member.v1.MemberTenantServiceUpdateMemberResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 68: shared.member.v1.MemberTenantServiceUpdateMemberResponse.update_time:type_name -> google.protobuf.Timestamp
+	30,  // 69: shared.member.v1.MemberTenantServiceBatchUpdateMembersRequest.data:type_name -> shared.member.v1.MemberTenantServiceUpdateMemberRequest
+	93,  // 70: shared.member.v1.MemberTenantServiceBatchUpdateMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
+	89,  // 71: shared.member.v1.MemberTenantServiceGetMemberResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 72: shared.member.v1.MemberTenantServiceGetMemberResponse.update_time:type_name -> google.protobuf.Timestamp
+	93,  // 73: shared.member.v1.MemberTenantServiceBatchGetMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
+	89,  // 74: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 75: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 76: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 77: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 78: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 79: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 80: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 81: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 82: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 83: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 84: shared.member.v1.MemberTenantServiceFindUniqueMemberRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 85: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 86: shared.member.v1.MemberTenantServiceFindUniqueMemberResponse.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 87: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 88: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 89: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 90: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 91: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 92: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 93: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 94: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 95: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 96: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 97: shared.member.v1.MemberTenantServiceQueryMemberRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	93,  // 98: shared.member.v1.MemberTenantServiceQueryMemberRowsResponse.data:type_name -> shared.member.v1.MemberDetailReply
+	89,  // 99: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 100: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 101: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 102: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 103: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 104: shared.member.v1.MemberTenantServiceCountMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 105: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 106: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 107: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 108: shared.member.v1.MemberTenantServiceCountMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 109: shared.member.v1.MemberTenantServiceCountMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 110: shared.member.v1.MemberTenantServiceListMembersRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 111: shared.member.v1.MemberTenantServiceListMembersRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 112: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 113: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 114: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 115: shared.member.v1.MemberTenantServiceListMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 116: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 117: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 118: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 119: shared.member.v1.MemberTenantServiceListMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 120: shared.member.v1.MemberTenantServiceListMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	93,  // 121: shared.member.v1.MemberTenantServiceListMembersResponse.data:type_name -> shared.member.v1.MemberDetailReply
+	89,  // 122: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.last_login_time:type_name -> google.protobuf.Timestamp
+	89,  // 123: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 124: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.update_time:type_name -> google.protobuf.Timestamp
+	88,  // 125: shared.member.v1.MemberTenantServiceGetThirdAccountResponse.extra:type_name -> google.protobuf.Struct
+	94,  // 126: shared.member.v1.MemberTenantServiceBatchGetThirdAccountsResponse.data:type_name -> shared.member.v1.ThirdAccountDetailReply
+	89,  // 127: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time:type_name -> google.protobuf.Timestamp
+	89,  // 128: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 129: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 130: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 131: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 132: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 133: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 134: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 135: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 136: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 137: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 138: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 139: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 140: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 141: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 142: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 143: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.last_login_time:type_name -> google.protobuf.Timestamp
+	89,  // 144: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 145: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.update_time:type_name -> google.protobuf.Timestamp
+	88,  // 146: shared.member.v1.MemberTenantServiceFindUniqueThirdAccountResponse.extra:type_name -> google.protobuf.Struct
+	89,  // 147: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time:type_name -> google.protobuf.Timestamp
+	89,  // 148: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 149: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 150: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 151: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 152: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 153: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 154: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 155: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 156: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 157: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 158: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 159: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 160: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 161: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 162: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	94,  // 163: shared.member.v1.MemberTenantServiceQueryThirdAccountRowsResponse.data:type_name -> shared.member.v1.ThirdAccountDetailReply
+	89,  // 164: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time:type_name -> google.protobuf.Timestamp
+	89,  // 165: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 166: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 167: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 168: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 169: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 170: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 171: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 172: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 173: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 174: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 175: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 176: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 177: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 178: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 179: shared.member.v1.MemberTenantServiceCountThirdAccountsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 180: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time:type_name -> google.protobuf.Timestamp
+	89,  // 181: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 182: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 183: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 184: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 185: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 186: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 187: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 188: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 189: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 190: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 191: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 192: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 193: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 194: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 195: shared.member.v1.MemberTenantServiceListThirdAccountsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	94,  // 196: shared.member.v1.MemberTenantServiceListThirdAccountsResponse.data:type_name -> shared.member.v1.ThirdAccountDetailReply
+	95,  // 197: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	95,  // 198: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	89,  // 199: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 200: shared.member.v1.MemberTenantServiceCreateThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	95,  // 201: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	90,  // 202: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderRequest.update_mask:type_name -> google.protobuf.FieldMask
+	95,  // 203: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	89,  // 204: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 205: shared.member.v1.MemberTenantServiceUpdateThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	95,  // 206: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	89,  // 207: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 208: shared.member.v1.MemberTenantServiceGetThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	96,  // 209: shared.member.v1.MemberTenantServiceBatchGetThirdAuthProvidersResponse.data:type_name -> shared.member.v1.ThirdAuthProviderDetailReply
+	89,  // 210: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 211: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 212: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 213: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 214: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 215: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 216: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 217: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 218: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 219: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 220: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	95,  // 221: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	89,  // 222: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 223: shared.member.v1.MemberTenantServiceFindUniqueThirdAuthProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 224: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 225: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 226: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 227: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 228: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 229: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 230: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 231: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 232: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 233: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 234: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 235: shared.member.v1.MemberTenantServiceQueryThirdAuthProviderRowsResponse.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
+	89,  // 236: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 237: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 238: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 239: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 240: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 241: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 242: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 243: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 244: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 245: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 246: shared.member.v1.MemberTenantServiceCountThirdAuthProvidersRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	89,  // 247: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time:type_name -> google.protobuf.Timestamp
+	89,  // 248: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time:type_name -> google.protobuf.Timestamp
+	89,  // 249: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 250: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 251: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 252: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	89,  // 253: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	89,  // 254: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	89,  // 255: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	89,  // 256: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	92,  // 257: shared.member.v1.MemberTenantServiceListThirdAuthProvidersRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 258: shared.member.v1.MemberTenantServiceListThirdAuthProvidersResponse.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
+	259, // [259:259] is the sub-list for method output_type
+	259, // [259:259] is the sub-list for method input_type
+	259, // [259:259] is the sub-list for extension type_name
+	259, // [259:259] is the sub-list for extension extendee
+	0,   // [0:259] is the sub-list for field type_name
 }
 
 func init() { file_shared_member_v1_message_auto_proto_init() }
@@ -12443,40 +12235,39 @@ func file_shared_member_v1_message_auto_proto_init() {
 	file_shared_member_v1_message_auto_proto_msgTypes[16].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[18].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[20].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[26].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[27].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[28].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[32].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[33].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[37].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[30].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[31].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[35].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[40].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[41].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[42].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[43].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[44].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[46].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[48].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[55].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[53].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[58].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[59].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[60].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[61].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[62].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[64].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[66].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[67].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[68].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[69].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[70].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[71].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[73].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[76].OneofWrappers = []any{}
+	file_shared_member_v1_message_auto_proto_msgTypes[77].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[78].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[79].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[80].OneofWrappers = []any{}
 	file_shared_member_v1_message_auto_proto_msgTypes[82].OneofWrappers = []any{}
-	file_shared_member_v1_message_auto_proto_msgTypes[84].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_member_v1_message_auto_proto_rawDesc), len(file_shared_member_v1_message_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   90,
+			NumMessages:   88,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

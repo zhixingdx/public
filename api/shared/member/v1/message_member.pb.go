@@ -3751,6 +3751,210 @@ func (x *Confirmation) GetValue() bool {
 	return false
 }
 
+// QueryRecycledMembersRequest 按管理端选定的账号核实本租户回收状态。
+type QueryRecycledMembersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountIds    []string               `protobuf:"bytes,1,rep,name=account_ids,json=accountIds,proto3" json:"account_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryRecycledMembersRequest) Reset() {
+	*x = QueryRecycledMembersRequest{}
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryRecycledMembersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryRecycledMembersRequest) ProtoMessage() {}
+
+func (x *QueryRecycledMembersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryRecycledMembersRequest.ProtoReflect.Descriptor instead.
+func (*QueryRecycledMembersRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *QueryRecycledMembersRequest) GetAccountIds() []string {
+	if x != nil {
+		return x.AccountIds
+	}
+	return nil
+}
+
+// RecycledMember 仅返回本次回收所需的双标识，禁止携带联系方式和登录凭据。
+type RecycledMember struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	RecycleId     string                 `protobuf:"bytes,2,opt,name=recycle_id,json=recycleId,proto3" json:"recycle_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecycledMember) Reset() {
+	*x = RecycledMember{}
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecycledMember) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecycledMember) ProtoMessage() {}
+
+func (x *RecycledMember) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecycledMember.ProtoReflect.Descriptor instead.
+func (*RecycledMember) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *RecycledMember) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *RecycledMember) GetRecycleId() string {
+	if x != nil {
+		return x.RecycleId
+	}
+	return ""
+}
+
+// QueryRecycledMembersResponse 只包含仍可处理的本次回收。
+type QueryRecycledMembersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*RecycledMember      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryRecycledMembersResponse) Reset() {
+	*x = QueryRecycledMembersResponse{}
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryRecycledMembersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryRecycledMembersResponse) ProtoMessage() {}
+
+func (x *QueryRecycledMembersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryRecycledMembersResponse.ProtoReflect.Descriptor instead.
+func (*QueryRecycledMembersResponse) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *QueryRecycledMembersResponse) GetItems() []*RecycledMember {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// RecycledMemberCommand 要求操作者明确指定账号和当前回收记录，旧命令不能命中下一次回收。
+type RecycledMemberCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	RecycleId     string                 `protobuf:"bytes,2,opt,name=recycle_id,json=recycleId,proto3" json:"recycle_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,3,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecycledMemberCommand) Reset() {
+	*x = RecycledMemberCommand{}
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecycledMemberCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecycledMemberCommand) ProtoMessage() {}
+
+func (x *RecycledMemberCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecycledMemberCommand.ProtoReflect.Descriptor instead.
+func (*RecycledMemberCommand) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *RecycledMemberCommand) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *RecycledMemberCommand) GetRecycleId() string {
+	if x != nil {
+		return x.RecycleId
+	}
+	return ""
+}
+
+func (x *RecycledMemberCommand) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
 // 由 MemberView 派生，供 ReadUnmaskedMember 使用。
 type ReadUnmaskedMemberResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -3771,7 +3975,7 @@ type ReadUnmaskedMemberResponse struct {
 
 func (x *ReadUnmaskedMemberResponse) Reset() {
 	*x = ReadUnmaskedMemberResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3783,7 +3987,7 @@ func (x *ReadUnmaskedMemberResponse) String() string {
 func (*ReadUnmaskedMemberResponse) ProtoMessage() {}
 
 func (x *ReadUnmaskedMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3796,7 +4000,7 @@ func (x *ReadUnmaskedMemberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadUnmaskedMemberResponse.ProtoReflect.Descriptor instead.
 func (*ReadUnmaskedMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{53}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ReadUnmaskedMemberResponse) GetId() string {
@@ -3887,7 +4091,7 @@ type ReadUnmaskedMemberRequest struct {
 
 func (x *ReadUnmaskedMemberRequest) Reset() {
 	*x = ReadUnmaskedMemberRequest{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3899,7 +4103,7 @@ func (x *ReadUnmaskedMemberRequest) String() string {
 func (*ReadUnmaskedMemberRequest) ProtoMessage() {}
 
 func (x *ReadUnmaskedMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3912,7 +4116,7 @@ func (x *ReadUnmaskedMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadUnmaskedMemberRequest.ProtoReflect.Descriptor instead.
 func (*ReadUnmaskedMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{54}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ReadUnmaskedMemberRequest) GetId() string {
@@ -3946,7 +4150,7 @@ type VerifySessionResponse struct {
 
 func (x *VerifySessionResponse) Reset() {
 	*x = VerifySessionResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3958,7 +4162,7 @@ func (x *VerifySessionResponse) String() string {
 func (*VerifySessionResponse) ProtoMessage() {}
 
 func (x *VerifySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3971,7 +4175,7 @@ func (x *VerifySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifySessionResponse.ProtoReflect.Descriptor instead.
 func (*VerifySessionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{55}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *VerifySessionResponse) GetToken() string {
@@ -4026,7 +4230,7 @@ type BatchGetIdentityDisplayResponse struct {
 
 func (x *BatchGetIdentityDisplayResponse) Reset() {
 	*x = BatchGetIdentityDisplayResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4038,7 +4242,7 @@ func (x *BatchGetIdentityDisplayResponse) String() string {
 func (*BatchGetIdentityDisplayResponse) ProtoMessage() {}
 
 func (x *BatchGetIdentityDisplayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4051,7 +4255,7 @@ func (x *BatchGetIdentityDisplayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetIdentityDisplayResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetIdentityDisplayResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{56}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *BatchGetIdentityDisplayResponse) GetData() []*IdentityView {
@@ -4072,7 +4276,7 @@ type ListActiveMemberIDsResponse struct {
 
 func (x *ListActiveMemberIDsResponse) Reset() {
 	*x = ListActiveMemberIDsResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4084,7 +4288,7 @@ func (x *ListActiveMemberIDsResponse) String() string {
 func (*ListActiveMemberIDsResponse) ProtoMessage() {}
 
 func (x *ListActiveMemberIDsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4097,7 +4301,7 @@ func (x *ListActiveMemberIDsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActiveMemberIDsResponse.ProtoReflect.Descriptor instead.
 func (*ListActiveMemberIDsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{57}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListActiveMemberIDsResponse) GetIds() []string {
@@ -4124,7 +4328,7 @@ type ValidateActiveMembersResponse struct {
 
 func (x *ValidateActiveMembersResponse) Reset() {
 	*x = ValidateActiveMembersResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4136,7 +4340,7 @@ func (x *ValidateActiveMembersResponse) String() string {
 func (*ValidateActiveMembersResponse) ProtoMessage() {}
 
 func (x *ValidateActiveMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4149,7 +4353,7 @@ func (x *ValidateActiveMembersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateActiveMembersResponse.ProtoReflect.Descriptor instead.
 func (*ValidateActiveMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{58}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ValidateActiveMembersResponse) GetValue() bool {
@@ -4177,7 +4381,7 @@ type GrantIdentityResponse struct {
 
 func (x *GrantIdentityResponse) Reset() {
 	*x = GrantIdentityResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4189,7 +4393,7 @@ func (x *GrantIdentityResponse) String() string {
 func (*GrantIdentityResponse) ProtoMessage() {}
 
 func (x *GrantIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4202,7 +4406,7 @@ func (x *GrantIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantIdentityResponse.ProtoReflect.Descriptor instead.
 func (*GrantIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{59}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *GrantIdentityResponse) GetId() string {
@@ -4278,7 +4482,7 @@ type DisableIdentityResponse struct {
 
 func (x *DisableIdentityResponse) Reset() {
 	*x = DisableIdentityResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4290,7 +4494,7 @@ func (x *DisableIdentityResponse) String() string {
 func (*DisableIdentityResponse) ProtoMessage() {}
 
 func (x *DisableIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4303,7 +4507,7 @@ func (x *DisableIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableIdentityResponse.ProtoReflect.Descriptor instead.
 func (*DisableIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{60}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *DisableIdentityResponse) GetValue() bool {
@@ -4333,7 +4537,7 @@ type FindUniqueMemberByKeyResponse struct {
 
 func (x *FindUniqueMemberByKeyResponse) Reset() {
 	*x = FindUniqueMemberByKeyResponse{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4345,7 +4549,7 @@ func (x *FindUniqueMemberByKeyResponse) String() string {
 func (*FindUniqueMemberByKeyResponse) ProtoMessage() {}
 
 func (x *FindUniqueMemberByKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4358,7 +4562,7 @@ func (x *FindUniqueMemberByKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindUniqueMemberByKeyResponse.ProtoReflect.Descriptor instead.
 func (*FindUniqueMemberByKeyResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{61}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *FindUniqueMemberByKeyResponse) GetId() string {
@@ -4453,7 +4657,7 @@ type FindUniqueMemberByKeyRequest struct {
 
 func (x *FindUniqueMemberByKeyRequest) Reset() {
 	*x = FindUniqueMemberByKeyRequest{}
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4465,7 +4669,7 @@ func (x *FindUniqueMemberByKeyRequest) String() string {
 func (*FindUniqueMemberByKeyRequest) ProtoMessage() {}
 
 func (x *FindUniqueMemberByKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_member_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_member_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4478,7 +4682,7 @@ func (x *FindUniqueMemberByKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindUniqueMemberByKeyRequest.ProtoReflect.Descriptor instead.
 func (*FindUniqueMemberByKeyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{62}
+	return file_shared_member_v1_message_member_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *FindUniqueMemberByKeyRequest) GetId() string {
@@ -4856,7 +5060,24 @@ const file_shared_member_v1_message_member_proto_rawDesc = "" +
 	"member_ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\tmemberIds\x129\n" +
 	"\x0eidentity_codes\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\"$\n" +
 	"\fConfirmation\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\bR\x05value\"\x8e\x03\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"T\n" +
+	"\x1bQueryRecycledMembersRequest\x125\n" +
+	"\vaccount_ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\n" +
+	"accountIds\"N\n" +
+	"\x0eRecycledMember\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1d\n" +
+	"\n" +
+	"recycle_id\x18\x02 \x01(\tR\trecycleId\"V\n" +
+	"\x1cQueryRecycledMembersResponse\x126\n" +
+	"\x05items\x18\x01 \x03(\v2 .shared.member.v1.RecycledMemberR\x05items\"\x91\x01\n" +
+	"\x15RecycledMemberCommand\x12(\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\taccountId\x12(\n" +
+	"\n" +
+	"recycle_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\trecycleId\x12$\n" +
+	"\apurpose\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\x8e\x03\n" +
 	"\x1aReadUnmaskedMemberResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06switch\x18\x02 \x01(\bR\x06switch\x12\x12\n" +
@@ -4941,7 +5162,7 @@ func file_shared_member_v1_message_member_proto_rawDescGZIP() []byte {
 	return file_shared_member_v1_message_member_proto_rawDescData
 }
 
-var file_shared_member_v1_message_member_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
+var file_shared_member_v1_message_member_proto_msgTypes = make([]protoimpl.MessageInfo, 68)
 var file_shared_member_v1_message_member_proto_goTypes = []any{
 	(*RegisterConfig)(nil),                  // 0: shared.member.v1.RegisterConfig
 	(*LoginConfig)(nil),                     // 1: shared.member.v1.LoginConfig
@@ -4996,25 +5217,29 @@ var file_shared_member_v1_message_member_proto_goTypes = []any{
 	(*ListActiveMemberIDsReply)(nil),        // 50: shared.member.v1.ListActiveMemberIDsReply
 	(*ValidateActiveMembersRequest)(nil),    // 51: shared.member.v1.ValidateActiveMembersRequest
 	(*Confirmation)(nil),                    // 52: shared.member.v1.Confirmation
-	(*ReadUnmaskedMemberResponse)(nil),      // 53: shared.member.v1.ReadUnmaskedMemberResponse
-	(*ReadUnmaskedMemberRequest)(nil),       // 54: shared.member.v1.ReadUnmaskedMemberRequest
-	(*VerifySessionResponse)(nil),           // 55: shared.member.v1.VerifySessionResponse
-	(*BatchGetIdentityDisplayResponse)(nil), // 56: shared.member.v1.BatchGetIdentityDisplayResponse
-	(*ListActiveMemberIDsResponse)(nil),     // 57: shared.member.v1.ListActiveMemberIDsResponse
-	(*ValidateActiveMembersResponse)(nil),   // 58: shared.member.v1.ValidateActiveMembersResponse
-	(*GrantIdentityResponse)(nil),           // 59: shared.member.v1.GrantIdentityResponse
-	(*DisableIdentityResponse)(nil),         // 60: shared.member.v1.DisableIdentityResponse
-	(*FindUniqueMemberByKeyResponse)(nil),   // 61: shared.member.v1.FindUniqueMemberByKeyResponse
-	(*FindUniqueMemberByKeyRequest)(nil),    // 62: shared.member.v1.FindUniqueMemberByKeyRequest
-	nil,                                     // 63: shared.member.v1.AvatarUploadCredentialReply.HeadersEntry
-	(*timestamppb.Timestamp)(nil),           // 64: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                 // 65: google.protobuf.Struct
-	(*fieldmaskpb.FieldMask)(nil),           // 66: google.protobuf.FieldMask
+	(*QueryRecycledMembersRequest)(nil),     // 53: shared.member.v1.QueryRecycledMembersRequest
+	(*RecycledMember)(nil),                  // 54: shared.member.v1.RecycledMember
+	(*QueryRecycledMembersResponse)(nil),    // 55: shared.member.v1.QueryRecycledMembersResponse
+	(*RecycledMemberCommand)(nil),           // 56: shared.member.v1.RecycledMemberCommand
+	(*ReadUnmaskedMemberResponse)(nil),      // 57: shared.member.v1.ReadUnmaskedMemberResponse
+	(*ReadUnmaskedMemberRequest)(nil),       // 58: shared.member.v1.ReadUnmaskedMemberRequest
+	(*VerifySessionResponse)(nil),           // 59: shared.member.v1.VerifySessionResponse
+	(*BatchGetIdentityDisplayResponse)(nil), // 60: shared.member.v1.BatchGetIdentityDisplayResponse
+	(*ListActiveMemberIDsResponse)(nil),     // 61: shared.member.v1.ListActiveMemberIDsResponse
+	(*ValidateActiveMembersResponse)(nil),   // 62: shared.member.v1.ValidateActiveMembersResponse
+	(*GrantIdentityResponse)(nil),           // 63: shared.member.v1.GrantIdentityResponse
+	(*DisableIdentityResponse)(nil),         // 64: shared.member.v1.DisableIdentityResponse
+	(*FindUniqueMemberByKeyResponse)(nil),   // 65: shared.member.v1.FindUniqueMemberByKeyResponse
+	(*FindUniqueMemberByKeyRequest)(nil),    // 66: shared.member.v1.FindUniqueMemberByKeyRequest
+	nil,                                     // 67: shared.member.v1.AvatarUploadCredentialReply.HeadersEntry
+	(*timestamppb.Timestamp)(nil),           // 68: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                 // 69: google.protobuf.Struct
+	(*fieldmaskpb.FieldMask)(nil),           // 70: google.protobuf.FieldMask
 }
 var file_shared_member_v1_message_member_proto_depIdxs = []int32{
 	0,  // 0: shared.member.v1.AuthSettingReply.register:type_name -> shared.member.v1.RegisterConfig
 	1,  // 1: shared.member.v1.AuthSettingReply.login:type_name -> shared.member.v1.LoginConfig
-	64, // 2: shared.member.v1.AuthSettingReply.update_time:type_name -> google.protobuf.Timestamp
+	68, // 2: shared.member.v1.AuthSettingReply.update_time:type_name -> google.protobuf.Timestamp
 	0,  // 3: shared.member.v1.SaveAuthRequest.register:type_name -> shared.member.v1.RegisterConfig
 	1,  // 4: shared.member.v1.SaveAuthRequest.login:type_name -> shared.member.v1.LoginConfig
 	4,  // 5: shared.member.v1.OAuthConfig.endpoints:type_name -> shared.member.v1.OAuthEndpoints
@@ -5022,41 +5247,42 @@ var file_shared_member_v1_message_member_proto_depIdxs = []int32{
 	0,  // 7: shared.member.v1.PublicAuthConfigReply.register:type_name -> shared.member.v1.RegisterConfig
 	1,  // 8: shared.member.v1.PublicAuthConfigReply.login:type_name -> shared.member.v1.LoginConfig
 	7,  // 9: shared.member.v1.PublicAuthConfigReply.providers:type_name -> shared.member.v1.PublicProviderView
-	64, // 10: shared.member.v1.PasswordKeyReply.expires_at:type_name -> google.protobuf.Timestamp
-	65, // 11: shared.member.v1.IdentityView.extra:type_name -> google.protobuf.Struct
-	64, // 12: shared.member.v1.MemberView.create_time:type_name -> google.protobuf.Timestamp
-	64, // 13: shared.member.v1.MemberView.update_time:type_name -> google.protobuf.Timestamp
+	68, // 10: shared.member.v1.PasswordKeyReply.expires_at:type_name -> google.protobuf.Timestamp
+	69, // 11: shared.member.v1.IdentityView.extra:type_name -> google.protobuf.Struct
+	68, // 12: shared.member.v1.MemberView.create_time:type_name -> google.protobuf.Timestamp
+	68, // 13: shared.member.v1.MemberView.update_time:type_name -> google.protobuf.Timestamp
 	16, // 14: shared.member.v1.MemberAuthReply.member:type_name -> shared.member.v1.MemberView
 	15, // 15: shared.member.v1.MemberAuthReply.current_identity:type_name -> shared.member.v1.IdentityView
 	15, // 16: shared.member.v1.MemberAuthReply.identities:type_name -> shared.member.v1.IdentityView
-	64, // 17: shared.member.v1.MemberAuthReply.access_expires_at:type_name -> google.protobuf.Timestamp
-	64, // 18: shared.member.v1.MemberAuthReply.expires_at:type_name -> google.protobuf.Timestamp
+	68, // 17: shared.member.v1.MemberAuthReply.access_expires_at:type_name -> google.protobuf.Timestamp
+	68, // 18: shared.member.v1.MemberAuthReply.expires_at:type_name -> google.protobuf.Timestamp
 	17, // 19: shared.member.v1.ThirdLoginReply.auth:type_name -> shared.member.v1.MemberAuthReply
-	66, // 20: shared.member.v1.UpdateMyIdentityRequest.update_mask:type_name -> google.protobuf.FieldMask
-	65, // 21: shared.member.v1.UpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
-	63, // 22: shared.member.v1.AvatarUploadCredentialReply.headers:type_name -> shared.member.v1.AvatarUploadCredentialReply.HeadersEntry
-	64, // 23: shared.member.v1.MyBindingView.last_login_time:type_name -> google.protobuf.Timestamp
-	64, // 24: shared.member.v1.MyBindingView.create_time:type_name -> google.protobuf.Timestamp
+	70, // 20: shared.member.v1.UpdateMyIdentityRequest.update_mask:type_name -> google.protobuf.FieldMask
+	69, // 21: shared.member.v1.UpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
+	67, // 22: shared.member.v1.AvatarUploadCredentialReply.headers:type_name -> shared.member.v1.AvatarUploadCredentialReply.HeadersEntry
+	68, // 23: shared.member.v1.MyBindingView.last_login_time:type_name -> google.protobuf.Timestamp
+	68, // 24: shared.member.v1.MyBindingView.create_time:type_name -> google.protobuf.Timestamp
 	36, // 25: shared.member.v1.ListMyBindingsReply.data:type_name -> shared.member.v1.MyBindingView
 	43, // 26: shared.member.v1.BatchGetIdentityDisplayRequest.items:type_name -> shared.member.v1.IdentityDisplayQuery
 	15, // 27: shared.member.v1.BatchGetIdentityDisplayReply.data:type_name -> shared.member.v1.IdentityView
-	65, // 28: shared.member.v1.GrantIdentityRequest.extra:type_name -> google.protobuf.Struct
-	64, // 29: shared.member.v1.ReadUnmaskedMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	64, // 30: shared.member.v1.ReadUnmaskedMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	16, // 31: shared.member.v1.VerifySessionResponse.member:type_name -> shared.member.v1.MemberView
-	15, // 32: shared.member.v1.VerifySessionResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	15, // 33: shared.member.v1.VerifySessionResponse.identities:type_name -> shared.member.v1.IdentityView
-	64, // 34: shared.member.v1.VerifySessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	64, // 35: shared.member.v1.VerifySessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	15, // 36: shared.member.v1.BatchGetIdentityDisplayResponse.data:type_name -> shared.member.v1.IdentityView
-	65, // 37: shared.member.v1.GrantIdentityResponse.extra:type_name -> google.protobuf.Struct
-	64, // 38: shared.member.v1.FindUniqueMemberByKeyResponse.create_time:type_name -> google.protobuf.Timestamp
-	64, // 39: shared.member.v1.FindUniqueMemberByKeyResponse.update_time:type_name -> google.protobuf.Timestamp
-	40, // [40:40] is the sub-list for method output_type
-	40, // [40:40] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	69, // 28: shared.member.v1.GrantIdentityRequest.extra:type_name -> google.protobuf.Struct
+	54, // 29: shared.member.v1.QueryRecycledMembersResponse.items:type_name -> shared.member.v1.RecycledMember
+	68, // 30: shared.member.v1.ReadUnmaskedMemberResponse.create_time:type_name -> google.protobuf.Timestamp
+	68, // 31: shared.member.v1.ReadUnmaskedMemberResponse.update_time:type_name -> google.protobuf.Timestamp
+	16, // 32: shared.member.v1.VerifySessionResponse.member:type_name -> shared.member.v1.MemberView
+	15, // 33: shared.member.v1.VerifySessionResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	15, // 34: shared.member.v1.VerifySessionResponse.identities:type_name -> shared.member.v1.IdentityView
+	68, // 35: shared.member.v1.VerifySessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	68, // 36: shared.member.v1.VerifySessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	15, // 37: shared.member.v1.BatchGetIdentityDisplayResponse.data:type_name -> shared.member.v1.IdentityView
+	69, // 38: shared.member.v1.GrantIdentityResponse.extra:type_name -> google.protobuf.Struct
+	68, // 39: shared.member.v1.FindUniqueMemberByKeyResponse.create_time:type_name -> google.protobuf.Timestamp
+	68, // 40: shared.member.v1.FindUniqueMemberByKeyResponse.update_time:type_name -> google.protobuf.Timestamp
+	41, // [41:41] is the sub-list for method output_type
+	41, // [41:41] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_shared_member_v1_message_member_proto_init() }
@@ -5072,7 +5298,7 @@ func file_shared_member_v1_message_member_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_member_v1_message_member_proto_rawDesc), len(file_shared_member_v1_message_member_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   64,
+			NumMessages:   68,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

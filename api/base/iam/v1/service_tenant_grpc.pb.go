@@ -83,7 +83,6 @@ const (
 	IamTenantService_QueryPrivateRoleRows_FullMethodName            = "/base.iam.v1.IamTenantService/QueryPrivateRoleRows"
 	IamTenantService_ListPrivateRoles_FullMethodName                = "/base.iam.v1.IamTenantService/ListPrivateRoles"
 	IamTenantService_ListAllPrivateRoles_FullMethodName             = "/base.iam.v1.IamTenantService/ListAllPrivateRoles"
-	IamTenantService_RestoreStaff_FullMethodName                    = "/base.iam.v1.IamTenantService/RestoreStaff"
 	IamTenantService_CreateStaff_FullMethodName                     = "/base.iam.v1.IamTenantService/CreateStaff"
 	IamTenantService_BatchCreateStaffMembers_FullMethodName         = "/base.iam.v1.IamTenantService/BatchCreateStaffMembers"
 	IamTenantService_UpdateStaff_FullMethodName                     = "/base.iam.v1.IamTenantService/UpdateStaff"
@@ -112,6 +111,9 @@ const (
 	IamTenantService_GetStaffCollectionCache_FullMethodName         = "/base.iam.v1.IamTenantService/GetStaffCollectionCache"
 	IamTenantService_GetStaffCache_FullMethodName                   = "/base.iam.v1.IamTenantService/GetStaffCache"
 	IamTenantService_BatchGetStaffCaches_FullMethodName             = "/base.iam.v1.IamTenantService/BatchGetStaffCaches"
+	IamTenantService_QueryRecycledStaffMembers_FullMethodName       = "/base.iam.v1.IamTenantService/QueryRecycledStaffMembers"
+	IamTenantService_RestoreStaff_FullMethodName                    = "/base.iam.v1.IamTenantService/RestoreStaff"
+	IamTenantService_CloseStaff_FullMethodName                      = "/base.iam.v1.IamTenantService/CloseStaff"
 	IamTenantService_BatchGetMyPreferences_FullMethodName           = "/base.iam.v1.IamTenantService/BatchGetMyPreferences"
 	IamTenantService_SaveMyPreference_FullMethodName                = "/base.iam.v1.IamTenantService/SaveMyPreference"
 	IamTenantService_ResetMyPreference_FullMethodName               = "/base.iam.v1.IamTenantService/ResetMyPreference"
@@ -367,9 +369,6 @@ type IamTenantServiceClient interface {
 	// 查询全部私有角色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAllPrivateRoles(ctx context.Context, in *IamTenantServiceListAllPrivateRolesRequest, opts ...grpc.CallOption) (*IamTenantServiceListAllPrivateRolesResponse, error)
-	// 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RestoreStaff(ctx context.Context, in *IamTenantServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceRestoreStaffResponse, error)
 	// 创建人员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateStaff(ctx context.Context, in *IamTenantServiceCreateStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateStaffResponse, error)
@@ -454,6 +453,15 @@ type IamTenantServiceClient interface {
 	// 批量读取人员缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetStaffCaches(ctx context.Context, in *IamTenantServiceBatchGetStaffCachesRequest, opts ...grpc.CallOption) (*IamTenantServiceBatchGetStaffCachesResponse, error)
+	// 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledStaffMembers(ctx context.Context, in *IamTenantServiceQueryRecycledStaffMembersRequest, opts ...grpc.CallOption) (*IamTenantServiceQueryRecycledStaffMembersResponse, error)
+	// 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestoreStaff(ctx context.Context, in *IamTenantServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceRestoreStaffResponse, error)
+	// 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseStaff(ctx context.Context, in *IamTenantServiceCloseStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceCloseStaffResponse, error)
 	// 批量读取当前员工本人的偏好。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	BatchGetMyPreferences(ctx context.Context, in *IamTenantServiceBatchGetMyPreferencesRequest, opts ...grpc.CallOption) (*IamTenantServiceBatchGetMyPreferencesResponse, error)
@@ -1273,16 +1281,6 @@ func (c *iamTenantServiceClient) ListAllPrivateRoles(ctx context.Context, in *Ia
 	return out, nil
 }
 
-func (c *iamTenantServiceClient) RestoreStaff(ctx context.Context, in *IamTenantServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceRestoreStaffResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(IamTenantServiceRestoreStaffResponse)
-	err := c.cc.Invoke(ctx, IamTenantService_RestoreStaff_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *iamTenantServiceClient) CreateStaff(ctx context.Context, in *IamTenantServiceCreateStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateStaffResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceCreateStaffResponse)
@@ -1557,6 +1555,36 @@ func (c *iamTenantServiceClient) BatchGetStaffCaches(ctx context.Context, in *Ia
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceBatchGetStaffCachesResponse)
 	err := c.cc.Invoke(ctx, IamTenantService_BatchGetStaffCaches_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) QueryRecycledStaffMembers(ctx context.Context, in *IamTenantServiceQueryRecycledStaffMembersRequest, opts ...grpc.CallOption) (*IamTenantServiceQueryRecycledStaffMembersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceQueryRecycledStaffMembersResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_QueryRecycledStaffMembers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) RestoreStaff(ctx context.Context, in *IamTenantServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceRestoreStaffResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceRestoreStaffResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_RestoreStaff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) CloseStaff(ctx context.Context, in *IamTenantServiceCloseStaffRequest, opts ...grpc.CallOption) (*IamTenantServiceCloseStaffResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceCloseStaffResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_CloseStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2383,9 +2411,6 @@ type IamTenantServiceServer interface {
 	// 查询全部私有角色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAllPrivateRoles(context.Context, *IamTenantServiceListAllPrivateRolesRequest) (*IamTenantServiceListAllPrivateRolesResponse, error)
-	// 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RestoreStaff(context.Context, *IamTenantServiceRestoreStaffRequest) (*IamTenantServiceRestoreStaffResponse, error)
 	// 创建人员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateStaff(context.Context, *IamTenantServiceCreateStaffRequest) (*IamTenantServiceCreateStaffResponse, error)
@@ -2470,6 +2495,15 @@ type IamTenantServiceServer interface {
 	// 批量读取人员缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetStaffCaches(context.Context, *IamTenantServiceBatchGetStaffCachesRequest) (*IamTenantServiceBatchGetStaffCachesResponse, error)
+	// 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledStaffMembers(context.Context, *IamTenantServiceQueryRecycledStaffMembersRequest) (*IamTenantServiceQueryRecycledStaffMembersResponse, error)
+	// 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestoreStaff(context.Context, *IamTenantServiceRestoreStaffRequest) (*IamTenantServiceRestoreStaffResponse, error)
+	// 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseStaff(context.Context, *IamTenantServiceCloseStaffRequest) (*IamTenantServiceCloseStaffResponse, error)
 	// 批量读取当前员工本人的偏好。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	BatchGetMyPreferences(context.Context, *IamTenantServiceBatchGetMyPreferencesRequest) (*IamTenantServiceBatchGetMyPreferencesResponse, error)
@@ -2855,9 +2889,6 @@ func (UnimplementedIamTenantServiceServer) ListPrivateRoles(context.Context, *Ia
 func (UnimplementedIamTenantServiceServer) ListAllPrivateRoles(context.Context, *IamTenantServiceListAllPrivateRolesRequest) (*IamTenantServiceListAllPrivateRolesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAllPrivateRoles not implemented")
 }
-func (UnimplementedIamTenantServiceServer) RestoreStaff(context.Context, *IamTenantServiceRestoreStaffRequest) (*IamTenantServiceRestoreStaffResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreStaff not implemented")
-}
 func (UnimplementedIamTenantServiceServer) CreateStaff(context.Context, *IamTenantServiceCreateStaffRequest) (*IamTenantServiceCreateStaffResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateStaff not implemented")
 }
@@ -2941,6 +2972,15 @@ func (UnimplementedIamTenantServiceServer) GetStaffCache(context.Context, *IamTe
 }
 func (UnimplementedIamTenantServiceServer) BatchGetStaffCaches(context.Context, *IamTenantServiceBatchGetStaffCachesRequest) (*IamTenantServiceBatchGetStaffCachesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetStaffCaches not implemented")
+}
+func (UnimplementedIamTenantServiceServer) QueryRecycledStaffMembers(context.Context, *IamTenantServiceQueryRecycledStaffMembersRequest) (*IamTenantServiceQueryRecycledStaffMembersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryRecycledStaffMembers not implemented")
+}
+func (UnimplementedIamTenantServiceServer) RestoreStaff(context.Context, *IamTenantServiceRestoreStaffRequest) (*IamTenantServiceRestoreStaffResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreStaff not implemented")
+}
+func (UnimplementedIamTenantServiceServer) CloseStaff(context.Context, *IamTenantServiceCloseStaffRequest) (*IamTenantServiceCloseStaffResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseStaff not implemented")
 }
 func (UnimplementedIamTenantServiceServer) BatchGetMyPreferences(context.Context, *IamTenantServiceBatchGetMyPreferencesRequest) (*IamTenantServiceBatchGetMyPreferencesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetMyPreferences not implemented")
@@ -4268,24 +4308,6 @@ func _IamTenantService_ListAllPrivateRoles_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IamTenantService_RestoreStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(IamTenantServiceRestoreStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(IamTenantServiceServer).RestoreStaff(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: IamTenantService_RestoreStaff_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(IamTenantServiceServer).RestoreStaff(ctx, req.(*IamTenantServiceRestoreStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _IamTenantService_CreateStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IamTenantServiceCreateStaffRequest)
 	if err := dec(in); err != nil {
@@ -4786,6 +4808,60 @@ func _IamTenantService_BatchGetStaffCaches_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IamTenantServiceServer).BatchGetStaffCaches(ctx, req.(*IamTenantServiceBatchGetStaffCachesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_QueryRecycledStaffMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceQueryRecycledStaffMembersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).QueryRecycledStaffMembers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_QueryRecycledStaffMembers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).QueryRecycledStaffMembers(ctx, req.(*IamTenantServiceQueryRecycledStaffMembersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_RestoreStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceRestoreStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).RestoreStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_RestoreStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).RestoreStaff(ctx, req.(*IamTenantServiceRestoreStaffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_CloseStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceCloseStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).CloseStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_CloseStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).CloseStaff(ctx, req.(*IamTenantServiceCloseStaffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6180,10 +6256,6 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _IamTenantService_ListAllPrivateRoles_Handler,
 		},
 		{
-			MethodName: "RestoreStaff",
-			Handler:    _IamTenantService_RestoreStaff_Handler,
-		},
-		{
 			MethodName: "CreateStaff",
 			Handler:    _IamTenantService_CreateStaff_Handler,
 		},
@@ -6294,6 +6366,18 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetStaffCaches",
 			Handler:    _IamTenantService_BatchGetStaffCaches_Handler,
+		},
+		{
+			MethodName: "QueryRecycledStaffMembers",
+			Handler:    _IamTenantService_QueryRecycledStaffMembers_Handler,
+		},
+		{
+			MethodName: "RestoreStaff",
+			Handler:    _IamTenantService_RestoreStaff_Handler,
+		},
+		{
+			MethodName: "CloseStaff",
+			Handler:    _IamTenantService_CloseStaff_Handler,
 		},
 		{
 			MethodName: "BatchGetMyPreferences",

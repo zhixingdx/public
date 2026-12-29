@@ -44,6 +44,7 @@ const OperationIamTenantServiceBeginPasskeyLogin = "/base.iam.v1.IamTenantServic
 const OperationIamTenantServiceBeginTotpEnrollment = "/base.iam.v1.IamTenantService/BeginTotpEnrollment"
 const OperationIamTenantServiceChangeMyPassword = "/base.iam.v1.IamTenantService/ChangeMyPassword"
 const OperationIamTenantServiceCheckStaffPermission = "/base.iam.v1.IamTenantService/CheckStaffPermission"
+const OperationIamTenantServiceCloseStaff = "/base.iam.v1.IamTenantService/CloseStaff"
 const OperationIamTenantServiceConfirmPasskeyEnrollment = "/base.iam.v1.IamTenantService/ConfirmPasskeyEnrollment"
 const OperationIamTenantServiceConfirmTotpEnrollment = "/base.iam.v1.IamTenantService/ConfirmTotpEnrollment"
 const OperationIamTenantServiceCountCrossTenantDepartments = "/base.iam.v1.IamTenantService/CountCrossTenantDepartments"
@@ -148,6 +149,7 @@ const OperationIamTenantServiceQueryGroupMemberRows = "/base.iam.v1.IamTenantSer
 const OperationIamTenantServiceQueryGroupRows = "/base.iam.v1.IamTenantService/QueryGroupRows"
 const OperationIamTenantServiceQueryPrivateRoleRows = "/base.iam.v1.IamTenantService/QueryPrivateRoleRows"
 const OperationIamTenantServiceQueryPublicStaffRows = "/base.iam.v1.IamTenantService/QueryPublicStaffRows"
+const OperationIamTenantServiceQueryRecycledStaffMembers = "/base.iam.v1.IamTenantService/QueryRecycledStaffMembers"
 const OperationIamTenantServiceQueryStaffRows = "/base.iam.v1.IamTenantService/QueryStaffRows"
 const OperationIamTenantServiceRefreshSession = "/base.iam.v1.IamTenantService/RefreshSession"
 const OperationIamTenantServiceRememberDevice = "/base.iam.v1.IamTenantService/RememberDevice"
@@ -252,6 +254,9 @@ type IamTenantServiceHTTPServer interface {
 	// CheckStaffPermission 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CheckStaffPermission(context.Context, *IamTenantServiceCheckStaffPermissionRequest) (*IamTenantServiceCheckStaffPermissionResponse, error)
+	// CloseStaff 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseStaff(context.Context, *IamTenantServiceCloseStaffRequest) (*IamTenantServiceCloseStaffResponse, error)
 	// ConfirmPasskeyEnrollment 确认本人通行密钥登记
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ConfirmPasskeyEnrollment(context.Context, *IamTenantServiceConfirmPasskeyEnrollmentRequest) (*IamTenantServiceConfirmPasskeyEnrollmentResponse, error)
@@ -564,6 +569,9 @@ type IamTenantServiceHTTPServer interface {
 	// QueryPublicStaffRows 查询人员公开
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	QueryPublicStaffRows(context.Context, *IamTenantServiceQueryPublicStaffRowsRequest) (*IamTenantServiceQueryPublicStaffRowsResponse, error)
+	// QueryRecycledStaffMembers 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledStaffMembers(context.Context, *IamTenantServiceQueryRecycledStaffMembersRequest) (*IamTenantServiceQueryRecycledStaffMembersResponse, error)
 	// QueryStaffRows 查询人员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryStaffRows(context.Context, *IamTenantServiceQueryStaffRowsRequest) (*IamTenantServiceQueryStaffRowsResponse, error)
@@ -606,8 +614,8 @@ type IamTenantServiceHTTPServer interface {
 	// RestoreGroup 恢复员工组归档
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreGroup(context.Context, *IamTenantServiceRestoreGroupRequest) (*IamTenantServiceRestoreGroupResponse, error)
-	// RestoreStaff 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	// RestoreStaff 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreStaff(context.Context, *IamTenantServiceRestoreStaffRequest) (*IamTenantServiceRestoreStaffResponse, error)
 	// RevokePrivateRolePolicies 给私有角色删除策略
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -703,7 +711,6 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("POST", "/api/tenant/v1/base/iam/privateRoles:queryRows", _IamTenantService_QueryPrivateRoleRows1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/privateRoles:list", _IamTenantService_ListPrivateRoles1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/allPrivateRoles:list", _IamTenantService_ListAllPrivateRoles0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers:restore", _IamTenantService_RestoreStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers", _IamTenantService_CreateStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers:batchCreate", _IamTenantService_BatchCreateStaffMembers1_HTTP_Handler(srv))
 	r.Handle("PATCH", "/api/tenant/v1/base/iam/staffMembers/{id}", _IamTenantService_UpdateStaff1_HTTP_Handler(srv))
@@ -732,6 +739,9 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCollectionCache", _IamTenantService_GetStaffCollectionCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCaches:lookup", _IamTenantService_GetStaffCache1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCaches:batchGet", _IamTenantService_BatchGetStaffCaches0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers:queryRecycled", _IamTenantService_QueryRecycledStaffMembers1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers/{account_id}:restore", _IamTenantService_RestoreStaff1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers/{account_id}:close", _IamTenantService_CloseStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/preferences:batchGet", _IamTenantService_BatchGetMyPreferences0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/preferences:save", _IamTenantService_SaveMyPreference0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/preferences:reset", _IamTenantService_ResetMyPreference0_HTTP_Handler(srv))
@@ -2021,25 +2031,6 @@ func _IamTenantService_ListAllPrivateRoles0_HTTP_Handler(srv IamTenantServiceHTT
 	}
 }
 
-func _IamTenantService_RestoreStaff1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in IamTenantServiceRestoreStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationIamTenantServiceRestoreStaff)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreStaff(ctx, req.(*IamTenantServiceRestoreStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*IamTenantServiceRestoreStaffResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _IamTenantService_CreateStaff1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in IamTenantServiceCreateStaffRequest
@@ -2580,6 +2571,69 @@ func _IamTenantService_BatchGetStaffCaches0_HTTP_Handler(srv IamTenantServiceHTT
 			return err
 		}
 		reply := out.(*IamTenantServiceBatchGetStaffCachesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_QueryRecycledStaffMembers1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceQueryRecycledStaffMembersRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceQueryRecycledStaffMembers)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryRecycledStaffMembers(ctx, req.(*IamTenantServiceQueryRecycledStaffMembersRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceQueryRecycledStaffMembersResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_RestoreStaff1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceRestoreStaffRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceRestoreStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreStaff(ctx, req.(*IamTenantServiceRestoreStaffRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceRestoreStaffResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_CloseStaff1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceCloseStaffRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceCloseStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CloseStaff(ctx, req.(*IamTenantServiceCloseStaffRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceCloseStaffResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -3860,6 +3914,9 @@ type IamTenantServiceHTTPClient interface {
 	// CheckStaffPermission 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CheckStaffPermission(ctx context.Context, req *IamTenantServiceCheckStaffPermissionRequest, opts ...http.CallOption) (rsp *IamTenantServiceCheckStaffPermissionResponse, err error)
+	// CloseStaff 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseStaff(ctx context.Context, req *IamTenantServiceCloseStaffRequest, opts ...http.CallOption) (rsp *IamTenantServiceCloseStaffResponse, err error)
 	// ConfirmPasskeyEnrollment 确认本人通行密钥登记
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ConfirmPasskeyEnrollment(ctx context.Context, req *IamTenantServiceConfirmPasskeyEnrollmentRequest, opts ...http.CallOption) (rsp *IamTenantServiceConfirmPasskeyEnrollmentResponse, err error)
@@ -4172,6 +4229,9 @@ type IamTenantServiceHTTPClient interface {
 	// QueryPublicStaffRows 查询人员公开
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	QueryPublicStaffRows(ctx context.Context, req *IamTenantServiceQueryPublicStaffRowsRequest, opts ...http.CallOption) (rsp *IamTenantServiceQueryPublicStaffRowsResponse, err error)
+	// QueryRecycledStaffMembers 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledStaffMembers(ctx context.Context, req *IamTenantServiceQueryRecycledStaffMembersRequest, opts ...http.CallOption) (rsp *IamTenantServiceQueryRecycledStaffMembersResponse, err error)
 	// QueryStaffRows 查询人员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryStaffRows(ctx context.Context, req *IamTenantServiceQueryStaffRowsRequest, opts ...http.CallOption) (rsp *IamTenantServiceQueryStaffRowsResponse, err error)
@@ -4214,8 +4274,8 @@ type IamTenantServiceHTTPClient interface {
 	// RestoreGroup 恢复员工组归档
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreGroup(ctx context.Context, req *IamTenantServiceRestoreGroupRequest, opts ...http.CallOption) (rsp *IamTenantServiceRestoreGroupResponse, err error)
-	// RestoreStaff 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	// RestoreStaff 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreStaff(ctx context.Context, req *IamTenantServiceRestoreStaffRequest, opts ...http.CallOption) (rsp *IamTenantServiceRestoreStaffResponse, err error)
 	// RevokePrivateRolePolicies 给私有角色删除策略
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -4730,6 +4790,25 @@ func (c *IamTenantServiceHTTPClientImpl) CheckStaffPermission(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationIamTenantServiceCheckStaffPermission),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CloseStaff 永久注销当前回收单内的员工，完成后不可恢复。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) CloseStaff(ctx context.Context, in *IamTenantServiceCloseStaffRequest, opts ...http.CallOption) (*IamTenantServiceCloseStaffResponse, error) {
+	var out IamTenantServiceCloseStaffResponse
+	pattern := "/api/tenant/v1/base/iam/staffMembers/{account_id}:close"
+	path := "/api/tenant/v1/base/iam/staffMembers/" + url.PathEscape(in.GetAccountId()) + ":close"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceCloseStaff),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6685,6 +6764,25 @@ func (c *IamTenantServiceHTTPClientImpl) QueryPublicStaffRows(ctx context.Contex
 	return &out, nil
 }
 
+// QueryRecycledStaffMembers 核对指定员工当前的回收记录。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) QueryRecycledStaffMembers(ctx context.Context, in *IamTenantServiceQueryRecycledStaffMembersRequest, opts ...http.CallOption) (*IamTenantServiceQueryRecycledStaffMembersResponse, error) {
+	var out IamTenantServiceQueryRecycledStaffMembersResponse
+	pattern := "/api/tenant/v1/base/iam/staffMembers:queryRecycled"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceQueryRecycledStaffMembers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // QueryStaffRows 查询人员
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *IamTenantServiceHTTPClientImpl) QueryStaffRows(ctx context.Context, in *IamTenantServiceQueryStaffRowsRequest, opts ...http.CallOption) (*IamTenantServiceQueryStaffRowsResponse, error) {
@@ -6951,12 +7049,12 @@ func (c *IamTenantServiceHTTPClientImpl) RestoreGroup(ctx context.Context, in *I
 	return &out, nil
 }
 
-// RestoreStaff 恢复人员归档
-// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+// RestoreStaff 恢复原员工，保持停用，重新复核后另行启用。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *IamTenantServiceHTTPClientImpl) RestoreStaff(ctx context.Context, in *IamTenantServiceRestoreStaffRequest, opts ...http.CallOption) (*IamTenantServiceRestoreStaffResponse, error) {
 	var out IamTenantServiceRestoreStaffResponse
-	pattern := "/api/tenant/v1/base/iam/staffMembers:restore"
-	path := http.BuildPath(pattern, in)
+	pattern := "/api/tenant/v1/base/iam/staffMembers/{account_id}:restore"
+	path := "/api/tenant/v1/base/iam/staffMembers/" + url.PathEscape(in.GetAccountId()) + ":restore"
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),

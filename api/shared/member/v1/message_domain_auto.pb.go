@@ -1725,61 +1725,6 @@ func (x *ListIdentityRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
-// 恢复成员归档请求
-type RestoreMemberRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 审计归档记录 ID
-	RecordId string `protobuf:"bytes,1,opt,name=record_id,json=recordId,proto3" json:"record_id,omitempty"`
-	// 恢复原因与用途说明
-	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestoreMemberRequest) Reset() {
-	*x = RestoreMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestoreMemberRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestoreMemberRequest) ProtoMessage() {}
-
-func (x *RestoreMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestoreMemberRequest.ProtoReflect.Descriptor instead.
-func (*RestoreMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *RestoreMemberRequest) GetRecordId() string {
-	if x != nil {
-		return x.RecordId
-	}
-	return ""
-}
-
-func (x *RestoreMemberRequest) GetPurpose() string {
-	if x != nil {
-		return x.Purpose
-	}
-	return ""
-}
-
 type MemberDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -1808,7 +1753,7 @@ type MemberDetailReply struct {
 
 func (x *MemberDetailReply) Reset() {
 	*x = MemberDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[20]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1820,7 +1765,7 @@ func (x *MemberDetailReply) String() string {
 func (*MemberDetailReply) ProtoMessage() {}
 
 func (x *MemberDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[20]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1833,7 +1778,7 @@ func (x *MemberDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberDetailReply.ProtoReflect.Descriptor instead.
 func (*MemberDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{20}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MemberDetailReply) GetId() string {
@@ -1915,7 +1860,7 @@ type MemberMultiReply struct {
 
 func (x *MemberMultiReply) Reset() {
 	*x = MemberMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[21]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1927,7 +1872,7 @@ func (x *MemberMultiReply) String() string {
 func (*MemberMultiReply) ProtoMessage() {}
 
 func (x *MemberMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[21]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1940,7 +1885,7 @@ func (x *MemberMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberMultiReply.ProtoReflect.Descriptor instead.
 func (*MemberMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{21}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *MemberMultiReply) GetData() []*MemberDetailReply {
@@ -1968,7 +1913,7 @@ type MemberListReply struct {
 
 func (x *MemberListReply) Reset() {
 	*x = MemberListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[22]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1980,7 +1925,7 @@ func (x *MemberListReply) String() string {
 func (*MemberListReply) ProtoMessage() {}
 
 func (x *MemberListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[22]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1993,7 +1938,7 @@ func (x *MemberListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberListReply.ProtoReflect.Descriptor instead.
 func (*MemberListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{22}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *MemberListReply) GetData() []*MemberDetailReply {
@@ -2041,7 +1986,7 @@ type OneMemberRequest struct {
 
 func (x *OneMemberRequest) Reset() {
 	*x = OneMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[23]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2053,7 +1998,7 @@ func (x *OneMemberRequest) String() string {
 func (*OneMemberRequest) ProtoMessage() {}
 
 func (x *OneMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[23]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2066,7 +2011,7 @@ func (x *OneMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMemberRequest.ProtoReflect.Descriptor instead.
 func (*OneMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{23}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OneMemberRequest) GetId() string {
@@ -2085,7 +2030,7 @@ type MultiMemberRequest struct {
 
 func (x *MultiMemberRequest) Reset() {
 	*x = MultiMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[24]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2097,7 +2042,7 @@ func (x *MultiMemberRequest) String() string {
 func (*MultiMemberRequest) ProtoMessage() {}
 
 func (x *MultiMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[24]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2110,7 +2055,7 @@ func (x *MultiMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMemberRequest.ProtoReflect.Descriptor instead.
 func (*MultiMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{24}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *MultiMemberRequest) GetIds() []string {
@@ -2142,7 +2087,7 @@ type AddMemberRequest struct {
 
 func (x *AddMemberRequest) Reset() {
 	*x = AddMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[25]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2154,7 +2099,7 @@ func (x *AddMemberRequest) String() string {
 func (*AddMemberRequest) ProtoMessage() {}
 
 func (x *AddMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[25]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2167,7 +2112,7 @@ func (x *AddMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMemberRequest.ProtoReflect.Descriptor instead.
 func (*AddMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{25}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AddMemberRequest) GetName() string {
@@ -2228,7 +2173,7 @@ type BatchAddMemberRequest struct {
 
 func (x *BatchAddMemberRequest) Reset() {
 	*x = BatchAddMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[26]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2240,7 +2185,7 @@ func (x *BatchAddMemberRequest) String() string {
 func (*BatchAddMemberRequest) ProtoMessage() {}
 
 func (x *BatchAddMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[26]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2253,7 +2198,7 @@ func (x *BatchAddMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddMemberRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{26}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *BatchAddMemberRequest) GetData() []*AddMemberRequest {
@@ -2287,7 +2232,7 @@ type EditMemberRequest struct {
 
 func (x *EditMemberRequest) Reset() {
 	*x = EditMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[27]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2299,7 +2244,7 @@ func (x *EditMemberRequest) String() string {
 func (*EditMemberRequest) ProtoMessage() {}
 
 func (x *EditMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[27]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2312,7 +2257,7 @@ func (x *EditMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditMemberRequest.ProtoReflect.Descriptor instead.
 func (*EditMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{27}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *EditMemberRequest) GetId() string {
@@ -2380,7 +2325,7 @@ type BatchEditMemberRequest struct {
 
 func (x *BatchEditMemberRequest) Reset() {
 	*x = BatchEditMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[28]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2392,7 +2337,7 @@ func (x *BatchEditMemberRequest) String() string {
 func (*BatchEditMemberRequest) ProtoMessage() {}
 
 func (x *BatchEditMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[28]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2405,7 +2350,7 @@ func (x *BatchEditMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditMemberRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{28}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *BatchEditMemberRequest) GetData() []*EditMemberRequest {
@@ -2493,7 +2438,7 @@ type QueryMemberRequest struct {
 
 func (x *QueryMemberRequest) Reset() {
 	*x = QueryMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[29]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2505,7 +2450,7 @@ func (x *QueryMemberRequest) String() string {
 func (*QueryMemberRequest) ProtoMessage() {}
 
 func (x *QueryMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[29]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2518,7 +2463,7 @@ func (x *QueryMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryMemberRequest.ProtoReflect.Descriptor instead.
 func (*QueryMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{29}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *QueryMemberRequest) GetId() string {
@@ -2846,7 +2791,7 @@ type ListMemberRequest struct {
 
 func (x *ListMemberRequest) Reset() {
 	*x = ListMemberRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[30]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2858,7 +2803,7 @@ func (x *ListMemberRequest) String() string {
 func (*ListMemberRequest) ProtoMessage() {}
 
 func (x *ListMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[30]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2871,7 +2816,7 @@ func (x *ListMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMemberRequest.ProtoReflect.Descriptor instead.
 func (*ListMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{30}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListMemberRequest) GetId() string {
@@ -3140,7 +3085,7 @@ type MemberOpeningDetailReply struct {
 
 func (x *MemberOpeningDetailReply) Reset() {
 	*x = MemberOpeningDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[31]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3152,7 +3097,7 @@ func (x *MemberOpeningDetailReply) String() string {
 func (*MemberOpeningDetailReply) ProtoMessage() {}
 
 func (x *MemberOpeningDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[31]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3165,7 +3110,7 @@ func (x *MemberOpeningDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberOpeningDetailReply.ProtoReflect.Descriptor instead.
 func (*MemberOpeningDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{31}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *MemberOpeningDetailReply) GetId() string {
@@ -3198,7 +3143,7 @@ type MemberOpeningMultiReply struct {
 
 func (x *MemberOpeningMultiReply) Reset() {
 	*x = MemberOpeningMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[32]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3210,7 +3155,7 @@ func (x *MemberOpeningMultiReply) String() string {
 func (*MemberOpeningMultiReply) ProtoMessage() {}
 
 func (x *MemberOpeningMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[32]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3223,7 +3168,7 @@ func (x *MemberOpeningMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberOpeningMultiReply.ProtoReflect.Descriptor instead.
 func (*MemberOpeningMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{32}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *MemberOpeningMultiReply) GetData() []*MemberOpeningDetailReply {
@@ -3251,7 +3196,7 @@ type MemberOpeningListReply struct {
 
 func (x *MemberOpeningListReply) Reset() {
 	*x = MemberOpeningListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[33]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3263,7 +3208,7 @@ func (x *MemberOpeningListReply) String() string {
 func (*MemberOpeningListReply) ProtoMessage() {}
 
 func (x *MemberOpeningListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[33]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3276,7 +3221,7 @@ func (x *MemberOpeningListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberOpeningListReply.ProtoReflect.Descriptor instead.
 func (*MemberOpeningListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{33}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *MemberOpeningListReply) GetData() []*MemberOpeningDetailReply {
@@ -3324,7 +3269,7 @@ type OneMemberOpeningRequest struct {
 
 func (x *OneMemberOpeningRequest) Reset() {
 	*x = OneMemberOpeningRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[34]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3336,7 +3281,7 @@ func (x *OneMemberOpeningRequest) String() string {
 func (*OneMemberOpeningRequest) ProtoMessage() {}
 
 func (x *OneMemberOpeningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[34]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3349,7 +3294,7 @@ func (x *OneMemberOpeningRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMemberOpeningRequest.ProtoReflect.Descriptor instead.
 func (*OneMemberOpeningRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{34}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OneMemberOpeningRequest) GetId() string {
@@ -3368,7 +3313,7 @@ type MultiMemberOpeningRequest struct {
 
 func (x *MultiMemberOpeningRequest) Reset() {
 	*x = MultiMemberOpeningRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[35]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3380,7 +3325,7 @@ func (x *MultiMemberOpeningRequest) String() string {
 func (*MultiMemberOpeningRequest) ProtoMessage() {}
 
 func (x *MultiMemberOpeningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[35]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3393,7 +3338,7 @@ func (x *MultiMemberOpeningRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMemberOpeningRequest.ProtoReflect.Descriptor instead.
 func (*MultiMemberOpeningRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{35}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MultiMemberOpeningRequest) GetIds() []string {
@@ -3417,7 +3362,7 @@ type PreferenceDetailReply struct {
 
 func (x *PreferenceDetailReply) Reset() {
 	*x = PreferenceDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[36]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3429,7 +3374,7 @@ func (x *PreferenceDetailReply) String() string {
 func (*PreferenceDetailReply) ProtoMessage() {}
 
 func (x *PreferenceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[36]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3442,7 +3387,7 @@ func (x *PreferenceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreferenceDetailReply.ProtoReflect.Descriptor instead.
 func (*PreferenceDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{36}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PreferenceDetailReply) GetId() string {
@@ -3475,7 +3420,7 @@ type PreferenceMultiReply struct {
 
 func (x *PreferenceMultiReply) Reset() {
 	*x = PreferenceMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[37]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3487,7 +3432,7 @@ func (x *PreferenceMultiReply) String() string {
 func (*PreferenceMultiReply) ProtoMessage() {}
 
 func (x *PreferenceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[37]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3500,7 +3445,7 @@ func (x *PreferenceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreferenceMultiReply.ProtoReflect.Descriptor instead.
 func (*PreferenceMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{37}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *PreferenceMultiReply) GetData() []*PreferenceDetailReply {
@@ -3528,7 +3473,7 @@ type PreferenceListReply struct {
 
 func (x *PreferenceListReply) Reset() {
 	*x = PreferenceListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[38]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3540,7 +3485,7 @@ func (x *PreferenceListReply) String() string {
 func (*PreferenceListReply) ProtoMessage() {}
 
 func (x *PreferenceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[38]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3553,7 +3498,7 @@ func (x *PreferenceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreferenceListReply.ProtoReflect.Descriptor instead.
 func (*PreferenceListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{38}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *PreferenceListReply) GetData() []*PreferenceDetailReply {
@@ -3601,7 +3546,7 @@ type OnePreferenceRequest struct {
 
 func (x *OnePreferenceRequest) Reset() {
 	*x = OnePreferenceRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[39]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3613,7 +3558,7 @@ func (x *OnePreferenceRequest) String() string {
 func (*OnePreferenceRequest) ProtoMessage() {}
 
 func (x *OnePreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[39]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3626,7 +3571,7 @@ func (x *OnePreferenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePreferenceRequest.ProtoReflect.Descriptor instead.
 func (*OnePreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{39}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OnePreferenceRequest) GetId() string {
@@ -3645,7 +3590,7 @@ type MultiPreferenceRequest struct {
 
 func (x *MultiPreferenceRequest) Reset() {
 	*x = MultiPreferenceRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[40]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3657,7 +3602,7 @@ func (x *MultiPreferenceRequest) String() string {
 func (*MultiPreferenceRequest) ProtoMessage() {}
 
 func (x *MultiPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[40]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3670,7 +3615,7 @@ func (x *MultiPreferenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*MultiPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{40}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiPreferenceRequest) GetIds() []string {
@@ -3714,7 +3659,7 @@ type ThirdAccountDetailReply struct {
 
 func (x *ThirdAccountDetailReply) Reset() {
 	*x = ThirdAccountDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[41]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3726,7 +3671,7 @@ func (x *ThirdAccountDetailReply) String() string {
 func (*ThirdAccountDetailReply) ProtoMessage() {}
 
 func (x *ThirdAccountDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[41]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3739,7 +3684,7 @@ func (x *ThirdAccountDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountDetailReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{41}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ThirdAccountDetailReply) GetId() string {
@@ -3842,7 +3787,7 @@ type ThirdAccountMultiReply struct {
 
 func (x *ThirdAccountMultiReply) Reset() {
 	*x = ThirdAccountMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[42]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3854,7 +3799,7 @@ func (x *ThirdAccountMultiReply) String() string {
 func (*ThirdAccountMultiReply) ProtoMessage() {}
 
 func (x *ThirdAccountMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[42]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3867,7 +3812,7 @@ func (x *ThirdAccountMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountMultiReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{42}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ThirdAccountMultiReply) GetData() []*ThirdAccountDetailReply {
@@ -3895,7 +3840,7 @@ type ThirdAccountListReply struct {
 
 func (x *ThirdAccountListReply) Reset() {
 	*x = ThirdAccountListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[43]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3907,7 +3852,7 @@ func (x *ThirdAccountListReply) String() string {
 func (*ThirdAccountListReply) ProtoMessage() {}
 
 func (x *ThirdAccountListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[43]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3920,7 +3865,7 @@ func (x *ThirdAccountListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountListReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{43}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ThirdAccountListReply) GetData() []*ThirdAccountDetailReply {
@@ -3968,7 +3913,7 @@ type OneThirdAccountRequest struct {
 
 func (x *OneThirdAccountRequest) Reset() {
 	*x = OneThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[44]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3980,7 +3925,7 @@ func (x *OneThirdAccountRequest) String() string {
 func (*OneThirdAccountRequest) ProtoMessage() {}
 
 func (x *OneThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[44]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3993,7 +3938,7 @@ func (x *OneThirdAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*OneThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{44}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OneThirdAccountRequest) GetId() string {
@@ -4012,7 +3957,7 @@ type MultiThirdAccountRequest struct {
 
 func (x *MultiThirdAccountRequest) Reset() {
 	*x = MultiThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[45]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4024,7 +3969,7 @@ func (x *MultiThirdAccountRequest) String() string {
 func (*MultiThirdAccountRequest) ProtoMessage() {}
 
 func (x *MultiThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[45]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4037,7 +3982,7 @@ func (x *MultiThirdAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*MultiThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{45}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MultiThirdAccountRequest) GetIds() []string {
@@ -4127,7 +4072,7 @@ type QueryThirdAccountRequest struct {
 
 func (x *QueryThirdAccountRequest) Reset() {
 	*x = QueryThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[46]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4139,7 +4084,7 @@ func (x *QueryThirdAccountRequest) String() string {
 func (*QueryThirdAccountRequest) ProtoMessage() {}
 
 func (x *QueryThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[46]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4152,7 +4097,7 @@ func (x *QueryThirdAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*QueryThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{46}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *QueryThirdAccountRequest) GetId() string {
@@ -4489,7 +4434,7 @@ type ListThirdAccountRequest struct {
 
 func (x *ListThirdAccountRequest) Reset() {
 	*x = ListThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[47]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4501,7 +4446,7 @@ func (x *ListThirdAccountRequest) String() string {
 func (*ListThirdAccountRequest) ProtoMessage() {}
 
 func (x *ListThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[47]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4514,7 +4459,7 @@ func (x *ListThirdAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*ListThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{47}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ListThirdAccountRequest) GetId() string {
@@ -4814,7 +4759,7 @@ type ThirdAuthProviderDetailReply struct {
 
 func (x *ThirdAuthProviderDetailReply) Reset() {
 	*x = ThirdAuthProviderDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[48]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4826,7 +4771,7 @@ func (x *ThirdAuthProviderDetailReply) String() string {
 func (*ThirdAuthProviderDetailReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[48]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4839,7 +4784,7 @@ func (x *ThirdAuthProviderDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderDetailReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{48}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ThirdAuthProviderDetailReply) GetId() string {
@@ -4956,7 +4901,7 @@ type ThirdAuthProviderMultiReply struct {
 
 func (x *ThirdAuthProviderMultiReply) Reset() {
 	*x = ThirdAuthProviderMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[49]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4968,7 +4913,7 @@ func (x *ThirdAuthProviderMultiReply) String() string {
 func (*ThirdAuthProviderMultiReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[49]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4981,7 +4926,7 @@ func (x *ThirdAuthProviderMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderMultiReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{49}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ThirdAuthProviderMultiReply) GetData() []*ThirdAuthProviderDetailReply {
@@ -5027,7 +4972,7 @@ type ThirdAuthProviderRowsItem struct {
 
 func (x *ThirdAuthProviderRowsItem) Reset() {
 	*x = ThirdAuthProviderRowsItem{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[50]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5039,7 +4984,7 @@ func (x *ThirdAuthProviderRowsItem) String() string {
 func (*ThirdAuthProviderRowsItem) ProtoMessage() {}
 
 func (x *ThirdAuthProviderRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[50]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5052,7 +4997,7 @@ func (x *ThirdAuthProviderRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderRowsItem.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{50}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ThirdAuthProviderRowsItem) GetId() string {
@@ -5162,7 +5107,7 @@ type ThirdAuthProviderRowsReply struct {
 
 func (x *ThirdAuthProviderRowsReply) Reset() {
 	*x = ThirdAuthProviderRowsReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[51]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5174,7 +5119,7 @@ func (x *ThirdAuthProviderRowsReply) String() string {
 func (*ThirdAuthProviderRowsReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[51]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5187,7 +5132,7 @@ func (x *ThirdAuthProviderRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderRowsReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{51}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ThirdAuthProviderRowsReply) GetData() []*ThirdAuthProviderRowsItem {
@@ -5215,7 +5160,7 @@ type ThirdAuthProviderListReply struct {
 
 func (x *ThirdAuthProviderListReply) Reset() {
 	*x = ThirdAuthProviderListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[52]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5227,7 +5172,7 @@ func (x *ThirdAuthProviderListReply) String() string {
 func (*ThirdAuthProviderListReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[52]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5240,7 +5185,7 @@ func (x *ThirdAuthProviderListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderListReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{52}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ThirdAuthProviderListReply) GetData() []*ThirdAuthProviderRowsItem {
@@ -5288,7 +5233,7 @@ type OneThirdAuthProviderRequest struct {
 
 func (x *OneThirdAuthProviderRequest) Reset() {
 	*x = OneThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5300,7 +5245,7 @@ func (x *OneThirdAuthProviderRequest) String() string {
 func (*OneThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *OneThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5313,7 +5258,7 @@ func (x *OneThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*OneThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{53}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *OneThirdAuthProviderRequest) GetId() string {
@@ -5332,7 +5277,7 @@ type MultiThirdAuthProviderRequest struct {
 
 func (x *MultiThirdAuthProviderRequest) Reset() {
 	*x = MultiThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5344,7 +5289,7 @@ func (x *MultiThirdAuthProviderRequest) String() string {
 func (*MultiThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *MultiThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5357,7 +5302,7 @@ func (x *MultiThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*MultiThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{54}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *MultiThirdAuthProviderRequest) GetIds() []string {
@@ -5401,7 +5346,7 @@ type AddThirdAuthProviderRequest struct {
 
 func (x *AddThirdAuthProviderRequest) Reset() {
 	*x = AddThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5413,7 +5358,7 @@ func (x *AddThirdAuthProviderRequest) String() string {
 func (*AddThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *AddThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5426,7 +5371,7 @@ func (x *AddThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*AddThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{55}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *AddThirdAuthProviderRequest) GetProvider() string {
@@ -5529,7 +5474,7 @@ type BatchAddThirdAuthProviderRequest struct {
 
 func (x *BatchAddThirdAuthProviderRequest) Reset() {
 	*x = BatchAddThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5541,7 +5486,7 @@ func (x *BatchAddThirdAuthProviderRequest) String() string {
 func (*BatchAddThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *BatchAddThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5554,7 +5499,7 @@ func (x *BatchAddThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{56}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *BatchAddThirdAuthProviderRequest) GetData() []*AddThirdAuthProviderRequest {
@@ -5600,7 +5545,7 @@ type EditThirdAuthProviderRequest struct {
 
 func (x *EditThirdAuthProviderRequest) Reset() {
 	*x = EditThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5612,7 +5557,7 @@ func (x *EditThirdAuthProviderRequest) String() string {
 func (*EditThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *EditThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5625,7 +5570,7 @@ func (x *EditThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*EditThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{57}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *EditThirdAuthProviderRequest) GetId() string {
@@ -5735,7 +5680,7 @@ type BatchEditThirdAuthProviderRequest struct {
 
 func (x *BatchEditThirdAuthProviderRequest) Reset() {
 	*x = BatchEditThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5747,7 +5692,7 @@ func (x *BatchEditThirdAuthProviderRequest) String() string {
 func (*BatchEditThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *BatchEditThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5760,7 +5705,7 @@ func (x *BatchEditThirdAuthProviderRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchEditThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{58}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *BatchEditThirdAuthProviderRequest) GetData() []*EditThirdAuthProviderRequest {
@@ -5836,7 +5781,7 @@ type QueryThirdAuthProviderRequest struct {
 
 func (x *QueryThirdAuthProviderRequest) Reset() {
 	*x = QueryThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5848,7 +5793,7 @@ func (x *QueryThirdAuthProviderRequest) String() string {
 func (*QueryThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *QueryThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5861,7 +5806,7 @@ func (x *QueryThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*QueryThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{59}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *QueryThirdAuthProviderRequest) GetId() string {
@@ -6135,7 +6080,7 @@ type ListThirdAuthProviderRequest struct {
 
 func (x *ListThirdAuthProviderRequest) Reset() {
 	*x = ListThirdAuthProviderRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6147,7 +6092,7 @@ func (x *ListThirdAuthProviderRequest) String() string {
 func (*ListThirdAuthProviderRequest) ProtoMessage() {}
 
 func (x *ListThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6160,7 +6105,7 @@ func (x *ListThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
 func (*ListThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{60}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ListThirdAuthProviderRequest) GetId() string {
@@ -6393,7 +6338,7 @@ type AuthPortalDetailReply struct {
 
 func (x *AuthPortalDetailReply) Reset() {
 	*x = AuthPortalDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6405,7 +6350,7 @@ func (x *AuthPortalDetailReply) String() string {
 func (*AuthPortalDetailReply) ProtoMessage() {}
 
 func (x *AuthPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6418,7 +6363,7 @@ func (x *AuthPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AuthPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{61}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *AuthPortalDetailReply) GetId() string {
@@ -6472,7 +6417,7 @@ type AuthPortalMultiReply struct {
 
 func (x *AuthPortalMultiReply) Reset() {
 	*x = AuthPortalMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6484,7 +6429,7 @@ func (x *AuthPortalMultiReply) String() string {
 func (*AuthPortalMultiReply) ProtoMessage() {}
 
 func (x *AuthPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6497,7 +6442,7 @@ func (x *AuthPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AuthPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{62}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *AuthPortalMultiReply) GetData() []*AuthPortalDetailReply {
@@ -6520,7 +6465,7 @@ type AuthPortalListReply struct {
 
 func (x *AuthPortalListReply) Reset() {
 	*x = AuthPortalListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[63]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6532,7 +6477,7 @@ func (x *AuthPortalListReply) String() string {
 func (*AuthPortalListReply) ProtoMessage() {}
 
 func (x *AuthPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[63]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6545,7 +6490,7 @@ func (x *AuthPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthPortalListReply.ProtoReflect.Descriptor instead.
 func (*AuthPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{63}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *AuthPortalListReply) GetData() []*AuthPortalDetailReply {
@@ -6605,7 +6550,7 @@ type AddIdentityPortalRequest struct {
 
 func (x *AddIdentityPortalRequest) Reset() {
 	*x = AddIdentityPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[64]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6617,7 +6562,7 @@ func (x *AddIdentityPortalRequest) String() string {
 func (*AddIdentityPortalRequest) ProtoMessage() {}
 
 func (x *AddIdentityPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[64]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6630,7 +6575,7 @@ func (x *AddIdentityPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddIdentityPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddIdentityPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{64}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AddIdentityPortalRequest) GetMemberId() string {
@@ -6691,7 +6636,7 @@ type BatchAddIdentityPortalRequest struct {
 
 func (x *BatchAddIdentityPortalRequest) Reset() {
 	*x = BatchAddIdentityPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[65]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6703,7 +6648,7 @@ func (x *BatchAddIdentityPortalRequest) String() string {
 func (*BatchAddIdentityPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddIdentityPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[65]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6716,7 +6661,7 @@ func (x *BatchAddIdentityPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddIdentityPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddIdentityPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{65}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *BatchAddIdentityPortalRequest) GetData() []*AddIdentityPortalRequest {
@@ -6746,7 +6691,7 @@ type EditIdentityPortalRequest struct {
 
 func (x *EditIdentityPortalRequest) Reset() {
 	*x = EditIdentityPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[66]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6758,7 +6703,7 @@ func (x *EditIdentityPortalRequest) String() string {
 func (*EditIdentityPortalRequest) ProtoMessage() {}
 
 func (x *EditIdentityPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[66]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6771,7 +6716,7 @@ func (x *EditIdentityPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditIdentityPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditIdentityPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{66}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EditIdentityPortalRequest) GetId() string {
@@ -6825,7 +6770,7 @@ type BatchEditIdentityPortalRequest struct {
 
 func (x *BatchEditIdentityPortalRequest) Reset() {
 	*x = BatchEditIdentityPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[67]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6837,7 +6782,7 @@ func (x *BatchEditIdentityPortalRequest) String() string {
 func (*BatchEditIdentityPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditIdentityPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[67]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6850,7 +6795,7 @@ func (x *BatchEditIdentityPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditIdentityPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditIdentityPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{67}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *BatchEditIdentityPortalRequest) GetData() []*EditIdentityPortalRequest {
@@ -6920,7 +6865,7 @@ type QueryIdentityPortalRequest struct {
 
 func (x *QueryIdentityPortalRequest) Reset() {
 	*x = QueryIdentityPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[68]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6932,7 +6877,7 @@ func (x *QueryIdentityPortalRequest) String() string {
 func (*QueryIdentityPortalRequest) ProtoMessage() {}
 
 func (x *QueryIdentityPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[68]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6945,7 +6890,7 @@ func (x *QueryIdentityPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryIdentityPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryIdentityPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{68}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *QueryIdentityPortalRequest) GetId() string {
@@ -7192,7 +7137,7 @@ type ListIdentityPortalRequest struct {
 
 func (x *ListIdentityPortalRequest) Reset() {
 	*x = ListIdentityPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[69]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7204,7 +7149,7 @@ func (x *ListIdentityPortalRequest) String() string {
 func (*ListIdentityPortalRequest) ProtoMessage() {}
 
 func (x *ListIdentityPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[69]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7217,7 +7162,7 @@ func (x *ListIdentityPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIdentityPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListIdentityPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{69}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ListIdentityPortalRequest) GetId() string {
@@ -7437,7 +7382,7 @@ type IdentityPortalDetailReply struct {
 
 func (x *IdentityPortalDetailReply) Reset() {
 	*x = IdentityPortalDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[70]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7449,7 +7394,7 @@ func (x *IdentityPortalDetailReply) String() string {
 func (*IdentityPortalDetailReply) ProtoMessage() {}
 
 func (x *IdentityPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[70]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7462,7 +7407,7 @@ func (x *IdentityPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*IdentityPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{70}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *IdentityPortalDetailReply) GetId() string {
@@ -7544,7 +7489,7 @@ type IdentityPortalMultiReply struct {
 
 func (x *IdentityPortalMultiReply) Reset() {
 	*x = IdentityPortalMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[71]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7556,7 +7501,7 @@ func (x *IdentityPortalMultiReply) String() string {
 func (*IdentityPortalMultiReply) ProtoMessage() {}
 
 func (x *IdentityPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[71]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7569,7 +7514,7 @@ func (x *IdentityPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*IdentityPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{71}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *IdentityPortalMultiReply) GetData() []*IdentityPortalDetailReply {
@@ -7592,7 +7537,7 @@ type IdentityPortalListReply struct {
 
 func (x *IdentityPortalListReply) Reset() {
 	*x = IdentityPortalListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[72]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7604,7 +7549,7 @@ func (x *IdentityPortalListReply) String() string {
 func (*IdentityPortalListReply) ProtoMessage() {}
 
 func (x *IdentityPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[72]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7617,7 +7562,7 @@ func (x *IdentityPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityPortalListReply.ProtoReflect.Descriptor instead.
 func (*IdentityPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{72}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *IdentityPortalListReply) GetData() []*IdentityPortalDetailReply {
@@ -7667,7 +7612,7 @@ type IdentityPortalPublicDetailReply struct {
 
 func (x *IdentityPortalPublicDetailReply) Reset() {
 	*x = IdentityPortalPublicDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[73]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7679,7 +7624,7 @@ func (x *IdentityPortalPublicDetailReply) String() string {
 func (*IdentityPortalPublicDetailReply) ProtoMessage() {}
 
 func (x *IdentityPortalPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[73]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7692,7 +7637,7 @@ func (x *IdentityPortalPublicDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityPortalPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*IdentityPortalPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{73}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *IdentityPortalPublicDetailReply) GetAvatar() string {
@@ -7718,7 +7663,7 @@ type IdentityPortalPublicMultiReply struct {
 
 func (x *IdentityPortalPublicMultiReply) Reset() {
 	*x = IdentityPortalPublicMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[74]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7730,7 +7675,7 @@ func (x *IdentityPortalPublicMultiReply) String() string {
 func (*IdentityPortalPublicMultiReply) ProtoMessage() {}
 
 func (x *IdentityPortalPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[74]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7743,7 +7688,7 @@ func (x *IdentityPortalPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityPortalPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*IdentityPortalPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{74}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *IdentityPortalPublicMultiReply) GetData() []*IdentityPortalPublicDetailReply {
@@ -7766,7 +7711,7 @@ type IdentityPortalPublicListReply struct {
 
 func (x *IdentityPortalPublicListReply) Reset() {
 	*x = IdentityPortalPublicListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[75]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7778,7 +7723,7 @@ func (x *IdentityPortalPublicListReply) String() string {
 func (*IdentityPortalPublicListReply) ProtoMessage() {}
 
 func (x *IdentityPortalPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[75]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7791,7 +7736,7 @@ func (x *IdentityPortalPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityPortalPublicListReply.ProtoReflect.Descriptor instead.
 func (*IdentityPortalPublicListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{75}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *IdentityPortalPublicListReply) GetData() []*IdentityPortalPublicDetailReply {
@@ -7849,7 +7794,7 @@ type AddMemberPortalRequest struct {
 
 func (x *AddMemberPortalRequest) Reset() {
 	*x = AddMemberPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[76]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7861,7 +7806,7 @@ func (x *AddMemberPortalRequest) String() string {
 func (*AddMemberPortalRequest) ProtoMessage() {}
 
 func (x *AddMemberPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[76]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7874,7 +7819,7 @@ func (x *AddMemberPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMemberPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddMemberPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{76}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *AddMemberPortalRequest) GetName() string {
@@ -7928,7 +7873,7 @@ type BatchAddMemberPortalRequest struct {
 
 func (x *BatchAddMemberPortalRequest) Reset() {
 	*x = BatchAddMemberPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[77]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7940,7 +7885,7 @@ func (x *BatchAddMemberPortalRequest) String() string {
 func (*BatchAddMemberPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddMemberPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[77]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7953,7 +7898,7 @@ func (x *BatchAddMemberPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddMemberPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddMemberPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{77}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *BatchAddMemberPortalRequest) GetData() []*AddMemberPortalRequest {
@@ -7985,7 +7930,7 @@ type EditMemberPortalRequest struct {
 
 func (x *EditMemberPortalRequest) Reset() {
 	*x = EditMemberPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[78]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7997,7 +7942,7 @@ func (x *EditMemberPortalRequest) String() string {
 func (*EditMemberPortalRequest) ProtoMessage() {}
 
 func (x *EditMemberPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[78]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8010,7 +7955,7 @@ func (x *EditMemberPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditMemberPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditMemberPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{78}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *EditMemberPortalRequest) GetId() string {
@@ -8071,7 +8016,7 @@ type BatchEditMemberPortalRequest struct {
 
 func (x *BatchEditMemberPortalRequest) Reset() {
 	*x = BatchEditMemberPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[79]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8083,7 +8028,7 @@ func (x *BatchEditMemberPortalRequest) String() string {
 func (*BatchEditMemberPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditMemberPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[79]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8096,7 +8041,7 @@ func (x *BatchEditMemberPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditMemberPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditMemberPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{79}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *BatchEditMemberPortalRequest) GetData() []*EditMemberPortalRequest {
@@ -8182,7 +8127,7 @@ type QueryMemberPortalRequest struct {
 
 func (x *QueryMemberPortalRequest) Reset() {
 	*x = QueryMemberPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[80]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8194,7 +8139,7 @@ func (x *QueryMemberPortalRequest) String() string {
 func (*QueryMemberPortalRequest) ProtoMessage() {}
 
 func (x *QueryMemberPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[80]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8207,7 +8152,7 @@ func (x *QueryMemberPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryMemberPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryMemberPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{80}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *QueryMemberPortalRequest) GetId() string {
@@ -8526,7 +8471,7 @@ type ListMemberPortalRequest struct {
 
 func (x *ListMemberPortalRequest) Reset() {
 	*x = ListMemberPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[81]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8538,7 +8483,7 @@ func (x *ListMemberPortalRequest) String() string {
 func (*ListMemberPortalRequest) ProtoMessage() {}
 
 func (x *ListMemberPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[81]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8551,7 +8496,7 @@ func (x *ListMemberPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMemberPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListMemberPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{81}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListMemberPortalRequest) GetId() string {
@@ -8825,7 +8770,7 @@ type MemberPortalDetailReply struct {
 
 func (x *MemberPortalDetailReply) Reset() {
 	*x = MemberPortalDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[82]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8837,7 +8782,7 @@ func (x *MemberPortalDetailReply) String() string {
 func (*MemberPortalDetailReply) ProtoMessage() {}
 
 func (x *MemberPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[82]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8850,7 +8795,7 @@ func (x *MemberPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*MemberPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{82}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *MemberPortalDetailReply) GetId() string {
@@ -8925,7 +8870,7 @@ type MemberPortalMultiReply struct {
 
 func (x *MemberPortalMultiReply) Reset() {
 	*x = MemberPortalMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[83]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8937,7 +8882,7 @@ func (x *MemberPortalMultiReply) String() string {
 func (*MemberPortalMultiReply) ProtoMessage() {}
 
 func (x *MemberPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[83]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8950,7 +8895,7 @@ func (x *MemberPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*MemberPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{83}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *MemberPortalMultiReply) GetData() []*MemberPortalDetailReply {
@@ -8973,7 +8918,7 @@ type MemberPortalListReply struct {
 
 func (x *MemberPortalListReply) Reset() {
 	*x = MemberPortalListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[84]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8985,7 +8930,7 @@ func (x *MemberPortalListReply) String() string {
 func (*MemberPortalListReply) ProtoMessage() {}
 
 func (x *MemberPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[84]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8998,7 +8943,7 @@ func (x *MemberPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberPortalListReply.ProtoReflect.Descriptor instead.
 func (*MemberPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{84}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *MemberPortalListReply) GetData() []*MemberPortalDetailReply {
@@ -9070,7 +9015,7 @@ type AddThirdAuthProviderPortalRequest struct {
 
 func (x *AddThirdAuthProviderPortalRequest) Reset() {
 	*x = AddThirdAuthProviderPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[85]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9082,7 +9027,7 @@ func (x *AddThirdAuthProviderPortalRequest) String() string {
 func (*AddThirdAuthProviderPortalRequest) ProtoMessage() {}
 
 func (x *AddThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[85]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9095,7 +9040,7 @@ func (x *AddThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AddThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{85}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *AddThirdAuthProviderPortalRequest) GetProvider() string {
@@ -9177,7 +9122,7 @@ type BatchAddThirdAuthProviderPortalRequest struct {
 
 func (x *BatchAddThirdAuthProviderPortalRequest) Reset() {
 	*x = BatchAddThirdAuthProviderPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[86]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9189,7 +9134,7 @@ func (x *BatchAddThirdAuthProviderPortalRequest) String() string {
 func (*BatchAddThirdAuthProviderPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[86]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9202,7 +9147,7 @@ func (x *BatchAddThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use BatchAddThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{86}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *BatchAddThirdAuthProviderPortalRequest) GetData() []*AddThirdAuthProviderPortalRequest {
@@ -9242,7 +9187,7 @@ type EditThirdAuthProviderPortalRequest struct {
 
 func (x *EditThirdAuthProviderPortalRequest) Reset() {
 	*x = EditThirdAuthProviderPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[87]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9254,7 +9199,7 @@ func (x *EditThirdAuthProviderPortalRequest) String() string {
 func (*EditThirdAuthProviderPortalRequest) ProtoMessage() {}
 
 func (x *EditThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[87]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9267,7 +9212,7 @@ func (x *EditThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use EditThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{87}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *EditThirdAuthProviderPortalRequest) GetId() string {
@@ -9356,7 +9301,7 @@ type BatchEditThirdAuthProviderPortalRequest struct {
 
 func (x *BatchEditThirdAuthProviderPortalRequest) Reset() {
 	*x = BatchEditThirdAuthProviderPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[88]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9368,7 +9313,7 @@ func (x *BatchEditThirdAuthProviderPortalRequest) String() string {
 func (*BatchEditThirdAuthProviderPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[88]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9381,7 +9326,7 @@ func (x *BatchEditThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use BatchEditThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{88}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *BatchEditThirdAuthProviderPortalRequest) GetData() []*EditThirdAuthProviderPortalRequest {
@@ -9451,7 +9396,7 @@ type QueryThirdAuthProviderPortalRequest struct {
 
 func (x *QueryThirdAuthProviderPortalRequest) Reset() {
 	*x = QueryThirdAuthProviderPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[89]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9463,7 +9408,7 @@ func (x *QueryThirdAuthProviderPortalRequest) String() string {
 func (*QueryThirdAuthProviderPortalRequest) ProtoMessage() {}
 
 func (x *QueryThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[89]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9476,7 +9421,7 @@ func (x *QueryThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use QueryThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{89}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *QueryThirdAuthProviderPortalRequest) GetId() string {
@@ -9723,7 +9668,7 @@ type ListThirdAuthProviderPortalRequest struct {
 
 func (x *ListThirdAuthProviderPortalRequest) Reset() {
 	*x = ListThirdAuthProviderPortalRequest{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[90]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9735,7 +9680,7 @@ func (x *ListThirdAuthProviderPortalRequest) String() string {
 func (*ListThirdAuthProviderPortalRequest) ProtoMessage() {}
 
 func (x *ListThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[90]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9748,7 +9693,7 @@ func (x *ListThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{90}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListThirdAuthProviderPortalRequest) GetId() string {
@@ -9974,7 +9919,7 @@ type ThirdAuthProviderPortalDetailReply struct {
 
 func (x *ThirdAuthProviderPortalDetailReply) Reset() {
 	*x = ThirdAuthProviderPortalDetailReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[91]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9986,7 +9931,7 @@ func (x *ThirdAuthProviderPortalDetailReply) String() string {
 func (*ThirdAuthProviderPortalDetailReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[91]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9999,7 +9944,7 @@ func (x *ThirdAuthProviderPortalDetailReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ThirdAuthProviderPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{91}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ThirdAuthProviderPortalDetailReply) GetId() string {
@@ -10102,7 +10047,7 @@ type ThirdAuthProviderPortalMultiReply struct {
 
 func (x *ThirdAuthProviderPortalMultiReply) Reset() {
 	*x = ThirdAuthProviderPortalMultiReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[92]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10114,7 +10059,7 @@ func (x *ThirdAuthProviderPortalMultiReply) String() string {
 func (*ThirdAuthProviderPortalMultiReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[92]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10127,7 +10072,7 @@ func (x *ThirdAuthProviderPortalMultiReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ThirdAuthProviderPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{92}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ThirdAuthProviderPortalMultiReply) GetData() []*ThirdAuthProviderPortalDetailReply {
@@ -10169,7 +10114,7 @@ type ThirdAuthProviderPortalRowsItem struct {
 
 func (x *ThirdAuthProviderPortalRowsItem) Reset() {
 	*x = ThirdAuthProviderPortalRowsItem{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[93]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10181,7 +10126,7 @@ func (x *ThirdAuthProviderPortalRowsItem) String() string {
 func (*ThirdAuthProviderPortalRowsItem) ProtoMessage() {}
 
 func (x *ThirdAuthProviderPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[93]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10194,7 +10139,7 @@ func (x *ThirdAuthProviderPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{93}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ThirdAuthProviderPortalRowsItem) GetId() string {
@@ -10290,7 +10235,7 @@ type ThirdAuthProviderPortalRowsReply struct {
 
 func (x *ThirdAuthProviderPortalRowsReply) Reset() {
 	*x = ThirdAuthProviderPortalRowsReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[94]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10302,7 +10247,7 @@ func (x *ThirdAuthProviderPortalRowsReply) String() string {
 func (*ThirdAuthProviderPortalRowsReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[94]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10315,7 +10260,7 @@ func (x *ThirdAuthProviderPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{94}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ThirdAuthProviderPortalRowsReply) GetData() []*ThirdAuthProviderPortalRowsItem {
@@ -10338,7 +10283,7 @@ type ThirdAuthProviderPortalListReply struct {
 
 func (x *ThirdAuthProviderPortalListReply) Reset() {
 	*x = ThirdAuthProviderPortalListReply{}
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[95]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10350,7 +10295,7 @@ func (x *ThirdAuthProviderPortalListReply) String() string {
 func (*ThirdAuthProviderPortalListReply) ProtoMessage() {}
 
 func (x *ThirdAuthProviderPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[95]
+	mi := &file_shared_member_v1_message_domain_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10363,7 +10308,7 @@ func (x *ThirdAuthProviderPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAuthProviderPortalListReply.ProtoReflect.Descriptor instead.
 func (*ThirdAuthProviderPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{95}
+	return file_shared_member_v1_message_domain_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ThirdAuthProviderPortalListReply) GetData() []*ThirdAuthProviderPortalRowsItem {
@@ -10601,12 +10546,7 @@ const file_shared_member_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_nickname_likeB\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
-	"_page_size\"e\n" +
-	"\x14RestoreMemberRequest\x12'\n" +
-	"\trecord_id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordId\x12$\n" +
-	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xa3\x03\n" +
+	"_page_size\"\xa3\x03\n" +
 	"\x11MemberDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x1c\n" +
@@ -11792,7 +11732,7 @@ func file_shared_member_v1_message_domain_auto_proto_rawDescGZIP() []byte {
 	return file_shared_member_v1_message_domain_auto_proto_rawDescData
 }
 
-var file_shared_member_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 96)
+var file_shared_member_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 95)
 var file_shared_member_v1_message_domain_auto_proto_goTypes = []any{
 	(*AuthDetailReply)(nil),                         // 0: shared.member.v1.AuthDetailReply
 	(*AuthMultiReply)(nil),                          // 1: shared.member.v1.AuthMultiReply
@@ -11813,339 +11753,338 @@ var file_shared_member_v1_message_domain_auto_proto_goTypes = []any{
 	(*BatchEditIdentityRequest)(nil),                // 16: shared.member.v1.BatchEditIdentityRequest
 	(*QueryIdentityRequest)(nil),                    // 17: shared.member.v1.QueryIdentityRequest
 	(*ListIdentityRequest)(nil),                     // 18: shared.member.v1.ListIdentityRequest
-	(*RestoreMemberRequest)(nil),                    // 19: shared.member.v1.RestoreMemberRequest
-	(*MemberDetailReply)(nil),                       // 20: shared.member.v1.MemberDetailReply
-	(*MemberMultiReply)(nil),                        // 21: shared.member.v1.MemberMultiReply
-	(*MemberListReply)(nil),                         // 22: shared.member.v1.MemberListReply
-	(*OneMemberRequest)(nil),                        // 23: shared.member.v1.OneMemberRequest
-	(*MultiMemberRequest)(nil),                      // 24: shared.member.v1.MultiMemberRequest
-	(*AddMemberRequest)(nil),                        // 25: shared.member.v1.AddMemberRequest
-	(*BatchAddMemberRequest)(nil),                   // 26: shared.member.v1.BatchAddMemberRequest
-	(*EditMemberRequest)(nil),                       // 27: shared.member.v1.EditMemberRequest
-	(*BatchEditMemberRequest)(nil),                  // 28: shared.member.v1.BatchEditMemberRequest
-	(*QueryMemberRequest)(nil),                      // 29: shared.member.v1.QueryMemberRequest
-	(*ListMemberRequest)(nil),                       // 30: shared.member.v1.ListMemberRequest
-	(*MemberOpeningDetailReply)(nil),                // 31: shared.member.v1.MemberOpeningDetailReply
-	(*MemberOpeningMultiReply)(nil),                 // 32: shared.member.v1.MemberOpeningMultiReply
-	(*MemberOpeningListReply)(nil),                  // 33: shared.member.v1.MemberOpeningListReply
-	(*OneMemberOpeningRequest)(nil),                 // 34: shared.member.v1.OneMemberOpeningRequest
-	(*MultiMemberOpeningRequest)(nil),               // 35: shared.member.v1.MultiMemberOpeningRequest
-	(*PreferenceDetailReply)(nil),                   // 36: shared.member.v1.PreferenceDetailReply
-	(*PreferenceMultiReply)(nil),                    // 37: shared.member.v1.PreferenceMultiReply
-	(*PreferenceListReply)(nil),                     // 38: shared.member.v1.PreferenceListReply
-	(*OnePreferenceRequest)(nil),                    // 39: shared.member.v1.OnePreferenceRequest
-	(*MultiPreferenceRequest)(nil),                  // 40: shared.member.v1.MultiPreferenceRequest
-	(*ThirdAccountDetailReply)(nil),                 // 41: shared.member.v1.ThirdAccountDetailReply
-	(*ThirdAccountMultiReply)(nil),                  // 42: shared.member.v1.ThirdAccountMultiReply
-	(*ThirdAccountListReply)(nil),                   // 43: shared.member.v1.ThirdAccountListReply
-	(*OneThirdAccountRequest)(nil),                  // 44: shared.member.v1.OneThirdAccountRequest
-	(*MultiThirdAccountRequest)(nil),                // 45: shared.member.v1.MultiThirdAccountRequest
-	(*QueryThirdAccountRequest)(nil),                // 46: shared.member.v1.QueryThirdAccountRequest
-	(*ListThirdAccountRequest)(nil),                 // 47: shared.member.v1.ListThirdAccountRequest
-	(*ThirdAuthProviderDetailReply)(nil),            // 48: shared.member.v1.ThirdAuthProviderDetailReply
-	(*ThirdAuthProviderMultiReply)(nil),             // 49: shared.member.v1.ThirdAuthProviderMultiReply
-	(*ThirdAuthProviderRowsItem)(nil),               // 50: shared.member.v1.ThirdAuthProviderRowsItem
-	(*ThirdAuthProviderRowsReply)(nil),              // 51: shared.member.v1.ThirdAuthProviderRowsReply
-	(*ThirdAuthProviderListReply)(nil),              // 52: shared.member.v1.ThirdAuthProviderListReply
-	(*OneThirdAuthProviderRequest)(nil),             // 53: shared.member.v1.OneThirdAuthProviderRequest
-	(*MultiThirdAuthProviderRequest)(nil),           // 54: shared.member.v1.MultiThirdAuthProviderRequest
-	(*AddThirdAuthProviderRequest)(nil),             // 55: shared.member.v1.AddThirdAuthProviderRequest
-	(*BatchAddThirdAuthProviderRequest)(nil),        // 56: shared.member.v1.BatchAddThirdAuthProviderRequest
-	(*EditThirdAuthProviderRequest)(nil),            // 57: shared.member.v1.EditThirdAuthProviderRequest
-	(*BatchEditThirdAuthProviderRequest)(nil),       // 58: shared.member.v1.BatchEditThirdAuthProviderRequest
-	(*QueryThirdAuthProviderRequest)(nil),           // 59: shared.member.v1.QueryThirdAuthProviderRequest
-	(*ListThirdAuthProviderRequest)(nil),            // 60: shared.member.v1.ListThirdAuthProviderRequest
-	(*AuthPortalDetailReply)(nil),                   // 61: shared.member.v1.AuthPortalDetailReply
-	(*AuthPortalMultiReply)(nil),                    // 62: shared.member.v1.AuthPortalMultiReply
-	(*AuthPortalListReply)(nil),                     // 63: shared.member.v1.AuthPortalListReply
-	(*AddIdentityPortalRequest)(nil),                // 64: shared.member.v1.AddIdentityPortalRequest
-	(*BatchAddIdentityPortalRequest)(nil),           // 65: shared.member.v1.BatchAddIdentityPortalRequest
-	(*EditIdentityPortalRequest)(nil),               // 66: shared.member.v1.EditIdentityPortalRequest
-	(*BatchEditIdentityPortalRequest)(nil),          // 67: shared.member.v1.BatchEditIdentityPortalRequest
-	(*QueryIdentityPortalRequest)(nil),              // 68: shared.member.v1.QueryIdentityPortalRequest
-	(*ListIdentityPortalRequest)(nil),               // 69: shared.member.v1.ListIdentityPortalRequest
-	(*IdentityPortalDetailReply)(nil),               // 70: shared.member.v1.IdentityPortalDetailReply
-	(*IdentityPortalMultiReply)(nil),                // 71: shared.member.v1.IdentityPortalMultiReply
-	(*IdentityPortalListReply)(nil),                 // 72: shared.member.v1.IdentityPortalListReply
-	(*IdentityPortalPublicDetailReply)(nil),         // 73: shared.member.v1.IdentityPortalPublicDetailReply
-	(*IdentityPortalPublicMultiReply)(nil),          // 74: shared.member.v1.IdentityPortalPublicMultiReply
-	(*IdentityPortalPublicListReply)(nil),           // 75: shared.member.v1.IdentityPortalPublicListReply
-	(*AddMemberPortalRequest)(nil),                  // 76: shared.member.v1.AddMemberPortalRequest
-	(*BatchAddMemberPortalRequest)(nil),             // 77: shared.member.v1.BatchAddMemberPortalRequest
-	(*EditMemberPortalRequest)(nil),                 // 78: shared.member.v1.EditMemberPortalRequest
-	(*BatchEditMemberPortalRequest)(nil),            // 79: shared.member.v1.BatchEditMemberPortalRequest
-	(*QueryMemberPortalRequest)(nil),                // 80: shared.member.v1.QueryMemberPortalRequest
-	(*ListMemberPortalRequest)(nil),                 // 81: shared.member.v1.ListMemberPortalRequest
-	(*MemberPortalDetailReply)(nil),                 // 82: shared.member.v1.MemberPortalDetailReply
-	(*MemberPortalMultiReply)(nil),                  // 83: shared.member.v1.MemberPortalMultiReply
-	(*MemberPortalListReply)(nil),                   // 84: shared.member.v1.MemberPortalListReply
-	(*AddThirdAuthProviderPortalRequest)(nil),       // 85: shared.member.v1.AddThirdAuthProviderPortalRequest
-	(*BatchAddThirdAuthProviderPortalRequest)(nil),  // 86: shared.member.v1.BatchAddThirdAuthProviderPortalRequest
-	(*EditThirdAuthProviderPortalRequest)(nil),      // 87: shared.member.v1.EditThirdAuthProviderPortalRequest
-	(*BatchEditThirdAuthProviderPortalRequest)(nil), // 88: shared.member.v1.BatchEditThirdAuthProviderPortalRequest
-	(*QueryThirdAuthProviderPortalRequest)(nil),     // 89: shared.member.v1.QueryThirdAuthProviderPortalRequest
-	(*ListThirdAuthProviderPortalRequest)(nil),      // 90: shared.member.v1.ListThirdAuthProviderPortalRequest
-	(*ThirdAuthProviderPortalDetailReply)(nil),      // 91: shared.member.v1.ThirdAuthProviderPortalDetailReply
-	(*ThirdAuthProviderPortalMultiReply)(nil),       // 92: shared.member.v1.ThirdAuthProviderPortalMultiReply
-	(*ThirdAuthProviderPortalRowsItem)(nil),         // 93: shared.member.v1.ThirdAuthProviderPortalRowsItem
-	(*ThirdAuthProviderPortalRowsReply)(nil),        // 94: shared.member.v1.ThirdAuthProviderPortalRowsReply
-	(*ThirdAuthProviderPortalListReply)(nil),        // 95: shared.member.v1.ThirdAuthProviderPortalListReply
-	(*RegisterConfig)(nil),                          // 96: shared.member.v1.RegisterConfig
-	(*LoginConfig)(nil),                             // 97: shared.member.v1.LoginConfig
-	(*timestamppb.Timestamp)(nil),                   // 98: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                         // 99: google.protobuf.Struct
-	(*v1.SortOrder)(nil),                            // 100: apicommon.v1.SortOrder
-	(*OAuthConfig)(nil),                             // 101: shared.member.v1.OAuthConfig
+	(*MemberDetailReply)(nil),                       // 19: shared.member.v1.MemberDetailReply
+	(*MemberMultiReply)(nil),                        // 20: shared.member.v1.MemberMultiReply
+	(*MemberListReply)(nil),                         // 21: shared.member.v1.MemberListReply
+	(*OneMemberRequest)(nil),                        // 22: shared.member.v1.OneMemberRequest
+	(*MultiMemberRequest)(nil),                      // 23: shared.member.v1.MultiMemberRequest
+	(*AddMemberRequest)(nil),                        // 24: shared.member.v1.AddMemberRequest
+	(*BatchAddMemberRequest)(nil),                   // 25: shared.member.v1.BatchAddMemberRequest
+	(*EditMemberRequest)(nil),                       // 26: shared.member.v1.EditMemberRequest
+	(*BatchEditMemberRequest)(nil),                  // 27: shared.member.v1.BatchEditMemberRequest
+	(*QueryMemberRequest)(nil),                      // 28: shared.member.v1.QueryMemberRequest
+	(*ListMemberRequest)(nil),                       // 29: shared.member.v1.ListMemberRequest
+	(*MemberOpeningDetailReply)(nil),                // 30: shared.member.v1.MemberOpeningDetailReply
+	(*MemberOpeningMultiReply)(nil),                 // 31: shared.member.v1.MemberOpeningMultiReply
+	(*MemberOpeningListReply)(nil),                  // 32: shared.member.v1.MemberOpeningListReply
+	(*OneMemberOpeningRequest)(nil),                 // 33: shared.member.v1.OneMemberOpeningRequest
+	(*MultiMemberOpeningRequest)(nil),               // 34: shared.member.v1.MultiMemberOpeningRequest
+	(*PreferenceDetailReply)(nil),                   // 35: shared.member.v1.PreferenceDetailReply
+	(*PreferenceMultiReply)(nil),                    // 36: shared.member.v1.PreferenceMultiReply
+	(*PreferenceListReply)(nil),                     // 37: shared.member.v1.PreferenceListReply
+	(*OnePreferenceRequest)(nil),                    // 38: shared.member.v1.OnePreferenceRequest
+	(*MultiPreferenceRequest)(nil),                  // 39: shared.member.v1.MultiPreferenceRequest
+	(*ThirdAccountDetailReply)(nil),                 // 40: shared.member.v1.ThirdAccountDetailReply
+	(*ThirdAccountMultiReply)(nil),                  // 41: shared.member.v1.ThirdAccountMultiReply
+	(*ThirdAccountListReply)(nil),                   // 42: shared.member.v1.ThirdAccountListReply
+	(*OneThirdAccountRequest)(nil),                  // 43: shared.member.v1.OneThirdAccountRequest
+	(*MultiThirdAccountRequest)(nil),                // 44: shared.member.v1.MultiThirdAccountRequest
+	(*QueryThirdAccountRequest)(nil),                // 45: shared.member.v1.QueryThirdAccountRequest
+	(*ListThirdAccountRequest)(nil),                 // 46: shared.member.v1.ListThirdAccountRequest
+	(*ThirdAuthProviderDetailReply)(nil),            // 47: shared.member.v1.ThirdAuthProviderDetailReply
+	(*ThirdAuthProviderMultiReply)(nil),             // 48: shared.member.v1.ThirdAuthProviderMultiReply
+	(*ThirdAuthProviderRowsItem)(nil),               // 49: shared.member.v1.ThirdAuthProviderRowsItem
+	(*ThirdAuthProviderRowsReply)(nil),              // 50: shared.member.v1.ThirdAuthProviderRowsReply
+	(*ThirdAuthProviderListReply)(nil),              // 51: shared.member.v1.ThirdAuthProviderListReply
+	(*OneThirdAuthProviderRequest)(nil),             // 52: shared.member.v1.OneThirdAuthProviderRequest
+	(*MultiThirdAuthProviderRequest)(nil),           // 53: shared.member.v1.MultiThirdAuthProviderRequest
+	(*AddThirdAuthProviderRequest)(nil),             // 54: shared.member.v1.AddThirdAuthProviderRequest
+	(*BatchAddThirdAuthProviderRequest)(nil),        // 55: shared.member.v1.BatchAddThirdAuthProviderRequest
+	(*EditThirdAuthProviderRequest)(nil),            // 56: shared.member.v1.EditThirdAuthProviderRequest
+	(*BatchEditThirdAuthProviderRequest)(nil),       // 57: shared.member.v1.BatchEditThirdAuthProviderRequest
+	(*QueryThirdAuthProviderRequest)(nil),           // 58: shared.member.v1.QueryThirdAuthProviderRequest
+	(*ListThirdAuthProviderRequest)(nil),            // 59: shared.member.v1.ListThirdAuthProviderRequest
+	(*AuthPortalDetailReply)(nil),                   // 60: shared.member.v1.AuthPortalDetailReply
+	(*AuthPortalMultiReply)(nil),                    // 61: shared.member.v1.AuthPortalMultiReply
+	(*AuthPortalListReply)(nil),                     // 62: shared.member.v1.AuthPortalListReply
+	(*AddIdentityPortalRequest)(nil),                // 63: shared.member.v1.AddIdentityPortalRequest
+	(*BatchAddIdentityPortalRequest)(nil),           // 64: shared.member.v1.BatchAddIdentityPortalRequest
+	(*EditIdentityPortalRequest)(nil),               // 65: shared.member.v1.EditIdentityPortalRequest
+	(*BatchEditIdentityPortalRequest)(nil),          // 66: shared.member.v1.BatchEditIdentityPortalRequest
+	(*QueryIdentityPortalRequest)(nil),              // 67: shared.member.v1.QueryIdentityPortalRequest
+	(*ListIdentityPortalRequest)(nil),               // 68: shared.member.v1.ListIdentityPortalRequest
+	(*IdentityPortalDetailReply)(nil),               // 69: shared.member.v1.IdentityPortalDetailReply
+	(*IdentityPortalMultiReply)(nil),                // 70: shared.member.v1.IdentityPortalMultiReply
+	(*IdentityPortalListReply)(nil),                 // 71: shared.member.v1.IdentityPortalListReply
+	(*IdentityPortalPublicDetailReply)(nil),         // 72: shared.member.v1.IdentityPortalPublicDetailReply
+	(*IdentityPortalPublicMultiReply)(nil),          // 73: shared.member.v1.IdentityPortalPublicMultiReply
+	(*IdentityPortalPublicListReply)(nil),           // 74: shared.member.v1.IdentityPortalPublicListReply
+	(*AddMemberPortalRequest)(nil),                  // 75: shared.member.v1.AddMemberPortalRequest
+	(*BatchAddMemberPortalRequest)(nil),             // 76: shared.member.v1.BatchAddMemberPortalRequest
+	(*EditMemberPortalRequest)(nil),                 // 77: shared.member.v1.EditMemberPortalRequest
+	(*BatchEditMemberPortalRequest)(nil),            // 78: shared.member.v1.BatchEditMemberPortalRequest
+	(*QueryMemberPortalRequest)(nil),                // 79: shared.member.v1.QueryMemberPortalRequest
+	(*ListMemberPortalRequest)(nil),                 // 80: shared.member.v1.ListMemberPortalRequest
+	(*MemberPortalDetailReply)(nil),                 // 81: shared.member.v1.MemberPortalDetailReply
+	(*MemberPortalMultiReply)(nil),                  // 82: shared.member.v1.MemberPortalMultiReply
+	(*MemberPortalListReply)(nil),                   // 83: shared.member.v1.MemberPortalListReply
+	(*AddThirdAuthProviderPortalRequest)(nil),       // 84: shared.member.v1.AddThirdAuthProviderPortalRequest
+	(*BatchAddThirdAuthProviderPortalRequest)(nil),  // 85: shared.member.v1.BatchAddThirdAuthProviderPortalRequest
+	(*EditThirdAuthProviderPortalRequest)(nil),      // 86: shared.member.v1.EditThirdAuthProviderPortalRequest
+	(*BatchEditThirdAuthProviderPortalRequest)(nil), // 87: shared.member.v1.BatchEditThirdAuthProviderPortalRequest
+	(*QueryThirdAuthProviderPortalRequest)(nil),     // 88: shared.member.v1.QueryThirdAuthProviderPortalRequest
+	(*ListThirdAuthProviderPortalRequest)(nil),      // 89: shared.member.v1.ListThirdAuthProviderPortalRequest
+	(*ThirdAuthProviderPortalDetailReply)(nil),      // 90: shared.member.v1.ThirdAuthProviderPortalDetailReply
+	(*ThirdAuthProviderPortalMultiReply)(nil),       // 91: shared.member.v1.ThirdAuthProviderPortalMultiReply
+	(*ThirdAuthProviderPortalRowsItem)(nil),         // 92: shared.member.v1.ThirdAuthProviderPortalRowsItem
+	(*ThirdAuthProviderPortalRowsReply)(nil),        // 93: shared.member.v1.ThirdAuthProviderPortalRowsReply
+	(*ThirdAuthProviderPortalListReply)(nil),        // 94: shared.member.v1.ThirdAuthProviderPortalListReply
+	(*RegisterConfig)(nil),                          // 95: shared.member.v1.RegisterConfig
+	(*LoginConfig)(nil),                             // 96: shared.member.v1.LoginConfig
+	(*timestamppb.Timestamp)(nil),                   // 97: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                         // 98: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                            // 99: apicommon.v1.SortOrder
+	(*OAuthConfig)(nil),                             // 100: shared.member.v1.OAuthConfig
 }
 var file_shared_member_v1_message_domain_auto_proto_depIdxs = []int32{
-	96,  // 0: shared.member.v1.AuthDetailReply.register:type_name -> shared.member.v1.RegisterConfig
-	97,  // 1: shared.member.v1.AuthDetailReply.login:type_name -> shared.member.v1.LoginConfig
-	98,  // 2: shared.member.v1.AuthDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 3: shared.member.v1.AuthDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	95,  // 0: shared.member.v1.AuthDetailReply.register:type_name -> shared.member.v1.RegisterConfig
+	96,  // 1: shared.member.v1.AuthDetailReply.login:type_name -> shared.member.v1.LoginConfig
+	97,  // 2: shared.member.v1.AuthDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 3: shared.member.v1.AuthDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	0,   // 4: shared.member.v1.AuthMultiReply.data:type_name -> shared.member.v1.AuthDetailReply
 	0,   // 5: shared.member.v1.AuthListReply.data:type_name -> shared.member.v1.AuthDetailReply
-	98,  // 6: shared.member.v1.IdentityDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 7: shared.member.v1.IdentityDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	99,  // 8: shared.member.v1.IdentityDetailReply.extra:type_name -> google.protobuf.Struct
+	97,  // 6: shared.member.v1.IdentityDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 7: shared.member.v1.IdentityDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	98,  // 8: shared.member.v1.IdentityDetailReply.extra:type_name -> google.protobuf.Struct
 	5,   // 9: shared.member.v1.IdentityMultiReply.data:type_name -> shared.member.v1.IdentityDetailReply
 	5,   // 10: shared.member.v1.IdentityListReply.data:type_name -> shared.member.v1.IdentityDetailReply
 	8,   // 11: shared.member.v1.IdentityPublicMultiReply.data:type_name -> shared.member.v1.IdentityPublicDetailReply
 	8,   // 12: shared.member.v1.IdentityPublicListReply.data:type_name -> shared.member.v1.IdentityPublicDetailReply
-	99,  // 13: shared.member.v1.AddIdentityRequest.extra:type_name -> google.protobuf.Struct
+	98,  // 13: shared.member.v1.AddIdentityRequest.extra:type_name -> google.protobuf.Struct
 	13,  // 14: shared.member.v1.BatchAddIdentityRequest.data:type_name -> shared.member.v1.AddIdentityRequest
-	99,  // 15: shared.member.v1.EditIdentityRequest.extra:type_name -> google.protobuf.Struct
+	98,  // 15: shared.member.v1.EditIdentityRequest.extra:type_name -> google.protobuf.Struct
 	15,  // 16: shared.member.v1.BatchEditIdentityRequest.data:type_name -> shared.member.v1.EditIdentityRequest
-	98,  // 17: shared.member.v1.QueryIdentityRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 18: shared.member.v1.QueryIdentityRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 19: shared.member.v1.QueryIdentityRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 20: shared.member.v1.QueryIdentityRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 21: shared.member.v1.QueryIdentityRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 22: shared.member.v1.QueryIdentityRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 23: shared.member.v1.QueryIdentityRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 24: shared.member.v1.QueryIdentityRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 25: shared.member.v1.QueryIdentityRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 26: shared.member.v1.QueryIdentityRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 27: shared.member.v1.QueryIdentityRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 28: shared.member.v1.ListIdentityRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 29: shared.member.v1.ListIdentityRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 30: shared.member.v1.ListIdentityRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 31: shared.member.v1.ListIdentityRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 32: shared.member.v1.ListIdentityRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 33: shared.member.v1.ListIdentityRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 34: shared.member.v1.ListIdentityRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 35: shared.member.v1.ListIdentityRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 36: shared.member.v1.ListIdentityRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 37: shared.member.v1.ListIdentityRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 38: shared.member.v1.ListIdentityRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 39: shared.member.v1.MemberDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 40: shared.member.v1.MemberDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	20,  // 41: shared.member.v1.MemberMultiReply.data:type_name -> shared.member.v1.MemberDetailReply
-	20,  // 42: shared.member.v1.MemberListReply.data:type_name -> shared.member.v1.MemberDetailReply
-	25,  // 43: shared.member.v1.BatchAddMemberRequest.data:type_name -> shared.member.v1.AddMemberRequest
-	27,  // 44: shared.member.v1.BatchEditMemberRequest.data:type_name -> shared.member.v1.EditMemberRequest
-	98,  // 45: shared.member.v1.QueryMemberRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 46: shared.member.v1.QueryMemberRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 47: shared.member.v1.QueryMemberRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 48: shared.member.v1.QueryMemberRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 49: shared.member.v1.QueryMemberRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 50: shared.member.v1.QueryMemberRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 51: shared.member.v1.QueryMemberRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 52: shared.member.v1.QueryMemberRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 53: shared.member.v1.QueryMemberRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 54: shared.member.v1.QueryMemberRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 55: shared.member.v1.QueryMemberRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 56: shared.member.v1.ListMemberRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 57: shared.member.v1.ListMemberRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 58: shared.member.v1.ListMemberRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 59: shared.member.v1.ListMemberRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 60: shared.member.v1.ListMemberRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 61: shared.member.v1.ListMemberRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 62: shared.member.v1.ListMemberRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 63: shared.member.v1.ListMemberRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 64: shared.member.v1.ListMemberRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 65: shared.member.v1.ListMemberRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 66: shared.member.v1.ListMemberRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 67: shared.member.v1.MemberOpeningDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 68: shared.member.v1.MemberOpeningDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	31,  // 69: shared.member.v1.MemberOpeningMultiReply.data:type_name -> shared.member.v1.MemberOpeningDetailReply
-	31,  // 70: shared.member.v1.MemberOpeningListReply.data:type_name -> shared.member.v1.MemberOpeningDetailReply
-	98,  // 71: shared.member.v1.PreferenceDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 72: shared.member.v1.PreferenceDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	36,  // 73: shared.member.v1.PreferenceMultiReply.data:type_name -> shared.member.v1.PreferenceDetailReply
-	36,  // 74: shared.member.v1.PreferenceListReply.data:type_name -> shared.member.v1.PreferenceDetailReply
-	98,  // 75: shared.member.v1.ThirdAccountDetailReply.last_login_time:type_name -> google.protobuf.Timestamp
-	98,  // 76: shared.member.v1.ThirdAccountDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 77: shared.member.v1.ThirdAccountDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	99,  // 78: shared.member.v1.ThirdAccountDetailReply.extra:type_name -> google.protobuf.Struct
-	41,  // 79: shared.member.v1.ThirdAccountMultiReply.data:type_name -> shared.member.v1.ThirdAccountDetailReply
-	41,  // 80: shared.member.v1.ThirdAccountListReply.data:type_name -> shared.member.v1.ThirdAccountDetailReply
-	98,  // 81: shared.member.v1.QueryThirdAccountRequest.last_login_time:type_name -> google.protobuf.Timestamp
-	98,  // 82: shared.member.v1.QueryThirdAccountRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 83: shared.member.v1.QueryThirdAccountRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 84: shared.member.v1.QueryThirdAccountRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 85: shared.member.v1.QueryThirdAccountRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 86: shared.member.v1.QueryThirdAccountRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 87: shared.member.v1.QueryThirdAccountRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 88: shared.member.v1.QueryThirdAccountRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 89: shared.member.v1.QueryThirdAccountRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 90: shared.member.v1.QueryThirdAccountRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 91: shared.member.v1.QueryThirdAccountRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 92: shared.member.v1.QueryThirdAccountRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 93: shared.member.v1.QueryThirdAccountRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 94: shared.member.v1.QueryThirdAccountRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 95: shared.member.v1.QueryThirdAccountRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 96: shared.member.v1.QueryThirdAccountRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 97: shared.member.v1.ListThirdAccountRequest.last_login_time:type_name -> google.protobuf.Timestamp
-	98,  // 98: shared.member.v1.ListThirdAccountRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 99: shared.member.v1.ListThirdAccountRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 100: shared.member.v1.ListThirdAccountRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 101: shared.member.v1.ListThirdAccountRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 102: shared.member.v1.ListThirdAccountRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 103: shared.member.v1.ListThirdAccountRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 104: shared.member.v1.ListThirdAccountRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 105: shared.member.v1.ListThirdAccountRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 106: shared.member.v1.ListThirdAccountRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 107: shared.member.v1.ListThirdAccountRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 108: shared.member.v1.ListThirdAccountRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 109: shared.member.v1.ListThirdAccountRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 110: shared.member.v1.ListThirdAccountRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 111: shared.member.v1.ListThirdAccountRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 112: shared.member.v1.ListThirdAccountRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	101, // 113: shared.member.v1.ThirdAuthProviderDetailReply.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	98,  // 114: shared.member.v1.ThirdAuthProviderDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 115: shared.member.v1.ThirdAuthProviderDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	48,  // 116: shared.member.v1.ThirdAuthProviderMultiReply.data:type_name -> shared.member.v1.ThirdAuthProviderDetailReply
-	98,  // 117: shared.member.v1.ThirdAuthProviderRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 118: shared.member.v1.ThirdAuthProviderRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	50,  // 119: shared.member.v1.ThirdAuthProviderRowsReply.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
-	50,  // 120: shared.member.v1.ThirdAuthProviderListReply.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
-	101, // 121: shared.member.v1.AddThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	55,  // 122: shared.member.v1.BatchAddThirdAuthProviderRequest.data:type_name -> shared.member.v1.AddThirdAuthProviderRequest
-	101, // 123: shared.member.v1.EditThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	57,  // 124: shared.member.v1.BatchEditThirdAuthProviderRequest.data:type_name -> shared.member.v1.EditThirdAuthProviderRequest
-	98,  // 125: shared.member.v1.QueryThirdAuthProviderRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 126: shared.member.v1.QueryThirdAuthProviderRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 127: shared.member.v1.QueryThirdAuthProviderRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 128: shared.member.v1.QueryThirdAuthProviderRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 129: shared.member.v1.QueryThirdAuthProviderRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 130: shared.member.v1.QueryThirdAuthProviderRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 131: shared.member.v1.QueryThirdAuthProviderRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 132: shared.member.v1.QueryThirdAuthProviderRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 133: shared.member.v1.QueryThirdAuthProviderRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 134: shared.member.v1.QueryThirdAuthProviderRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 135: shared.member.v1.QueryThirdAuthProviderRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 136: shared.member.v1.ListThirdAuthProviderRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 137: shared.member.v1.ListThirdAuthProviderRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 138: shared.member.v1.ListThirdAuthProviderRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 139: shared.member.v1.ListThirdAuthProviderRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 140: shared.member.v1.ListThirdAuthProviderRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 141: shared.member.v1.ListThirdAuthProviderRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 142: shared.member.v1.ListThirdAuthProviderRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 143: shared.member.v1.ListThirdAuthProviderRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 144: shared.member.v1.ListThirdAuthProviderRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 145: shared.member.v1.ListThirdAuthProviderRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 146: shared.member.v1.ListThirdAuthProviderRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	96,  // 147: shared.member.v1.AuthPortalDetailReply.register:type_name -> shared.member.v1.RegisterConfig
-	97,  // 148: shared.member.v1.AuthPortalDetailReply.login:type_name -> shared.member.v1.LoginConfig
-	98,  // 149: shared.member.v1.AuthPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 150: shared.member.v1.AuthPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	61,  // 151: shared.member.v1.AuthPortalMultiReply.data:type_name -> shared.member.v1.AuthPortalDetailReply
-	61,  // 152: shared.member.v1.AuthPortalListReply.data:type_name -> shared.member.v1.AuthPortalDetailReply
-	99,  // 153: shared.member.v1.AddIdentityPortalRequest.extra:type_name -> google.protobuf.Struct
-	64,  // 154: shared.member.v1.BatchAddIdentityPortalRequest.data:type_name -> shared.member.v1.AddIdentityPortalRequest
-	99,  // 155: shared.member.v1.EditIdentityPortalRequest.extra:type_name -> google.protobuf.Struct
-	66,  // 156: shared.member.v1.BatchEditIdentityPortalRequest.data:type_name -> shared.member.v1.EditIdentityPortalRequest
-	98,  // 157: shared.member.v1.QueryIdentityPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 158: shared.member.v1.QueryIdentityPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 159: shared.member.v1.QueryIdentityPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 160: shared.member.v1.QueryIdentityPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 161: shared.member.v1.QueryIdentityPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 162: shared.member.v1.QueryIdentityPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 163: shared.member.v1.QueryIdentityPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 164: shared.member.v1.QueryIdentityPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 165: shared.member.v1.QueryIdentityPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 166: shared.member.v1.QueryIdentityPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 167: shared.member.v1.QueryIdentityPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 168: shared.member.v1.ListIdentityPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 169: shared.member.v1.ListIdentityPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 170: shared.member.v1.ListIdentityPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 171: shared.member.v1.ListIdentityPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 172: shared.member.v1.ListIdentityPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 173: shared.member.v1.ListIdentityPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 174: shared.member.v1.ListIdentityPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 175: shared.member.v1.ListIdentityPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 176: shared.member.v1.ListIdentityPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 177: shared.member.v1.ListIdentityPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 178: shared.member.v1.ListIdentityPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 179: shared.member.v1.IdentityPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 180: shared.member.v1.IdentityPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	99,  // 181: shared.member.v1.IdentityPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	70,  // 182: shared.member.v1.IdentityPortalMultiReply.data:type_name -> shared.member.v1.IdentityPortalDetailReply
-	70,  // 183: shared.member.v1.IdentityPortalListReply.data:type_name -> shared.member.v1.IdentityPortalDetailReply
-	73,  // 184: shared.member.v1.IdentityPortalPublicMultiReply.data:type_name -> shared.member.v1.IdentityPortalPublicDetailReply
-	73,  // 185: shared.member.v1.IdentityPortalPublicListReply.data:type_name -> shared.member.v1.IdentityPortalPublicDetailReply
-	76,  // 186: shared.member.v1.BatchAddMemberPortalRequest.data:type_name -> shared.member.v1.AddMemberPortalRequest
-	78,  // 187: shared.member.v1.BatchEditMemberPortalRequest.data:type_name -> shared.member.v1.EditMemberPortalRequest
-	98,  // 188: shared.member.v1.QueryMemberPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 189: shared.member.v1.QueryMemberPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 190: shared.member.v1.QueryMemberPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 191: shared.member.v1.QueryMemberPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 192: shared.member.v1.QueryMemberPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 193: shared.member.v1.QueryMemberPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 194: shared.member.v1.QueryMemberPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 195: shared.member.v1.QueryMemberPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 196: shared.member.v1.QueryMemberPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 197: shared.member.v1.QueryMemberPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 198: shared.member.v1.QueryMemberPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 199: shared.member.v1.ListMemberPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 200: shared.member.v1.ListMemberPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 201: shared.member.v1.ListMemberPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 202: shared.member.v1.ListMemberPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 203: shared.member.v1.ListMemberPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 204: shared.member.v1.ListMemberPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 205: shared.member.v1.ListMemberPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 206: shared.member.v1.ListMemberPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 207: shared.member.v1.ListMemberPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 208: shared.member.v1.ListMemberPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 209: shared.member.v1.ListMemberPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 210: shared.member.v1.MemberPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 211: shared.member.v1.MemberPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	82,  // 212: shared.member.v1.MemberPortalMultiReply.data:type_name -> shared.member.v1.MemberPortalDetailReply
-	82,  // 213: shared.member.v1.MemberPortalListReply.data:type_name -> shared.member.v1.MemberPortalDetailReply
-	101, // 214: shared.member.v1.AddThirdAuthProviderPortalRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	85,  // 215: shared.member.v1.BatchAddThirdAuthProviderPortalRequest.data:type_name -> shared.member.v1.AddThirdAuthProviderPortalRequest
-	101, // 216: shared.member.v1.EditThirdAuthProviderPortalRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	87,  // 217: shared.member.v1.BatchEditThirdAuthProviderPortalRequest.data:type_name -> shared.member.v1.EditThirdAuthProviderPortalRequest
-	98,  // 218: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 219: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 220: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 221: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 222: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 223: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 224: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 225: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 226: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 227: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 228: shared.member.v1.QueryThirdAuthProviderPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	98,  // 229: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 230: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	98,  // 231: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 232: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 233: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 234: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	98,  // 235: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	98,  // 236: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	98,  // 237: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	98,  // 238: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	100, // 239: shared.member.v1.ListThirdAuthProviderPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	101, // 240: shared.member.v1.ThirdAuthProviderPortalDetailReply.oauth_config:type_name -> shared.member.v1.OAuthConfig
-	98,  // 241: shared.member.v1.ThirdAuthProviderPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 242: shared.member.v1.ThirdAuthProviderPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	91,  // 243: shared.member.v1.ThirdAuthProviderPortalMultiReply.data:type_name -> shared.member.v1.ThirdAuthProviderPortalDetailReply
-	98,  // 244: shared.member.v1.ThirdAuthProviderPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	98,  // 245: shared.member.v1.ThirdAuthProviderPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	93,  // 246: shared.member.v1.ThirdAuthProviderPortalRowsReply.data:type_name -> shared.member.v1.ThirdAuthProviderPortalRowsItem
-	93,  // 247: shared.member.v1.ThirdAuthProviderPortalListReply.data:type_name -> shared.member.v1.ThirdAuthProviderPortalRowsItem
+	97,  // 17: shared.member.v1.QueryIdentityRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 18: shared.member.v1.QueryIdentityRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 19: shared.member.v1.QueryIdentityRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 20: shared.member.v1.QueryIdentityRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 21: shared.member.v1.QueryIdentityRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 22: shared.member.v1.QueryIdentityRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 23: shared.member.v1.QueryIdentityRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 24: shared.member.v1.QueryIdentityRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 25: shared.member.v1.QueryIdentityRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 26: shared.member.v1.QueryIdentityRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 27: shared.member.v1.QueryIdentityRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 28: shared.member.v1.ListIdentityRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 29: shared.member.v1.ListIdentityRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 30: shared.member.v1.ListIdentityRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 31: shared.member.v1.ListIdentityRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 32: shared.member.v1.ListIdentityRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 33: shared.member.v1.ListIdentityRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 34: shared.member.v1.ListIdentityRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 35: shared.member.v1.ListIdentityRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 36: shared.member.v1.ListIdentityRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 37: shared.member.v1.ListIdentityRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 38: shared.member.v1.ListIdentityRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 39: shared.member.v1.MemberDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 40: shared.member.v1.MemberDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	19,  // 41: shared.member.v1.MemberMultiReply.data:type_name -> shared.member.v1.MemberDetailReply
+	19,  // 42: shared.member.v1.MemberListReply.data:type_name -> shared.member.v1.MemberDetailReply
+	24,  // 43: shared.member.v1.BatchAddMemberRequest.data:type_name -> shared.member.v1.AddMemberRequest
+	26,  // 44: shared.member.v1.BatchEditMemberRequest.data:type_name -> shared.member.v1.EditMemberRequest
+	97,  // 45: shared.member.v1.QueryMemberRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 46: shared.member.v1.QueryMemberRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 47: shared.member.v1.QueryMemberRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 48: shared.member.v1.QueryMemberRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 49: shared.member.v1.QueryMemberRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 50: shared.member.v1.QueryMemberRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 51: shared.member.v1.QueryMemberRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 52: shared.member.v1.QueryMemberRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 53: shared.member.v1.QueryMemberRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 54: shared.member.v1.QueryMemberRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 55: shared.member.v1.QueryMemberRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 56: shared.member.v1.ListMemberRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 57: shared.member.v1.ListMemberRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 58: shared.member.v1.ListMemberRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 59: shared.member.v1.ListMemberRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 60: shared.member.v1.ListMemberRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 61: shared.member.v1.ListMemberRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 62: shared.member.v1.ListMemberRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 63: shared.member.v1.ListMemberRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 64: shared.member.v1.ListMemberRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 65: shared.member.v1.ListMemberRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 66: shared.member.v1.ListMemberRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 67: shared.member.v1.MemberOpeningDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 68: shared.member.v1.MemberOpeningDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	30,  // 69: shared.member.v1.MemberOpeningMultiReply.data:type_name -> shared.member.v1.MemberOpeningDetailReply
+	30,  // 70: shared.member.v1.MemberOpeningListReply.data:type_name -> shared.member.v1.MemberOpeningDetailReply
+	97,  // 71: shared.member.v1.PreferenceDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 72: shared.member.v1.PreferenceDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	35,  // 73: shared.member.v1.PreferenceMultiReply.data:type_name -> shared.member.v1.PreferenceDetailReply
+	35,  // 74: shared.member.v1.PreferenceListReply.data:type_name -> shared.member.v1.PreferenceDetailReply
+	97,  // 75: shared.member.v1.ThirdAccountDetailReply.last_login_time:type_name -> google.protobuf.Timestamp
+	97,  // 76: shared.member.v1.ThirdAccountDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 77: shared.member.v1.ThirdAccountDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	98,  // 78: shared.member.v1.ThirdAccountDetailReply.extra:type_name -> google.protobuf.Struct
+	40,  // 79: shared.member.v1.ThirdAccountMultiReply.data:type_name -> shared.member.v1.ThirdAccountDetailReply
+	40,  // 80: shared.member.v1.ThirdAccountListReply.data:type_name -> shared.member.v1.ThirdAccountDetailReply
+	97,  // 81: shared.member.v1.QueryThirdAccountRequest.last_login_time:type_name -> google.protobuf.Timestamp
+	97,  // 82: shared.member.v1.QueryThirdAccountRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 83: shared.member.v1.QueryThirdAccountRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 84: shared.member.v1.QueryThirdAccountRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 85: shared.member.v1.QueryThirdAccountRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 86: shared.member.v1.QueryThirdAccountRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 87: shared.member.v1.QueryThirdAccountRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 88: shared.member.v1.QueryThirdAccountRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 89: shared.member.v1.QueryThirdAccountRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 90: shared.member.v1.QueryThirdAccountRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 91: shared.member.v1.QueryThirdAccountRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 92: shared.member.v1.QueryThirdAccountRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 93: shared.member.v1.QueryThirdAccountRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 94: shared.member.v1.QueryThirdAccountRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 95: shared.member.v1.QueryThirdAccountRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 96: shared.member.v1.QueryThirdAccountRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 97: shared.member.v1.ListThirdAccountRequest.last_login_time:type_name -> google.protobuf.Timestamp
+	97,  // 98: shared.member.v1.ListThirdAccountRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 99: shared.member.v1.ListThirdAccountRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 100: shared.member.v1.ListThirdAccountRequest.last_login_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 101: shared.member.v1.ListThirdAccountRequest.last_login_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 102: shared.member.v1.ListThirdAccountRequest.last_login_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 103: shared.member.v1.ListThirdAccountRequest.last_login_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 104: shared.member.v1.ListThirdAccountRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 105: shared.member.v1.ListThirdAccountRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 106: shared.member.v1.ListThirdAccountRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 107: shared.member.v1.ListThirdAccountRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 108: shared.member.v1.ListThirdAccountRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 109: shared.member.v1.ListThirdAccountRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 110: shared.member.v1.ListThirdAccountRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 111: shared.member.v1.ListThirdAccountRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 112: shared.member.v1.ListThirdAccountRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	100, // 113: shared.member.v1.ThirdAuthProviderDetailReply.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	97,  // 114: shared.member.v1.ThirdAuthProviderDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 115: shared.member.v1.ThirdAuthProviderDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	47,  // 116: shared.member.v1.ThirdAuthProviderMultiReply.data:type_name -> shared.member.v1.ThirdAuthProviderDetailReply
+	97,  // 117: shared.member.v1.ThirdAuthProviderRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 118: shared.member.v1.ThirdAuthProviderRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	49,  // 119: shared.member.v1.ThirdAuthProviderRowsReply.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
+	49,  // 120: shared.member.v1.ThirdAuthProviderListReply.data:type_name -> shared.member.v1.ThirdAuthProviderRowsItem
+	100, // 121: shared.member.v1.AddThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	54,  // 122: shared.member.v1.BatchAddThirdAuthProviderRequest.data:type_name -> shared.member.v1.AddThirdAuthProviderRequest
+	100, // 123: shared.member.v1.EditThirdAuthProviderRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	56,  // 124: shared.member.v1.BatchEditThirdAuthProviderRequest.data:type_name -> shared.member.v1.EditThirdAuthProviderRequest
+	97,  // 125: shared.member.v1.QueryThirdAuthProviderRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 126: shared.member.v1.QueryThirdAuthProviderRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 127: shared.member.v1.QueryThirdAuthProviderRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 128: shared.member.v1.QueryThirdAuthProviderRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 129: shared.member.v1.QueryThirdAuthProviderRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 130: shared.member.v1.QueryThirdAuthProviderRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 131: shared.member.v1.QueryThirdAuthProviderRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 132: shared.member.v1.QueryThirdAuthProviderRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 133: shared.member.v1.QueryThirdAuthProviderRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 134: shared.member.v1.QueryThirdAuthProviderRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 135: shared.member.v1.QueryThirdAuthProviderRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 136: shared.member.v1.ListThirdAuthProviderRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 137: shared.member.v1.ListThirdAuthProviderRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 138: shared.member.v1.ListThirdAuthProviderRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 139: shared.member.v1.ListThirdAuthProviderRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 140: shared.member.v1.ListThirdAuthProviderRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 141: shared.member.v1.ListThirdAuthProviderRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 142: shared.member.v1.ListThirdAuthProviderRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 143: shared.member.v1.ListThirdAuthProviderRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 144: shared.member.v1.ListThirdAuthProviderRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 145: shared.member.v1.ListThirdAuthProviderRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 146: shared.member.v1.ListThirdAuthProviderRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	95,  // 147: shared.member.v1.AuthPortalDetailReply.register:type_name -> shared.member.v1.RegisterConfig
+	96,  // 148: shared.member.v1.AuthPortalDetailReply.login:type_name -> shared.member.v1.LoginConfig
+	97,  // 149: shared.member.v1.AuthPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 150: shared.member.v1.AuthPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	60,  // 151: shared.member.v1.AuthPortalMultiReply.data:type_name -> shared.member.v1.AuthPortalDetailReply
+	60,  // 152: shared.member.v1.AuthPortalListReply.data:type_name -> shared.member.v1.AuthPortalDetailReply
+	98,  // 153: shared.member.v1.AddIdentityPortalRequest.extra:type_name -> google.protobuf.Struct
+	63,  // 154: shared.member.v1.BatchAddIdentityPortalRequest.data:type_name -> shared.member.v1.AddIdentityPortalRequest
+	98,  // 155: shared.member.v1.EditIdentityPortalRequest.extra:type_name -> google.protobuf.Struct
+	65,  // 156: shared.member.v1.BatchEditIdentityPortalRequest.data:type_name -> shared.member.v1.EditIdentityPortalRequest
+	97,  // 157: shared.member.v1.QueryIdentityPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 158: shared.member.v1.QueryIdentityPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 159: shared.member.v1.QueryIdentityPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 160: shared.member.v1.QueryIdentityPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 161: shared.member.v1.QueryIdentityPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 162: shared.member.v1.QueryIdentityPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 163: shared.member.v1.QueryIdentityPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 164: shared.member.v1.QueryIdentityPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 165: shared.member.v1.QueryIdentityPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 166: shared.member.v1.QueryIdentityPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 167: shared.member.v1.QueryIdentityPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 168: shared.member.v1.ListIdentityPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 169: shared.member.v1.ListIdentityPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 170: shared.member.v1.ListIdentityPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 171: shared.member.v1.ListIdentityPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 172: shared.member.v1.ListIdentityPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 173: shared.member.v1.ListIdentityPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 174: shared.member.v1.ListIdentityPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 175: shared.member.v1.ListIdentityPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 176: shared.member.v1.ListIdentityPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 177: shared.member.v1.ListIdentityPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 178: shared.member.v1.ListIdentityPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 179: shared.member.v1.IdentityPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 180: shared.member.v1.IdentityPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	98,  // 181: shared.member.v1.IdentityPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	69,  // 182: shared.member.v1.IdentityPortalMultiReply.data:type_name -> shared.member.v1.IdentityPortalDetailReply
+	69,  // 183: shared.member.v1.IdentityPortalListReply.data:type_name -> shared.member.v1.IdentityPortalDetailReply
+	72,  // 184: shared.member.v1.IdentityPortalPublicMultiReply.data:type_name -> shared.member.v1.IdentityPortalPublicDetailReply
+	72,  // 185: shared.member.v1.IdentityPortalPublicListReply.data:type_name -> shared.member.v1.IdentityPortalPublicDetailReply
+	75,  // 186: shared.member.v1.BatchAddMemberPortalRequest.data:type_name -> shared.member.v1.AddMemberPortalRequest
+	77,  // 187: shared.member.v1.BatchEditMemberPortalRequest.data:type_name -> shared.member.v1.EditMemberPortalRequest
+	97,  // 188: shared.member.v1.QueryMemberPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 189: shared.member.v1.QueryMemberPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 190: shared.member.v1.QueryMemberPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 191: shared.member.v1.QueryMemberPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 192: shared.member.v1.QueryMemberPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 193: shared.member.v1.QueryMemberPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 194: shared.member.v1.QueryMemberPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 195: shared.member.v1.QueryMemberPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 196: shared.member.v1.QueryMemberPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 197: shared.member.v1.QueryMemberPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 198: shared.member.v1.QueryMemberPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 199: shared.member.v1.ListMemberPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 200: shared.member.v1.ListMemberPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 201: shared.member.v1.ListMemberPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 202: shared.member.v1.ListMemberPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 203: shared.member.v1.ListMemberPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 204: shared.member.v1.ListMemberPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 205: shared.member.v1.ListMemberPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 206: shared.member.v1.ListMemberPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 207: shared.member.v1.ListMemberPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 208: shared.member.v1.ListMemberPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 209: shared.member.v1.ListMemberPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 210: shared.member.v1.MemberPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 211: shared.member.v1.MemberPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	81,  // 212: shared.member.v1.MemberPortalMultiReply.data:type_name -> shared.member.v1.MemberPortalDetailReply
+	81,  // 213: shared.member.v1.MemberPortalListReply.data:type_name -> shared.member.v1.MemberPortalDetailReply
+	100, // 214: shared.member.v1.AddThirdAuthProviderPortalRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	84,  // 215: shared.member.v1.BatchAddThirdAuthProviderPortalRequest.data:type_name -> shared.member.v1.AddThirdAuthProviderPortalRequest
+	100, // 216: shared.member.v1.EditThirdAuthProviderPortalRequest.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	86,  // 217: shared.member.v1.BatchEditThirdAuthProviderPortalRequest.data:type_name -> shared.member.v1.EditThirdAuthProviderPortalRequest
+	97,  // 218: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 219: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 220: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 221: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 222: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 223: shared.member.v1.QueryThirdAuthProviderPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 224: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 225: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 226: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 227: shared.member.v1.QueryThirdAuthProviderPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 228: shared.member.v1.QueryThirdAuthProviderPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	97,  // 229: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 230: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	97,  // 231: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 232: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 233: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 234: shared.member.v1.ListThirdAuthProviderPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	97,  // 235: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	97,  // 236: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	97,  // 237: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	97,  // 238: shared.member.v1.ListThirdAuthProviderPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	99,  // 239: shared.member.v1.ListThirdAuthProviderPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	100, // 240: shared.member.v1.ThirdAuthProviderPortalDetailReply.oauth_config:type_name -> shared.member.v1.OAuthConfig
+	97,  // 241: shared.member.v1.ThirdAuthProviderPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 242: shared.member.v1.ThirdAuthProviderPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	90,  // 243: shared.member.v1.ThirdAuthProviderPortalMultiReply.data:type_name -> shared.member.v1.ThirdAuthProviderPortalDetailReply
+	97,  // 244: shared.member.v1.ThirdAuthProviderPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	97,  // 245: shared.member.v1.ThirdAuthProviderPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	92,  // 246: shared.member.v1.ThirdAuthProviderPortalRowsReply.data:type_name -> shared.member.v1.ThirdAuthProviderPortalRowsItem
+	92,  // 247: shared.member.v1.ThirdAuthProviderPortalListReply.data:type_name -> shared.member.v1.ThirdAuthProviderPortalRowsItem
 	248, // [248:248] is the sub-list for method output_type
 	248, // [248:248] is the sub-list for method input_type
 	248, // [248:248] is the sub-list for extension type_name
@@ -12166,44 +12105,44 @@ func file_shared_member_v1_message_domain_auto_proto_init() {
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[15].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[17].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[18].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[20].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[25].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[27].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[19].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[24].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[26].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[28].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[30].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[41].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[40].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[45].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[46].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[47].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[48].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[50].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[55].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[57].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[49].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[54].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[56].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[58].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[59].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[60].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[64].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[66].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[63].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[65].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[67].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[68].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[69].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[70].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[73].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[76].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[78].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[72].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[75].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[77].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[79].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[80].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[81].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[82].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[85].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[87].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[84].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[86].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[88].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[89].OneofWrappers = []any{}
 	file_shared_member_v1_message_domain_auto_proto_msgTypes[90].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[91].OneofWrappers = []any{}
-	file_shared_member_v1_message_domain_auto_proto_msgTypes[93].OneofWrappers = []any{}
+	file_shared_member_v1_message_domain_auto_proto_msgTypes[92].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_member_v1_message_domain_auto_proto_rawDesc), len(file_shared_member_v1_message_domain_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   96,
+			NumMessages:   95,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

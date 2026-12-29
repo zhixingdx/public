@@ -160,18 +160,6 @@ service MemberTenantService {
       body: "*"
     };
   }
-  // 恢复成员归档
-  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-  rpc RestoreMember(MemberTenantServiceRestoreMemberRequest) returns (MemberTenantServiceRestoreMemberResponse) {
-    option (apicommon.v1.access) = {
-      auth: AUTH_MODE_RBAC
-      tenant_scope: TENANT_SCOPE_SESSION
-    };
-    option (google.api.http) = {
-      post: "/api/tenant/v1/shared/member/members:restore"
-      body: "*"
-    };
-  }
   // 创建成员
   // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc CreateMember(MemberTenantServiceCreateMemberRequest) returns (MemberTenantServiceCreateMemberResponse) {
@@ -599,6 +587,43 @@ service MemberTenantService {
     };
     option (google.api.http) = {
       post: "/api/tenant/v1/shared/member/members/{id}:readUnmasked"
+      body: "*"
+    };
+  }
+  // 查询当前租户已回收成员的操作号。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc QueryRecycledMembers(MemberTenantServiceQueryRecycledMembersRequest) returns (MemberTenantServiceQueryRecycledMembersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/members:queryRecycled"
+      body: "*"
+    };
+  }
+  // 撤销指定回收，保留原身份，恢复后仍需明确启用。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc RestoreMember(MemberTenantServiceRestoreMemberRequest) returns (MemberTenantServiceRestoreMemberResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/members/{account_id}:restore"
+      body: "*"
+    };
+  }
+  // 确认正式注销回收中的成员，完成后不可恢复。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc CloseMember(MemberTenantServiceCloseMemberRequest) returns (MemberTenantServiceCloseMemberResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/members/{account_id}:close"
       body: "*"
     };
   }

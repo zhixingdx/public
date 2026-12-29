@@ -1154,18 +1154,6 @@ service IamPlatformService {
       body: "*"
     };
   }
-  // 恢复人员归档
-  // 需登录并具备对应的 IAM 权限。须指定目标租户。
-  rpc RestoreStaff(IamPlatformServiceRestoreStaffRequest) returns (IamPlatformServiceRestoreStaffResponse) {
-    option (apicommon.v1.access) = {
-      auth: AUTH_MODE_RBAC
-      tenant_scope: TENANT_SCOPE_TARGET
-    };
-    option (google.api.http) = {
-      post: "/api/platform/v1/base/iam/staffMembers:restore"
-      body: "*"
-    };
-  }
   // 创建人员
   // 需登录并具备对应的 IAM 权限。须指定目标租户。
   rpc CreateStaff(IamPlatformServiceCreateStaffRequest) returns (IamPlatformServiceCreateStaffResponse) {
@@ -1375,6 +1363,43 @@ service IamPlatformService {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {
       post: "/api/platform/v1/base/iam/thirdAccounts:list"
+      body: "*"
+    };
+  }
+  // 核对指定员工当前的回收记录。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc QueryRecycledStaffMembers(IamPlatformServiceQueryRecycledStaffMembersRequest) returns (IamPlatformServiceQueryRecycledStaffMembersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/iam/staffMembers:queryRecycled"
+      body: "*"
+    };
+  }
+  // 恢复原员工，保持停用，重新复核后另行启用。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc RestoreStaff(IamPlatformServiceRestoreStaffRequest) returns (IamPlatformServiceRestoreStaffResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/iam/staffMembers/{account_id}:restore"
+      body: "*"
+    };
+  }
+  // 永久注销当前回收单内的员工，完成后不可恢复。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc CloseStaff(IamPlatformServiceCloseStaffRequest) returns (IamPlatformServiceCloseStaffResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/iam/staffMembers/{account_id}:close"
       body: "*"
     };
   }

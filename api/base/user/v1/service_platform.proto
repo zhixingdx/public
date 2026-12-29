@@ -819,7 +819,20 @@ service UserPlatformService {
     };
     option (google.api.http) = {delete: "/api/platform/v1/base/user/auth/cache"};
   }
-  // 根据已确认归档重建停用用户，返回新的用户 ID。
+  // 查询指定账号的当前回收记录。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc QueryRecycledUsers(UserPlatformServiceQueryRecycledUsersRequest) returns (UserPlatformServiceQueryRecycledUsersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/users:queryRecycled"
+      body: "*"
+    };
+  }
+  // 原地恢复误删的通行证，保持停用等待复核。
   // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
   rpc RestoreUser(UserPlatformServiceRestoreUserRequest) returns (UserPlatformServiceRestoreUserResponse) {
     option (apicommon.v1.access) = {
@@ -827,7 +840,19 @@ service UserPlatformService {
       tenant_scope: TENANT_SCOPE_NONE
     };
     option (google.api.http) = {
-      post: "/api/platform/v1/base/user/users:restore"
+      post: "/api/platform/v1/base/user/users/{account_id}:restore"
+      body: "*"
+    };
+  }
+  // 正式注销已回收的通行证，注销后不再允许恢复。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc CloseUser(UserPlatformServiceCloseUserRequest) returns (UserPlatformServiceCloseUserResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/users/{account_id}:close"
       body: "*"
     };
   }

@@ -33,7 +33,6 @@ const (
 	MemberTenantService_ListIdentities_FullMethodName              = "/shared.member.v1.MemberTenantService/ListIdentities"
 	MemberTenantService_EnableIdentities_FullMethodName            = "/shared.member.v1.MemberTenantService/EnableIdentities"
 	MemberTenantService_DisableIdentities_FullMethodName           = "/shared.member.v1.MemberTenantService/DisableIdentities"
-	MemberTenantService_RestoreMember_FullMethodName               = "/shared.member.v1.MemberTenantService/RestoreMember"
 	MemberTenantService_CreateMember_FullMethodName                = "/shared.member.v1.MemberTenantService/CreateMember"
 	MemberTenantService_BatchCreateMembers_FullMethodName          = "/shared.member.v1.MemberTenantService/BatchCreateMembers"
 	MemberTenantService_UpdateMember_FullMethodName                = "/shared.member.v1.MemberTenantService/UpdateMember"
@@ -70,6 +69,9 @@ const (
 	MemberTenantService_CreatePasswordKey_FullMethodName           = "/shared.member.v1.MemberTenantService/CreatePasswordKey"
 	MemberTenantService_ResetMemberPassword_FullMethodName         = "/shared.member.v1.MemberTenantService/ResetMemberPassword"
 	MemberTenantService_ReadUnmaskedMember_FullMethodName          = "/shared.member.v1.MemberTenantService/ReadUnmaskedMember"
+	MemberTenantService_QueryRecycledMembers_FullMethodName        = "/shared.member.v1.MemberTenantService/QueryRecycledMembers"
+	MemberTenantService_RestoreMember_FullMethodName               = "/shared.member.v1.MemberTenantService/RestoreMember"
+	MemberTenantService_CloseMember_FullMethodName                 = "/shared.member.v1.MemberTenantService/CloseMember"
 )
 
 // MemberTenantServiceClient is the client API for MemberTenantService service.
@@ -114,9 +116,6 @@ type MemberTenantServiceClient interface {
 	// 批量禁用成员身份
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableIdentities(ctx context.Context, in *MemberTenantServiceDisableIdentitiesRequest, opts ...grpc.CallOption) (*MemberTenantServiceDisableIdentitiesResponse, error)
-	// 恢复成员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RestoreMember(ctx context.Context, in *MemberTenantServiceRestoreMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceRestoreMemberResponse, error)
 	// 创建成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateMember(ctx context.Context, in *MemberTenantServiceCreateMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceCreateMemberResponse, error)
@@ -225,6 +224,15 @@ type MemberTenantServiceClient interface {
 	// 经同步审计授权查看成员未脱敏联系方式
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReadUnmaskedMember(ctx context.Context, in *MemberTenantServiceReadUnmaskedMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceReadUnmaskedMemberResponse, error)
+	// 查询当前租户已回收成员的操作号。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledMembers(ctx context.Context, in *MemberTenantServiceQueryRecycledMembersRequest, opts ...grpc.CallOption) (*MemberTenantServiceQueryRecycledMembersResponse, error)
+	// 撤销指定回收，保留原身份，恢复后仍需明确启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestoreMember(ctx context.Context, in *MemberTenantServiceRestoreMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceRestoreMemberResponse, error)
+	// 确认正式注销回收中的成员，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseMember(ctx context.Context, in *MemberTenantServiceCloseMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceCloseMemberResponse, error)
 }
 
 type memberTenantServiceClient struct {
@@ -349,16 +357,6 @@ func (c *memberTenantServiceClient) DisableIdentities(ctx context.Context, in *M
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MemberTenantServiceDisableIdentitiesResponse)
 	err := c.cc.Invoke(ctx, MemberTenantService_DisableIdentities_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *memberTenantServiceClient) RestoreMember(ctx context.Context, in *MemberTenantServiceRestoreMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceRestoreMemberResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MemberTenantServiceRestoreMemberResponse)
-	err := c.cc.Invoke(ctx, MemberTenantService_RestoreMember_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -725,6 +723,36 @@ func (c *memberTenantServiceClient) ReadUnmaskedMember(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *memberTenantServiceClient) QueryRecycledMembers(ctx context.Context, in *MemberTenantServiceQueryRecycledMembersRequest, opts ...grpc.CallOption) (*MemberTenantServiceQueryRecycledMembersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceQueryRecycledMembersResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_QueryRecycledMembers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberTenantServiceClient) RestoreMember(ctx context.Context, in *MemberTenantServiceRestoreMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceRestoreMemberResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceRestoreMemberResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_RestoreMember_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberTenantServiceClient) CloseMember(ctx context.Context, in *MemberTenantServiceCloseMemberRequest, opts ...grpc.CallOption) (*MemberTenantServiceCloseMemberResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceCloseMemberResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_CloseMember_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MemberTenantServiceServer is the server API for MemberTenantService service.
 // All implementations must embed UnimplementedMemberTenantServiceServer
 // for forward compatibility.
@@ -767,9 +795,6 @@ type MemberTenantServiceServer interface {
 	// 批量禁用成员身份
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableIdentities(context.Context, *MemberTenantServiceDisableIdentitiesRequest) (*MemberTenantServiceDisableIdentitiesResponse, error)
-	// 恢复成员归档
-	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	RestoreMember(context.Context, *MemberTenantServiceRestoreMemberRequest) (*MemberTenantServiceRestoreMemberResponse, error)
 	// 创建成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateMember(context.Context, *MemberTenantServiceCreateMemberRequest) (*MemberTenantServiceCreateMemberResponse, error)
@@ -878,6 +903,15 @@ type MemberTenantServiceServer interface {
 	// 经同步审计授权查看成员未脱敏联系方式
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReadUnmaskedMember(context.Context, *MemberTenantServiceReadUnmaskedMemberRequest) (*MemberTenantServiceReadUnmaskedMemberResponse, error)
+	// 查询当前租户已回收成员的操作号。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	QueryRecycledMembers(context.Context, *MemberTenantServiceQueryRecycledMembersRequest) (*MemberTenantServiceQueryRecycledMembersResponse, error)
+	// 撤销指定回收，保留原身份，恢复后仍需明确启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestoreMember(context.Context, *MemberTenantServiceRestoreMemberRequest) (*MemberTenantServiceRestoreMemberResponse, error)
+	// 确认正式注销回收中的成员，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CloseMember(context.Context, *MemberTenantServiceCloseMemberRequest) (*MemberTenantServiceCloseMemberResponse, error)
 	mustEmbedUnimplementedMemberTenantServiceServer()
 }
 
@@ -923,9 +957,6 @@ func (UnimplementedMemberTenantServiceServer) EnableIdentities(context.Context, 
 }
 func (UnimplementedMemberTenantServiceServer) DisableIdentities(context.Context, *MemberTenantServiceDisableIdentitiesRequest) (*MemberTenantServiceDisableIdentitiesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableIdentities not implemented")
-}
-func (UnimplementedMemberTenantServiceServer) RestoreMember(context.Context, *MemberTenantServiceRestoreMemberRequest) (*MemberTenantServiceRestoreMemberResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreMember not implemented")
 }
 func (UnimplementedMemberTenantServiceServer) CreateMember(context.Context, *MemberTenantServiceCreateMemberRequest) (*MemberTenantServiceCreateMemberResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateMember not implemented")
@@ -1034,6 +1065,15 @@ func (UnimplementedMemberTenantServiceServer) ResetMemberPassword(context.Contex
 }
 func (UnimplementedMemberTenantServiceServer) ReadUnmaskedMember(context.Context, *MemberTenantServiceReadUnmaskedMemberRequest) (*MemberTenantServiceReadUnmaskedMemberResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadUnmaskedMember not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) QueryRecycledMembers(context.Context, *MemberTenantServiceQueryRecycledMembersRequest) (*MemberTenantServiceQueryRecycledMembersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryRecycledMembers not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) RestoreMember(context.Context, *MemberTenantServiceRestoreMemberRequest) (*MemberTenantServiceRestoreMemberResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreMember not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) CloseMember(context.Context, *MemberTenantServiceCloseMemberRequest) (*MemberTenantServiceCloseMemberResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseMember not implemented")
 }
 func (UnimplementedMemberTenantServiceServer) mustEmbedUnimplementedMemberTenantServiceServer() {}
 func (UnimplementedMemberTenantServiceServer) testEmbeddedByValue()                             {}
@@ -1268,24 +1308,6 @@ func _MemberTenantService_DisableIdentities_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MemberTenantServiceServer).DisableIdentities(ctx, req.(*MemberTenantServiceDisableIdentitiesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MemberTenantService_RestoreMember_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MemberTenantServiceRestoreMemberRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MemberTenantServiceServer).RestoreMember(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MemberTenantService_RestoreMember_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MemberTenantServiceServer).RestoreMember(ctx, req.(*MemberTenantServiceRestoreMemberRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1938,6 +1960,60 @@ func _MemberTenantService_ReadUnmaskedMember_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MemberTenantService_QueryRecycledMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceQueryRecycledMembersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).QueryRecycledMembers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_QueryRecycledMembers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).QueryRecycledMembers(ctx, req.(*MemberTenantServiceQueryRecycledMembersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberTenantService_RestoreMember_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceRestoreMemberRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).RestoreMember(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_RestoreMember_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).RestoreMember(ctx, req.(*MemberTenantServiceRestoreMemberRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberTenantService_CloseMember_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceCloseMemberRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).CloseMember(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_CloseMember_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).CloseMember(ctx, req.(*MemberTenantServiceCloseMemberRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MemberTenantService_ServiceDesc is the grpc.ServiceDesc for MemberTenantService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1992,10 +2068,6 @@ var MemberTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableIdentities",
 			Handler:    _MemberTenantService_DisableIdentities_Handler,
-		},
-		{
-			MethodName: "RestoreMember",
-			Handler:    _MemberTenantService_RestoreMember_Handler,
 		},
 		{
 			MethodName: "CreateMember",
@@ -2140,6 +2212,18 @@ var MemberTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReadUnmaskedMember",
 			Handler:    _MemberTenantService_ReadUnmaskedMember_Handler,
+		},
+		{
+			MethodName: "QueryRecycledMembers",
+			Handler:    _MemberTenantService_QueryRecycledMembers_Handler,
+		},
+		{
+			MethodName: "RestoreMember",
+			Handler:    _MemberTenantService_RestoreMember_Handler,
+		},
+		{
+			MethodName: "CloseMember",
+			Handler:    _MemberTenantService_CloseMember_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

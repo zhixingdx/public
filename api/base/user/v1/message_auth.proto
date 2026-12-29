@@ -12,11 +12,32 @@ import "google/protobuf/struct.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/user/v1;userv1";
 
-message RestoreUserRequest {
-  string record_id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
-  string purpose = 2 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
-  // 管理员重新确认的登录名。
-  string name = 3 [(buf.validate.field).string = {min_len: 6, max_len: 63}];
+// 仅查询指定通行证的回收状态，单次最多 100 个。
+message QueryRecycledUsersRequest {
+  repeated string account_ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {string: {min_len: 1, max_bytes: 15}}
+  }];
+}
+
+// 回收记录只标识账号和本次回收，不返回登录资料。
+message RecycledUser {
+  string account_id = 1;
+  string recycle_id = 2;
+}
+
+// 仅返回仍在回收站中的账号。
+message QueryRecycledUsersResponse {
+  repeated RecycledUser items = 1;
+}
+
+// 恢复和永久注销必须核准同一账号的本次回收记录及处置目的。
+message RecycledUserCommand {
+  string account_id = 1 [(buf.validate.field).string = {min_len: 1, max_bytes: 15}];
+  string recycle_id = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 15}];
+  string purpose = 3 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
 }
 
 message RestoreAppRequest {

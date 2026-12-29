@@ -28,7 +28,7 @@ var File_base_iam_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"\"base/iam/v1/service_platform.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/access.proto\x1a\x1ebase/iam/v1/message_auto.proto\x1a&base/iam/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xa1\xda\x01\n" +
+	"\"base/iam/v1/service_platform.proto\x12\vbase.iam.v1\x1a\x19apicommon/v1/access.proto\x1a\x1ebase/iam/v1/message_auto.proto\x1a&base/iam/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xdd\xdd\x01\n" +
 	"\x12IamPlatformService\x12\xc6\x01\n" +
 	"\x06Health\x12,.base.iam.v1.IamPlatformServiceHealthRequest\x1a-.base.iam.v1.IamPlatformServiceHealthResponse\"_\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02NZ*B(\n" +
 	"\x04HEAD\x12 /api/platform/v1/base/iam/health\x12 /api/platform/v1/base/iam/health\x12\xc8\x01\n" +
@@ -130,8 +130,7 @@ const file_base_iam_v1_service_platform_proto_rawDesc = "" +
 	"\x10RefreshRoleCache\x126.base.iam.v1.IamPlatformServiceRefreshRoleCacheRequest\x1a7.base.iam.v1.IamPlatformServiceRefreshRoleCacheResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/iam/roleCaches:refresh\x12\xcb\x01\n" +
 	"\x12BatchGetRoleCaches\x128.base.iam.v1.IamPlatformServiceBatchGetRoleCachesRequest\x1a9.base.iam.v1.IamPlatformServiceBatchGetRoleCachesResponse\"@\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02/\x12-/api/platform/v1/base/iam/roleCaches:batchGet\x12\xdb\x01\n" +
 	"\x16BatchRefreshRoleCaches\x12<.base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesRequest\x1a=.base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x026:\x01*\"1/api/platform/v1/base/iam/roleCaches:batchRefresh\x12\xc3\x01\n" +
-	"\x10DeleteRoleCaches\x126.base.iam.v1.IamPlatformServiceDeleteRoleCachesRequest\x1a7.base.iam.v1.IamPlatformServiceDeleteRoleCachesResponse\">\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x020:\x01*\"+/api/platform/v1/base/iam/roleCaches:delete\x12\xba\x01\n" +
-	"\fRestoreStaff\x122.base.iam.v1.IamPlatformServiceRestoreStaffRequest\x1a3.base.iam.v1.IamPlatformServiceRestoreStaffResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x023:\x01*\"./api/platform/v1/base/iam/staffMembers:restore\x12\xaf\x01\n" +
+	"\x10DeleteRoleCaches\x126.base.iam.v1.IamPlatformServiceDeleteRoleCachesRequest\x1a7.base.iam.v1.IamPlatformServiceDeleteRoleCachesResponse\">\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x020:\x01*\"+/api/platform/v1/base/iam/roleCaches:delete\x12\xaf\x01\n" +
 	"\vCreateStaff\x121.base.iam.v1.IamPlatformServiceCreateStaffRequest\x1a2.base.iam.v1.IamPlatformServiceCreateStaffResponse\"9\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02+:\x01*\"&/api/platform/v1/base/iam/staffMembers\x12\xdf\x01\n" +
 	"\x17BatchCreateStaffMembers\x12=.base.iam.v1.IamPlatformServiceBatchCreateStaffMembersRequest\x1a>.base.iam.v1.IamPlatformServiceBatchCreateStaffMembersResponse\"E\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x027:\x01*\"2/api/platform/v1/base/iam/staffMembers:batchCreate\x12\xb4\x01\n" +
 	"\vUpdateStaff\x121.base.iam.v1.IamPlatformServiceUpdateStaffRequest\x1a2.base.iam.v1.IamPlatformServiceUpdateStaffResponse\">\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x020:\x01*2+/api/platform/v1/base/iam/staffMembers/{id}\x12\xab\x01\n" +
@@ -149,7 +148,11 @@ const file_base_iam_v1_service_platform_proto_rawDesc = "" +
 	"\x0fGetThirdAccount\x125.base.iam.v1.IamPlatformServiceGetThirdAccountRequest\x1a6.base.iam.v1.IamPlatformServiceGetThirdAccountResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02.\x12,/api/platform/v1/base/iam/thirdAccounts/{id}\x12\xdb\x01\n" +
 	"\x15QueryThirdAccountRows\x12;.base.iam.v1.IamPlatformServiceQueryThirdAccountRowsRequest\x1a<.base.iam.v1.IamPlatformServiceQueryThirdAccountRowsResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x026:\x01*\"1/api/platform/v1/base/iam/thirdAccounts:queryRows\x12\xce\x01\n" +
 	"\x12CountThirdAccounts\x128.base.iam.v1.IamPlatformServiceCountThirdAccountsRequest\x1a9.base.iam.v1.IamPlatformServiceCountThirdAccountsResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x022:\x01*\"-/api/platform/v1/base/iam/thirdAccounts:count\x12\xca\x01\n" +
-	"\x11ListThirdAccounts\x127.base.iam.v1.IamPlatformServiceListThirdAccountsRequest\x1a8.base.iam.v1.IamPlatformServiceListThirdAccountsResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/iam/thirdAccounts:list\x12\xd5\x01\n" +
+	"\x11ListThirdAccounts\x127.base.iam.v1.IamPlatformServiceListThirdAccountsRequest\x1a8.base.iam.v1.IamPlatformServiceListThirdAccountsResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/iam/thirdAccounts:list\x12\xea\x01\n" +
+	"\x19QueryRecycledStaffMembers\x12?.base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersRequest\x1a@.base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x029:\x01*\"4/api/platform/v1/base/iam/staffMembers:queryRecycled\x12\xc7\x01\n" +
+	"\fRestoreStaff\x122.base.iam.v1.IamPlatformServiceRestoreStaffRequest\x1a3.base.iam.v1.IamPlatformServiceRestoreStaffResponse\"N\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02@:\x01*\";/api/platform/v1/base/iam/staffMembers/{account_id}:restore\x12\xbf\x01\n" +
+	"\n" +
+	"CloseStaff\x120.base.iam.v1.IamPlatformServiceCloseStaffRequest\x1a1.base.iam.v1.IamPlatformServiceCloseStaffResponse\"L\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02>:\x01*\"9/api/platform/v1/base/iam/staffMembers/{account_id}:close\x12\xd5\x01\n" +
 	"\x16CreateUploadCredential\x12<.base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest\x1a=.base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse\">\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x020:\x01*\"+/api/platform/v1/base/iam/uploadCredentials\x12\xc8\x01\n" +
 	"\x11AssignTenantAdmin\x127.base.iam.v1.IamPlatformServiceAssignTenantAdminRequest\x1a8.base.iam.v1.IamPlatformServiceAssignTenantAdminResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x022:\x01*\"-/api/platform/v1/base/iam/tenantAdmins:assign\x12\xcb\x01\n" +
 	"\x13GetPolicyOperations\x129.base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest\x1a:.base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse\"=\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02,\x12*/api/platform/v1/base/iam/policyOperations\x12\xd7\x01\n" +
@@ -271,186 +274,190 @@ var file_base_iam_v1_service_platform_proto_goTypes = []any{
 	(*IamPlatformServiceBatchGetRoleCachesRequest)(nil),               // 93: base.iam.v1.IamPlatformServiceBatchGetRoleCachesRequest
 	(*IamPlatformServiceBatchRefreshRoleCachesRequest)(nil),           // 94: base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesRequest
 	(*IamPlatformServiceDeleteRoleCachesRequest)(nil),                 // 95: base.iam.v1.IamPlatformServiceDeleteRoleCachesRequest
-	(*IamPlatformServiceRestoreStaffRequest)(nil),                     // 96: base.iam.v1.IamPlatformServiceRestoreStaffRequest
-	(*IamPlatformServiceCreateStaffRequest)(nil),                      // 97: base.iam.v1.IamPlatformServiceCreateStaffRequest
-	(*IamPlatformServiceBatchCreateStaffMembersRequest)(nil),          // 98: base.iam.v1.IamPlatformServiceBatchCreateStaffMembersRequest
-	(*IamPlatformServiceUpdateStaffRequest)(nil),                      // 99: base.iam.v1.IamPlatformServiceUpdateStaffRequest
-	(*IamPlatformServiceGetStaffRequest)(nil),                         // 100: base.iam.v1.IamPlatformServiceGetStaffRequest
-	(*IamPlatformServiceBatchGetStaffMembersRequest)(nil),             // 101: base.iam.v1.IamPlatformServiceBatchGetStaffMembersRequest
-	(*IamPlatformServiceDeleteStaffMembersRequest)(nil),               // 102: base.iam.v1.IamPlatformServiceDeleteStaffMembersRequest
-	(*IamPlatformServiceFindUniqueStaffRequest)(nil),                  // 103: base.iam.v1.IamPlatformServiceFindUniqueStaffRequest
-	(*IamPlatformServiceQueryStaffRowsRequest)(nil),                   // 104: base.iam.v1.IamPlatformServiceQueryStaffRowsRequest
-	(*IamPlatformServiceCountStaffMembersRequest)(nil),                // 105: base.iam.v1.IamPlatformServiceCountStaffMembersRequest
-	(*IamPlatformServiceListStaffMembersRequest)(nil),                 // 106: base.iam.v1.IamPlatformServiceListStaffMembersRequest
-	(*IamPlatformServiceSearchStaffMembersRequest)(nil),               // 107: base.iam.v1.IamPlatformServiceSearchStaffMembersRequest
-	(*IamPlatformServiceGetPublicStaffRequest)(nil),                   // 108: base.iam.v1.IamPlatformServiceGetPublicStaffRequest
-	(*IamPlatformServiceBatchGetPublicStaffMembersRequest)(nil),       // 109: base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersRequest
-	(*IamPlatformServiceGetStaffCacheRequest)(nil),                    // 110: base.iam.v1.IamPlatformServiceGetStaffCacheRequest
-	(*IamPlatformServiceGetThirdAccountRequest)(nil),                  // 111: base.iam.v1.IamPlatformServiceGetThirdAccountRequest
-	(*IamPlatformServiceQueryThirdAccountRowsRequest)(nil),            // 112: base.iam.v1.IamPlatformServiceQueryThirdAccountRowsRequest
-	(*IamPlatformServiceCountThirdAccountsRequest)(nil),               // 113: base.iam.v1.IamPlatformServiceCountThirdAccountsRequest
-	(*IamPlatformServiceListThirdAccountsRequest)(nil),                // 114: base.iam.v1.IamPlatformServiceListThirdAccountsRequest
-	(*IamPlatformServiceCreateUploadCredentialRequest)(nil),           // 115: base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest
-	(*IamPlatformServiceAssignTenantAdminRequest)(nil),                // 116: base.iam.v1.IamPlatformServiceAssignTenantAdminRequest
-	(*IamPlatformServiceGetPolicyOperationsRequest)(nil),              // 117: base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest
-	(*IamPlatformServiceGrantPolicyOperationsRequest)(nil),            // 118: base.iam.v1.IamPlatformServiceGrantPolicyOperationsRequest
-	(*IamPlatformServiceRevokePolicyOperationsRequest)(nil),           // 119: base.iam.v1.IamPlatformServiceRevokePolicyOperationsRequest
-	(*IamPlatformServiceGetRolePoliciesRequest)(nil),                  // 120: base.iam.v1.IamPlatformServiceGetRolePoliciesRequest
-	(*IamPlatformServiceGrantRolePoliciesRequest)(nil),                // 121: base.iam.v1.IamPlatformServiceGrantRolePoliciesRequest
-	(*IamPlatformServiceRevokeRolePoliciesRequest)(nil),               // 122: base.iam.v1.IamPlatformServiceRevokeRolePoliciesRequest
-	(*IamPlatformServiceGetRoleOperationsRequest)(nil),                // 123: base.iam.v1.IamPlatformServiceGetRoleOperationsRequest
-	(*IamPlatformServiceGetTenantRoleTreeRequest)(nil),                // 124: base.iam.v1.IamPlatformServiceGetTenantRoleTreeRequest
-	(*IamPlatformServiceGetTenantStaffRolesRequest)(nil),              // 125: base.iam.v1.IamPlatformServiceGetTenantStaffRolesRequest
-	(*IamPlatformServiceReplaceTenantStaffRolesRequest)(nil),          // 126: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesRequest
-	(*IamPlatformServiceGetTenantRoleMembersRequest)(nil),             // 127: base.iam.v1.IamPlatformServiceGetTenantRoleMembersRequest
-	(*IamPlatformServiceReplaceTenantRoleMembersRequest)(nil),         // 128: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersRequest
-	(*IamPlatformServiceRemoveTenantRoleMembersRequest)(nil),          // 129: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersRequest
-	(*IamPlatformServiceAssignTenantRoleMembersRequest)(nil),          // 130: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersRequest
-	(*IamPlatformServiceListModulesRequest)(nil),                      // 131: base.iam.v1.IamPlatformServiceListModulesRequest
-	(*IamPlatformServiceGetTenantModulesRequest)(nil),                 // 132: base.iam.v1.IamPlatformServiceGetTenantModulesRequest
-	(*IamPlatformServiceReplaceTenantModulesRequest)(nil),             // 133: base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest
-	(*IamPlatformServiceBatchUpsertOperationsByNameRequest)(nil),      // 134: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest
-	(*IamPlatformServiceSyncRBACFromCloudRequest)(nil),                // 135: base.iam.v1.IamPlatformServiceSyncRBACFromCloudRequest
-	(*IamPlatformServiceStartStaffProfileBackfillRequest)(nil),        // 136: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillRequest
-	(*IamPlatformServiceGetStaffProfileBackfillRequest)(nil),          // 137: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillRequest
-	(*IamPlatformServiceHealthResponse)(nil),                          // 138: base.iam.v1.IamPlatformServiceHealthResponse
-	(*IamPlatformServiceRestoreDepartmentResponse)(nil),               // 139: base.iam.v1.IamPlatformServiceRestoreDepartmentResponse
-	(*IamPlatformServiceCreateDepartmentResponse)(nil),                // 140: base.iam.v1.IamPlatformServiceCreateDepartmentResponse
-	(*IamPlatformServiceUpdateDepartmentResponse)(nil),                // 141: base.iam.v1.IamPlatformServiceUpdateDepartmentResponse
-	(*IamPlatformServiceGetDepartmentResponse)(nil),                   // 142: base.iam.v1.IamPlatformServiceGetDepartmentResponse
-	(*IamPlatformServiceBatchGetDepartmentsResponse)(nil),             // 143: base.iam.v1.IamPlatformServiceBatchGetDepartmentsResponse
-	(*IamPlatformServiceDeleteDepartmentsResponse)(nil),               // 144: base.iam.v1.IamPlatformServiceDeleteDepartmentsResponse
-	(*IamPlatformServiceFindUniqueDepartmentResponse)(nil),            // 145: base.iam.v1.IamPlatformServiceFindUniqueDepartmentResponse
-	(*IamPlatformServiceQueryDepartmentRowsResponse)(nil),             // 146: base.iam.v1.IamPlatformServiceQueryDepartmentRowsResponse
-	(*IamPlatformServiceCountDepartmentsResponse)(nil),                // 147: base.iam.v1.IamPlatformServiceCountDepartmentsResponse
-	(*IamPlatformServiceListDepartmentsResponse)(nil),                 // 148: base.iam.v1.IamPlatformServiceListDepartmentsResponse
-	(*IamPlatformServiceQueryPublicDepartmentRowsResponse)(nil),       // 149: base.iam.v1.IamPlatformServiceQueryPublicDepartmentRowsResponse
-	(*IamPlatformServiceListPublicDepartmentsResponse)(nil),           // 150: base.iam.v1.IamPlatformServiceListPublicDepartmentsResponse
-	(*IamPlatformServiceRestoreGroupResponse)(nil),                    // 151: base.iam.v1.IamPlatformServiceRestoreGroupResponse
-	(*IamPlatformServiceCreateGroupResponse)(nil),                     // 152: base.iam.v1.IamPlatformServiceCreateGroupResponse
-	(*IamPlatformServiceUpdateGroupResponse)(nil),                     // 153: base.iam.v1.IamPlatformServiceUpdateGroupResponse
-	(*IamPlatformServiceGetGroupResponse)(nil),                        // 154: base.iam.v1.IamPlatformServiceGetGroupResponse
-	(*IamPlatformServiceBatchGetGroupsResponse)(nil),                  // 155: base.iam.v1.IamPlatformServiceBatchGetGroupsResponse
-	(*IamPlatformServiceDeleteGroupsResponse)(nil),                    // 156: base.iam.v1.IamPlatformServiceDeleteGroupsResponse
-	(*IamPlatformServiceFindUniqueGroupResponse)(nil),                 // 157: base.iam.v1.IamPlatformServiceFindUniqueGroupResponse
-	(*IamPlatformServiceQueryGroupRowsResponse)(nil),                  // 158: base.iam.v1.IamPlatformServiceQueryGroupRowsResponse
-	(*IamPlatformServiceCountGroupsResponse)(nil),                     // 159: base.iam.v1.IamPlatformServiceCountGroupsResponse
-	(*IamPlatformServiceListGroupsResponse)(nil),                      // 160: base.iam.v1.IamPlatformServiceListGroupsResponse
-	(*IamPlatformServiceCreateGroupMemberResponse)(nil),               // 161: base.iam.v1.IamPlatformServiceCreateGroupMemberResponse
-	(*IamPlatformServiceUpdateGroupMemberResponse)(nil),               // 162: base.iam.v1.IamPlatformServiceUpdateGroupMemberResponse
-	(*IamPlatformServiceGetGroupMemberResponse)(nil),                  // 163: base.iam.v1.IamPlatformServiceGetGroupMemberResponse
-	(*IamPlatformServiceBatchGetGroupMembersResponse)(nil),            // 164: base.iam.v1.IamPlatformServiceBatchGetGroupMembersResponse
-	(*IamPlatformServiceDeleteGroupMembersResponse)(nil),              // 165: base.iam.v1.IamPlatformServiceDeleteGroupMembersResponse
-	(*IamPlatformServiceFindUniqueGroupMemberResponse)(nil),           // 166: base.iam.v1.IamPlatformServiceFindUniqueGroupMemberResponse
-	(*IamPlatformServiceQueryGroupMemberRowsResponse)(nil),            // 167: base.iam.v1.IamPlatformServiceQueryGroupMemberRowsResponse
-	(*IamPlatformServiceCountGroupMembersResponse)(nil),               // 168: base.iam.v1.IamPlatformServiceCountGroupMembersResponse
-	(*IamPlatformServiceListGroupMembersResponse)(nil),                // 169: base.iam.v1.IamPlatformServiceListGroupMembersResponse
-	(*IamPlatformServiceCreateOperationResponse)(nil),                 // 170: base.iam.v1.IamPlatformServiceCreateOperationResponse
-	(*IamPlatformServiceUpdateOperationResponse)(nil),                 // 171: base.iam.v1.IamPlatformServiceUpdateOperationResponse
-	(*IamPlatformServiceBatchUpdateOperationsResponse)(nil),           // 172: base.iam.v1.IamPlatformServiceBatchUpdateOperationsResponse
-	(*IamPlatformServiceGetOperationResponse)(nil),                    // 173: base.iam.v1.IamPlatformServiceGetOperationResponse
-	(*IamPlatformServiceBatchGetOperationsResponse)(nil),              // 174: base.iam.v1.IamPlatformServiceBatchGetOperationsResponse
-	(*IamPlatformServiceDeleteOperationsResponse)(nil),                // 175: base.iam.v1.IamPlatformServiceDeleteOperationsResponse
-	(*IamPlatformServiceFindUniqueOperationResponse)(nil),             // 176: base.iam.v1.IamPlatformServiceFindUniqueOperationResponse
-	(*IamPlatformServiceQueryOperationRowsResponse)(nil),              // 177: base.iam.v1.IamPlatformServiceQueryOperationRowsResponse
-	(*IamPlatformServiceCountOperationsResponse)(nil),                 // 178: base.iam.v1.IamPlatformServiceCountOperationsResponse
-	(*IamPlatformServiceListOperationsResponse)(nil),                  // 179: base.iam.v1.IamPlatformServiceListOperationsResponse
-	(*IamPlatformServiceListAllOperationsResponse)(nil),               // 180: base.iam.v1.IamPlatformServiceListAllOperationsResponse
-	(*IamPlatformServiceGetOperationCollectionCacheResponse)(nil),     // 181: base.iam.v1.IamPlatformServiceGetOperationCollectionCacheResponse
-	(*IamPlatformServiceRefreshOperationCollectionCacheResponse)(nil), // 182: base.iam.v1.IamPlatformServiceRefreshOperationCollectionCacheResponse
-	(*IamPlatformServiceDeleteOperationCollectionCacheResponse)(nil),  // 183: base.iam.v1.IamPlatformServiceDeleteOperationCollectionCacheResponse
-	(*IamPlatformServiceCreatePolicyResponse)(nil),                    // 184: base.iam.v1.IamPlatformServiceCreatePolicyResponse
-	(*IamPlatformServiceUpdatePolicyResponse)(nil),                    // 185: base.iam.v1.IamPlatformServiceUpdatePolicyResponse
-	(*IamPlatformServiceGetPolicyResponse)(nil),                       // 186: base.iam.v1.IamPlatformServiceGetPolicyResponse
-	(*IamPlatformServiceBatchGetPoliciesResponse)(nil),                // 187: base.iam.v1.IamPlatformServiceBatchGetPoliciesResponse
-	(*IamPlatformServiceDeletePoliciesResponse)(nil),                  // 188: base.iam.v1.IamPlatformServiceDeletePoliciesResponse
-	(*IamPlatformServiceFindUniquePolicyResponse)(nil),                // 189: base.iam.v1.IamPlatformServiceFindUniquePolicyResponse
-	(*IamPlatformServiceQueryPolicyRowsResponse)(nil),                 // 190: base.iam.v1.IamPlatformServiceQueryPolicyRowsResponse
-	(*IamPlatformServiceCountPoliciesResponse)(nil),                   // 191: base.iam.v1.IamPlatformServiceCountPoliciesResponse
-	(*IamPlatformServiceListPoliciesResponse)(nil),                    // 192: base.iam.v1.IamPlatformServiceListPoliciesResponse
-	(*IamPlatformServiceListAllPoliciesResponse)(nil),                 // 193: base.iam.v1.IamPlatformServiceListAllPoliciesResponse
-	(*IamPlatformServiceEnablePoliciesResponse)(nil),                  // 194: base.iam.v1.IamPlatformServiceEnablePoliciesResponse
-	(*IamPlatformServiceDisablePoliciesResponse)(nil),                 // 195: base.iam.v1.IamPlatformServiceDisablePoliciesResponse
-	(*IamPlatformServiceGetPolicyCollectionCacheResponse)(nil),        // 196: base.iam.v1.IamPlatformServiceGetPolicyCollectionCacheResponse
-	(*IamPlatformServiceRefreshPolicyCollectionCacheResponse)(nil),    // 197: base.iam.v1.IamPlatformServiceRefreshPolicyCollectionCacheResponse
-	(*IamPlatformServiceDeletePolicyCollectionCacheResponse)(nil),     // 198: base.iam.v1.IamPlatformServiceDeletePolicyCollectionCacheResponse
-	(*IamPlatformServiceGetPolicyTreeResponse)(nil),                   // 199: base.iam.v1.IamPlatformServiceGetPolicyTreeResponse
-	(*IamPlatformServiceGetPolicyTreeCacheResponse)(nil),              // 200: base.iam.v1.IamPlatformServiceGetPolicyTreeCacheResponse
-	(*IamPlatformServiceMovePolicyTreeNodeResponse)(nil),              // 201: base.iam.v1.IamPlatformServiceMovePolicyTreeNodeResponse
-	(*IamPlatformServiceRepairPolicyTreeRootsResponse)(nil),           // 202: base.iam.v1.IamPlatformServiceRepairPolicyTreeRootsResponse
-	(*IamPlatformServiceCreatePrivateRoleResponse)(nil),               // 203: base.iam.v1.IamPlatformServiceCreatePrivateRoleResponse
-	(*IamPlatformServiceUpdatePrivateRoleResponse)(nil),               // 204: base.iam.v1.IamPlatformServiceUpdatePrivateRoleResponse
-	(*IamPlatformServiceGetPrivateRoleResponse)(nil),                  // 205: base.iam.v1.IamPlatformServiceGetPrivateRoleResponse
-	(*IamPlatformServiceBatchGetPrivateRolesResponse)(nil),            // 206: base.iam.v1.IamPlatformServiceBatchGetPrivateRolesResponse
-	(*IamPlatformServiceDeletePrivateRolesResponse)(nil),              // 207: base.iam.v1.IamPlatformServiceDeletePrivateRolesResponse
-	(*IamPlatformServiceFindUniquePrivateRoleResponse)(nil),           // 208: base.iam.v1.IamPlatformServiceFindUniquePrivateRoleResponse
-	(*IamPlatformServiceQueryPrivateRoleRowsResponse)(nil),            // 209: base.iam.v1.IamPlatformServiceQueryPrivateRoleRowsResponse
-	(*IamPlatformServiceCountPrivateRolesResponse)(nil),               // 210: base.iam.v1.IamPlatformServiceCountPrivateRolesResponse
-	(*IamPlatformServiceListPrivateRolesResponse)(nil),                // 211: base.iam.v1.IamPlatformServiceListPrivateRolesResponse
-	(*IamPlatformServiceCreateRoleResponse)(nil),                      // 212: base.iam.v1.IamPlatformServiceCreateRoleResponse
-	(*IamPlatformServiceBatchCreateRolesResponse)(nil),                // 213: base.iam.v1.IamPlatformServiceBatchCreateRolesResponse
-	(*IamPlatformServiceUpdateRoleResponse)(nil),                      // 214: base.iam.v1.IamPlatformServiceUpdateRoleResponse
-	(*IamPlatformServiceBatchUpdateRolesResponse)(nil),                // 215: base.iam.v1.IamPlatformServiceBatchUpdateRolesResponse
-	(*IamPlatformServiceGetRoleResponse)(nil),                         // 216: base.iam.v1.IamPlatformServiceGetRoleResponse
-	(*IamPlatformServiceBatchGetRolesResponse)(nil),                   // 217: base.iam.v1.IamPlatformServiceBatchGetRolesResponse
-	(*IamPlatformServiceDeleteRolesResponse)(nil),                     // 218: base.iam.v1.IamPlatformServiceDeleteRolesResponse
-	(*IamPlatformServiceFindUniqueRoleResponse)(nil),                  // 219: base.iam.v1.IamPlatformServiceFindUniqueRoleResponse
-	(*IamPlatformServiceQueryRoleRowsResponse)(nil),                   // 220: base.iam.v1.IamPlatformServiceQueryRoleRowsResponse
-	(*IamPlatformServiceCountRolesResponse)(nil),                      // 221: base.iam.v1.IamPlatformServiceCountRolesResponse
-	(*IamPlatformServiceListRolesResponse)(nil),                       // 222: base.iam.v1.IamPlatformServiceListRolesResponse
-	(*IamPlatformServiceListAllRolesResponse)(nil),                    // 223: base.iam.v1.IamPlatformServiceListAllRolesResponse
-	(*IamPlatformServiceGetRoleCollectionCacheResponse)(nil),          // 224: base.iam.v1.IamPlatformServiceGetRoleCollectionCacheResponse
-	(*IamPlatformServiceRefreshRoleCollectionCacheResponse)(nil),      // 225: base.iam.v1.IamPlatformServiceRefreshRoleCollectionCacheResponse
-	(*IamPlatformServiceDeleteRoleCollectionCacheResponse)(nil),       // 226: base.iam.v1.IamPlatformServiceDeleteRoleCollectionCacheResponse
-	(*IamPlatformServiceGetRoleTreeResponse)(nil),                     // 227: base.iam.v1.IamPlatformServiceGetRoleTreeResponse
-	(*IamPlatformServiceGetRoleTreeCacheResponse)(nil),                // 228: base.iam.v1.IamPlatformServiceGetRoleTreeCacheResponse
-	(*IamPlatformServiceGetRoleCacheResponse)(nil),                    // 229: base.iam.v1.IamPlatformServiceGetRoleCacheResponse
-	(*IamPlatformServiceRefreshRoleCacheResponse)(nil),                // 230: base.iam.v1.IamPlatformServiceRefreshRoleCacheResponse
-	(*IamPlatformServiceBatchGetRoleCachesResponse)(nil),              // 231: base.iam.v1.IamPlatformServiceBatchGetRoleCachesResponse
-	(*IamPlatformServiceBatchRefreshRoleCachesResponse)(nil),          // 232: base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesResponse
-	(*IamPlatformServiceDeleteRoleCachesResponse)(nil),                // 233: base.iam.v1.IamPlatformServiceDeleteRoleCachesResponse
-	(*IamPlatformServiceRestoreStaffResponse)(nil),                    // 234: base.iam.v1.IamPlatformServiceRestoreStaffResponse
-	(*IamPlatformServiceCreateStaffResponse)(nil),                     // 235: base.iam.v1.IamPlatformServiceCreateStaffResponse
-	(*IamPlatformServiceBatchCreateStaffMembersResponse)(nil),         // 236: base.iam.v1.IamPlatformServiceBatchCreateStaffMembersResponse
-	(*IamPlatformServiceUpdateStaffResponse)(nil),                     // 237: base.iam.v1.IamPlatformServiceUpdateStaffResponse
-	(*IamPlatformServiceGetStaffResponse)(nil),                        // 238: base.iam.v1.IamPlatformServiceGetStaffResponse
-	(*IamPlatformServiceBatchGetStaffMembersResponse)(nil),            // 239: base.iam.v1.IamPlatformServiceBatchGetStaffMembersResponse
-	(*IamPlatformServiceDeleteStaffMembersResponse)(nil),              // 240: base.iam.v1.IamPlatformServiceDeleteStaffMembersResponse
-	(*IamPlatformServiceFindUniqueStaffResponse)(nil),                 // 241: base.iam.v1.IamPlatformServiceFindUniqueStaffResponse
-	(*IamPlatformServiceQueryStaffRowsResponse)(nil),                  // 242: base.iam.v1.IamPlatformServiceQueryStaffRowsResponse
-	(*IamPlatformServiceCountStaffMembersResponse)(nil),               // 243: base.iam.v1.IamPlatformServiceCountStaffMembersResponse
-	(*IamPlatformServiceListStaffMembersResponse)(nil),                // 244: base.iam.v1.IamPlatformServiceListStaffMembersResponse
-	(*IamPlatformServiceSearchStaffMembersResponse)(nil),              // 245: base.iam.v1.IamPlatformServiceSearchStaffMembersResponse
-	(*IamPlatformServiceGetPublicStaffResponse)(nil),                  // 246: base.iam.v1.IamPlatformServiceGetPublicStaffResponse
-	(*IamPlatformServiceBatchGetPublicStaffMembersResponse)(nil),      // 247: base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersResponse
-	(*IamPlatformServiceGetStaffCacheResponse)(nil),                   // 248: base.iam.v1.IamPlatformServiceGetStaffCacheResponse
-	(*IamPlatformServiceGetThirdAccountResponse)(nil),                 // 249: base.iam.v1.IamPlatformServiceGetThirdAccountResponse
-	(*IamPlatformServiceQueryThirdAccountRowsResponse)(nil),           // 250: base.iam.v1.IamPlatformServiceQueryThirdAccountRowsResponse
-	(*IamPlatformServiceCountThirdAccountsResponse)(nil),              // 251: base.iam.v1.IamPlatformServiceCountThirdAccountsResponse
-	(*IamPlatformServiceListThirdAccountsResponse)(nil),               // 252: base.iam.v1.IamPlatformServiceListThirdAccountsResponse
-	(*IamPlatformServiceCreateUploadCredentialResponse)(nil),          // 253: base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse
-	(*IamPlatformServiceAssignTenantAdminResponse)(nil),               // 254: base.iam.v1.IamPlatformServiceAssignTenantAdminResponse
-	(*IamPlatformServiceGetPolicyOperationsResponse)(nil),             // 255: base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse
-	(*IamPlatformServiceGrantPolicyOperationsResponse)(nil),           // 256: base.iam.v1.IamPlatformServiceGrantPolicyOperationsResponse
-	(*IamPlatformServiceRevokePolicyOperationsResponse)(nil),          // 257: base.iam.v1.IamPlatformServiceRevokePolicyOperationsResponse
-	(*IamPlatformServiceGetRolePoliciesResponse)(nil),                 // 258: base.iam.v1.IamPlatformServiceGetRolePoliciesResponse
-	(*IamPlatformServiceGrantRolePoliciesResponse)(nil),               // 259: base.iam.v1.IamPlatformServiceGrantRolePoliciesResponse
-	(*IamPlatformServiceRevokeRolePoliciesResponse)(nil),              // 260: base.iam.v1.IamPlatformServiceRevokeRolePoliciesResponse
-	(*IamPlatformServiceGetRoleOperationsResponse)(nil),               // 261: base.iam.v1.IamPlatformServiceGetRoleOperationsResponse
-	(*IamPlatformServiceGetTenantRoleTreeResponse)(nil),               // 262: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse
-	(*IamPlatformServiceGetTenantStaffRolesResponse)(nil),             // 263: base.iam.v1.IamPlatformServiceGetTenantStaffRolesResponse
-	(*IamPlatformServiceReplaceTenantStaffRolesResponse)(nil),         // 264: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesResponse
-	(*IamPlatformServiceGetTenantRoleMembersResponse)(nil),            // 265: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse
-	(*IamPlatformServiceReplaceTenantRoleMembersResponse)(nil),        // 266: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersResponse
-	(*IamPlatformServiceRemoveTenantRoleMembersResponse)(nil),         // 267: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersResponse
-	(*IamPlatformServiceAssignTenantRoleMembersResponse)(nil),         // 268: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersResponse
-	(*IamPlatformServiceListModulesResponse)(nil),                     // 269: base.iam.v1.IamPlatformServiceListModulesResponse
-	(*IamPlatformServiceGetTenantModulesResponse)(nil),                // 270: base.iam.v1.IamPlatformServiceGetTenantModulesResponse
-	(*IamPlatformServiceReplaceTenantModulesResponse)(nil),            // 271: base.iam.v1.IamPlatformServiceReplaceTenantModulesResponse
-	(*IamPlatformServiceBatchUpsertOperationsByNameResponse)(nil),     // 272: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse
-	(*IamPlatformServiceSyncRBACFromCloudResponse)(nil),               // 273: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse
-	(*IamPlatformServiceStartStaffProfileBackfillResponse)(nil),       // 274: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse
-	(*IamPlatformServiceGetStaffProfileBackfillResponse)(nil),         // 275: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse
+	(*IamPlatformServiceCreateStaffRequest)(nil),                      // 96: base.iam.v1.IamPlatformServiceCreateStaffRequest
+	(*IamPlatformServiceBatchCreateStaffMembersRequest)(nil),          // 97: base.iam.v1.IamPlatformServiceBatchCreateStaffMembersRequest
+	(*IamPlatformServiceUpdateStaffRequest)(nil),                      // 98: base.iam.v1.IamPlatformServiceUpdateStaffRequest
+	(*IamPlatformServiceGetStaffRequest)(nil),                         // 99: base.iam.v1.IamPlatformServiceGetStaffRequest
+	(*IamPlatformServiceBatchGetStaffMembersRequest)(nil),             // 100: base.iam.v1.IamPlatformServiceBatchGetStaffMembersRequest
+	(*IamPlatformServiceDeleteStaffMembersRequest)(nil),               // 101: base.iam.v1.IamPlatformServiceDeleteStaffMembersRequest
+	(*IamPlatformServiceFindUniqueStaffRequest)(nil),                  // 102: base.iam.v1.IamPlatformServiceFindUniqueStaffRequest
+	(*IamPlatformServiceQueryStaffRowsRequest)(nil),                   // 103: base.iam.v1.IamPlatformServiceQueryStaffRowsRequest
+	(*IamPlatformServiceCountStaffMembersRequest)(nil),                // 104: base.iam.v1.IamPlatformServiceCountStaffMembersRequest
+	(*IamPlatformServiceListStaffMembersRequest)(nil),                 // 105: base.iam.v1.IamPlatformServiceListStaffMembersRequest
+	(*IamPlatformServiceSearchStaffMembersRequest)(nil),               // 106: base.iam.v1.IamPlatformServiceSearchStaffMembersRequest
+	(*IamPlatformServiceGetPublicStaffRequest)(nil),                   // 107: base.iam.v1.IamPlatformServiceGetPublicStaffRequest
+	(*IamPlatformServiceBatchGetPublicStaffMembersRequest)(nil),       // 108: base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersRequest
+	(*IamPlatformServiceGetStaffCacheRequest)(nil),                    // 109: base.iam.v1.IamPlatformServiceGetStaffCacheRequest
+	(*IamPlatformServiceGetThirdAccountRequest)(nil),                  // 110: base.iam.v1.IamPlatformServiceGetThirdAccountRequest
+	(*IamPlatformServiceQueryThirdAccountRowsRequest)(nil),            // 111: base.iam.v1.IamPlatformServiceQueryThirdAccountRowsRequest
+	(*IamPlatformServiceCountThirdAccountsRequest)(nil),               // 112: base.iam.v1.IamPlatformServiceCountThirdAccountsRequest
+	(*IamPlatformServiceListThirdAccountsRequest)(nil),                // 113: base.iam.v1.IamPlatformServiceListThirdAccountsRequest
+	(*IamPlatformServiceQueryRecycledStaffMembersRequest)(nil),        // 114: base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersRequest
+	(*IamPlatformServiceRestoreStaffRequest)(nil),                     // 115: base.iam.v1.IamPlatformServiceRestoreStaffRequest
+	(*IamPlatformServiceCloseStaffRequest)(nil),                       // 116: base.iam.v1.IamPlatformServiceCloseStaffRequest
+	(*IamPlatformServiceCreateUploadCredentialRequest)(nil),           // 117: base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest
+	(*IamPlatformServiceAssignTenantAdminRequest)(nil),                // 118: base.iam.v1.IamPlatformServiceAssignTenantAdminRequest
+	(*IamPlatformServiceGetPolicyOperationsRequest)(nil),              // 119: base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest
+	(*IamPlatformServiceGrantPolicyOperationsRequest)(nil),            // 120: base.iam.v1.IamPlatformServiceGrantPolicyOperationsRequest
+	(*IamPlatformServiceRevokePolicyOperationsRequest)(nil),           // 121: base.iam.v1.IamPlatformServiceRevokePolicyOperationsRequest
+	(*IamPlatformServiceGetRolePoliciesRequest)(nil),                  // 122: base.iam.v1.IamPlatformServiceGetRolePoliciesRequest
+	(*IamPlatformServiceGrantRolePoliciesRequest)(nil),                // 123: base.iam.v1.IamPlatformServiceGrantRolePoliciesRequest
+	(*IamPlatformServiceRevokeRolePoliciesRequest)(nil),               // 124: base.iam.v1.IamPlatformServiceRevokeRolePoliciesRequest
+	(*IamPlatformServiceGetRoleOperationsRequest)(nil),                // 125: base.iam.v1.IamPlatformServiceGetRoleOperationsRequest
+	(*IamPlatformServiceGetTenantRoleTreeRequest)(nil),                // 126: base.iam.v1.IamPlatformServiceGetTenantRoleTreeRequest
+	(*IamPlatformServiceGetTenantStaffRolesRequest)(nil),              // 127: base.iam.v1.IamPlatformServiceGetTenantStaffRolesRequest
+	(*IamPlatformServiceReplaceTenantStaffRolesRequest)(nil),          // 128: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesRequest
+	(*IamPlatformServiceGetTenantRoleMembersRequest)(nil),             // 129: base.iam.v1.IamPlatformServiceGetTenantRoleMembersRequest
+	(*IamPlatformServiceReplaceTenantRoleMembersRequest)(nil),         // 130: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersRequest
+	(*IamPlatformServiceRemoveTenantRoleMembersRequest)(nil),          // 131: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersRequest
+	(*IamPlatformServiceAssignTenantRoleMembersRequest)(nil),          // 132: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersRequest
+	(*IamPlatformServiceListModulesRequest)(nil),                      // 133: base.iam.v1.IamPlatformServiceListModulesRequest
+	(*IamPlatformServiceGetTenantModulesRequest)(nil),                 // 134: base.iam.v1.IamPlatformServiceGetTenantModulesRequest
+	(*IamPlatformServiceReplaceTenantModulesRequest)(nil),             // 135: base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest
+	(*IamPlatformServiceBatchUpsertOperationsByNameRequest)(nil),      // 136: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest
+	(*IamPlatformServiceSyncRBACFromCloudRequest)(nil),                // 137: base.iam.v1.IamPlatformServiceSyncRBACFromCloudRequest
+	(*IamPlatformServiceStartStaffProfileBackfillRequest)(nil),        // 138: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillRequest
+	(*IamPlatformServiceGetStaffProfileBackfillRequest)(nil),          // 139: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillRequest
+	(*IamPlatformServiceHealthResponse)(nil),                          // 140: base.iam.v1.IamPlatformServiceHealthResponse
+	(*IamPlatformServiceRestoreDepartmentResponse)(nil),               // 141: base.iam.v1.IamPlatformServiceRestoreDepartmentResponse
+	(*IamPlatformServiceCreateDepartmentResponse)(nil),                // 142: base.iam.v1.IamPlatformServiceCreateDepartmentResponse
+	(*IamPlatformServiceUpdateDepartmentResponse)(nil),                // 143: base.iam.v1.IamPlatformServiceUpdateDepartmentResponse
+	(*IamPlatformServiceGetDepartmentResponse)(nil),                   // 144: base.iam.v1.IamPlatformServiceGetDepartmentResponse
+	(*IamPlatformServiceBatchGetDepartmentsResponse)(nil),             // 145: base.iam.v1.IamPlatformServiceBatchGetDepartmentsResponse
+	(*IamPlatformServiceDeleteDepartmentsResponse)(nil),               // 146: base.iam.v1.IamPlatformServiceDeleteDepartmentsResponse
+	(*IamPlatformServiceFindUniqueDepartmentResponse)(nil),            // 147: base.iam.v1.IamPlatformServiceFindUniqueDepartmentResponse
+	(*IamPlatformServiceQueryDepartmentRowsResponse)(nil),             // 148: base.iam.v1.IamPlatformServiceQueryDepartmentRowsResponse
+	(*IamPlatformServiceCountDepartmentsResponse)(nil),                // 149: base.iam.v1.IamPlatformServiceCountDepartmentsResponse
+	(*IamPlatformServiceListDepartmentsResponse)(nil),                 // 150: base.iam.v1.IamPlatformServiceListDepartmentsResponse
+	(*IamPlatformServiceQueryPublicDepartmentRowsResponse)(nil),       // 151: base.iam.v1.IamPlatformServiceQueryPublicDepartmentRowsResponse
+	(*IamPlatformServiceListPublicDepartmentsResponse)(nil),           // 152: base.iam.v1.IamPlatformServiceListPublicDepartmentsResponse
+	(*IamPlatformServiceRestoreGroupResponse)(nil),                    // 153: base.iam.v1.IamPlatformServiceRestoreGroupResponse
+	(*IamPlatformServiceCreateGroupResponse)(nil),                     // 154: base.iam.v1.IamPlatformServiceCreateGroupResponse
+	(*IamPlatformServiceUpdateGroupResponse)(nil),                     // 155: base.iam.v1.IamPlatformServiceUpdateGroupResponse
+	(*IamPlatformServiceGetGroupResponse)(nil),                        // 156: base.iam.v1.IamPlatformServiceGetGroupResponse
+	(*IamPlatformServiceBatchGetGroupsResponse)(nil),                  // 157: base.iam.v1.IamPlatformServiceBatchGetGroupsResponse
+	(*IamPlatformServiceDeleteGroupsResponse)(nil),                    // 158: base.iam.v1.IamPlatformServiceDeleteGroupsResponse
+	(*IamPlatformServiceFindUniqueGroupResponse)(nil),                 // 159: base.iam.v1.IamPlatformServiceFindUniqueGroupResponse
+	(*IamPlatformServiceQueryGroupRowsResponse)(nil),                  // 160: base.iam.v1.IamPlatformServiceQueryGroupRowsResponse
+	(*IamPlatformServiceCountGroupsResponse)(nil),                     // 161: base.iam.v1.IamPlatformServiceCountGroupsResponse
+	(*IamPlatformServiceListGroupsResponse)(nil),                      // 162: base.iam.v1.IamPlatformServiceListGroupsResponse
+	(*IamPlatformServiceCreateGroupMemberResponse)(nil),               // 163: base.iam.v1.IamPlatformServiceCreateGroupMemberResponse
+	(*IamPlatformServiceUpdateGroupMemberResponse)(nil),               // 164: base.iam.v1.IamPlatformServiceUpdateGroupMemberResponse
+	(*IamPlatformServiceGetGroupMemberResponse)(nil),                  // 165: base.iam.v1.IamPlatformServiceGetGroupMemberResponse
+	(*IamPlatformServiceBatchGetGroupMembersResponse)(nil),            // 166: base.iam.v1.IamPlatformServiceBatchGetGroupMembersResponse
+	(*IamPlatformServiceDeleteGroupMembersResponse)(nil),              // 167: base.iam.v1.IamPlatformServiceDeleteGroupMembersResponse
+	(*IamPlatformServiceFindUniqueGroupMemberResponse)(nil),           // 168: base.iam.v1.IamPlatformServiceFindUniqueGroupMemberResponse
+	(*IamPlatformServiceQueryGroupMemberRowsResponse)(nil),            // 169: base.iam.v1.IamPlatformServiceQueryGroupMemberRowsResponse
+	(*IamPlatformServiceCountGroupMembersResponse)(nil),               // 170: base.iam.v1.IamPlatformServiceCountGroupMembersResponse
+	(*IamPlatformServiceListGroupMembersResponse)(nil),                // 171: base.iam.v1.IamPlatformServiceListGroupMembersResponse
+	(*IamPlatformServiceCreateOperationResponse)(nil),                 // 172: base.iam.v1.IamPlatformServiceCreateOperationResponse
+	(*IamPlatformServiceUpdateOperationResponse)(nil),                 // 173: base.iam.v1.IamPlatformServiceUpdateOperationResponse
+	(*IamPlatformServiceBatchUpdateOperationsResponse)(nil),           // 174: base.iam.v1.IamPlatformServiceBatchUpdateOperationsResponse
+	(*IamPlatformServiceGetOperationResponse)(nil),                    // 175: base.iam.v1.IamPlatformServiceGetOperationResponse
+	(*IamPlatformServiceBatchGetOperationsResponse)(nil),              // 176: base.iam.v1.IamPlatformServiceBatchGetOperationsResponse
+	(*IamPlatformServiceDeleteOperationsResponse)(nil),                // 177: base.iam.v1.IamPlatformServiceDeleteOperationsResponse
+	(*IamPlatformServiceFindUniqueOperationResponse)(nil),             // 178: base.iam.v1.IamPlatformServiceFindUniqueOperationResponse
+	(*IamPlatformServiceQueryOperationRowsResponse)(nil),              // 179: base.iam.v1.IamPlatformServiceQueryOperationRowsResponse
+	(*IamPlatformServiceCountOperationsResponse)(nil),                 // 180: base.iam.v1.IamPlatformServiceCountOperationsResponse
+	(*IamPlatformServiceListOperationsResponse)(nil),                  // 181: base.iam.v1.IamPlatformServiceListOperationsResponse
+	(*IamPlatformServiceListAllOperationsResponse)(nil),               // 182: base.iam.v1.IamPlatformServiceListAllOperationsResponse
+	(*IamPlatformServiceGetOperationCollectionCacheResponse)(nil),     // 183: base.iam.v1.IamPlatformServiceGetOperationCollectionCacheResponse
+	(*IamPlatformServiceRefreshOperationCollectionCacheResponse)(nil), // 184: base.iam.v1.IamPlatformServiceRefreshOperationCollectionCacheResponse
+	(*IamPlatformServiceDeleteOperationCollectionCacheResponse)(nil),  // 185: base.iam.v1.IamPlatformServiceDeleteOperationCollectionCacheResponse
+	(*IamPlatformServiceCreatePolicyResponse)(nil),                    // 186: base.iam.v1.IamPlatformServiceCreatePolicyResponse
+	(*IamPlatformServiceUpdatePolicyResponse)(nil),                    // 187: base.iam.v1.IamPlatformServiceUpdatePolicyResponse
+	(*IamPlatformServiceGetPolicyResponse)(nil),                       // 188: base.iam.v1.IamPlatformServiceGetPolicyResponse
+	(*IamPlatformServiceBatchGetPoliciesResponse)(nil),                // 189: base.iam.v1.IamPlatformServiceBatchGetPoliciesResponse
+	(*IamPlatformServiceDeletePoliciesResponse)(nil),                  // 190: base.iam.v1.IamPlatformServiceDeletePoliciesResponse
+	(*IamPlatformServiceFindUniquePolicyResponse)(nil),                // 191: base.iam.v1.IamPlatformServiceFindUniquePolicyResponse
+	(*IamPlatformServiceQueryPolicyRowsResponse)(nil),                 // 192: base.iam.v1.IamPlatformServiceQueryPolicyRowsResponse
+	(*IamPlatformServiceCountPoliciesResponse)(nil),                   // 193: base.iam.v1.IamPlatformServiceCountPoliciesResponse
+	(*IamPlatformServiceListPoliciesResponse)(nil),                    // 194: base.iam.v1.IamPlatformServiceListPoliciesResponse
+	(*IamPlatformServiceListAllPoliciesResponse)(nil),                 // 195: base.iam.v1.IamPlatformServiceListAllPoliciesResponse
+	(*IamPlatformServiceEnablePoliciesResponse)(nil),                  // 196: base.iam.v1.IamPlatformServiceEnablePoliciesResponse
+	(*IamPlatformServiceDisablePoliciesResponse)(nil),                 // 197: base.iam.v1.IamPlatformServiceDisablePoliciesResponse
+	(*IamPlatformServiceGetPolicyCollectionCacheResponse)(nil),        // 198: base.iam.v1.IamPlatformServiceGetPolicyCollectionCacheResponse
+	(*IamPlatformServiceRefreshPolicyCollectionCacheResponse)(nil),    // 199: base.iam.v1.IamPlatformServiceRefreshPolicyCollectionCacheResponse
+	(*IamPlatformServiceDeletePolicyCollectionCacheResponse)(nil),     // 200: base.iam.v1.IamPlatformServiceDeletePolicyCollectionCacheResponse
+	(*IamPlatformServiceGetPolicyTreeResponse)(nil),                   // 201: base.iam.v1.IamPlatformServiceGetPolicyTreeResponse
+	(*IamPlatformServiceGetPolicyTreeCacheResponse)(nil),              // 202: base.iam.v1.IamPlatformServiceGetPolicyTreeCacheResponse
+	(*IamPlatformServiceMovePolicyTreeNodeResponse)(nil),              // 203: base.iam.v1.IamPlatformServiceMovePolicyTreeNodeResponse
+	(*IamPlatformServiceRepairPolicyTreeRootsResponse)(nil),           // 204: base.iam.v1.IamPlatformServiceRepairPolicyTreeRootsResponse
+	(*IamPlatformServiceCreatePrivateRoleResponse)(nil),               // 205: base.iam.v1.IamPlatformServiceCreatePrivateRoleResponse
+	(*IamPlatformServiceUpdatePrivateRoleResponse)(nil),               // 206: base.iam.v1.IamPlatformServiceUpdatePrivateRoleResponse
+	(*IamPlatformServiceGetPrivateRoleResponse)(nil),                  // 207: base.iam.v1.IamPlatformServiceGetPrivateRoleResponse
+	(*IamPlatformServiceBatchGetPrivateRolesResponse)(nil),            // 208: base.iam.v1.IamPlatformServiceBatchGetPrivateRolesResponse
+	(*IamPlatformServiceDeletePrivateRolesResponse)(nil),              // 209: base.iam.v1.IamPlatformServiceDeletePrivateRolesResponse
+	(*IamPlatformServiceFindUniquePrivateRoleResponse)(nil),           // 210: base.iam.v1.IamPlatformServiceFindUniquePrivateRoleResponse
+	(*IamPlatformServiceQueryPrivateRoleRowsResponse)(nil),            // 211: base.iam.v1.IamPlatformServiceQueryPrivateRoleRowsResponse
+	(*IamPlatformServiceCountPrivateRolesResponse)(nil),               // 212: base.iam.v1.IamPlatformServiceCountPrivateRolesResponse
+	(*IamPlatformServiceListPrivateRolesResponse)(nil),                // 213: base.iam.v1.IamPlatformServiceListPrivateRolesResponse
+	(*IamPlatformServiceCreateRoleResponse)(nil),                      // 214: base.iam.v1.IamPlatformServiceCreateRoleResponse
+	(*IamPlatformServiceBatchCreateRolesResponse)(nil),                // 215: base.iam.v1.IamPlatformServiceBatchCreateRolesResponse
+	(*IamPlatformServiceUpdateRoleResponse)(nil),                      // 216: base.iam.v1.IamPlatformServiceUpdateRoleResponse
+	(*IamPlatformServiceBatchUpdateRolesResponse)(nil),                // 217: base.iam.v1.IamPlatformServiceBatchUpdateRolesResponse
+	(*IamPlatformServiceGetRoleResponse)(nil),                         // 218: base.iam.v1.IamPlatformServiceGetRoleResponse
+	(*IamPlatformServiceBatchGetRolesResponse)(nil),                   // 219: base.iam.v1.IamPlatformServiceBatchGetRolesResponse
+	(*IamPlatformServiceDeleteRolesResponse)(nil),                     // 220: base.iam.v1.IamPlatformServiceDeleteRolesResponse
+	(*IamPlatformServiceFindUniqueRoleResponse)(nil),                  // 221: base.iam.v1.IamPlatformServiceFindUniqueRoleResponse
+	(*IamPlatformServiceQueryRoleRowsResponse)(nil),                   // 222: base.iam.v1.IamPlatformServiceQueryRoleRowsResponse
+	(*IamPlatformServiceCountRolesResponse)(nil),                      // 223: base.iam.v1.IamPlatformServiceCountRolesResponse
+	(*IamPlatformServiceListRolesResponse)(nil),                       // 224: base.iam.v1.IamPlatformServiceListRolesResponse
+	(*IamPlatformServiceListAllRolesResponse)(nil),                    // 225: base.iam.v1.IamPlatformServiceListAllRolesResponse
+	(*IamPlatformServiceGetRoleCollectionCacheResponse)(nil),          // 226: base.iam.v1.IamPlatformServiceGetRoleCollectionCacheResponse
+	(*IamPlatformServiceRefreshRoleCollectionCacheResponse)(nil),      // 227: base.iam.v1.IamPlatformServiceRefreshRoleCollectionCacheResponse
+	(*IamPlatformServiceDeleteRoleCollectionCacheResponse)(nil),       // 228: base.iam.v1.IamPlatformServiceDeleteRoleCollectionCacheResponse
+	(*IamPlatformServiceGetRoleTreeResponse)(nil),                     // 229: base.iam.v1.IamPlatformServiceGetRoleTreeResponse
+	(*IamPlatformServiceGetRoleTreeCacheResponse)(nil),                // 230: base.iam.v1.IamPlatformServiceGetRoleTreeCacheResponse
+	(*IamPlatformServiceGetRoleCacheResponse)(nil),                    // 231: base.iam.v1.IamPlatformServiceGetRoleCacheResponse
+	(*IamPlatformServiceRefreshRoleCacheResponse)(nil),                // 232: base.iam.v1.IamPlatformServiceRefreshRoleCacheResponse
+	(*IamPlatformServiceBatchGetRoleCachesResponse)(nil),              // 233: base.iam.v1.IamPlatformServiceBatchGetRoleCachesResponse
+	(*IamPlatformServiceBatchRefreshRoleCachesResponse)(nil),          // 234: base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesResponse
+	(*IamPlatformServiceDeleteRoleCachesResponse)(nil),                // 235: base.iam.v1.IamPlatformServiceDeleteRoleCachesResponse
+	(*IamPlatformServiceCreateStaffResponse)(nil),                     // 236: base.iam.v1.IamPlatformServiceCreateStaffResponse
+	(*IamPlatformServiceBatchCreateStaffMembersResponse)(nil),         // 237: base.iam.v1.IamPlatformServiceBatchCreateStaffMembersResponse
+	(*IamPlatformServiceUpdateStaffResponse)(nil),                     // 238: base.iam.v1.IamPlatformServiceUpdateStaffResponse
+	(*IamPlatformServiceGetStaffResponse)(nil),                        // 239: base.iam.v1.IamPlatformServiceGetStaffResponse
+	(*IamPlatformServiceBatchGetStaffMembersResponse)(nil),            // 240: base.iam.v1.IamPlatformServiceBatchGetStaffMembersResponse
+	(*IamPlatformServiceDeleteStaffMembersResponse)(nil),              // 241: base.iam.v1.IamPlatformServiceDeleteStaffMembersResponse
+	(*IamPlatformServiceFindUniqueStaffResponse)(nil),                 // 242: base.iam.v1.IamPlatformServiceFindUniqueStaffResponse
+	(*IamPlatformServiceQueryStaffRowsResponse)(nil),                  // 243: base.iam.v1.IamPlatformServiceQueryStaffRowsResponse
+	(*IamPlatformServiceCountStaffMembersResponse)(nil),               // 244: base.iam.v1.IamPlatformServiceCountStaffMembersResponse
+	(*IamPlatformServiceListStaffMembersResponse)(nil),                // 245: base.iam.v1.IamPlatformServiceListStaffMembersResponse
+	(*IamPlatformServiceSearchStaffMembersResponse)(nil),              // 246: base.iam.v1.IamPlatformServiceSearchStaffMembersResponse
+	(*IamPlatformServiceGetPublicStaffResponse)(nil),                  // 247: base.iam.v1.IamPlatformServiceGetPublicStaffResponse
+	(*IamPlatformServiceBatchGetPublicStaffMembersResponse)(nil),      // 248: base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersResponse
+	(*IamPlatformServiceGetStaffCacheResponse)(nil),                   // 249: base.iam.v1.IamPlatformServiceGetStaffCacheResponse
+	(*IamPlatformServiceGetThirdAccountResponse)(nil),                 // 250: base.iam.v1.IamPlatformServiceGetThirdAccountResponse
+	(*IamPlatformServiceQueryThirdAccountRowsResponse)(nil),           // 251: base.iam.v1.IamPlatformServiceQueryThirdAccountRowsResponse
+	(*IamPlatformServiceCountThirdAccountsResponse)(nil),              // 252: base.iam.v1.IamPlatformServiceCountThirdAccountsResponse
+	(*IamPlatformServiceListThirdAccountsResponse)(nil),               // 253: base.iam.v1.IamPlatformServiceListThirdAccountsResponse
+	(*IamPlatformServiceQueryRecycledStaffMembersResponse)(nil),       // 254: base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersResponse
+	(*IamPlatformServiceRestoreStaffResponse)(nil),                    // 255: base.iam.v1.IamPlatformServiceRestoreStaffResponse
+	(*IamPlatformServiceCloseStaffResponse)(nil),                      // 256: base.iam.v1.IamPlatformServiceCloseStaffResponse
+	(*IamPlatformServiceCreateUploadCredentialResponse)(nil),          // 257: base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse
+	(*IamPlatformServiceAssignTenantAdminResponse)(nil),               // 258: base.iam.v1.IamPlatformServiceAssignTenantAdminResponse
+	(*IamPlatformServiceGetPolicyOperationsResponse)(nil),             // 259: base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse
+	(*IamPlatformServiceGrantPolicyOperationsResponse)(nil),           // 260: base.iam.v1.IamPlatformServiceGrantPolicyOperationsResponse
+	(*IamPlatformServiceRevokePolicyOperationsResponse)(nil),          // 261: base.iam.v1.IamPlatformServiceRevokePolicyOperationsResponse
+	(*IamPlatformServiceGetRolePoliciesResponse)(nil),                 // 262: base.iam.v1.IamPlatformServiceGetRolePoliciesResponse
+	(*IamPlatformServiceGrantRolePoliciesResponse)(nil),               // 263: base.iam.v1.IamPlatformServiceGrantRolePoliciesResponse
+	(*IamPlatformServiceRevokeRolePoliciesResponse)(nil),              // 264: base.iam.v1.IamPlatformServiceRevokeRolePoliciesResponse
+	(*IamPlatformServiceGetRoleOperationsResponse)(nil),               // 265: base.iam.v1.IamPlatformServiceGetRoleOperationsResponse
+	(*IamPlatformServiceGetTenantRoleTreeResponse)(nil),               // 266: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse
+	(*IamPlatformServiceGetTenantStaffRolesResponse)(nil),             // 267: base.iam.v1.IamPlatformServiceGetTenantStaffRolesResponse
+	(*IamPlatformServiceReplaceTenantStaffRolesResponse)(nil),         // 268: base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesResponse
+	(*IamPlatformServiceGetTenantRoleMembersResponse)(nil),            // 269: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse
+	(*IamPlatformServiceReplaceTenantRoleMembersResponse)(nil),        // 270: base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersResponse
+	(*IamPlatformServiceRemoveTenantRoleMembersResponse)(nil),         // 271: base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersResponse
+	(*IamPlatformServiceAssignTenantRoleMembersResponse)(nil),         // 272: base.iam.v1.IamPlatformServiceAssignTenantRoleMembersResponse
+	(*IamPlatformServiceListModulesResponse)(nil),                     // 273: base.iam.v1.IamPlatformServiceListModulesResponse
+	(*IamPlatformServiceGetTenantModulesResponse)(nil),                // 274: base.iam.v1.IamPlatformServiceGetTenantModulesResponse
+	(*IamPlatformServiceReplaceTenantModulesResponse)(nil),            // 275: base.iam.v1.IamPlatformServiceReplaceTenantModulesResponse
+	(*IamPlatformServiceBatchUpsertOperationsByNameResponse)(nil),     // 276: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse
+	(*IamPlatformServiceSyncRBACFromCloudResponse)(nil),               // 277: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse
+	(*IamPlatformServiceStartStaffProfileBackfillResponse)(nil),       // 278: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse
+	(*IamPlatformServiceGetStaffProfileBackfillResponse)(nil),         // 279: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse
 }
 var file_base_iam_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.iam.v1.IamPlatformService.Health:input_type -> base.iam.v1.IamPlatformServiceHealthRequest
@@ -549,188 +556,192 @@ var file_base_iam_v1_service_platform_proto_depIdxs = []int32{
 	93,  // 93: base.iam.v1.IamPlatformService.BatchGetRoleCaches:input_type -> base.iam.v1.IamPlatformServiceBatchGetRoleCachesRequest
 	94,  // 94: base.iam.v1.IamPlatformService.BatchRefreshRoleCaches:input_type -> base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesRequest
 	95,  // 95: base.iam.v1.IamPlatformService.DeleteRoleCaches:input_type -> base.iam.v1.IamPlatformServiceDeleteRoleCachesRequest
-	96,  // 96: base.iam.v1.IamPlatformService.RestoreStaff:input_type -> base.iam.v1.IamPlatformServiceRestoreStaffRequest
-	97,  // 97: base.iam.v1.IamPlatformService.CreateStaff:input_type -> base.iam.v1.IamPlatformServiceCreateStaffRequest
-	98,  // 98: base.iam.v1.IamPlatformService.BatchCreateStaffMembers:input_type -> base.iam.v1.IamPlatformServiceBatchCreateStaffMembersRequest
-	99,  // 99: base.iam.v1.IamPlatformService.UpdateStaff:input_type -> base.iam.v1.IamPlatformServiceUpdateStaffRequest
-	100, // 100: base.iam.v1.IamPlatformService.GetStaff:input_type -> base.iam.v1.IamPlatformServiceGetStaffRequest
-	101, // 101: base.iam.v1.IamPlatformService.BatchGetStaffMembers:input_type -> base.iam.v1.IamPlatformServiceBatchGetStaffMembersRequest
-	102, // 102: base.iam.v1.IamPlatformService.DeleteStaffMembers:input_type -> base.iam.v1.IamPlatformServiceDeleteStaffMembersRequest
-	103, // 103: base.iam.v1.IamPlatformService.FindUniqueStaff:input_type -> base.iam.v1.IamPlatformServiceFindUniqueStaffRequest
-	104, // 104: base.iam.v1.IamPlatformService.QueryStaffRows:input_type -> base.iam.v1.IamPlatformServiceQueryStaffRowsRequest
-	105, // 105: base.iam.v1.IamPlatformService.CountStaffMembers:input_type -> base.iam.v1.IamPlatformServiceCountStaffMembersRequest
-	106, // 106: base.iam.v1.IamPlatformService.ListStaffMembers:input_type -> base.iam.v1.IamPlatformServiceListStaffMembersRequest
-	107, // 107: base.iam.v1.IamPlatformService.SearchStaffMembers:input_type -> base.iam.v1.IamPlatformServiceSearchStaffMembersRequest
-	108, // 108: base.iam.v1.IamPlatformService.GetPublicStaff:input_type -> base.iam.v1.IamPlatformServiceGetPublicStaffRequest
-	109, // 109: base.iam.v1.IamPlatformService.BatchGetPublicStaffMembers:input_type -> base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersRequest
-	110, // 110: base.iam.v1.IamPlatformService.GetStaffCache:input_type -> base.iam.v1.IamPlatformServiceGetStaffCacheRequest
-	111, // 111: base.iam.v1.IamPlatformService.GetThirdAccount:input_type -> base.iam.v1.IamPlatformServiceGetThirdAccountRequest
-	112, // 112: base.iam.v1.IamPlatformService.QueryThirdAccountRows:input_type -> base.iam.v1.IamPlatformServiceQueryThirdAccountRowsRequest
-	113, // 113: base.iam.v1.IamPlatformService.CountThirdAccounts:input_type -> base.iam.v1.IamPlatformServiceCountThirdAccountsRequest
-	114, // 114: base.iam.v1.IamPlatformService.ListThirdAccounts:input_type -> base.iam.v1.IamPlatformServiceListThirdAccountsRequest
-	115, // 115: base.iam.v1.IamPlatformService.CreateUploadCredential:input_type -> base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest
-	116, // 116: base.iam.v1.IamPlatformService.AssignTenantAdmin:input_type -> base.iam.v1.IamPlatformServiceAssignTenantAdminRequest
-	117, // 117: base.iam.v1.IamPlatformService.GetPolicyOperations:input_type -> base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest
-	118, // 118: base.iam.v1.IamPlatformService.GrantPolicyOperations:input_type -> base.iam.v1.IamPlatformServiceGrantPolicyOperationsRequest
-	119, // 119: base.iam.v1.IamPlatformService.RevokePolicyOperations:input_type -> base.iam.v1.IamPlatformServiceRevokePolicyOperationsRequest
-	120, // 120: base.iam.v1.IamPlatformService.GetRolePolicies:input_type -> base.iam.v1.IamPlatformServiceGetRolePoliciesRequest
-	121, // 121: base.iam.v1.IamPlatformService.GrantRolePolicies:input_type -> base.iam.v1.IamPlatformServiceGrantRolePoliciesRequest
-	122, // 122: base.iam.v1.IamPlatformService.RevokeRolePolicies:input_type -> base.iam.v1.IamPlatformServiceRevokeRolePoliciesRequest
-	123, // 123: base.iam.v1.IamPlatformService.GetRoleOperations:input_type -> base.iam.v1.IamPlatformServiceGetRoleOperationsRequest
-	124, // 124: base.iam.v1.IamPlatformService.GetTenantRoleTree:input_type -> base.iam.v1.IamPlatformServiceGetTenantRoleTreeRequest
-	125, // 125: base.iam.v1.IamPlatformService.GetTenantStaffRoles:input_type -> base.iam.v1.IamPlatformServiceGetTenantStaffRolesRequest
-	126, // 126: base.iam.v1.IamPlatformService.ReplaceTenantStaffRoles:input_type -> base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesRequest
-	127, // 127: base.iam.v1.IamPlatformService.GetTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceGetTenantRoleMembersRequest
-	128, // 128: base.iam.v1.IamPlatformService.ReplaceTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersRequest
-	129, // 129: base.iam.v1.IamPlatformService.RemoveTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersRequest
-	130, // 130: base.iam.v1.IamPlatformService.AssignTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceAssignTenantRoleMembersRequest
-	131, // 131: base.iam.v1.IamPlatformService.ListModules:input_type -> base.iam.v1.IamPlatformServiceListModulesRequest
-	132, // 132: base.iam.v1.IamPlatformService.GetTenantModules:input_type -> base.iam.v1.IamPlatformServiceGetTenantModulesRequest
-	133, // 133: base.iam.v1.IamPlatformService.ReplaceTenantModules:input_type -> base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest
-	134, // 134: base.iam.v1.IamPlatformService.BatchUpsertOperationsByName:input_type -> base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest
-	135, // 135: base.iam.v1.IamPlatformService.SyncRBACFromCloud:input_type -> base.iam.v1.IamPlatformServiceSyncRBACFromCloudRequest
-	136, // 136: base.iam.v1.IamPlatformService.StartStaffProfileBackfill:input_type -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillRequest
-	137, // 137: base.iam.v1.IamPlatformService.GetStaffProfileBackfill:input_type -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillRequest
-	138, // 138: base.iam.v1.IamPlatformService.Health:output_type -> base.iam.v1.IamPlatformServiceHealthResponse
-	139, // 139: base.iam.v1.IamPlatformService.RestoreDepartment:output_type -> base.iam.v1.IamPlatformServiceRestoreDepartmentResponse
-	140, // 140: base.iam.v1.IamPlatformService.CreateDepartment:output_type -> base.iam.v1.IamPlatformServiceCreateDepartmentResponse
-	141, // 141: base.iam.v1.IamPlatformService.UpdateDepartment:output_type -> base.iam.v1.IamPlatformServiceUpdateDepartmentResponse
-	142, // 142: base.iam.v1.IamPlatformService.GetDepartment:output_type -> base.iam.v1.IamPlatformServiceGetDepartmentResponse
-	143, // 143: base.iam.v1.IamPlatformService.BatchGetDepartments:output_type -> base.iam.v1.IamPlatformServiceBatchGetDepartmentsResponse
-	144, // 144: base.iam.v1.IamPlatformService.DeleteDepartments:output_type -> base.iam.v1.IamPlatformServiceDeleteDepartmentsResponse
-	145, // 145: base.iam.v1.IamPlatformService.FindUniqueDepartment:output_type -> base.iam.v1.IamPlatformServiceFindUniqueDepartmentResponse
-	146, // 146: base.iam.v1.IamPlatformService.QueryDepartmentRows:output_type -> base.iam.v1.IamPlatformServiceQueryDepartmentRowsResponse
-	147, // 147: base.iam.v1.IamPlatformService.CountDepartments:output_type -> base.iam.v1.IamPlatformServiceCountDepartmentsResponse
-	148, // 148: base.iam.v1.IamPlatformService.ListDepartments:output_type -> base.iam.v1.IamPlatformServiceListDepartmentsResponse
-	149, // 149: base.iam.v1.IamPlatformService.QueryPublicDepartmentRows:output_type -> base.iam.v1.IamPlatformServiceQueryPublicDepartmentRowsResponse
-	150, // 150: base.iam.v1.IamPlatformService.ListPublicDepartments:output_type -> base.iam.v1.IamPlatformServiceListPublicDepartmentsResponse
-	151, // 151: base.iam.v1.IamPlatformService.RestoreGroup:output_type -> base.iam.v1.IamPlatformServiceRestoreGroupResponse
-	152, // 152: base.iam.v1.IamPlatformService.CreateGroup:output_type -> base.iam.v1.IamPlatformServiceCreateGroupResponse
-	153, // 153: base.iam.v1.IamPlatformService.UpdateGroup:output_type -> base.iam.v1.IamPlatformServiceUpdateGroupResponse
-	154, // 154: base.iam.v1.IamPlatformService.GetGroup:output_type -> base.iam.v1.IamPlatformServiceGetGroupResponse
-	155, // 155: base.iam.v1.IamPlatformService.BatchGetGroups:output_type -> base.iam.v1.IamPlatformServiceBatchGetGroupsResponse
-	156, // 156: base.iam.v1.IamPlatformService.DeleteGroups:output_type -> base.iam.v1.IamPlatformServiceDeleteGroupsResponse
-	157, // 157: base.iam.v1.IamPlatformService.FindUniqueGroup:output_type -> base.iam.v1.IamPlatformServiceFindUniqueGroupResponse
-	158, // 158: base.iam.v1.IamPlatformService.QueryGroupRows:output_type -> base.iam.v1.IamPlatformServiceQueryGroupRowsResponse
-	159, // 159: base.iam.v1.IamPlatformService.CountGroups:output_type -> base.iam.v1.IamPlatformServiceCountGroupsResponse
-	160, // 160: base.iam.v1.IamPlatformService.ListGroups:output_type -> base.iam.v1.IamPlatformServiceListGroupsResponse
-	161, // 161: base.iam.v1.IamPlatformService.CreateGroupMember:output_type -> base.iam.v1.IamPlatformServiceCreateGroupMemberResponse
-	162, // 162: base.iam.v1.IamPlatformService.UpdateGroupMember:output_type -> base.iam.v1.IamPlatformServiceUpdateGroupMemberResponse
-	163, // 163: base.iam.v1.IamPlatformService.GetGroupMember:output_type -> base.iam.v1.IamPlatformServiceGetGroupMemberResponse
-	164, // 164: base.iam.v1.IamPlatformService.BatchGetGroupMembers:output_type -> base.iam.v1.IamPlatformServiceBatchGetGroupMembersResponse
-	165, // 165: base.iam.v1.IamPlatformService.DeleteGroupMembers:output_type -> base.iam.v1.IamPlatformServiceDeleteGroupMembersResponse
-	166, // 166: base.iam.v1.IamPlatformService.FindUniqueGroupMember:output_type -> base.iam.v1.IamPlatformServiceFindUniqueGroupMemberResponse
-	167, // 167: base.iam.v1.IamPlatformService.QueryGroupMemberRows:output_type -> base.iam.v1.IamPlatformServiceQueryGroupMemberRowsResponse
-	168, // 168: base.iam.v1.IamPlatformService.CountGroupMembers:output_type -> base.iam.v1.IamPlatformServiceCountGroupMembersResponse
-	169, // 169: base.iam.v1.IamPlatformService.ListGroupMembers:output_type -> base.iam.v1.IamPlatformServiceListGroupMembersResponse
-	170, // 170: base.iam.v1.IamPlatformService.CreateOperation:output_type -> base.iam.v1.IamPlatformServiceCreateOperationResponse
-	171, // 171: base.iam.v1.IamPlatformService.UpdateOperation:output_type -> base.iam.v1.IamPlatformServiceUpdateOperationResponse
-	172, // 172: base.iam.v1.IamPlatformService.BatchUpdateOperations:output_type -> base.iam.v1.IamPlatformServiceBatchUpdateOperationsResponse
-	173, // 173: base.iam.v1.IamPlatformService.GetOperation:output_type -> base.iam.v1.IamPlatformServiceGetOperationResponse
-	174, // 174: base.iam.v1.IamPlatformService.BatchGetOperations:output_type -> base.iam.v1.IamPlatformServiceBatchGetOperationsResponse
-	175, // 175: base.iam.v1.IamPlatformService.DeleteOperations:output_type -> base.iam.v1.IamPlatformServiceDeleteOperationsResponse
-	176, // 176: base.iam.v1.IamPlatformService.FindUniqueOperation:output_type -> base.iam.v1.IamPlatformServiceFindUniqueOperationResponse
-	177, // 177: base.iam.v1.IamPlatformService.QueryOperationRows:output_type -> base.iam.v1.IamPlatformServiceQueryOperationRowsResponse
-	178, // 178: base.iam.v1.IamPlatformService.CountOperations:output_type -> base.iam.v1.IamPlatformServiceCountOperationsResponse
-	179, // 179: base.iam.v1.IamPlatformService.ListOperations:output_type -> base.iam.v1.IamPlatformServiceListOperationsResponse
-	180, // 180: base.iam.v1.IamPlatformService.ListAllOperations:output_type -> base.iam.v1.IamPlatformServiceListAllOperationsResponse
-	181, // 181: base.iam.v1.IamPlatformService.GetOperationCollectionCache:output_type -> base.iam.v1.IamPlatformServiceGetOperationCollectionCacheResponse
-	182, // 182: base.iam.v1.IamPlatformService.RefreshOperationCollectionCache:output_type -> base.iam.v1.IamPlatformServiceRefreshOperationCollectionCacheResponse
-	183, // 183: base.iam.v1.IamPlatformService.DeleteOperationCollectionCache:output_type -> base.iam.v1.IamPlatformServiceDeleteOperationCollectionCacheResponse
-	184, // 184: base.iam.v1.IamPlatformService.CreatePolicy:output_type -> base.iam.v1.IamPlatformServiceCreatePolicyResponse
-	185, // 185: base.iam.v1.IamPlatformService.UpdatePolicy:output_type -> base.iam.v1.IamPlatformServiceUpdatePolicyResponse
-	186, // 186: base.iam.v1.IamPlatformService.GetPolicy:output_type -> base.iam.v1.IamPlatformServiceGetPolicyResponse
-	187, // 187: base.iam.v1.IamPlatformService.BatchGetPolicies:output_type -> base.iam.v1.IamPlatformServiceBatchGetPoliciesResponse
-	188, // 188: base.iam.v1.IamPlatformService.DeletePolicies:output_type -> base.iam.v1.IamPlatformServiceDeletePoliciesResponse
-	189, // 189: base.iam.v1.IamPlatformService.FindUniquePolicy:output_type -> base.iam.v1.IamPlatformServiceFindUniquePolicyResponse
-	190, // 190: base.iam.v1.IamPlatformService.QueryPolicyRows:output_type -> base.iam.v1.IamPlatformServiceQueryPolicyRowsResponse
-	191, // 191: base.iam.v1.IamPlatformService.CountPolicies:output_type -> base.iam.v1.IamPlatformServiceCountPoliciesResponse
-	192, // 192: base.iam.v1.IamPlatformService.ListPolicies:output_type -> base.iam.v1.IamPlatformServiceListPoliciesResponse
-	193, // 193: base.iam.v1.IamPlatformService.ListAllPolicies:output_type -> base.iam.v1.IamPlatformServiceListAllPoliciesResponse
-	194, // 194: base.iam.v1.IamPlatformService.EnablePolicies:output_type -> base.iam.v1.IamPlatformServiceEnablePoliciesResponse
-	195, // 195: base.iam.v1.IamPlatformService.DisablePolicies:output_type -> base.iam.v1.IamPlatformServiceDisablePoliciesResponse
-	196, // 196: base.iam.v1.IamPlatformService.GetPolicyCollectionCache:output_type -> base.iam.v1.IamPlatformServiceGetPolicyCollectionCacheResponse
-	197, // 197: base.iam.v1.IamPlatformService.RefreshPolicyCollectionCache:output_type -> base.iam.v1.IamPlatformServiceRefreshPolicyCollectionCacheResponse
-	198, // 198: base.iam.v1.IamPlatformService.DeletePolicyCollectionCache:output_type -> base.iam.v1.IamPlatformServiceDeletePolicyCollectionCacheResponse
-	199, // 199: base.iam.v1.IamPlatformService.GetPolicyTree:output_type -> base.iam.v1.IamPlatformServiceGetPolicyTreeResponse
-	200, // 200: base.iam.v1.IamPlatformService.GetPolicyTreeCache:output_type -> base.iam.v1.IamPlatformServiceGetPolicyTreeCacheResponse
-	201, // 201: base.iam.v1.IamPlatformService.MovePolicyTreeNode:output_type -> base.iam.v1.IamPlatformServiceMovePolicyTreeNodeResponse
-	202, // 202: base.iam.v1.IamPlatformService.RepairPolicyTreeRoots:output_type -> base.iam.v1.IamPlatformServiceRepairPolicyTreeRootsResponse
-	203, // 203: base.iam.v1.IamPlatformService.CreatePrivateRole:output_type -> base.iam.v1.IamPlatformServiceCreatePrivateRoleResponse
-	204, // 204: base.iam.v1.IamPlatformService.UpdatePrivateRole:output_type -> base.iam.v1.IamPlatformServiceUpdatePrivateRoleResponse
-	205, // 205: base.iam.v1.IamPlatformService.GetPrivateRole:output_type -> base.iam.v1.IamPlatformServiceGetPrivateRoleResponse
-	206, // 206: base.iam.v1.IamPlatformService.BatchGetPrivateRoles:output_type -> base.iam.v1.IamPlatformServiceBatchGetPrivateRolesResponse
-	207, // 207: base.iam.v1.IamPlatformService.DeletePrivateRoles:output_type -> base.iam.v1.IamPlatformServiceDeletePrivateRolesResponse
-	208, // 208: base.iam.v1.IamPlatformService.FindUniquePrivateRole:output_type -> base.iam.v1.IamPlatformServiceFindUniquePrivateRoleResponse
-	209, // 209: base.iam.v1.IamPlatformService.QueryPrivateRoleRows:output_type -> base.iam.v1.IamPlatformServiceQueryPrivateRoleRowsResponse
-	210, // 210: base.iam.v1.IamPlatformService.CountPrivateRoles:output_type -> base.iam.v1.IamPlatformServiceCountPrivateRolesResponse
-	211, // 211: base.iam.v1.IamPlatformService.ListPrivateRoles:output_type -> base.iam.v1.IamPlatformServiceListPrivateRolesResponse
-	212, // 212: base.iam.v1.IamPlatformService.CreateRole:output_type -> base.iam.v1.IamPlatformServiceCreateRoleResponse
-	213, // 213: base.iam.v1.IamPlatformService.BatchCreateRoles:output_type -> base.iam.v1.IamPlatformServiceBatchCreateRolesResponse
-	214, // 214: base.iam.v1.IamPlatformService.UpdateRole:output_type -> base.iam.v1.IamPlatformServiceUpdateRoleResponse
-	215, // 215: base.iam.v1.IamPlatformService.BatchUpdateRoles:output_type -> base.iam.v1.IamPlatformServiceBatchUpdateRolesResponse
-	216, // 216: base.iam.v1.IamPlatformService.GetRole:output_type -> base.iam.v1.IamPlatformServiceGetRoleResponse
-	217, // 217: base.iam.v1.IamPlatformService.BatchGetRoles:output_type -> base.iam.v1.IamPlatformServiceBatchGetRolesResponse
-	218, // 218: base.iam.v1.IamPlatformService.DeleteRoles:output_type -> base.iam.v1.IamPlatformServiceDeleteRolesResponse
-	219, // 219: base.iam.v1.IamPlatformService.FindUniqueRole:output_type -> base.iam.v1.IamPlatformServiceFindUniqueRoleResponse
-	220, // 220: base.iam.v1.IamPlatformService.QueryRoleRows:output_type -> base.iam.v1.IamPlatformServiceQueryRoleRowsResponse
-	221, // 221: base.iam.v1.IamPlatformService.CountRoles:output_type -> base.iam.v1.IamPlatformServiceCountRolesResponse
-	222, // 222: base.iam.v1.IamPlatformService.ListRoles:output_type -> base.iam.v1.IamPlatformServiceListRolesResponse
-	223, // 223: base.iam.v1.IamPlatformService.ListAllRoles:output_type -> base.iam.v1.IamPlatformServiceListAllRolesResponse
-	224, // 224: base.iam.v1.IamPlatformService.GetRoleCollectionCache:output_type -> base.iam.v1.IamPlatformServiceGetRoleCollectionCacheResponse
-	225, // 225: base.iam.v1.IamPlatformService.RefreshRoleCollectionCache:output_type -> base.iam.v1.IamPlatformServiceRefreshRoleCollectionCacheResponse
-	226, // 226: base.iam.v1.IamPlatformService.DeleteRoleCollectionCache:output_type -> base.iam.v1.IamPlatformServiceDeleteRoleCollectionCacheResponse
-	227, // 227: base.iam.v1.IamPlatformService.GetRoleTree:output_type -> base.iam.v1.IamPlatformServiceGetRoleTreeResponse
-	228, // 228: base.iam.v1.IamPlatformService.GetRoleTreeCache:output_type -> base.iam.v1.IamPlatformServiceGetRoleTreeCacheResponse
-	229, // 229: base.iam.v1.IamPlatformService.GetRoleCache:output_type -> base.iam.v1.IamPlatformServiceGetRoleCacheResponse
-	230, // 230: base.iam.v1.IamPlatformService.RefreshRoleCache:output_type -> base.iam.v1.IamPlatformServiceRefreshRoleCacheResponse
-	231, // 231: base.iam.v1.IamPlatformService.BatchGetRoleCaches:output_type -> base.iam.v1.IamPlatformServiceBatchGetRoleCachesResponse
-	232, // 232: base.iam.v1.IamPlatformService.BatchRefreshRoleCaches:output_type -> base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesResponse
-	233, // 233: base.iam.v1.IamPlatformService.DeleteRoleCaches:output_type -> base.iam.v1.IamPlatformServiceDeleteRoleCachesResponse
-	234, // 234: base.iam.v1.IamPlatformService.RestoreStaff:output_type -> base.iam.v1.IamPlatformServiceRestoreStaffResponse
-	235, // 235: base.iam.v1.IamPlatformService.CreateStaff:output_type -> base.iam.v1.IamPlatformServiceCreateStaffResponse
-	236, // 236: base.iam.v1.IamPlatformService.BatchCreateStaffMembers:output_type -> base.iam.v1.IamPlatformServiceBatchCreateStaffMembersResponse
-	237, // 237: base.iam.v1.IamPlatformService.UpdateStaff:output_type -> base.iam.v1.IamPlatformServiceUpdateStaffResponse
-	238, // 238: base.iam.v1.IamPlatformService.GetStaff:output_type -> base.iam.v1.IamPlatformServiceGetStaffResponse
-	239, // 239: base.iam.v1.IamPlatformService.BatchGetStaffMembers:output_type -> base.iam.v1.IamPlatformServiceBatchGetStaffMembersResponse
-	240, // 240: base.iam.v1.IamPlatformService.DeleteStaffMembers:output_type -> base.iam.v1.IamPlatformServiceDeleteStaffMembersResponse
-	241, // 241: base.iam.v1.IamPlatformService.FindUniqueStaff:output_type -> base.iam.v1.IamPlatformServiceFindUniqueStaffResponse
-	242, // 242: base.iam.v1.IamPlatformService.QueryStaffRows:output_type -> base.iam.v1.IamPlatformServiceQueryStaffRowsResponse
-	243, // 243: base.iam.v1.IamPlatformService.CountStaffMembers:output_type -> base.iam.v1.IamPlatformServiceCountStaffMembersResponse
-	244, // 244: base.iam.v1.IamPlatformService.ListStaffMembers:output_type -> base.iam.v1.IamPlatformServiceListStaffMembersResponse
-	245, // 245: base.iam.v1.IamPlatformService.SearchStaffMembers:output_type -> base.iam.v1.IamPlatformServiceSearchStaffMembersResponse
-	246, // 246: base.iam.v1.IamPlatformService.GetPublicStaff:output_type -> base.iam.v1.IamPlatformServiceGetPublicStaffResponse
-	247, // 247: base.iam.v1.IamPlatformService.BatchGetPublicStaffMembers:output_type -> base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersResponse
-	248, // 248: base.iam.v1.IamPlatformService.GetStaffCache:output_type -> base.iam.v1.IamPlatformServiceGetStaffCacheResponse
-	249, // 249: base.iam.v1.IamPlatformService.GetThirdAccount:output_type -> base.iam.v1.IamPlatformServiceGetThirdAccountResponse
-	250, // 250: base.iam.v1.IamPlatformService.QueryThirdAccountRows:output_type -> base.iam.v1.IamPlatformServiceQueryThirdAccountRowsResponse
-	251, // 251: base.iam.v1.IamPlatformService.CountThirdAccounts:output_type -> base.iam.v1.IamPlatformServiceCountThirdAccountsResponse
-	252, // 252: base.iam.v1.IamPlatformService.ListThirdAccounts:output_type -> base.iam.v1.IamPlatformServiceListThirdAccountsResponse
-	253, // 253: base.iam.v1.IamPlatformService.CreateUploadCredential:output_type -> base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse
-	254, // 254: base.iam.v1.IamPlatformService.AssignTenantAdmin:output_type -> base.iam.v1.IamPlatformServiceAssignTenantAdminResponse
-	255, // 255: base.iam.v1.IamPlatformService.GetPolicyOperations:output_type -> base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse
-	256, // 256: base.iam.v1.IamPlatformService.GrantPolicyOperations:output_type -> base.iam.v1.IamPlatformServiceGrantPolicyOperationsResponse
-	257, // 257: base.iam.v1.IamPlatformService.RevokePolicyOperations:output_type -> base.iam.v1.IamPlatformServiceRevokePolicyOperationsResponse
-	258, // 258: base.iam.v1.IamPlatformService.GetRolePolicies:output_type -> base.iam.v1.IamPlatformServiceGetRolePoliciesResponse
-	259, // 259: base.iam.v1.IamPlatformService.GrantRolePolicies:output_type -> base.iam.v1.IamPlatformServiceGrantRolePoliciesResponse
-	260, // 260: base.iam.v1.IamPlatformService.RevokeRolePolicies:output_type -> base.iam.v1.IamPlatformServiceRevokeRolePoliciesResponse
-	261, // 261: base.iam.v1.IamPlatformService.GetRoleOperations:output_type -> base.iam.v1.IamPlatformServiceGetRoleOperationsResponse
-	262, // 262: base.iam.v1.IamPlatformService.GetTenantRoleTree:output_type -> base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse
-	263, // 263: base.iam.v1.IamPlatformService.GetTenantStaffRoles:output_type -> base.iam.v1.IamPlatformServiceGetTenantStaffRolesResponse
-	264, // 264: base.iam.v1.IamPlatformService.ReplaceTenantStaffRoles:output_type -> base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesResponse
-	265, // 265: base.iam.v1.IamPlatformService.GetTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse
-	266, // 266: base.iam.v1.IamPlatformService.ReplaceTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersResponse
-	267, // 267: base.iam.v1.IamPlatformService.RemoveTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersResponse
-	268, // 268: base.iam.v1.IamPlatformService.AssignTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceAssignTenantRoleMembersResponse
-	269, // 269: base.iam.v1.IamPlatformService.ListModules:output_type -> base.iam.v1.IamPlatformServiceListModulesResponse
-	270, // 270: base.iam.v1.IamPlatformService.GetTenantModules:output_type -> base.iam.v1.IamPlatformServiceGetTenantModulesResponse
-	271, // 271: base.iam.v1.IamPlatformService.ReplaceTenantModules:output_type -> base.iam.v1.IamPlatformServiceReplaceTenantModulesResponse
-	272, // 272: base.iam.v1.IamPlatformService.BatchUpsertOperationsByName:output_type -> base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse
-	273, // 273: base.iam.v1.IamPlatformService.SyncRBACFromCloud:output_type -> base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse
-	274, // 274: base.iam.v1.IamPlatformService.StartStaffProfileBackfill:output_type -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse
-	275, // 275: base.iam.v1.IamPlatformService.GetStaffProfileBackfill:output_type -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse
-	138, // [138:276] is the sub-list for method output_type
-	0,   // [0:138] is the sub-list for method input_type
+	96,  // 96: base.iam.v1.IamPlatformService.CreateStaff:input_type -> base.iam.v1.IamPlatformServiceCreateStaffRequest
+	97,  // 97: base.iam.v1.IamPlatformService.BatchCreateStaffMembers:input_type -> base.iam.v1.IamPlatformServiceBatchCreateStaffMembersRequest
+	98,  // 98: base.iam.v1.IamPlatformService.UpdateStaff:input_type -> base.iam.v1.IamPlatformServiceUpdateStaffRequest
+	99,  // 99: base.iam.v1.IamPlatformService.GetStaff:input_type -> base.iam.v1.IamPlatformServiceGetStaffRequest
+	100, // 100: base.iam.v1.IamPlatformService.BatchGetStaffMembers:input_type -> base.iam.v1.IamPlatformServiceBatchGetStaffMembersRequest
+	101, // 101: base.iam.v1.IamPlatformService.DeleteStaffMembers:input_type -> base.iam.v1.IamPlatformServiceDeleteStaffMembersRequest
+	102, // 102: base.iam.v1.IamPlatformService.FindUniqueStaff:input_type -> base.iam.v1.IamPlatformServiceFindUniqueStaffRequest
+	103, // 103: base.iam.v1.IamPlatformService.QueryStaffRows:input_type -> base.iam.v1.IamPlatformServiceQueryStaffRowsRequest
+	104, // 104: base.iam.v1.IamPlatformService.CountStaffMembers:input_type -> base.iam.v1.IamPlatformServiceCountStaffMembersRequest
+	105, // 105: base.iam.v1.IamPlatformService.ListStaffMembers:input_type -> base.iam.v1.IamPlatformServiceListStaffMembersRequest
+	106, // 106: base.iam.v1.IamPlatformService.SearchStaffMembers:input_type -> base.iam.v1.IamPlatformServiceSearchStaffMembersRequest
+	107, // 107: base.iam.v1.IamPlatformService.GetPublicStaff:input_type -> base.iam.v1.IamPlatformServiceGetPublicStaffRequest
+	108, // 108: base.iam.v1.IamPlatformService.BatchGetPublicStaffMembers:input_type -> base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersRequest
+	109, // 109: base.iam.v1.IamPlatformService.GetStaffCache:input_type -> base.iam.v1.IamPlatformServiceGetStaffCacheRequest
+	110, // 110: base.iam.v1.IamPlatformService.GetThirdAccount:input_type -> base.iam.v1.IamPlatformServiceGetThirdAccountRequest
+	111, // 111: base.iam.v1.IamPlatformService.QueryThirdAccountRows:input_type -> base.iam.v1.IamPlatformServiceQueryThirdAccountRowsRequest
+	112, // 112: base.iam.v1.IamPlatformService.CountThirdAccounts:input_type -> base.iam.v1.IamPlatformServiceCountThirdAccountsRequest
+	113, // 113: base.iam.v1.IamPlatformService.ListThirdAccounts:input_type -> base.iam.v1.IamPlatformServiceListThirdAccountsRequest
+	114, // 114: base.iam.v1.IamPlatformService.QueryRecycledStaffMembers:input_type -> base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersRequest
+	115, // 115: base.iam.v1.IamPlatformService.RestoreStaff:input_type -> base.iam.v1.IamPlatformServiceRestoreStaffRequest
+	116, // 116: base.iam.v1.IamPlatformService.CloseStaff:input_type -> base.iam.v1.IamPlatformServiceCloseStaffRequest
+	117, // 117: base.iam.v1.IamPlatformService.CreateUploadCredential:input_type -> base.iam.v1.IamPlatformServiceCreateUploadCredentialRequest
+	118, // 118: base.iam.v1.IamPlatformService.AssignTenantAdmin:input_type -> base.iam.v1.IamPlatformServiceAssignTenantAdminRequest
+	119, // 119: base.iam.v1.IamPlatformService.GetPolicyOperations:input_type -> base.iam.v1.IamPlatformServiceGetPolicyOperationsRequest
+	120, // 120: base.iam.v1.IamPlatformService.GrantPolicyOperations:input_type -> base.iam.v1.IamPlatformServiceGrantPolicyOperationsRequest
+	121, // 121: base.iam.v1.IamPlatformService.RevokePolicyOperations:input_type -> base.iam.v1.IamPlatformServiceRevokePolicyOperationsRequest
+	122, // 122: base.iam.v1.IamPlatformService.GetRolePolicies:input_type -> base.iam.v1.IamPlatformServiceGetRolePoliciesRequest
+	123, // 123: base.iam.v1.IamPlatformService.GrantRolePolicies:input_type -> base.iam.v1.IamPlatformServiceGrantRolePoliciesRequest
+	124, // 124: base.iam.v1.IamPlatformService.RevokeRolePolicies:input_type -> base.iam.v1.IamPlatformServiceRevokeRolePoliciesRequest
+	125, // 125: base.iam.v1.IamPlatformService.GetRoleOperations:input_type -> base.iam.v1.IamPlatformServiceGetRoleOperationsRequest
+	126, // 126: base.iam.v1.IamPlatformService.GetTenantRoleTree:input_type -> base.iam.v1.IamPlatformServiceGetTenantRoleTreeRequest
+	127, // 127: base.iam.v1.IamPlatformService.GetTenantStaffRoles:input_type -> base.iam.v1.IamPlatformServiceGetTenantStaffRolesRequest
+	128, // 128: base.iam.v1.IamPlatformService.ReplaceTenantStaffRoles:input_type -> base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesRequest
+	129, // 129: base.iam.v1.IamPlatformService.GetTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceGetTenantRoleMembersRequest
+	130, // 130: base.iam.v1.IamPlatformService.ReplaceTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersRequest
+	131, // 131: base.iam.v1.IamPlatformService.RemoveTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersRequest
+	132, // 132: base.iam.v1.IamPlatformService.AssignTenantRoleMembers:input_type -> base.iam.v1.IamPlatformServiceAssignTenantRoleMembersRequest
+	133, // 133: base.iam.v1.IamPlatformService.ListModules:input_type -> base.iam.v1.IamPlatformServiceListModulesRequest
+	134, // 134: base.iam.v1.IamPlatformService.GetTenantModules:input_type -> base.iam.v1.IamPlatformServiceGetTenantModulesRequest
+	135, // 135: base.iam.v1.IamPlatformService.ReplaceTenantModules:input_type -> base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest
+	136, // 136: base.iam.v1.IamPlatformService.BatchUpsertOperationsByName:input_type -> base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest
+	137, // 137: base.iam.v1.IamPlatformService.SyncRBACFromCloud:input_type -> base.iam.v1.IamPlatformServiceSyncRBACFromCloudRequest
+	138, // 138: base.iam.v1.IamPlatformService.StartStaffProfileBackfill:input_type -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillRequest
+	139, // 139: base.iam.v1.IamPlatformService.GetStaffProfileBackfill:input_type -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillRequest
+	140, // 140: base.iam.v1.IamPlatformService.Health:output_type -> base.iam.v1.IamPlatformServiceHealthResponse
+	141, // 141: base.iam.v1.IamPlatformService.RestoreDepartment:output_type -> base.iam.v1.IamPlatformServiceRestoreDepartmentResponse
+	142, // 142: base.iam.v1.IamPlatformService.CreateDepartment:output_type -> base.iam.v1.IamPlatformServiceCreateDepartmentResponse
+	143, // 143: base.iam.v1.IamPlatformService.UpdateDepartment:output_type -> base.iam.v1.IamPlatformServiceUpdateDepartmentResponse
+	144, // 144: base.iam.v1.IamPlatformService.GetDepartment:output_type -> base.iam.v1.IamPlatformServiceGetDepartmentResponse
+	145, // 145: base.iam.v1.IamPlatformService.BatchGetDepartments:output_type -> base.iam.v1.IamPlatformServiceBatchGetDepartmentsResponse
+	146, // 146: base.iam.v1.IamPlatformService.DeleteDepartments:output_type -> base.iam.v1.IamPlatformServiceDeleteDepartmentsResponse
+	147, // 147: base.iam.v1.IamPlatformService.FindUniqueDepartment:output_type -> base.iam.v1.IamPlatformServiceFindUniqueDepartmentResponse
+	148, // 148: base.iam.v1.IamPlatformService.QueryDepartmentRows:output_type -> base.iam.v1.IamPlatformServiceQueryDepartmentRowsResponse
+	149, // 149: base.iam.v1.IamPlatformService.CountDepartments:output_type -> base.iam.v1.IamPlatformServiceCountDepartmentsResponse
+	150, // 150: base.iam.v1.IamPlatformService.ListDepartments:output_type -> base.iam.v1.IamPlatformServiceListDepartmentsResponse
+	151, // 151: base.iam.v1.IamPlatformService.QueryPublicDepartmentRows:output_type -> base.iam.v1.IamPlatformServiceQueryPublicDepartmentRowsResponse
+	152, // 152: base.iam.v1.IamPlatformService.ListPublicDepartments:output_type -> base.iam.v1.IamPlatformServiceListPublicDepartmentsResponse
+	153, // 153: base.iam.v1.IamPlatformService.RestoreGroup:output_type -> base.iam.v1.IamPlatformServiceRestoreGroupResponse
+	154, // 154: base.iam.v1.IamPlatformService.CreateGroup:output_type -> base.iam.v1.IamPlatformServiceCreateGroupResponse
+	155, // 155: base.iam.v1.IamPlatformService.UpdateGroup:output_type -> base.iam.v1.IamPlatformServiceUpdateGroupResponse
+	156, // 156: base.iam.v1.IamPlatformService.GetGroup:output_type -> base.iam.v1.IamPlatformServiceGetGroupResponse
+	157, // 157: base.iam.v1.IamPlatformService.BatchGetGroups:output_type -> base.iam.v1.IamPlatformServiceBatchGetGroupsResponse
+	158, // 158: base.iam.v1.IamPlatformService.DeleteGroups:output_type -> base.iam.v1.IamPlatformServiceDeleteGroupsResponse
+	159, // 159: base.iam.v1.IamPlatformService.FindUniqueGroup:output_type -> base.iam.v1.IamPlatformServiceFindUniqueGroupResponse
+	160, // 160: base.iam.v1.IamPlatformService.QueryGroupRows:output_type -> base.iam.v1.IamPlatformServiceQueryGroupRowsResponse
+	161, // 161: base.iam.v1.IamPlatformService.CountGroups:output_type -> base.iam.v1.IamPlatformServiceCountGroupsResponse
+	162, // 162: base.iam.v1.IamPlatformService.ListGroups:output_type -> base.iam.v1.IamPlatformServiceListGroupsResponse
+	163, // 163: base.iam.v1.IamPlatformService.CreateGroupMember:output_type -> base.iam.v1.IamPlatformServiceCreateGroupMemberResponse
+	164, // 164: base.iam.v1.IamPlatformService.UpdateGroupMember:output_type -> base.iam.v1.IamPlatformServiceUpdateGroupMemberResponse
+	165, // 165: base.iam.v1.IamPlatformService.GetGroupMember:output_type -> base.iam.v1.IamPlatformServiceGetGroupMemberResponse
+	166, // 166: base.iam.v1.IamPlatformService.BatchGetGroupMembers:output_type -> base.iam.v1.IamPlatformServiceBatchGetGroupMembersResponse
+	167, // 167: base.iam.v1.IamPlatformService.DeleteGroupMembers:output_type -> base.iam.v1.IamPlatformServiceDeleteGroupMembersResponse
+	168, // 168: base.iam.v1.IamPlatformService.FindUniqueGroupMember:output_type -> base.iam.v1.IamPlatformServiceFindUniqueGroupMemberResponse
+	169, // 169: base.iam.v1.IamPlatformService.QueryGroupMemberRows:output_type -> base.iam.v1.IamPlatformServiceQueryGroupMemberRowsResponse
+	170, // 170: base.iam.v1.IamPlatformService.CountGroupMembers:output_type -> base.iam.v1.IamPlatformServiceCountGroupMembersResponse
+	171, // 171: base.iam.v1.IamPlatformService.ListGroupMembers:output_type -> base.iam.v1.IamPlatformServiceListGroupMembersResponse
+	172, // 172: base.iam.v1.IamPlatformService.CreateOperation:output_type -> base.iam.v1.IamPlatformServiceCreateOperationResponse
+	173, // 173: base.iam.v1.IamPlatformService.UpdateOperation:output_type -> base.iam.v1.IamPlatformServiceUpdateOperationResponse
+	174, // 174: base.iam.v1.IamPlatformService.BatchUpdateOperations:output_type -> base.iam.v1.IamPlatformServiceBatchUpdateOperationsResponse
+	175, // 175: base.iam.v1.IamPlatformService.GetOperation:output_type -> base.iam.v1.IamPlatformServiceGetOperationResponse
+	176, // 176: base.iam.v1.IamPlatformService.BatchGetOperations:output_type -> base.iam.v1.IamPlatformServiceBatchGetOperationsResponse
+	177, // 177: base.iam.v1.IamPlatformService.DeleteOperations:output_type -> base.iam.v1.IamPlatformServiceDeleteOperationsResponse
+	178, // 178: base.iam.v1.IamPlatformService.FindUniqueOperation:output_type -> base.iam.v1.IamPlatformServiceFindUniqueOperationResponse
+	179, // 179: base.iam.v1.IamPlatformService.QueryOperationRows:output_type -> base.iam.v1.IamPlatformServiceQueryOperationRowsResponse
+	180, // 180: base.iam.v1.IamPlatformService.CountOperations:output_type -> base.iam.v1.IamPlatformServiceCountOperationsResponse
+	181, // 181: base.iam.v1.IamPlatformService.ListOperations:output_type -> base.iam.v1.IamPlatformServiceListOperationsResponse
+	182, // 182: base.iam.v1.IamPlatformService.ListAllOperations:output_type -> base.iam.v1.IamPlatformServiceListAllOperationsResponse
+	183, // 183: base.iam.v1.IamPlatformService.GetOperationCollectionCache:output_type -> base.iam.v1.IamPlatformServiceGetOperationCollectionCacheResponse
+	184, // 184: base.iam.v1.IamPlatformService.RefreshOperationCollectionCache:output_type -> base.iam.v1.IamPlatformServiceRefreshOperationCollectionCacheResponse
+	185, // 185: base.iam.v1.IamPlatformService.DeleteOperationCollectionCache:output_type -> base.iam.v1.IamPlatformServiceDeleteOperationCollectionCacheResponse
+	186, // 186: base.iam.v1.IamPlatformService.CreatePolicy:output_type -> base.iam.v1.IamPlatformServiceCreatePolicyResponse
+	187, // 187: base.iam.v1.IamPlatformService.UpdatePolicy:output_type -> base.iam.v1.IamPlatformServiceUpdatePolicyResponse
+	188, // 188: base.iam.v1.IamPlatformService.GetPolicy:output_type -> base.iam.v1.IamPlatformServiceGetPolicyResponse
+	189, // 189: base.iam.v1.IamPlatformService.BatchGetPolicies:output_type -> base.iam.v1.IamPlatformServiceBatchGetPoliciesResponse
+	190, // 190: base.iam.v1.IamPlatformService.DeletePolicies:output_type -> base.iam.v1.IamPlatformServiceDeletePoliciesResponse
+	191, // 191: base.iam.v1.IamPlatformService.FindUniquePolicy:output_type -> base.iam.v1.IamPlatformServiceFindUniquePolicyResponse
+	192, // 192: base.iam.v1.IamPlatformService.QueryPolicyRows:output_type -> base.iam.v1.IamPlatformServiceQueryPolicyRowsResponse
+	193, // 193: base.iam.v1.IamPlatformService.CountPolicies:output_type -> base.iam.v1.IamPlatformServiceCountPoliciesResponse
+	194, // 194: base.iam.v1.IamPlatformService.ListPolicies:output_type -> base.iam.v1.IamPlatformServiceListPoliciesResponse
+	195, // 195: base.iam.v1.IamPlatformService.ListAllPolicies:output_type -> base.iam.v1.IamPlatformServiceListAllPoliciesResponse
+	196, // 196: base.iam.v1.IamPlatformService.EnablePolicies:output_type -> base.iam.v1.IamPlatformServiceEnablePoliciesResponse
+	197, // 197: base.iam.v1.IamPlatformService.DisablePolicies:output_type -> base.iam.v1.IamPlatformServiceDisablePoliciesResponse
+	198, // 198: base.iam.v1.IamPlatformService.GetPolicyCollectionCache:output_type -> base.iam.v1.IamPlatformServiceGetPolicyCollectionCacheResponse
+	199, // 199: base.iam.v1.IamPlatformService.RefreshPolicyCollectionCache:output_type -> base.iam.v1.IamPlatformServiceRefreshPolicyCollectionCacheResponse
+	200, // 200: base.iam.v1.IamPlatformService.DeletePolicyCollectionCache:output_type -> base.iam.v1.IamPlatformServiceDeletePolicyCollectionCacheResponse
+	201, // 201: base.iam.v1.IamPlatformService.GetPolicyTree:output_type -> base.iam.v1.IamPlatformServiceGetPolicyTreeResponse
+	202, // 202: base.iam.v1.IamPlatformService.GetPolicyTreeCache:output_type -> base.iam.v1.IamPlatformServiceGetPolicyTreeCacheResponse
+	203, // 203: base.iam.v1.IamPlatformService.MovePolicyTreeNode:output_type -> base.iam.v1.IamPlatformServiceMovePolicyTreeNodeResponse
+	204, // 204: base.iam.v1.IamPlatformService.RepairPolicyTreeRoots:output_type -> base.iam.v1.IamPlatformServiceRepairPolicyTreeRootsResponse
+	205, // 205: base.iam.v1.IamPlatformService.CreatePrivateRole:output_type -> base.iam.v1.IamPlatformServiceCreatePrivateRoleResponse
+	206, // 206: base.iam.v1.IamPlatformService.UpdatePrivateRole:output_type -> base.iam.v1.IamPlatformServiceUpdatePrivateRoleResponse
+	207, // 207: base.iam.v1.IamPlatformService.GetPrivateRole:output_type -> base.iam.v1.IamPlatformServiceGetPrivateRoleResponse
+	208, // 208: base.iam.v1.IamPlatformService.BatchGetPrivateRoles:output_type -> base.iam.v1.IamPlatformServiceBatchGetPrivateRolesResponse
+	209, // 209: base.iam.v1.IamPlatformService.DeletePrivateRoles:output_type -> base.iam.v1.IamPlatformServiceDeletePrivateRolesResponse
+	210, // 210: base.iam.v1.IamPlatformService.FindUniquePrivateRole:output_type -> base.iam.v1.IamPlatformServiceFindUniquePrivateRoleResponse
+	211, // 211: base.iam.v1.IamPlatformService.QueryPrivateRoleRows:output_type -> base.iam.v1.IamPlatformServiceQueryPrivateRoleRowsResponse
+	212, // 212: base.iam.v1.IamPlatformService.CountPrivateRoles:output_type -> base.iam.v1.IamPlatformServiceCountPrivateRolesResponse
+	213, // 213: base.iam.v1.IamPlatformService.ListPrivateRoles:output_type -> base.iam.v1.IamPlatformServiceListPrivateRolesResponse
+	214, // 214: base.iam.v1.IamPlatformService.CreateRole:output_type -> base.iam.v1.IamPlatformServiceCreateRoleResponse
+	215, // 215: base.iam.v1.IamPlatformService.BatchCreateRoles:output_type -> base.iam.v1.IamPlatformServiceBatchCreateRolesResponse
+	216, // 216: base.iam.v1.IamPlatformService.UpdateRole:output_type -> base.iam.v1.IamPlatformServiceUpdateRoleResponse
+	217, // 217: base.iam.v1.IamPlatformService.BatchUpdateRoles:output_type -> base.iam.v1.IamPlatformServiceBatchUpdateRolesResponse
+	218, // 218: base.iam.v1.IamPlatformService.GetRole:output_type -> base.iam.v1.IamPlatformServiceGetRoleResponse
+	219, // 219: base.iam.v1.IamPlatformService.BatchGetRoles:output_type -> base.iam.v1.IamPlatformServiceBatchGetRolesResponse
+	220, // 220: base.iam.v1.IamPlatformService.DeleteRoles:output_type -> base.iam.v1.IamPlatformServiceDeleteRolesResponse
+	221, // 221: base.iam.v1.IamPlatformService.FindUniqueRole:output_type -> base.iam.v1.IamPlatformServiceFindUniqueRoleResponse
+	222, // 222: base.iam.v1.IamPlatformService.QueryRoleRows:output_type -> base.iam.v1.IamPlatformServiceQueryRoleRowsResponse
+	223, // 223: base.iam.v1.IamPlatformService.CountRoles:output_type -> base.iam.v1.IamPlatformServiceCountRolesResponse
+	224, // 224: base.iam.v1.IamPlatformService.ListRoles:output_type -> base.iam.v1.IamPlatformServiceListRolesResponse
+	225, // 225: base.iam.v1.IamPlatformService.ListAllRoles:output_type -> base.iam.v1.IamPlatformServiceListAllRolesResponse
+	226, // 226: base.iam.v1.IamPlatformService.GetRoleCollectionCache:output_type -> base.iam.v1.IamPlatformServiceGetRoleCollectionCacheResponse
+	227, // 227: base.iam.v1.IamPlatformService.RefreshRoleCollectionCache:output_type -> base.iam.v1.IamPlatformServiceRefreshRoleCollectionCacheResponse
+	228, // 228: base.iam.v1.IamPlatformService.DeleteRoleCollectionCache:output_type -> base.iam.v1.IamPlatformServiceDeleteRoleCollectionCacheResponse
+	229, // 229: base.iam.v1.IamPlatformService.GetRoleTree:output_type -> base.iam.v1.IamPlatformServiceGetRoleTreeResponse
+	230, // 230: base.iam.v1.IamPlatformService.GetRoleTreeCache:output_type -> base.iam.v1.IamPlatformServiceGetRoleTreeCacheResponse
+	231, // 231: base.iam.v1.IamPlatformService.GetRoleCache:output_type -> base.iam.v1.IamPlatformServiceGetRoleCacheResponse
+	232, // 232: base.iam.v1.IamPlatformService.RefreshRoleCache:output_type -> base.iam.v1.IamPlatformServiceRefreshRoleCacheResponse
+	233, // 233: base.iam.v1.IamPlatformService.BatchGetRoleCaches:output_type -> base.iam.v1.IamPlatformServiceBatchGetRoleCachesResponse
+	234, // 234: base.iam.v1.IamPlatformService.BatchRefreshRoleCaches:output_type -> base.iam.v1.IamPlatformServiceBatchRefreshRoleCachesResponse
+	235, // 235: base.iam.v1.IamPlatformService.DeleteRoleCaches:output_type -> base.iam.v1.IamPlatformServiceDeleteRoleCachesResponse
+	236, // 236: base.iam.v1.IamPlatformService.CreateStaff:output_type -> base.iam.v1.IamPlatformServiceCreateStaffResponse
+	237, // 237: base.iam.v1.IamPlatformService.BatchCreateStaffMembers:output_type -> base.iam.v1.IamPlatformServiceBatchCreateStaffMembersResponse
+	238, // 238: base.iam.v1.IamPlatformService.UpdateStaff:output_type -> base.iam.v1.IamPlatformServiceUpdateStaffResponse
+	239, // 239: base.iam.v1.IamPlatformService.GetStaff:output_type -> base.iam.v1.IamPlatformServiceGetStaffResponse
+	240, // 240: base.iam.v1.IamPlatformService.BatchGetStaffMembers:output_type -> base.iam.v1.IamPlatformServiceBatchGetStaffMembersResponse
+	241, // 241: base.iam.v1.IamPlatformService.DeleteStaffMembers:output_type -> base.iam.v1.IamPlatformServiceDeleteStaffMembersResponse
+	242, // 242: base.iam.v1.IamPlatformService.FindUniqueStaff:output_type -> base.iam.v1.IamPlatformServiceFindUniqueStaffResponse
+	243, // 243: base.iam.v1.IamPlatformService.QueryStaffRows:output_type -> base.iam.v1.IamPlatformServiceQueryStaffRowsResponse
+	244, // 244: base.iam.v1.IamPlatformService.CountStaffMembers:output_type -> base.iam.v1.IamPlatformServiceCountStaffMembersResponse
+	245, // 245: base.iam.v1.IamPlatformService.ListStaffMembers:output_type -> base.iam.v1.IamPlatformServiceListStaffMembersResponse
+	246, // 246: base.iam.v1.IamPlatformService.SearchStaffMembers:output_type -> base.iam.v1.IamPlatformServiceSearchStaffMembersResponse
+	247, // 247: base.iam.v1.IamPlatformService.GetPublicStaff:output_type -> base.iam.v1.IamPlatformServiceGetPublicStaffResponse
+	248, // 248: base.iam.v1.IamPlatformService.BatchGetPublicStaffMembers:output_type -> base.iam.v1.IamPlatformServiceBatchGetPublicStaffMembersResponse
+	249, // 249: base.iam.v1.IamPlatformService.GetStaffCache:output_type -> base.iam.v1.IamPlatformServiceGetStaffCacheResponse
+	250, // 250: base.iam.v1.IamPlatformService.GetThirdAccount:output_type -> base.iam.v1.IamPlatformServiceGetThirdAccountResponse
+	251, // 251: base.iam.v1.IamPlatformService.QueryThirdAccountRows:output_type -> base.iam.v1.IamPlatformServiceQueryThirdAccountRowsResponse
+	252, // 252: base.iam.v1.IamPlatformService.CountThirdAccounts:output_type -> base.iam.v1.IamPlatformServiceCountThirdAccountsResponse
+	253, // 253: base.iam.v1.IamPlatformService.ListThirdAccounts:output_type -> base.iam.v1.IamPlatformServiceListThirdAccountsResponse
+	254, // 254: base.iam.v1.IamPlatformService.QueryRecycledStaffMembers:output_type -> base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersResponse
+	255, // 255: base.iam.v1.IamPlatformService.RestoreStaff:output_type -> base.iam.v1.IamPlatformServiceRestoreStaffResponse
+	256, // 256: base.iam.v1.IamPlatformService.CloseStaff:output_type -> base.iam.v1.IamPlatformServiceCloseStaffResponse
+	257, // 257: base.iam.v1.IamPlatformService.CreateUploadCredential:output_type -> base.iam.v1.IamPlatformServiceCreateUploadCredentialResponse
+	258, // 258: base.iam.v1.IamPlatformService.AssignTenantAdmin:output_type -> base.iam.v1.IamPlatformServiceAssignTenantAdminResponse
+	259, // 259: base.iam.v1.IamPlatformService.GetPolicyOperations:output_type -> base.iam.v1.IamPlatformServiceGetPolicyOperationsResponse
+	260, // 260: base.iam.v1.IamPlatformService.GrantPolicyOperations:output_type -> base.iam.v1.IamPlatformServiceGrantPolicyOperationsResponse
+	261, // 261: base.iam.v1.IamPlatformService.RevokePolicyOperations:output_type -> base.iam.v1.IamPlatformServiceRevokePolicyOperationsResponse
+	262, // 262: base.iam.v1.IamPlatformService.GetRolePolicies:output_type -> base.iam.v1.IamPlatformServiceGetRolePoliciesResponse
+	263, // 263: base.iam.v1.IamPlatformService.GrantRolePolicies:output_type -> base.iam.v1.IamPlatformServiceGrantRolePoliciesResponse
+	264, // 264: base.iam.v1.IamPlatformService.RevokeRolePolicies:output_type -> base.iam.v1.IamPlatformServiceRevokeRolePoliciesResponse
+	265, // 265: base.iam.v1.IamPlatformService.GetRoleOperations:output_type -> base.iam.v1.IamPlatformServiceGetRoleOperationsResponse
+	266, // 266: base.iam.v1.IamPlatformService.GetTenantRoleTree:output_type -> base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse
+	267, // 267: base.iam.v1.IamPlatformService.GetTenantStaffRoles:output_type -> base.iam.v1.IamPlatformServiceGetTenantStaffRolesResponse
+	268, // 268: base.iam.v1.IamPlatformService.ReplaceTenantStaffRoles:output_type -> base.iam.v1.IamPlatformServiceReplaceTenantStaffRolesResponse
+	269, // 269: base.iam.v1.IamPlatformService.GetTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse
+	270, // 270: base.iam.v1.IamPlatformService.ReplaceTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceReplaceTenantRoleMembersResponse
+	271, // 271: base.iam.v1.IamPlatformService.RemoveTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceRemoveTenantRoleMembersResponse
+	272, // 272: base.iam.v1.IamPlatformService.AssignTenantRoleMembers:output_type -> base.iam.v1.IamPlatformServiceAssignTenantRoleMembersResponse
+	273, // 273: base.iam.v1.IamPlatformService.ListModules:output_type -> base.iam.v1.IamPlatformServiceListModulesResponse
+	274, // 274: base.iam.v1.IamPlatformService.GetTenantModules:output_type -> base.iam.v1.IamPlatformServiceGetTenantModulesResponse
+	275, // 275: base.iam.v1.IamPlatformService.ReplaceTenantModules:output_type -> base.iam.v1.IamPlatformServiceReplaceTenantModulesResponse
+	276, // 276: base.iam.v1.IamPlatformService.BatchUpsertOperationsByName:output_type -> base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse
+	277, // 277: base.iam.v1.IamPlatformService.SyncRBACFromCloud:output_type -> base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse
+	278, // 278: base.iam.v1.IamPlatformService.StartStaffProfileBackfill:output_type -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse
+	279, // 279: base.iam.v1.IamPlatformService.GetStaffProfileBackfill:output_type -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse
+	140, // [140:280] is the sub-list for method output_type
+	0,   // [0:140] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

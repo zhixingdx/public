@@ -457,41 +457,6 @@ message MemberTenantServiceDisableIdentitiesRequest {
 message MemberTenantServiceDisableIdentitiesResponse {
   int64 value = 1;
 }
-message MemberTenantServiceRestoreMemberRequest {
-  // 审计归档记录 ID
-  string record_id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-}
-message MemberTenantServiceRestoreMemberResponse {
-  // ID
-  string id = 1;
-  // 登录名
-  optional string name = 2;
-  // 关联平台用户 ID
-  optional string user_id = 3;
-  // 已核验
-  bool verified = 5;
-  // 创建时间
-  google.protobuf.Timestamp create_time = 201;
-  // 更新时间
-  google.protobuf.Timestamp update_time = 202;
-  // 区号
-  optional string phone_prefix = 207;
-  // 手机号码
-  optional string phone = 208;
-  // 邮箱
-  optional string mail = 209;
-  // 开关
-  bool switch = 213;
-  // 边
-}
 message MemberTenantServiceCreateMemberRequest {
   // 登录名
   optional string name = 2 [(buf.validate.field).string = {

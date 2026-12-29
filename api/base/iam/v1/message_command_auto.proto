@@ -13,6 +13,68 @@ import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/iam/v1;iamv1";
+message IamPlatformServiceQueryRecycledStaffMembersRequest {
+  string tenant_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  repeated string account_ids = 2 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+}
+message IamPlatformServiceQueryRecycledStaffMembersResponse {
+  repeated RecycledStaff items = 1;
+}
+message IamPlatformServiceRestoreStaffRequest {
+  string tenant_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string account_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string recycle_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string purpose = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 256
+  }];
+}
+message IamPlatformServiceRestoreStaffResponse {
+  bool value = 1;
+}
+message IamPlatformServiceCloseStaffRequest {
+  string tenant_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string account_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string recycle_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string purpose = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 256
+  }];
+}
+message IamPlatformServiceCloseStaffResponse {
+  bool value = 1;
+}
 message IamPlatformServiceCreateUploadCredentialRequest {
   string type = 1 [(buf.validate.field).string = {
     min_len: 1
@@ -377,6 +439,56 @@ message IamPlatformServiceGetStaffProfileBackfillResponse {
   int64 limit = 14;
   bool has_more = 15;
   map<string, int64> problem_reasons = 16;
+}
+message IamTenantServiceQueryRecycledStaffMembersRequest {
+  repeated string account_ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+}
+message IamTenantServiceQueryRecycledStaffMembersResponse {
+  repeated RecycledStaff items = 1;
+}
+message IamTenantServiceRestoreStaffRequest {
+  string account_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string recycle_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string purpose = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 256
+  }];
+}
+message IamTenantServiceRestoreStaffResponse {
+  bool value = 1;
+}
+message IamTenantServiceCloseStaffRequest {
+  string account_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string recycle_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string purpose = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 256
+  }];
+}
+message IamTenantServiceCloseStaffResponse {
+  bool value = 1;
 }
 message IamTenantServiceBatchGetMyPreferencesRequest {
   repeated MyPreferenceQuery items = 1 [(buf.validate.field).repeated = {

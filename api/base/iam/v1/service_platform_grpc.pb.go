@@ -117,7 +117,6 @@ const (
 	IamPlatformService_BatchGetRoleCaches_FullMethodName              = "/base.iam.v1.IamPlatformService/BatchGetRoleCaches"
 	IamPlatformService_BatchRefreshRoleCaches_FullMethodName          = "/base.iam.v1.IamPlatformService/BatchRefreshRoleCaches"
 	IamPlatformService_DeleteRoleCaches_FullMethodName                = "/base.iam.v1.IamPlatformService/DeleteRoleCaches"
-	IamPlatformService_RestoreStaff_FullMethodName                    = "/base.iam.v1.IamPlatformService/RestoreStaff"
 	IamPlatformService_CreateStaff_FullMethodName                     = "/base.iam.v1.IamPlatformService/CreateStaff"
 	IamPlatformService_BatchCreateStaffMembers_FullMethodName         = "/base.iam.v1.IamPlatformService/BatchCreateStaffMembers"
 	IamPlatformService_UpdateStaff_FullMethodName                     = "/base.iam.v1.IamPlatformService/UpdateStaff"
@@ -136,6 +135,9 @@ const (
 	IamPlatformService_QueryThirdAccountRows_FullMethodName           = "/base.iam.v1.IamPlatformService/QueryThirdAccountRows"
 	IamPlatformService_CountThirdAccounts_FullMethodName              = "/base.iam.v1.IamPlatformService/CountThirdAccounts"
 	IamPlatformService_ListThirdAccounts_FullMethodName               = "/base.iam.v1.IamPlatformService/ListThirdAccounts"
+	IamPlatformService_QueryRecycledStaffMembers_FullMethodName       = "/base.iam.v1.IamPlatformService/QueryRecycledStaffMembers"
+	IamPlatformService_RestoreStaff_FullMethodName                    = "/base.iam.v1.IamPlatformService/RestoreStaff"
+	IamPlatformService_CloseStaff_FullMethodName                      = "/base.iam.v1.IamPlatformService/CloseStaff"
 	IamPlatformService_CreateUploadCredential_FullMethodName          = "/base.iam.v1.IamPlatformService/CreateUploadCredential"
 	IamPlatformService_AssignTenantAdmin_FullMethodName               = "/base.iam.v1.IamPlatformService/AssignTenantAdmin"
 	IamPlatformService_GetPolicyOperations_FullMethodName             = "/base.iam.v1.IamPlatformService/GetPolicyOperations"
@@ -453,9 +455,6 @@ type IamPlatformServiceClient interface {
 	// 删除系统角色缓存
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteRoleCaches(ctx context.Context, in *IamPlatformServiceDeleteRoleCachesRequest, opts ...grpc.CallOption) (*IamPlatformServiceDeleteRoleCachesResponse, error)
-	// 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。须指定目标租户。
-	RestoreStaff(ctx context.Context, in *IamPlatformServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceRestoreStaffResponse, error)
 	// 创建人员
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CreateStaff(ctx context.Context, in *IamPlatformServiceCreateStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceCreateStaffResponse, error)
@@ -510,6 +509,15 @@ type IamPlatformServiceClient interface {
 	// 获取第三方 OAuth 员工账号绑定列表
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListThirdAccounts(ctx context.Context, in *IamPlatformServiceListThirdAccountsRequest, opts ...grpc.CallOption) (*IamPlatformServiceListThirdAccountsResponse, error)
+	// 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	QueryRecycledStaffMembers(ctx context.Context, in *IamPlatformServiceQueryRecycledStaffMembersRequest, opts ...grpc.CallOption) (*IamPlatformServiceQueryRecycledStaffMembersResponse, error)
+	// 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RestoreStaff(ctx context.Context, in *IamPlatformServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceRestoreStaffResponse, error)
+	// 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CloseStaff(ctx context.Context, in *IamPlatformServiceCloseStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceCloseStaffResponse, error)
 	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateUploadCredential(ctx context.Context, in *IamPlatformServiceCreateUploadCredentialRequest, opts ...grpc.CallOption) (*IamPlatformServiceCreateUploadCredentialResponse, error)
@@ -1549,16 +1557,6 @@ func (c *iamPlatformServiceClient) DeleteRoleCaches(ctx context.Context, in *Iam
 	return out, nil
 }
 
-func (c *iamPlatformServiceClient) RestoreStaff(ctx context.Context, in *IamPlatformServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceRestoreStaffResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(IamPlatformServiceRestoreStaffResponse)
-	err := c.cc.Invoke(ctx, IamPlatformService_RestoreStaff_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *iamPlatformServiceClient) CreateStaff(ctx context.Context, in *IamPlatformServiceCreateStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceCreateStaffResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamPlatformServiceCreateStaffResponse)
@@ -1733,6 +1731,36 @@ func (c *iamPlatformServiceClient) ListThirdAccounts(ctx context.Context, in *Ia
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamPlatformServiceListThirdAccountsResponse)
 	err := c.cc.Invoke(ctx, IamPlatformService_ListThirdAccounts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamPlatformServiceClient) QueryRecycledStaffMembers(ctx context.Context, in *IamPlatformServiceQueryRecycledStaffMembersRequest, opts ...grpc.CallOption) (*IamPlatformServiceQueryRecycledStaffMembersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamPlatformServiceQueryRecycledStaffMembersResponse)
+	err := c.cc.Invoke(ctx, IamPlatformService_QueryRecycledStaffMembers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamPlatformServiceClient) RestoreStaff(ctx context.Context, in *IamPlatformServiceRestoreStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceRestoreStaffResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamPlatformServiceRestoreStaffResponse)
+	err := c.cc.Invoke(ctx, IamPlatformService_RestoreStaff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamPlatformServiceClient) CloseStaff(ctx context.Context, in *IamPlatformServiceCloseStaffRequest, opts ...grpc.CallOption) (*IamPlatformServiceCloseStaffResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamPlatformServiceCloseStaffResponse)
+	err := c.cc.Invoke(ctx, IamPlatformService_CloseStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2261,9 +2289,6 @@ type IamPlatformServiceServer interface {
 	// 删除系统角色缓存
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteRoleCaches(context.Context, *IamPlatformServiceDeleteRoleCachesRequest) (*IamPlatformServiceDeleteRoleCachesResponse, error)
-	// 恢复人员归档
-	// 需登录并具备对应的 IAM 权限。须指定目标租户。
-	RestoreStaff(context.Context, *IamPlatformServiceRestoreStaffRequest) (*IamPlatformServiceRestoreStaffResponse, error)
 	// 创建人员
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CreateStaff(context.Context, *IamPlatformServiceCreateStaffRequest) (*IamPlatformServiceCreateStaffResponse, error)
@@ -2318,6 +2343,15 @@ type IamPlatformServiceServer interface {
 	// 获取第三方 OAuth 员工账号绑定列表
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListThirdAccounts(context.Context, *IamPlatformServiceListThirdAccountsRequest) (*IamPlatformServiceListThirdAccountsResponse, error)
+	// 核对指定员工当前的回收记录。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	QueryRecycledStaffMembers(context.Context, *IamPlatformServiceQueryRecycledStaffMembersRequest) (*IamPlatformServiceQueryRecycledStaffMembersResponse, error)
+	// 恢复原员工，保持停用，重新复核后另行启用。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RestoreStaff(context.Context, *IamPlatformServiceRestoreStaffRequest) (*IamPlatformServiceRestoreStaffResponse, error)
+	// 永久注销当前回收单内的员工，完成后不可恢复。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CloseStaff(context.Context, *IamPlatformServiceCloseStaffRequest) (*IamPlatformServiceCloseStaffResponse, error)
 	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateUploadCredential(context.Context, *IamPlatformServiceCreateUploadCredentialRequest) (*IamPlatformServiceCreateUploadCredentialResponse, error)
@@ -2685,9 +2719,6 @@ func (UnimplementedIamPlatformServiceServer) BatchRefreshRoleCaches(context.Cont
 func (UnimplementedIamPlatformServiceServer) DeleteRoleCaches(context.Context, *IamPlatformServiceDeleteRoleCachesRequest) (*IamPlatformServiceDeleteRoleCachesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteRoleCaches not implemented")
 }
-func (UnimplementedIamPlatformServiceServer) RestoreStaff(context.Context, *IamPlatformServiceRestoreStaffRequest) (*IamPlatformServiceRestoreStaffResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreStaff not implemented")
-}
 func (UnimplementedIamPlatformServiceServer) CreateStaff(context.Context, *IamPlatformServiceCreateStaffRequest) (*IamPlatformServiceCreateStaffResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateStaff not implemented")
 }
@@ -2741,6 +2772,15 @@ func (UnimplementedIamPlatformServiceServer) CountThirdAccounts(context.Context,
 }
 func (UnimplementedIamPlatformServiceServer) ListThirdAccounts(context.Context, *IamPlatformServiceListThirdAccountsRequest) (*IamPlatformServiceListThirdAccountsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListThirdAccounts not implemented")
+}
+func (UnimplementedIamPlatformServiceServer) QueryRecycledStaffMembers(context.Context, *IamPlatformServiceQueryRecycledStaffMembersRequest) (*IamPlatformServiceQueryRecycledStaffMembersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryRecycledStaffMembers not implemented")
+}
+func (UnimplementedIamPlatformServiceServer) RestoreStaff(context.Context, *IamPlatformServiceRestoreStaffRequest) (*IamPlatformServiceRestoreStaffResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreStaff not implemented")
+}
+func (UnimplementedIamPlatformServiceServer) CloseStaff(context.Context, *IamPlatformServiceCloseStaffRequest) (*IamPlatformServiceCloseStaffResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseStaff not implemented")
 }
 func (UnimplementedIamPlatformServiceServer) CreateUploadCredential(context.Context, *IamPlatformServiceCreateUploadCredentialRequest) (*IamPlatformServiceCreateUploadCredentialResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateUploadCredential not implemented")
@@ -4560,24 +4600,6 @@ func _IamPlatformService_DeleteRoleCaches_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IamPlatformService_RestoreStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(IamPlatformServiceRestoreStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(IamPlatformServiceServer).RestoreStaff(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: IamPlatformService_RestoreStaff_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(IamPlatformServiceServer).RestoreStaff(ctx, req.(*IamPlatformServiceRestoreStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _IamPlatformService_CreateStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IamPlatformServiceCreateStaffRequest)
 	if err := dec(in); err != nil {
@@ -4898,6 +4920,60 @@ func _IamPlatformService_ListThirdAccounts_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IamPlatformServiceServer).ListThirdAccounts(ctx, req.(*IamPlatformServiceListThirdAccountsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamPlatformService_QueryRecycledStaffMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamPlatformServiceQueryRecycledStaffMembersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamPlatformServiceServer).QueryRecycledStaffMembers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamPlatformService_QueryRecycledStaffMembers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamPlatformServiceServer).QueryRecycledStaffMembers(ctx, req.(*IamPlatformServiceQueryRecycledStaffMembersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamPlatformService_RestoreStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamPlatformServiceRestoreStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamPlatformServiceServer).RestoreStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamPlatformService_RestoreStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamPlatformServiceServer).RestoreStaff(ctx, req.(*IamPlatformServiceRestoreStaffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamPlatformService_CloseStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamPlatformServiceCloseStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamPlatformServiceServer).CloseStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamPlatformService_CloseStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamPlatformServiceServer).CloseStaff(ctx, req.(*IamPlatformServiceCloseStaffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5708,10 +5784,6 @@ var IamPlatformService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _IamPlatformService_DeleteRoleCaches_Handler,
 		},
 		{
-			MethodName: "RestoreStaff",
-			Handler:    _IamPlatformService_RestoreStaff_Handler,
-		},
-		{
 			MethodName: "CreateStaff",
 			Handler:    _IamPlatformService_CreateStaff_Handler,
 		},
@@ -5782,6 +5854,18 @@ var IamPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListThirdAccounts",
 			Handler:    _IamPlatformService_ListThirdAccounts_Handler,
+		},
+		{
+			MethodName: "QueryRecycledStaffMembers",
+			Handler:    _IamPlatformService_QueryRecycledStaffMembers_Handler,
+		},
+		{
+			MethodName: "RestoreStaff",
+			Handler:    _IamPlatformService_RestoreStaff_Handler,
+		},
+		{
+			MethodName: "CloseStaff",
+			Handler:    _IamPlatformService_CloseStaff_Handler,
 		},
 		{
 			MethodName: "CreateUploadCredential",

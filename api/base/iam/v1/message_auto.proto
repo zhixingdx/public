@@ -5568,66 +5568,6 @@ message IamPlatformServiceDeleteRoleCachesRequest {
 message IamPlatformServiceDeleteRoleCachesResponse {
   bool value = 1;
 }
-message IamPlatformServiceRestoreStaffRequest {
-  // 审计归档记录 ID
-  string record_id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-  // 资源所属租户 ID
-  string tenant_id = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
-  }];
-}
-message IamPlatformServiceRestoreStaffResponse {
-  // ID
-  string id = 1;
-  // 用户名
-  string name = 2;
-  // 真实姓名
-  optional string real_name = 3;
-  // 是否需要修改密码
-  optional bool is_change_password = 5;
-  // 用户 ID
-  optional string user_id = 6;
-  // 工号
-  optional string employee_no = 8;
-  // 所属部门编码列表
-  repeated string department_ids = 9;
-  // 是否自动绑定用户
-  bool is_bind = 10;
-  // 员工状态
-  optional string employee_status = 11;
-  // 创建时间
-  google.protobuf.Timestamp create_time = 201;
-  // 更新时间
-  google.protobuf.Timestamp update_time = 202;
-  // 租户 ID
-  string tenant_id = 205;
-  // 区号
-  optional string phone_prefix = 207;
-  // 手机号码
-  optional string phone = 208;
-  // 邮箱
-  optional string mail = 209;
-  // 开关
-  bool switch = 213;
-  // 创建人
-  optional string creator_by_staff = 220;
-  // 更新人
-  optional string updater_by_staff = 221;
-  // 头像
-  optional string avatar = 233;
-  // 身份证号
-  optional string id_card = 249;
-  // 边
-}
 message IamPlatformServiceCreateStaffRequest {
   // [必填] 用户名
   string name = 2 [
@@ -9239,57 +9179,6 @@ message IamTenantServiceListAllPrivateRolesRequest {
 }
 message IamTenantServiceListAllPrivateRolesResponse {
   repeated PrivateRolePortalDetailReply data = 1;
-}
-message IamTenantServiceRestoreStaffRequest {
-  // 审计归档记录 ID
-  string record_id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-}
-message IamTenantServiceRestoreStaffResponse {
-  // ID
-  string id = 1;
-  // 用户名
-  string name = 2;
-  // 真实姓名
-  optional string real_name = 3;
-  // 是否需要修改密码
-  optional bool is_change_password = 5;
-  // 用户 ID
-  optional string user_id = 6;
-  // 工号
-  optional string employee_no = 8;
-  // 所属部门编码列表
-  repeated string department_ids = 9;
-  // 是否自动绑定用户
-  bool is_bind = 10;
-  // 员工状态
-  optional string employee_status = 11;
-  // 创建时间
-  google.protobuf.Timestamp create_time = 201;
-  // 更新时间
-  google.protobuf.Timestamp update_time = 202;
-  // 租户 ID
-  string tenant_id = 205;
-  // 区号
-  optional string phone_prefix = 207;
-  // 手机号码
-  optional string phone = 208;
-  // 邮箱
-  optional string mail = 209;
-  // 开关
-  bool switch = 213;
-  // 头像
-  optional string avatar = 233;
-  // 身份证号
-  optional string id_card = 249;
-  // 边
 }
 message IamTenantServiceCreateStaffRequest {
   // [必填] 用户名

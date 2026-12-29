@@ -2764,24 +2764,6 @@ message TreeRoleRequest {
   // 父级ID
   string parent_id = 4;
 }
-// 恢复人员归档请求
-message RestoreStaffRequest {
-  // 审计归档记录 ID
-  string record_id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-  // 资源所属租户 ID
-  string tenant_id = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
-  }];
-}
 message StaffDetailReply {
   // ID
   string id = 1;
@@ -5836,19 +5818,6 @@ message RolePortalTreeItem {
 message RolePortalTreeReply {
   // 数据
   repeated RolePortalTreeItem data = 1;
-}
-// 恢复人员归档请求
-message RestoreStaffPortalRequest {
-  // 审计归档记录 ID
-  string record_id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
 }
 message OneStaffPortalRequest {
   // ID
