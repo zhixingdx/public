@@ -881,6 +881,8 @@ type CustomField struct {
 
 	// Biz 是否在业务层（biz）生成该字段，true 表示在 biz 层结构体中包含此字段
 	Biz bool `json:"biz"`
+	// BizInputOnly 仅供专用写入使用，不参与 JSON、查询投影和数据层计算。
+	BizInputOnly bool `json:"bizInputOnly,omitempty"`
 	// BizDetail 在详情中调用手写 Resolve<实体><字段> 规则获取字段值。
 	BizDetail bool `json:"bizDetail"`
 	// BizQuery 在列表中获取字段值。独立列表项使用 Resolve<实体>RowsItem<字段>，其他情况复用详情规则。
