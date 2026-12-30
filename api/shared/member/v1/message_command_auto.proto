@@ -378,7 +378,7 @@ message MemberMemberServiceLoginByPassportResponse {
 message MemberMemberServiceLoginByWechatMiniCodeRequest {
   string client_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string js_code = 2 [(buf.validate.field).string = {
     min_len: 1
@@ -395,7 +395,7 @@ message MemberMemberServiceLoginByWechatMiniCodeResponse {
 message MemberMemberServiceLoginByWechatMiniPhoneRequest {
   string client_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string code = 2 [(buf.validate.field).string = {
     min_len: 1
@@ -422,7 +422,7 @@ message MemberMemberServiceCreateThirdAuthURLRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string redirect_uri = 3 [(buf.validate.field).string = {
     min_len: 1
@@ -442,7 +442,7 @@ message MemberMemberServiceLoginByThirdCodeRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string code = 3 [(buf.validate.field).string = {
     min_len: 1
@@ -528,6 +528,8 @@ message MemberMemberServiceGetSecuritySummaryResponse {
   uint32 remaining_recovery_codes = 4;
   repeated base.auth.v1.PasskeyRegistration passkeys = 5;
   repeated base.auth.v1.TrustedDeviceRegistration devices = 6;
+  // 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+  bool passkey_available = 7;
 }
 message MemberMemberServiceBeginTotpEnrollmentRequest {}
 message MemberMemberServiceBeginTotpEnrollmentResponse {
@@ -795,7 +797,7 @@ message MemberMemberServiceListMyBindingsResponse {
 message MemberMemberServiceBindMyThirdAccountRequest {
   string bind_ticket = 1 [(buf.validate.field).string = {max_len: 127}];
   string provider = 2 [(buf.validate.field).string = {max_len: 31}];
-  string client_id = 3 [(buf.validate.field).string = {max_bytes: 63}];
+  string client_id = 3 [(buf.validate.field).string = {max_bytes: 127}];
   string code = 4 [(buf.validate.field).string = {max_len: 1024}];
   string state = 5 [(buf.validate.field).string = {max_len: 255}];
   string redirect_uri = 6 [(buf.validate.field).string = {max_len: 1023}];

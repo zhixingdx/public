@@ -75,7 +75,7 @@ func (s *Service) Save(ctx context.Context, owner Owner, channel string, input S
 	if input.SchemaVersion != schemaVersion {
 		return Snapshot{}, ErrInvalid
 	}
-	payload, err := pack(key, input.Payload)
+	payload, err := pack(owner, key, input.Payload)
 	if err != nil {
 		return Snapshot{}, err
 	}
@@ -139,7 +139,7 @@ func snapshot(owner Owner, row Record) (Snapshot, error) {
 		return value, nil
 	}
 	value.Status, value.Payload = "VALUE", decodePayload(row.Payload)
-	if _, err := pack(row.Key, value.Payload); err != nil {
+	if _, err := pack(row.Owner, row.Key, value.Payload); err != nil {
 		return Snapshot{}, ErrUnavailable
 	}
 	return value, nil

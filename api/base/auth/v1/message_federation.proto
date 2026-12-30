@@ -14,7 +14,7 @@ option go_package = "github.com/zhixingdx/public/api/base/auth/v1;authv1";
 message FederationRef {
   string tenant_id = 1 [(buf.validate.field).string.max_bytes = 63];
   string provider = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
-  string client_id = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string client_id = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
   string revision = 4 [(buf.validate.field).string.max_bytes = 64];
 }
 

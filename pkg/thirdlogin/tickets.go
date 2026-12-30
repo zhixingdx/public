@@ -2,6 +2,7 @@ package thirdlogin
 
 import (
 	"context"
+	"errors"
 	"time"
 
 	"github.com/redis/go-redis/v9"
@@ -33,5 +34,10 @@ func (s RedisTickets) TakeEphemeralTicket(ctx context.Context, key string) (stri
 	if s.Redis == nil || s.Prefix == "" {
 		return "", ErrState
 	}
-	return s.Redis.GetDel(ctx, s.Prefix+key).Result()
+	// 只有键缺失代表票据失效。连接故障需要由调用方按服务不可用处理。
+	value, err := s.Redis.GetDel(ctx, s.Prefix+key).Result()
+	if errors.Is(err, redis.Nil) {
+		return "", ErrState
+	}
+	return value, err
 }

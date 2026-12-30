@@ -90,7 +90,7 @@ func (b *DownloadBudget) objectPath(raw string) (string, error) {
 		return "", errDownloadScope
 	}
 	l := b.limits
-	root, ok := strings.CutSuffix(path.Dir(u.Path), "/"+l.Service+"/"+l.Dir)
+	root, ok := strings.CutSuffix(path.Dir(u.Path), "/"+l.Dir)
 	if !ok {
 		return "", errDownloadScope
 	}

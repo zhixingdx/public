@@ -61,6 +61,7 @@ const OperationIamTenantServiceCreatePasswordKey = "/base.iam.v1.IamTenantServic
 const OperationIamTenantServiceCreatePrivateRole = "/base.iam.v1.IamTenantService/CreatePrivateRole"
 const OperationIamTenantServiceCreateStaff = "/base.iam.v1.IamTenantService/CreateStaff"
 const OperationIamTenantServiceCreateThirdAuthURL = "/base.iam.v1.IamTenantService/CreateThirdAuthURL"
+const OperationIamTenantServiceCreateUploadCredential = "/base.iam.v1.IamTenantService/CreateUploadCredential"
 const OperationIamTenantServiceDecideAuthorization = "/base.iam.v1.IamTenantService/DecideAuthorization"
 const OperationIamTenantServiceDeleteDepartments = "/base.iam.v1.IamTenantService/DeleteDepartments"
 const OperationIamTenantServiceDeleteGroupMembers = "/base.iam.v1.IamTenantService/DeleteGroupMembers"
@@ -115,7 +116,6 @@ const OperationIamTenantServiceGetStaffPolicies = "/base.iam.v1.IamTenantService
 const OperationIamTenantServiceGetStaffRoles = "/base.iam.v1.IamTenantService/GetStaffRoles"
 const OperationIamTenantServiceGetTenantPolicies = "/base.iam.v1.IamTenantService/GetTenantPolicies"
 const OperationIamTenantServiceGetTenantPolicyTree = "/base.iam.v1.IamTenantService/GetTenantPolicyTree"
-const OperationIamTenantServiceGetThirdAuthProviderSettings = "/base.iam.v1.IamTenantService/GetThirdAuthProviderSettings"
 const OperationIamTenantServiceGetTimestamp = "/base.iam.v1.IamTenantService/GetTimestamp"
 const OperationIamTenantServiceGrantPrivateRolePolicies = "/base.iam.v1.IamTenantService/GrantPrivateRolePolicies"
 const OperationIamTenantServiceHealth = "/base.iam.v1.IamTenantService/Health"
@@ -136,6 +136,8 @@ const OperationIamTenantServiceListPrivateRoles = "/base.iam.v1.IamTenantService
 const OperationIamTenantServiceListPublicStaffMembers = "/base.iam.v1.IamTenantService/ListPublicStaffMembers"
 const OperationIamTenantServiceListStaffMembers = "/base.iam.v1.IamTenantService/ListStaffMembers"
 const OperationIamTenantServiceListStaffRecords = "/base.iam.v1.IamTenantService/ListStaffRecords"
+const OperationIamTenantServiceListThirdAccounts = "/base.iam.v1.IamTenantService/ListThirdAccounts"
+const OperationIamTenantServiceListThirdAuthProviders = "/base.iam.v1.IamTenantService/ListThirdAuthProviders"
 const OperationIamTenantServiceListThirdOAuthProviders = "/base.iam.v1.IamTenantService/ListThirdOAuthProviders"
 const OperationIamTenantServiceLogin = "/base.iam.v1.IamTenantService/Login"
 const OperationIamTenantServiceLoginByMail = "/base.iam.v1.IamTenantService/LoginByMail"
@@ -313,6 +315,9 @@ type IamTenantServiceHTTPServer interface {
 	// CreateThirdAuthURL 发起第三方登录，生成绑定设备和身份域的单次授权地址
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateThirdAuthURL(context.Context, *IamTenantServiceCreateThirdAuthURLRequest) (*IamTenantServiceCreateThirdAuthURLResponse, error)
+	// CreateUploadCredential 为当前目录已授权的管理字段申请临时直传，权限跟随业务写入操作。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateUploadCredential(context.Context, *IamTenantServiceCreateUploadCredentialRequest) (*IamTenantServiceCreateUploadCredentialResponse, error)
 	// DecideAuthorization 提交本人对请求范围的选择，返回跳转地址或设备授权完成标记
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	DecideAuthorization(context.Context, *IamTenantServiceDecideAuthorizationRequest) (*IamTenantServiceDecideAuthorizationResponse, error)
@@ -475,9 +480,6 @@ type IamTenantServiceHTTPServer interface {
 	// GetTenantPolicyTree 获取租户的权限策略树（受已购模块限制，保留命中节点的祖先链路）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetTenantPolicyTree(context.Context, *IamTenantServiceGetTenantPolicyTreeRequest) (*IamTenantServiceGetTenantPolicyTreeResponse, error)
-	// GetThirdAuthProviderSettings 查询本单位员工登录应用设置，不返回密钥
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	GetThirdAuthProviderSettings(context.Context, *IamTenantServiceGetThirdAuthProviderSettingsRequest) (*IamTenantServiceGetThirdAuthProviderSettingsResponse, error)
 	// GetTimestamp 获取当前时间戳 秒
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	GetTimestamp(context.Context, *IamTenantServiceGetTimestampRequest) (*IamTenantServiceGetTimestampResponse, error)
@@ -538,6 +540,12 @@ type IamTenantServiceHTTPServer interface {
 	// ListStaffRecords 租户查询范围内的员工档案列表
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListStaffRecords(context.Context, *IamTenantServiceListStaffRecordsRequest) (*IamTenantServiceListStaffRecordsResponse, error)
+	// ListThirdAccounts 获取第三方 OAuth 员工账号绑定列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAccounts(context.Context, *IamTenantServiceListThirdAccountsRequest) (*IamTenantServiceListThirdAccountsResponse, error)
+	// ListThirdAuthProviders 获取第三方认证源列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAuthProviders(context.Context, *IamTenantServiceListThirdAuthProvidersRequest) (*IamTenantServiceListThirdAuthProvidersResponse, error)
 	// ListThirdOAuthProviders 获取当前租户可用的第三方 OAuth 员工登录项
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	ListThirdOAuthProviders(context.Context, *IamTenantServiceListThirdOAuthProvidersRequest) (*IamTenantServiceListThirdOAuthProvidersResponse, error)
@@ -771,6 +779,8 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCollectionCache", _IamTenantService_GetStaffCollectionCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCaches:lookup", _IamTenantService_GetStaffCache1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffCaches:batchGet", _IamTenantService_BatchGetStaffCaches0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/thirdAccounts:list", _IamTenantService_ListThirdAccounts1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/thirdAuthProviders:list", _IamTenantService_ListThirdAuthProviders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers:queryRecycled", _IamTenantService_QueryRecycledStaffMembers1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers/{account_id}:restore", _IamTenantService_RestoreStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffMembers/{account_id}:close", _IamTenantService_CloseStaff1_HTTP_Handler(srv))
@@ -831,6 +841,7 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("PUT", "/api/tenant/v1/base/iam/roleMembers", _IamTenantService_ReplaceRoleMembers0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/roleMembers:remove", _IamTenantService_RemoveRoleMembers0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/roleMembers:assign", _IamTenantService_AssignRoleMembers0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/uploadCredentials", _IamTenantService_CreateUploadCredential1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/uploadCredentials", _IamTenantService_CreateMyUploadCredential0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/departmentMembers", _IamTenantService_GetDepartmentMembers0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/inviteLinks", _IamTenantService_CreateInviteLink0_HTTP_Handler(srv))
@@ -841,7 +852,6 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("POST", "/api/tenant/v1/base/iam/accessibleStaffMembers:queryRows", _IamTenantService_QueryAccessibleStaffMembers0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffRecords:list", _IamTenantService_ListStaffRecords0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/oauthTenants:list", _IamTenantService_ListMyOAuthTenants0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/base/iam/thirdAuthProviderSettings", _IamTenantService_GetThirdAuthProviderSettings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/thirdAuthProviderSettings:save", _IamTenantService_UpdateThirdAuthProviderSettings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/thirdOAuthProviders:list", _IamTenantService_ListThirdOAuthProviders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/sessions:loginByThirdOAuthCode", _IamTenantService_LoginByThirdOAuthCode0_HTTP_Handler(srv))
@@ -2615,6 +2625,44 @@ func _IamTenantService_BatchGetStaffCaches0_HTTP_Handler(srv IamTenantServiceHTT
 	}
 }
 
+func _IamTenantService_ListThirdAccounts1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceListThirdAccountsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceListThirdAccounts)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListThirdAccounts(ctx, req.(*IamTenantServiceListThirdAccountsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceListThirdAccountsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_ListThirdAuthProviders0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceListThirdAuthProvidersRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceListThirdAuthProviders)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListThirdAuthProviders(ctx, req.(*IamTenantServiceListThirdAuthProvidersRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceListThirdAuthProvidersResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _IamTenantService_QueryRecycledStaffMembers1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in IamTenantServiceQueryRecycledStaffMembersRequest
@@ -3761,6 +3809,25 @@ func _IamTenantService_AssignRoleMembers0_HTTP_Handler(srv IamTenantServiceHTTPS
 	}
 }
 
+func _IamTenantService_CreateUploadCredential1_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceCreateUploadCredentialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceCreateUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateUploadCredential(ctx, req.(*IamTenantServiceCreateUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceCreateUploadCredentialResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _IamTenantService_CreateMyUploadCredential0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in IamTenantServiceCreateMyUploadCredentialRequest
@@ -3947,25 +4014,6 @@ func _IamTenantService_ListMyOAuthTenants0_HTTP_Handler(srv IamTenantServiceHTTP
 			return err
 		}
 		reply := out.(*IamTenantServiceListMyOAuthTenantsResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _IamTenantService_GetThirdAuthProviderSettings0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in IamTenantServiceGetThirdAuthProviderSettingsRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationIamTenantServiceGetThirdAuthProviderSettings)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetThirdAuthProviderSettings(ctx, req.(*IamTenantServiceGetThirdAuthProviderSettingsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*IamTenantServiceGetThirdAuthProviderSettingsResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -4157,6 +4205,9 @@ type IamTenantServiceHTTPClient interface {
 	// CreateThirdAuthURL 发起第三方登录，生成绑定设备和身份域的单次授权地址
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateThirdAuthURL(ctx context.Context, req *IamTenantServiceCreateThirdAuthURLRequest, opts ...http.CallOption) (rsp *IamTenantServiceCreateThirdAuthURLResponse, err error)
+	// CreateUploadCredential 为当前目录已授权的管理字段申请临时直传，权限跟随业务写入操作。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateUploadCredential(ctx context.Context, req *IamTenantServiceCreateUploadCredentialRequest, opts ...http.CallOption) (rsp *IamTenantServiceCreateUploadCredentialResponse, err error)
 	// DecideAuthorization 提交本人对请求范围的选择，返回跳转地址或设备授权完成标记
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	DecideAuthorization(ctx context.Context, req *IamTenantServiceDecideAuthorizationRequest, opts ...http.CallOption) (rsp *IamTenantServiceDecideAuthorizationResponse, err error)
@@ -4319,9 +4370,6 @@ type IamTenantServiceHTTPClient interface {
 	// GetTenantPolicyTree 获取租户的权限策略树（受已购模块限制，保留命中节点的祖先链路）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetTenantPolicyTree(ctx context.Context, req *IamTenantServiceGetTenantPolicyTreeRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetTenantPolicyTreeResponse, err error)
-	// GetThirdAuthProviderSettings 查询本单位员工登录应用设置，不返回密钥
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	GetThirdAuthProviderSettings(ctx context.Context, req *IamTenantServiceGetThirdAuthProviderSettingsRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetThirdAuthProviderSettingsResponse, err error)
 	// GetTimestamp 获取当前时间戳 秒
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	GetTimestamp(ctx context.Context, req *IamTenantServiceGetTimestampRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetTimestampResponse, err error)
@@ -4382,6 +4430,12 @@ type IamTenantServiceHTTPClient interface {
 	// ListStaffRecords 租户查询范围内的员工档案列表
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListStaffRecords(ctx context.Context, req *IamTenantServiceListStaffRecordsRequest, opts ...http.CallOption) (rsp *IamTenantServiceListStaffRecordsResponse, err error)
+	// ListThirdAccounts 获取第三方 OAuth 员工账号绑定列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAccounts(ctx context.Context, req *IamTenantServiceListThirdAccountsRequest, opts ...http.CallOption) (rsp *IamTenantServiceListThirdAccountsResponse, err error)
+	// ListThirdAuthProviders 获取第三方认证源列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAuthProviders(ctx context.Context, req *IamTenantServiceListThirdAuthProvidersRequest, opts ...http.CallOption) (rsp *IamTenantServiceListThirdAuthProvidersResponse, err error)
 	// ListThirdOAuthProviders 获取当前租户可用的第三方 OAuth 员工登录项
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	ListThirdOAuthProviders(ctx context.Context, req *IamTenantServiceListThirdOAuthProvidersRequest, opts ...http.CallOption) (rsp *IamTenantServiceListThirdOAuthProvidersResponse, err error)
@@ -5329,6 +5383,25 @@ func (c *IamTenantServiceHTTPClientImpl) CreateThirdAuthURL(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationIamTenantServiceCreateThirdAuthURL),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CreateUploadCredential 为当前目录已授权的管理字段申请临时直传，权限跟随业务写入操作。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) CreateUploadCredential(ctx context.Context, in *IamTenantServiceCreateUploadCredentialRequest, opts ...http.CallOption) (*IamTenantServiceCreateUploadCredentialResponse, error) {
+	var out IamTenantServiceCreateUploadCredentialResponse
+	pattern := "/api/tenant/v1/base/iam/uploadCredentials"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceCreateUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6334,24 +6407,6 @@ func (c *IamTenantServiceHTTPClientImpl) GetTenantPolicyTree(ctx context.Context
 	return &out, nil
 }
 
-// GetThirdAuthProviderSettings 查询本单位员工登录应用设置，不返回密钥
-// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-func (c *IamTenantServiceHTTPClientImpl) GetThirdAuthProviderSettings(ctx context.Context, in *IamTenantServiceGetThirdAuthProviderSettingsRequest, opts ...http.CallOption) (*IamTenantServiceGetThirdAuthProviderSettingsResponse, error) {
-	var out IamTenantServiceGetThirdAuthProviderSettingsResponse
-	pattern := "/api/tenant/v1/base/iam/thirdAuthProviderSettings"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationIamTenantServiceGetThirdAuthProviderSettings),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // GetTimestamp 获取当前时间戳 秒
 // [自定义] 免登录，无需 IAM 权限或租户 ID。
 func (c *IamTenantServiceHTTPClientImpl) GetTimestamp(ctx context.Context, in *IamTenantServiceGetTimestampRequest, opts ...http.CallOption) (*IamTenantServiceGetTimestampResponse, error) {
@@ -6721,6 +6776,44 @@ func (c *IamTenantServiceHTTPClientImpl) ListStaffRecords(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationIamTenantServiceListStaffRecords),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListThirdAccounts 获取第三方 OAuth 员工账号绑定列表
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) ListThirdAccounts(ctx context.Context, in *IamTenantServiceListThirdAccountsRequest, opts ...http.CallOption) (*IamTenantServiceListThirdAccountsResponse, error) {
+	var out IamTenantServiceListThirdAccountsResponse
+	pattern := "/api/tenant/v1/base/iam/thirdAccounts:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceListThirdAccounts),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListThirdAuthProviders 获取第三方认证源列表
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) ListThirdAuthProviders(ctx context.Context, in *IamTenantServiceListThirdAuthProvidersRequest, opts ...http.CallOption) (*IamTenantServiceListThirdAuthProvidersResponse, error) {
+	var out IamTenantServiceListThirdAuthProvidersResponse
+	pattern := "/api/tenant/v1/base/iam/thirdAuthProviders:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceListThirdAuthProviders),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

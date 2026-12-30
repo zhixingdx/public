@@ -23,6 +23,9 @@ const (
 	publicHTTPMaxRedirects          = 3
 )
 
+// ErrResolvedAddressDenied 标识解析结果未通过出站策略，不包含实际地址和主机名。
+var ErrResolvedAddressDenied = errors.New("外部 HTTP 主机解析到不允许的地址")
+
 // publicNonInternetPrefixes 补充 Go 标准库仍可能判为全局单播、但不应由公网请求访问的特殊用途网段。
 var publicNonInternetPrefixes = []netip.Prefix{
 	netip.MustParsePrefix("0.0.0.0/8"),
@@ -206,7 +209,7 @@ func resolvePublicIPs(ctx context.Context, host string, resolver ipResolver, pol
 	ips := make([]net.IP, 0, len(addresses))
 	for _, address := range addresses {
 		if isForbiddenPublicIP(address.IP) && !allowsPrivateTarget(host, address.IP, policies...) {
-			return nil, fmt.Errorf("外部 HTTP 主机解析到不允许的地址")
+			return nil, ErrResolvedAddressDenied
 		}
 		ips = append(ips, address.IP)
 	}

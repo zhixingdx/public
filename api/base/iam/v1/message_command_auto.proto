@@ -569,7 +569,7 @@ message IamTenantServiceCreateThirdAuthURLRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string redirect_uri = 3 [(buf.validate.field).string = {
     min_len: 1
@@ -602,7 +602,7 @@ message IamTenantServiceProvisionMyStaffRequest {
   // 本次平台用户登录使用的客户端 ID，必须命中配置和用户绑定。
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   // 本次 OAuth 登录命中的第三方账号绑定 ID，必须与 base-user 用户会话一致。
   string oauth_account_id = 3 [(buf.validate.field).string = {
@@ -853,6 +853,8 @@ message IamTenantServiceGetSecuritySummaryResponse {
   uint32 remaining_recovery_codes = 4;
   repeated base.auth.v1.PasskeyRegistration passkeys = 5;
   repeated base.auth.v1.TrustedDeviceRegistration devices = 6;
+  // 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+  bool passkey_available = 7;
 }
 message IamTenantServiceBeginTotpEnrollmentRequest {}
 message IamTenantServiceBeginTotpEnrollmentResponse {
@@ -1223,6 +1225,37 @@ message IamTenantServiceAssignRoleMembersRequest {
 }
 message IamTenantServiceAssignRoleMembersResponse {
   bool value = 1;
+}
+message IamTenantServiceCreateUploadCredentialRequest {
+  string type = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string filename = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  int64 size_bytes = 3 [(buf.validate.field).int64.gt = 0];
+  string purpose = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 64
+  }];
+  string resource_id = 5 [(buf.validate.field).string.max_len = 255];
+  string kind = 6 [(buf.validate.field).string.max_len = 64];
+  // 仅从已有资源新建草稿时填 addDraft；新建记录和编辑由资源 ID 是否存在区分。
+  string action = 7 [(buf.validate.field).string = {
+    in: [
+      "",
+      "addDraft"
+    ]
+  }];
+}
+message IamTenantServiceCreateUploadCredentialResponse {
+  string upload_url = 1;
+  reserved 2;
+  reserved "cdnHost";
+  // 私有临时预览地址。保存时须由服务端转正，不能持久保存预签名。
+  string access_url = 3;
 }
 message IamTenantServiceCreateMyUploadCredentialRequest {
   reserved 1, 4, 5, 6;
@@ -1623,10 +1656,6 @@ message IamTenantServiceListMyOAuthTenantsResponse {
   int64 count = 4;
   int32 total_pages = 5;
 }
-message IamTenantServiceGetThirdAuthProviderSettingsRequest {}
-message IamTenantServiceGetThirdAuthProviderSettingsResponse {
-  repeated ThirdAuthProviderSettings data = 1;
-}
 message IamTenantServiceUpdateThirdAuthProviderSettingsRequest {
   string provider = 1 [(buf.validate.field).string = {
     min_bytes: 1
@@ -1635,7 +1664,7 @@ message IamTenantServiceUpdateThirdAuthProviderSettingsRequest {
   ThirdAuthProviderOptions options = 2 [(buf.validate.field).required = true];
   string client_id = 3 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string client_secret = 4 [(buf.validate.field).string = {max_bytes: 2047}];
   bool switch = 5;
@@ -1643,7 +1672,9 @@ message IamTenantServiceUpdateThirdAuthProviderSettingsRequest {
   string protocol = 8;
   string issuer = 9 [(buf.validate.field).string = {max_bytes: 400}];
   bool auto_create = 10;
-  bool tenant_exclusive = 11;
+  reserved 11;
+  // 本站公开图标，仅允许 HTTPS 或当前员工已获准的临时上传。
+  string logo = 12 [(buf.validate.field).string = {max_bytes: 1023}];
   string name = 7 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 128
@@ -1672,7 +1703,7 @@ message IamTenantServiceLoginByThirdOAuthCodeRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   // 授权码
   string code = 3 [(buf.validate.field).string = {

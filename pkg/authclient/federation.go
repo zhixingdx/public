@@ -9,6 +9,15 @@ import (
 	"github.com/zhixingdx/public/pkg/thirdlogin"
 )
 
+// SetOAuthEndpoints 将三个目录声明的标准 OAuth 端点统一投影到 Auth 的策略。
+// 配置完整 URL 时允许授权、令牌和用户信息服务使用不同的域名。
+func SetOAuthEndpoints(p *auth.FederationPolicy, base, authorize, token, userInfo, method string) {
+	p.AuthorizationUrl = FederationEndpoint(base, authorize)
+	p.TokenUrl = FederationEndpoint(base, token)
+	p.UserInfoUrl = FederationEndpoint(base, userInfo)
+	p.UserInfoMethod = strings.ToUpper(method)
+}
+
 // FederationRef 只定位本工作负载目录内的认证源。主名与目录由 Auth 从 mTLS 获取。
 func FederationRef(tenant, provider, client, revision string) *auth.FederationRef {
 	return &auth.FederationRef{TenantId: tenant, Provider: provider, ClientId: client, Revision: revision}

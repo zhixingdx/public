@@ -58,11 +58,32 @@ func ParseManagedPath(key string) (ManagedPath, bool) {
 	default:
 		return ManagedPath{}, false
 	}
-	m.Service, m.Tail, _ = strings.Cut(rest, "/")
-	if !managedID.MatchString(m.Subject) || !meta.ValidWorkloadName(m.Service) || m.Tail == "" || managedScope.MatchString("/"+m.Tail) || kind == "module" && m.Subject != m.Service {
+	// 模块主体已标识所属服务，只有个人分区需要在主体目录下再记录服务。
+	if kind == "module" {
+		if strings.HasPrefix(rest, m.Subject+"/") {
+			return ManagedPath{}, false
+		}
+		m.Service, m.Tail = m.Subject, rest
+	} else {
+		m.Service, m.Tail, _ = strings.Cut(rest, "/")
+	}
+	if !managedID.MatchString(m.Subject) || !meta.ValidWorkloadName(m.Service) || m.Tail == "" || managedScope.MatchString("/"+m.Tail) {
 		return ManagedPath{}, false
 	}
 	return m, true
+}
+
+// PrivateModuleTail 从完整对象路径取出指定服务的业务相对路径。拒绝嵌套归属和临时目录。
+func PrivateModuleTail(fullPath, service string) (string, bool) {
+	_, suffix, ok := strings.Cut(fullPath, "/private/")
+	if !ok || strings.Contains(suffix, "/private/") || path.Clean(fullPath) != fullPath {
+		return "", false
+	}
+	m, ok := ParseManagedPath(suffix)
+	if !ok || m.Kind != "module" || m.Service != service {
+		return "", false
+	}
+	return m.Tail, true
 }
 
 // matchManaged 只选择首个分区的同服务正式对象，不会跳过外层归属去匹配业务子目录。

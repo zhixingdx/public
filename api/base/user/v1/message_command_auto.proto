@@ -246,7 +246,7 @@ message UserPlatformServiceDeleteThirdAccountSyncRequest {
   }];
   string client_id = 3 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   // 仅处理接口使用：缺省或 PREVIEW 只预览，显式 EXECUTE
   // 才写入；清理接口忽略此字段。
@@ -277,7 +277,7 @@ message UserPlatformServiceProcessThirdAccountSyncRequest {
   }];
   string client_id = 3 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   // 仅处理接口使用：缺省或 PREVIEW 只预览，显式 EXECUTE
   // 才写入；清理接口忽略此字段。
@@ -304,7 +304,7 @@ message UserPlatformServiceStartProfileBackfillRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   repeated string fields = 3 [(buf.validate.field).repeated = {
     min_items: 1
@@ -450,7 +450,7 @@ message UserTenantServiceCreateThirdAuthURLRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   string redirect_uri = 3 [(buf.validate.field).string = {
     min_len: 1
@@ -1056,7 +1056,7 @@ message UserTenantServiceLoginByThirdOAuthCodeRequest {
   }];
   string client_id = 2 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 127
   }];
   // 授权码
   string code = 3 [(buf.validate.field).string = {
@@ -1141,6 +1141,8 @@ message UserTenantServiceGetSecuritySummaryResponse {
   uint32 remaining_recovery_codes = 4;
   repeated base.auth.v1.PasskeyRegistration passkeys = 5;
   repeated base.auth.v1.TrustedDeviceRegistration devices = 6;
+  // 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+  bool passkey_available = 7;
 }
 message UserTenantServiceBeginTotpEnrollmentRequest {}
 message UserTenantServiceBeginTotpEnrollmentResponse {

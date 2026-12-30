@@ -13,6 +13,23 @@ import (
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 )
 
+// securityOrigin 仅供展示能力判断。同源 GET 常省略 Origin，界面可补充仅含来源的提示。
+// 无法确定时关闭入口。该提示不参与登录、站点选择或 WebAuthn 验证。
+func securityOrigin(r *http.Request) string {
+	if r == nil {
+		return ""
+	}
+	raw := r.Header.Get("Origin")
+	if raw == "" {
+		raw = r.Header.Get("X-Pivot-Client-Origin")
+	}
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" || u.User != nil || u.Hostname() == "" || raw != "https://"+u.Host || len(raw) > 512 {
+		return ""
+	}
+	return "https://" + strings.ToLower(u.Host)
+}
+
 // CookieScope 由部署固定，命名空间与网关选取的 Cookie 名一致。业务服务的证书名可独立变更。
 type CookieScope struct {
 	Domain    identity.Domain

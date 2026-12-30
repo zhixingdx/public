@@ -111,6 +111,8 @@ const (
 	IamTenantService_GetStaffCollectionCache_FullMethodName         = "/base.iam.v1.IamTenantService/GetStaffCollectionCache"
 	IamTenantService_GetStaffCache_FullMethodName                   = "/base.iam.v1.IamTenantService/GetStaffCache"
 	IamTenantService_BatchGetStaffCaches_FullMethodName             = "/base.iam.v1.IamTenantService/BatchGetStaffCaches"
+	IamTenantService_ListThirdAccounts_FullMethodName               = "/base.iam.v1.IamTenantService/ListThirdAccounts"
+	IamTenantService_ListThirdAuthProviders_FullMethodName          = "/base.iam.v1.IamTenantService/ListThirdAuthProviders"
 	IamTenantService_QueryRecycledStaffMembers_FullMethodName       = "/base.iam.v1.IamTenantService/QueryRecycledStaffMembers"
 	IamTenantService_RestoreStaff_FullMethodName                    = "/base.iam.v1.IamTenantService/RestoreStaff"
 	IamTenantService_CloseStaff_FullMethodName                      = "/base.iam.v1.IamTenantService/CloseStaff"
@@ -171,6 +173,7 @@ const (
 	IamTenantService_ReplaceRoleMembers_FullMethodName              = "/base.iam.v1.IamTenantService/ReplaceRoleMembers"
 	IamTenantService_RemoveRoleMembers_FullMethodName               = "/base.iam.v1.IamTenantService/RemoveRoleMembers"
 	IamTenantService_AssignRoleMembers_FullMethodName               = "/base.iam.v1.IamTenantService/AssignRoleMembers"
+	IamTenantService_CreateUploadCredential_FullMethodName          = "/base.iam.v1.IamTenantService/CreateUploadCredential"
 	IamTenantService_CreateMyUploadCredential_FullMethodName        = "/base.iam.v1.IamTenantService/CreateMyUploadCredential"
 	IamTenantService_GetDepartmentMembers_FullMethodName            = "/base.iam.v1.IamTenantService/GetDepartmentMembers"
 	IamTenantService_CreateInviteLink_FullMethodName                = "/base.iam.v1.IamTenantService/CreateInviteLink"
@@ -181,7 +184,6 @@ const (
 	IamTenantService_QueryAccessibleStaffMembers_FullMethodName     = "/base.iam.v1.IamTenantService/QueryAccessibleStaffMembers"
 	IamTenantService_ListStaffRecords_FullMethodName                = "/base.iam.v1.IamTenantService/ListStaffRecords"
 	IamTenantService_ListMyOAuthTenants_FullMethodName              = "/base.iam.v1.IamTenantService/ListMyOAuthTenants"
-	IamTenantService_GetThirdAuthProviderSettings_FullMethodName    = "/base.iam.v1.IamTenantService/GetThirdAuthProviderSettings"
 	IamTenantService_UpdateThirdAuthProviderSettings_FullMethodName = "/base.iam.v1.IamTenantService/UpdateThirdAuthProviderSettings"
 	IamTenantService_ListThirdOAuthProviders_FullMethodName         = "/base.iam.v1.IamTenantService/ListThirdOAuthProviders"
 	IamTenantService_LoginByThirdOAuthCode_FullMethodName           = "/base.iam.v1.IamTenantService/LoginByThirdOAuthCode"
@@ -461,6 +463,12 @@ type IamTenantServiceClient interface {
 	// 批量读取人员缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetStaffCaches(ctx context.Context, in *IamTenantServiceBatchGetStaffCachesRequest, opts ...grpc.CallOption) (*IamTenantServiceBatchGetStaffCachesResponse, error)
+	// 获取第三方 OAuth 员工账号绑定列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAccounts(ctx context.Context, in *IamTenantServiceListThirdAccountsRequest, opts ...grpc.CallOption) (*IamTenantServiceListThirdAccountsResponse, error)
+	// 获取第三方认证源列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAuthProviders(ctx context.Context, in *IamTenantServiceListThirdAuthProvidersRequest, opts ...grpc.CallOption) (*IamTenantServiceListThirdAuthProvidersResponse, error)
 	// 核对指定员工当前的回收记录。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryRecycledStaffMembers(ctx context.Context, in *IamTenantServiceQueryRecycledStaffMembersRequest, opts ...grpc.CallOption) (*IamTenantServiceQueryRecycledStaffMembersResponse, error)
@@ -641,6 +649,9 @@ type IamTenantServiceClient interface {
 	// 添加角色的员工
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	AssignRoleMembers(ctx context.Context, in *IamTenantServiceAssignRoleMembersRequest, opts ...grpc.CallOption) (*IamTenantServiceAssignRoleMembersResponse, error)
+	// 为当前目录已授权的管理字段申请临时直传，权限跟随业务写入操作。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateUploadCredential(ctx context.Context, in *IamTenantServiceCreateUploadCredentialRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateUploadCredentialResponse, error)
 	// 获取上传凭证
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreateMyUploadCredential(ctx context.Context, in *IamTenantServiceCreateMyUploadCredentialRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateMyUploadCredentialResponse, error)
@@ -671,9 +682,6 @@ type IamTenantServiceClient interface {
 	// OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	// [自定义] 须核验 OAuth 访问令牌，按令牌所属应用及授权范围查询本人绑定的租户。
 	ListMyOAuthTenants(ctx context.Context, in *IamTenantServiceListMyOAuthTenantsRequest, opts ...grpc.CallOption) (*IamTenantServiceListMyOAuthTenantsResponse, error)
-	// 查询本单位员工登录应用设置，不返回密钥
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	GetThirdAuthProviderSettings(ctx context.Context, in *IamTenantServiceGetThirdAuthProviderSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceGetThirdAuthProviderSettingsResponse, error)
 	// 配置本单位员工登录应用，支持启停和密钥轮换
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateThirdAuthProviderSettings(ctx context.Context, in *IamTenantServiceUpdateThirdAuthProviderSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceUpdateThirdAuthProviderSettingsResponse, error)
@@ -1593,6 +1601,26 @@ func (c *iamTenantServiceClient) BatchGetStaffCaches(ctx context.Context, in *Ia
 	return out, nil
 }
 
+func (c *iamTenantServiceClient) ListThirdAccounts(ctx context.Context, in *IamTenantServiceListThirdAccountsRequest, opts ...grpc.CallOption) (*IamTenantServiceListThirdAccountsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceListThirdAccountsResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_ListThirdAccounts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) ListThirdAuthProviders(ctx context.Context, in *IamTenantServiceListThirdAuthProvidersRequest, opts ...grpc.CallOption) (*IamTenantServiceListThirdAuthProvidersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceListThirdAuthProvidersResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_ListThirdAuthProviders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *iamTenantServiceClient) QueryRecycledStaffMembers(ctx context.Context, in *IamTenantServiceQueryRecycledStaffMembersRequest, opts ...grpc.CallOption) (*IamTenantServiceQueryRecycledStaffMembersResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceQueryRecycledStaffMembersResponse)
@@ -2193,6 +2221,16 @@ func (c *iamTenantServiceClient) AssignRoleMembers(ctx context.Context, in *IamT
 	return out, nil
 }
 
+func (c *iamTenantServiceClient) CreateUploadCredential(ctx context.Context, in *IamTenantServiceCreateUploadCredentialRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateUploadCredentialResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceCreateUploadCredentialResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_CreateUploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *iamTenantServiceClient) CreateMyUploadCredential(ctx context.Context, in *IamTenantServiceCreateMyUploadCredentialRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateMyUploadCredentialResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceCreateMyUploadCredentialResponse)
@@ -2287,16 +2325,6 @@ func (c *iamTenantServiceClient) ListMyOAuthTenants(ctx context.Context, in *Iam
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceListMyOAuthTenantsResponse)
 	err := c.cc.Invoke(ctx, IamTenantService_ListMyOAuthTenants_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *iamTenantServiceClient) GetThirdAuthProviderSettings(ctx context.Context, in *IamTenantServiceGetThirdAuthProviderSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceGetThirdAuthProviderSettingsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(IamTenantServiceGetThirdAuthProviderSettingsResponse)
-	err := c.cc.Invoke(ctx, IamTenantService_GetThirdAuthProviderSettings_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2607,6 +2635,12 @@ type IamTenantServiceServer interface {
 	// 批量读取人员缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BatchGetStaffCaches(context.Context, *IamTenantServiceBatchGetStaffCachesRequest) (*IamTenantServiceBatchGetStaffCachesResponse, error)
+	// 获取第三方 OAuth 员工账号绑定列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAccounts(context.Context, *IamTenantServiceListThirdAccountsRequest) (*IamTenantServiceListThirdAccountsResponse, error)
+	// 获取第三方认证源列表
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListThirdAuthProviders(context.Context, *IamTenantServiceListThirdAuthProvidersRequest) (*IamTenantServiceListThirdAuthProvidersResponse, error)
 	// 核对指定员工当前的回收记录。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	QueryRecycledStaffMembers(context.Context, *IamTenantServiceQueryRecycledStaffMembersRequest) (*IamTenantServiceQueryRecycledStaffMembersResponse, error)
@@ -2787,6 +2821,9 @@ type IamTenantServiceServer interface {
 	// 添加角色的员工
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	AssignRoleMembers(context.Context, *IamTenantServiceAssignRoleMembersRequest) (*IamTenantServiceAssignRoleMembersResponse, error)
+	// 为当前目录已授权的管理字段申请临时直传，权限跟随业务写入操作。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateUploadCredential(context.Context, *IamTenantServiceCreateUploadCredentialRequest) (*IamTenantServiceCreateUploadCredentialResponse, error)
 	// 获取上传凭证
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreateMyUploadCredential(context.Context, *IamTenantServiceCreateMyUploadCredentialRequest) (*IamTenantServiceCreateMyUploadCredentialResponse, error)
@@ -2817,9 +2854,6 @@ type IamTenantServiceServer interface {
 	// OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	// [自定义] 须核验 OAuth 访问令牌，按令牌所属应用及授权范围查询本人绑定的租户。
 	ListMyOAuthTenants(context.Context, *IamTenantServiceListMyOAuthTenantsRequest) (*IamTenantServiceListMyOAuthTenantsResponse, error)
-	// 查询本单位员工登录应用设置，不返回密钥
-	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-	GetThirdAuthProviderSettings(context.Context, *IamTenantServiceGetThirdAuthProviderSettingsRequest) (*IamTenantServiceGetThirdAuthProviderSettingsResponse, error)
 	// 配置本单位员工登录应用，支持启停和密钥轮换
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateThirdAuthProviderSettings(context.Context, *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) (*IamTenantServiceUpdateThirdAuthProviderSettingsResponse, error)
@@ -3109,6 +3143,12 @@ func (UnimplementedIamTenantServiceServer) GetStaffCache(context.Context, *IamTe
 func (UnimplementedIamTenantServiceServer) BatchGetStaffCaches(context.Context, *IamTenantServiceBatchGetStaffCachesRequest) (*IamTenantServiceBatchGetStaffCachesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetStaffCaches not implemented")
 }
+func (UnimplementedIamTenantServiceServer) ListThirdAccounts(context.Context, *IamTenantServiceListThirdAccountsRequest) (*IamTenantServiceListThirdAccountsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAccounts not implemented")
+}
+func (UnimplementedIamTenantServiceServer) ListThirdAuthProviders(context.Context, *IamTenantServiceListThirdAuthProvidersRequest) (*IamTenantServiceListThirdAuthProvidersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAuthProviders not implemented")
+}
 func (UnimplementedIamTenantServiceServer) QueryRecycledStaffMembers(context.Context, *IamTenantServiceQueryRecycledStaffMembersRequest) (*IamTenantServiceQueryRecycledStaffMembersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryRecycledStaffMembers not implemented")
 }
@@ -3289,6 +3329,9 @@ func (UnimplementedIamTenantServiceServer) RemoveRoleMembers(context.Context, *I
 func (UnimplementedIamTenantServiceServer) AssignRoleMembers(context.Context, *IamTenantServiceAssignRoleMembersRequest) (*IamTenantServiceAssignRoleMembersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AssignRoleMembers not implemented")
 }
+func (UnimplementedIamTenantServiceServer) CreateUploadCredential(context.Context, *IamTenantServiceCreateUploadCredentialRequest) (*IamTenantServiceCreateUploadCredentialResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateUploadCredential not implemented")
+}
 func (UnimplementedIamTenantServiceServer) CreateMyUploadCredential(context.Context, *IamTenantServiceCreateMyUploadCredentialRequest) (*IamTenantServiceCreateMyUploadCredentialResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateMyUploadCredential not implemented")
 }
@@ -3318,9 +3361,6 @@ func (UnimplementedIamTenantServiceServer) ListStaffRecords(context.Context, *Ia
 }
 func (UnimplementedIamTenantServiceServer) ListMyOAuthTenants(context.Context, *IamTenantServiceListMyOAuthTenantsRequest) (*IamTenantServiceListMyOAuthTenantsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyOAuthTenants not implemented")
-}
-func (UnimplementedIamTenantServiceServer) GetThirdAuthProviderSettings(context.Context, *IamTenantServiceGetThirdAuthProviderSettingsRequest) (*IamTenantServiceGetThirdAuthProviderSettingsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetThirdAuthProviderSettings not implemented")
 }
 func (UnimplementedIamTenantServiceServer) UpdateThirdAuthProviderSettings(context.Context, *IamTenantServiceUpdateThirdAuthProviderSettingsRequest) (*IamTenantServiceUpdateThirdAuthProviderSettingsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateThirdAuthProviderSettings not implemented")
@@ -4972,6 +5012,42 @@ func _IamTenantService_BatchGetStaffCaches_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IamTenantService_ListThirdAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceListThirdAccountsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).ListThirdAccounts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_ListThirdAccounts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).ListThirdAccounts(ctx, req.(*IamTenantServiceListThirdAccountsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_ListThirdAuthProviders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceListThirdAuthProvidersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).ListThirdAuthProviders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_ListThirdAuthProviders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).ListThirdAuthProviders(ctx, req.(*IamTenantServiceListThirdAuthProvidersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IamTenantService_QueryRecycledStaffMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IamTenantServiceQueryRecycledStaffMembersRequest)
 	if err := dec(in); err != nil {
@@ -6052,6 +6128,24 @@ func _IamTenantService_AssignRoleMembers_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IamTenantService_CreateUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceCreateUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).CreateUploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_CreateUploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).CreateUploadCredential(ctx, req.(*IamTenantServiceCreateUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IamTenantService_CreateMyUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IamTenantServiceCreateMyUploadCredentialRequest)
 	if err := dec(in); err != nil {
@@ -6228,24 +6322,6 @@ func _IamTenantService_ListMyOAuthTenants_Handler(srv interface{}, ctx context.C
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IamTenantServiceServer).ListMyOAuthTenants(ctx, req.(*IamTenantServiceListMyOAuthTenantsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _IamTenantService_GetThirdAuthProviderSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(IamTenantServiceGetThirdAuthProviderSettingsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(IamTenantServiceServer).GetThirdAuthProviderSettings(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: IamTenantService_GetThirdAuthProviderSettings_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(IamTenantServiceServer).GetThirdAuthProviderSettings(ctx, req.(*IamTenantServiceGetThirdAuthProviderSettingsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6672,6 +6748,14 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _IamTenantService_BatchGetStaffCaches_Handler,
 		},
 		{
+			MethodName: "ListThirdAccounts",
+			Handler:    _IamTenantService_ListThirdAccounts_Handler,
+		},
+		{
+			MethodName: "ListThirdAuthProviders",
+			Handler:    _IamTenantService_ListThirdAuthProviders_Handler,
+		},
+		{
 			MethodName: "QueryRecycledStaffMembers",
 			Handler:    _IamTenantService_QueryRecycledStaffMembers_Handler,
 		},
@@ -6912,6 +6996,10 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _IamTenantService_AssignRoleMembers_Handler,
 		},
 		{
+			MethodName: "CreateUploadCredential",
+			Handler:    _IamTenantService_CreateUploadCredential_Handler,
+		},
+		{
 			MethodName: "CreateMyUploadCredential",
 			Handler:    _IamTenantService_CreateMyUploadCredential_Handler,
 		},
@@ -6950,10 +7038,6 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListMyOAuthTenants",
 			Handler:    _IamTenantService_ListMyOAuthTenants_Handler,
-		},
-		{
-			MethodName: "GetThirdAuthProviderSettings",
-			Handler:    _IamTenantService_GetThirdAuthProviderSettings_Handler,
 		},
 		{
 			MethodName: "UpdateThirdAuthProviderSettings",

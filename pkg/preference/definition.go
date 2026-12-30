@@ -65,7 +65,7 @@ func resolve(o Owner, channel, kind, name string) (Key, error) {
 			k.ScopeKind, k.ScopeKey = "identity", o.IdentityID
 		}
 	case "table":
-		if o.Kind != identity.Staff || o.Directory != "platform" {
+		if o.Kind != identity.Staff {
 			return Key{}, ErrForbidden
 		}
 		// 表格键由业务页面定义。持久化筛选值另由 validFilters 逐表校验。

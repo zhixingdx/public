@@ -3878,8 +3878,10 @@ type MemberMemberServiceGetSecuritySummaryResponse struct {
 	RemainingRecoveryCodes uint32                          `protobuf:"varint,4,opt,name=remaining_recovery_codes,json=remainingRecoveryCodes,proto3" json:"remaining_recovery_codes,omitempty"`
 	Passkeys               []*v1.PasskeyRegistration       `protobuf:"bytes,5,rep,name=passkeys,proto3" json:"passkeys,omitempty"`
 	Devices                []*v1.TrustedDeviceRegistration `protobuf:"bytes,6,rep,name=devices,proto3" json:"devices,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+	PasskeyAvailable bool `protobuf:"varint,7,opt,name=passkey_available,json=passkeyAvailable,proto3" json:"passkey_available,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *MemberMemberServiceGetSecuritySummaryResponse) Reset() {
@@ -3952,6 +3954,13 @@ func (x *MemberMemberServiceGetSecuritySummaryResponse) GetDevices() []*v1.Trust
 		return x.Devices
 	}
 	return nil
+}
+
+func (x *MemberMemberServiceGetSecuritySummaryResponse) GetPasskeyAvailable() bool {
+	if x != nil {
+		return x.PasskeyAvailable
+	}
+	return false
 }
 
 type MemberMemberServiceBeginTotpEnrollmentRequest struct {
@@ -6922,7 +6931,7 @@ const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"expires_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xad\x01\n" +
 	"/MemberMemberServiceLoginByWechatMiniCodeRequest\x12&\n" +
-	"\tclient_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12#\n" +
+	"\tclient_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12#\n" +
 	"\ajs_code\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x06jsCode\x12-\n" +
 	"\rsecond_factor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"\xa7\x01\n" +
@@ -6932,7 +6941,7 @@ const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	"bindTicket\x125\n" +
 	"\x04auth\x18\x03 \x01(\v2!.shared.member.v1.MemberAuthReplyR\x04auth\"\xd3\x01\n" +
 	"0MemberMemberServiceLoginByWechatMiniPhoneRequest\x12&\n" +
-	"\tclient_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12\x1e\n" +
+	"\tclient_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04code\x12(\n" +
 	"\vbind_ticket\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\n" +
@@ -6950,7 +6959,7 @@ const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	"expires_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xcf\x01\n" +
 	",MemberMemberServiceCreateThirdAuthURLRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12-\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12-\n" +
 	"\fredirect_uri\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectUri\x12!\n" +
 	"\apurpose\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\apurpose\"j\n" +
@@ -6959,7 +6968,7 @@ const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	"\x05state\x18\x02 \x01(\tR\x05state\"\x99\x02\n" +
 	"*MemberMemberServiceLoginByThirdCodeRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12\x1e\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12\x1e\n" +
 	"\x04code\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\bR\x04code\x12 \n" +
 	"\x05state\x18\x04 \x01(\tB\n" +
@@ -7009,14 +7018,15 @@ const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	".MemberMemberServiceDecideAuthorizationResponse\x12!\n" +
 	"\fredirect_uri\x18\x01 \x01(\tR\vredirectUri\x12'\n" +
 	"\x0fdevice_complete\x18\x02 \x01(\bR\x0edeviceComplete\".\n" +
-	",MemberMemberServiceGetSecuritySummaryRequest\"\xda\x02\n" +
+	",MemberMemberServiceGetSecuritySummaryRequest\"\x87\x03\n" +
 	"-MemberMemberServiceGetSecuritySummaryResponse\x12'\n" +
 	"\x0fsubject_version\x18\x01 \x01(\x04R\x0esubjectVersion\x12!\n" +
 	"\fhas_password\x18\x02 \x01(\bR\vhasPassword\x12!\n" +
 	"\ftotp_enabled\x18\x03 \x01(\bR\vtotpEnabled\x128\n" +
 	"\x18remaining_recovery_codes\x18\x04 \x01(\rR\x16remainingRecoveryCodes\x12=\n" +
 	"\bpasskeys\x18\x05 \x03(\v2!.base.auth.v1.PasskeyRegistrationR\bpasskeys\x12A\n" +
-	"\adevices\x18\x06 \x03(\v2'.base.auth.v1.TrustedDeviceRegistrationR\adevices\"/\n" +
+	"\adevices\x18\x06 \x03(\v2'.base.auth.v1.TrustedDeviceRegistrationR\adevices\x12+\n" +
+	"\x11passkey_available\x18\a \x01(\bR\x10passkeyAvailable\"/\n" +
 	"-MemberMemberServiceBeginTotpEnrollmentRequest\"\x9b\x01\n" +
 	".MemberMemberServiceBeginTotpEnrollmentResponse\x12\x1c\n" +
 	"\tchallenge\x18\x01 \x01(\tR\tchallenge\x12\x10\n" +
@@ -7217,7 +7227,7 @@ const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	"\vbind_ticket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\n" +
 	"bindTicket\x12#\n" +
 	"\bprovider\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\bprovider\x12$\n" +
-	"\tclient_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\bclientId\x12\x1c\n" +
+	"\tclient_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\bclientId\x12\x1c\n" +
 	"\x04code\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04code\x12\x1e\n" +
 	"\x05state\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x05state\x12+\n" +
 	"\fredirect_uri\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vredirectUri\"\xad\x02\n" +

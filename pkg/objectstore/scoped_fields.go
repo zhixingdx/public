@@ -218,7 +218,7 @@ func (rules UploadRules) IssueForStaff(ctx context.Context, store ObjectStore, l
 		return nil, fault.ErrorBadRequest("%s", l.GetParameterErrorMsg(ctx))
 	}
 	// 平台展示资源和站点标识需要匿名访问；临时对象仍私有。
-	private := !rules.Platform && !target.options.Public
+	private := target.options.StaffAvatar || !rules.Platform && !target.options.Public
 	return IssueTemporaryUpload(ctx, store, &static.GetUploadCredentialRequest{
 		Dir: strings.ToLower(target.purpose), Private: &private, Type: q.Type, Filename: q.Filename, SizeBytes: q.SizeBytes,
 		Scope: &static.UploadScope{ActorType: "staff", ActorId: id, Purpose: target.purpose, ResourceId: target.resourceID},

@@ -3960,8 +3960,8 @@ message ThirdAuthProviderDetailReply {
   optional string issuer = 16;
   // 允许首次登录创建账号
   bool auto_create = 17;
-  // 信任本单位专属连接
-  bool tenant_exclusive = 18;
+  // 登录图标
+  optional string logo = 21;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -3993,6 +3993,77 @@ message OneThirdAuthProviderRequest {
 }
 message MultiThirdAuthProviderRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message ListThirdAuthProviderRequest {
+  // ID
+  optional string id = 1;
+  // 服务商
+  optional string provider = 2;
+  // 应用标识
+  optional string client_id = 4;
+  // 启用登录
+  optional bool switch = 6;
+  // 登录按钮名称
+  optional string name = 7;
+  // 认证协议
+  optional string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  optional bool auto_create = 17;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 创建人
+  optional string creator_by_staff = 220;
+  // 更新人
+  optional string updater_by_staff = 221;
+
+  // ID 不等于
+  optional string id_not = 520;
+  // ID 包含
+  repeated string id_in = 521;
+  // ID 不包含
+  repeated string id_not_in = 522;
+  // 创建时间 大于
+  google.protobuf.Timestamp create_time_gt = 4523;
+  // 创建时间 大于等于
+  google.protobuf.Timestamp create_time_gte = 4524;
+  // 创建时间 小于
+  google.protobuf.Timestamp create_time_lt = 4525;
+  // 创建时间 小于等于
+  google.protobuf.Timestamp create_time_lte = 4526;
+  // 更新时间 大于
+  google.protobuf.Timestamp update_time_gt = 4543;
+  // 更新时间 大于等于
+  google.protobuf.Timestamp update_time_gte = 4544;
+  // 更新时间 小于
+  google.protobuf.Timestamp update_time_lt = 4545;
+  // 更新时间 小于等于
+  google.protobuf.Timestamp update_time_lte = 4546;
+  // 创建人 不等于
+  optional string creator_by_staff_not = 4900;
+  // 创建人 包含
+  repeated string creator_by_staff_in = 4901;
+  // 创建人 不包含
+  repeated string creator_by_staff_not_in = 4902;
+  // 更新人 不等于
+  optional string updater_by_staff_not = 4920;
+  // 更新人 包含
+  repeated string updater_by_staff_in = 4921;
+  // 更新人 不包含
+  repeated string updater_by_staff_not_in = 4922;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated apicommon.v1.SortOrder sort_order = 105;
 }
 // 恢复部门归档请求
 message RestoreDepartmentPortalRequest {
@@ -6839,42 +6910,16 @@ message QueryThirdAccountPortalRequest {
   optional string provider = 2;
   // 客户端ID
   optional string client_id = 3;
-  // 第三方用户ID
-  optional string provider_user_id = 4;
   // 第三方用户昵称
   optional string provider_user_name = 5;
-  // 第三方用户头像
-  optional string provider_user_avatar = 6;
-  // 统一标识
-  optional string union_id = 7;
-  // 第三方账号ID
-  optional string provider_account_id = 8;
-  // 授权范围
-  optional string scope = 9;
   // 员工ID
   optional string staff_id = 10;
-  // 组织ID
-  optional string organization_id = 11;
-  // 组织名称
-  optional string organization_name = 12;
   // 最后登录时间
   google.protobuf.Timestamp last_login_time = 13;
-  // 已验证的身份发行方
-  optional string issuer = 18;
-  // 外部稳定主体
-  optional string subject = 19;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
   google.protobuf.Timestamp update_time = 202;
-  // 区号
-  optional string phone_prefix = 207;
-  // 手机号码
-  optional string phone = 208;
-  // 邮箱
-  optional string mail = 209;
-  // 身份证号
-  optional string id_card = 249;
 
   // ID 不等于
   optional string id_not = 520;
@@ -6886,24 +6931,6 @@ message QueryThirdAccountPortalRequest {
   repeated string provider_in = 541;
   // 提供商 不包含
   repeated string provider_not_in = 542;
-  // 第三方用户ID 不等于
-  optional string provider_user_id_not = 580;
-  // 第三方用户ID 包含
-  repeated string provider_user_id_in = 581;
-  // 第三方用户ID 模糊匹配
-  optional string provider_user_id_like = 587;
-  // 统一标识 包含
-  repeated string union_id_in = 641;
-  // 统一标识 模糊匹配
-  optional string union_id_like = 647;
-  // 第三方账号ID 不等于
-  optional string provider_account_id_not = 660;
-  // 第三方账号ID 包含
-  repeated string provider_account_id_in = 661;
-  // 第三方账号ID 模糊匹配
-  optional string provider_account_id_like = 667;
-  // 授权范围 模糊匹配
-  optional string scope_like = 687;
   // 员工ID 包含
   repeated string staff_id_in = 701;
   // 最后登录时间 大于
@@ -6930,30 +6957,6 @@ message QueryThirdAccountPortalRequest {
   google.protobuf.Timestamp update_time_lt = 4545;
   // 更新时间 小于等于
   google.protobuf.Timestamp update_time_lte = 4546;
-  // 区号 不等于
-  optional string phone_prefix_not = 4640;
-  // 区号 包含
-  repeated string phone_prefix_in = 4641;
-  // 区号 不包含
-  repeated string phone_prefix_not_in = 4642;
-  // 手机号码 不等于
-  optional string phone_not = 4660;
-  // 手机号码 包含
-  repeated string phone_in = 4661;
-  // 手机号码 不包含
-  repeated string phone_not_in = 4662;
-  // 邮箱 不等于
-  optional string mail_not = 4680;
-  // 邮箱 包含
-  repeated string mail_in = 4681;
-  // 邮箱 不包含
-  repeated string mail_not_in = 4682;
-  // 身份证号 不等于
-  optional string id_card_not = 5480;
-  // 身份证号 包含
-  repeated string id_card_in = 5481;
-  // 身份证号 不包含
-  repeated string id_card_not_in = 5482;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -6970,42 +6973,16 @@ message ListThirdAccountPortalRequest {
   optional string provider = 2;
   // 客户端ID
   optional string client_id = 3;
-  // 第三方用户ID
-  optional string provider_user_id = 4;
   // 第三方用户昵称
   optional string provider_user_name = 5;
-  // 第三方用户头像
-  optional string provider_user_avatar = 6;
-  // 统一标识
-  optional string union_id = 7;
-  // 第三方账号ID
-  optional string provider_account_id = 8;
-  // 授权范围
-  optional string scope = 9;
   // 员工ID
   optional string staff_id = 10;
-  // 组织ID
-  optional string organization_id = 11;
-  // 组织名称
-  optional string organization_name = 12;
   // 最后登录时间
   google.protobuf.Timestamp last_login_time = 13;
-  // 已验证的身份发行方
-  optional string issuer = 18;
-  // 外部稳定主体
-  optional string subject = 19;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
   google.protobuf.Timestamp update_time = 202;
-  // 区号
-  optional string phone_prefix = 207;
-  // 手机号码
-  optional string phone = 208;
-  // 邮箱
-  optional string mail = 209;
-  // 身份证号
-  optional string id_card = 249;
 
   // ID 不等于
   optional string id_not = 520;
@@ -7017,24 +6994,6 @@ message ListThirdAccountPortalRequest {
   repeated string provider_in = 541;
   // 提供商 不包含
   repeated string provider_not_in = 542;
-  // 第三方用户ID 不等于
-  optional string provider_user_id_not = 580;
-  // 第三方用户ID 包含
-  repeated string provider_user_id_in = 581;
-  // 第三方用户ID 模糊匹配
-  optional string provider_user_id_like = 587;
-  // 统一标识 包含
-  repeated string union_id_in = 641;
-  // 统一标识 模糊匹配
-  optional string union_id_like = 647;
-  // 第三方账号ID 不等于
-  optional string provider_account_id_not = 660;
-  // 第三方账号ID 包含
-  repeated string provider_account_id_in = 661;
-  // 第三方账号ID 模糊匹配
-  optional string provider_account_id_like = 667;
-  // 授权范围 模糊匹配
-  optional string scope_like = 687;
   // 员工ID 包含
   repeated string staff_id_in = 701;
   // 最后登录时间 大于
@@ -7061,30 +7020,6 @@ message ListThirdAccountPortalRequest {
   google.protobuf.Timestamp update_time_lt = 4545;
   // 更新时间 小于等于
   google.protobuf.Timestamp update_time_lte = 4546;
-  // 区号 不等于
-  optional string phone_prefix_not = 4640;
-  // 区号 包含
-  repeated string phone_prefix_in = 4641;
-  // 区号 不包含
-  repeated string phone_prefix_not_in = 4642;
-  // 手机号码 不等于
-  optional string phone_not = 4660;
-  // 手机号码 包含
-  repeated string phone_in = 4661;
-  // 手机号码 不包含
-  repeated string phone_not_in = 4662;
-  // 邮箱 不等于
-  optional string mail_not = 4680;
-  // 邮箱 包含
-  repeated string mail_in = 4681;
-  // 邮箱 不包含
-  repeated string mail_not_in = 4682;
-  // 身份证号 不等于
-  optional string id_card_not = 5480;
-  // 身份证号 包含
-  repeated string id_card_in = 5481;
-  // 身份证号 不包含
-  repeated string id_card_not_in = 5482;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -7103,44 +7038,16 @@ message ThirdAccountPortalDetailReply {
   string provider = 2;
   // 客户端ID
   string client_id = 3;
-  // 第三方用户ID
-  optional string provider_user_id = 4;
   // 第三方用户昵称
   optional string provider_user_name = 5;
-  // 第三方用户头像
-  optional string provider_user_avatar = 6;
-  // 统一标识
-  optional string union_id = 7;
-  // 第三方账号ID
-  optional string provider_account_id = 8;
-  // 授权范围
-  optional string scope = 9;
   // 员工ID
   optional string staff_id = 10;
-  // 组织ID
-  optional string organization_id = 11;
-  // 组织名称
-  optional string organization_name = 12;
   // 最后登录时间
   google.protobuf.Timestamp last_login_time = 13;
-  // 已验证的身份发行方
-  optional string issuer = 18;
-  // 外部稳定主体
-  optional string subject = 19;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
   google.protobuf.Timestamp update_time = 202;
-  // 区号
-  optional string phone_prefix = 207;
-  // 手机号码
-  optional string phone = 208;
-  // 邮箱
-  optional string mail = 209;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 身份证号
-  optional string id_card = 249;
   // 边
 }
 message ThirdAccountPortalMultiReply {
@@ -7152,6 +7059,61 @@ message ThirdAccountPortalListReply {
   int32 page_size = 3;
   int64 count = 4;
   int32 total_pages = 5;
+}
+message ListThirdAuthProviderPortalRequest {
+  // ID
+  optional string id = 1;
+  // 服务商
+  optional string provider = 2;
+  // 应用标识
+  optional string client_id = 4;
+  // 启用登录
+  optional bool switch = 6;
+  // 登录按钮名称
+  optional string name = 7;
+  // 认证协议
+  optional string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  optional bool auto_create = 17;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+
+  // ID 不等于
+  optional string id_not = 520;
+  // ID 包含
+  repeated string id_in = 521;
+  // ID 不包含
+  repeated string id_not_in = 522;
+  // 创建时间 大于
+  google.protobuf.Timestamp create_time_gt = 4523;
+  // 创建时间 大于等于
+  google.protobuf.Timestamp create_time_gte = 4524;
+  // 创建时间 小于
+  google.protobuf.Timestamp create_time_lt = 4525;
+  // 创建时间 小于等于
+  google.protobuf.Timestamp create_time_lte = 4526;
+  // 更新时间 大于
+  google.protobuf.Timestamp update_time_gt = 4543;
+  // 更新时间 大于等于
+  google.protobuf.Timestamp update_time_gte = 4544;
+  // 更新时间 小于
+  google.protobuf.Timestamp update_time_lt = 4545;
+  // 更新时间 小于等于
+  google.protobuf.Timestamp update_time_lte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated apicommon.v1.SortOrder sort_order = 105;
 }
 message ThirdAuthProviderPortalDetailReply {
   // ID
@@ -7172,12 +7134,16 @@ message ThirdAuthProviderPortalDetailReply {
   optional string issuer = 16;
   // 允许首次登录创建账号
   bool auto_create = 17;
-  // 信任本单位专属连接
-  bool tenant_exclusive = 18;
+  // 登录图标
+  optional string logo = 21;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
   google.protobuf.Timestamp update_time = 202;
+  // 已托管应用凭据
+  bool configured = 19;
+  // 当前目录回调地址
+  repeated string redirect_urls = 20;
   // 边
 }
 message ThirdAuthProviderPortalMultiReply {

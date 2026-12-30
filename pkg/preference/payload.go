@@ -45,7 +45,7 @@ func decodePayload(data []byte) *structpb.Struct {
 }
 
 // pack 仅接收类型声明的字段和值。稳定序列化后按字节而非字符数限制入库和响应。
-func pack(k Key, payload *structpb.Struct) ([]byte, error) {
+func pack(owner Owner, k Key, payload *structpb.Struct) ([]byte, error) {
 	nodes := maxNodes
 	if payload == nil || !bounded(structpb.NewStructValue(payload), 1, &nodes) {
 		return nil, ErrInvalid
@@ -60,7 +60,12 @@ func pack(k Key, payload *structpb.Struct) ([]byte, error) {
 		ok = validWorkspace(obj)
 	case "table":
 		limit = tableBytes
-		ok = validTable(k.PreferenceKey, obj)
+		// 只有平台目录已登记可持久化的筛选值，租户不能借用同名表的规则。
+		name := k.PreferenceKey
+		if owner.Directory != "platform" {
+			name = ""
+		}
+		ok = validTable(name, obj)
 	}
 	if !ok {
 		return nil, ErrInvalid

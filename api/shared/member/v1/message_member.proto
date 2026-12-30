@@ -262,7 +262,7 @@ message LoginByPassportRequest {
 // LoginByWechatMiniRequest 使用微信小程序 jsCode 登录。
 message LoginByWechatMiniRequest {
   string client_id = 1
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
   string js_code = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
   // 已启用二次认证时提供动态码或一次性恢复码。
@@ -272,7 +272,7 @@ message LoginByWechatMiniRequest {
 // LoginByWechatMiniPhoneRequest 使用微信小程序手机号授权码快捷登录。
 message LoginByWechatMiniPhoneRequest {
   string client_id = 1
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
   string code = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
   string bind_ticket = 3 [ (buf.validate.field).string = {max_len : 127} ];
@@ -285,7 +285,7 @@ message GetThirdAuthURLRequest {
   string provider = 1
       [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
   string client_id = 2
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
   string redirect_uri = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
   // purpose 取值：login | bind。
@@ -303,7 +303,7 @@ message LoginByThirdCodeRequest {
   string provider = 1
       [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
   string client_id = 2
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
   string code = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 1024} ];
   string state = 4
@@ -395,7 +395,7 @@ message ListMyBindingsReply { repeated MyBindingView data = 1; }
 message BindMyThirdRequest {
   string bind_ticket = 1 [ (buf.validate.field).string = {max_len : 127} ];
   string provider = 2 [ (buf.validate.field).string = {max_len : 31} ];
-  string client_id = 3 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string client_id = 3 [ (buf.validate.field).string = {max_bytes : 127} ];
   string code = 4 [ (buf.validate.field).string = {max_len : 1024} ];
   string state = 5 [ (buf.validate.field).string = {max_len : 255} ];
   string redirect_uri = 6 [ (buf.validate.field).string = {max_len : 1023} ];

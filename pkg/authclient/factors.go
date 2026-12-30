@@ -39,14 +39,17 @@ func (f *Factors) ref() *auth.SessionReference {
 
 // GetSecuritySummary 按当前账号查询安全设置摘要。
 func (f *Factors) GetSecuritySummary(ctx context.Context) (*auth.SecuritySummary, error) {
-	reply, err := f.directory.Remote.GetSecuritySummary(ctx, &auth.GetSecuritySummaryRequest{Token: f.grant.Reference, DeviceId: f.binding.DeviceID})
+	r, _ := kh.RequestFromServerContext(ctx)
+	reply, err := f.directory.Remote.GetSecuritySummary(ctx, &auth.GetSecuritySummaryRequest{
+		Token: f.grant.Reference, DeviceId: f.binding.DeviceID, Origin: securityOrigin(r),
+	})
 	if err != nil {
 		return nil, err
 	}
 	if reply.GetSubjectVersion() != f.grant.SubjectVersion {
 		return nil, ErrSessionExpired
 	}
-	return &auth.SecuritySummary{SubjectVersion: reply.GetSubjectVersion(), HasPassword: reply.GetHasPassword(), TotpEnabled: reply.GetTotpEnabled(), RemainingRecoveryCodes: reply.GetRemainingRecoveryCodes(), Passkeys: reply.GetPasskeys(), Devices: reply.GetDevices()}, nil
+	return &auth.SecuritySummary{SubjectVersion: reply.GetSubjectVersion(), HasPassword: reply.GetHasPassword(), TotpEnabled: reply.GetTotpEnabled(), RemainingRecoveryCodes: reply.GetRemainingRecoveryCodes(), Passkeys: reply.GetPasskeys(), Devices: reply.GetDevices(), PasskeyAvailable: reply.GetPasskeyAvailable()}, nil
 }
 
 // BeginTotpEnrollment 为当前账号发起动态口令绑定。

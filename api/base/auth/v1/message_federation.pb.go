@@ -1345,7 +1345,7 @@ const file_base_auth_v1_message_federation_proto_rawDesc = "" +
 	"\rFederationRef\x12$\n" +
 	"\ttenant_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantId\x12%\n" +
 	"\bprovider\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12#\n" +
+	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12#\n" +
 	"\brevision\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\brevision\"\xa7\x05\n" +
 	"\x10FederationPolicy\x12/\n" +
 	"\bprotocol\x18\x01 \x01(\tB\x13\xbaH\x10r\x0eR\x06oauth2R\x04oidcR\bprotocol\x12 \n" +

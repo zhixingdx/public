@@ -3,6 +3,7 @@ package workflow
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
@@ -74,8 +75,12 @@ func scheduleOptions(serviceName string, s ScheduleConfig) client.ScheduleOption
 		spec.CronExpressions = []string{s.Cron}
 		intervalStr = s.Cron
 	} else {
-		spec.Intervals = []client.ScheduleIntervalSpec{{Every: s.Interval}}
-		intervalStr = s.Interval.String()
+		interval := client.ScheduleIntervalSpec{Every: s.Interval}
+		if os.Getenv("PIVOT_LOCAL_SCHEDULES") == "1" {
+			interval.Every, interval.Offset = localScheduleInterval(serviceName, s.ID, s.Interval)
+		}
+		spec.Intervals = []client.ScheduleIntervalSpec{interval}
+		intervalStr = interval.Every.String()
 	}
 
 	action := &client.ScheduleWorkflowAction{

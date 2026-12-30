@@ -756,6 +756,7 @@ type ThirdOAuthProviderItem struct {
 	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
 	Logo          *string                `protobuf:"bytes,5,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
 	AuthorizeUrl  *string                `protobuf:"bytes,6,opt,name=authorize_url,json=authorizeUrl,proto3,oneof" json:"authorize_url,omitempty"`
+	Protocol      string                 `protobuf:"bytes,7,opt,name=protocol,proto3" json:"protocol,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -828,6 +829,13 @@ func (x *ThirdOAuthProviderItem) GetLogo() string {
 func (x *ThirdOAuthProviderItem) GetAuthorizeUrl() string {
 	if x != nil && x.AuthorizeUrl != nil {
 		return *x.AuthorizeUrl
+	}
+	return ""
+}
+
+func (x *ThirdOAuthProviderItem) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
 	}
 	return ""
 }
@@ -3752,14 +3760,15 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\x05phone\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x05phone\x12\x1b\n" +
 	"\x04mail\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04mail\x12 \n" +
-	"\aid_card\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06idCard\"\xe8\x01\n" +
+	"\aid_card\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06idCard\"\x84\x02\n" +
 	"\x16ThirdOAuthProviderItem\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12#\n" +
 	"\rredirect_urls\x18\x03 \x03(\tR\fredirectUrls\x12\x12\n" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12\x17\n" +
 	"\x04logo\x18\x05 \x01(\tH\x00R\x04logo\x88\x01\x01\x12(\n" +
-	"\rauthorize_url\x18\x06 \x01(\tH\x01R\fauthorizeUrl\x88\x01\x01B\a\n" +
+	"\rauthorize_url\x18\x06 \x01(\tH\x01R\fauthorizeUrl\x88\x01\x01\x12\x1a\n" +
+	"\bprotocol\x18\a \x01(\tR\bprotocolB\a\n" +
 	"\x05_logoB\x10\n" +
 	"\x0e_authorize_url\"\xae\x01\n" +
 	"\x0fAuthConfigReply\x12,\n" +
@@ -3886,7 +3895,7 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\r_access_token\"\xf9\x01\n" +
 	"\x1bStartProfileBackfillRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12*\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12*\n" +
 	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\x03\"\x06r\x04\x10\x01\x18?R\x06fields\x12-\n" +
 	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\x12&\n" +
 	"\x05limit\x18\x05 \x01(\x03B\v\xbaH\b\"\x06\x18\xc0\x84= \x00H\x00R\x05limit\x88\x01\x01B\b\n" +
@@ -3919,7 +3928,7 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\x17ThirdAccountSyncRequest\x12$\n" +
 	"\bbatch_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\abatchId\x12%\n" +
 	"\bprovider\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12-\n" +
+	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12-\n" +
 	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\"\xc0\x01\n" +
 	"\x15ThirdAccountSyncReply\x12\x1c\n" +
 	"\tprocessed\x18\x01 \x01(\x03R\tprocessed\x12\x18\n" +
@@ -3948,7 +3957,7 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\r_phone_prefix\"\x9f\x02\n" +
 	"\x14AccountLookupRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12\x1c\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12\x1c\n" +
 	"\x02id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\x02id\x88\x01\x01\x12%\n" +
 	"\auser_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?H\x01R\x06userId\x88\x01\x01\x12/\n" +
 	"\n" +
@@ -3980,7 +3989,7 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\x16allowed_supplier_codes\x18\x01 \x03(\tR\x14allowedSupplierCodes\"\x96\x01\n" +
 	"\x16GetThirdAuthURLRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12-\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12-\n" +
 	"\fredirect_uri\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectUri\"Q\n" +
 	"\x14GetThirdAuthURLReply\x12#\n" +
@@ -4006,7 +4015,7 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\a_openid\"\xa0\x02\n" +
 	"\x0eFederatedLogin\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12\x1e\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12\x1e\n" +
 	"\x04code\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x10R\x04code\x120\n" +
 	"\fredirect_url\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\vredirectUrl\x88\x01\x01\x12#\n" +
@@ -4038,7 +4047,7 @@ const file_base_user_v1_message_auth_proto_rawDesc = "" +
 	"\r_phone_prefix\"\xaf\x02\n" +
 	"$QueryThirdAccountsWithoutMaskRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12\x1c\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12\x1c\n" +
 	"\x02id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\x02id\x88\x01\x01\x12%\n" +
 	"\auser_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?H\x01R\x06userId\x88\x01\x01\x12/\n" +
 	"\n" +

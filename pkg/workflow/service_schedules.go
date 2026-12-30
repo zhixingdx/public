@@ -7,6 +7,7 @@ import (
 	"io"
 	"reflect"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -68,6 +69,9 @@ func ensureSchedules(ctx context.Context, sc client.ScheduleClient, queue string
 		if plan.Interval < 0 || plan.Interval%time.Second != 0 || plan.Cron != strings.TrimSpace(plan.Cron) || (plan.Interval == 0) == (plan.Cron == "") {
 			return fmt.Errorf("计划 %s 须设置间隔或 Cron 其中一项", plan.ID)
 		}
+		if plan.Interval > 0 && plan.Interval < time.Minute || cronBelowMinute(plan.Cron) {
+			return fmt.Errorf("计划 %s 的补扫间隔至少为 1 分钟", plan.ID)
+		}
 		if len(plan.Description) > 512 || len(plan.Cron) > 256 || len(plan.Args) > 16 {
 			return fmt.Errorf("计划 %s 超过说明、表达式长度或参数数量限制", plan.ID)
 		}
@@ -85,6 +89,25 @@ func ensureSchedules(ctx context.Context, sc client.ScheduleClient, queue string
 		}
 	}
 	return nil
+}
+
+// cronBelowMinute 检查 Temporal 的两种秒级写法。七字段的秒位只允许单一秒值，其他语法交由服务端校验。
+func cronBelowMinute(expr string) bool {
+	expr, _, _ = strings.Cut(expr, "#")
+	fields := strings.Fields(expr)
+	if len(fields) > 0 && (strings.HasPrefix(fields[0], "CRON_TZ=") || strings.HasPrefix(fields[0], "TZ=")) {
+		fields = fields[1:]
+	}
+	if len(fields) == 2 && fields[0] == "@every" {
+		interval, _, _ := strings.Cut(fields[1], "/")
+		d, err := time.ParseDuration(interval)
+		return err == nil && d < time.Minute
+	}
+	if len(fields) == 7 {
+		_, err := strconv.Atoi(fields[0])
+		return err != nil
+	}
+	return false
 }
 
 // checkHandler 检查工作流签名和固定参数。生成计划只允许标量；手写计划的结构体须由所属服务显式校验。

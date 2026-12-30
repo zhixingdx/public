@@ -7570,8 +7570,10 @@ type UserTenantServiceGetSecuritySummaryResponse struct {
 	RemainingRecoveryCodes uint32                          `protobuf:"varint,4,opt,name=remaining_recovery_codes,json=remainingRecoveryCodes,proto3" json:"remaining_recovery_codes,omitempty"`
 	Passkeys               []*v1.PasskeyRegistration       `protobuf:"bytes,5,rep,name=passkeys,proto3" json:"passkeys,omitempty"`
 	Devices                []*v1.TrustedDeviceRegistration `protobuf:"bytes,6,rep,name=devices,proto3" json:"devices,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+	PasskeyAvailable bool `protobuf:"varint,7,opt,name=passkey_available,json=passkeyAvailable,proto3" json:"passkey_available,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *UserTenantServiceGetSecuritySummaryResponse) Reset() {
@@ -7644,6 +7646,13 @@ func (x *UserTenantServiceGetSecuritySummaryResponse) GetDevices() []*v1.Trusted
 		return x.Devices
 	}
 	return nil
+}
+
+func (x *UserTenantServiceGetSecuritySummaryResponse) GetPasskeyAvailable() bool {
+	if x != nil {
+		return x.PasskeyAvailable
+	}
+	return false
 }
 
 type UserTenantServiceBeginTotpEnrollmentRequest struct {
@@ -8834,7 +8843,7 @@ const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	"0UserPlatformServiceDeleteThirdAccountSyncRequest\x12$\n" +
 	"\bbatch_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\abatchId\x12%\n" +
 	"\bprovider\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12-\n" +
+	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12-\n" +
 	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\"\xdc\x01\n" +
 	"1UserPlatformServiceDeleteThirdAccountSyncResponse\x12\x1c\n" +
 	"\tprocessed\x18\x01 \x01(\x03R\tprocessed\x12\x18\n" +
@@ -8846,7 +8855,7 @@ const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	"1UserPlatformServiceProcessThirdAccountSyncRequest\x12$\n" +
 	"\bbatch_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\abatchId\x12%\n" +
 	"\bprovider\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12-\n" +
+	"\tclient_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12-\n" +
 	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\"\xdd\x01\n" +
 	"2UserPlatformServiceProcessThirdAccountSyncResponse\x12\x1c\n" +
 	"\tprocessed\x18\x01 \x01(\x03R\tprocessed\x12\x18\n" +
@@ -8857,7 +8866,7 @@ const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	"\bhas_more\x18\x06 \x01(\bR\ahasMore\"\x8c\x02\n" +
 	".UserPlatformServiceStartProfileBackfillRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12*\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12*\n" +
 	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\x03\"\x06r\x04\x10\x01\x18?R\x06fields\x12-\n" +
 	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\x12&\n" +
 	"\x05limit\x18\x05 \x01(\x03B\v\xbaH\b\"\x06\x18\xc0\x84= \x00H\x00R\x05limit\x88\x01\x01B\b\n" +
@@ -8950,7 +8959,7 @@ const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	"\apayload\x18\a \x01(\v2\x17.google.protobuf.StructR\apayload\"\xaa\x01\n" +
 	"*UserTenantServiceCreateThirdAuthURLRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12-\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12-\n" +
 	"\fredirect_uri\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectUri\"h\n" +
 	"+UserTenantServiceCreateThirdAuthURLResponse\x12#\n" +
@@ -9428,7 +9437,7 @@ const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	"\x05value\x18\x01 \x01(\bR\x05value\"\xbf\x02\n" +
 	"-UserTenantServiceLoginByThirdOAuthCodeRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12&\n" +
-	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientId\x12\x1e\n" +
+	"\tclient_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\bclientId\x12\x1e\n" +
 	"\x04code\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x10R\x04code\x120\n" +
 	"\fredirect_url\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\vredirectUrl\x88\x01\x01\x12#\n" +
@@ -9481,14 +9490,15 @@ const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	",UserTenantServiceDecideAuthorizationResponse\x12!\n" +
 	"\fredirect_uri\x18\x01 \x01(\tR\vredirectUri\x12'\n" +
 	"\x0fdevice_complete\x18\x02 \x01(\bR\x0edeviceComplete\",\n" +
-	"*UserTenantServiceGetSecuritySummaryRequest\"\xd8\x02\n" +
+	"*UserTenantServiceGetSecuritySummaryRequest\"\x85\x03\n" +
 	"+UserTenantServiceGetSecuritySummaryResponse\x12'\n" +
 	"\x0fsubject_version\x18\x01 \x01(\x04R\x0esubjectVersion\x12!\n" +
 	"\fhas_password\x18\x02 \x01(\bR\vhasPassword\x12!\n" +
 	"\ftotp_enabled\x18\x03 \x01(\bR\vtotpEnabled\x128\n" +
 	"\x18remaining_recovery_codes\x18\x04 \x01(\rR\x16remainingRecoveryCodes\x12=\n" +
 	"\bpasskeys\x18\x05 \x03(\v2!.base.auth.v1.PasskeyRegistrationR\bpasskeys\x12A\n" +
-	"\adevices\x18\x06 \x03(\v2'.base.auth.v1.TrustedDeviceRegistrationR\adevices\"-\n" +
+	"\adevices\x18\x06 \x03(\v2'.base.auth.v1.TrustedDeviceRegistrationR\adevices\x12+\n" +
+	"\x11passkey_available\x18\a \x01(\bR\x10passkeyAvailable\"-\n" +
 	"+UserTenantServiceBeginTotpEnrollmentRequest\"\x99\x01\n" +
 	",UserTenantServiceBeginTotpEnrollmentResponse\x12\x1c\n" +
 	"\tchallenge\x18\x01 \x01(\tR\tchallenge\x12\x10\n" +

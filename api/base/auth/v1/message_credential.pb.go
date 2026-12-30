@@ -2643,59 +2643,6 @@ func (x *SetInitialPasswordRequest) GetSecondFactor() string {
 	return ""
 }
 
-// 由 SessionReference 派生，供 GetSecuritySummary 使用。
-type GetSecuritySummaryRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
-	DeviceId      string                 `protobuf:"bytes,2,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetSecuritySummaryRequest) Reset() {
-	*x = GetSecuritySummaryRequest{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[39]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetSecuritySummaryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetSecuritySummaryRequest) ProtoMessage() {}
-
-func (x *GetSecuritySummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[39]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetSecuritySummaryRequest.ProtoReflect.Descriptor instead.
-func (*GetSecuritySummaryRequest) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{39}
-}
-
-func (x *GetSecuritySummaryRequest) GetToken() string {
-	if x != nil {
-		return x.Token
-	}
-	return ""
-}
-
-func (x *GetSecuritySummaryRequest) GetDeviceId() string {
-	if x != nil {
-		return x.DeviceId
-	}
-	return ""
-}
-
 // 由 SessionReference 派生，供 BeginTotpEnrollment 使用。
 type BeginTotpEnrollmentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2707,7 +2654,7 @@ type BeginTotpEnrollmentRequest struct {
 
 func (x *BeginTotpEnrollmentRequest) Reset() {
 	*x = BeginTotpEnrollmentRequest{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[40]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2719,7 +2666,7 @@ func (x *BeginTotpEnrollmentRequest) String() string {
 func (*BeginTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *BeginTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[40]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2732,7 +2679,7 @@ func (x *BeginTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*BeginTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{40}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *BeginTotpEnrollmentRequest) GetToken() string {
@@ -2762,7 +2709,7 @@ type DisableTotpResponse struct {
 
 func (x *DisableTotpResponse) Reset() {
 	*x = DisableTotpResponse{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[41]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2774,7 +2721,7 @@ func (x *DisableTotpResponse) String() string {
 func (*DisableTotpResponse) ProtoMessage() {}
 
 func (x *DisableTotpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[41]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2787,7 +2734,7 @@ func (x *DisableTotpResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableTotpResponse.ProtoReflect.Descriptor instead.
 func (*DisableTotpResponse) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{41}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DisableTotpResponse) GetVersion() uint64 {
@@ -2829,7 +2776,7 @@ type BeginPasskeyEnrollmentRequest struct {
 
 func (x *BeginPasskeyEnrollmentRequest) Reset() {
 	*x = BeginPasskeyEnrollmentRequest{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[42]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2841,7 +2788,7 @@ func (x *BeginPasskeyEnrollmentRequest) String() string {
 func (*BeginPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *BeginPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[42]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2854,7 +2801,7 @@ func (x *BeginPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*BeginPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{42}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *BeginPasskeyEnrollmentRequest) GetToken() string {
@@ -2884,7 +2831,7 @@ type RemovePasskeyResponse struct {
 
 func (x *RemovePasskeyResponse) Reset() {
 	*x = RemovePasskeyResponse{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[43]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2896,7 +2843,7 @@ func (x *RemovePasskeyResponse) String() string {
 func (*RemovePasskeyResponse) ProtoMessage() {}
 
 func (x *RemovePasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[43]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2909,7 +2856,7 @@ func (x *RemovePasskeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePasskeyResponse.ProtoReflect.Descriptor instead.
 func (*RemovePasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{43}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *RemovePasskeyResponse) GetVersion() uint64 {
@@ -2961,7 +2908,7 @@ type AuthenticatePasskeyResponse struct {
 
 func (x *AuthenticatePasskeyResponse) Reset() {
 	*x = AuthenticatePasskeyResponse{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[44]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2973,7 +2920,7 @@ func (x *AuthenticatePasskeyResponse) String() string {
 func (*AuthenticatePasskeyResponse) ProtoMessage() {}
 
 func (x *AuthenticatePasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[44]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2986,7 +2933,7 @@ func (x *AuthenticatePasskeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthenticatePasskeyResponse.ProtoReflect.Descriptor instead.
 func (*AuthenticatePasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{44}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AuthenticatePasskeyResponse) GetToken() string {
@@ -3063,7 +3010,7 @@ type RememberDeviceRequest struct {
 
 func (x *RememberDeviceRequest) Reset() {
 	*x = RememberDeviceRequest{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[45]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3075,7 +3022,7 @@ func (x *RememberDeviceRequest) String() string {
 func (*RememberDeviceRequest) ProtoMessage() {}
 
 func (x *RememberDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[45]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3088,7 +3035,7 @@ func (x *RememberDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RememberDeviceRequest.ProtoReflect.Descriptor instead.
 func (*RememberDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{45}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *RememberDeviceRequest) GetToken() string {
@@ -3126,7 +3073,7 @@ type AuthenticateDirectoryResponse struct {
 
 func (x *AuthenticateDirectoryResponse) Reset() {
 	*x = AuthenticateDirectoryResponse{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[46]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3138,7 +3085,7 @@ func (x *AuthenticateDirectoryResponse) String() string {
 func (*AuthenticateDirectoryResponse) ProtoMessage() {}
 
 func (x *AuthenticateDirectoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[46]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3151,7 +3098,7 @@ func (x *AuthenticateDirectoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthenticateDirectoryResponse.ProtoReflect.Descriptor instead.
 func (*AuthenticateDirectoryResponse) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{46}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AuthenticateDirectoryResponse) GetToken() string {
@@ -3233,7 +3180,7 @@ type AuthenticateDirectoryRequest struct {
 
 func (x *AuthenticateDirectoryRequest) Reset() {
 	*x = AuthenticateDirectoryRequest{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[47]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3245,7 +3192,7 @@ func (x *AuthenticateDirectoryRequest) String() string {
 func (*AuthenticateDirectoryRequest) ProtoMessage() {}
 
 func (x *AuthenticateDirectoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[47]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3258,7 +3205,7 @@ func (x *AuthenticateDirectoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthenticateDirectoryRequest.ProtoReflect.Descriptor instead.
 func (*AuthenticateDirectoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{47}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AuthenticateDirectoryRequest) GetAccount() *AccountRef {
@@ -3323,7 +3270,7 @@ type RecoverPasswordResponse struct {
 
 func (x *RecoverPasswordResponse) Reset() {
 	*x = RecoverPasswordResponse{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[48]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3335,7 +3282,7 @@ func (x *RecoverPasswordResponse) String() string {
 func (*RecoverPasswordResponse) ProtoMessage() {}
 
 func (x *RecoverPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[48]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3348,7 +3295,7 @@ func (x *RecoverPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecoverPasswordResponse.ProtoReflect.Descriptor instead.
 func (*RecoverPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{48}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *RecoverPasswordResponse) GetVersion() uint64 {
@@ -3393,7 +3340,7 @@ type RecoverPasswordRequest struct {
 
 func (x *RecoverPasswordRequest) Reset() {
 	*x = RecoverPasswordRequest{}
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[49]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3405,7 +3352,7 @@ func (x *RecoverPasswordRequest) String() string {
 func (*RecoverPasswordRequest) ProtoMessage() {}
 
 func (x *RecoverPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_auth_v1_message_credential_proto_msgTypes[49]
+	mi := &file_base_auth_v1_message_credential_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3418,7 +3365,7 @@ func (x *RecoverPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecoverPasswordRequest.ProtoReflect.Descriptor instead.
 func (*RecoverPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{49}
+	return file_base_auth_v1_message_credential_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *RecoverPasswordRequest) GetAccount() *AccountRef {
@@ -3670,11 +3617,7 @@ const file_base_auth_v1_message_credential_proto_rawDesc = "" +
 	"\x10expected_version\x18\x02 \x01(\x04B\a\xbaH\x042\x02 \x00R\x0fexpectedVersion\x12&\n" +
 	"\bpassword\x18\x03 \x01(\fB\n" +
 	"\xbaH\az\x05\x10\x01\x18\x80\bR\bpassword\x12-\n" +
-	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"{\n" +
-	"\x19GetSecuritySummaryRequest\x12 \n" +
-	"\x05token\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80 R\x05token\x12<\n" +
-	"\tdevice_id\x18\x02 \x01(\tB\x1f\xbaH\x1cr\x1a2\x18^[A-Za-z0-9._~-]{1,128}$R\bdeviceId\"|\n" +
+	"\rsecond_factor\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fsecondFactor\"|\n" +
 	"\x1aBeginTotpEnrollmentRequest\x12 \n" +
 	"\x05token\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\x80 R\x05token\x12<\n" +
@@ -3753,7 +3696,7 @@ func file_base_auth_v1_message_credential_proto_rawDescGZIP() []byte {
 	return file_base_auth_v1_message_credential_proto_rawDescData
 }
 
-var file_base_auth_v1_message_credential_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
+var file_base_auth_v1_message_credential_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
 var file_base_auth_v1_message_credential_proto_goTypes = []any{
 	(*AccountRef)(nil),                    // 0: base.auth.v1.AccountRef
 	(*AccountLookup)(nil),                 // 1: base.auth.v1.AccountLookup
@@ -3794,18 +3737,17 @@ var file_base_auth_v1_message_credential_proto_goTypes = []any{
 	(*ActivateSubjectRequest)(nil),        // 36: base.auth.v1.ActivateSubjectRequest
 	(*SetInitialPasswordResponse)(nil),    // 37: base.auth.v1.SetInitialPasswordResponse
 	(*SetInitialPasswordRequest)(nil),     // 38: base.auth.v1.SetInitialPasswordRequest
-	(*GetSecuritySummaryRequest)(nil),     // 39: base.auth.v1.GetSecuritySummaryRequest
-	(*BeginTotpEnrollmentRequest)(nil),    // 40: base.auth.v1.BeginTotpEnrollmentRequest
-	(*DisableTotpResponse)(nil),           // 41: base.auth.v1.DisableTotpResponse
-	(*BeginPasskeyEnrollmentRequest)(nil), // 42: base.auth.v1.BeginPasskeyEnrollmentRequest
-	(*RemovePasskeyResponse)(nil),         // 43: base.auth.v1.RemovePasskeyResponse
-	(*AuthenticatePasskeyResponse)(nil),   // 44: base.auth.v1.AuthenticatePasskeyResponse
-	(*RememberDeviceRequest)(nil),         // 45: base.auth.v1.RememberDeviceRequest
-	(*AuthenticateDirectoryResponse)(nil), // 46: base.auth.v1.AuthenticateDirectoryResponse
-	(*AuthenticateDirectoryRequest)(nil),  // 47: base.auth.v1.AuthenticateDirectoryRequest
-	(*RecoverPasswordResponse)(nil),       // 48: base.auth.v1.RecoverPasswordResponse
-	(*RecoverPasswordRequest)(nil),        // 49: base.auth.v1.RecoverPasswordRequest
-	(*timestamppb.Timestamp)(nil),         // 50: google.protobuf.Timestamp
+	(*BeginTotpEnrollmentRequest)(nil),    // 39: base.auth.v1.BeginTotpEnrollmentRequest
+	(*DisableTotpResponse)(nil),           // 40: base.auth.v1.DisableTotpResponse
+	(*BeginPasskeyEnrollmentRequest)(nil), // 41: base.auth.v1.BeginPasskeyEnrollmentRequest
+	(*RemovePasskeyResponse)(nil),         // 42: base.auth.v1.RemovePasskeyResponse
+	(*AuthenticatePasskeyResponse)(nil),   // 43: base.auth.v1.AuthenticatePasskeyResponse
+	(*RememberDeviceRequest)(nil),         // 44: base.auth.v1.RememberDeviceRequest
+	(*AuthenticateDirectoryResponse)(nil), // 45: base.auth.v1.AuthenticateDirectoryResponse
+	(*AuthenticateDirectoryRequest)(nil),  // 46: base.auth.v1.AuthenticateDirectoryRequest
+	(*RecoverPasswordResponse)(nil),       // 47: base.auth.v1.RecoverPasswordResponse
+	(*RecoverPasswordRequest)(nil),        // 48: base.auth.v1.RecoverPasswordRequest
+	(*timestamppb.Timestamp)(nil),         // 49: google.protobuf.Timestamp
 }
 var file_base_auth_v1_message_credential_proto_depIdxs = []int32{
 	0,  // 0: base.auth.v1.AccountLookup.account:type_name -> base.auth.v1.AccountRef
@@ -3817,43 +3759,43 @@ var file_base_auth_v1_message_credential_proto_depIdxs = []int32{
 	0,  // 6: base.auth.v1.SubjectSwitch.account:type_name -> base.auth.v1.AccountRef
 	0,  // 7: base.auth.v1.SubjectRevocation.account:type_name -> base.auth.v1.AccountRef
 	0,  // 8: base.auth.v1.SessionResult.account:type_name -> base.auth.v1.AccountRef
-	50, // 9: base.auth.v1.SessionResult.authenticated_at:type_name -> google.protobuf.Timestamp
-	50, // 10: base.auth.v1.SessionResult.expires_at:type_name -> google.protobuf.Timestamp
-	50, // 11: base.auth.v1.SessionResult.access_expires_at:type_name -> google.protobuf.Timestamp
+	49, // 9: base.auth.v1.SessionResult.authenticated_at:type_name -> google.protobuf.Timestamp
+	49, // 10: base.auth.v1.SessionResult.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 11: base.auth.v1.SessionResult.access_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 12: base.auth.v1.DirectoryLogin.account:type_name -> base.auth.v1.AccountRef
-	50, // 13: base.auth.v1.DirectoryLogin.verified_at:type_name -> google.protobuf.Timestamp
+	49, // 13: base.auth.v1.DirectoryLogin.verified_at:type_name -> google.protobuf.Timestamp
 	0,  // 14: base.auth.v1.PasswordRecovery.account:type_name -> base.auth.v1.AccountRef
 	0,  // 15: base.auth.v1.ProvisionPasswordRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 16: base.auth.v1.GetSubjectStateRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 17: base.auth.v1.SetSubjectDisabledRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 18: base.auth.v1.RevokeSubjectRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 19: base.auth.v1.AuthenticatePasswordResponse.account:type_name -> base.auth.v1.AccountRef
-	50, // 20: base.auth.v1.AuthenticatePasswordResponse.authenticated_at:type_name -> google.protobuf.Timestamp
-	50, // 21: base.auth.v1.AuthenticatePasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
-	50, // 22: base.auth.v1.AuthenticatePasswordResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	49, // 20: base.auth.v1.AuthenticatePasswordResponse.authenticated_at:type_name -> google.protobuf.Timestamp
+	49, // 21: base.auth.v1.AuthenticatePasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 22: base.auth.v1.AuthenticatePasswordResponse.access_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 23: base.auth.v1.AuthenticatePasswordRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 24: base.auth.v1.ChangePasswordRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 25: base.auth.v1.InspectSessionResponse.account:type_name -> base.auth.v1.AccountRef
-	50, // 26: base.auth.v1.InspectSessionResponse.authenticated_at:type_name -> google.protobuf.Timestamp
-	50, // 27: base.auth.v1.InspectSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	50, // 28: base.auth.v1.InspectSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	49, // 26: base.auth.v1.InspectSessionResponse.authenticated_at:type_name -> google.protobuf.Timestamp
+	49, // 27: base.auth.v1.InspectSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 28: base.auth.v1.InspectSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 29: base.auth.v1.RotateSessionResponse.account:type_name -> base.auth.v1.AccountRef
-	50, // 30: base.auth.v1.RotateSessionResponse.authenticated_at:type_name -> google.protobuf.Timestamp
-	50, // 31: base.auth.v1.RotateSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	50, // 32: base.auth.v1.RotateSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	49, // 30: base.auth.v1.RotateSessionResponse.authenticated_at:type_name -> google.protobuf.Timestamp
+	49, // 31: base.auth.v1.RotateSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 32: base.auth.v1.RotateSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 33: base.auth.v1.ProvisionSubjectRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 34: base.auth.v1.ActivateSubjectRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 35: base.auth.v1.SetInitialPasswordRequest.account:type_name -> base.auth.v1.AccountRef
 	0,  // 36: base.auth.v1.AuthenticatePasskeyResponse.account:type_name -> base.auth.v1.AccountRef
-	50, // 37: base.auth.v1.AuthenticatePasskeyResponse.authenticated_at:type_name -> google.protobuf.Timestamp
-	50, // 38: base.auth.v1.AuthenticatePasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	50, // 39: base.auth.v1.AuthenticatePasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	49, // 37: base.auth.v1.AuthenticatePasskeyResponse.authenticated_at:type_name -> google.protobuf.Timestamp
+	49, // 38: base.auth.v1.AuthenticatePasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 39: base.auth.v1.AuthenticatePasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 40: base.auth.v1.AuthenticateDirectoryResponse.account:type_name -> base.auth.v1.AccountRef
-	50, // 41: base.auth.v1.AuthenticateDirectoryResponse.authenticated_at:type_name -> google.protobuf.Timestamp
-	50, // 42: base.auth.v1.AuthenticateDirectoryResponse.expires_at:type_name -> google.protobuf.Timestamp
-	50, // 43: base.auth.v1.AuthenticateDirectoryResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	49, // 41: base.auth.v1.AuthenticateDirectoryResponse.authenticated_at:type_name -> google.protobuf.Timestamp
+	49, // 42: base.auth.v1.AuthenticateDirectoryResponse.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 43: base.auth.v1.AuthenticateDirectoryResponse.access_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 44: base.auth.v1.AuthenticateDirectoryRequest.account:type_name -> base.auth.v1.AccountRef
-	50, // 45: base.auth.v1.AuthenticateDirectoryRequest.verified_at:type_name -> google.protobuf.Timestamp
+	49, // 45: base.auth.v1.AuthenticateDirectoryRequest.verified_at:type_name -> google.protobuf.Timestamp
 	0,  // 46: base.auth.v1.RecoverPasswordRequest.account:type_name -> base.auth.v1.AccountRef
 	47, // [47:47] is the sub-list for method output_type
 	47, // [47:47] is the sub-list for method input_type
@@ -3875,7 +3817,7 @@ func file_base_auth_v1_message_credential_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_auth_v1_message_credential_proto_rawDesc), len(file_base_auth_v1_message_credential_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   50,
+			NumMessages:   49,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

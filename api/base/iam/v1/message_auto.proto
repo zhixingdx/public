@@ -11264,3 +11264,137 @@ message IamTenantServiceBatchGetStaffCachesRequest {
 message IamTenantServiceBatchGetStaffCachesResponse {
   repeated StaffPortalDetailReply data = 1;
 }
+message IamTenantServiceListThirdAccountsRequest {
+  // ID
+  optional string id = 1;
+  // 提供商
+  optional string provider = 2;
+  // 客户端ID
+  optional string client_id = 3;
+  // 第三方用户昵称
+  optional string provider_user_name = 5;
+  // 员工ID
+  optional string staff_id = 10;
+  // 最后登录时间
+  google.protobuf.Timestamp last_login_time = 13;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+
+  // ID 不等于
+  optional string id_not = 520;
+  // ID 包含
+  repeated string id_in = 521;
+  // ID 不包含
+  repeated string id_not_in = 522;
+  // 提供商 包含
+  repeated string provider_in = 541;
+  // 提供商 不包含
+  repeated string provider_not_in = 542;
+  // 员工ID 包含
+  repeated string staff_id_in = 701;
+  // 最后登录时间 大于
+  google.protobuf.Timestamp last_login_time_gt = 763;
+  // 最后登录时间 大于等于
+  google.protobuf.Timestamp last_login_time_gte = 764;
+  // 最后登录时间 小于
+  google.protobuf.Timestamp last_login_time_lt = 765;
+  // 最后登录时间 小于等于
+  google.protobuf.Timestamp last_login_time_lte = 766;
+  // 创建时间 大于
+  google.protobuf.Timestamp create_time_gt = 4523;
+  // 创建时间 大于等于
+  google.protobuf.Timestamp create_time_gte = 4524;
+  // 创建时间 小于
+  google.protobuf.Timestamp create_time_lt = 4525;
+  // 创建时间 小于等于
+  google.protobuf.Timestamp create_time_lte = 4526;
+  // 更新时间 大于
+  google.protobuf.Timestamp update_time_gt = 4543;
+  // 更新时间 大于等于
+  google.protobuf.Timestamp update_time_gte = 4544;
+  // 更新时间 小于
+  google.protobuf.Timestamp update_time_lt = 4545;
+  // 更新时间 小于等于
+  google.protobuf.Timestamp update_time_lte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated apicommon.v1.SortOrder sort_order = 105;
+}
+message IamTenantServiceListThirdAccountsResponse {
+  repeated ThirdAccountPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message IamTenantServiceListThirdAuthProvidersRequest {
+  // ID
+  optional string id = 1;
+  // 服务商
+  optional string provider = 2;
+  // 应用标识
+  optional string client_id = 4;
+  // 启用登录
+  optional bool switch = 6;
+  // 登录按钮名称
+  optional string name = 7;
+  // 认证协议
+  optional string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  optional bool auto_create = 17;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+
+  // ID 不等于
+  optional string id_not = 520;
+  // ID 包含
+  repeated string id_in = 521;
+  // ID 不包含
+  repeated string id_not_in = 522;
+  // 创建时间 大于
+  google.protobuf.Timestamp create_time_gt = 4523;
+  // 创建时间 大于等于
+  google.protobuf.Timestamp create_time_gte = 4524;
+  // 创建时间 小于
+  google.protobuf.Timestamp create_time_lt = 4525;
+  // 创建时间 小于等于
+  google.protobuf.Timestamp create_time_lte = 4526;
+  // 更新时间 大于
+  google.protobuf.Timestamp update_time_gt = 4543;
+  // 更新时间 大于等于
+  google.protobuf.Timestamp update_time_gte = 4544;
+  // 更新时间 小于
+  google.protobuf.Timestamp update_time_lt = 4545;
+  // 更新时间 小于等于
+  google.protobuf.Timestamp update_time_lte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated apicommon.v1.SortOrder sort_order = 105;
+}
+message IamTenantServiceListThirdAuthProvidersResponse {
+  repeated ThirdAuthProviderPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}

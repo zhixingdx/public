@@ -91,6 +91,13 @@ message TrustedDeviceRegistration {
 }
 
 // 只读会话所属主体的当前登记。
+message SecuritySummaryQuery {
+  string token = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 4096}];
+  string device_id = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._~-]{1,128}$"}];
+  // 仅用于显示能力，授权和校验仍使用目录登记的 RP 及来源。
+  string origin = 3 [(buf.validate.field).string.max_bytes = 512];
+}
+
 message SecuritySummary {
   uint64 subject_version = 1;
   bool has_password = 2;
@@ -98,6 +105,8 @@ message SecuritySummary {
   uint32 remaining_recovery_codes = 4;
   repeated PasskeyRegistration passkeys = 5;
   repeated TrustedDeviceRegistration devices = 6;
+  // 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+  bool passkey_available = 7;
 }
 
 // 门户输入只包含本次证明，内部会话、账号、版本和设备归属由业务目录核对。
@@ -144,6 +153,16 @@ message GetSecuritySummaryResponse {
   uint32 remaining_recovery_codes = 4;
   repeated PasskeyRegistration passkeys = 5;
   repeated TrustedDeviceRegistration devices = 6;
+  // 当前访问来源匹配本目录配置，可以展示通行密钥操作。
+  bool passkey_available = 7;
+}
+
+// 由 SecuritySummaryQuery 派生，供 GetSecuritySummary 使用。
+message GetSecuritySummaryRequest {
+  string token = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 4096}];
+  string device_id = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._~-]{1,128}$"}];
+  // 仅用于显示能力，授权和校验仍使用目录登记的 RP 及来源。
+  string origin = 3 [(buf.validate.field).string.max_bytes = 512];
 }
 
 // 由 TotpSetup 派生，供 BeginTotpEnrollment 使用。

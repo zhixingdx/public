@@ -345,7 +345,7 @@ message FederatedStaffLoginRequest {
   string provider = 1
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   string client_id = 2
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
   // 授权码
   string code = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 2048} ];
@@ -368,8 +368,9 @@ message ThirdOAuthProviderItem {
   string name = 4;
   // 登录按钮图标 URL
   string logo_url = 5;
-  // 完整授权跳转 URL（authorizeURL 基于 redirectURLs 首项与 state 生成）
+  // 发起授权时由服务端签发一次性地址，目录不预生成。
   string authorize_url = 6;
+  string protocol = 7;
 }
 
 message ThirdOAuthProviderListReply {
@@ -387,7 +388,7 @@ message PlatformUserAutoCreateStaffRequest {
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   // 本次平台用户登录使用的客户端 ID，必须命中配置和用户绑定。
   string client_id = 2
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
   // 本次 OAuth 登录命中的第三方账号绑定 ID，必须与 base-user 用户会话一致。
   string oauth_account_id = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
@@ -490,53 +491,46 @@ message AssignedTenantAdmin {
   string username = 2;
 }
 
-// 员工登录应用的管理投影。回调地址由部署模板生成。
-message ThirdAuthProviderSettings {
-  string provider = 1;
-  string name = 2;
-  ThirdAuthProviderOptions options = 3;
-  string client_id = 4;
-  bool configured = 5;
-  bool switch = 6;
-  repeated string redirect_urls = 7;
-  string id = 8;
-  string protocol = 9;
-  string issuer = 10;
-  bool auto_create = 11;
-  bool tenant_exclusive = 12;
-}
-
-// 服务商连接参数只存公开标识，端点和字段映射由 IAM 维护。
+// 管理员配置公开参数。OIDC 按 issuer 发现端点，飞书和标准 OAuth 两种配置互斥。
 message ThirdAuthProviderOptions {
   ThirdAuthProviderAnyCross any_cross = 1;
   map<string, string> user_fields = 2;
+  ThirdAuthProviderOAuth oauth = 3;
+  string scope = 4 [(buf.validate.field).string.max_bytes = 1023];
+}
+
+message ThirdAuthProviderOAuth {
+  string authorization_url = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 2048}];
+  string token_url = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 2048}];
+  string user_info_url = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 2048}];
+  string user_info_method = 4 [(buf.validate.field).string = {in: ["GET", "POST"]}];
 }
 
 message ThirdAuthProviderAnyCross {
   string connection_id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
 }
 
-message ThirdAuthProviderSettingsReply { repeated ThirdAuthProviderSettings data = 1; }
-
 // 新建时不传 id，编辑时连接和应用身份不可变，密钥留空保留。
 message SaveThirdAuthProviderRequest {
   string provider = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
   ThirdAuthProviderOptions options = 2 [(buf.validate.field).required = true];
-  string client_id = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string client_id = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
   string client_secret = 4 [(buf.validate.field).string = {max_bytes: 2047}];
   bool switch = 5;
   string id = 6 [(buf.validate.field).string = {max_bytes: 63}];
   string protocol = 8;
   string issuer = 9 [(buf.validate.field).string = {max_bytes: 400}];
   bool auto_create = 10;
-  bool tenant_exclusive = 11;
+  reserved 11;
+  // 本站公开图标，仅允许 HTTPS 或当前员工已获准的临时上传。
+  string logo = 12 [(buf.validate.field).string = {max_bytes: 1023}];
   string name = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
 }
 
 // 使用当前站点登记的回调地址发起第三方授权。
 message GetThirdAuthURLRequest {
   string provider = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
-  string client_id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string client_id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
   string redirect_uri = 3 [(buf.validate.field).string = {min_len: 1, max_len: 1023}];
 }
 
@@ -557,7 +551,7 @@ message PermissionResult { bool value = 1; }
 
 message RealmResult { string value = 1; }
 
-// 员工登录策略。自动开通只创建无角色员工，且必须通过相应的联系方式核验。
+// 员工登录策略。自动开通仅授予普通员工角色，且必须通过相应的联系方式核验。
 message StaffLoginPolicy {
   bool enable_password = 1;
   bool enable_phone = 2;

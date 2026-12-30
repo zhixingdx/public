@@ -1083,6 +1083,32 @@ service IamTenantService {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {get: "/api/tenant/v1/base/iam/staffCaches:batchGet"};
   }
+  // 获取第三方 OAuth 员工账号绑定列表
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListThirdAccounts(IamTenantServiceListThirdAccountsRequest) returns (IamTenantServiceListThirdAccountsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/thirdAccounts:list"
+      body: "*"
+    };
+  }
+  // 获取第三方认证源列表
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListThirdAuthProviders(IamTenantServiceListThirdAuthProvidersRequest) returns (IamTenantServiceListThirdAuthProvidersResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/thirdAuthProviders:list"
+      body: "*"
+    };
+  }
   // 核对指定员工当前的回收记录。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc QueryRecycledStaffMembers(IamTenantServiceQueryRecycledStaffMembersRequest) returns (IamTenantServiceQueryRecycledStaffMembersResponse) {
@@ -1773,6 +1799,18 @@ service IamTenantService {
       body: "*"
     };
   }
+  // 为当前目录已授权的管理字段申请临时直传，权限跟随业务写入操作。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc CreateUploadCredential(IamTenantServiceCreateUploadCredentialRequest) returns (IamTenantServiceCreateUploadCredentialResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/uploadCredentials"
+      body: "*"
+    };
+  }
   // 获取上传凭证
   // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
   rpc CreateMyUploadCredential(IamTenantServiceCreateMyUploadCredentialRequest) returns (IamTenantServiceCreateMyUploadCredentialResponse) {
@@ -1895,16 +1933,6 @@ service IamTenantService {
       post: "/api/tenant/v1/base/iam/me/oauthTenants:list"
       body: "*"
     };
-  }
-  // 查询本单位员工登录应用设置，不返回密钥
-  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
-  rpc GetThirdAuthProviderSettings(IamTenantServiceGetThirdAuthProviderSettingsRequest) returns (IamTenantServiceGetThirdAuthProviderSettingsResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-    option (apicommon.v1.access) = {
-      auth: AUTH_MODE_RBAC
-      tenant_scope: TENANT_SCOPE_SESSION
-    };
-    option (google.api.http) = {get: "/api/tenant/v1/base/iam/thirdAuthProviderSettings"};
   }
   // 配置本单位员工登录应用，支持启停和密钥轮换
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
