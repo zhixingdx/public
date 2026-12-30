@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"math/rand/v2"
+	"strings"
 	"time"
 
 	"github.com/zhixingdx/public/api/fault"
@@ -16,6 +17,7 @@ import (
 // Table 在服务内按 Redis 回源标记合并读取，失效后的请求不会加入旧查询。
 type Table struct {
 	cache               Cache
+	guarded             bool
 	log                 *log.Helper
 	expireTime, timeout time.Duration
 	loads               flights
@@ -69,7 +71,12 @@ func (t *Table) MDel(ctx context.Context, keys ...string) error {
 	}
 	cacheCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), t.timeout)
 	defer cancel()
-	err := t.cache.DeleteTable(cacheCtx, keys...)
+	var err error
+	if r, ok := t.cache.(*RedisCache); t.guarded && ok {
+		err = r.guardKeys(cacheCtx, keys, "delete", "")
+	} else {
+		err = t.cache.DeleteTable(cacheCtx, keys...)
+	}
 	if err != nil {
 		t.record(cacheCtx, "invalidate_error", 1)
 	}
@@ -144,6 +151,8 @@ func readTable[T comparable](ctx context.Context, t *Table, c *TableContent[T], 
 		switch {
 		case !ok:
 			return nil, errInvalidKey
+		case strings.HasPrefix(item.Value, writingPrefix):
+			return nil, errChanging
 		case item.Token != "":
 			pending = append(pending, loadKey{key, item.Token})
 		case item.Negative:

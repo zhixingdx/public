@@ -1,6 +1,7 @@
 package authclient
 
 import (
+	"context"
 	"errors"
 	"net/url"
 	"strings"
@@ -84,4 +85,19 @@ func OpenDirectory(c *config.Config, cfg DirectoryConfig, db redis.UniversalClie
 // Cookie 返回当前已打开目录在网关侧的刷新句柄命名空间。
 func (d *Directory) Cookie() CookieScope {
 	return d.Sessions.vault.cookie
+}
+
+// ActiveSubject 在当前目录复核账号的撤销版本与状态，不能从本地账号开关推断。
+func (d *Directory) ActiveSubject(ctx context.Context, account *auth.AccountRef) (*auth.GetSubjectStateResponse, error) {
+	if d == nil || d.Remote == nil {
+		return nil, ErrSessionStorage
+	}
+	state, err := d.Remote.GetSubjectState(ctx, &auth.GetSubjectStateRequest{Account: account})
+	if err != nil {
+		return nil, err
+	}
+	if state.GetVersion() == 0 || state.GetPending() || state.GetDisabled() {
+		return nil, ErrSessionExpired
+	}
+	return state, nil
 }

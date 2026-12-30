@@ -40,10 +40,8 @@ type TableEntry struct {
 // 同一键的标记和内容互斥。提交后 DEL、刷新或过期都会使旧查询失去回填资格。
 // 各脚本只访问一个键，可将多键请求按 Redis Cluster 的槽分发。
 const beginLoad = `
-if ARGV[2] == "0" then
-  local value = redis.call("GET", KEYS[1])
-  if value then return value end
-end
+local value = redis.call("GET", KEYS[1])
+if value and (ARGV[2] == "0" or string.sub(value,1,#ARGV[3]) == ARGV[3]) then return value end
 redis.call("SET", KEYS[1], ARGV[1], "EX", 30)
 return ARGV[1]`
 
@@ -97,7 +95,7 @@ func (r RedisCache) ReadTable(ctx context.Context, keys []string, refresh bool) 
 		if _, ok := data[key]; ok {
 			continue
 		}
-		cmds[key] = pipe.Eval(ctx, beginLoad, []string{r.prefix + key}, loadingPrefix+uuid.NewString(), refresh)
+		cmds[key] = pipe.Eval(ctx, beginLoad, []string{r.prefix + key}, loadingPrefix+uuid.NewString(), refresh, writingPrefix)
 	}
 	if _, err := pipe.Exec(ctx); err != nil {
 		return nil, err
